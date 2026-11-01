@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChartApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
+import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 import DifferentialGeometry.Topology.Ehresmann.CompactTransverseTransport
 import Mathlib.Analysis.Normed.Module.Connected
 
@@ -325,9 +325,9 @@ theorem exists_embedding_fibre (c : SlimChart g hEnorm Δ σ α) (hΔ : 0 < Δ)
 
 end SlimChart
 
-namespace SlimPacket
+namespace SlimZeroLevelChart
 
-theorem smooth_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem smooth_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r) :
     letI := P.fibreChartedSpace le_rfl (SlimChart.zeroPoint hΔ)
     letI := P.fibreChartedSpace hr a
@@ -355,7 +355,7 @@ theorem smooth_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r :
   · exact Or.inl ⟨ψ.symm.trans d⟩
   · exact Or.inr ⟨ψ.symm.trans d⟩
 
-theorem slim_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
+theorem slim_fibre_type (P : SlimZeroLevelChart g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : ℝ}
     (hr : r ≤ 905 * 10 ^ 3 * Δ) (a : lineBallOpens r)
     (h : realSlabOpens (ball p (10 ^ 6 * Δ)) isOpen_ball P.coord
       P.lipschitz.continuous.continuousOn r × ℝ → ℝ)
@@ -395,6 +395,6 @@ theorem slim_fibre_type (P : SlimPacket g hEnorm Δ σ α) (hΔ : 0 < Δ) {r : �
   · exact Or.inl ⟨ψ.trans d⟩
   · exact Or.inr ⟨ψ.trans d⟩
 
-end SlimPacket
+end SlimZeroLevelChart
 
 end DifferentialGeometry.Geometry.Collapse

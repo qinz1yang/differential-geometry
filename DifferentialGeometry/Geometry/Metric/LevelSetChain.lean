@@ -207,7 +207,7 @@ private theorem scalar_le_three_mul_of_gradient_bound
   have h1 : f (gam 1) ≤ 3 * Q := hkey 1 ⟨by norm_num, le_rfl⟩
   rwa [hgam1] at h1
 
-theorem ceil_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
+theorem ceil_div_add_one_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
     ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) * r0 ≤ 2 * l + 2 * r0 := by
   have h1 : ((⌈l / (r0 / 2)⌉₊ : ℕ) : ℝ) < l / (r0 / 2) + 1 :=
     Nat.ceil_lt_add_one (div_nonneg hl (by positivity))
@@ -215,7 +215,7 @@ theorem ceil_mul_le {l r0 : ℝ} (hl : 0 ≤ l) (hr0 : 0 < r0) :
   push_cast
   nlinarith
 
-theorem div_ceil_lt {l r0 : ℝ} (hr0 : 0 < r0) :
+theorem div_lt_of_ceil_div_add_one {l r0 : ℝ} (hr0 : 0 < r0) :
     l / ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) < r0 := by
   have hN : (0 : ℝ) < ((⌈l / (r0 / 2)⌉₊ + 1 : ℕ) : ℝ) := by positivity
   rw [div_lt_iff₀ hN]
@@ -324,7 +324,7 @@ theorem exists_chain_to_level_set_of_gradient_bound
           push_cast
           ring
         rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-        have hdiv := div_ceil_lt (l := l)
+        have hdiv := div_lt_of_ceil_div_add_one (l := l)
           (r0 := propagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
         simpa only [hNdef] using hdiv
       exact (ENNReal.ofReal_lt_ofReal_iff hr0pos).mpr hstep
@@ -344,7 +344,7 @@ theorem exists_chain_to_level_set_of_gradient_bound
         (mul_pos two_pos hm) hgrad2 hQ hwclosed
       have h6 : f w ≤ 6 * m := by nlinarith only [hscalar]
       simpa only [← hmdef] using h6
-    · have hmul := ceil_mul_le hl hr0pos
+    · have hmul := ceil_div_add_one_mul_le hl hr0pos
       rw [← hNdef] at hmul
       nlinarith only [hmul, hlz.le]
 
@@ -430,7 +430,7 @@ theorem exists_chain_to_level_set_of_scalar_bound
           push_cast
           ring
         rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-        have hdiv := div_ceil_lt (l := l)
+        have hdiv := div_lt_of_ceil_div_add_one (l := l)
           (r0 := propagationRadius C / (2 * Real.sqrt (2 * m))) hr0pos
         simpa only [hNdef] using hdiv
       exact (ENNReal.ofReal_lt_ofReal_iff hr0pos).mpr hstep
@@ -439,7 +439,7 @@ theorem exists_chain_to_level_set_of_scalar_bound
       have hQle : q ≤ m := le_max_left _ _
       have hscalar := hball (p k) m hm hQle hpk w hw
       simpa only [← hmdef] using hscalar
-    · have hmul := ceil_mul_le hl hr0pos
+    · have hmul := ceil_div_add_one_mul_le hl hr0pos
       rw [← hNdef] at hmul
       nlinarith only [hmul, hlz.le]
 

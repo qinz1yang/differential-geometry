@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherence
 import DifferentialGeometry.Geometry.Fibration.SlimCloud
 
@@ -48,7 +48,7 @@ local instance instMetricCC14_SGP5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgp06_row_C14 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
+theorem exists_rank_one_plane_field_of_edge_sections {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
     (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hegΓ : eg < Γ * sg / 100) :
@@ -97,7 +97,7 @@ theorem sgp06_row_C14 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < �
               1 / 2 * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) ≤ ‖Pq v‖) ∧
             ∀ v, ‖Pq v‖ ≤ 3 * sgpGraphBound * Real.sqrt ((ρ i.1)⁻¹ ^ 2 * g.inner q v v) := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, h⟩ :=
-    sgp06_row hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+    exists_rank_one_plane_field hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   exact h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
@@ -143,7 +143,7 @@ theorem slim_coherence {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
               ‖(plane x)ᗮ.starProjection (y - x)‖ ≤ Γ * (sg * ρ (select x)) ∧
                 ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * Γ := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, h⟩ :=
-    sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+    exists_rank_one_plane_field_of_edge_sections hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hΛzT hσs hσθ hvθ hζ hζθ hζL hεr

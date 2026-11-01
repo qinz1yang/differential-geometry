@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.CloudSpectralJets
 
 set_option autoImplicit false
@@ -47,7 +47,7 @@ local instance instMetricCC14SJ_GAFS2 {X : Type} [MetricSpace X] [ChartedSpace E
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs12_first_cloud_deriv_C14 (bb : ℝ) (hbb : 1 ≤ bb) :
+theorem exists_circle_cloud_cutoff_deriv_bound (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -83,7 +83,7 @@ theorem cfs12_first_cloud_deriv_C14 (bb : ℝ) (hbb : 1 ≤ bb) :
                   (40 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg a)
                   (2 * (40 * bb * scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg a)) y))
               z‖) ≤ cw / scaleRadius (cgpScaleTag P.toLocalChartFamily P.zero) sg x := by
-  obtain ⟨C, hC⟩ := cfs12_first_cloud_GAFS2 bb hbb
+  obtain ⟨C, hC⟩ := exists_circle_cloud_cutoff_jet_bound bb hbb
   refine ⟨C 1, (C 1).2, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ hΔΛ he sg δc hsg hbsg plane hdim hδ hδc hcloud

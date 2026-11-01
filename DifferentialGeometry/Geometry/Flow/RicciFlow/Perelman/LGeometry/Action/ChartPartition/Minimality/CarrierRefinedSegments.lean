@@ -101,17 +101,17 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
     simp only [tr, Fin.insertNth_apply_same]
   have htrTail1 : tr (head.succAbove j).succ = t j.succ := by
     rw [show (head.succAbove j).succ = node.succAbove j.succ by
-      simpa only [head, node] using ins_succ j j]
+      simpa only [head, node] using fin_succ_succAbove_succ j j]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld0 (k : Fin (m + 2)) (hkj : k ≠ j) :
       tr (head.succAbove k).castSucc = t k.castSucc := by
     rw [show (head.succAbove k).castSucc = node.succAbove k.castSucc by
-      simpa only [head, node] using ins_cast_of_ne j k hkj]
+      simpa only [head, node] using fin_castSucc_succAbove_castSucc_of_ne j k hkj]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have htrOld1 (k : Fin (m + 2)) :
       tr (head.succAbove k).succ = t k.succ := by
     rw [show (head.succAbove k).succ = node.succAbove k.succ by
-      simpa only [head, node] using ins_succ j k]
+      simpa only [head, node] using fin_succ_succAbove_succ j k]
     simp only [tr, Fin.insertNth_apply_succAbove]
   have haTail : 0 ≤ c - t j.castSucc := sub_nonneg.mpr hc0.le
   let uTail0 : timeH1 E (partitionIntervalLength t j - (c - t j.castSucc)) :=
@@ -191,7 +191,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
           simpa only [hHeadLen] using hr
         have hh := hrepHead hr'
         rw [hurHead, htrHead0, hprHead]
-        rw [toFun_cast hHeadLen uHead]
+        rw [timeH1_toFun_cast hHeadLen uHead]
         simpa only [i, j] using hh
     | p k =>
         by_cases hkj : k = j
@@ -207,7 +207,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
             · linarith [hr'.2]
           have hu := hrep j harg
           rw [hurTail, htrTail0, hprOld]
-          rw [toFun_cast hTailLen uTail0]
+          rw [timeH1_toFun_cast hTailLen uTail0]
           rw [hs, hu]
           change extChartAt I (p j) (gamma
               (t j.castSucc + (c - t j.castSucc + r))) =
@@ -217,7 +217,7 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
             simpa only [hOldLen k hkj] using hr
           have hu := hrep k hr'
           rw [hurOld k hkj, htrOld0 k hkj, hprOld]
-          rw [toFun_cast (hOldLen k hkj) (u k)]
+          rw [timeH1_toFun_cast (hOldLen k hkj) (u k)]
           exact hu
   have hjne0 : (0 : Fin (m + 2)) ≠ j := by
     intro h
@@ -283,9 +283,9 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
   let v0r : timeH1 E (partitionIntervalLength tr i.castSucc) := hLeftLen.symm ▸ v0
   let v1r : timeH1 E (partitionIntervalLength tr i.succ) := hHeadLen'.symm ▸ v1
   have hv0rFun : v0r.toFun = v0.toFun := by
-    exact toFun_cast hLeftLen v0
+    exact timeH1_toFun_cast hLeftLen v0
   have hv1rFun : v1r.toFun = v1.toFun := by
-    exact toFun_cast hHeadLen' v1
+    exact timeH1_toFun_cast hHeadLen' v1
   have htar0r : MapsTo v0r.toFun (Icc (0 : Real) (partitionIntervalLength tr i.castSucc))
       (extChartAt I (pr i.castSucc)).target := by
     rw [hv0rFun, hLeftLen, hprLeft]
@@ -321,22 +321,22 @@ theorem lChartAction_refined_adjacent_pair_le_of_lRegularizedAction_minimizer_of
       lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) (ur i.castSucc) =
         lChartAction S T (t i.castSucc) (p i) (u i) := by
     rw [htrLeft0, hprLeft, hurLeft]
-    exact act_cast hLeftLen S T (t i.castSucc) (p i) (u i)
+    exact lChartAction_cast hLeftLen S T (t i.castSucc) (p i) (u i)
   have hActHead :
       lChartAction S T (tr i.succ.castSucc) (pr i.succ) (ur i.succ) =
         lChartAction S T (t j.castSucc) (p i) uHead := by
     rw [hheadIdx, htrHead0, hprHead, hurHead]
-    exact act_cast hHeadLen S T (t j.castSucc) (p i) uHead
+    exact lChartAction_cast hHeadLen S T (t j.castSucc) (p i) uHead
   have hActV0 :
       lChartAction S T (tr i.castSucc.castSucc) (pr i.castSucc) v0r =
         lChartAction S T (t i.castSucc) (p i) v0 := by
     rw [htrLeft0, hprLeft]
-    exact act_cast hLeftLen S T (t i.castSucc) (p i) v0
+    exact lChartAction_cast hLeftLen S T (t i.castSucc) (p i) v0
   have hActV1 :
       lChartAction S T (tr i.succ.castSucc) (pr i.succ) v1r =
         lChartAction S T (t j.castSucc) (p i) v1 := by
     rw [htrHead0', hprHead']
-    exact act_cast hHeadLen' S T (t j.castSucc) (p i) v1
+    exact lChartAction_cast hHeadLen' S T (t j.castSucc) (p i) v1
   rw [hActLeft, hActHead, hActV0, hActV1] at hcmpR
   simpa only [i, j] using hcmpR
 

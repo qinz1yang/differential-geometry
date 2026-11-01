@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapeCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift_S90
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MetricLowerBoundBallImage
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -14,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hDd_v4_S101 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)

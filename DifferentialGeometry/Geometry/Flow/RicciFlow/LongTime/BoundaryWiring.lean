@@ -66,7 +66,7 @@ theorem late_derivative_tests_of_flow {P : OrientedThreeStage.{u}} {g : P.Metric
         ∀ k : ℕ, k ≤ K → ∀ q ∈ riemannianBallOf s.normalizedMetric p r,
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹) :
     L.hasEventualDerivativeBounds :=
-  late_derivative_tests_of_flow_assembly_W1 F K hK δ hadm hdec slices htimes hnonempty L
+  hasEventualDerivativeBounds_of_thinEstimates F K hK δ hadm hdec slices htimes hnonempty L
     (DifferentialGeometry.RicciFlow.LongTime.LateCutFamily.exists_eventual_nearBoundary_derivative_bound L) (LateCutFamily.hT2_shape L) hT3 hW1
 
 end DifferentialGeometry.RicciFlow.LongTime

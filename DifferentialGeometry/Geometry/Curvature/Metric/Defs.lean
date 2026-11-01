@@ -569,7 +569,7 @@ theorem metricRicciSymm
         (metricRicciAt (I := I) (M := M) g x)
         (metricRm04At (I := I) (M := M) g x) gInv basis := by
     have hTrace' :=
-      DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+      DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
         (I := I) g basis gInv hinv
         (metricRicci (I := I) (M := M) g)
         (metricRm13 (I := I) (M := M) g)
@@ -778,7 +778,7 @@ theorem metricNabla2Ric_last_two_symm
   exact happly
 
 omit [SigmaCompactSpace M] in
-theorem metricRicci_velocity_eq_sum_rm04_frame
+theorem metricRicci_apply_eq_sum_metricRm04StandardAt_of_orthonormal_basis
     (g : SmoothRiemannianMetric I M) {m : Nat} {x : M}
     (basis : Module.Basis (Fin (m + 1)) Real (TangentSpace I x))
     (hON : forall a b,
@@ -800,7 +800,7 @@ theorem metricRicci_velocity_eq_sum_rm04_frame
       (metricRm04 (I := I) (M := M) g)
       K.rm13Realizes K.rm04Realizes x
   have hTrace :=
-    DifferentialGeometry.Geometry.Curvature.ricci_diag_eq_sum_rm04_diag_of_orthonormal
+    DifferentialGeometry.Geometry.Curvature.ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (M := M) (Idx := Fin (m + 1)) g basis
       (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g)
@@ -868,7 +868,7 @@ theorem metricRicci_velocity_eq_sum_inner_curv_frame
         (DifferentialGeometry.Geometry.Operator.metricSharp (I := I) g x
           (metricRm04LastDualAt (I := I) (M := M) g x (E i) T T))
         (E i) := by
-  rw [metricRicci_velocity_eq_sum_rm04_frame
+  rw [metricRicci_apply_eq_sum_metricRm04StandardAt_of_orthonormal_basis
     (I := I) (M := M) g basis hON h0 hSucc]
   refine Finset.sum_congr rfl ?_
   intro i _

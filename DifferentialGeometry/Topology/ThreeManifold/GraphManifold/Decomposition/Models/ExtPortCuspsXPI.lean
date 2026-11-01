@@ -40,7 +40,7 @@ theorem rad_pos (x : carrierW.Carrier) : 0 < rad x := by
 theorem carrier_ne_zero (x : carrierW.Carrier) : x.val.1.down ≠ 0 :=
   norm_pos_iff.mp (rad_pos x)
 
-theorem carrier_isBoundaryPoint_iff_XPI {x : carrierW.Carrier} :
+theorem carrier_isBoundaryPoint_iff {x : carrierW.Carrier} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ rad x = 1 / 2 ∨ rad x = 3 := by
   refine (productSet_isBoundaryPoint_iff.{0} 2 x).trans ?_
   rw [planarFunction_eq_zero_iff (Or.inl rfl), Fin.exists_fin_two]
@@ -49,7 +49,7 @@ theorem carrier_isBoundaryPoint_iff_XPI {x : carrierW.Carrier} :
 theorem mem_carrier_interior {x : carrierW.Carrier} (h1 : 1 / 2 < rad x)
     (h2 : rad x < 3) : x ∈ carrierW.interior := by
   change (𝓡∂ 3).IsInteriorPoint x
-  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint, carrier_isBoundaryPoint_iff_XPI]
+  rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint, carrier_isBoundaryPoint_iff]
   rintro (h | h) <;> linarith
 
 def radialFn (c σ : ℝ) (p : PlaneLift.{0} × Circle) : ℝ := c + σ * ‖p.1.down‖ ^ 2

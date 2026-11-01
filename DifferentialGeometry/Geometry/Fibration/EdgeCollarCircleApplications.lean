@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeCollarConorm
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircle
 
 set_option autoImplicit false
@@ -57,7 +57,7 @@ theorem collar_circle
 
 end Kernel
 
-theorem eventually_edp06_collar_circle_EDP6 {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
+theorem eventually_collar_point_mem_two_stratum_and_near_circle_centre {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [mY : ∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (Y i)] [∀ i, CompactSpace (Y i)]

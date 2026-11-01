@@ -54,7 +54,7 @@ theorem slimExit_glob_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
     (Psub : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, Psub.toFun x = C.slimF x)
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace P.stageGeometry.zero P.stageGeometry.cusp,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F) :
@@ -65,7 +65,7 @@ theorem slimExit_glob_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
           (Xe.exit jx).slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹'
             {(γ' i).toFun (iccEnd b)} ∧
           ((Xe.exit jx).endKind b hI = none ↔ (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
           ((Xe.exit jx).endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
             (Fin S.packet.cusp.count) → ℝ,
             ContDiff ℝ ∞ a ∧ ∀ y, (Xe.exit jx).endFn b hI y = a (C.toChain.stageMap 2 y))) ∧
@@ -84,7 +84,7 @@ theorem slimExit_glob_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
     (fun i x => ∃ hI : slimModelIsInterval x.model, ∀ b : Bool,
           x.slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
           (x.endKind b hI = none ↔ (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
           (x.endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
             (Fin S.packet.cusp.count) → ℝ,
             ContDiff ℝ ∞ a ∧ ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y))) harc
@@ -105,7 +105,7 @@ theorem slimExit_glob_rel3_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
           (Xe.exit jx).slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹'
             {(γ' i).toFun (iccEnd b)} ∧
           ((Xe.exit jx).endKind b hI = none ↔ (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
           ((Xe.exit jx).endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
             (Fin S.packet.cusp.count) → ℝ,
             ContDiff ℝ ∞ a ∧ ∀ y, (Xe.exit jx).endFn b hI y = a (C.toChain.stageMap 2 y))) ∧
@@ -126,7 +126,7 @@ theorem slimEnds_glob_of_exit (dec : BoundaryDecompositionV2b C.toChain)
           (Xe.exit jx).slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹'
             {(γ' i).toFun (iccEnd b)} ∧
           ((Xe.exit jx).endKind b hI = none ↔ (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
           ((Xe.exit jx).endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
             (Fin S.packet.cusp.count) → ℝ,
             ContDiff ℝ ∞ a ∧ ∀ y, (Xe.exit jx).endFn b hI y = a (C.toChain.stageMap 2 y)))
@@ -138,7 +138,7 @@ theorem slimEnds_glob_of_exit (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd e.1.2)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd e.1.2) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
     (∀ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd,
       ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
       ContDiff ℝ ∞ a ∧ ∀ y, (slimCutPieces_of_exit74 Xe).pieces.endFn en y = a
@@ -149,12 +149,12 @@ theorem slimEnds_glob_of_exit (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) := by
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) := by
   have hex := exit_of_component P.comp Xe (fun i => (γ' i).toFun '' Icc 0 1)
     (fun i x => ∃ hI : slimModelIsInterval x.model, ∀ b : Bool,
           x.slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
           (x.endKind b hI = none ↔ (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
           (x.endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
             (Fin S.packet.cusp.count) → ℝ,
             ContDiff ℝ ∞ a ∧ ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y))) harc hcov
@@ -184,21 +184,21 @@ theorem hend_of_slimEnds (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) :
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) :
     (∀ x ∈ P.cut.slimSet ∩ frontier (regionM1 P.stageGeometry.zero P.stageGeometry.cusp),
       ∃ (e : (slimCutPieces_of_exit74 Xe).pieces.End) (F' : NeighbourFace P.stageGeometry.zero
         P.stageGeometry.cusp),
         (slimCutPieces_of_exit74 Xe).pieces.endKind e = some F' ∧
           x ∈ (slimCutPieces_of_exit74 Xe).pieces.endSet e) := by
   rintro x ⟨hxS, hxf⟩
-  have hxf' : x ∈ frontier C.toChain.M₁_BIFc := (C.regionM1_eq zc) ▸ hxf
+  have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := (C.regionM1_eq zc) ▸ hxf
   have hS := stageSetSrc P.slim_ident P.cut.D₃
   rw [P.cut_D₃] at hS
   obtain ⟨hxX, hxD⟩ := hS.subset hxS
   obtain ⟨i, b, hib⟩ := C.faceValue_isEnd dec hεr hrd hrd4 hrdc hprem hθ γ' hU hsub hxf' hxD
   obtain ⟨e, -, -, hs, hk⟩ := hE3 i b
   have hF : C.toChain.stageMap 2 x ∈ C.toChain.stageMap 2 ''
-      (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) := ⟨x, ⟨hxf', hxX⟩, rfl⟩
+      (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) := ⟨x, ⟨hxf', hxX⟩, rfl⟩
   have hkne : (slimCutPieces_of_exit74 Xe).pieces.endKind e ≠ none := fun h0 => (hk.1 h0) (hib ▸ hF)
   obtain ⟨F', hF'⟩ := Option.ne_none_iff_exists'.1 hkne
   exact ⟨e, F', hF', hs ▸ ⟨hxX, hib.symm⟩⟩
@@ -218,18 +218,18 @@ theorem exists_slimCutPieces_glob (dec : BoundaryDecompositionV2b C.toChain)
         ∀ u, (γ' i).toFun u = dec.slim.arc k (s + (e - s) * u)) ∧
       (∀ (i : Fin N) (b : Bool),
         (γ' i).toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∨
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) ∨
           ∃ (k : Fin dec.slim.arcCount) (b' : Bool),
             (γ' i).toFun (iccEnd b) = dec.slim.arc k (iccEnd b')) ∧
       (∀ (k : Fin dec.slim.arcCount) (b : Bool), dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
       (∀ e : (slimCutPieces_of_exit74 Xe).pieces.End, ∃ i : Fin N,
       (P.comp ((slimCutPieces_of_exit74 Xe).componentEquiv e.1.1)).1 = (γ' i).toFun '' Icc 0 1 ∧
       (slimCutPieces_of_exit74 Xe).pieces.endSet e =
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd e.1.2)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd e.1.2) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
       (∀ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd,
         ∃ a : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ,
       ContDiff ℝ ∞ a ∧ ∀ y, (slimCutPieces_of_exit74 Xe).pieces.endFn en y = a
@@ -240,9 +240,9 @@ theorem exists_slimCutPieces_glob (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
       (∀ (i : Fin N) (b : Bool), (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) →
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) →
       ∃ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd, en.1.1.2 = b ∧
         (P.comp ((slimCutPieces_of_exit74 Xe).componentEquiv en.1.1.1)).1 = (γ' i).toFun '' Icc 0 1
           ∧

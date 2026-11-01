@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.RetainedCoreHistory
 
 universe u
 
-theorem le_ballVolume_castRescale_iff_CXSP {H : RetainedCoreHistory.{u}}
+theorem le_ballVolume_castRescale_iff {H : RetainedCoreHistory.{u}}
     {c : ℝ} (hc : 0 < c) {v : Icc (0 : ℝ) H.toHistory.horizon}
     {p : (H.toHistory.stageAt v).Carrier} {κ r : ℝ} :
     ENNReal.ofReal (κ * (r / Real.sqrt c) ^ 3) ≤

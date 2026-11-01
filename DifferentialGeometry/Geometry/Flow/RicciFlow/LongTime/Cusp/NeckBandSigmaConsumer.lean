@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandPost
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NeckBandSigmaNK2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NeckBandSliceEstimates
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.MinimalSurface.NeckExclusion
 

@@ -22,7 +22,7 @@ theorem exists_cuspMap_of_mem {p : H.Carrier} (h : ∃ i, p ∈ cuspW T i) :
   obtain ⟨i, q, hq, rfl⟩ := h
   exact ⟨i, q, hq, rfl⟩
 
-theorem deepHeight_le_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
+theorem deepHeight_le_zero_iff {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
     deepHeight T b p ≤ 0 ↔
       ∀ (i : Fin T.count) (q : CuspHalfSpace), 0 < q.2.val 0 → T.cuspMap i q = p →
         q.2.val 0 ≤ b := by
@@ -48,7 +48,7 @@ theorem deepHeight_le_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
       rw [deepHeight_of_forall_not_mem T b hw']
       linarith
 
-theorem deepHeight_eq_zero_iff_CPA2 {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
+theorem deepHeight_eq_zero_iff {b : ℝ} (hb : 1 ≤ b) (p : H.Carrier) :
     deepHeight T b p = 0 ↔
       ∃ (i : Fin T.count) (q : CuspHalfSpace), q.2.val 0 = b ∧ T.cuspMap i q = p := by
   classical
@@ -95,9 +95,9 @@ theorem mfderiv_height_ne_zero (c : ℝ) (q : CuspHalfSpace) :
 theorem deepHeight_regular (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ}
     (hb : 2 ≤ b) (p : H.Carrier) (hp : deepHeight T b p = 0) :
     mfderiv (𝓡 3) 𝓘(ℝ, ℝ) (deepHeight T b) p ≠ 0 := by
-  obtain ⟨i, q, hqb, rfl⟩ := (deepHeight_eq_zero_iff_CPA2 T (by linarith) p).mp hp
+  obtain ⟨i, q, hqb, rfl⟩ := (deepHeight_eq_zero_iff T (by linarith) p).mp hp
   have hq0 : 0 < q.2.val 0 := by rw [hqb]; linarith
-  let d := cuspChart_CPA2 T i
+  let d := cuspChartOfTruncation T i
   have hqs : q ∈ d.source := by rw [cuspChart_source]; exact hq0
   have hf : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ (deepHeight T b) :=
     contMDiff_deepHeight T hclosed b

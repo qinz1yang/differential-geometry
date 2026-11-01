@@ -34,21 +34,21 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
 abbrev stagesAtZ : ClosedStageGeometry (S.goodCut B hT hεr) (S.zsp02SmoothExit74 hεr) :=
   S.closedStagesAt B hT hεr A (S.zsp02SmoothExit74 hεr)
 
-def edgeExitAtZ : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A) :=
+def edgeExitAtZ : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A) :=
   S.edgeExitAt2 B hT hNb hcw hεr A (S.zsp02SmoothExit74 hεr)
     (S.edgeCutFactsAt3 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw Htail)
 
 def finalExitAtZ
     (hsat : (S.stagesAtZ B hT hεr A).cut.M₃ = (S.stagesAtZ B hT hεr A).cut.circleRegion) :
-    FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A) :=
+    CircleCutExitWithCharts (S.stagesAtZ B hT hεr A) :=
   S.fdc03RemainderAt B hT hεr A (S.zsp02SmoothExit74 hεr)
     (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
-    (S.circleCutFactsAt2_OCL B hT hεr A (S.zsp02SmoothExit74 hεr) Htail hsat)
+    (S.circleCutFactsOfSaturation B hT hεr A (S.zsp02SmoothExit74 hεr) Htail hsat)
 
 theorem closed_rows_gate4
     (X : SlimExit74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
     (hsat : (S.stagesAtZ B hT hεr A).cut.M₃ = (S.stagesAtZ B hT hεr A).cut.circleRegion)
-    (faces : EDP05HorizontalExitU74 (S.stagesAtZ B hT hεr A)
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr) X)
       (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
       (S.finalExitAtZ B hT hNb hcw hεr A Htail hsat))
@@ -62,8 +62,8 @@ theorem closed_rows_gate4
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, L⟩ := S.closed_rows_at_OCL B hT hεr A (S.zsp02SmoothExit74 hεr) _ _ _ faces
-    (EDP06CircleAgreementU74.ofCornerData faces rims hdesc hrank)
+  obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits B hT hεr A (S.zsp02SmoothExit74 hεr) _ _ _ faces
+    (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
   exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩
 
 end At

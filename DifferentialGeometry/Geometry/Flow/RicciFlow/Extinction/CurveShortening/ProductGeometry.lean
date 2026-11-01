@@ -569,7 +569,7 @@ private lemma scaleEuclidean_ricci_flat (lambda : ℝ) (hlambda : 0 < lambda) :
   simp
 
 omit [SigmaCompactSpace M] in
-theorem coverProduct_iterCov_rm04_apply [I.Boundaryless] (g : SmoothRiemannianMetric I M)
+theorem coverProduct_iterCov_riemannCurvature_apply [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (p : M × ℝ)
     (v : Fin (4 + m) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) :
     iterCov (coverProductMetric g lambda hlambda) 4
@@ -591,13 +591,13 @@ theorem coverProduct_iterCov_ricci_apply [I.Boundaryless] (g : SmoothRiemannianM
     (scaleEuclidean_ricci_flat lambda hlambda) m p v
 
 omit [SigmaCompactSpace M] in
-theorem coverProduct_iterCov_rm04_mixed [I.Boundaryless] (g : SmoothRiemannianMetric I M)
+theorem coverProduct_iterCov_riemannCurvature_eq_zero_of_fst_eq_zero [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (p : M × ℝ)
     (v : Fin (4 + m) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) p)
     (i : Fin (4 + m)) (hi : (v i).1 = 0) :
     iterCov (coverProductMetric g lambda hlambda) 4
       (metricRm04 (coverProductMetric g lambda hlambda)) m p v = 0 := by
-  rw [coverProduct_iterCov_rm04_apply]
+  rw [coverProduct_iterCov_riemannCurvature_apply]
   exact (iterCov g 4 (metricRm04 g) m p.1).map_coord_zero i hi
 
 omit [SigmaCompactSpace M] in
@@ -624,7 +624,7 @@ theorem coverProduct_iterCov_normSq [I.Boundaryless] (g : SmoothRiemannianMetric
   refine ⟨?_, ?_⟩
   · exact CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
       (M := M) (N := ℝ) g (scaleEuclidean lambda hlambda) p (4 + m) _ _
-      (fun slots => coverProduct_iterCov_rm04_apply g lambda hlambda m p slots)
+      (fun slots => coverProduct_iterCov_riemannCurvature_apply g lambda hlambda m p slots)
   · exact CheegerGromovCompactness.normSq0S_prod_of_forall_fst (I := I) (J := 𝓘(ℝ, ℝ))
       (M := M) (N := ℝ) g (scaleEuclidean lambda hlambda) p (2 + m) _ _
       (fun slots => coverProduct_iterCov_ricci_apply g lambda hlambda m p slots)
@@ -633,7 +633,7 @@ section QuotientCurvature
 variable (A : QuotientProductAtlas I M)
 
 omit [SigmaCompactSpace M] in
-theorem quotientProduct_iterCov_rm04_apply [I.Boundaryless] (g : SmoothRiemannianMetric I M)
+theorem quotientProduct_iterCov_riemannCurvature_apply [I.Boundaryless] (g : SmoothRiemannianMetric I M)
     (lambda : ℝ) (hlambda : 0 < lambda) (m : ℕ) (p : M × ℝ)
     (v : Fin (4 + m) → TangentSpace (I.prod 𝓘(ℝ, ℝ)) p) :
     letI := A.charts
@@ -665,7 +665,7 @@ theorem quotientProduct_iterCov_rm04_apply [I.Boundaryless] (g : SmoothRiemannia
         (hf := isLocalDiffeomorph_productCoverProjection A) y w)
     m p v
   rw [quotientProductMetric_localPull] at hmain
-  rw [coverProduct_iterCov_rm04_apply (I := I) g lambda hlambda m p] at hmain
+  rw [coverProduct_iterCov_riemannCurvature_apply (I := I) g lambda hlambda m p] at hmain
   exact hmain.symm
 
 omit [SigmaCompactSpace M] in

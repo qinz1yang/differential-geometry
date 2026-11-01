@@ -37,7 +37,7 @@ def loopCircleRegionData : CircleRegion (NoCuts.carrier standardThreeSphereLift.
   cornerChart_source := fun k => loopBaseCorner_source (finTwoEquiv k)
   cornerChart_disjoint := by
     intro k k' h
-    exact baseCorners_pairwise (finTwoEquiv.injective.ne h)
+    exact loopBaseCorner_pairwise_disjoint (finTwoEquiv.injective.ne h)
   cornerFirst := fun _ => 0
   cornerSecond := fun _ => 1
   corner_ne := fun _ => by decide

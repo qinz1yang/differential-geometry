@@ -202,7 +202,7 @@ private theorem finite_outward_band
       (fun i j => i ≠ j) (fun i j hij => by
         rw [hzeroBand, hzeroBand]
         simpa only [f, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using hdisjoint hij)
-  obtain ⟨r, hr, hrR, hrall⟩ := common_positive_radius hR
+  obtain ⟨r, hr, hrR, hrall⟩ := exists_pos_lt_all_of_finite hR
     (fun i => min (w i) (min (-a i) (b i)))
     (fun i => lt_min (hw i) (lt_min (neg_pos.mpr (hab i).1) (hab i).2))
   have hrw (i : ι) : r < w i := (hrall i).trans_le (min_le_left _ _)
@@ -307,7 +307,7 @@ private theorem prepare_model_collars
   let B : Set H.Carrier := range D.inclusion ∪ ⋃ j, A j
   have hcore := DifferentialGeometry.RicciFlow.LongTime.actual_truncation_core_frontier H D
   have hB : IsCompact B := hcore.1.union (isCompact_iUnion hA)
-  obtain ⟨R, hR, _, hRall⟩ := common_positive_radius zero_lt_one
+  obtain ⟨R, hR, _, hRall⟩ := exists_pos_lt_all_of_finite zero_lt_one
     (fun j => (d j).radius) (fun j => (d j).radius_pos)
   have hsource (j : Fin D.count) : univ ×ˢ Icc (-R) R ⊆ (d j).toPartialDiffeomorph.source := by
     rw [(d j).toPartialDiffeomorph_source]
@@ -524,7 +524,7 @@ theorem exists_eventual_signed_collar_transport (tmin : ℝ) :
   choose d₀ B s hs hsr hzero hB hcore hneigh hsep hside using
     fun i : Fin C.count => prepare_model_collars (C.model i) (ext.truncation i)
   let d (p : Port C ext) := d₀ p.1 p.2
-  obtain ⟨r, hr, _, hrs⟩ := common_positive_radius zero_lt_one
+  obtain ⟨r, hr, _, hrs⟩ := exists_pos_lt_all_of_finite zero_lt_one
     (fun i => s i / 2) (fun i => half_pos (hs i))
   have h2rs (i : Fin C.count) : 2 * r < s i := by linarith [hrs i]
   have hrd (p : Port C ext) : 2 * r < (d p).radius := (h2rs p.1).trans (hsr p.1 p.2)

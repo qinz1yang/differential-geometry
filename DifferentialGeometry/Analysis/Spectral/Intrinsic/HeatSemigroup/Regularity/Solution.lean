@@ -2899,7 +2899,7 @@ theorem maximalRegularitySolutionField_parabolicInterior_jetSpectralMassSymm
         hforce_ae ht
     exact hstep1.trans hstep2
 
-theorem deTurckForcing_smoothForcingDriverSymm
+theorem exists_contDiff_forcingCoeff_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -2955,7 +2955,7 @@ theorem deTurckForcing_smoothForcingDriverSymm
       (hforce.fun_comp (fun w => w.coeff i))
   exact hforce_coeff.trans (hψ_ae i)
 
-theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
+theorem exists_contDiff_timeModeCoeff_eq
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ) (C₁ C₂ : ℝ≥0)
     (ha_super : 4 * Module.finrank ℝ E + 10 ≤ a)
     (hMix : ∀ (u u' : TensorHs (I := I) (M := M) g₀ 0 2 ((a : ℝ) + 2)),
@@ -2991,7 +2991,7 @@ theorem deTurckForcing_fixedPoint_coeff_smooth_and_massSymm
           =ᵐ[MeasureTheory.volume.restrict (Set.Icc (0 : ℝ) d₂)] c i) := by
   classical
   obtain ⟨d₀, hd₀_pos, hd₀_le, f, hf_smooth, hf_mass, hf_ae⟩ :=
-    deTurckForcing_smoothForcingDriverSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
+    exists_contDiff_forcingCoeff_eq (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M)
       g₀ g_bg a ha_super hT hT1 hTT₀ gforce hforce hgforce
   refine ⟨d₀, hd₀_pos, hd₀_le, f, hf_smooth, hf_mass, fun i => ?_⟩
   have hsub : Set.Icc (0 : ℝ) d₀ ⊆ Set.Icc (0 : ℝ) T :=
@@ -3079,7 +3079,7 @@ theorem deTurckForcing_smoothTimeCoordinateFieldSymm
       (∀ t ∈ Set.Icc (0 : ℝ) d₂, ∀ i, (F t).coeff i = f i t) := by
   classical
   obtain ⟨d₂, hd₂_pos, hd₂_le, f, hf_smooth, hf_mass, hf_ae⟩ :=
-    deTurckForcing_smoothForcingDriverSymm (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
+    exists_contDiff_forcingCoeff_eq (C₁ := C₁) (C₂ := C₂) (hMix := hMix) (I := I) (M := M) g₀ g_bg a ha_super hT hT1
       hTT₀ gforce hforce hgforce
   have : Countable (TensorEigenIdx (I := I) (M := M) g₀ 0 2) :=
     countable_tensorEigenIdx (tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2)

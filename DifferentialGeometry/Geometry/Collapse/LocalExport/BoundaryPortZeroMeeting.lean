@@ -58,7 +58,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem zero_meeting_clauses_ZERO_BAUGP
+theorem zero_centres_unique_and_shell_of_meeting_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (p : X) {ℓ : ℝ} (hℓ : 0 < ℓ)
     (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) :
@@ -91,7 +91,7 @@ theorem zero_meeting_clauses_ZERO_BAUGP
   refine ⟨h1, h2, by linarith only [h1, hr], by linarith only [h2, hr], ?_⟩
   exact P.zero_local_comparison k hk x (by linarith only [h2, hr])
 
-theorem sgp01_zero_clauses_BAUGP
+theorem zero_centres_unique_and_shell_of_large_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
@@ -114,7 +114,7 @@ theorem sgp01_zero_clauses_BAUGP
       ∃ O : Set X, IsOpen O ∧ ball i (95 / 100 * (1000000 * Δ) * ρ i) ⊆ O ∧
         ContMDiffOn 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (P.zero.zero k hk).radial O := by
   obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
-  obtain ⟨huniq, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i hℓ hsmall
+  obtain ⟨huniq, hcl⟩ := zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i hℓ hsmall
   refine ⟨huniq, fun k hk hmeet => ?_⟩
   obtain ⟨hball, hO⟩ := hcl k hk hmeet
   have hi : i ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i) := mem_ball_self (mul_pos hℓ (hρ i))
@@ -131,7 +131,7 @@ theorem zero_meeting_shell_inputs
       dist k x ≤ 10 * (P.zero.zero k hk).radius ∧ Λz ≤ (P.zero.zero k hk).radius / ρ x := by
   intro x hx
   obtain ⟨-, -, h3, h4, h5⟩ :=
-    (zero_meeting_clauses_ZERO_BAUGP P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
+    (zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT p hℓ hsmall).2 k hk hmeet |>.1 x hx
   exact ⟨h3, h4, by linarith only [hΛz, h5]⟩
 
 theorem zero_meeting_zero_inputs
@@ -222,7 +222,7 @@ theorem zero_meeting_comparison
     ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord q| ≤ 8 * (100000 * Δ) →
       q ∈ ball i (91 / 100 * (10 ^ 6 * Δ) * ρ i) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
-  obtain ⟨huniq, hzero⟩ := sgp01_zero_clauses_BAUGP P hΛ hΔ hLΛ he hT i
+  obtain ⟨huniq, hzero⟩ := zero_centres_unique_and_shell_of_large_ball P hΛ hΔ hLΛ he hT i
   refine ⟨slim_list_mem_self P.toLocalPacketsOnB hΔ0 hσs hσs1 hi,
     slim_list_ncard_le P.toLocalPacketsOnB hΔ0 hΛ hLΛ i,
     fun j hj => (slim_list_bounds P.toLocalPacketsOnB hΔ0 hΛ hLΛ hj).2, huniq,

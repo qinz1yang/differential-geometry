@@ -26,7 +26,7 @@ open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
 open DifferentialGeometry.Analysis.Spectral.MetricRealization
 open DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients
 
-lemma two_mul_sq_add_sq_le_four_sum_sq
+lemma two_mul_sq_add_sq_le_four_mul_sum_sq
     (x y : ℝ) (hx : 0 ≤ x) (hy : 0 ≤ y) :
     2 * (x ^ 2 + y ^ 2) ≤ (2 * (x + y)) ^ 2 := by
   nlinarith only [sq_nonneg x, sq_nonneg y, mul_nonneg hx hy]
@@ -95,8 +95,8 @@ private theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgr
         deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g =
       -lieCorrectionZeroKappa (I := I) (M := M) g g gB -
         lieCorrectionZeroPbLow (I := I) (M := M) g T g gB := by
-  rw [lie_kappa_eq (I := I) (M := M) g gT gB,
-    lie_kappa_eq (I := I) (M := M) g gT g,
+  rw [deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa (I := I) (M := M) g gT gB,
+    deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa (I := I) (M := M) g gT g,
     kappa_bg (I := I) (M := M) g gT gB T htie]
   module
 
@@ -121,7 +121,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgro
           (-lieCorrectionZeroKappa (I := I) (M := M) g g gB -
             lieCorrectionZeroPbLow (I := I) (M := M) g T g gB)) := by
   simp only [deTurckLieFirstOrderBackgroundRaisedConnectionDifference]
-  rw [← cometricRaiseSlot0Field_sub, ← dom_sub,
+  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub,
     deTurckLieFirstOrderBackgroundLoweredConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T htie]
 
 private noncomputable def deTurckLieFirstOrderBackgroundCoefficientDifference
@@ -161,7 +161,7 @@ private theorem deTurckLieFirstOrderBackgroundRaisedConnectionDifference_differe
           (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) := by
   rw [deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie,
     deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gU gB U hUtie]
-  rw [← cometricRaiseSlot0Field_sub, ← dom_sub]
+  rw [← cometricRaiseSlot0Field_sub, ← domDomCongrSection_sub]
   congr 2
   rw [pbLow_sub (I := I) (M := M) g T U g gB]
   module
@@ -303,20 +303,20 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
           (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0 (F - PbT)) by
       simpa only [LT, F, PbT] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gT gB T hTtie]
-    rw [raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 (F - PbT)]
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (F - PbT)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (F - PbT) =
           covariantJetNormSq (I := I) (M := M) g 2 (F + -PbT) := by
         rw [sub_eq_add_neg]
       _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 F +
           covariantJetNormSq (I := I) (M := M) g 2 (-PbT)) :=
-        jet_add1 (I := I) (M := M) g 2 F (-PbT)
+        covariantJetNormSq_add_le (I := I) (M := M) g 2 F (-PbT)
       _ = 2 * (F0 ^ 2 + covariantJetNormSq (I := I) (M := M) g 2 PbT) := by
-        rw [jet_neg1 (I := I) (M := M) g 2 PbT, hF0sq]
+        rw [covariantJetNormSq_neg (I := I) (M := M) g 2 PbT, hF0sq]
       _ ≤ 2 * (F0 ^ 2 + D ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add le_rfl hPbT) (by norm_num)
       _ ≤ L ^ 2 := by
-        simpa only [L] using two_mul_sq_add_sq_le_four_sum_sq F0 D hF0 hD
+        simpa only [L] using two_mul_sq_add_sq_le_four_mul_sum_sq F0 D hF0 hD
   have hPbD : covariantJetNormSq (I := I) (M := M) g 2
       (lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB) ≤
       (D * N) ^ 2 := by
@@ -330,8 +330,8 @@ private theorem exists_deTurckLieFirstOrderBackgroundRaisedConnectionDifference_
             (-lieCorrectionZeroPbLow (I := I) (M := M) g (T - U) g gB)) by
       simpa only [LT, LU] using
         deTurckLieFirstOrderBackgroundRaisedConnectionDifference_difference (I := I) (M := M) g gT gU gB T U hTtie hUtie]
-    rw [raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0,
-      jet_neg1 (I := I) (M := M) g 2]
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0,
+      covariantJetNormSq_neg (I := I) (M := M) g 2]
     exact hPbD
   simpa only [LT, LU, N] using And.intro hLT hLD
 
@@ -491,11 +491,11 @@ theorem exists_deTurckLieFirstOrderBackgroundCoefficient_difference_pairing_seco
     covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 V1 +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 V1 V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 V1 V2
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq Z1 Z2 hZ1 hZ2
+      two_mul_sq_add_sq_le_four_mul_sum_sq Z1 Z2 hZ1 hZ2
     _ = (B * N) ^ 2 := by
       simp only [Z1, Z2, B]
       ring
@@ -686,7 +686,7 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
           (deTurckLieTraceCoeff (I := I) (M := M) g gm σ) ≤
         (Bt R) ^ 2 := by
     intro σ
-    rw [lieTrace_eq (I := I) (M := M) g gm σ]
+    rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gm σ]
     exact htrace g hEq hjet1 hjet2 gm P htie hδ_le hδ_nonneg hbound σ R hR hP
   have hSharp : covariantJetNormSq (I := I) (M := M) g 2 Sharp ≤
       (Bs R) ^ 2 := by
@@ -708,21 +708,21 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
           (domDomCongrSection (I := I) g lieFirstOrderRhoSlot0
             (CovFix - Pb)) by
       exact deTurckLieFirstOrderBackgroundRaisedConnectionDifference_backgroundDifference (I := I) (M := M) g gm gBase P htie]
-    rw [raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
+    rw [covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 (CovFix - Pb)]
     calc
       covariantJetNormSq (I := I) (M := M) g 2 (CovFix - Pb) =
           covariantJetNormSq (I := I) (M := M) g 2 (CovFix + -Pb) := by
         rw [sub_eq_add_neg]
       _ ≤ 2 * (covariantJetNormSq (I := I) (M := M) g 2 CovFix +
           covariantJetNormSq (I := I) (M := M) g 2 (-Pb)) :=
-        jet_add1 (I := I) (M := M) g 2 CovFix (-Pb)
+        covariantJetNormSq_add_le (I := I) (M := M) g 2 CovFix (-Pb)
       _ = 2 * (covariantJetNormSq (I := I) (M := M) g 2 CovFix +
           covariantJetNormSq (I := I) (M := M) g 2 Pb) := by
-        rw [jet_neg1 (I := I) (M := M) g 2 Pb]
+        rw [covariantJetNormSq_neg (I := I) (M := M) g 2 Pb]
       _ ≤ 2 * (Fc ^ 2 + (Bp R) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hCovFix hPb) (by norm_num)
       _ ≤ (L R) ^ 2 :=
-        two_mul_sq_add_sq_le_four_sum_sq Fc (Bp R) hFc (hBp R hR)
+        two_mul_sq_add_sq_le_four_mul_sum_sq Fc (Bp R) hFc (hBp R hR)
   have hPsi : covariantJetNormSq (I := I) (M := M) g 2 Psi ≤
       (Ppsi R) ^ 2 := by
     change covariantJetNormSq (I := I) (M := M) g 2
@@ -764,12 +764,12 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_covariantJet
     covariantJetNormSq (I := I) (M := M) g 2 (V0 + V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 (V0 + V1) +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 (V0 + V1) V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 (V0 + V1) V2
     _ ≤ 2 * (2 * (covariantJetNormSq (I := I) (M := M) g 2 V0 +
           covariantJetNormSq (I := I) (M := M) g 2 V1) +
         covariantJetNormSq (I := I) (M := M) g 2 V2) := by
       exact mul_le_mul_of_nonneg_left
-        (add_le_add (jet_add1 (I := I) (M := M) g 2 V0 V1) le_rfl)
+        (add_le_add (covariantJetNormSq_add_le (I := I) (M := M) g 2 V0 V1) le_rfl)
         (by norm_num)
     _ ≤ 2 * (2 * ((Qfix R) ^ 2 + (Qpsi R) ^ 2) +
         (Qpsi R) ^ 2) := by
@@ -1105,8 +1105,8 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
           (deTurckLieTraceCoeff (I := I) (M := M) g gU σ) ≤
         Tb ^ 2 := by
     intro σ
-    rw [lieTrace_eq (I := I) (M := M) g gU σ,
-      reindex_h2_eq (I := I) (M := M)]
+    rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
+      covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
@@ -1120,10 +1120,10 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2
             (pureTrace (I := I) (M := M) g gT 2 -
               pureTrace (I := I) (M := M) g gU 2) σ := by
-      rw [lieTrace_eq (I := I) (M := M) g gT σ,
-        lieTrace_eq (I := I) (M := M) g gU σ,
+      rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
+        deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
         reindexCoefficientInputSlots_sub (I := I) (M := M)]
-    rw [heq, reindex_h2_eq (I := I) (M := M)]
+    rw [heq, covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
     simpa only [N] using
       htracePair T U gT gU hTtie hUtie hTHst hUHst
   have hPsiRaw := hpsi gT gU T U hT hU hTtie hUtie
@@ -1209,12 +1209,12 @@ private theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_diff
     covariantJetNormSq (I := I) (M := M) g 2 (V0 + V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 (V0 + V1) +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 (V0 + V1) V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 (V0 + V1) V2
     _ ≤ 2 * (2 * (covariantJetNormSq (I := I) (M := M) g 2 V0 +
           covariantJetNormSq (I := I) (M := M) g 2 V1) +
         covariantJetNormSq (I := I) (M := M) g 2 V2) := by
       exact mul_le_mul_of_nonneg_left
-        (add_le_add (jet_add1 (I := I) (M := M) g 2 V0 V1) le_rfl)
+        (add_le_add (covariantJetNormSq_add_le (I := I) (M := M) g 2 V0 V1) le_rfl)
         (by norm_num)
     _ ≤ 2 * (2 * (Z0 ^ 2 + Z1 ^ 2) + Z1 ^ 2) := by
       exact mul_le_mul_of_nonneg_left
@@ -1323,11 +1323,11 @@ theorem exists_deTurckLieFirstOrderCoefficient_backgroundDifference_pairing_seco
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
           covariantJetNormSq (I := I) (M := M) g 2 Y) :=
-      jet_add1 (I := I) (M := M) g 2 X Y
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
     _ ≤ 2 * (S ^ 2 + (C * N) ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (S + C * N)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq S (C * N) hS (mul_nonneg hC hN)
+      two_mul_sq_add_sq_le_four_mul_sum_sq S (C * N) hS (mul_nonneg hC hN)
     _ ≤ (B0 * D3 + B1 * N + B1 * A * N) ^ 2 :=
       pow_le_pow_left₀
         (mul_nonneg (by norm_num) (add_nonneg hS (mul_nonneg hC hN)))

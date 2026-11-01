@@ -176,7 +176,7 @@ theorem slim_tests
       10 ^ 6 * Δ * ρ j < dist x y ∧
       (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
       dist x y ≤ (10 * (10 ^ 6 * Δ) + 3 * β 1) * ρ j ∧
-      |slimRaw_KA3 P.toLocalChartFamily j y - slimRaw_KA3 P.toLocalChartFamily j x -
+      |slimRawFirstCoord P.toLocalChartFamily j y - slimRawFirstCoord P.toLocalChartFamily j x -
         10 * (10 ^ 6 * Δ)| < 2 * β 1 ∧
       x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧
       400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧
@@ -314,7 +314,7 @@ theorem items12_circle
         10 ^ 6 * Δ * ρ j < dist x y ∧
         (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y ∧
         dist x y ≤ (10 * (10 ^ 6 * Δ) + 3 * β 1) * ρ j ∧
-        |slimRaw_KA3 P.toLocalChartFamily j y - slimRaw_KA3 P.toLocalChartFamily j x -
+        |slimRawFirstCoord P.toLocalChartFamily j y - slimRawFirstCoord P.toLocalChartFamily j x -
           10 * (10 ^ 6 * Δ)| < 2 * β 1 ∧
         x ∈ ball i (200 * ρ i) ∧ 201 * ρ i < 400 * ρ i ∧
         400 * ρ i < (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ∧

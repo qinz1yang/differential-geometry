@@ -942,7 +942,7 @@ theorem exists_scaled_distance_support_of_ricci_bound
       Manifold.riemannianEDist I O x ≠ (⊤ : ENNReal) := by
     simpa only [riemannianEDistOf] using hfinite
   obtain ⟨q, hq, hRicLower, hnq⟩ :=
-    exists_calabi_coeff
+    exists_calabi_coefficient_of_ricci_quadratic_bound
       (I := I) (S.base.metric t) hΛ (hricQuad t ht)
   have hr : r = (Manifold.riemannianEDist I O x).toReal := by
     simp only [r, riemannianEDistOf]

@@ -162,10 +162,10 @@ theorem coefficientSectional_eq_zero_of_periodic_of_nonneg (hE : Module.finrank 
     exact mul_nonneg (hK _) (Real.sqrt_nonneg _)
   have hsq := sub_eq_zero_on_square_of_periodic_divergence (p := fun z => P (L z))
     (q := fun z => Q (L z)) hA hB hp hq hp1 hq1 hnn
-  have hPp₁ := fderiv_comp_add_period P (surfaceConnectionP_add_period hper₁ v₁ v₂)
-  have hPp₂ := fderiv_comp_add_period P (surfaceConnectionP_add_period hper₂ v₁ v₂)
-  have hQp₁ := fderiv_comp_add_period Q (surfaceConnectionQ_add_period hper₁ v₁ v₂)
-  have hQp₂ := fderiv_comp_add_period Q (surfaceConnectionQ_add_period hper₂ v₁ v₂)
+  have hPp₁ := fderiv_eq_of_add_period P (surfaceConnectionP_add_period hper₁ v₁ v₂)
+  have hPp₂ := fderiv_eq_of_add_period P (surfaceConnectionP_add_period hper₂ v₁ v₂)
+  have hQp₁ := fderiv_eq_of_add_period Q (surfaceConnectionQ_add_period hper₁ v₁ v₂)
+  have hQp₂ := fderiv_eq_of_add_period Q (surfaceConnectionQ_add_period hper₂ v₁ v₂)
   have hL1 : ∀ s t, L (s + 1, t) = L (s, t) + v₁ := fun s t => by
     simp only [L, add_smul, one_smul]
     abel

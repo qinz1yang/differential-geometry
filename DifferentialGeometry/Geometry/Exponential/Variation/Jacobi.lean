@@ -87,7 +87,7 @@ theorem intrinsic_jacobi
       simpa only [F] using
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from x + s • w) t₀)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t₀ hsliceC2 hgeo
   have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     (I := I) g F hFsmooth t₀ houterL_field
@@ -343,7 +343,7 @@ private lemma clamped_slice_covDeriv_velocity_zero
   have hgeo : HasGeodesicEquationAt (I := I) g
       (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (ψ v • a)) : M)) t₀ :=
     HasGeodesicEquationAt.congr_of_eventuallyEq_at hEv2.eq_of_nhds hEv2 hgeo_unclamped
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g _ t₀ hγC2 hgeo
+  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g _ t₀ hγC2 hgeo
 
 omit [T2Space M] [SigmaCompactSpace M] [NeZero (Module.finrank ℝ E)] [CompleteSpace E] in
 private lemma clamped_slice_covDeriv_velocity_zero_at_zero

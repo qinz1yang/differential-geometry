@@ -8,13 +8,13 @@ open Set Metric Manifold DifferentialGeometry DifferentialGeometry.Topology Diff
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem handleOrbit_chart (y : ModelSpace) :
+theorem loopHandleChart_eq_modelSphere (y : ModelSpace) :
     loopHandleChart y = modelSphere.{0} 1 (zoneChartMap (1 / 16) 0 y) := by
   rw [loopHandleChart, modelHandleChart_apply]
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
   rw [hb, zoneSphere]
 
-theorem handleOrbit_model_bound {y : ModelSpace}
+theorem norm_zoneChartMap_sq_le_two {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) : ‖(zoneChartMap (1 / 16) 0 y).1‖ ^ 2 ≤ 2 := by
   rw [loopHandleChart_source] at hy
   have hm := zoneChartMap_mem_modelSlab (by norm_num : 0 < (1 / 16 : ℝ))
@@ -49,7 +49,7 @@ private theorem handleOrbit_coord_nonzero {y : ModelSpace}
     y.1 ≠ 0 := by
   intro he
   apply hd
-  rw [handleOrbit_chart, sphereFirst_modelSphere 1 (handleOrbit_model_bound hy),
+  rw [loopHandleChart_eq_modelSphere, sphereFirst_modelSphere 1 (norm_zoneChartMap_sq_le_two hy),
     zoneChartMap_apply]
   simp only [he, smul_zero, modelFirst, map_zero]
 
@@ -66,21 +66,21 @@ theorem loopHandleRotation_first {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) (θ : Circle) :
     sphereFirst (loopHandleChart (loopHandleRotation y θ)) =
       handleOrbitAmplitude y • (θ : ℂ) := by
-  rw [handleOrbit_chart, sphereFirst_modelSphere 1
-    (handleOrbit_model_bound (loopHandleRotation_source hy θ)), zoneChartMap_apply]
+  rw [loopHandleChart_eq_modelSphere, sphereFirst_modelSphere 1
+    (norm_zoneChartMap_sq_le_two (loopHandleRotation_source hy θ)), zoneChartMap_apply]
   simp only [loopHandleRotation_norm]
   change modelFirst (zoneRatio (1 / 16) ‖y.1‖ (zoneHeight ‖y.1‖ y.2) •
     (‖y.1‖ • planeOfCircle θ)) = _
-  rw [modelFirst, map_smul, map_smul, arcPlaneComplex, smul_smul, smul_smul]
+  rw [modelFirst, map_smul, map_smul, modelPlaneComplex_planeOfCircle, smul_smul, smul_smul]
   rfl
 
 theorem loopHandleRotation_second {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) (θ : Circle) :
     sphereSecond (loopHandleChart (loopHandleRotation y θ)) =
       sphereSecond (loopHandleChart y) := by
-  rw [handleOrbit_chart, handleOrbit_chart,
-    sphereSecond_modelSphere 1 (handleOrbit_model_bound (loopHandleRotation_source hy θ)),
-    sphereSecond_modelSphere 1 (handleOrbit_model_bound hy)]
+  rw [loopHandleChart_eq_modelSphere, loopHandleChart_eq_modelSphere,
+    sphereSecond_modelSphere 1 (norm_zoneChartMap_sq_le_two (loopHandleRotation_source hy θ)),
+    sphereSecond_modelSphere 1 (norm_zoneChartMap_sq_le_two hy)]
   have hn : ‖(zoneChartMap (1 / 16) 0 (loopHandleRotation y θ)).1‖ =
       ‖(zoneChartMap (1 / 16) 0 y).1‖ := by
     rw [norm_zoneChartMap_fst (by norm_num) (by norm_num) _

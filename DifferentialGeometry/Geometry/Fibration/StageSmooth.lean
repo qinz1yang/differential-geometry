@@ -11,7 +11,7 @@ open DifferentialGeometry.Analysis
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem adjustmentMap_contDiffAt_GAF6 (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
+theorem adjustmentMap_contDiffAt_of_contDiffAt_projection (Q : Submodule ℝ H) [Q.HasOrthogonalProjection]
     {P : H → H} {ψ : H → ℝ} {y : H} (hP : ContDiffAt ℝ ∞ P (Q.starProjection y))
     (hψ : ContDiffAt ℝ ∞ ψ y) : ContDiffAt ℝ ∞ (adjustmentMap Q P ψ) y := by
   have hQ : ContDiffAt ℝ ∞ (fun x => Q.starProjection x) y :=
@@ -58,7 +58,7 @@ theorem stage_step_contDiffAt_point (Q : Submodule ℝ H) [Q.HasOrthogonalProjec
     ContDiffAt ℝ ∞ (adjustmentMap Q Pst ψ) (f p) := by
   by_cases hp : f p ∈ tsupport ψ
   · have hxS := hloc hp
-    exact adjustmentMap_contDiffAt_GAF6 Q
+    exact adjustmentMap_contDiffAt_of_contDiffAt_projection Q
       (hPsm _ hxS _ (stage_step_mem_ball Q S sel ρ hsg hE F f hρp hxS hratio hprior))
       (hψsm hp)
   · exact adjustmentMap_contDiffAt_of_notMem Q Pst hp

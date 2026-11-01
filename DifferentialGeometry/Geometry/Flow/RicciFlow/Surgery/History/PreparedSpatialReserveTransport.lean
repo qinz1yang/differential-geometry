@@ -175,7 +175,7 @@ theorem pushTracePoint_heq {first last : Fin (K.eventCount + 1)} {hle : first â‰
     HEq (A.pushTracePoint B (A.stageIndex j) hf' hl') (B.point j hf hl) := by
   unfold pushTracePoint
   exact (castPoint_heq _ _).trans
-    (DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
+    (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq B (A.sourceStage_stageIndex j) _ _ hf hl)
 
 private def pushTrace {first last : Fin (K.eventCount + 1)} (hle : first â‰¤ last)
     {p : (K.stage last).Carrier} (B : BackwardPointTrace K first last hle p) :

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.QcanThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

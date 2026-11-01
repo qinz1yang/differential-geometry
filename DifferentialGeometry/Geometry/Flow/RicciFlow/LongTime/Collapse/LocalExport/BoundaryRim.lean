@@ -43,7 +43,7 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem boundary_rows_of_actual_decomposition74_V32_RM1
+theorem boundary_rows_of_decomposition_of_rim_estimate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -72,7 +72,7 @@ theorem boundary_rows_of_actual_decomposition74_V32_RM1
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-theorem boundary_graphPresentation_V32_A4_RM1
+theorem exists_rimProductDecompositionCertificate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -99,7 +99,7 @@ theorem boundary_graphPresentation_V32_A4_RM1
       (le_trans hγ (by norm_num : (1 : ℝ) / 2 ≤ 3 / 4)) hLΛ)
 
 include C in
-theorem boundary_strongCertificate_V32_A4_RM1
+theorem exists_boundaryDecomposition_with_rimProductCertificate
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))

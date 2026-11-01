@@ -29,14 +29,14 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem fdc04_row_at_OCL_FD4 (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
+theorem stage_row_facts (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2) (hK : 5 ≤ K)
     (A : SmoothStageBases74 S) (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
-    type_of% (S.chain.fdc04_row_FD4 A hεr R.two_le_Δ
+    type_of% (S.chain.zero_slim_edge_pieces A hεr R.two_le_Δ
       (R.edpE_numerics hT hNb hcw).2.2.1 (R.edpE_numerics hT hNb hcw).2.2.2.1
       (R.edpE_numerics hT hNb hcw).2.2.2.2.1 (R.edpE_numerics hT hNb hcw).2.2.2.2.2.1
-      R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le R.qe_le_thousandth (R.b_mul_le hT)
+      R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le R.qe_le_thousandth (R.b_mul_le hT)
       (R.edpE_numerics hT hNb hcw).2.2.2.2.2.2.1
       (R.edpE_numerics hT hNb hcw).2.2.2.2.2.2.2.1
       (R.edpE_numerics hT hNb hcw).2.2.2.2.2.2.2.2
@@ -48,10 +48,10 @@ theorem fdc04_row_at_OCL_FD4 (S : ClosedChainEZRowsSource K R M δ εr Λz) (B :
       (S.closedStagesAt B hT hεr A (S.zsp02SmoothExit74 hεr)).cut :=
   let hE := R.edpE_numerics hT hNb hcw
   let hSlim := S.chain.slimDomains_spec hεr
-  ⟨S.chain.fdc04_row_FD4 A hεr R.two_le_Δ
+  ⟨S.chain.zero_slim_edge_pieces A hεr R.two_le_Δ
       hE.2.2.1 hE.2.2.2.1
       hE.2.2.2.2.1 hE.2.2.2.2.2.1
-      R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le R.qe_le_thousandth (R.b_mul_le hT)
+      R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le R.qe_le_thousandth (R.b_mul_le hT)
       hE.2.2.2.2.2.2.1
       hE.2.2.2.2.2.2.2.1
       hE.2.2.2.2.2.2.2.2
@@ -59,7 +59,7 @@ theorem fdc04_row_at_OCL_FD4 (S : ClosedChainEZRowsSource K R M δ εr Λz) (B :
       hSlim.1 hSlim.2.1
       hSlim.2.2.1 (S.goodCut_D₃_reg B hT hεr)
       (S.goodCut_D₃_bdry B hT hεr) hK (S.goodCut_hcpt B hT hεr Htail),
-    S.cover_at_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)
+    S.cut_cover_facts B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.goodCut_edgeSet_eq B hT hεr hNb hcw)⟩
 
 end ClosedChainEZRowsSource

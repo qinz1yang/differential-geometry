@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.BairePairedPacket
+import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
 import DifferentialGeometry.Geometry.Comparison.CommonTangentDimension
 import DifferentialGeometry.Geometry.Comparison.ScaledPairedChart
 

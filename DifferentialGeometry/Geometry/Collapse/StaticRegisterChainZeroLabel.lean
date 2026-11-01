@@ -32,7 +32,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem zero_label_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem exists_unmatched_zero_boundary_face_of_edge_disk (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (e : Rw.edge.EdgeEnd) (k : S.ZeroIdx74)

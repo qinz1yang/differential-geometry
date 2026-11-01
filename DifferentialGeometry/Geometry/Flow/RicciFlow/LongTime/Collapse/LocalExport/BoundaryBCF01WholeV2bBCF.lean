@@ -41,7 +41,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_bcf01_of_A4_BCF
+theorem exists_boundary_compact_slim_choice_with_cusp_front
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ))
@@ -54,19 +54,19 @@ theorem exists_bcf01_of_A4_BCF
     ∃ (Bs : Bases C.toChain) (_ : BoundaryWholeFiberSpecV2b C.toChain Bs)
       (_ : BoundaryZeroDomains C.toChain Bs)
       (Kc : CompactSlimChoice Bs),
-      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc ∧
-        frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) ∧
-        Disjoint (frontier C.toChain.M₁_BIFc \ Kc.piece)
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc)) ∧
+      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) ∧
+        Disjoint (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece)
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)) ∧
       (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
         ∃ y ∈ Kc.K₃ ∩ Bs.slimBaseDomain, C.toChain.cuspFront i = Bs.fibre 2 y ∧
           C.toChain.cuspFront i ⊆ Kc.piece ∧
-          C.toChain.cuspFront i ⊆ relInterior C.toChain.M₁_BIFc Kc.piece ∧
+          C.toChain.cuspFront i ⊆ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece ∧
           Disjoint (C.toChain.cuspFront i) Kc.M₂) ∧
       Kc.M₂ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
   obtain ⟨Bs, WF⟩ := C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hb
-    C.validity.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1
+    C.validity.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1
   obtain ⟨Z⟩ := C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ
   obtain ⟨Kc, h⟩ := C.exists_boundaryCompactSlimChoice_clauses WF Z hεr hrd hrd4 hrdc
     hprem hθ

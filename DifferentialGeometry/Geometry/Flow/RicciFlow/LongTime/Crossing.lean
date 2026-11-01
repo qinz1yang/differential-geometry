@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthDriverR4P6DP4D
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionNoShortcut
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 
 set_option autoImplicit false
 

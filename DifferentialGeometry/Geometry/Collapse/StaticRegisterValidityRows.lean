@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterBranchOuts
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowOuts
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 
 set_option autoImplicit false
@@ -24,10 +24,10 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-def ClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
+def ClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceV2 K R M δ εr Λz) : Prop :=
+    (F : WitnessedClosedFamilyInstance K R M δ εr Λz) : Prop :=
   Tcp01GramOut F.family.toLocalChartPackets ∧
   Tcp02Out F.family.toLocalChartPackets R.later.circle.E ∧
   Tcp03ZeroOut F.family.toLocalChartPacketsZ R.later.circle.θ₂ ∧
@@ -45,8 +45,8 @@ def ClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
   Sgp04Out F.family.toLocalChartPacketsRVZ (R.stage.e 2) ∧
   Sgp06Out F.family (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
 
-def ClosedScaleBudget {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    (R : ClosedRegisterV2 D T) : Prop :=
+def ClosedScaleBudget {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (R : ClosedCollapseRegister D T) : Prop :=
   R.later.excl.Δ * R.later.scale.Λ * 2000000 ≤ 1 / 100 ∧
   R.later.scale.Λ < 1 / (1000000 * R.later.excl.Δ) ∧
   100 * R.later.excl.Δ * R.later.scale.Λ ≤ 1 / 1000000 ∧
@@ -58,26 +58,26 @@ def ClosedScaleBudget {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
 structure PartialClosedThresholdValidityRows (K : ℕ) (A : ℝ → ℝ)
     (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
-    (D : ClosedEarlyData) (T : ClosedThresholdsV2 D) : Prop
+    (D : ClosedEarlyData) (T : ClosedCollapseThresholds D) : Prop
     extends PartialClosedThresholdValidity K A Wseq gseq D T where
   C_ge : ∀ j, gafGraphConst j ≤ D.C j
-  scale_budget : ∀ R : ClosedRegisterV2 D T, ClosedScaleBudget R
-  rows : ∀ (R : ClosedRegisterV2 D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
+  scale_budget : ∀ R : ClosedCollapseRegister D T, ClosedScaleBudget R
+  rows : ∀ (R : ClosedCollapseRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
     20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
-    (F : ClosedFamilyInstanceV2 K R M δ εr Λz), ClosedRowOuts F
+    (F : WitnessedClosedFamilyInstance K R M δ εr Λz), ClosedRowOuts F
 
 namespace PartialClosedThresholdValidityRows
 
 variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
-  {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
+  {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
 
 theorem exists_family_rows_on_tail
     (hv : PartialClosedThresholdValidityRows K A Wseq gseq D T)
-    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedRegisterV2 D T) :
+    (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedCollapseRegister D T) :
     ∃ N : ℕ, R.later.tail ≤ N ∧ ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧
       εr < R.later.err.co.ε₀ ∧ ∀ m, N ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
-        ∃ F : ClosedFamilyInstanceV2 K R M δ εr Λz, ClosedRowOuts F := by
+        ∃ F : WitnessedClosedFamilyInstance K R M δ εr Λz, ClosedRowOuts F := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, hcap, -, -, hT, δ, -, -, ht⟩ := h R
   have hT₀ := hT.trans ((le_max_right _ _).trans R.later.T₀_ge)
@@ -86,9 +86,9 @@ theorem exists_family_rows_on_tail
   exact ⟨M, F, hv.rows R δ _ _ hcap hT₀ m M F⟩
 
 theorem graph_derivative_le_C
-    (hv : PartialClosedThresholdValidityRows K A Wseq gseq D T) {R : ClosedRegisterV2 D T}
+    (hv : PartialClosedThresholdValidityRows K A Wseq gseq D T) {R : ClosedCollapseRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
-    {δ εr Λz : ℝ} (F : ClosedFamilyInstanceV2 K R M δ εr Λz) (hF : ClosedRowOuts F) (i : M.X)
+    {δ εr Λz : ℝ} (F : WitnessedClosedFamilyInstance K R M δ εr Λz) (hF : ClosedRowOuts F) (i : M.X)
     (hi : i ∈ F.family.circle.centres) :
     ∃ Φ : ℝ² → BlockSpace (fun _ : CGPTag F.family.toLocalChartFamily F.family.zero => ℝ²),
       ContDiff ℝ ∞ Φ ∧ ∀ a, ‖fderiv ℝ Φ a‖ ≤ D.C 0 ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ D.C 0 := by
@@ -128,7 +128,7 @@ theorem ClosedStage.stage_range {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst
   exact ⟨hΓ, hΓ1, st.Sig_pos j, hS.2.2.1, hS.2.2.2.trans_le hCG, st.e_pos j, he.1, he.2.1,
     he.2.2.1⟩
 
-theorem ClosedStage.tcp06_range_VAL3 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+theorem ClosedStage.stage_zero_range {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
     (st : ClosedStage D) :
     0 < st.Γ 0 ∧ st.Γ 0 < 1 ∧ 0 < st.Sig 0 ∧ st.Sig 0 < st.Γ 0 / 200 ∧
       st.Sig 0 < st.Γ 0 ^ 3 / (100 * tcpGraphConst) ∧ 0 < st.e 0 ∧ st.e 0 < 1 / 100 ∧
@@ -144,7 +144,7 @@ theorem ClosedStage.range {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, h9⟩ := st.stage_range hC 1
   exact ⟨⟨h1, h2⟩, h3, lt_min h4 h5, h6, lt_min h7 (lt_min h8 h9)⟩
 
-theorem ClosedStage.sgp06_range_VAL3 {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
+theorem ClosedStage.stage_two_range {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
     (st : ClosedStage D) :
     0 < st.Γ 2 ∧ st.Γ 2 < 1 ∧ 0 < st.Sig 2 ∧ st.Sig 2 < st.Γ 2 / 200 ∧
       st.Sig 2 < st.Γ 2 ^ 3 / (100 * sgpGraphBound) ∧ 0 < st.e 2 ∧ st.e 2 < 1 / 100 ∧
@@ -152,8 +152,8 @@ theorem ClosedStage.sgp06_range_VAL3 {D : ClosedEarlyData} (hC : ∀ j, gafGraph
   obtain ⟨h1, h2, h3, h4, h5, h6, h7, h8, -⟩ := st.stage_range hC 2
   exact ⟨h1, h2, h3, h4, h5, h6, h7, h8⟩
 
-theorem ClosedRegisterV2.tcp_scale_budget {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    (hC : ∀ j, gafGraphConst j ≤ D.C j) (R : ClosedRegisterV2 D T) :
+theorem ClosedCollapseRegister.scale_budget {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (hC : ∀ j, gafGraphConst j ≤ D.C j) (R : ClosedCollapseRegister D T) :
     1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ < R.stage.e 0 := by
   have hreg := R.later.regScale_e
   have hC0 := D.C_pos 0
@@ -167,8 +167,8 @@ theorem ClosedRegisterV2.tcp_scale_budget {D : ClosedEarlyData} {T : ClosedThres
     _ = R.later.excl.Δ * R.later.scale.Λ * (1000 * D.C 0) := by ring
     _ < R.stage.e 0 := hreg
 
-theorem ClosedLaterV2.twelve_hundred_le_Δ {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    {st : ClosedStage D} (la : ClosedLaterV2 D T st) : 1200 ≤ la.excl.Δ := by
+theorem ClosedRegisterChoices.twelve_hundred_le_Δ {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    {st : ClosedStage D} (la : ClosedRegisterChoices D T st) : 1200 ≤ la.excl.Δ := by
   have h := la.Δ_gt
   have h1 : (10 : ℝ) ^ 6 < la.excl.Δ := (le_max_left _ _).trans_lt h
   linarith

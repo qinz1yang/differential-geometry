@@ -539,7 +539,7 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompactSpace M] [T2Space 
 private theorem harmonicMapFlowUnitLift
     (q : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor q 0 1) (x : M) :
-    Tensor0SSpace.toRS0
+    Tensor0SSpace.toTensorRSSpace
         (unitEvalSection (I := I) (M := M) q 1 S x) =
       S.toSection x := by
   apply tensorRSSpace_ext (I := I) (M := M) 0 1 x
@@ -667,18 +667,18 @@ private theorem harmonicMapFlowMassPt
   let β : Tensor0SSpace 1 I x :=
     unitEvalSection (I := I) (M := M) q 1 V x
   have hU : U.toFun x = TensorRSSpace.toModel
-      (Tensor0SSpace.toRS0 α) := by
+      (Tensor0SSpace.toTensorRSSpace α) := by
     rw [SmoothCcTensor.toFun_apply,
       harmonicMapFlowUnitLift (I := I) (M := M) q U x]
   have hV : V.toFun x = TensorRSSpace.toModel
-      (Tensor0SSpace.toRS0 β) := by
+      (Tensor0SSpace.toTensorRSSpace β) := by
     rw [SmoothCcTensor.toFun_apply,
       harmonicMapFlowUnitLift (I := I) (M := M) q V x]
   unfold harmonicMapFlowUnknown
   change q.inner x
       (inverseMetricSharpFib (I := I) q x α)
       (inverseMetricSharpFib (I := I) q x β) = _
-  rw [hU, hV, inner_toRS0]
+  rw [hU, hV, tensorInnerPointwise_toRS0_eq_covariantTensorInnerPointwise]
   exact harmonicMapFlowCovInner (I := I) (M := M) q x α β
 
 omit [BoundarylessManifold I M] [ConnectedSpace M] in

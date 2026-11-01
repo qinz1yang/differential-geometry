@@ -367,7 +367,7 @@ theorem trace24_h2_lip_uniform
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [dEndo]
-    rw [endoSlotZero_sub_h2,
+    rw [endoSlotZeroCcTensor_sub,
       ← inverseMetricDifferenceSlotCoefficient_eq_endoSlotZero (I := I) (M := M) g gT,
       ← inverseMetricDifferenceSlotCoefficient_eq_endoSlotZero (I := I) (M := M) g gU]
   have hinvJet : (∑ j ∈ Finset.range 3,
@@ -396,7 +396,7 @@ theorem trace24_h2_lip_uniform
       ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₂, dEndo]
-    exact (endoSlotZero_sub_h2 (I := I) (M := M) g 3 _ _).symm
+    exact (endoSlotZeroCcTensor_sub (I := I) (M := M) g 3 _ _).symm
   have htrace₄ :
       pureTrace (I := I) (M := M) g gT 4 -
           pureTrace (I := I) (M := M) g gU 4 =
@@ -407,7 +407,7 @@ theorem trace24_h2_lip_uniform
       ← Analysis.Spectral.ccOperatorFieldComp_sub_right]
     congr 1
     dsimp only [D₄, dEndo]
-    exact (endoSlotZero_sub_h2 (I := I) (M := M) g 5 _ _).symm
+    exact (endoSlotZeroCcTensor_sub (I := I) (M := M) g 5 _ _).symm
   have hout₂ : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 4 2 j
         (pureTrace (I := I) (M := M) g gT 2 -
@@ -530,8 +530,8 @@ private theorem pairSplit (g gT gU : SmoothRiemannianMetric I M) :
           (pureTrace (I := I) (M := M) g gU 2)
           (pureTrace (I := I) (M := M) g gT 4 -
             pureTrace (I := I) (M := M) g gU 4) := by
-  rw [IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gT,
-    IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gU,
+  rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
+    IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU,
     operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
   abel
 
@@ -814,7 +814,7 @@ theorem pair_trace_sobolev_two_uniform_bound
     rw [hB₄sq]
     dsimp only [A₄, vol]
     exact hraw₄
-  rw [IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gT]
+  rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT]
   dsimp only [B]
   exact happ g hEq hjet1 hjet2 _ _ B₂ B₄ hB₂ hB₄ hT₂ hT₄
 

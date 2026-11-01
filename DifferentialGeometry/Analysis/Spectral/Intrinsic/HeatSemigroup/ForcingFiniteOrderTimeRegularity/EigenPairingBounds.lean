@@ -212,7 +212,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder_local {N : WithTop 
       rw [huniq]
       rfl
   | n + 1, s, p₀, T, hT, v, hv => by
-    have hCurry := contMDiffWithinAt_curriedSection_prod_ofOrder (I := I) (M := M) T hT
+    have hCurry := contMDiffWithinAt_tensor0SCurry_prod (I := I) (M := M) T hT
     have hApplied : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
         (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel n ℝ E)) N
         (fun p : M × ℝ =>

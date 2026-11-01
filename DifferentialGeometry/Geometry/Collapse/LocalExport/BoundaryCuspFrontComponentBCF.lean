@@ -92,7 +92,7 @@ variable {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : �
 theorem isClosed_slimPieceOf (Z : BoundaryZeroDomains C Bs)
     {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hK : IsCompact Kset) (hKB : Kset ⊆ Bs.base 2) : IsClosed (Bs.slimPieceOf Kset) := by
-  have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.M₁_BIFc := by
+  have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.zeroDomainCuspCoreInteriorComplement := by
     ext q
     constructor
     · intro hq
@@ -186,7 +186,7 @@ theorem cuspFront_split {Bs : Bases C.toChain}
       have : x ∈ C.toChain.cuspFront i ∩ Bs.source 2 := ⟨hx, hxS.1⟩
       rw [hi] at this
       exact this
-  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
+  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := fun x hx =>
     hF4c ▸ mem_iUnion.mpr ⟨Sum.inr i, hx⟩
   obtain ⟨-, hG3, -⟩ := slimCut_faces Z hK
   refine ⟨(⋃ t : {t : S.ZeroIdx ⊕ Fin S.packet.cusp.count // t ≠ Sum.inr i},

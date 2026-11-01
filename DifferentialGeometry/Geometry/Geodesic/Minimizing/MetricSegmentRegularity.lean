@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Distance.EndpointRate
+import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquality

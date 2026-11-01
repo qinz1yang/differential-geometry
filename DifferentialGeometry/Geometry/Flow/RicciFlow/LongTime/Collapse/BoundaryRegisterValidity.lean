@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPackets
 
 set_option autoImplicit false
 

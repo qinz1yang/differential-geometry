@@ -230,7 +230,7 @@ theorem CuspEmbedding.hessian_height_pushforward (e : CuspEmbedding W g K δ X) 
     rfl
   rw [h0, zero_sub]
 
-theorem cuspHess_koszul {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem inner_leviCivitaConnection_eq_koszul_of_commuting {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
     (G : SmoothRiemannianMetric I M) {X Y Z : (x : M) → TangentSpace I x} {x : M}
@@ -324,7 +324,7 @@ theorem CuspEmbedding.inner_leviCivita_pushforward (e : CuspEmbedding W g K δ X
     exact e.mvfderiv_comp_invFunOn hp
       ((e.contMDiffAt_pullback_inner hK hp ((V.contMDiff p).of_le (by simp))
         ((V'.contMDiff p).of_le (by simp))).mdifferentiableAt one_ne_zero) (V'' p)
-  have hk := cuspHess_koszul g (hPd Va) (hPd Vb) (hPd Vc) (hbr Va Vb hab) (hbr Vb Vc hbc)
+  have hk := inner_leviCivitaConnection_eq_koszul_of_commuting g (hPd Va) (hPd Vb) (hPd Vc) (hbr Va Vb hab) (hbr Vb Vc hbc)
     (hbr Vc Va hca)
   rw [hdir Vb Vc Va, hdir Vc Va Vb, hdir Va Vb Vc, hPp Va, hPp Vc] at hk
   exact hk
@@ -458,7 +458,7 @@ theorem cusp_leviCivita_height (Hc : HyperbolicCusp) (p : CuspHalfSpace)
   have hd : ∀ c : Ec, MDifferentiableAt halfCollarModel (halfCollarModel.prod 𝓘(ℝ, Ec))
       (fun q => (⟨q, V c q⟩ : TotalSpace Ec (TangentSpace halfCollarModel))) p := fun c =>
     (V c).contMDiff.mdifferentiableAt (by simp)
-  have hk := cuspHess_koszul Hc.metric (hd a) (hd b) (hd ez) (hbr a b) (hbr b ez) (hbr ez a)
+  have hk := inner_leviCivitaConnection_eq_koszul_of_commuting Hc.metric (hd a) (hd b) (hd ez) (hbr a b) (hbr b ez) (hbr ez a)
   rw [hVp a, hVp b, hVp ez] at hk
   have hprod := (cusp_extend_eq_prod p).and hV
   have hL : Hc.metric.inner p (leviCivitaConnectionOfMetric Hc.metric (fun q => V b q) p a) ez =
@@ -567,8 +567,8 @@ theorem cusp_leviCivita_symm (Hc : HyperbolicCusp) (p : CuspHalfSpace)
     (V c).contMDiff.mdifferentiableAt (by simp)
   rw [← sub_eq_zero]
   refine cuspHess_eq_zero_of_inner Hc fun w => ?_
-  have k1 := cuspHess_koszul Hc.metric (hd x) (hd y) (hd w) (hbr x y) (hbr y w) (hbr w x)
-  have k2 := cuspHess_koszul Hc.metric (hd y) (hd x) (hd w) (hbr y x) (hbr x w) (hbr w y)
+  have k1 := inner_leviCivitaConnection_eq_koszul_of_commuting Hc.metric (hd x) (hd y) (hd w) (hbr x y) (hbr y w) (hbr w x)
+  have k2 := inner_leviCivitaConnection_eq_koszul_of_commuting Hc.metric (hd y) (hd x) (hd w) (hbr y x) (hbr x w) (hbr w y)
   rw [hVp x, hVp y, hVp w] at k1 k2
   have s1 : (fun q => Hc.metric.inner q (V x q) (V w q)) =
       fun q => Hc.metric.inner q (V w q) (V x q) := funext fun q => Hc.metric.symm q _ _
@@ -670,7 +670,7 @@ theorem CuspEmbedding.abs_hessian_height_add_le (e : CuspEmbedding W g K δ X) (
     exact h
   have hKH : ∀ c : Ec, Hp (Γ a b) c = (1 / 2 : ℝ) * (dH a b c + dH b c a - dH c a b) :=
     fun c => by
-    have h := cuspHess_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
+    have h := inner_leviCivitaConnection_eq_koszul_of_commuting e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
     rw [hVp a, hVp b, hVp c] at h
     exact h
   have hG1 : ∀ x y z : Ec, nT x y z = dG x y z - dH x y z -

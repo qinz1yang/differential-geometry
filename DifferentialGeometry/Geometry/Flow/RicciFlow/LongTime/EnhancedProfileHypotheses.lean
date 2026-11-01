@@ -100,7 +100,7 @@ def hasAllOrderCanonicalCollarWitnesses (Hp : DifferentialGeometry.RicciFlow.Lon
 def hasExplicitConeToleranceBound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   Hp.epsilon ≤ coneTolerance
 
-theorem canonical_windows_of_P1_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem hasCanonicalWindow_of_linkedCanonicalWindow (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (n : ℕ) (i : Fin (F.tower.history n).eventCount)
     (b : ((F.tower.history n).toHistory.event i).RetainedBoundaryIndex) :
     ((Hp.records n i).static b).hasCanonicalWindow :=
@@ -172,7 +172,7 @@ theorem late_window_datum (Hp : DifferentialGeometry.RicciFlow.LongTime.Analytic
     exact hinv.le
   omega
 
-theorem eventSlab_derivative_of_P2_O2 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem eventSlab_scalarDerivativeBound_of_uniformScalarTimeDerivative (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (n : ℕ) (j : Fin (F.tower.history n).eventCount)
     (q : ℝ) (hq : (Hp.parameters.neckRadius ((F.tower.history n).time j.succ) ^ 2)⁻¹ ≤ q)
     (y : ((F.tower.history n).stage j.castSucc).Carrier) (t : ℝ)

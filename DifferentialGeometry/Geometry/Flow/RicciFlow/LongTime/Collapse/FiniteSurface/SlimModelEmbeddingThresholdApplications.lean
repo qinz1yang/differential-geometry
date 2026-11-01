@@ -22,11 +22,11 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-attribute [local instance] nezero_finrank_euclidean_three_modelApp_F7LFR20b
+attribute [local instance] nezero_finrank_euclidean_three_slimModelEmbedding
 
 universe u w
 
-theorem exists_slimPacket_with_model_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
+theorem exists_slimChart_with_productModel {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ : 0 < σ)
     (hσ1 : σ ≤ 1 / 100) (K : ℕ) (hK : 5 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ) :
     ∃ β₀ : ℝ, 0 < β₀ ∧ ∀ β : ℝ, 0 < β → β < β₀ →
@@ -43,8 +43,8 @@ theorem exists_slimPacket_with_model_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (h
         ∀ (Y : Type w) [MetricSpace Y] (y₀ : Y)
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
-        ∃ P : SlimPacket g hEnorm Δ σ α, Nonempty (SlimProductModel P.toSlimChart K) := by
-  obtain ⟨β₁, hβ₁, hpk⟩ := exists_slimPacket_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
+        ∃ P : SlimZeroLevelChart g hEnorm Δ σ α, Nonempty (SlimProductModel P.toSlimChart K) := by
+  obtain ⟨β₁, hβ₁, hpk⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
   obtain ⟨β₂, hβ₂, hmod⟩ := slimChart_model_embedding_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
   refine ⟨min β₁ β₂, lt_min hβ₁ hβ₂, ?_⟩
   intro β hβ hβ₀ M _ _ _ _ _ _ _ _ _ _ g hEnorm o p hvol hcurv hsec Y _ y₀ α hD

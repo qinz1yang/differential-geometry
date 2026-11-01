@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem dist_toLp_same_snd_KA2 {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
+theorem dist_toLp_eq_dist_of_same_snd {α β : Type*} [PseudoMetricSpace α] [PseudoMetricSpace β]
     (u v : α) (y : β) :
     dist (WithLp.toLp 2 (u, y)) (WithLp.toLp 2 (v, y)) = dist u v := by
   rw [WithLp.prod_dist_eq_add (by norm_num)]
@@ -55,7 +55,7 @@ local instance instMetricCG_C14KA2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem circleAdapted_gram_lower_KA2
+theorem exists_unit_tangent_circle_coord_mvfderiv_close
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
     (hx : x ∈ ball j (200 * ρ j)) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
@@ -104,7 +104,7 @@ theorem circleAdapted_gram_lower_KA2
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs,
       abs_of_pos (by norm_num), mul_one]
   have hy1 : dist ystar (sp.toFun x) = t :=
-    (dist_toLp_same_snd_KA2 ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
+    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
     have := dist_triangle ystar (sp.toFun x) (sp.toFun j)
@@ -235,7 +235,7 @@ theorem gram
   refine ⟨fun w hw => ?_, fun ξ hξ => ?_⟩
   · have h := circleAdapted_gram_upper P hγ hj hx w
     rwa [hw, Real.sqrt_one, mul_one] at h
-  · obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2 P hβ hj hx ξ hξ
+  · obtain ⟨w, hw, hlt⟩ := exists_unit_tangent_circle_coord_mvfderiv_close P hβ hj hx ξ hξ
     refine ⟨w, hw, hlt, ?_⟩
     set u := mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily j hj) x w with hu
     have h1 : inner ℝ u ξ = inner ℝ (u - ξ) ξ + inner ℝ ξ ξ := by

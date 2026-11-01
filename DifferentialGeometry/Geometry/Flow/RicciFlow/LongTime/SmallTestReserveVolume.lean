@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 private theorem PreparedSpatialStepRetention.exists_spatialWitness_at_own_threshold
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -234,7 +234,7 @@ theorem exists_test_volume_or_reserve_in_same_observation_of_retained_class_qual
     F hTower j W hshift hoffset U hU T τ hclock
   let y := overlapCastPoint hstage x
   have hpoint : HEq x y := (overlapCastPoint_heq hstage x).symm
-  have hscalar := overlap_scalar_eq hstage hmetric hpoint
+  have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
   by_cases hlow : metricScalarAt gT x ≤ (S.state j).prepared.Qall
   · have hlowNative : metricScalarAt
         (W.oldNative.toHistory.stageMetric (W.oldNative.toHistory.activeStage τ) τ) y ≤

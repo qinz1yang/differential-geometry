@@ -96,7 +96,7 @@ theorem quotientMap_eq_reconstruction_symm :
   apply (quotientHomeomorph P).injective
   exact ((quotientHomeomorph P).apply_symm_apply x).symm
 
-def assembly : Smooth (boundary P) := by
+def smoothGluing : Smooth (boundary P) := by
   let Q := quotientManifold P
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) (boundary P).Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ (boundary P).Assembled := Q.smooth
@@ -135,7 +135,7 @@ def geometricDecomposition (G : DifferentialGeometry.Geometry.GeometricStructure
   carrier := carrier P
   components := components P
   boundary := boundary P
-  assembly := assembly P
+  smoothGluing := smoothGluing P
   reconstruction := reconstruction P
   incompressible := fun i => i.elim0
   leftPiece := fun i => i.elim0

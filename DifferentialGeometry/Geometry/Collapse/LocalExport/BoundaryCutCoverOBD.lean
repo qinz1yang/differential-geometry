@@ -43,14 +43,14 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
 
 theorem regionM1_eq (zc : BoundaryZeroCuspExit74b C.toChain dec) :
-    regionM1 zc.zero zc.cusp = C.toChain.M₁_BIFc := by
+    regionM1 zc.zero zc.cusp = C.toChain.zeroDomainCuspCoreInteriorComplement := by
   obtain ⟨σ, hσ⟩ := zc.zero_link
   have h1 : (⋃ i, range (zc.zero.piece i).map) = ⋃ k, C.toChain.actualZeroDomain k := by
     rw [← σ.surjective.iUnion_comp (fun k => C.toChain.actualZeroDomain k)]
     exact iUnion_congr fun i => (hσ i).1
   have h2 : (⋃ b, range (zc.cusp.piece b).map) = C.toChain.cuspCores :=
     iUnion_congr fun b => (zc.cusp_link b).1
-  unfold regionM1 BoundaryGaf02Chain.M₁_BIFc
+  unfold regionM1 BoundaryGaf02Chain.zeroDomainCuspCoreInteriorComplement
   rw [h1, h2]
 
 include C in
@@ -77,7 +77,7 @@ theorem cutCover (P : BoundaryStageGeometry74b zc) {rd : ℝ} (hrd : 0 < rd)
     · have hp1 : p ∈ regionM1 zc.zero zc.cusp := h1
       by_cases h2 : p ∈ P.cut.slimSet
       · exact Or.inl (Or.inr h2)
-      · exact Or.inr ⟨hp1, fun hr => h2 (relInt_subset_JN74 hr)⟩
+      · exact Or.inr ⟨hp1, fun hr => h2 (relInt_subset_right hr)⟩
   · rw [hS, hM1]
     rintro x ⟨hxX, -, hxD⟩
     have hq : x ∈ dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.bases.slimBaseDomain :=

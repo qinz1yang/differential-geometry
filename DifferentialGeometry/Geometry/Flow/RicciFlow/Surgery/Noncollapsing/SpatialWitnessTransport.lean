@@ -20,7 +20,7 @@ private theorem overlapCastPoint_heq {P Q : OrientedThreeStage.{u}}
   cases h
   exact HEq.rfl
 
-theorem overlap_scalar_eq {P Q : OrientedThreeStage.{u}}
+theorem metricScalarAt_eq_of_heq {P Q : OrientedThreeStage.{u}}
     (h : P = Q) {g : P.Metric} {g' : Q.Metric} (hg : HEq g g')
     {x : P.Carrier} {y : Q.Carrier} (hx : HEq x y) :
     metricScalarAt g x = metricScalarAt g' y := by

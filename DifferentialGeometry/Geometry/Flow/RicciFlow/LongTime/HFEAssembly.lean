@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BridgeTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CentreTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAbs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTraceBall_S138
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

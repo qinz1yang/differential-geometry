@@ -98,7 +98,7 @@ lemma exists_radialFrame
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (radialCurve (I := I) g p x 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
+    DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g (radialCurve (I := I) g p x)
       (N := 2) (by norm_num) hγ hb basis hON0
   refine ⟨F, ?_, hFdiff, hFpar, hFON⟩
@@ -850,7 +850,7 @@ theorem radialCurvTermFlat_normSq_le_card
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-theorem radialSlotProd_basis_le
+theorem prod_sqrt_gInner_vec4_le
     {Idx : Type*} [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {q : M}
     (basis : Module.Basis Idx Real (TangentSpace I q))
@@ -889,7 +889,7 @@ private theorem radialSlotBound_basis_le
         ((DifferentialGeometry.Geometry.Curvature.vec4 (I := I)
           J V V (basis i)) a))) ≤
       R * Jb * Vb ^ 2 := by
-  have hprod := radialSlotProd_basis_le (I := I) g basis hON J V i
+  have hprod := prod_sqrt_gInner_vec4_le (I := I) g basis hON J V i
   have hVsq :
       (Real.sqrt (g.inner q V V)) ^ 2 ≤ Vb ^ 2 := by
     have habs :
@@ -1296,7 +1296,7 @@ theorem exists_ode_Ico_of_fiber
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem exists_ode_Ico_of_rm04_velocity
+theorem exists_radius_secondCovDerivAlong_inner_le_of_velocity_le
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
@@ -1346,7 +1346,7 @@ theorem exists_ode_Ico_of_rm04_velocity
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem exists_ode_Ico_of_rm04_launch
+theorem exists_radius_secondCovDerivAlong_inner_le_of_launchSpeed_le
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
@@ -1385,7 +1385,7 @@ theorem exists_ode_Ico_of_rm04_launch
         ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
           (radialJacobiField (I := I) g p x w t)
           (radialJacobiField (I := I) g p x w t) := by
-  obtain ⟨r₀, hr₀, hODE⟩ := exists_ode_Ico_of_rm04_velocity (I := I) (Idx := Idx) g p
+  obtain ⟨r₀, hr₀, hODE⟩ := exists_radius_secondCovDerivAlong_inner_le_of_velocity_le (I := I) (Idx := Idx) g p
   refine ⟨min r₀ (expMapC2Radius (I := I) g p),
     lt_min hr₀ (DifferentialGeometry.Geometry.Riemannian.expMapC2Radius_pos
       (I := I) g p), ?_⟩
@@ -1434,7 +1434,7 @@ theorem exists_ode_Ico_of_rm04
           (radialJacobiField (I := I) g p x w t) := by
   classical
   obtain ⟨r, hr, hODE⟩ :=
-    exists_ode_Ico_of_rm04_launch (I := I) (Idx := Fin (Module.finrank ℝ E)) g p
+    exists_radius_secondCovDerivAlong_inner_le_of_launchSpeed_le (I := I) (Idx := Fin (Module.finrank ℝ E)) g p
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K Vb b hK hVb hb hlaunch hRm h0
   exact hODE x w hx hw hK hVb hb hlaunch
@@ -1445,7 +1445,7 @@ theorem exists_ode_Ico_of_rm04
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem exists_ode_Ico_of_rm04_norm
+theorem exists_radius_secondCovDerivAlong_inner_le_of_curvatureNorm_le
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       ∀ {K R Vb b : Real}, 0 ≤ K → 0 ≤ Vb → b ≤ 1 →
@@ -1490,7 +1490,7 @@ theorem exists_ode_Ico_of_rm04_norm
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem exists_ode_rm04_d2
+theorem exists_radius_secondCovDerivAlong_inner_le_of_secondCovDeriv_eq_zero
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       ∀ {K R Vb b : Real}, 0 ≤ K → 0 ≤ Vb → b ≤ 1 →
@@ -1516,7 +1516,7 @@ theorem exists_ode_rm04_d2
         ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
           (radialJacobiField (I := I) g p x w t)
           (radialJacobiField (I := I) g p x w t) := by
-  obtain ⟨r, hr, hODE⟩ := exists_ode_Ico_of_rm04_norm (I := I) g p
+  obtain ⟨r, hr, hODE⟩ := exists_radius_secondCovDerivAlong_inner_le_of_curvatureNorm_le (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K R Vb b hK hVb hb hlaunch hKbound hRm hD2
   refine hODE x w hx hw hK hVb hb hlaunch hKbound hRm ?_
@@ -1538,7 +1538,7 @@ theorem exists_ode_rm04_d2
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-theorem exists_ode_rm04_jacobian0
+theorem exists_radius_secondCovDerivAlong_inner_le_of_isJacobiAt
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       ∀ {K R Vb b : Real}, 0 ≤ K → 0 ≤ Vb → b ≤ 1 →
@@ -1563,7 +1563,7 @@ theorem exists_ode_rm04_jacobian0
         ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
           (radialJacobiField (I := I) g p x w t)
           (radialJacobiField (I := I) g p x w t) := by
-  obtain ⟨r, hr, hODE⟩ := exists_ode_rm04_d2 (I := I) g p
+  obtain ⟨r, hr, hODE⟩ := exists_radius_secondCovDerivAlong_inner_le_of_secondCovDeriv_eq_zero (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K R Vb b hK hVb hb hlaunch hKbound hRm hJacobian0
   exact hODE x w hx hw hK hVb hb hlaunch hKbound hRm
@@ -1594,7 +1594,7 @@ theorem exists_ode_rm04
         ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
           (radialJacobiField (I := I) g p x w t)
           (radialJacobiField (I := I) g p x w t) := by
-  obtain ⟨r₀, hr₀, hODE⟩ := exists_ode_rm04_jacobian0 (I := I) g p
+  obtain ⟨r₀, hr₀, hODE⟩ := exists_radius_secondCovDerivAlong_inner_le_of_isJacobiAt (I := I) g p
   obtain ⟨r₁, hr₁, hJacobian0⟩ :=
     exists_radialJacobi_zero_radius (I := I) g p
   refine ⟨min r₀ r₁, lt_min hr₀ hr₁, ?_⟩
@@ -1660,7 +1660,7 @@ theorem exists_radial_jacobi_regularity_and_second_derivative_bound
     hODE x w hx₁ hw₁ hK hVb hb hlaunch hKbound hRm⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_rm04_basis
+theorem exists_radius_radialJacobi_basis_bounds
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -1704,7 +1704,7 @@ theorem exists_rm04_basis
   exact ⟨fun k => (hbound k).1, fun k => (hbound k).2.1, fun k => (hbound k).2.2⟩
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_rm04_pack
+theorem exists_radius_radialJacobi_basis_bounds_and_initial_deriv_eq
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧
@@ -1743,7 +1743,7 @@ theorem exists_rm04_pack
         (covDerivAlong (I := I) g
           (fun v : ℝ => (expMap (I := I) g p (show TangentSpace I p from (v • x)) : M))
           (radialJacobiField (I := I) g p x w) 0 : E) = w) := by
-  obtain ⟨r₀, hr₀, hdata⟩ := exists_rm04_basis (I := I) g p
+  obtain ⟨r₀, hr₀, hdata⟩ := exists_radius_radialJacobi_basis_bounds (I := I) g p
   obtain ⟨r₁, hr₁, hderiv⟩ := exists_radialJacobi_deriv_radius (I := I) g p
   refine ⟨min r₀ r₁, lt_min hr₀ hr₁, ?_, ?_⟩
   · intro x hx a K R Vb b hK hVb hb hsmall hlaunch hKbound hRm
@@ -1776,7 +1776,7 @@ theorem ioo_of_region
   exact hRmU _ (hcurve t ht)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_ode_rm04_on
+theorem exists_radius_secondCovDerivAlong_inner_le_on_region_of_curvatureNorm_le
     (g : SmoothRiemannianMetric I M) (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x w : E, ‖x‖ < r → ‖w‖ < r →
       ∀ {K R Vb b : Real} {U : Set M}, 0 ≤ K → 0 ≤ Vb → b ≤ 1 →
@@ -1834,7 +1834,7 @@ theorem exists_ode_expBall
         ≤ K ^ 2 * g.inner (radialCurve (I := I) g p x t)
           (radialJacobiField (I := I) g p x w t)
           (radialJacobiField (I := I) g p x w t) := by
-  obtain ⟨r, hr, hODE⟩ := exists_ode_rm04_jacobian0 (I := I) g p
+  obtain ⟨r, hr, hODE⟩ := exists_radius_secondCovDerivAlong_inner_le_of_isJacobiAt (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x w hx hw K R Vb b ρ hK hVb hb hxρ hlaunch hKbound hRm hJacobian0
   exact hODE x w hx hw hK hVb hb hlaunch hKbound

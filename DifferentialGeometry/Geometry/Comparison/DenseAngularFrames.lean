@@ -1,10 +1,10 @@
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
 import DifferentialGeometry.Geometry.Comparison.ArbitraryQualityPairedPackets
-import DifferentialGeometry.Geometry.Comparison.BairePairedPacket
+import DifferentialGeometry.Geometry.Comparison.BairePairedComparisons
 import DifferentialGeometry.Geometry.Comparison.DirectionAngleSum
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalProperness
 import DifferentialGeometry.Geometry.Comparison.FiniteDimensionalTangentGeometry
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDirections
+import DifferentialGeometry.Geometry.Comparison.PairedAngleDirections
 import DifferentialGeometry.Geometry.Metric.CompactAngularFrame
 
 set_option autoImplicit false

@@ -11,7 +11,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 private theorem handleDefining_axis {y : ModelSpace}
     (hy : y ∈ loopHandleChart.source) (he : y.1 = 0) :
     sphereFirst (loopHandleChart y) = 0 := by
-  rw [handleOrbit_chart, sphereFirst_modelSphere 1 (handleOrbit_model_bound hy),
+  rw [loopHandleChart_eq_modelSphere, sphereFirst_modelSphere 1 (norm_zoneChartMap_sq_le_two hy),
     zoneChartMap_apply]
   have hzero : modelFirst (0 : ModelPlane) = 0 := by simp [modelFirst, modelPlaneComplex]
   rw [he, smul_zero, hzero]

@@ -315,7 +315,7 @@ private lemma contDiffAt_chartSmoothExt_local_of_mem_interior_target
     apply DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
     exact chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α
   have hy_target : y ∈ (extChartAt I_hs α).target := hy.1
-  have hContDiffOn := contDiffOn_chartSmoothExt_formula (n := n) (M := M) α hf
+  have hContDiffOn := contDiffOn_comp_extChartAt_symm (n := n) (M := M) α hf
   have h_within : ContDiffWithinAt ℝ ∞
       (fun y : EuclideanSpace ℝ (Fin n) => f ((extChartAt I_hs α).symm y))
       (extChartAt I_hs α).target y := hContDiffOn y hy_target

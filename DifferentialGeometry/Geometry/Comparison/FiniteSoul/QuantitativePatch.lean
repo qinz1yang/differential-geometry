@@ -175,7 +175,7 @@ theorem exists_endpoint_band_field [NeZero (Module.finrank ℝ E)] [SigmaCompact
         (continuous_infDist_pt S) hUo hκ hbandU hrate hx hs htU hts⟩,
     e, he1, he2, he3, he4, he5⟩
 
-theorem exists_endpoint_band_field_dh [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
+theorem exists_band_field_inner_lower_bound_and_level_preserving_homeomorph [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I ((r : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hr : 2 ≤ r)

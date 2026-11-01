@@ -70,7 +70,7 @@ theorem cornerRankDescended_of_prim_OBDe {F : JunctionFaceFacts74 A D R}
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn (F.horizontal e) y = 0 →
         y ∈ R.slimPieces.residualSet (F.horizontal e) :=
-    fun x hx => exists_faceModel_OBDe R cov F hKR (F.horizontal e) hx
+    fun x hx => exists_faceModel_of_neighbourSet R cov F hKR (F.horizontal e) hx
   let P : Set W.Carrier := {z | z ∈ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∧
     (z ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) z)}
   have hrimP : ∀ x ∈ R.edge.rim e.1, x ∈ interior P := fun x hxr => by

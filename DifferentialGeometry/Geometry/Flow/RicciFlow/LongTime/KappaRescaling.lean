@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
@@ -60,7 +60,7 @@ theorem seedTrace_rescale_point {v t : Icc (0 : ℝ) K.toHistory.horizon} (hvt :
     trace_transfer_point (Hh := (K.rescale c hc).toHistory) ha.symm ht.symm
       (K.heq_castRescale hc t x).symm (K.traceToRescale c hc tr) _ le_rfl h2
   rw [hpt]
-  refine eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
+  refine eq_of_heq ((DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr ha _ _ le_rfl (K.toHistory.activeStage_mono hvt)).trans
     (K.heq_castRescale hc v _).symm)
 
 theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
@@ -127,7 +127,7 @@ theorem volume_orig_of_rescale (t : Icc (0 : ℝ) K.toHistory.horizon)
   have hb := hK (K.castRescale hc t x) hx' (K.rescaleTime hc v) hvt' hv' tr'
     (ϱ / Real.sqrt (c * Ro)) (div_pos hϱ (Real.sqrt_pos.mpr (mul_pos hc hRo))) hbρ hctrl'
   rw [hpt, ← e2] at hb
-  have hO := (RetainedCoreHistory.le_ballVolume_castRescale_iff_CXSP hc).mp hb
+  have hO := (RetainedCoreHistory.le_ballVolume_castRescale_iff hc).mp hb
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   have e3 : Real.sqrt Ro * (ϱ / Real.sqrt Ro) = ϱ := mul_div_cancel₀ ϱ hsRo.ne'
   have h := (le_ballVolume_scaleMetric_iff hdim Ro hRo

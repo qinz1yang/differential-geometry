@@ -203,7 +203,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_of_te
       ∃ (theta : ℕ → ℕ) (f : C(Icc (a j) (b j), (H.stage j.val).Carrier)),
         StrictMono theta ∧ R j f ∧ Tendsto (F j ∘ chi ∘ theta) atTop (𝓝 f) := by
     obtain ⟨theta, gamma, hgamma, htheta, hconv, hAC, hInt, hleAction⟩ :=
-      H.exists_subsequence_stage_action_le_of_tendsto_action hle j hu huv hupper hpast
+      H.exists_subsequence_stageRegularizedAction_le_of_tendsto_action hle j hu huv hupper hpast
         p (upper j) C (values j) hC (fun n => alpha (psi (chi n)))
         (fun n => halpha (psi (chi n))) (fun n => hstart (psi (chi n)))
         (fun n => hnodes (psi (chi n))) (fun n => hint (psi (chi n)) j)
@@ -251,7 +251,7 @@ theorem exists_subsequence_sum_stageRegularizedAction_le_of_tendsto_action_of_te
     have hwn : w ∈ Icc (a jn) (b jn) := by
       rw [← hbn]
       exact ⟨(H.regularizedStage_bounds hu huv hupperIcc hpast jn).2.1, le_rfl⟩
-    exact (H.event i).exists_old_of_tendsto (heval jo w hwo) (heval jn w hwn)
+    exact (H.event i).exists_old_point_of_tendsto (heval jo w hwo) (heval jn w hwn)
       (Eventually.of_forall fun n => hnodes (phi n) i hf hl)
   · calc
       (∑ j : H.StageInterval first last, H.stageRegularizedAction j.val T (gamma j)

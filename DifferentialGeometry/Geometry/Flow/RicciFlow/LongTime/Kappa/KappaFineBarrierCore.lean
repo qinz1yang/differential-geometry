@@ -328,7 +328,7 @@ theorem exists_window_regularCrossing_of_sumAction_lt
     (by simpa only [ho, hn] using hbad)
   exact (not_lt_of_ge hbetaSmall.le) hlarge
 
-theorem exists_window_regularCrossing_minimizer_C11Q5
+theorem exists_window_regularCrossing_minimizer_of_fineCapRealization
     (A E rTerm qDeriv a₀ c ρ : ℝ) (Cderiv : ℝ≥0)
     (hE : 0 ≤ E) (hrTerm : 0 < rTerm) (hqDeriv : 0 < qDeriv)
     (ha₀ : 0 < a₀) (hc : 0 < c) (hρ : 0 < ρ) :

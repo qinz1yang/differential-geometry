@@ -30,7 +30,7 @@ theorem edgeCutoff_eq_zero_of_farE
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) {x : X}
     (hx : x ∉ ball j (20 * Δ * ρ j)) : L.edge.cutoff j x = 0 := by
-  obtain ⟨hS, hB, -⟩ := fc18_edge_rowE L hΛ hΔ hμ hτ hΔΛ hj
+  obtain ⟨hS, hB, -⟩ := edge_cutoff_tsupport_subset_balls L hΛ hΔ hμ hτ hΔΛ hj
   exact Classical.byContradiction fun hne => hx (hB (hS (subset_tsupport _ hne)))
 
 theorem edgeCutoff_contMDiffE

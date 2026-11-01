@@ -158,9 +158,9 @@ theorem finite_ascr_positive_avr
       intro y hy
       let d := (riemannianEDistOf g p y).toReal
       have hd : 0 ≤ d := ENNReal.toReal_nonneg
-      have hxy := (avr_mem_ball_iff g x y (alpha * D)).mp hy
-      have htriangle := avr_real_distance_triangle g p y x
-      rw [avr_real_distance_comm g y x] at htriangle
+      have hxy := (mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g x y (alpha * D)).mp hy
+      have htriangle := toReal_riemannianEDistOf_triangle g p y x
+      rw [toReal_riemannianEDistOf_comm g y x] at htriangle
       change D ≤ d + (riemannianEDistOf g x y).toReal at htriangle
       have hhalfD : alpha * D ≤ D / 2 := by nlinarith
       have hdlarge : D / 2 ≤ d := by linarith

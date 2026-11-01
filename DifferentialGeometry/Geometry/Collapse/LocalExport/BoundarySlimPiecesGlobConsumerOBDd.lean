@@ -63,7 +63,7 @@ theorem exists_slim_edgeModels_glob (dec : BoundaryDecompositionV2b C.toChain)
   refine ⟨slimCutPieces_of_exit74 Xe, M, h2, fun e x hx hxf => ?_, h3⟩
   obtain ⟨i, -, hs, hk⟩ := h1 e.1
   have hx' := hs ▸ hx
-  have hxf' : x ∈ frontier C.toChain.M₁_BIFc := (C.regionM1_eq zc) ▸ hxf
+  have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := (C.regionM1_eq zc) ▸ hxf
   exact (hk.1 e.2) (hx'.2 ▸ ⟨x, ⟨hxf', hx'.1⟩, rfl⟩)
 
 end BoundaryGaf02ChainE

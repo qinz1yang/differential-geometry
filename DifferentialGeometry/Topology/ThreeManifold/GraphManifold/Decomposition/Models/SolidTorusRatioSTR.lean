@@ -45,13 +45,13 @@ theorem ratioL_eq_mul :
   funext p
   rfl
 
-theorem ratioL_eq_zero_iff_STR {p : Wc.Carrier} : ratioL p = 0 ↔ ratioBall p = 0 := by
+theorem ratioL_eq_zero_iff_ratioBall_eq_zero {p : Wc.Carrier} : ratioL p = 0 ↔ ratioBall p = 0 := by
   have h := (mul_pos_preserves_zero_sublevel_regular contMDiff_ratioBall
     contMDiff_lamMixW (fun p => lamMix_pos (sphereSecond p.val))).2.1
   have hp := congrArg (fun S : Set Wc.Carrier => p ∈ S) h
   simpa [ratioL_eq_mul] using hp
 
-theorem ratioL_le_zero_iff_STR {p : Wc.Carrier} : ratioL p ≤ 0 ↔ ratioBall p ≤ 0 := by
+theorem ratioL_le_zero_iff_ratioBall_le_zero {p : Wc.Carrier} : ratioL p ≤ 0 ↔ ratioBall p ≤ 0 := by
   have h := (mul_pos_preserves_zero_sublevel_regular contMDiff_ratioBall
     contMDiff_lamMixW (fun p => lamMix_pos (sphereSecond p.val))).1
   have hp := congrArg (fun S : Set Wc.Carrier => p ∈ S) h
@@ -59,7 +59,7 @@ theorem ratioL_le_zero_iff_STR {p : Wc.Carrier} : ratioL p ≤ 0 ↔ ratioBall p
 
 theorem ratioL_regular (p : Wc.Carrier) (hp : ratioL p = 0) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) ratioL p ≠ 0 := by
-  have hg : ratioBall p = 0 := ratioL_eq_zero_iff_STR.1 hp
+  have hg : ratioBall p = 0 := ratioL_eq_zero_iff_ratioBall_eq_zero.1 hp
   have h := (mul_pos_preserves_zero_sublevel_regular contMDiff_ratioBall
     contMDiff_lamMixW (fun p => lamMix_pos (sphereSecond p.val))).2.2 p hg
   rw [ratioL_eq_mul]
@@ -77,13 +77,13 @@ def ballZeroDomainsL : ZeroDomains Wc where
   ratio_smooth _ := contMDiff_ratioL
   ratio_regular _ p hp := ratioL_regular p hp
   zero_subset_near _ _ hp :=
-    cliffordHeight_lt_of_ratio ((ratioBall_eq_zero_iff_STI.1 (ratioL_eq_zero_iff_STR.1 hp)).ge)
+    cliffordHeight_lt_of_ratio ((ratioBall_eq_zero_iff.1 (ratioL_eq_zero_iff_ratioBall_eq_zero.1 hp)).ge)
   boundary_eq _ := by
     rw [pieceBoundary_capPiece]
-    exact Set.ext fun _ => ratioL_eq_zero_iff_STR.symm
+    exact Set.ext fun _ => ratioL_eq_zero_iff_ratioBall_eq_zero.symm
   range_eq _ := by
     rw [range_capPiece]
-    exact Set.ext fun _ => ratioL_le_zero_iff_STR.symm
+    exact Set.ext fun _ => ratioL_le_zero_iff_ratioBall_le_zero.symm
   model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTR

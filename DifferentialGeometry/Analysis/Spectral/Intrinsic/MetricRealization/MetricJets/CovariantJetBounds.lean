@@ -995,7 +995,7 @@ theorem reprDiffChartCompOnE_abs_le_riemannianFibreNorm
   set S : SmoothCcTensor g_bg 0 2 :=
     realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂ with hS_def
   obtain ⟨hImage_compact, hImage_sub⟩ :=
-    symm_image_compact_subset_source (I := I) (M := M) α hK hKsub
+    isCompact_extChartAt_symm_image_subset_source (I := I) (M := M) α hK hKsub
   obtain ⟨Craw, hCraw_nn, hCraw_bd⟩ :=
     tensorChartComponentRaw_abs_le_riemannianFibreNorm (I := I) g_bg 2 α hImage_compact hImage_sub
   refine ⟨Craw, hCraw_nn, ?_⟩
@@ -1049,7 +1049,7 @@ theorem partialDeriv_reprDiffChartCompOnE_abs_le
   set S : SmoothCcTensor g_bg 0 2 :=
     realizableRepr (I := I) g_bg hu₁ - realizableRepr (I := I) g_bg hu₂ with hS_def
   obtain ⟨hImage_compact, hImage_sub⟩ :=
-    symm_image_compact_subset_source (I := I) (M := M) α hK hKsub
+    isCompact_extChartAt_symm_image_subset_source (I := I) (M := M) α hK hKsub
   obtain ⟨Craw1, hCraw1_nn, hCraw1_bd⟩ :=
     tensorChartComponentRaw_abs_le_riemannianFibreNorm (I := I) g_bg 3 α hImage_compact hImage_sub
   have hKe_compact : IsCompact (toEuclidean (E := E) '' K) := hK.image toEuclidean.continuous

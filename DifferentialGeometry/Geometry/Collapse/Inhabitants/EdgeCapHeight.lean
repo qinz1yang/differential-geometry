@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
+import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapCarrier
 
 set_option autoImplicit false

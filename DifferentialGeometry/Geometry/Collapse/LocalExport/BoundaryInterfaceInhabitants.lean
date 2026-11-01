@@ -234,7 +234,7 @@ theorem continuous_heightRatio_of_emptySlots (hF : Continuous S.boundaryOriginal
       rw [S.scaleMarker_boundaryOriginalMap p]
       exact (S.rho_pos p).ne'
 
-def emptyBases_BIF (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap) :
+def emptyBoundaryBases (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap) :
     BoundaryGaf02Bases C where
   source := fun _ => ∅
   isOpen_source := fun _ _ => isOpen_empty
@@ -264,7 +264,7 @@ def emptyBases_BIF (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.bou
   base_subset_zeroSet := fun _ _ _ => empty_subset _
   inactive_empty := fun _ _ _ _ => ⟨rfl, rfl⟩
 
-theorem emptyWholeFiberSpec_BIF : BoundaryWholeFiberSpec C (C.emptyBases_BIF hc hF) where
+theorem emptyBoundaryWholeFiberSpec : BoundaryWholeFiberSpec C (C.emptyBoundaryBases hc hF) where
   circle_fibre := fun y hy => (notMem_empty y hy).elim
   slim_fibre := fun y hy => (notMem_empty y hy).elim
   edge_fibre := fun y hy => (notMem_empty y hy).elim
@@ -288,8 +288,8 @@ def emptyInitialCores (hz0 : letI := inducedMetricSpace S.completion.metric
   pairwise_disjoint := fun k => k.elim0
   face_type := fun k => k.elim0
 
-def emptySlimChoice_BIF :
-    BoundaryCompactSlimChoice (C.emptyBases_BIF hc hF) (C.emptyInitialCores hz0) where
+def emptyBoundarySlimChoice :
+    BoundaryCompactSlimChoice (C.emptyBoundaryBases hc hF) (C.emptyInitialCores hz0) where
   arcCount := 0
   arc := fun k => k.elim0
   arc_isEmbedding := fun k => k.elim0
@@ -302,9 +302,9 @@ def emptySlimChoice_BIF :
     change C.stageMap 2 '' (frontier _ ∩ ∅) ⊆ _
     simp
 
-def emptyEdgeRestriction_BIF :
-    BoundaryRelativeEdgeRestriction (C.emptyBases_BIF hc hF) (C.emptyInitialCores hz0)
-      (C.emptySlimChoice_BIF hc hF hz0) where
+def emptyBoundaryEdgeRestriction :
+    BoundaryRelativeEdgeRestriction (C.emptyBoundaryBases hc hF) (C.emptyInitialCores hz0)
+      (C.emptyBoundarySlimChoice hc hF hz0) where
   faceCount := 0
   faceFun := fun k => k.elim0
   saturated := by
@@ -318,12 +318,12 @@ def emptyEdgeRestriction_BIF :
   regular := fun k => k.elim0
   transverse := fun k => k.elim0
 
-def emptyDecomposition_BIF : BoundaryDecomposition C where
-  bases := C.emptyBases_BIF hc hF
-  fibres := C.emptyWholeFiberSpec_BIF hc hF
+def emptyBoundaryDecomposition : BoundaryDecomposition C where
+  bases := C.emptyBoundaryBases hc hF
+  fibres := C.emptyBoundaryWholeFiberSpec hc hF
   zero := C.emptyInitialCores hz0
-  slim := C.emptySlimChoice_BIF hc hF hz0
-  edge := C.emptyEdgeRestriction_BIF hc hF hz0
+  slim := C.emptyBoundarySlimChoice hc hF hz0
+  edge := C.emptyBoundaryEdgeRestriction hc hF hz0
 
 end BoundaryGaf02Chain
 
@@ -345,6 +345,6 @@ theorem nonempty_boundaryGeometricOutput (hc : ∀ st, S.stageCentres st = ∅)
   · exact ⟨.product h⟩
   · exact ⟨.separated (S.emptyAugmentedData h)
       ((S.emptyAugmentedData h).emptyChain hc Kj)
-      (((S.emptyAugmentedData h).emptyChain hc Kj).emptyDecomposition_BIF hc hF hz0)⟩
+      (((S.emptyAugmentedData h).emptyChain hc Kj).emptyBoundaryDecomposition hc hF hz0)⟩
 
 end DifferentialGeometry.Geometry.Collapse

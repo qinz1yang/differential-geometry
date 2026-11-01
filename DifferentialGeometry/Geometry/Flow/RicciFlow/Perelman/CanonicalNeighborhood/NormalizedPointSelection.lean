@@ -19,7 +19,7 @@ import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 import DifferentialGeometry.Geometry.Comparison.HopfRinow.Proper
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Curvature.Bounds.ScalarNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Fields.FlowLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Entropy.W.Functional

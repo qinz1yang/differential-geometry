@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualStageChainAssemble
+import DifferentialGeometry.Geometry.Fibration.ChainConstruction
 import DifferentialGeometry.Geometry.Fibration.StageChainE
 import DifferentialGeometry.Geometry.Fibration.StageFirstPlanes
 import DifferentialGeometry.Geometry.Fibration.StagePlanesApplications
@@ -245,7 +245,7 @@ theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hc
   obtain ⟨σP, hσP, hσP1, η₂P, γ₀P, ηcP, θP, hη₂P, hγ₀P, hηcP, hθP, hθP1, hrowP⟩ :=
     exists_firstStagePlanes hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
   obtain ⟨σT, hσT, -, η₂T, γ₀T, ηcT, θT, hη₂T, hγ₀T, hηcT, hθT, -, hrowT⟩ :=
-    tcp05_row_out_VAL3 he₀ he1₀ hν hν1
+    exists_circle_graph_approximation he₀ he1₀ hν hν1
   refine ⟨θ, Ξ, c, Γ, S, eg, ![cw₀, cw₁, cw₂], fun j => ?_, hc01, hc12, hc2, min σP σT,
     min η₂P η₂T, min (min γ₀P γ₀T) 1, min ηcP ηcT, min θP θT, lt_min hσP hσT,
     (min_le_left _ _).trans hσP1, lt_min hη₂P hη₂T, lt_min (lt_min hγ₀P hγ₀T) one_pos,
@@ -259,12 +259,12 @@ theorem chainE_row (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hc
   obtain ⟨LcE, η₀E, hLcE, hη₀E, hrowE⟩ := exists_edgeStagePlanes (Γ := Γ 1) (Sg := S 1)
     (eg := eg 1) hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁ (lt_min he1₁ (lt_min heΓ₁
         heS₁))
-  obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := egp06_row_out_VAL3 (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
+  obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := exists_edge_graph_approximation (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
   obtain ⟨θS, hθS, hθS1, LcS, η₀S, hLcS, hη₀S, hrowS⟩ :=
     exists_slimStagePlanes hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
         heΓ₂
   obtain ⟨θR, hθR, -, LcR, η₀R, -, hη₀R, hrowR⟩ :=
-    sgp04_row_out_VAL3 (eg := eg 2) hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) he₂ he1₂
+    exists_slim_graph_approximation (eg := eg 2) hΔ1 hβ₂ (hβ₂1.trans (by norm_num)) he₂ he1₂
   refine ⟨min η₁P η₁T, max LcE LcG, min η₀E η₀G, min θS θR, max LcS LcR, min η₀S η₀R,
     lt_min hη₁P hη₁T, lt_max_of_lt_left hLcE, lt_min hη₀E hη₀G, lt_min hθS hθR,
     (min_le_left _ _).trans_lt hθS1, lt_max_of_lt_left hLcS, lt_min hη₀S hη₀R, ?_⟩

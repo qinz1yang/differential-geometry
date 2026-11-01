@@ -4,7 +4,7 @@ Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
 import DifferentialGeometry.Topology.PiecewiseLinear.FirstHomologyCarrying
-import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskNeighborhoodS31
+import DifferentialGeometry.Topology.PiecewiseLinear.SurfaceDiskPLBallNeighborhood
 import DifferentialGeometry.Topology.PiecewiseLinear.IsotopyExtension
 
 open Set Topology

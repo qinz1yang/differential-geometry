@@ -73,7 +73,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
 import DifferentialGeometry.Topology.PiecewiseLinear.TubeApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.BandForbiddenBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuliActual
+import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliEnlargement
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCells
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCore
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleLinks
@@ -129,7 +129,7 @@ theorem index_eq (D : C.Components) {i : Fin D.count} {x : C.Carrier}
   by_contra h
   exact disjoint_left.mp (D.disjoint h) (index_mem D x) hx
 
-theorem piece_point_eq {I : Type*}
+theorem piece_point_eq_of_index_eq {I : Type*}
     (S : I → TopologicalSpace.Opens C.Carrier) (x : C.Carrier) (i j : I)
     (hij : i = j) (hi : x ∈ S i) (hj : x ∈ S j) :
     (⟨i, ⟨x, hi⟩⟩ : (a : I) × S a) = ⟨j, ⟨x, hj⟩⟩ := by
@@ -148,7 +148,7 @@ def inverse (y : C'.Carrier) : C.Carrier :=
 
 theorem map_piece (i : Fin D.count) (x : D.piece i) :
     map D D' e f x.val = (f i x).val := by
-  have he := piece_point_eq D.piece x.val (index D x.val) i (index_eq D x.property)
+  have he := piece_point_eq_of_index_eq D.piece x.val (index D x.val) i (index_eq D x.property)
     (index_mem D x.val) x.property
   exact congrArg (fun z : (a : Fin D.count) × D.piece a => (f z.1 z.2).val) he
 
@@ -159,7 +159,7 @@ theorem inverse_piece (i : Fin D.count) (y : D'.piece (e i)) :
   have hm : y.val ∈ D'.piece (e (e.symm (index D' y.val))) := by
     rw [Equiv.apply_symm_apply]
     exact index_mem D' y.val
-  have he := piece_point_eq (fun a => D'.piece (e a)) y.val
+  have he := piece_point_eq_of_index_eq (fun a => D'.piece (e a)) y.val
     (e.symm (index D' y.val)) i hi hm y.property
   exact congrArg (fun z : (a : Fin D.count) × D'.piece (e a) => ((f z.1).symm z.2).val) he
 

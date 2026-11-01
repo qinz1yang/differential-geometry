@@ -41,7 +41,7 @@ private theorem oneCc_apply (g : SmoothRiemannianMetric I M)
       (Tensor0SField.one0 (𝕜 := ℝ) (E := E) (H := H)
         (I := I) (M := M) ∞).toTensorRSField ∞ x) A) = A
   rw [one_smul]
-  rw [Tensor0SField.toRS0_apply, rank_zero_one (I := I) (M := M)]
+  rw [Tensor0SField.toRS0_apply, tensor0SSpaceEvalScalar_smul_one0 (I := I) (M := M)]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 private theorem operatorFieldApplication_one (g : SmoothRiemannianMetric I M) (c : ℕ)

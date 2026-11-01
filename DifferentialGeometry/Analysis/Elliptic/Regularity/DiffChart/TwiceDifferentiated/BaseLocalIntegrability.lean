@@ -58,7 +58,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
-lemma base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+lemma weakPartial_ae_eq_chartPushedChosenFirstPartial
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomainPow (I := I) (M := M) g 2)
@@ -120,7 +120,7 @@ private lemma base_weak_partial_memW1p
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   exact (MemW1p_congr_ae hΩ_open
-    (base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+    (weakPartial_ae_eq_chartPushedChosenFirstPartial
       (I := I) (M := M) g α hu_h i)).mpr h_chosen
 
 private lemma chosenWeakPartialOrZero_base_weak_partial_ae_eq_chosenSecond
@@ -140,7 +140,7 @@ private lemma chosenWeakPartialOrZero_base_weak_partial_ae_eq_chosenSecond
   have hΩ_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
   have h_aeEq :=
-    base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+    weakPartial_ae_eq_chartPushedChosenFirstPartial
       (I := I) (M := M) g α hu_h l₁
   have h_congr :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero_ae_congr

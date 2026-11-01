@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnSpecCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResDiagDTCgHND
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivativeCurvatureRetainedEventWindowDriverResidualRates
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -23,8 +23,8 @@ theorem drvDTRX_HNO_at_ceiling (Γ : ClosedBirthConstants)
     (hder : TimeDerivativeSupply F q.neckRadius Ctd)
     (h1 : C1P6.{u} p6X1HN.{u} Γ ≤ C1) (h2 : C2P6.{u} p6X2HN.{u} Γ ≤ C2)
     (h3 : p6CtimeHN.{u} Γ ≤ Ctime)
-    (h : DrvResE_DT_RX_HSX_HNR F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
-    DrvResE_DT_RX_HSX_HNO F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
+    (h : TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithSequenceRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt) :
+    TimeDerivativeDriverResidualEstimateWithRetainedEventWindowWithUniformRates F q records Γ.epsilon C1 C2 Ctime T₀ Qt :=
   drvDTRX_HNO_at_seq.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2 hanti hder
     ((csSeq_le_csHNR.{u} _).trans ((hnR_dominated.{u} Γ).1.trans h1))
     ((csSeq_le_csHNR.{u} _).trans ((hnR_dominated.{u} Γ).2.1.trans h2))
@@ -38,8 +38,8 @@ theorem drvDTCg_HNO_at_ceiling (Γ : ClosedBirthConstants)
     (hder : TimeDerivativeSupply F q.neckRadius Ctd)
     (h1 : C1P6.{u} p6X1HN.{u} Γ ≤ C1b) (h2 : C2P6.{u} p6X2HN.{u} Γ ≤ C2b)
     (h3 : p6CtimeHN.{u} Γ ≤ Ctimeb)
-    (h : DrvResE_DT_Cg_RX_HSX_HNR F q records Cg ε C1 C2 Ctime Γ.epsilon C1b C2b Ctimeb T₀ Qt) :
-    DrvResE_DT_Cg_RX_HSX_HNO F q records Cg ε C1 C2 Ctime Γ.epsilon C1b C2b Ctimeb T₀ Qt :=
+    (h : TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindowWithSequenceRates F q records Cg ε C1 C2 Ctime Γ.epsilon C1b C2b Ctimeb T₀ Qt) :
+    TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindowWithUniformRates F q records Cg ε C1 C2 Ctime Γ.epsilon C1b C2b Ctimeb T₀ Qt :=
   drvDTCg_HNO_at_seq.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2 hanti hder
     ((csSeq_le_csHNR.{u} _).trans ((hnR_dominated.{u} Γ).1.trans h1))
     ((csSeq_le_csHNR.{u} _).trans ((hnR_dominated.{u} Γ).2.1.trans h2))
@@ -54,9 +54,9 @@ theorem drvDTCg_HNO_at_ceiling_fine (Γ : ClosedBirthConstants)
     (h1 : p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ C1b)
     (h2 : p6Coarse.{u} (p6FineEta Γ.epsilon) ≤ C2b)
     (h3 : (p6Coarse.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ Ctimeb)
-    (h : DrvResE_DT_Cg_RX_HSX_HNR F q records Cg ε C1 C2 Ctime (p6FineEta Γ.epsilon)
+    (h : TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindowWithSequenceRates F q records Cg ε C1 C2 Ctime (p6FineEta Γ.epsilon)
       C1b C2b Ctimeb T₀ Qt) :
-    DrvResE_DT_Cg_RX_HSX_HNO F q records Cg ε C1 C2 Ctime (p6FineEta Γ.epsilon)
+    TimeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndRetainedEventWindowWithUniformRates F q records Cg ε C1 C2 Ctime (p6FineEta Γ.epsilon)
       C1b C2b Ctimeb T₀ Qt :=
   drvDTCg_HNO_at_seq.{u} (p6FineEta_pos (epsilon_mem Γ).1)
     (p6FineEta_lt_eleventh Γ) hanti hder

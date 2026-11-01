@@ -112,12 +112,12 @@ theorem cuspFace {Bs : Bases C.toChain}
     refine ⟨y, hyB, hfib, ?_⟩
     obtain ⟨p, hp, hpX⟩ := h
     have hF := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
-    have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
+    have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := fun x hx =>
       hF ▸ Or.inr (mem_iUnion.mpr ⟨i, hx⟩)
     have hpy : C.toChain.stageMap 2 p = y := by
       have hp' : p ∈ Bs.fibre 2 y := hfib ▸ hp
       exact hp'.2
-    have hpM : p ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁.frontier_subset (hHf hp)
+    have hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement := C.toChain.isClosed_M₁.frontier_subset (hHf hp)
     have hyK : y ∈ Kc.K₃ := by
       have h := Kc.slimCut.faces_subset ⟨p, ⟨hHf hp, hpX⟩, hpy⟩
       obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff.mp h
@@ -179,7 +179,7 @@ theorem boundaryGeometricExports74b_of_rows
       cuspProduct := C.product_embedding_on_chain hrd hrd4 hrdc hprem hθ
       cuspCollar := C.cuspCollar_of_product hrd hrd4 hrdc hprem hθ
       diskRim := C.wholeDiskBoundary_eq_wholeCircleFiber h3βc (by linarith only [hβ2]) hγ hγ34
-        C.validity.c_two_lt_E4 hC dec.fibres
+        C.validity.c_two_lt_one_hundred_thousandth hC dec.fibres
       buffer := C.toChain.M₁_subset_buffer _
       frontierM₁ := C.frontier_M₁ dec.zero hrd hrd4 hrdc hprem hθ
       frontSlim := C.cuspFront_eq_fibre_of_nonempty_inter_source dec.fibres hrd hrd4 hrdc hprem hθ

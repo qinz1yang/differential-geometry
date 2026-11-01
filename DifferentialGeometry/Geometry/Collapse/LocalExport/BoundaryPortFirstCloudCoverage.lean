@@ -39,7 +39,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc : ℝ}
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem circle_coord_cover_KA8_BAUGP
+theorem circleCoord_exists_eq_of_norm_lt
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {i : X}
     (hi : i ∈ L.circle.centres) {u : ℝ²} (hu : ‖u‖ < 9) :
@@ -183,7 +183,7 @@ theorem eq_coord_of_globalBlockMap_eq
   rw [mem_ball]
   linarith only [h1]
 
-theorem tcp06_own_coordinate_KA8_BAUGP
+theorem exists_own_coordinate_projection
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i) :
@@ -203,7 +203,7 @@ theorem tcp06_own_coordinate_KA8_BAUGP
     exact (WithLp.norm_fst_le _ _).trans (PiLp.norm_apply_le _ _)
   · rw [hPc, hz]
     rfl
-  · rw [hPc, PiLp.smul_apply, (tg_own_tag_KA7_BAUGP P hi j hji hq hq8).1]
+  · rw [hPc, PiLp.smul_apply, (globalBlockMap_ownCircle_eq P hi j hji hq hq8).1]
     rfl
 
 theorem hausdorffDist_cloud_tangentPlane_le
@@ -231,7 +231,7 @@ theorem hausdorffDist_cloud_tangentPlane_le
   subst hji
   let jtag : P.circle.finite_centres.toFinset := ⟨j0, hj0⟩
   have hri := hρ j0
-  obtain ⟨Pc, hP, hread, hPq⟩ := tcp06_own_coordinate_KA8_BAUGP P hi jtag rfl
+  obtain ⟨Pc, hP, hread, hPq⟩ := exists_own_coordinate_projection P hi jtag rfl
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   have hp8 : ‖circleCoord P j0 hi p‖ ≤ 8 := le_trans hη (by norm_num)
   have hPx := hPq p hp hp8
@@ -269,7 +269,7 @@ theorem hausdorffDist_cloud_tangentPlane_le
       have hnorm := norm_sub_norm_le u (circleCoord P j0 hi p)
       exact ((sub_le_iff_le_add).mp hnorm).trans
         ((add_le_add hu hη).trans (by linarith only [hR1]))
-    obtain ⟨q, hqb, hqu⟩ := circle_coord_cover_KA8_BAUGP P hi
+    obtain ⟨q, hqb, hqu⟩ := circleCoord_exists_eq_of_norm_lt P hi
       (lt_of_le_of_lt hu8 (by norm_num))
     have hq8 : ‖circleCoord P j0 hi q‖ ≤ 8 := by rw [hqu]; exact hu8
     exact ⟨q, ⟨hqb, hq8⟩, hqu, q, ⟨jtag, hqb, hq8⟩, rfl⟩
@@ -299,7 +299,7 @@ theorem norm_le_fderiv_of_left_inverse
     (Φ : ℝ² → BlockSpace (fun _ : BlockTag P P.zero => ℝ²))
     (hΦ : Differentiable ℝ Φ) (hown : ∀ a, Φ a (.inl j) = WithLp.toLp 2 (a, 1)) (a z : ℝ²) :
     ‖z‖ ≤ ‖fderiv ℝ Φ a z‖ := by
-  obtain ⟨Pc, hP, hread, -⟩ := tcp06_own_coordinate_KA8_BAUGP P hi j hji
+  obtain ⟨Pc, hP, hread, -⟩ := exists_own_coordinate_projection P hi j hji
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   exact DifferentialGeometry.Analysis.norm_le_fderiv_apply_of_left_inverse (hΦ a) hP hgraph z
 
@@ -312,10 +312,10 @@ theorem exists_unit_vector_coord_deriv_le
       (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 ∧
         ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) q w - ξ‖ ≤ γ + β 2 := by
   intro ξ hξ
-  obtain ⟨w, hw, hlt⟩ := DifferentialGeometry.Geometry.Collapse.circleAdapted_gram_lower_KA2_BAUGP P hβ hi hq ξ hξ
+  obtain ⟨w, hw, hlt⟩ := DifferentialGeometry.Geometry.Collapse.circleAdapted_gram_lower_local P hβ hi hq ξ hξ
   exact ⟨w, hw, hlt.le⟩
 
-theorem tcp06_point_KA8_BAUGP
+theorem circle_tangent_model_rank_two_and_hausdorffEDist_le
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4)
@@ -334,18 +334,18 @@ theorem tcp06_point_KA8_BAUGP
       hausdorffEDist (globalBlockMap P P.zero ''
           circleCoreSet P P.zero 8 ∩
           ball (globalBlockMap P P.zero p)
-            (scaleRadius (cgpScaleTag_BAUGP P P.zero) sg
+            (scaleRadius (scaleBlockTag P P.zero) sg
               (globalBlockMap P P.zero p) / Γ))
         ((AffineSubspace.mk' (globalBlockMap P P.zero p)
             (fderiv ℝ Φ (circleCoord P i hi p)).range :
             Set (BlockSpace (fun _ : BlockTag P P.zero => ℝ²))) ∩
           ball (globalBlockMap P P.zero p)
-            (scaleRadius (cgpScaleTag_BAUGP P P.zero) sg
+            (scaleRadius (scaleBlockTag P P.zero) sg
               (globalBlockMap P P.zero p) / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP P P.zero) sg
+        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P P.zero) sg
           (globalBlockMap P P.zero p)) := by
   have hri := hρ i
-  obtain ⟨Pc, hP, hread, -⟩ := tcp06_own_coordinate_KA8_BAUGP P hi j hji
+  obtain ⟨Pc, hP, hread, -⟩ := exists_own_coordinate_projection P hi j hji
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   have hTlow : ∀ z, ‖z‖ ≤ ‖fderiv ℝ Φ (circleCoord P i hi p) z‖ :=
     DifferentialGeometry.Analysis.norm_le_fderiv_apply_of_left_inverse
@@ -363,9 +363,9 @@ theorem tcp06_point_KA8_BAUGP
     have h := LinearMap.finrank_range_of_inj hinj
     rw [finrank_euclideanSpace_fin] at h
     exact h
-  · have hrad : scaleRadius (cgpScaleTag_BAUGP P P.zero) sg
+  · have hrad : scaleRadius (scaleBlockTag P P.zero) sg
         (globalBlockMap P P.zero p) = sg * ρ p := by
-      rw [scaleRadius, cgpGlobalMap_scale_BAUGP]
+      rw [scaleRadius, globalBlockMap_scaleBlockTag_snd]
     rw [hrad]
     obtain ⟨hs1, hs2⟩ := scale_mem_of_dist_lt P.lipschitz_scale hΛ hri (mem_ball.mp hp) hΛ200
     have hrad2 := radius hsg.le hri hΓ (by linarith only [hs1] : 3 * ρ i / 4 ≤ ρ p)
@@ -421,7 +421,7 @@ theorem rank_and_projection_bounds_of_globalBlockMap_eq
   have hp8 : ‖circleCoord P i hi p‖ ≤ 8 := le_trans hη (by norm_num)
   obtain ⟨hqb, hηq⟩ := eq_coord_of_globalBlockMap_eq P hi j hji hp hp8 hq
   have hq8 : ‖circleCoord P i hi q‖ ≤ 8 := by rw [hηq]; exact hp8
-  obtain ⟨Pc, hP, hread, -⟩ := tcp06_own_coordinate_KA8_BAUGP P hi j hji
+  obtain ⟨Pc, hP, hread, -⟩ := exists_own_coordinate_projection P hi j hji
   have hgraph : ∀ u, Pc (Φ u) = u := fun u => hread _ u 1 (hown u)
   have hTlow : ∀ z, ‖z‖ ≤ ‖fderiv ℝ Φ (circleCoord P i hi p) z‖ :=
     DifferentialGeometry.Analysis.norm_le_fderiv_apply_of_left_inverse

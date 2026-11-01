@@ -1,6 +1,6 @@
 import Mathlib.Analysis.Normed.Group.AddCircle
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralMetric
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 import DifferentialGeometry.Geometry.Metric.LocalIsometryCovering
 
 set_option autoImplicit false

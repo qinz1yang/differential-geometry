@@ -1,16 +1,16 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound_S141
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InnerParabolicRmBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduce
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEGlue
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEVol
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HKL70DirectV2_O72
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapScaleShift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTraceBall_S138
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KL82R_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
@@ -37,7 +37,7 @@ open scoped Manifold ContDiff Topology ENNReal NNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem A13_of_supplies_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem lateCutFamily_hasEventualDerivativeBounds_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -47,7 +47,7 @@ theorem A13_of_supplies_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
-    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : P5Linked_O13 Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (hcompat : compatibleUpgradedCapRecords Hp)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -152,7 +152,7 @@ theorem A13_of_supplies_O79 {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hG2c := hG2c_R_closed Hp hdec hP2 hprof
   have hFront := LongTime.hFront Hp hRFCa
   have hbirth := hbirth_of_hsurv Hp Ctime hP2 hsurv
-  have hFE := hFE_of_core Hp (hFEcore_of_trace Hp hFront (hshift_of_hbirth_v4_S137 Hp hbirth) (hTrace Hp hP2 hCapWin (hBall_S141 Hp)))
+  have hFE := hFE_of_core Hp (hFEcore_of_trace Hp hFront (capBirthScaleBound_rescaled Hp hbirth) (hTrace Hp hP2 hCapWin (rm_bound_on_inner_parabolic_ball_of_scalar Hp)))
   have hTS := LongTime.hTS Hp hFront (hshift_of_hbirth Hp hbirth)
   have hZT := hZT_of_kl82 Hp hdec Ctime hP2 hKL82 hFE hTS
   have hG2 := exists_smallParabolicCurvature_ball_of_pinching Hp hdec hKL82 (hpinchS Hp) (hG2c_kappa_of_cert Hp hG2c)

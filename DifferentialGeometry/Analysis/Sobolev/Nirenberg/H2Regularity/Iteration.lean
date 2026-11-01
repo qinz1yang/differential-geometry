@@ -596,7 +596,7 @@ private lemma ibp_principal_correction
   have hg_smooth : ContDiff ℝ (⊤ : ℕ∞) (fun y : E =>
       (fderiv ℝ (fun z : E => B.a z i j) y) (EuclideanSpace.single l 1) *
         (fderiv ℝ u y) (EuclideanSpace.single i 1)) := h_deTurckLieConnectionDifferenceDerivative.mul h_diu
-  exact SmoothEllipticBilinearForm.ibp_smooth_against_test_inner (i := j) hg_smooth hΩ hψ hψ_support hψ_tsub
+  exact SmoothEllipticBilinearForm.integral_mul_fderiv_eq_neg_integral_fderiv_mul (i := j) hg_smooth hΩ hψ hψ_support hψ_tsub
 
 private lemma bilin_integrand_pieces_integrable
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
@@ -740,7 +740,7 @@ private theorem bilin_partial_eq_integral_perturbed
     calc
       _ = (∑ i : Fin d, ∑ j : Fin d, ∫ x in Ω,
           B.a x i j * D (D u l) i x * D ψ j x) + Zu :=
-        SmoothEllipticBilinearForm.bilin_decomp_smooth B (Euclidean.contDiff_partial_eta hu l) hψ hψ_support
+        SmoothEllipticBilinearForm.bilin_eq_sum_integrals_add_integral_of_contDiff B (Euclidean.contDiff_partial_eta hu l) hψ hψ_support
       _ = _ := by
         apply congrArg (fun t : ℝ => t + Zu)
         refine Finset.sum_congr rfl (fun i _ => ?_)
@@ -758,9 +758,9 @@ private theorem bilin_partial_eq_integral_perturbed
         exact integral_congr_ae (Filter.Eventually.of_forall (fun x =>
           congrArg (fun t : ℝ => B.a x i j * D u i x * t)
             (mixed_partial_symm hψ x j l)))
-      _ = B.bilin u (D ψ l) := (SmoothEllipticBilinearForm.bilin_decomp_smooth B hu hψ_l hψ_l_support).symm
+      _ = B.bilin u (D ψ l) := (SmoothEllipticBilinearForm.bilin_eq_sum_integrals_add_integral_of_contDiff B hu hψ_l hψ_l_support).symm
       _ = ∫ x in Ω, f x * D ψ l x := hu_test (D ψ l) hψ_l hψ_l_support hψ_l_tsub
-      _ = -F := SmoothEllipticBilinearForm.ibp_smooth_against_test_inner hf hΩ hψ hψ_support hψ_tsub l
+      _ = -F := SmoothEllipticBilinearForm.integral_mul_fderiv_eq_neg_integral_fderiv_mul hf hΩ hψ hψ_support hψ_tsub l
   have h_zero : Zc + Zu + Zψ = 0 :=
     zeroth_summand_integral_zero B hu hψ hψ_support hψ_tsub l
   have h_entry : ∀ i j : Fin d, P i j = C i j - Q i j := by

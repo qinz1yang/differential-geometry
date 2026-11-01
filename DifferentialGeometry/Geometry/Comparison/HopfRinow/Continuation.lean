@@ -53,7 +53,7 @@ theorem isGeodesicOn_extends_past_finite_endpoint
   intro t ht
   simp only [ite_eq_left ht]
 
-def HasEndpointContinuation
+def hasGeodesicExtension
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M) (b : ℝ) : Prop :=
   ∃ (η : ℝ → M) (δ : ℝ), 0 < δ ∧
     IsGeodesicOn (I := I) g η (Set.Ioo (-δ) δ) ∧
@@ -104,7 +104,7 @@ theorem endpointCont_of_lim
     (_hγ : IsGeodesicOn (I := I) g γ (Set.Ioo aL b))
     (hy_metric : Tendsto γ (nhdsWithin b (Set.Iio b))
       (@nhds M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace y)) :
-    HasEndpointContinuation (I := I) g γ b := by
+    hasGeodesicExtension (I := I) g γ b := by
   have : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hγ_mdiff_on : MDifferentiableOn 𝓘(ℝ, ℝ) I γ (Set.Ioo aL b) :=
     hγ_smooth.mdifferentiableOn (by norm_num)
@@ -514,7 +514,7 @@ theorem hasEndpointContinuation_of_complete
     (hSpeedSq : ∀ s ∈ Set.Ioo aL b,
       (g.inner (γ s)) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) (mfderiv 𝓘(ℝ, ℝ) I γ s 1) ≤ c ^ 2)
     (hγ : IsGeodesicOn (I := I) g γ (Set.Ioo aL b)) :
-    HasEndpointContinuation (I := I) g γ b := by
+    hasGeodesicExtension (I := I) g γ b := by
   obtain ⟨y, hy_metric⟩ :=
     exists_curve_limit_of_bounded_speed (I := I) (γ := γ) (a := aL) (b := b) (c := c)
       haLb hc_nonneg hγ_smooth hSpeedBound
@@ -537,7 +537,7 @@ theorem endpointCont_compact
     (hγ : IsGeodesicOn (I := I) g γ (Set.Ioo aL b))
     (hK : @IsCompact M PseudoEMetricSpace.toUniformSpace.toTopologicalSpace K)
     (hγK : ∀ᶠ t in nhdsWithin b (Set.Iio b), γ t ∈ K) :
-    HasEndpointContinuation (I := I) g γ b := by
+    hasGeodesicExtension (I := I) g γ b := by
   obtain ⟨y, _hyK, hy_metric⟩ :=
     curve_lim_of_compact (I := I) (γ := γ) (a := aL) (b := b) (c := c)
       haLb hc_nonneg hγ_smooth hSpeedBound hK hγK

@@ -71,7 +71,7 @@ def nativeDataOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
   canonical := hcan
   Ctime := Ctime
   time_derivative_event := hP2.1
-  time_derivative_final := hP2.2
+  time_derivative_horizonSlab := hP2.2
   scalarShift := curvatureShift F records / 2
   scalarShift_pos := half_pos (history_curvatureLower_of_records F records).choose_spec.1
   scalar_lower := fun n t x =>

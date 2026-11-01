@@ -66,7 +66,7 @@ theorem boundary_collapse_packet_cusp
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -141,7 +141,7 @@ theorem boundary_collapse_packet_cusp
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -190,7 +190,7 @@ theorem boundary_collapse_packet_cusp
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   have hK1 : 1 ≤ K := le_trans (by norm_num) hK
   refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
     (boundaryCollapse_packet_request_succ hσs hσs1 K hK A hA)
@@ -264,7 +264,7 @@ theorem boundary_collapse_packet_cusp
     have hr0 := cuspPhysicalScale_pos hβd hL hH hϑ hc₃
     have hsmall := hcert _ hr0 hcond
     refine ⟨fun i q hq => ?_, fun C p b hC hΛC hmeet =>
-      P.toBoundaryCollarPacket.reference_domain (by linarith) hρpos hΛ.le hlip hsmall hL hC
+      P.toBoundaryCollar.reference_domain (by linarith) hρpos hΛ.le hlip hsmall hL hC
         hΛC (cuspPhysicalScale_mul_L hβd hL hH hϑ hc₃) hmeet⟩
     have h := hsmall i q hq
     have hrH := cuspPhysicalScale_mul_H hβd hL hH hϑ hc₃

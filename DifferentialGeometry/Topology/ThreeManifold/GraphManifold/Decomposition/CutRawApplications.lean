@@ -105,7 +105,7 @@ def annulusRegularCutData :
   external_exhausted := annulusRawPresentation.{u}.external_exhausted
   external_seam_disjoint _ c := c.elim0
 
-theorem annulusRegularCutData_assembly :
+theorem annulusRegularCutData_toTorusPresentation_and_rawGraphPresentation :
     annulusRegularCutData.{u}.toTorusPresentation.components.count = 1 ∧
       annulusRegularCutData.{u}.toTorusPresentation.pairing.count = 0 ∧
       annulusRegularCutData.{u}.toTorusPresentation.externalCount = 2 ∧

@@ -25,7 +25,7 @@ theorem covDerivAlong_smul_reparam_geodesic_velocity
     hV.comp t hφ
   rw [covDerivAlong_smulFun g _ f _ t hf hVφ,
     covDerivAlong_comp g γ _ φ t (hγ.mdifferentiableAt (by norm_num)) hV hφ,
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ (φ t) hγ hgeo,
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ (φ t) hγ hgeo,
     smul_zero, smul_zero, add_zero]
 
 end DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong

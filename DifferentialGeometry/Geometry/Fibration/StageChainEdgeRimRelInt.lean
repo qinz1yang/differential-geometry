@@ -279,7 +279,7 @@ theorem cutM3_saturated
     rwa [hπ0, hπ0] at h
   have hyX : y ∈ C.circleDomain := by
     obtain ⟨h1, h2⟩ := C.circleDomain_mem hxX
-    refine C.mem_circleDomain_of_EFE ?_ ?_
+    refine C.mem_circleDomain_of_projection_mem_base_and_circleRatio ?_ ?_
     · rw [hE]
       exact h1
     · rw [hE]

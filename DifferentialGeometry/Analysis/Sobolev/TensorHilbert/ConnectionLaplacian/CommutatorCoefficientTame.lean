@@ -54,7 +54,7 @@ private lemma coeffContraction_secondCovGrad_sub (g₀ : SmoothRiemannianMetric 
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-lemma rawConnLap_oneMinusConnLap_comm (g₀ : SmoothRiemannianMetric I M)
+lemma rawTensorConnLapSmooth_oneMinusConnLapSmooth_comm (g₀ : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g₀ 0 2) :
     rawTensorConnLapSmooth (I := I) g₀ 0 2 (oneMinusConnLapSmooth (I := I) g₀ 0 2 S) =
       oneMinusConnLapSmooth (I := I) g₀ 0 2 (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) := by
@@ -1447,7 +1447,7 @@ theorem exists_coeffContraction_secondCovGrad_smallFibreCoeff_Hs_family_affine_l
       have hih := ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)
         (by obtain ⟨p, hp⟩ := hSfam
             exact ⟨p + 1, by rw [hp, oneMinusConnLapSmoothIter_succ]⟩)
-      have hcommΔ := rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
+      have hcommΔ := rawTensorConnLapSmooth_oneMinusConnLapSmooth_comm (I := I) (M := M) g₀ S
       have hA3Δ := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap (I := I) (M := M) g₀ i
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)
       have hprinc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i : ℕ) : ℝ)

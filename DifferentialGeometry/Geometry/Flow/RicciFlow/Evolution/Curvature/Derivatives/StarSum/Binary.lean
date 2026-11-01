@@ -898,7 +898,7 @@ theorem rmComp_eq_rm
   have : NeZero (Module.finrank Real E) :=
     ⟨by have h : Module.finrank Real E = 3 := hdim; omega⟩
   rw [nablaKRm04Field_zero,
-    solution_rm04_kn_all (I := I) S t x hdim (fun p => basis (n p))]
+    solution_metricRm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x hdim (fun p => basis (n p))]
   simp only [← hR, horth, htr, rm, sc, kd]
 
 theorem ricTrace (R : Fin 3 → Fin 3 → Real) (a c : Fin 3) :

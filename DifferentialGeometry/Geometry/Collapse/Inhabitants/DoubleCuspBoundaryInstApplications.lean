@@ -9,7 +9,7 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold.Seifert Di
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_doubleCusp_boundary_sequence_INST (K : ℕ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
+theorem exists_doubleCusp_boundary_sequence (K : ℕ) {δ₀ : ℝ} (hδ₀ : 0 < δ₀) :
     ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
       (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
       (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))),

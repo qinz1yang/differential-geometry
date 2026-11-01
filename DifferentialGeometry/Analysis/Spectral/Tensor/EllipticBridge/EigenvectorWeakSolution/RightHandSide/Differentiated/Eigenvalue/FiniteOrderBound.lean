@@ -178,7 +178,7 @@ structure EigenvectorChartRightHandSideDifferentiatedSharpWkpBoundsUpToOrder
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-lemma sharpDiffBdd_diff_memWkp
+lemma eigenvectorChartRHSDiff_memWkp_of_sharpWkpBounds
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (N : ℕ)
     (H : EigenvectorChartRightHandSideDifferentiatedSharpWkpBoundsUpToOrder (I := I) (M := M) g r s α P₀ N)
@@ -376,7 +376,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
     · intro β _
       exact add_nonneg hCqtot_nn (mul_nonneg (Nat.cast_nonneg _) hCqtot_nn)
     · intro β _
-      have h_nested := energy_sum_const_bound
+      have h_nested := sum_le_ofReal_card_mul
         (transportChartCenters (I := I) (M := M) β)
         (fun β' => ∑ Q, highNorm β' Q) Cqtot Rhs_effective hCqtot_nn
         (fun β' _ => hhigh β')
@@ -394,7 +394,7 @@ lemma rhsZeroAggregate_le_energy_perK_bdd
   have hS3 :
       (∑ β ∈ transportChartCenters (I := I) (M := M) α, ∑ Q, lowNorm β Q)
         ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    apply energy_sum_const_bound
+    apply sum_le_ofReal_card_mul
       (transportChartCenters (I := I) (M := M) α) (fun β => ∑ Q, lowNorm β Q)
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * H.lowResolventConstant K)
       Rhs_effective (mul_nonneg (Nat.cast_nonneg _) (H.lowResolventConstant_nonneg K))
@@ -595,7 +595,7 @@ private lemma sharpDiffBdd_recursion
             (eigenvectorChartRHSDiff (I := I) (M := M)
               g r s i α P₀ m (Fin.init l))
             (chartTargetEuclid (I := I) (M := M) α) := fun i =>
-        sharpDiffBdd_diff_memWkp (I := I) (M := M) g r s α P₀ N H i
+        eigenvectorChartRHSDiff_memWkp_of_sharpWkpBounds (I := I) (M := M) g r s α P₀ N H i
           m (K + 1) hKN_diff (Fin.init l)
       have h_prev_ae_zero : ∀ i : TensorEigenIdx (I := I) (M := M) g r s,
           eigenvectorChartRHSDiff (I := I) (M := M)

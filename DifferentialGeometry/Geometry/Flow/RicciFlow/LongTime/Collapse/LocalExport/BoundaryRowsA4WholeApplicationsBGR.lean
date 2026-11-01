@@ -80,9 +80,9 @@ theorem whole_headline (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
               boundaryDerivBound cutoffKappa cadj,
             (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
 ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs ∧
-              IsCompact C.toChain.M₁_BIFc ∧
-              C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-              frontier C.toChain.M₁_BIFc =
+              IsCompact C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+              C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+              frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
                 (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
               (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
                 ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y) := by
@@ -107,12 +107,12 @@ theorem whole_headline (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
   have hεr : εr < 1 / 2 := by linarith
   have hθt2 : θt ^ 2 < 1 := pow_lt_one₀ hθt.le hθt1 two_ne_zero
   have hσc : σc ≤ 1 / 1000 := by linarith
-  have hc : c 2 < 1 / 100000 := hval.c_two_lt_E4
+  have hc : c 2 < 1 / 100000 := hval.c_two_lt_one_hundred_thousandth
   have hA4 := C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hb hc hC (by linarith)
     hε (by linarith) hγc1 hβc1
   have hβ2' : β 2 < 1 := by linarith
   have hγ34 : γ ≤ 3 / 4 := by linarith
-  have hrow := C.bcg07_row_BGR h3βc hβ2' hγ0 hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ
+  have hrow := C.boundaryBuffer_zeroDomains_cuspFront h3βc hβ2' hγ0 hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ
     hA4.choose_spec
   exact ⟨DP, C, hact, hA4.choose, hA4.choose_spec, hrow.2.2.2.1, hrow.2.2.2.2.1, hrow.2.2.2.2.2.1,
     hrow.2.2.2.2.2.2.2⟩

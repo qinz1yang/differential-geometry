@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnSpecCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResE4ThCgMJ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResDTV11
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResHFRXCH2_MJ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilingBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CurvatureDriverResidualEventTimeNeckReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalGapDerivativeResidual
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverCoreResidual
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -61,24 +61,24 @@ def HgwResJ8H8_Th
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt
 
-theorem hgwResE8Th_of_E8_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem theta_bound_of_cutoff_residual_estimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
     (h : HgwResE8 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResE8_Th F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, fun records hfine ha₀ hHI hδ => drvResE4_Th_of_E4_MJ (h.2 records hfine ha₀ hHI hδ)⟩
+  ⟨h.1, fun records hfine ha₀ hHI hδ => timeDerivativeDriverResidualEstimateWithEventTimeNeckSeparation_of_timeDerivativeDriverResidualEstimate (h.2 records hfine ha₀ hHI hδ)⟩
 
-theorem hgwResJ8H8Th_of_J8H8_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem theta_bound_of_fine_cutoff_residual_estimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
     (h : HgwResJ8H8 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResJ8H8_Th F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, fun records hfine ha₀ hHI hδ => drvResE4_Th_Cg_of_E4_MJ (h.2 records hfine ha₀ hHI hδ)⟩
+  ⟨h.1, fun records hfine ha₀ hHI hδ => timeDerivativeDriverResidualEstimateWithCurvatureLowerBoundAndEventTimeNeckSeparation_of_timeDerivativeDriverResidualEstimateWithCurvatureLowerBound (h.2 records hfine ha₀ hHI hδ)⟩
 
-theorem drvResE4_Th_of_DT_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem theta_bound_of_driver_residual {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
-    {T₀ Qt : ℕ → ℝ} (h : DrvResE_DT F q records ε C1 C2 Ctime T₀ Qt) :
+    {T₀ Qt : ℕ → ℝ} (h : driverResidualWithTimeDerivative F q records ε C1 C2 Ctime T₀ Qt) :
     DrvResE4_DT_Th F q records ε C1 C2 Ctime T₀ Qt := by
   intro A hA ind Ho Tno pTo r hr hk h2r hsmo hvolo c hc K Kh Tn pT aSeed haT hclock h1 hsm hlate
     seedTrace σ y R hsT has L hRdef hRpos hRr hQR hL hsel hgood hwin hwin' hRt hradii hRρ hroom
@@ -90,12 +90,12 @@ theorem drvResE4_Th_of_DT_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
       hball hdistσ hev hlt
   exact ⟨θ₀, hθ₀, hθ⟩
 
-theorem hgwResE8Th_of_E6_MJ {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem theta_bound_of_uniform_cutoff_residual_estimate {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ}
     {Ctime Ctime₀ : ℝ≥0} {T₀ Qt : ℕ → ℝ} {Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ} {m₀ : ℝ≥0 → ℕ → ℕ} {a₀ : ℝ}
-    (h : HgwResE6_V11 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
+    (h : localGapDerivativeResidual F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
     HgwResE8_Th F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ :=
-  ⟨h.1, fun records hfine _ _ _ => drvResE4_Th_of_DT_MJ (h.2 records hfine)⟩
+  ⟨h.1, fun records hfine _ _ _ => theta_bound_of_driver_residual (h.2 records hfine)⟩
 
 theorem csSeq_le_C1_ceiling (Γ : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants) {C1 : ℝ}
     (h : DifferentialGeometry.RicciFlow.LongTime.C1P6.{u} DifferentialGeometry.RicciFlow.LongTime.p6X1HN.{u} Γ ≤ C1) :
@@ -196,13 +196,13 @@ theorem hgwResJ8H_of_J8H8_Th {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hT₀δ : ∀ (n : ℕ) (s : ℝ), T₀ n ≤ s → q.delta s ≤ 1 / ((n : ℝ) + 1))
     (hT : ∀ n, thetaJ.{u} records hrcs hanti hδq hfine ha₀ hHI0 hη hη' Ctime n ≤ T₀ n)
     (h : HgwResJ8H8_Th F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀) :
-    HgwResJ8H_V11_CH2 F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
+    localGapDepthExtensionResidualAtEightRadiusWithRefinedCeiling F q ε C1 C2 Ctime Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ a₀ := by
   have hE4 : DrvResE4_DT_Cg F q records 8 ε C1 C2 Ctime (LongTime.p6FineEta ε)
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)) (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal T₀ Qt a₀ :=
     drvResE4_DT_Cg_of_Th hη hη' hC1 hC1 hCt hC2 hanti hder hrcs hδq hfine ha₀ hHI0 hT
       (h.2 records hfine ha₀ hHI0 hT₀δ)
-  have hE3 := drvResE3_DT_Cg_HFT_of_E4_V11 hE4
+  have hE3 := refinedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound_of_extendedTimeDerivativeDriverResidualEstimateWithCurvatureLowerBound hE4
   have hCg8 : (4 : ℝ) ≤ 8 := by norm_num
   have hDrvJ := hDrvJ_of_drvRes3_DT_Cg (Cg := 8) hCg8 hε hεX hεN hεle hC2 hanti hder
     hfresh records hfine ha₀ hHI0 hT₀δ hE3

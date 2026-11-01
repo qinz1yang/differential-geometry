@@ -111,7 +111,7 @@ theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric I M) (s 
     omega
   | succ a ih =>
     obtain ⟨Cf, hCf_nn, hCf⟩ := ih
-    choose C5 hC5_nn hC5 using fun p => exists_iteratedCovGrad_rawConnLap_l2Norm_le_local (I := I) (M := M) g₀ p s
+    choose C5 hC5_nn hC5 using fun p => exists_iteratedCovGrad_rawTensorConnLap_l2Norm_le (I := I) (M := M) g₀ p s
     refine ⟨fun p => Cf p + C5 p * ∑ b ∈ Finset.range (p + 3), Cf b, fun p => ?_, fun p v => ?_⟩
     · exact add_nonneg (hCf_nn p)
         (mul_nonneg (hC5_nn p) (Finset.sum_nonneg (fun b _ => hCf_nn b)))
@@ -185,7 +185,7 @@ theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s m : ℕ
     intro q
     have h0 : covGrad (I := I) (M := M) g₀ 0 s v = iteratedCovGrad (I := I) g₀ 0 s 1 v := rfl
     rw [h0, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 q v]
-    exact norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) v
+    exact norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) v
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
   have h := Finset.sum_range_succ' (fun q => ‖iteratedCovGrad (I := I) g₀ 0 s q v‖) m
   have h0 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s 0 v‖ := norm_nonneg _

@@ -55,7 +55,7 @@ theorem sphereStrongCertificate_raw : Nonempty (RawGraphPresentation sphereW) :=
     sphereStrongCertificate.1 sphereStrongCertificate_vertex_ne_closedZero
     sphereStrongCertificate.2
 
-theorem sphereStrongCertificate_fc42_route_E2E :
+theorem sphere_vertex_ne_closedZero_and_sphereMeasure_pos_and_rawGraphPresentation :
     (¬ ∃ k C, sphereStrongCertificate.1.vertex k = .closedZero C) ∧
       0 < sphereStrongCertificate.1.sphereMeasure ∧ Nonempty (RawGraphPresentation sphereW) :=
   ⟨fun ⟨k, C, h⟩ => sphereStrongCertificate_vertex_ne_closedZero k C h,

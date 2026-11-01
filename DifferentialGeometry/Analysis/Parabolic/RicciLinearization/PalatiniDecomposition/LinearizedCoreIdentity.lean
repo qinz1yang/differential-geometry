@@ -1568,7 +1568,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
       unitScalarRSLift (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
           T.toSection x) (unitZeroSec (I := I) (M := M) x)) from
-    coefficient_eq_unitScalarRSLift (I := I) (M := M) g₀ T x]
+    toSection_eq_unitScalarRSLift_apply_unitZeroSec (I := I) (M := M) g₀ T x]
   rw [riemannOp_tensorCov_unitScalarRSLift_unitEval (I := I) (M := M) g₀ 2 x (X x) (Y x)
     ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 2 I x from
       T.toSection x) (unitZeroSec (I := I) (M := M) x))]
@@ -1609,7 +1609,7 @@ private lemma lrRIC (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀
   rw [Fin.sum_univ_two]
   rw [show (![c, d] : Fin 2 → TangentSpace I x) 0 = c from rfl,
     show (![c, d] : Fin 2 → TangentSpace I x) 1 = d from rfl,
-    vec2_upd_zero, vec2_upd_one]
+    update_fin_two_zero, update_fin_two_one]
   have hbase : ∀ u : TangentSpace I x,
       baseSlotCurv (I := I) g₀ Xb Yb x u =
         riemannOp (LeviCivita (I := I) g₀) x (X x) (Y x) u := by

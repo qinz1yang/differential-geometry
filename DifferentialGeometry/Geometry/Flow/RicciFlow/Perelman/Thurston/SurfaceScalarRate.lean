@@ -209,7 +209,7 @@ theorem a5_decay [NeZero (Module.finrank ℝ E)] [CompactSpace M] [ConnectedSpac
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
     (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)
-    (hmax : IsMaximalAtEndpoint (I := I) hTm S)
+    (hmax : isMaximalAtTerminalTime (I := I) hTm S)
     (hpot : ∃ f : ℝ → C^∞⟮I, M; ℝ⟯,
       ContMDiffOn (𝓘(ℝ, ℝ).prod I) 𝓘(ℝ, ℝ) ∞ (fun q : ℝ × M => f q.1 q.2)
         (Ioo 0 Tm ×ˢ univ) ∧

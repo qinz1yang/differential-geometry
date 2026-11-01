@@ -100,7 +100,7 @@ theorem laplacian_lRegularizedAction_endpointBranch_le_index_sum
     hKconn.ordConnected.out h0K hbK
   have haK : a ∈ K := hsegK ⟨ha0.le, hab.le⟩
   obtain ⟨basis, hbasis⟩ :=
-    exists_basis_eq_gON (I := I) g y (fun i ↦ P i b) (by
+    exists_basis_eq_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
       simpa only [g, y, beta] using hON)
   have hONbasis : ∀ i j,
       g.inner y (basis i) (basis j) = if i = j then 1 else 0 := by

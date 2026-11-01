@@ -20,7 +20,7 @@ open scoped Manifold ContDiff Topology
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
-attribute [local instance] projectivePlaneFinrank_X127 sphereFourFinrank_X127
+attribute [local instance] projectivePlaneFinrank sphereFourFinrank
 
 namespace DifferentialGeometry.Geometry.QuaternionPrismCircleBundleRaw
 
@@ -112,7 +112,7 @@ theorem prismProjectedHopfCover_mfderiv_surjective
     (projectedHopf_smooth.mdifferentiableAt (by simp))
     (d.contMDiff.mdifferentiableAt (by simp))
     ((d.mfderivToContinuousLinearEquiv (by simp) x).surjective)
-    (projectedHopf_mfderiv_surjective_X127 (d x))
+    (projectedHopf_mfderiv_surjective (d x))
   change Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
     (projectedHopf ∘
       (DifferentialGeometry.Geometry.sphereDiffeo (n := 3) rotateAmbient)) x)
@@ -448,9 +448,9 @@ theorem prismProjectedHopf_fiber_connected (n : ℕ) [NeZero n]
     rw [← hrange]
     exact hconn
 
-attribute [local instance] projectivePlaneSurfaceChartedSpace_X127
-  projectivePlaneSurfaceManifold_X127 projectivePlaneSurfaceBoundaryless_X127
-  projectivePlaneProductChartedSpace_X127
+attribute [local instance] projectivePlaneSurfaceChartedSpace
+  projectivePlaneSurfaceManifold projectivePlaneSurfaceBoundaryless
+  projectivePlaneProductChartedSpace
 
 private def prismProjectedHopfTopMap_X127 (n : ℕ) [NeZero n] :
     C((⊤ : TopologicalSpace.Opens (spaceForm n).Orbit),
@@ -494,18 +494,18 @@ private def prismProjectedHopfOpenTransport_X127 (n : ℕ) [NeZero n]
 noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
     CircleFibration (NoCuts.carrier (spaceForm n).manifold) ⊤ := by
   let f := prismProjectedHopf n
-  letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
-      RealProjectivePlane := realProjectivePlaneSurface_X127.charts
-  letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface_X127.kind) ∞
+  letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface.kind)
+      RealProjectivePlane := realProjectivePlaneSurface.charts
+  letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := by
     change IsManifold (𝓡 2) ∞ RealProjectivePlane
-    exact projectivePlaneManifold_X127
-  letI : (SurfaceModel.model realProjectivePlaneSurface_X127.kind).Boundaryless :=
-    projectivePlaneSurfaceBoundaryless_X127
+    exact projectivePlaneManifold
+  letI : (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
+    projectivePlaneSurfaceBoundaryless
   have hlocal : ∀ y : RealProjectivePlane,
       ∃ Q : TopologicalSpace.Opens RealProjectivePlane, y ∈ Q ∧
         ∃ Ψ : Diffeomorph (𝓡 3)
-          ((SurfaceModel.model realProjectivePlaneSurface_X127.kind).prod (𝓡 1))
+          ((SurfaceModel.model realProjectivePlaneSurface.kind).prod (𝓡 1))
           (⟨f ⁻¹' Q, Q.isOpen.preimage
             (prismProjectedHopf_smooth n).continuous⟩ :
               TopologicalSpace.Opens (spaceForm n).Orbit)
@@ -513,7 +513,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
           ∀ x, (Ψ x).1.1 = f x := by
     intro y
     exact Ehresmann.exists_circle_trivialization_of_proper_submersion
-      (J := SurfaceModel.model realProjectivePlaneSurface_X127.kind)
+      (J := SurfaceModel.model realProjectivePlaneSurface.kind)
       f (prismProjectedHopf_smooth n)
       (prismProjectedHopf_isProper n)
       (prismProjectedHopf_mfderiv_surjective n)
@@ -524,7 +524,7 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
       y
   choose Q hQ Ψ hΨ using hlocal
   exact
-    { base := realProjectivePlaneSurface_X127
+    { base := realProjectivePlaneSurface
       projection := prismProjectedHopfTopMap_X127 n
       surjective := by
         intro y
@@ -536,9 +536,9 @@ noncomputable def prismHopfCircleFibration (n : ℕ) [NeZero n] :
       mem_neighborhood := hQ
       trivialization := fun y => by
         letI : ChartedSpace
-            (ModelProd (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
+            (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
               (EuclideanSpace ℝ (Fin 1))) (Q y × Circle) :=
-          projectivePlaneProductChartedSpace_X127 (Q y)
+          projectivePlaneProductChartedSpace (Q y)
         exact (prismProjectedHopfOpenTransport_X127 n (Q y)).trans (Ψ y)
       projection_trivialization := by
         intro y x

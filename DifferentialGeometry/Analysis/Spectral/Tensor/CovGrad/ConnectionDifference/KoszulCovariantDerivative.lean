@@ -82,7 +82,7 @@ private theorem tensor0SCovariantDerivative02_consEval_leibnizDefect
   set W₁ : Π b : M, Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (Y b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1 V hV Y
+    tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 1 V hV Y
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 1 V hV Y v ![Z x]
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural

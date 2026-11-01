@@ -70,7 +70,7 @@ theorem edge_disk_bundle_row
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
     type_of% (C.row_edp05 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) ∧
-    type_of% (C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+    type_of% (C.edge_compact_domain_and_corner_properties A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt) ∧
     type_of% (C.edgeRow A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt) ∧
@@ -81,7 +81,7 @@ theorem edge_disk_bundle_row
         x hx)) :=
   ⟨C.row_edp05 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg
       hdD hcpt,
-    C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
+    C.edge_compact_domain_and_corner_properties A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hcpt,
     C.edgeRow A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hcpt,

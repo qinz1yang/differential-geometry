@@ -78,9 +78,9 @@ theorem parabolicBall_isParabolicallyRmControlled
   rcases hB with ⟨hwindow, hcurv⟩
   constructor
   · intro q hq
-    exact hwindow (parabolicWindow tau R hR (s : Real) q B.radius hq)
+    exact hwindow (parabolicTime_mapsTo_Icc tau R hR (s : Real) q B.radius hq)
   · intro q hq x hx
-    have hq_old := parabolicWindow tau R hR (s : Real) q B.radius hq
+    have hq_old := parabolicTime_mapsTo_Icc tau R hR (s : Real) q B.radius hq
     have hx_old : x ∈ B.set := by
       rwa [parabolicBall_set] at hx
     have hold := hcurv (parabolicTime tau R q) hq_old x hx_old
@@ -112,14 +112,14 @@ theorem backBall_isParabolicallyRmControlled
   · intro q hq
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backWindow tau R hR (s : Real) q B.radius hq
+      parabolicBackward_mapsTo_Icc tau R hR (s : Real) q B.radius hq
     have hmem := hwindow hq_new
     change parabolicTime tau R q' ∈ D.carrier at hmem
     simpa only [q', parabolicTime_back (ne_of_gt hR)] using hmem
   · intro q hq x hx
     let q' : Real := parabolicBackward tau R q
     have hq_new : q' ∈ Set.Icc (s - B.radius ^ 2) (s : Real) :=
-      backWindow tau R hR (s : Real) q B.radius hq
+      parabolicBackward_mapsTo_Icc tau R hR (s : Real) q B.radius hq
     have hset := parabolicBall_set (I := I) S tau R hR htau s
       (backBall S tau R hR htau s B)
     rw [parabolicBall_back] at hset

@@ -86,7 +86,7 @@ theorem LocalPacketsOnB.exists_edgeB_border_chart
     have hv := C.value x hx'
     rw [← C.Qn_fst x] at hv
     rw [hcoordeq]
-    unfold EdgeFamilyOn.coord_BCG1
+    unfold EdgeFamilyOn.coordOfMem
     exact hv
 
 theorem LocalPacketsOnB.edgeB_enclosure
@@ -128,7 +128,7 @@ theorem LocalPacketsOnB.edgeB_enclosure
     linarith [(abs_le.mp (h1.trans h2)).2]
   have hcoord : |F.edgeB.coord j x| ≤ a * Δ := hfx
   rw [F.edgeB.coord_BAUGA_of_mem hj] at hcoord
-  unfold EdgeFamilyOn.coord_BCG1 at hcoord
+  unfold EdgeFamilyOn.coordOfMem at hcoord
   have hFn : |F.edgeB.smoothing x / ρ j -
       @infDist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace x A| ≤ μ * Δ := by
     rw [infDist_rescale, div_eq_inv_mul, ← mul_sub, abs_mul, abs_of_pos (inv_pos.mpr hrj)]

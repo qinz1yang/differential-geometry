@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Inverse.ContinuousLinearMapNeumann
-import DifferentialGeometry.Analysis.ODE.PhaseFlow.EndpointInverse
+import DifferentialGeometry.Analysis.ODE.PhaseFlow.QuantitativeInverse
 
 set_option autoImplicit false
 

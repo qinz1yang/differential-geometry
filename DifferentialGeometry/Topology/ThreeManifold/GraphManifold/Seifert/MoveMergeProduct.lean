@@ -188,7 +188,7 @@ theorem exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear
     ∃ B : PlanarBase.{u} 2, Nonempty
       ((B.surface.Carrier × Circle) ≃ₘ⟮(SurfaceModel.model B.surface.kind).prod (𝓡 1),
         (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) := by
-  exact ⟨annulusPlanarBase, E.exists_fillingProductDiffeomorph hT j b h hk3⟩
+  exact ⟨annulusPlanarBase, E.exists_fillingProductDiffeomorph_of_torusMappingClassLinear hT j b h hk3⟩
 
 theorem exists_planarBase_diffeomorph_merge_of_linearSeam
     (E : ElementaryPresentation (NoCuts.carrier Q))

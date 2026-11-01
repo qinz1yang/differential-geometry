@@ -14,14 +14,14 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace ODE
 
-lemma deriv_fst_line {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+lemma deriv_prodMk_fst {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : ℝ × ℝ → E} {s t : ℝ} (hH : DifferentiableAt ℝ H (s, t)) :
     deriv (fun x : ℝ => H (x, t)) s = (fderiv ℝ H (s, t)) (1, 0) := by
   have hline : HasDerivAt (fun x : ℝ => (x, (t : ℝ))) (1, 0) s :=
     HasDerivAt.prodMk (hasDerivAt_id s) (hasDerivAt_const (x := s) t)
   exact (hH.hasFDerivAt.comp_hasDerivAt s hline).deriv
 
-lemma deriv_snd_line {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+lemma deriv_prodMk_snd {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : ℝ × ℝ → E} {s t : ℝ} (hH : DifferentiableAt ℝ H (s, t)) :
     deriv (fun y : ℝ => H (s, y)) t = (fderiv ℝ H (s, t)) (0, 1) := by
   have hline : HasDerivAt (fun y : ℝ => (s, y)) (0, 1) t :=
@@ -45,7 +45,7 @@ private lemma deriv_deriv_fst_snd {E : Type*} [NormedAddCommGroup E] [NormedSpac
   have heq : (fun t' : ℝ => deriv (fun s : ℝ => H (s, t')) 0) =ᶠ[𝓝 t]
       (fun y : ℝ => (fderiv ℝ H (0, y)) (1, 0)) := by
     filter_upwards [hH] with y hy
-    exact deriv_fst_line hy
+    exact deriv_prodMk_fst hy
   exact (hderiv'.congr_of_eventuallyEq heq).deriv
 
 private lemma deriv_deriv_snd_fst {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -64,7 +64,7 @@ private lemma deriv_deriv_snd_fst {E : Type*} [NormedAddCommGroup E] [NormedSpac
   have heq : (fun s : ℝ => deriv (fun y : ℝ => H (s, y)) t) =ᶠ[𝓝 0]
       (fun x : ℝ => (fderiv ℝ H (x, t)) (0, 1)) := by
     filter_upwards [hH] with x hx
-    exact deriv_snd_line hx
+    exact deriv_prodMk_snd hx
   exact (hderiv'.congr_of_eventuallyEq heq).deriv
 
 theorem variationField_isJacobi_of_secondOrderODE

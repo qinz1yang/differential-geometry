@@ -563,7 +563,7 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   have hcpos : 0 < c := W'.nonneg.trans_lt hc
   have hkc := hηk c ⟨by linarith only [hη], by linarith only [hη]⟩
   have hk' : lo' ≤ k ∧ k ≤ hi' :=
-    LWindow.mem_range_of_mem_Icc W' ⟨hc, hcc'.trans hc'b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W' ⟨hc, hcc'.trans hc'b⟩ ⟨hkc.1.le, hkc.2.le⟩
   set η₀ := min η (min (c - W'.a) (min (W'.b - c) (v - c))) with hη₀
   have hη₀pos : 0 < η₀ := lt_min hη (lt_min (sub_pos.2 hc)
     (lt_min (sub_pos.2 (hcc'.trans hc'b)) (sub_pos.2 (hcc'.trans_le hc'v))))
@@ -610,7 +610,7 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
   obtain ⟨k', η₂, hη₂, -, hη₂k'⟩ := exists_stage_nhds hc'pos hc'0 hc'h hne
   have hkc' := hη₂k' c' ⟨by linarith only [hη₂], by linarith only [hη₂]⟩
   have hk'' : lo' ≤ k' ∧ k' ≤ hi' :=
-    LWindow.mem_range_of_mem_Icc W' ⟨hc.trans hcc', hc'b⟩ ⟨hkc'.1.le, hkc'.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W' ⟨hc.trans hcc', hc'b⟩ ⟨hkc'.1.le, hkc'.2.le⟩
   have hk'k : k' ≤ k := by
     by_contra h
     have h1 := stageEndTime_le_time_of_lt (not_le.1 h)
@@ -667,10 +667,10 @@ private theorem hasPrefixFamily_step {Z₀ : ThreeSpace} {c c' : ℝ}
         rw [Real.sq_sqrt (Real.sqrt_pos.1 hwpos).le]
         ring
       have hwW : Real.sqrt (T - H.time i.succ) ∈ Ioo W'.a W'.b := ⟨hc.trans h, h2.trans hc'b⟩
-      have hold := LWindow.mem_range_of_mem_Icc W' hwW (j := i.castSucc) (by
+      have hold := LWindow.mem_range_of_mem_clock_Icc W' hwW (j := i.castSucc) (by
         rw [hT, stageEndTime_castSucc]
         exact ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩)
-      have hnew := LWindow.mem_range_of_mem_Icc W' hwW (j := i.succ) (by
+      have hnew := LWindow.mem_range_of_mem_clock_Icc W' hwW (j := i.succ) (by
         rw [hT]
         exact ⟨le_rfl, H.time_le_stageEndTime _⟩)
       rw [hA'gt Z _ _ hold h, hA'gt Z _ _ hnew h]
@@ -743,7 +743,7 @@ private theorem exists_hasPrefixFamily_base {Z₀ : ThreeSpace} (hv : 0 < v)
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hc₁a : W₀.a < c₁ := by rw [ha₀]; exact hc₁.1
   have hk₀ : lo₀ ≤ k₀ ∧ k₀ ≤ last :=
-    LWindow.mem_range_of_mem_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
   set η₀ := min η (W₀.b - c₁) with hη₀def
   have hη₀ : 0 < η₀ := lt_min hη (by linarith)
   have hη₀η : η₀ ≤ η := min_le_left _ _

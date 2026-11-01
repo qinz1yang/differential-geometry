@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Analysis
 
 universe u
 
-theorem abs_sub_lt_div_of_escapeRadii {R d : ℝ} {k : ℕ} (hR : 0 < R)
+theorem abs_sub_lt_div_of_escape_radius_bounds {R d : ℝ} {k : ℕ} (hR : 0 < R)
     (hlo : R * (((k : ℝ) + 1) / ((k : ℝ) + 2)) ≤ d)
     (hhi : d < R * (((k : ℝ) + 2) / ((k : ℝ) + 1))) :
     |d - R| < R / ((k : ℝ) + 1) := by
@@ -139,7 +139,7 @@ theorem exists_subsequence_escape_points {M : ℕ → Type u}
   have hpts_abs : ∀ k : ℕ,
       |distance (I k) (pts k) - R| <
         R / ((k : ℝ) + 1) :=
-    fun k => abs_sub_lt_div_of_escapeRadii hR (hpts k).1 (hpts k).2.1
+    fun k => abs_sub_lt_div_of_escape_radius_bounds hR (hpts k).1 (hpts k).2.1
   have hlim : Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) atTop (nhds 0) := by
     simpa [div_eq_mul_inv, one_div, mul_zero] using
       (tendsto_one_div_add_atTop_nhds_zero_nat (𝕜 := ℝ)).const_mul R

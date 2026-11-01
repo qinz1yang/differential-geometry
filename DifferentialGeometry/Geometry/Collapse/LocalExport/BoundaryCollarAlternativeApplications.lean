@@ -13,17 +13,17 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-namespace BoundaryExportPacket
+namespace BoundaryCollarWithProductOrSeparation
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem nonempty_of_hypotheses (h : boundaryCollapseHypotheses W g K A w₀) (hK : 2 ≤ K)
     (hw : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
-    Nonempty (BoundaryExportPacket W g K A w₀ ε) :=
+    Nonempty (BoundaryCollarWithProductOrSeparation W g K A w₀ ε) :=
   nonempty_of_premises (BoundaryCollapsePremises.ofHypotheses h) hK hw hε hε1
 
-theorem one_le_scaledSplittingRank (P : BoundaryExportPacket W g K A w₀ ε)
+theorem one_le_scaledSplittingRank (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) {γ L : ℝ}
     (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
@@ -41,6 +41,6 @@ theorem one_le_scaledSplittingRank (P : BoundaryExportPacket W g K A w₀ ε)
     (P.adapted i (βs 1) γ L (ρ ((P.cusp.collar i).toFun q₀)) q₀ (hρ _) hβ hβγ hγ1 hL hδβ hεβ
       (hsmall q₀ hq₀ hz98) hz2 hz98 h5 h95).1
 
-end BoundaryExportPacket
+end BoundaryCollarWithProductOrSeparation
 
 end DifferentialGeometry.Geometry.Collapse

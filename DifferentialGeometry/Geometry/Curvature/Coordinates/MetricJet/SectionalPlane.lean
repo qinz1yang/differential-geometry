@@ -110,7 +110,7 @@ theorem apply_connectionFormCurvature_add_of_koszul {E : Type*} [NormedAddCommGr
     (fderiv_fderiv_symm hbd hb2 hsymm)
   have hS : fderiv ℝ (fderiv ℝ b) x X Y Z W = fderiv ℝ (fderiv ℝ b) x Y X Z W :=
     DFunLike.congr_fun (DFunLike.congr_fun ((hb.isSymmSndFDerivAt (by norm_num)).eq X Y) Z) W
-  rw [lower_connectionFormCurvature, lower_connectionFormCurvature_snd]
+  rw [connectionFormCurvature_apply_eq, lower_connectionFormCurvature_snd]
   linarith [hdc X Y Z W, hdc Y X Z W, hS, hc X (Γ x Y Z) W, hc X Z (Γ x Y W),
     hc Y (Γ x X Z) W, hc Y Z (Γ x X W)]
 

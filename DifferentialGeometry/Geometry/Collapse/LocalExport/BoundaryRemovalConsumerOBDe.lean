@@ -48,7 +48,7 @@ include C in
 theorem shared_removed_rows (geom : BoundaryGeometricExports74b C.toChain dec) :
     ∀ σ : SharedFace R.slimPieces, R.slimPieces.endSet σ.1 ⊆
       relInt (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet :=
-  shared_removed_OBDe R (C.hKR geom P)
+  sharedFace_endSet_subset_relInt R (C.hKR geom P)
 
 include C in
 theorem residualSet_disjoint_rows (geom : BoundaryGeometricExports74b C.toChain dec)
@@ -56,7 +56,7 @@ theorem residualSet_disjoint_rows (geom : BoundaryGeometricExports74b C.toChain 
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ P.cut.M₂)
     {Fl Fl' : R.slimPieces.ResidualFace} (hne : Fl ≠ Fl') :
     Disjoint (R.slimPieces.residualSet Fl) (R.slimPieces.residualSet Fl') :=
-  residualSet_disjoint_OBDe R cov (C.hKR geom P) hNew hne
+  residualSet_disjoint_of_neighbourSet R cov (C.hKR geom P) hNew hne
 
 end BoundaryGaf02ChainE
 

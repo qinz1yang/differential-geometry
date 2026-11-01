@@ -140,7 +140,7 @@ private theorem pcoeff_iteratedCovGrad_le
         (metricPerturbationCoefficientH2 (I := I) (M := M) g T)‖ ≤
       27 * ‖iteratedCovGrad (I := I) g 0 2 i T‖ := by
   let Λ := symmRaiseEndo (I := I) (M := M) g T
-  have hslot := insert3_iteratedCovGrad_le (I := I) (M := M) hDim g i Λ
+  have hslot := norm_iteratedCovGrad_slotInsertEndoCc_le_of_finrank_eq_three (I := I) (M := M) hDim g i Λ
   have hbase :
       ‖iteratedCovGrad (I := I) g 1 1 i
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ≤
@@ -311,12 +311,12 @@ private noncomputable def perturbCcLin1
   map_add' := fun T U => by
     apply ContinuousLinearMap.ext
     intro V
-    rw [perturbCoeff4_add, appHs_add, add_apply]
+    rw [metricPerturbationCoefficientH2_add, appHs_add, add_apply]
   map_smul' := fun a T => by
     apply ContinuousLinearMap.ext
     intro V
     simpa only [RingHom.id_apply, smul_apply,
-      perturbCoeff4_smul] using
+      metricPerturbationCoefficientH2_smul] using
       appHs_smul (I := I) (M := M) g 4 4 1 a
         (metricPerturbationCoefficientH2 (I := I) (M := M) g T) V
 

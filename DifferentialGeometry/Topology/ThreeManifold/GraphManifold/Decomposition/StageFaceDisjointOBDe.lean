@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n} {A : SmoothStageGeometry74 W E}
   {D : StageCutChoice74 A}
 
-theorem shared_removed_OBDe (R : StageCutRows74 A D)
+theorem sharedFace_endSet_subset_relInt (R : StageCutRows74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet) :
     ∀ σ : SharedFace R.slimPieces,
@@ -31,7 +31,7 @@ theorem shared_removed_OBDe (R : StageCutRows74 A D)
   rw [hset] at hx0
   exact hKR F' ⟨hx0, hsl⟩
 
-theorem residualSet_disjoint_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem residualSet_disjoint_of_neighbourSet (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (hNew : ∀ e : R.slimPieces.NewEnd, R.slimPieces.endSet e.1 ⊆ D.M₂)

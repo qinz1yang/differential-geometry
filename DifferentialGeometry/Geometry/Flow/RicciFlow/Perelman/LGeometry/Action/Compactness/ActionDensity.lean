@@ -26,7 +26,7 @@ variable {M : Type u} [UniformSpace M] [ChartedSpace H M]
 variable {D : RealTimeInterval}
 
 omit [IsManifold I ∞ M] [CompactSpace M] in
-theorem exists_chart_buf
+theorem exists_compact_chart_buffers
     {m : Nat} (p : Fin m → M) (L : Fin m → Real)
     (u : (i : Fin m) → timeH1 E (L i))
     (htar : ∀ i (r : Icc (0 : Real) (L i)),
@@ -52,7 +52,7 @@ theorem exists_chart_buf
   exact hinto i ⟨r.1, r.2, rfl⟩
 
 omit [InnerProductSpace Real E] [FiniteDimensional Real E] in
-theorem eventually_mem_buf
+theorem eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
     {A : Type*} (f : A → E) (v : Nat → A → E) (K : Set E)
     (hfc : IsCompact (range f)) (hfK : ∀ r, f r ∈ interior K)
     (hv : TendstoUniformly v f atTop) :
@@ -106,14 +106,14 @@ theorem timeH1_uniform
     _ = ε := by field_simp
 
 omit [FiniteDimensional ℝ E] in
-theorem timeH1_deriv_lim
+theorem tendsto_deriv_of_tendsto_timeH1
     {L : Real} (v : Nat → timeH1 E L) (u : timeH1 E L)
     (hv : Tendsto v atTop (nhds u)) :
     Tendsto (fun n ↦ (v n).deriv) atTop (nhds u.deriv) := by
   exact (((timeH1.timeDeriv E L).continuous.tendsto u).comp hv).congr'
     (Eventually.of_forall fun _ ↦ rfl)
 
-theorem exists_flat_nonneg
+theorem exists_contDiff_one_approximation_flat_at_endpoints
     {L : Real} (hL : 0 ≤ L) (u : timeH1 E L) :
     ∃ w : Nat → timeH1 E L, ∃ f : Nat → Real → E,
       (∀ n, ContDiff Real 1 (f n)) ∧
@@ -322,7 +322,7 @@ theorem lAction_h1_lim
   exact lAction_chart_lim S hMet hSc T a b t htmono ht0 htlast p alpha gamma
     u uLim hsrc hrep hsrcLim hrepLim K hKc hKchart huK huLimK
     (fun i ↦ timeH1_uniform (u i) (uLim i) (hu i))
-    (fun i ↦ timeH1_deriv_lim (u i) (uLim i) (hu i))
+    (fun i ↦ tendsto_deriv_of_tendsto_timeH1 (u i) (uLim i) (hu i))
     halpha huniform hreg
 
 omit [CompactSpace M] in
@@ -372,7 +372,7 @@ theorem lAction_c1_dense
     exact (extChartAt I (p i)).map_source (by
       simpa only [extChartAt_source] using hsrcLim i (hshift i r.2))
   obtain ⟨K, hKc, hKtar, huLimInt⟩ :=
-    exists_chart_buf p (fun i ↦ partitionIntervalLength t i) uLim htar
+    exists_compact_chart_buffers p (fun i ↦ partitionIntervalLength t i) uLim htar
   have hKchart (i : Fin m) :
       K i ⊆ interior (extChartAt I (p i)).target := by
     rw [(isOpen_extChartAt_target (I := I) (p i)).interior_eq]
@@ -381,7 +381,7 @@ theorem lAction_c1_dense
       (uLim i).toFun r.1 ∈ K i :=
     interior_subset (huLimInt i r)
   choose w v hvC1 hwv hv0 hvL hvg0 hvgL hw using fun i ↦
-    exists_flat_nonneg (hseg i) (uLim i)
+    exists_contDiff_one_approximation_flat_at_endpoints (hseg i) (uLim i)
   have hvlim (i : Fin m) : TendstoUniformly
       (fun n (r : Icc (0 : Real) (partitionIntervalLength t i)) ↦ v i n r.1)
       (fun r ↦ (uLim i).toFun r.1) atTop := by
@@ -395,7 +395,7 @@ theorem lAction_c1_dense
     isCompact_range (uLim i).continuousOn_toFun.domRestrict
   have hev (i : Fin m) : ∀ᶠ n in atTop,
       ∀ r : Icc (0 : Real) (partitionIntervalLength t i), v i n r.1 ∈ K i :=
-    eventually_mem_buf
+    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
       (fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1)
       (fun n r ↦ v i n r.1) (K i) (hfc i) (huLimInt i) (hvlim i)
   have hall : ∀ᶠ n in atTop, ∀ i,

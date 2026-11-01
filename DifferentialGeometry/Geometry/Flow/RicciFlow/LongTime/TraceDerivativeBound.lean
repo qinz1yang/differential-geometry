@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlabThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -29,7 +29,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 end At
 
@@ -45,7 +45,7 @@ theorem register_yields_closed_rows_gate (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S)
-              (zero : ZSP02SmoothExit74 S)
+              (zero : ZeroDomainExit S)
               (X : SlimExit74 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
               (facts : EdgeCutFacts74
@@ -59,7 +59,7 @@ theorem register_yields_closed_rows_gate (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
               (cf : CircleCutFacts74
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
-              (faces : EDP05HorizontalExitU74
+              (faces : JunctionFaceExitWithCharts
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero)
                 (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab zero X)
                 (S.edgeExitAt B N.strategy_below N.eps_lt Ab zero facts hE)
@@ -78,7 +78,7 @@ theorem register_yields_closed_rows_gate (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                 ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
                 Nonempty (StrongCertificate (Wseq m) (BoundaryTori.empty (Wseq m))) := by
-  obtain ⟨T, hR⟩ := register_yields_closed_rows_at_OCL K hK A hA Wseq gseq hf hg
+  obtain ⟨T, hR⟩ := register_yields_closed_rows_and_strongCertificate_of_exits K hK A hA Wseq gseq hf hg
   refine ⟨T, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, h0, h14, n, hn⟩ := hR R
   refine ⟨εr, δ, Λz, h0, h14, n, fun m hm => ?_⟩
@@ -89,6 +89,6 @@ theorem register_yields_closed_rows_gate (K : ℕ) (hK : 10 ≤ K) (A : ℝ → 
   intro B Ab zero X facts hE cf faces rims hdesc hrank
   exact hB B Ab zero X
     (S.edgeExitAt B N.strategy_below N.eps_lt Ab zero facts hE) cf faces
-    (EDP06CircleAgreementU74.ofCornerData faces rims hdesc hrank)
+    (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
 
 end DifferentialGeometry.Geometry.Collapse

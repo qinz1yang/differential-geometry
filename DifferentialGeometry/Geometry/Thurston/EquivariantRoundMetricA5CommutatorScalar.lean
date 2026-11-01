@@ -156,7 +156,7 @@ theorem normSq0S_covStep_metricRm04_of_finrank_two (hdim : Module.finrank ℝ E 
     (g : SmoothRiemannianMetric I M) (hR : ContMDiff I 𝓘(ℝ, ℝ) ∞ (metricScalarAt g)) (x : M) :
     normSq0S g x (4 + 1) (covStep g 4 (metricRm04 g) x) =
       g.inner x (gradientFun g (metricScalarAt g) x) (gradientFun g (metricScalarAt g) x) := by
-  obtain ⟨e, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
+  obtain ⟨e, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
   rw [normSq0S_identity_eq_sum_sq g x (4 + 1) e (metricInverseInBasis_of_orthonormal g e horth),
     sum_fin_cons, inner_self_eq_sum_sq g e horth]
   have hcomp : ∀ (a : Fin 2) (J : Fin 4 → Fin 2),

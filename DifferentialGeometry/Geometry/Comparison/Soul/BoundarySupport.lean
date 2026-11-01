@@ -90,7 +90,7 @@ private theorem exists_support_chart
       (qy.2 ∈ maxSliceLocus I C → qy.1 ∈ maxSliceLocus I C →
         ∀ t ∈ Icc (0 : ℝ) 1,
           minJoin (I := I) g hEnorm qy.1 qy.2 t ∈ maxSliceLocus I C) := by
-    filter_upwards [branch_minimizing_pair (I := I) B, hjoin] with qy h1 h2
+    filter_upwards [eventually_branch_symm_eq_minimizingVec (I := I) B, hjoin] with qy h1 h2
     exact ⟨⟨h1.1, h1.2.2.1, h1.2.2.2⟩, h2⟩
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hcomb
   have hpclos := subset_closure_maxSliceLocus hEnorm hC hconn hp.1
@@ -170,7 +170,7 @@ private theorem exists_inner_slice
         minJoin (I := I) g hEnorm p y t) ∧
       (y ∈ maxSliceLocus I C →
         ∀ t ∈ Ioc (0 : ℝ) 1, minJoin (I := I) g hEnorm p y t ∈ maxSliceLocus I C) := by
-    filter_upwards [hmap1.eventually (branch_minimizing_pair B),
+    filter_upwards [hmap1.eventually (eventually_branch_symm_eq_minimizingVec B),
       hmap2.eventually (maxSliceLocus_pair (C := C) hEnorm hC B)] with y h1 h2
     exact ⟨h1.1, h1.2.2.1, h1.2.2.2, fun hy => h2 hy hp⟩
   obtain ⟨W, hWsub, hWopen, hpW⟩ := mem_nhds_iff.1 hgood
@@ -284,7 +284,7 @@ private theorem exists_inner_approximation
         minJoin (I := I) g hEnorm xy.1 xy.2 s) ∧
       (xy.2 ∈ maxSliceLocus I C → xy.1 ∈ C →
         ∀ s ∈ Ioc (0 : ℝ) 1, minJoin (I := I) g hEnorm xy.1 xy.2 s ∈ maxSliceLocus I C) := by
-    filter_upwards [branch_minimizing_pair B,
+    filter_upwards [eventually_branch_symm_eq_minimizingVec B,
       hswap.eventually (maxSliceLocus_pair (C := C) hEnorm hC B)] with xy h1 h2
     exact ⟨h1.1, h1.2.2.1, h1.2.2.2, h2⟩
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hgood
@@ -292,7 +292,7 @@ private theorem exists_inner_approximation
     apply (intrinsicGeodesic_continuous (I := I) g hEnorm p v).continuousAt.preimage_mem_nhds
     rw [intrinsicGeodesic_zero]
     exact hQopen.mem_nhds hpQ
-  obtain ⟨A, hA, r, hr, htube⟩ := branch_source_tube B
+  obtain ⟨A, hA, r, hr, htube⟩ := exists_branch_source_tube B
   have hsmall : ∀ᶠ t in 𝓝 (0 : ℝ), t * Real.sqrt (g.inner p v v) < r :=
     (isOpen_lt (continuous_id.mul continuous_const) continuous_const).mem_nhds
       (by simpa using hr)

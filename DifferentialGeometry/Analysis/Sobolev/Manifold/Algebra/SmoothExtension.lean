@@ -168,7 +168,7 @@ lemma image_extChartAt_tsupport_isCompact
   exact hKE.1.image (toEuclidean (E := E)).continuous
 
 omit [IsManifold I ∞ M] in
-lemma image_extChartAt_tsupport_subset_chartTarget
+lemma toEuclidean_image_extChartAt_tsupport_subset_chartTargetEuclid
     {f : M → ℝ} {α : M}
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
     (toEuclidean (E := E)) ''
@@ -191,7 +191,7 @@ lemma contDiff_smoothExtension
         ((extChartAt I α) '' (tsupport f)) := by
       intro hy_in
       apply hy_target
-      exact image_extChartAt_tsupport_subset_chartTarget
+      exact toEuclidean_image_extChartAt_tsupport_subset_chartTargetEuclid
         (I := I) (M := M) (f := f) (α := α) hf_support hy_in
     have hK_compact : IsCompact ((toEuclidean (E := E)) ''
         ((extChartAt I α) '' (tsupport f))) :=
@@ -359,7 +359,7 @@ lemma tsupport_smoothExtension_subset_chartTarget
     tsupport (smoothExtension (I := I) (M := M) α f) ⊆
       chartTargetEuclid (I := I) (M := M) α :=
   (tsupport_smoothExtension_subset_image (I := I) (M := M) α hf_support).trans
-    (image_extChartAt_tsupport_subset_chartTarget (I := I) (M := M) hf_support)
+    (toEuclidean_image_extChartAt_tsupport_subset_chartTargetEuclid (I := I) (M := M) hf_support)
 
 end Chart
 end Sobolev

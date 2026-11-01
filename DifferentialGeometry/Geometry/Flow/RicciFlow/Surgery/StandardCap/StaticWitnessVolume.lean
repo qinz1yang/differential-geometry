@@ -77,7 +77,7 @@ theorem exists_canonicalStaticInsertionWitness_cap_volume_bound (A : ℝ) (hA : 
   intro δ hδ hle k E H M _ _ _ _ _ I _ _ _ _ _ g x₀ d D m ε w
   obtain ⟨hAB, hv⟩ := hvolume δ hδ hle
   have hvol := hv k g x₀ d.oriented
-  rw [volume_scale_factor _ d.scalar_pos] at hvol
+  rw [ofReal_sqrt_inv_pow_three_eq_ofReal_rpow_neg_three_halves _ d.scalar_pos] at hvol
   rw [w.properties.outMetric_eq, w.properties.capMap_eq, w.properties.capInclusion_eq]
   have hfactor :
       ENNReal.ofReal ((metricScalarAt g x₀) ^ (-3 / 2 : ℝ)) *

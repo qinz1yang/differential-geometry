@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFifthFinalP6AN5
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabAnchorInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PointwiseGuardEventAnchor
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
@@ -1095,7 +1095,7 @@ theorem hdistW_finalSlab_guarded :
     hradii hC2 hwin hseedG hkappa
   have hanc := hanchor0_of_topInputsGuarded hβ htl htK hin
   have hslabσ := DifferentialGeometry.RicciFlow.Surgery.Topology.hfinalBranch_slab htl htK (fun n => (K n).toHistory) rfl σ hσ
-  exact ObservedHistory.hdistW_of_firstExit_final_P6DW2 (fun n => (K n).toHistory) Tn aSeed σ haT
+  exact ObservedHistory.uniform_seed_trace_distance_of_first_exit_on_stage (fun n => (K n).toHistory) Tn aSeed σ haT
     hsT has pT seedTrace y R L hR r hL hsmall hclock hRr hwin ha₁ hpin hslabσ.1 hslabσ.2
     (ObservedHistory.eventually_scalar_bound_at_last_stage_of_subseq_driver (fun n => (K n).toHistory) Tn
       aSeed σ haT hsT has pT seedTrace y R L hR (fun φ hφ _ => hdepthAF hanc φ hφ))

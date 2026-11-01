@@ -32,7 +32,7 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem member_separated_to_labelled_certificate_HP {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem member_separated_to_labelled_certificate_of_exit_lift {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A

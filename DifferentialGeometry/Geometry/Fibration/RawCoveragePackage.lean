@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem sgp02_full_row_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem exists_slim_raw_alignment_parameters {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hδr : 0 < δr) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -68,13 +68,13 @@ theorem sgp02_full_row_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
   have hβc : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δr / 100) := hβ1.trans (min_le_right _ _)
   refine ⟨h1 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax P.toLocalChartFamilyQ hβ2 hβ₁
       ((le_max_left _ _).trans hLmax) hΛ hLΛ i hi,
-    sgp02_self P.slim i,
+    sgpRaw_self_identity P.slim i,
     h2 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz
       P.toLocalChartPacketsRVZ.toLocalChartPacketsZ hβ2 hβ₂' ((le_max_right _ _).trans hLmax) hΛ
       hLΛ he hT i hi,
-    fun j hj _ => sgp02_reference_tests P.slim hΔ hβc hj⟩
+    fun j hj _ => sgpSplitMap_reference_tests P.slim hΔ hβc hj⟩
 
-theorem egp03_full_row_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem exists_edge_raw_alignment_parameters {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hδr : 0 < δr) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -136,9 +136,9 @@ theorem egp03_full_row_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
     ζ Λz P.toLocalChartPacketsRVZ.toLocalChartPacketsZ (hb.trans (min_le_left _ _)) hs
     (hβ1.trans (min_le_left _ _)) hLmax hΛ hLΛ hμ hτ he hT i hi
   exact ⟨hE', hS', hZ', rawAlignment_self P.edge i, fun j hj _ => reference_tests P.edge hΔ hbc hj,
-    fun j hj => sgp02_reference_tests P.slim hΔ hβc hj.1⟩
+    fun j hj => sgpSplitMap_reference_tests P.slim hΔ hβc hj.1⟩
 
-theorem sgp02_raw_lipschitz_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem sgpRaw_lipschitz_with_error {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hδr : 0 < δr) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -154,7 +154,7 @@ theorem sgp02_raw_lipschitz_PKG {Δ β₂ δr E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ 
         ∀ i ∈ P.slim.centres, ∀ x ∈ ball i (100 * (1000000 * Δ) * ρ i),
           ∀ x' ∈ ball i (100 * (1000000 * Δ) * ρ i),
             |sgpRaw P.slim i x - sgpRaw P.slim i x'| ≤ (ρ i)⁻¹ * dist x x' + δr := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := sgp02_full_row_PKG hΔ hβ₂ hβ₂1 hδr hE
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_slim_raw_alignment_parameters hΔ hβ₂ hβ₂1 hδr hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM P
     hβ2 hβ1 hLmax hΛ hLΛ he hT i hi x hx x' hx'

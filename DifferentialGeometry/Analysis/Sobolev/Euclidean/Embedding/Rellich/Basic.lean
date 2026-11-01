@@ -199,7 +199,7 @@ lemma eLpNorm_translate_sub_le_sum_components
     eLpNorm_fderiv_le_sum_components (d := d) hp_one hφ
   gcongr
 
-lemma eLpNorm_grad_eq_restrict
+lemma eLpNorm_fderiv_single_eq_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ : E → ℝ} (hφ_smooth : ContDiff ℝ (⊤ : ℕ∞) φ)
     (hφ_sub : tsupport φ ⊆ Ω)
@@ -223,7 +223,7 @@ lemma eLpNorm_grad_eq_restrict
     (f := fun x => (fderiv ℝ φ x) (EuclideanSpace.single i 1)) hΩ_meas
 
 omit [NeZero d] in
-lemma eLpNorm_phi_sub_indicator_eq
+lemma eLpNorm_sub_indicator_eq_eLpNorm_sub_restrict
     {Ω : Set E} (hΩ_meas : MeasurableSet Ω)
     {φ u : E → ℝ}
     (hφ_sub : tsupport φ ⊆ Ω)
@@ -287,7 +287,7 @@ theorem eLpNorm_translate_sub_le_of_memW01p
         (fun n => eLpNorm (fun x => φ n x - Ω.indicator u x) p volume) =
           (fun n => eLpNorm (fun x => φ n x - u x) p (volume.restrict Ω)) := by
       funext n
-      exact eLpNorm_phi_sub_indicator_eq (d := d) hΩ_meas (hφ_sub n) (φ := φ n) (u := u)
+      exact eLpNorm_sub_indicator_eq_eLpNorm_sub_restrict (d := d) hΩ_meas (hφ_sub n) (φ := φ n) (u := u)
     rw [hEq]
     exact hφ_fun
   set LHS : ℝ≥0∞ :=
@@ -380,7 +380,7 @@ theorem eLpNorm_translate_sub_le_of_memW01p
           eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p
             (volume.restrict Ω) := by
     intro n i
-    exact eLpNorm_grad_eq_restrict (d := d) hΩ_meas (hφ_smooth n) (hφ_sub n) i
+    exact eLpNorm_fderiv_single_eq_restrict (d := d) hΩ_meas (hφ_smooth n) (hφ_sub n) i
   have hgrad_triangle : ∀ n i,
       eLpNorm (fun x => (fderiv ℝ (φ n) x) (EuclideanSpace.single i 1)) p
           (volume.restrict Ω) ≤

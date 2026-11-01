@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalCondP6FCKRoute
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ConditionalLateHamiltonIveyExclusion
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteBridgeP6JA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixBridge
 
 set_option autoImplicit false
 

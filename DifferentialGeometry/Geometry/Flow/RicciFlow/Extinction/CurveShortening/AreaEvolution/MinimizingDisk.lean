@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.A
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaError.Diffeomorphism
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.AreaEvolution.Diffeomorphism
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.ConformalAreaDensity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparisonEndpoint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.Width.PlateauUpperComparison
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ExistenceReduction
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers

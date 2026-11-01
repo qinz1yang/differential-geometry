@@ -96,7 +96,7 @@ theorem thin_barrier {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hmodel : ballVolume H.metric (Tr.cuspMap q p) 4 ≤
       ENNReal.ofReal (A q * Real.exp (-(p.2.val 0 - 4)) * (p.2.val 0 + 4 - (p.2.val 0 - 4))) := by
     unfold ballVolume
-    refine (MeasureTheory.measure_mono ((ball_subset_window_S26 Tr q p (by norm_num) hs4).trans ?_)).trans
+    refine (MeasureTheory.measure_mono ((riemannianBallOf_subset_cuspMap_height_window Tr q p (by norm_num) hs4).trans ?_)).trans
       (hA q _ _ (by linarith) (by linarith))
     refine image_mono fun z hz => ?_
     have hz' := abs_lt.mp (show |z.2.val 0 - p.2.val 0| < 4 from hz)

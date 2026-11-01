@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceSeeds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.L862ChildBall_O34
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ChildBall
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

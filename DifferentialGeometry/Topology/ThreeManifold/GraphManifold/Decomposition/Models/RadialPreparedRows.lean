@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLocalFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialPiecePartition
 
@@ -62,7 +62,7 @@ def radialRows : Rows carrier boundary where
   junctions := radialJunctions
   labelledTubes := radialLabelledTubes
 
-def radialGlobalFaces : GlobalFaceFunctionsV2 radialRows where
+def radialGlobalFaces : GlobalFaceFunctionsWithLocalCorners radialRows where
   base := ⊤
   cbase_subset := fun _ _ => mem_univ _
   Face := Fin 2

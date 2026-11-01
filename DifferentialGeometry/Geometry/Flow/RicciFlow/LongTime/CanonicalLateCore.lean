@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedLateP6X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorBlowupExclusion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -50,10 +50,10 @@ theorem rim_mem_source_zero (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 
   have hjB : j ∈ S.family.edgeB.centres := hj
   obtain ⟨-, -, h39, h41, -, -⟩ :=
     C.rim_region hc hC ⟨j, (Set.Finite.mem_toFinset _).mpr hjB⟩ hd hη ht hT
-  have hηj : S.edgeEta j q = S.family.edgeB.coord_BCG1 j hjB q := by
+  have hηj : S.edgeEta j q = S.family.edgeB.coordOfMem j hjB q := by
     unfold BoundarySupplyCore.edgeEta
     rw [dite_eq_left hjB]
-  have hηc : |S.family.edgeB.coord_BCG1 j hjB q| ≤ 10 * Δ := by
+  have hηc : |S.family.edgeB.coordOfMem j hjB q| ≤ 10 * Δ := by
     rw [← hηj]
     linarith
   have hraw : S.edgeHeightRaw q = S.family.edgeB.smoothing q / S.rho q.val := rfl

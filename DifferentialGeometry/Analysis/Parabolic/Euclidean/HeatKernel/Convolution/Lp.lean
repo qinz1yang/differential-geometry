@@ -750,7 +750,7 @@ theorem integral_norm {t : ℝ} (ht : 0 < t) (v : V) :
       rw [integral_const_mul, integral_heatD1Maj ht]
     _ = ‖v‖ * (heatScale t)⁻¹ * heatC1 V := by ring
 
-theorem integral_norm_D2 {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_norm_heatD2_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2 t v w x‖) ≤
       ‖v‖ * ‖w‖ * t⁻¹ * heatC2 V := by
   calc
@@ -807,7 +807,7 @@ theorem heatD2Lp_norm {t : ℝ} (ht : 0 < t) (v w : V)
     ‖heatD2Lp t v w u‖ ≤
       (‖v‖ * ‖w‖ * t⁻¹ * heatC2 V) * ‖u‖ := by
   refine (lpKernel_norm_le (heatD2_int ht v w) u).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D2 ht v w) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm_heatD2_le ht v w) (norm_nonneg _)
 
 end HeatLp
 

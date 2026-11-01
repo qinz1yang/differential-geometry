@@ -134,7 +134,7 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set (X i)) ∧
               tsupport c.cutoff ⊆
                 @ball (X i) (mX i).toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-              (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+              (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
               Nonempty (SlimProductModel c K)) ∧
         ∃ Je : Set (X i), Je.Finite ∧
         (∀ j ∈ Je, @isEdgePoint.{u, 0} (X i)
@@ -239,7 +239,7 @@ theorem eventually_simultaneous_slim_packets_with_models_reordered
     linarith only [h]
   have hv : 0 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) :=
     div_pos (div_pos hw (by linarith only [hden])) (mul_pos (by norm_num) hI)
-  have hsplit_data := exists_slimPacket_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv
+  have hsplit_data := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
   cases hsplit_data
   rename_i βf hsplit_rest1

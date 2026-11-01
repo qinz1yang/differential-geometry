@@ -720,7 +720,7 @@ lemma chartRicciSecondOrderPrincipalSymbol_zero
   rw [Finset.sum_const_zero, Finset.sum_const_zero, mul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma partialDeriv_partialDeriv_add_apply
+lemma partialDeriv_partialDeriv_add
     (h₁ h₂ : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((h₁ + h₂) a b)) y =
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h₁ a b)) y +
@@ -738,7 +738,7 @@ lemma partialDeriv_partialDeriv_add_apply
         (partialDeriv_perturbation_differentiableAt h₂ q a b y)]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma partialDeriv_partialDeriv_smul_apply
+lemma partialDeriv_partialDeriv_smul
     (c : ℝ) (h : ChartMetricPerturbation E) (p q a b : Fin (Module.finrank ℝ E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q ((c • h) a b)) y =
       c * DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) q (h a b)) y := by
@@ -765,10 +765,10 @@ theorem chartRicciSecondOrderPrincipalSymbol_add
   refine Finset.sum_congr rfl (fun j _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [partialDeriv_partialDeriv_add_apply h₁ h₂ j i l k y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ k l i j y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ j l i k y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ k i l j y]
+  rw [partialDeriv_partialDeriv_add h₁ h₂ j i l k y,
+    partialDeriv_partialDeriv_add h₁ h₂ k l i j y,
+    partialDeriv_partialDeriv_add h₁ h₂ j l i k y,
+    partialDeriv_partialDeriv_add h₁ h₂ k i l j y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -792,10 +792,10 @@ theorem chartRicciSecondOrderPrincipalSymbol_smul
          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h i k)) y -
          DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (h l j)) y)) := by
     intro j l
-    rw [partialDeriv_partialDeriv_smul_apply c h j i l k y,
-      partialDeriv_partialDeriv_smul_apply c h k l i j y,
-      partialDeriv_partialDeriv_smul_apply c h j l i k y,
-      partialDeriv_partialDeriv_smul_apply c h k i l j y]
+    rw [partialDeriv_partialDeriv_smul c h j i l k y,
+      partialDeriv_partialDeriv_smul c h k l i j y,
+      partialDeriv_partialDeriv_smul c h j l i k y,
+      partialDeriv_partialDeriv_smul c h k i l j y]
     ring
   rw [Finset.sum_congr rfl (fun j _ =>
     Finset.sum_congr rfl (fun l _ => hsummand j l))]

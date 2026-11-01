@@ -67,6 +67,6 @@ theorem boundary_packets_BFR_out
         BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n) (B n) (n : ℝ)
           Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN := by
   delta BoundaryPacketsOutBFR
-  exact lc88_boundary_packets_BFR_BCG5 K hK A hA
+  exact exists_boundary_packets_rank_le_two K hK A hA
 
 end DifferentialGeometry.Geometry.Collapse

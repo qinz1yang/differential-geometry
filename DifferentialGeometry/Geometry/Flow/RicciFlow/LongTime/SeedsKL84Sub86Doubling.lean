@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Doubling_O16
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBackwardDoubling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

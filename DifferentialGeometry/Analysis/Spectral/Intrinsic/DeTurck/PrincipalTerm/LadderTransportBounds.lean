@@ -478,7 +478,7 @@ private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric 
         (oneMinusConnLapSmooth (I := I) g 0 (t + 2) U) := by
   unfold oneMinusConnLapSmooth
   rw [homTensorRSFieldApply_swap_rawConnLap_comm (I := I) (M := M) g t F hF U,
-    termSwap_homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
+    homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
       (rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
 
 omit [SigmaCompactSpace M] in

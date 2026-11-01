@@ -86,7 +86,7 @@ theorem exists_terminal_preimage_of_past_seed_ball
     have hnorm := sqrt_le_inv_sq_of_scale_bound hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
-    have hraw := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq (S.base.metric s) x z
+    have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner (S.base.metric s) x z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc

@@ -110,7 +110,7 @@ private theorem integrable_riemannianFiberNormSq_mul
     (continuous_riemannianFiberNormSq g r₂ s₂ T)).integrable_of_hasCompactSupport
     (HasCompactSupport.of_compactSpace _)
 
-theorem young_term_split
+theorem young_inequality_two_term
     (wi wl CS CT ΛS ΛT NS NT Iφp Iψq : ℝ)
     (hwi_nn : 0 ≤ wi) (hwl_nn : 0 ≤ wl) (hwsum : wi + wl = 1)
     (hCS : 0 ≤ CS) (hCT : 0 ≤ CT) (hΛS : 0 ≤ ΛS) (hΛT : 0 ≤ ΛT)
@@ -405,7 +405,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_le
           rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_term_split wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
           (NS m) (NT m)
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
           (norm_nonneg _) (norm_nonneg _) hIφp_nn hIψq_nn hSe hTe

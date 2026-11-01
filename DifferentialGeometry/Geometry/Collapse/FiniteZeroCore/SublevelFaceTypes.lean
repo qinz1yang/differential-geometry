@@ -91,7 +91,7 @@ def closedCellLevelHomeomorph :
       · intro hx
         exact ⟨⟨x, le_of_eq hx⟩, hx, rfl⟩))
 
-theorem PointSoulCoreSublevel.frontier_sphere_ZSP35 (hA : IsClosed A)
+theorem PointSoulCoreSublevel.frontier_sphere (hA : IsClosed A)
     (h : PointSoulCoreSublevel Nc A) : Nonempty (frontier A ≃ₜ Metric.sphere (0 : E3) 1) := by
   obtain ⟨F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀, Ψ, hAs, hΨA, Φ, -,
     hΦ⟩ := h
@@ -137,7 +137,7 @@ theorem CircleSoulCoreSublevel.frontier_torus (hA : IsClosed A)
     (Q := fun z : {y : Nc // ‖(D.symm y).2‖ ≤ T₀} => ‖(D.symm z.val).2‖ = T₀) (fun y => hΦ y)
   exact ⟨e1.trans (e2.trans (e3.symm.trans solidTorusLevelHomeomorph))⟩
 
-theorem ProjectiveSoulCoreSublevel.frontier_sphere_ZSP35 (hA : IsClosed A)
+theorem ProjectiveSoulCoreSublevel.frontier_sphere (hA : IsClosed A)
     (h : ProjectiveSoulCoreSublevel Nc A) :
     Nonempty (frontier A ≃ₜ Metric.sphere (0 : E3) 1) := by
   obtain ⟨B, k1, k2, k3, k4, k5, k6, F, i1, i2, i3, V, j1, j2, j3, j4, j5, j6, j7, D, hd, T₀, hT₀,
@@ -227,9 +227,9 @@ theorem zero_sublevel_frontier_type [IsManifold I3 ∞ M] {oM : ManifoldOrientat
       Nonempty (frontier A ≃ₜ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
   rcases h with h | h | h | h | h
   · exact Or.inl ⟨h.1, h.frontier_eq_empty⟩
-  · exact Or.inr (Or.inl (h.frontier_sphere_ZSP35 hA))
+  · exact Or.inr (Or.inl (h.frontier_sphere hA))
   · exact Or.inr (Or.inr (h.frontier_torus hA))
-  · exact Or.inr (Or.inl (h.frontier_sphere_ZSP35 hA))
+  · exact Or.inr (Or.inl (h.frontier_sphere hA))
   · exact Or.inr (Or.inr (h.frontier_torus hA))
 
 end Cases

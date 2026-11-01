@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Hyperbolic.ThinRegionCharts
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.DepthTowerHGD
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Orientation
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.PeripheralLattice
-import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
+import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
 set_option autoImplicit false
 

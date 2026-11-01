@@ -157,7 +157,7 @@ theorem guard_puncturedConeEnd :
   exact ⟨W, hWc, qW, delta, hdelta, hK, hcover, hcone, xW, hxW, hQW',
     ((2 * (1 / 4000000 : ℝ))⁻¹) ^ 2 / 8, by norm_num, hlower', hupper'⟩
 
-theorem guard_puncturedConeEnd_v2_C11SP :
+theorem exists_puncturedConeApproximation_of_neckedRay :
     ∀ (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel) (rho : ℝ)
       (hrho : 0 < rho),
       (let _ : EMetricSpace Pl.M := Pl.emetricSpace

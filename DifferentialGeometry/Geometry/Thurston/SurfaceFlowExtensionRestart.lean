@@ -32,7 +32,7 @@ theorem extendsPastEndpoint_of_smooth_endpoint_family {Tm : ℝ} (hTm : 0 < Tm)
         TotalSpace (E →L[ℝ] E →L[ℝ] ℝ)
           (fun x => TangentSpace I x →L[ℝ] TangentSpace I x →L[ℝ] ℝ)))
       (Ioo 0 (Tm + ε) ×ˢ (univ : Set M))) :
-    ExtendsPastEndpoint (I := I) hTm S := by
+    extendsPastTerminalTime (I := I) hTm S := by
   obtain ⟨d, hd, Q, hQ0, -, hQjoint, hQpde⟩ :=
     exists_completeBoundedCurvatureSolutionOn_of_compact (I := I) (M := M) (k Tm)
   set r := Q.solution.base.metric with hr

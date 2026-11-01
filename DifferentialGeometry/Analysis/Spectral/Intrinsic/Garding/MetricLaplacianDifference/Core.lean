@@ -45,8 +45,8 @@ abbrev ScalarH2Core (g : SmoothRiemannianMetric I M) :=
 omit [FiniteDimensional Real E] [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 theorem toRS0_sub {x : M} (A B : Tensor0SSpace 0 I x) :
-    Tensor0SSpace.toRS0 (A - B) =
-      Tensor0SSpace.toRS0 A - Tensor0SSpace.toRS0 B := by
+    Tensor0SSpace.toTensorRSSpace (A - B) =
+      Tensor0SSpace.toTensorRSSpace A - Tensor0SSpace.toTensorRSSpace B := by
   apply ContinuousLinearMap.ext
   intro c
   change (tensor0SSpaceEvalScalar (𝕜 := Real) (I := I) (M := M) x) c • (A - B) =
@@ -68,7 +68,7 @@ theorem lapDiffSec_apply
     (g h : SmoothRiemannianMetric I M)
     (v : ScalarH2Core (I := I) (M := M) g) (x : M) :
     (lapDiffSec (I := I) (M := M) g h v).toSection x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
           (ΔG (I := I) h ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x -
             ΔG (I := I) g ⟨_, (reprScalar0_smooth (I := I) (M := M) v.1 v.2)⟩ x)) := by

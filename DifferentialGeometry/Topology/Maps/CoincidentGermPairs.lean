@@ -27,9 +27,9 @@ theorem isOpen_fst_image_coincidentGermPairs
   let b' : f ⁻¹' {f a} := ⟨b, hab.2.1.symm⟩
   have hab' : a' ≠ b' := fun h => hab.1 (congrArg Subtype.val h)
   have hmapA : Filter.map f (𝓝 a) = 𝓝[f '' U a'] (f a) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU a').1 (hU a').2.2 (hU a').2.1
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding (hU a').1 (hU a').2.2 (hU a').2.1
   have hmapB : Filter.map f (𝓝 b) = 𝓝[f '' U b'] (f b) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU b').1 (hU b').2.2 (hU b').2.1
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding (hU b').1 (hU b').2.2 (hU b').2.1
   have hrelative : 𝓝[f '' U a'] (f a) = 𝓝[f '' U b'] (f a) := by
     have hh := hmapA.symm.trans (hab.2.2.trans hmapB)
     rwa [← hab.2.1] at hh
@@ -48,8 +48,8 @@ theorem isOpen_fst_image_coincidentGermPairs
     subst w
     exact Set.disjoint_left.mp (hdisj hab') hzU hwU
   refine ⟨(z, w), ⟨hzw, hfw.symm, ?_⟩, rfl⟩
-  rw [map_nhds_eq_image_nhdsWithin_of_embedded_open (hU a').1 (hU a').2.2 hzU,
-    map_nhds_eq_image_nhdsWithin_of_embedded_open (hU b').1 (hU b').2.2 hwU, hfw]
+  rw [map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding (hU a').1 (hU a').2.2 hzU,
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding (hU b').1 (hU b').2.2 hwU, hfw]
   apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
   apply eventuallyEqSet_iff.mpr
   exact Filter.mem_of_superset (hWopen.mem_nhds hzW) hWsub

@@ -294,26 +294,26 @@ theorem normDiscRadiusDiffeomorph_apply {m : ℕ} (hd : Module.finrank ℝ (EB �
     (normDiscRadiusDiffeomorph (IB := IB) hd S T hS hT z).val =
       (⟨z.val.proj, (T / S) • z.val.2⟩ : TotalSpace F V) := rfl
 
-theorem circleLineBundle_total_dimension :
+theorem finrank_circleLineBundle_totalSpace_eq_two :
     Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1)) × ℝ) = 1 + 1 := by simp
 
 def circleLineDiscRadiusTwo :
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_total_dimension 1 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 1 (by norm_num)
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_total_dimension 2 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num)
     Diffeomorph (morseModelWithCornersHalfSpace 1) (morseModelWithCornersHalfSpace 1)
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}
       {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 2} ∞ :=
-  normDiscRadiusDiffeomorph (IB := 𝓡 1) circleLineBundle_total_dimension 1 2
+  normDiscRadiusDiffeomorph (IB := 𝓡 1) finrank_circleLineBundle_totalSpace_eq_two 1 2
     (by norm_num) (by norm_num)
 
 theorem circleLineDiscRadiusTwo_apply
     (z : {z : TotalSpace ℝ (Bundle.Trivial Circle ℝ) // ‖z.2‖ ≤ 1}) :
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_total_dimension 1 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 1 (by norm_num)
     let := normClosedDiscBundleChartedSpace (IB := 𝓡 1) (V := Bundle.Trivial Circle ℝ)
-      circleLineBundle_total_dimension 2 (by norm_num)
+      finrank_circleLineBundle_totalSpace_eq_two 2 (by norm_num)
     (circleLineDiscRadiusTwo z).val = ⟨z.val.proj, (2 : ℝ) • z.val.2⟩ := by
   simp only [circleLineDiscRadiusTwo, normDiscRadiusDiffeomorph_apply, div_one]
 

@@ -86,7 +86,7 @@ private theorem metricCovariantDerivative_rm04_eq_zero_of_constant_sectional
   rw [covStep_metricRm04_eq_zero_of_constant_sectional g κ hsec]
   rfl
 
-theorem iteratedMetricCovariantDerivative_rm04_eq_zero_of_constant_sectional
+theorem iteratedMetricCovariantDerivative_metricRm04At_eq_zero_of_constant_sectional
     (g : SmoothRiemannianMetric I M) (κ : ℝ)
     (hsec : ∀ (x : M) (v w : TangentSpace I x),
       metricRm04StandardAt g x v w w v =
@@ -114,7 +114,7 @@ theorem curvatureDerivativeNorm_eq_zero_of_constant_sectional
         κ * (g.inner x v v * g.inner x w w - g.inner x v w * g.inner x v w))
     (k : ℕ) (hk : 0 < k) (x : M) : curvatureDerivativeNorm g k x = 0 := by
   unfold curvatureDerivativeNorm
-  rw [iteratedMetricCovariantDerivative_rm04_eq_zero_of_constant_sectional g κ hsec k hk]
+  rw [iteratedMetricCovariantDerivative_metricRm04At_eq_zero_of_constant_sectional g κ hsec k hk]
   change Real.sqrt (normSq0S g x (4 + k) 0) = 0
   rw [(normSq0S_eq_zero_iff g x (4 + k) 0).mpr rfl, Real.sqrt_zero]
 

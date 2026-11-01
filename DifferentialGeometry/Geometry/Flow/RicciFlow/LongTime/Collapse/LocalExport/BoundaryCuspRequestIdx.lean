@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequestIdx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapsePacketIdx
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPacketsSuccessor
 
 set_option autoImplicit false
 
@@ -64,7 +64,7 @@ theorem boundaryCollapse_packet_request_succ
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -122,7 +122,7 @@ theorem boundaryCollapse_packet_request_succ
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   obtain ⟨δS, hδS, a₂, ha₂, hT3⟩ :=
     boundaryCollapse_packet_succ hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩

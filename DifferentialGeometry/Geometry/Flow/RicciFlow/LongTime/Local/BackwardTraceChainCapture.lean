@@ -326,7 +326,7 @@ private theorem exists_cap_capture_of_chain_point_without_trace_of_comparison_P6
     (mul_nonneg (Real.exp_pos _).le hsum0) hwin'
   exact ⟨j, hlj, Classical.choice (htr (pc 0) hyS), b, x, hxeq.symm, hxn', hsM, hage⟩
 
-theorem capWindowPoint_of_chain_point_without_trace_P6L {p : CutoffParameters}
+theorem capWindowPoint_of_chain_point_without_trace_on_region {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
     (hscale : ∀ i b z, ((records i).static b).neck.scale / 2 ≤
@@ -394,7 +394,7 @@ theorem capWindowPoint_of_chain_point_without_trace_P6L {p : CutoffParameters}
   rw [← div_eq_mul_inv, le_div_iff₀ ((records j).static b).neck.scale_pos]
   simpa only [mul_comm] using hage.trans hθ
 
-theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L
+theorem capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_on_region
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)

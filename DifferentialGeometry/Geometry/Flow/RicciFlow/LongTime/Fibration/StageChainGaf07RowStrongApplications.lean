@@ -33,22 +33,22 @@ theorem row_strong {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
     (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) :
-    type_of% (Gaf02ChainEJA.gaf07_row_strong_GAFD C hβ hd hK oM) :=
-  by exact C.gaf07_row_strong_GAFD hβ hd hK oM
+    type_of% (Gaf02ChainEJA.circle_slim_local_triviality C hβ hd hK oM) :=
+  by exact C.circle_slim_local_triviality hβ hd hK oM
 
-theorem eventually_gaf07_rowsSourceZ_strong_GAFD (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem eventually_exists_chain_with_circle_slim_local_triviality (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ (hβ : R.β 2 ≤ 1 / 10000000) (hd : R.later.circle.γ + R.β 2 < 1 / 10) (h5 : 5 ≤ K),
-              type_of% (Gaf02ChainEJA.gaf07_row_strong_GAFD S.chain hβ hd h5
+              type_of% (Gaf02ChainEJA.circle_slim_local_triviality S.chain hβ hd h5
                 M.orientation) := by
   have key := exists_closedChainEZRowsSource_tcp01 K hK A hA Wseq gseq hf hg
   have h5 : 5 ≤ K := by omega
@@ -58,14 +58,14 @@ theorem eventually_gaf07_rowsSourceZ_strong_GAFD (K : ℕ) (hK : 10 ≤ K) (A : 
       ⟨hM.1, fun x₀ => (hM.2 x₀).imp fun S hS =>
         ⟨hS, (hT.2.2 R).1.1, (hT.2.2 R).1.2, h5,
           by
-            exact S.chain.gaf07_row_strong_GAFD (hT.2.2 R).1.1 (hT.2.2 R).1.2 h5
+            exact S.chain.circle_slim_local_triviality (hT.2.2 R).1.1 (hT.2.2 R).1.2 h5
               M.orientation⟩⟩⟩
 
 section Dihedral
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem exists_gaf07_row_strong_dihedralTiny_GAFD (Kj : ℕ) :
+theorem exists_dihedralTiny_chain_with_circle_slim_local_triviality (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
         (dihedralRowZ5 β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
@@ -75,7 +75,7 @@ theorem exists_gaf07_row_strong_dihedralTiny_GAFD (Kj : ℕ) :
         (dihedralRowZ5 β₂ γc Lmax σs ζ h).slim.centres = ∅ ∧
         ∃ (hβ : dihedralTinyRowBeta β₂ 2 ≤ 1 / 10000000)
           (hd : (0 : ℝ) + dihedralTinyRowBeta β₂ 2 < 1 / 10) (h5 : 5 ≤ 5),
-          type_of% (Gaf02ChainEJA.gaf07_row_strong_GAFD C hβ hd h5
+          type_of% (Gaf02ChainEJA.circle_slim_local_triviality C hβ hd h5
             dihedralTinyOrientation) := by
   exact (exists_gaf02ChainEJA_rowsZ5_dihedralTiny Kj).imp fun _ h => h.imp fun _ h =>
     h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h => h.imp fun _ h =>
@@ -83,7 +83,7 @@ theorem exists_gaf07_row_strong_dihedralTiny_GAFD (Kj : ℕ) :
     h.imp fun C hC => ⟨rfl, rfl, rfl, (dihedralTinyRowBeta_two _).trans_le hC.2.1,
       by rw [zero_add, dihedralTinyRowBeta_two]; linarith [hC.2.1], le_rfl,
       by
-        exact C.gaf07_row_strong_GAFD ((dihedralTinyRowBeta_two _).trans_le hC.2.1)
+        exact C.circle_slim_local_triviality ((dihedralTinyRowBeta_two _).trans_le hC.2.1)
           (by rw [zero_add, dihedralTinyRowBeta_two]; linarith [hC.2.1]) le_rfl
           dihedralTinyOrientation⟩
 

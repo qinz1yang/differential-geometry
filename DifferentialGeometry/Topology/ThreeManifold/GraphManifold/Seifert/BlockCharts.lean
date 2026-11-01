@@ -533,18 +533,18 @@ theorem SeifertBlockCharts.longitude_core {W : CompactCarrier.{u}} {d : SeifertD
     C.a m * (-(d.fillingSlope m).2) + C.b m * (d.fillingSlope m).1 = 1 := by
   linear_combination C.bezout m
 
-theorem chartBezout_regression_5_2 :
+theorem chartBezout_identity_and_congruence_five_two :
     (5 : ℤ) * 1 - 2 * 2 = 1 ∧ Int.ModEq 5 ((-2) * 2) 1 ∧
       (-2 : ℤ) % 5 = 3 ∧ (3 : ℤ) % 5 ≠ 2 % 5 := by
   decide
 
-theorem chartBezout_regression_2_1 :
+theorem chartBezout_identity_and_congruence_two_one :
     (2 : ℤ) * 1 - 1 * 1 = 1 ∧ Int.ModEq 2 ((-1) * 1) 1 := by decide
 
-theorem chartBezout_regression_3_1 :
+theorem chartBezout_identity_and_congruence_three_one :
     (3 : ℤ) * 1 - 2 * 1 = 1 ∧ Int.ModEq 3 ((-2) * 1) 1 := by decide
 
-theorem chartBezout_regression_3_2 :
+theorem chartBezout_identity_and_congruence_three_two :
     (3 : ℤ) * 1 - 1 * 2 = 1 ∧ Int.ModEq 3 ((-1) * 2) 1 := by decide
 
 def SeifertBlock.unfilledCharts {W : CompactCarrier.{u}} {d : SeifertData}
@@ -2203,15 +2203,15 @@ theorem SeifertBlock.exists_charts_of_linear {W : CompactCarrier.{u}} {d : Seife
     · exact Or.inl (hR.symm ▸ hp)
     · exact Or.inr htube
 
-theorem SeifertBlock.exists_charts {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlock.exists_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) :
     Nonempty (SeifertBlockCharts W d) :=
   (B.linearized hT).exists_charts_of_linear (B.linearized_matching hT)
 
-theorem SeifertBlock.exists_closed_charts {W : CompactCarrier.{u}} {d : SeifertData}
+theorem SeifertBlock.exists_closed_charts_of_torusMappingClassLinear {W : CompactCarrier.{u}} {d : SeifertData}
     (hT : TorusMappingClassLinear) (B : SeifertBlock W d) (h : d.ports = 0) :
     Nonempty (SeifertBlockCharts W d) := by
-  exact (And.intro (B.exists_charts hT) h).1
+  exact (And.intro (B.exists_charts_of_torusMappingClassLinear hT) h).1
 
 def mobiusCharts : SeifertBlockCharts mobiusBundleCarrier.{u} mobiusData :=
   Classical.choice (mobiusBlock.exists_charts_of_linear (fun m => by

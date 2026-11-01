@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance carrierCharts_ProductX135ECM :
+local instance carrierChartsProduct :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
   (inferInstance :
     ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0})

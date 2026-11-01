@@ -79,7 +79,7 @@ theorem paired_halfdisk_inward_conormals_ne_zero_of_transverse
     · exact (le_rfl : (0 : ℝ) ≤ 0)
     · simpa only [Metric.mem_closedBall, Complex.ofReal_zero, dist_self] using hr.le
   have huniq : UniqueMDiffWithinAt 𝓘(ℝ, ℂ) H 0 :=
-    uniqueMDiffOn_closed_halfdisk hr 0 hH0
+    uniqueMDiffOn_closedHalfDisk_zero hr 0 hH0
   have hdψ₁ : MDifferentiableAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ₁ 0 :=
     (hψ₁sm.contMDiffOn.contMDiffAt (ψ₁.open_source.mem_nhds hz₁)).mdifferentiableAt
       (by simp)

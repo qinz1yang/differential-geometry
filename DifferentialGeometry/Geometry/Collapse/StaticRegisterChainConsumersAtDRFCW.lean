@@ -13,10 +13,10 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsLink
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Realization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ValidityRows
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
 import DifferentialGeometry.Geometry.Metric.Basic
@@ -25,7 +25,7 @@ import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Closed
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideRimProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
@@ -64,8 +64,8 @@ theorem certificate_atDR (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       ∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
@@ -149,8 +149,8 @@ theorem closed_binding_atDR (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       ∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
@@ -182,10 +182,10 @@ theorem closed_binding_atDR (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
               R.stage.e 2 + 2 * R.stage.c 1) < R.stage.c 2) ∧
         100 * (gafDerivativeBound + 1) *
             (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage ∧
         (∀ j, 2 * stageCwAt R.stage j / R.stage.Sig j ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage / 100) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage / 100) ∧
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),

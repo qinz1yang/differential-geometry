@@ -89,7 +89,7 @@ theorem face_partition_part1 {Bs : Bases C.toChain}
   obtain ⟨hRX, hVe, -, hRsat, -⟩ := hG6
   have hβ2' : β 2 < 1 := by linarith
   have hF1 := C.wholeDiskBoundary_eq_wholeCircleFiber h3βc hβ2' hγ hγ34
-    C.validity.c_two_lt_E4 hC WF
+    C.validity.c_two_lt_one_hundred_thousandth hC WF
   have hM₂c : IsClosed Kc.M₂ := Kc.isClosed_M₂
   have hRcc : IsClosed Kc.remainder := isClosed_sdiff_relInterior hM₂c Kc.edgePiece
   have hBdM : frontier Kc.M₂ ⊆ Kc.M₂ := hM₂c.frontier_subset

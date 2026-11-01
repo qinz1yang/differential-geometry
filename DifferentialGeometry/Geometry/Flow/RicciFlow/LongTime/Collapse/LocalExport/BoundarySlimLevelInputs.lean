@@ -44,7 +44,7 @@ theorem standard_level_embedding (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ �
         {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧ c.coord x = a} := by
     intro a
     ext x
-    exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 10 ^ 6 * Δ))
+    exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 10 ^ 6 * Δ))
   let P := c.packet
   let PM := c.model
   let iZ := c.instZ

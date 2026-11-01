@@ -11,7 +11,7 @@ import DifferentialGeometry.Geometry.Compactness.CheegerGromov.NormalCoordinates
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Curvature.Metric.Scaling
 import DifferentialGeometry.Geometry.Curvature.ScalarSectional
 import DifferentialGeometry.Geometry.Curvature.Sphere.ConstCurvature

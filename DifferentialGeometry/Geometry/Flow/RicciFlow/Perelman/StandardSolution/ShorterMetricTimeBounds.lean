@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.ClosedMetricLipschitz
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 import DifferentialGeometry.Geometry.Curvature.Bounds.Tower
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.InitialMetricJetBounds
@@ -85,7 +85,7 @@ private theorem exists_shorter_spatial_bounds (T Λ : ℝ) (hΛ : 1 ≤ Λ)
     hbound N D θ hθ hθT hreg S ⟨hS, hgram, hequiv, hShi⟩ t ht x⟩
 
 omit [CompleteSpace E] [I.Boundaryless] in
-theorem reference_ricci_zero_bound {D : RealTimeInterval}
+theorem sqrt_normSq_nablaRicReal_le_of_metricUniformEquivalentOn {D : RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (gRef : SmoothRiemannianMetric I M)
     (t Λ κ : ℝ) (hΛ : 1 ≤ Λ)
     (he : MetricUniformEquivalentOn univ gRef (S.base.metric t) Λ)
@@ -160,7 +160,7 @@ theorem exists_uniform_shorter_initial_metric_time_bounds
     by_cases hN : N = 0
     · subst N
       simp only [L, ite_eq_left rfl]
-      have hh := reference_ricci_zero_bound S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
+      have hh := sqrt_normSq_nablaRicReal_le_of_metricUniformEquivalentOn S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
         (hShi 0 0 le_rfl 0 r hrc y (mem_univ y))
       nlinarith
     · have hc := ricCoeffs_nonneg (Module.finrank ℝ E) N Λ C (κ N) hΛ (hκ N)

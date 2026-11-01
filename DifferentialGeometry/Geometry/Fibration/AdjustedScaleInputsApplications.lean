@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.AdjustedScaleInputs
 
 set_option autoImplicit false
@@ -41,7 +41,7 @@ local instance instMetricCC14AS_GAFS
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp01_support_scale_C14
+theorem exists_circle_centre_scale_approx_of_mem_markerLocalitySourceCutoff
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

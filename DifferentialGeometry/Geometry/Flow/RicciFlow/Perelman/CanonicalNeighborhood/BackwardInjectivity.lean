@@ -9,7 +9,7 @@ import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.InjectivityR
 import DifferentialGeometry.Geometry.Comparison.Distance.Hessian
 import DifferentialGeometry.Geometry.Comparison.DistanceHessianLowerBound
 import DifferentialGeometry.Geometry.Comparison.Volume.Family.SmallBall
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.Derivatives.AllBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.LaplacianInputRegularWindow
 import Mathlib.Topology.Order.IsLUB

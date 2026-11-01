@@ -191,12 +191,12 @@ theorem sublevelFn_interior (x : W.Carrier) (h : P.sublevelFn hB hBk x = P.level
     x ∈ W.interior :=
   (Classical.choose_spec (P.exists_sublevelExt hB hBk)).2.2.1 x h
 
-theorem sublevelFn_le_iff_ECM {x : W.Carrier} :
+theorem sublevelFn_le_iff {x : W.Carrier} :
     P.sublevelFn hB hBk x ≤ P.level ↔
       (x ∈ P.overOpen B hB ∧ P.heightExt x ≤ P.level) :=
   (Classical.choose_spec (P.exists_sublevelExt hB hBk)).2.2.2.1 x
 
-theorem sublevelFn_eq_iff_ECM {x : W.Carrier} :
+theorem sublevelFn_eq_iff {x : W.Carrier} :
     P.sublevelFn hB hBk x = P.level ↔
       (x ∈ P.overOpen B hB ∧ P.heightExt x = P.level) :=
   (Classical.choose_spec (P.exists_sublevelExt hB hBk)).2.2.2.2.1 x
@@ -238,7 +238,7 @@ theorem mfderiv_total_val_bijective (x : P.Total hB hBk) :
   carrierSublevel_mfderiv_val_bijective W (P.sublevelFn hB hBk) P.level
     P.contMDiff_sublevelFn P.sublevelFn_regular P.sublevelFn_interior x
 
-theorem contMDiff_total_iff_ECM {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+theorem contMDiff_total_iff {F' G' X : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     [TopologicalSpace G'] {J : ModelWithCorners ℝ F' G'} [TopologicalSpace X] [ChartedSpace G' X]
     {g : X → P.Total hB hBk} :
     ContMDiff J (𝓡∂ 3) ∞ g ↔ ContMDiff J W.model ∞ (Subtype.val ∘ g) :=
@@ -247,15 +247,15 @@ theorem contMDiff_total_iff_ECM {F' G' X : Type*} [NormedAddCommGroup F'] [Norme
       P.sublevelFn_regular P.sublevelFn_interior) le_rfl
 
 theorem total_mem_overOpen (x : P.Total hB hBk) : x.1 ∈ P.overOpen B hB :=
-  (sublevelFn_le_iff_ECM.mp x.2).1
+  (sublevelFn_le_iff.mp x.2).1
 
 theorem total_heightExt_le (x : P.Total hB hBk) : P.heightExt x.1 ≤ P.level :=
-  (sublevelFn_le_iff_ECM.mp x.2).2
+  (sublevelFn_le_iff.mp x.2).2
 
 theorem total_mem_source (x : P.Total hB hBk) : x.1 ∈ P.source :=
   (mem_overOpen.mp (P.total_mem_overOpen x)).1
 
-theorem total_isBoundaryPoint_iff_ECM {x : P.Total hB hBk} :
+theorem total_isBoundaryPoint_iff {x : P.Total hB hBk} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ P.heightExt x.1 = P.level := by
   rw [carrierSublevel_isBoundaryPoint_iff (hf := P.contMDiff_sublevelFn)
     (hreg := P.sublevelFn_regular) (hint := P.sublevelFn_interior)]
@@ -263,9 +263,9 @@ theorem total_isBoundaryPoint_iff_ECM {x : P.Total hB hBk} :
   · rintro (hb | h0)
     · exact absurd hb ((W.model.isInteriorPoint_iff_not_isBoundaryPoint _).mp
         (overOpen_subset_interior B hB (P.total_mem_overOpen x)))
-    · exact (sublevelFn_eq_iff_ECM.mp h0).2
+    · exact (sublevelFn_eq_iff.mp h0).2
   · intro h0
-    exact Or.inr (sublevelFn_eq_iff_ECM.mpr ⟨P.total_mem_overOpen x, h0⟩)
+    exact Or.inr (sublevelFn_eq_iff.mpr ⟨P.total_mem_overOpen x, h0⟩)
 
 end Total
 

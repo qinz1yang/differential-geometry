@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BCDBootstrapBallP6BB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallGridTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceDistortion
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

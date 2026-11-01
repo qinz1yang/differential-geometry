@@ -105,7 +105,7 @@ private theorem const_gram_joint
 omit [BoundarylessManifold I M] in
 omit [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem christ_const_joint
+theorem contMDiffOn_chartChristoffel_const
     (q : SmoothRiemannianMetric I M) (α : M)
     (i j k : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
@@ -188,7 +188,7 @@ private theorem conn_pair_joint
     refine contMDiffOn_finsetSum (fun a _ => ?_)
     exact ((MetricFamilySmoothOn.chartChristoffel_comp_extChartAt_jointContMDiffOn
       (I := I) g_fam hG α k j a).sub
-      (christ_const_joint (I := I) q α k j a)).mul
+      (contMDiffOn_chartChristoffel_const (I := I) q α k j a)).mul
         (covComp_joint (I := I) om α a)
   refine hsum.congr (fun p hp => ?_)
   obtain ⟨hx, _⟩ := hp

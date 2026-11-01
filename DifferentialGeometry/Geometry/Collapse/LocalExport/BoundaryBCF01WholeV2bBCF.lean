@@ -39,7 +39,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem cuspTorus_clause_V2b_BCF {Bs : Bases C.toChain}
+theorem cuspFront_eq_fibre_of_boundarySlimCut {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -49,18 +49,18 @@ theorem cuspTorus_clause_V2b_BCF {Bs : Bases C.toChain}
     (hi : (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty) :
     ∃ y ∈ Kset ∩ Bs.slimBaseDomain, C.toChain.cuspFront i = Bs.fibre 2 y ∧
       C.toChain.cuspFront i ⊆ Bs.slimPieceOf Kset ∧
-      C.toChain.cuspFront i ⊆ relInterior C.toChain.M₁_BIFc (Bs.slimPieceOf Kset) ∧
+      C.toChain.cuspFront i ⊆ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement (Bs.slimPieceOf Kset) ∧
       C.toChain.cuspFront i ⊆ frontier (Bs.slimPieceOf Kset) ∧
       Disjoint (C.toChain.cuspFront i) (Bs.M₂Of Kset) := by
   obtain ⟨y, -, hfib⟩ := C.cuspFront_eq_fibre_of_nonempty_inter_source WF hrd hrd4 hrdc hprem hθ i hi
   have hF := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
-  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.M₁_BIFc := fun x hx =>
+  have hHf : C.toChain.cuspFront i ⊆ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := fun x hx =>
     hF ▸ Or.inr (mem_iUnion.mpr ⟨i, hx⟩)
   obtain ⟨p, hp, hpX⟩ := hi
   have hpy : C.toChain.stageMap 2 p = y := by
     have hp' : p ∈ Bs.fibre 2 y := hfib.le hp
     exact hp'.2
-  have hpM : p ∈ C.toChain.M₁_BIFc := C.toChain.isClosed_M₁.frontier_subset (hHf hp)
+  have hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement := C.toChain.isClosed_M₁.frontier_subset (hHf hp)
   have hyK : y ∈ Kset := by
     have h := hK.faces_subset ⟨p, ⟨hHf hp, hpX⟩, hpy⟩
     obtain ⟨-, O, -, hyO, hOK⟩ := mem_relInterior_iff.mp h
@@ -71,7 +71,7 @@ theorem cuspTorus_clause_V2b_BCF {Bs : Bases C.toChain}
     exact ⟨hq'.1, show C.toChain.stageMap 2 q ∈ Kset ∩ Bs.slimBaseDomain from
       hq'.2.symm ▸ ⟨hyK, hyD⟩⟩
   have hHrel : C.toChain.cuspFront i ⊆
-      relInterior C.toChain.M₁_BIFc (Bs.slimPieceOf Kset) := fun q hq =>
+      relInterior C.toChain.zeroDomainCuspCoreInteriorComplement (Bs.slimPieceOf Kset) := fun q hq =>
     hK.piece_inter_frontier_subset ⟨hHS hq, hHf hq⟩
   refine ⟨y, ⟨hyK, hyD⟩, hfib, hHS, hHrel, fun q hq => ?_, ?_⟩
   · exact ⟨subset_closure (hHS hq),
@@ -85,24 +85,24 @@ theorem exists_boundaryCompactSlimChoice_clauses {Bs : Bases C.toChain}
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ Kc : CompactSlimChoice Bs,
-      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc ∧
-        frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) ∧
-        Disjoint (frontier C.toChain.M₁_BIFc \ Kc.piece)
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc)) ∧
+      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) ∧
+        Disjoint (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece)
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)) ∧
       (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
         ∃ y ∈ Kc.K₃ ∩ Bs.slimBaseDomain, C.toChain.cuspFront i = Bs.fibre 2 y ∧
           C.toChain.cuspFront i ⊆ Kc.piece ∧
-          C.toChain.cuspFront i ⊆ relInterior C.toChain.M₁_BIFc Kc.piece ∧
+          C.toChain.cuspFront i ⊆ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece ∧
           Disjoint (C.toChain.cuspFront i) Kc.M₂) ∧
       Kc.M₂ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
   obtain ⟨At⟩ := WF.slimBase_graphAtlas
-  obtain ⟨Ki⟩ := C.exists_slimChartIntervals_OBD WF Z hεr hrd hrd4 hrdc hprem hθ At
-  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoiceV2_of_intervals_OBD WF Ki
+  obtain ⟨Ki⟩ := C.nonempty_slimChartIntervals_of_sourceBufferedFive WF Z hεr hrd hrd4 hrdc hprem hθ At
+  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoice_of_intervals_of_sourceBufferedFive WF Ki
   refine ⟨Kc, slimCut_faces Z Kc.slimCut, fun i hi => ?_,
     BoundaryGaf02Chain.M₂Of_subset_buffer (Bs := Bs) Kc.K₃⟩
   obtain ⟨y, hy, hfib, hS, hrel, -, hdis⟩ :=
-    C.cuspTorus_clause_V2b_BCF WF Z hrd hrd4 hrdc hprem hθ Kc.slimCut i hi
+    C.cuspFront_eq_fibre_of_boundarySlimCut WF Z hrd hrd4 hrdc hprem hθ Kc.slimCut i hi
   exact ⟨y, hy, hfib, hS, hrel, hdis⟩
 
 end BoundaryGaf02ChainE

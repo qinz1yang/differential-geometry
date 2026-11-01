@@ -389,7 +389,7 @@ theorem firstVariation_curveEnergy_geodesic_fixedInitial
     intro t ht
     have hzero : covDerivAlong (I := I) g γ
         (fun v : ℝ => mfderiv (𝓘(ℝ, ℝ)) I γ v (1 : ℝ)) t = 0 :=
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+      CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g γ t
         (hγsmooth.contMDiffAt.of_le
           (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8)))

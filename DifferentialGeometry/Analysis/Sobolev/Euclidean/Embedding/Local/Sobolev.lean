@@ -293,7 +293,7 @@ private theorem smooth_iteratedFDeriv_norm_eLpNorm_ball_ne_top
     exact hM z hz'
 
 omit [NeZero d] in
-theorem eLpNorm_iteratedFDeriv_smul_le
+theorem eLpNorm_iteratedFDeriv_mul_le
     {x₀ : EuN} {R : ℝ}
     {χ f : EuN → ℝ} (hχ : ContDiff ℝ (⊤ : ℕ∞) χ) (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Cχ : ℝ} (hCχ : 0 ≤ Cχ) (j : ℕ)
@@ -308,7 +308,7 @@ theorem eLpNorm_iteratedFDeriv_smul_le
   exact DifferentialGeometry.Analysis.Calculus.eLpNorm_iteratedFDeriv_mul_le
     hχ hf hCχ j hχ_bound
 
-theorem scalar_smooth_localBall_L2_pointwise_embedding_supercritical
+theorem exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
     (m : ℕ) (hdm : (d : ℝ) < 2 * m)
     {x₀ : EuN} {R : ℝ} (hR : 0 < R) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -483,7 +483,7 @@ theorem scalar_smooth_localBall_L2_pointwise_embedding_supercritical
       hp'_one hp'_two (x₀ := x₀) (R := R)
       (g := fun z => ‖iteratedFDeriv ℝ j χf z‖) (by rw [hΩ_def] at h_meas_χf; exact h_meas_χf)
     rw [← hΩ_def] at h_hold
-    have h_leib := eLpNorm_iteratedFDeriv_smul_le (d := d) (x₀ := x₀) (R := R)
+    have h_leib := eLpNorm_iteratedFDeriv_mul_le (d := d) (x₀ := x₀) (R := R)
       hχ_smooth hf_smooth hCχ_nn j (fun i hi z => hCχ_bound z i (hi.trans hj_le))
     rw [← hΩ_def] at h_leib
     have h_combined :
@@ -606,7 +606,7 @@ theorem exists_local_pointwise_sup_bound_of_iterated_eLpNorm
           (eLpNorm (fun z => ‖iteratedFDeriv ℝ j f z‖) 2
             (volume.restrict (Metric.ball x₀ R))).toReal := by
   classical
-  obtain ⟨C₀, hC₀, hscalar⟩ := scalar_smooth_localBall_L2_pointwise_embedding_supercritical
+  obtain ⟨C₀, hC₀, hscalar⟩ := exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
     (d := d) m hdm (x₀ := x₀) (R := R) hR
   let n := Module.finrank ℝ F
   let e : F ≃L[ℝ] EuclideanSpace ℝ (Fin n) :=

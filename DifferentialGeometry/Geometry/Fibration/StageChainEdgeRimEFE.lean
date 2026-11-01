@@ -59,7 +59,7 @@ theorem edge_rim_point (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) (cc : Ĉ.edgeBaseOpens) :
     ∃ x : Ĉ.edgeSource, Ĉ.edgeProj x = cc ∧ Ĉ.edgeHeight x = 4 * Δ := by
-  have hw : (cc : Ĉ.toChain.finalBase 1).1 ∈ Ĉ.edgeBase_EDP23 := ⟨cc.1.2, cc.2⟩
+  have hw : (cc : Ĉ.toChain.finalBase 1).1 ∈ Ĉ.edgeMarkedBase := ⟨cc.1.2, cc.2⟩
   obtain ⟨φ, -, -, hbd⟩ := Ĉ.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
     hβc1 hw
   let y := (φ ∘ cellBoundaryInclusion 2) ⟨EuclideanSpace.single (0 : Fin 2) (1 : ℝ), by simp⟩
@@ -271,7 +271,7 @@ theorem edge_rim_fibre_in_source
     have hq : (q₀ : X) ∈ (C.circleDomain : Set X) := hX₁
     rw [h] at hq
     exact hq
-  have hfib := C.edp06_rim_eq_whole_fibre_EFE hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  have hfib := C.rim_at_height_eq_whole_circle_fibre hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     (q₀ := q₀.1) (C.toGaf02ChainE.edgeSource_mem q₀.2).2 hT hX₁'
   have hyF : (y : X) ∈ {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
         (C.toChain.E x) = (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
@@ -404,7 +404,7 @@ theorem base_chart
   exact EdgeDisk.exists_rankTwo_descended_chart74 (I := 𝓘(ℝ, E3)) (IB := 𝓘(ℝ, ℝ²))
     (by simp) ((hf x₀).mdifferentiableAt (by simp)) hxV hTb hhb hev hrank'
 
-theorem edp06_row_EFE
+theorem edge_rim_and_corner_properties
     (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)

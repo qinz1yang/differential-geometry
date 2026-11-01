@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixTraced
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixUniform
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HscalCrossEventP6E
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
 
 set_option autoImplicit false
 

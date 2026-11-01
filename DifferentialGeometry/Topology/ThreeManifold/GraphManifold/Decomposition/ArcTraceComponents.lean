@@ -36,7 +36,7 @@ theorem CircleRegion.range_traceComponentVal (x : R.traceSet i) :
   · rintro ⟨y, hy, rfl⟩
     exact ⟨⟨y, hy⟩, rfl⟩
 
-theorem icc_isBoundaryPoint_iff_GARC {t : Icc (0 : ℝ) 1} :
+theorem icc_isBoundaryPoint_iff {t : Icc (0 : ℝ) 1} :
     (𝓡∂ 1).IsBoundaryPoint t ↔ (t = iccEnd false ∨ t = iccEnd true) := by
   have h := congrArg (t ∈ ·) (boundary_Icc (x := (0 : ℝ)) (y := 1))
   simp only [eq_iff_iff] at h
@@ -46,11 +46,11 @@ theorem icc_isBoundaryPoint_iff_GARC {t : Icc (0 : ℝ) 1} :
   have h1 : (⊤ : Icc (0 : ℝ) 1) = iccEnd true := rfl
   simp [h0, h1]
 
-theorem CircleRegion.traceBd_arc_iff_GARC (x : R.traceSet i)
+theorem CircleRegion.traceBd_arc_iff (x : R.traceSet i)
     (e : componentOpens x ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ Icc (0 : ℝ) 1) {t : Icc (0 : ℝ) 1} :
     R.traceBd i (R.traceComponentVal i x (e.symm t)) ↔
       (t = iccEnd false ∨ t = iccEnd true) := by
-  rw [← icc_isBoundaryPoint_iff_GARC]
+  rw [← icc_isBoundaryPoint_iff]
   change R.traceBd i (e.symm t).1.1 ↔ _
   rw [← GraphManifold.CircleRegion.trace_isBoundaryPoint_iff,
     ← ModelWithCorners.isBoundaryPoint_iff_isBoundaryPoint_val]

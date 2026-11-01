@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.ConstantMonotonicity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Analysis.Parabolic.Bernstein.CutoffMaximum
 import DifferentialGeometry.Analysis.Parabolic.MaximumPrinciple.Scalar.Weak
@@ -56,7 +56,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
       (a + (t + η) ^ m * nablaKRm04NormSqIntrinsic S m t x) *
         ((t + η) ^ (m + 1) * nablaKRm04NormSqIntrinsic S (m + 1) t x) := by
     simp only [F, shiHigherBernsteinQuantity, shiWeightedNormSq,
-      shifted_curvature_norm, add_neg_cancel_right]
+      nablaKRm04NormSqIntrinsic_timeShift, add_neg_cancel_right]
   have hnonneg : ∀ t ∈ Icc 0 T, ∀ x : M, 0 ≤ F t x := by
     intro t ht x
     exact shiHigherBernsteinQuantity_nonneg (S.timeShift (-η)) m
@@ -123,7 +123,7 @@ private theorem shifted_tpow_curvature_derivative_bound_of_fixedCutoff
     hnonneg hinitF hcont hd
     (fun t _ _ x => (hspace t).contMDiffAt.mdifferentiableAt (by simp))
     (fun t _ _ x => gradientFun_mdiffAt ((flowG S).metric t) (hspace t) x)
-    (fun t ht hp x hx => shifted_bernstein_reaction S hS hT hη.le hAstar m
+    (fun t ht hp x hx => parabolicOperatorWithDrift_shiHigherBernsteinQuantity_timeShift_le S hS hT hη.le hAstar m
       ⟨hp, ht.2⟩ (hreg ⟨hp, ht.2⟩) x (hu0 t ht x (hmem t ht x hx))
       (fun j hj hjm => hIH j hj hjm t ht x (hmem t ht x hx)))
   intro t ht x hx

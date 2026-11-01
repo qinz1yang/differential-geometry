@@ -346,7 +346,7 @@ variable {W : CompactCarrier.{u}} {d : SeifertData} (C : SeifertBlockCharts W d)
 set_option hygiene false in
 local notation "𝒦" => flatDatum C hc h3 h0 D
 
-theorem foldRel_TT {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
+theorem foldRel_triangle_triangle {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
     (hT' : planeOf x' ∈ (𝒦).σ.triangle) (h0'' : planeOf x' ≠ 0)
     (h1' : planeOf x' ≠ (𝒦).σ.vertexOne) (h2' : planeOf x' ≠ (𝒦).σ.vertexTwo)
@@ -373,7 +373,7 @@ theorem foldRel {x x' : ModelCoordinates} (hT : conj (planeOf x) ∈ (𝒦).σ.t
     (liftM_mem_closedDomain_of_T _ hT' h0'' h1' h2') h
   exact foldRel_of_liftM_eq C hc h3 _ hx hT h0' hT' h0'' hL
 
-theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
+theorem foldRel_triangle_conj_triangle {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
     (hT' : conj (planeOf x') ∈ (𝒦).σ.triangle) (h0'' : conj (planeOf x') ≠ 0)
     (h1' : conj (planeOf x') ≠ (𝒦).σ.vertexOne) (h2' : conj (planeOf x') ≠ (𝒦).σ.vertexTwo)
@@ -526,9 +526,9 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ reducedSet (�
     exact absurd h (C.closedChart_ne_tubeMap_zero hc h3 hY _ w)
   · rcases hr with ⟨a, b, c, e⟩ | ⟨a, b, c, e⟩ <;>
       rcases hr' with ⟨a', b', c', e'⟩ | ⟨a', b', c', e'⟩
-    · exact foldRel_TT C hc h3 h0 D a b c e a' b' c' e' h
-    · exact foldRel_TC C hc h3 h0 D a b c e a' b' c' e' h
-    · exact (foldRel_TC C hc h3 h0 D a' b' c' e' a b c e h.symm).symm
+    · exact foldRel_triangle_triangle C hc h3 h0 D a b c e a' b' c' e' h
+    · exact foldRel_triangle_conj_triangle C hc h3 h0 D a b c e a' b' c' e' h
+    · exact (foldRel_triangle_conj_triangle C hc h3 h0 D a' b' c' e' a b c e h.symm).symm
     · exact foldRel C hc h3 h0 D a b c e a' b' c' e' h
 
 theorem foldRel_of_flatMap_eq {y y' : ModelCoordinates} (hy : y ∈ flatDomain (𝒦))

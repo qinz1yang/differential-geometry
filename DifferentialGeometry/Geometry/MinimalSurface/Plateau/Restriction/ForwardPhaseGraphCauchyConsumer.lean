@@ -228,7 +228,7 @@ theorem morrey_forward_phase_graph_cauchy_data
     (Metric.isOpen_ball.mem_nhds h0ball)).mdifferentiableAt (by simp)
   have hiUOuter : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) UOuter 0) := by
     have h := hiOuter 0 h0half
-    rwa [mfderivWithin_eq_mfderiv (seam_uniqueMDiff _ h0half) hdUOuter] at h
+    rwa [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter _ h0half) hdUOuter] at h
   let κ := Complex.conjCLE.toDiffeomorph.toPartialDiffeomorph.trans χ
   have h0κ : (0 : ℂ) ∈ κ.source := by
     refine ⟨mem_univ _, ?_⟩

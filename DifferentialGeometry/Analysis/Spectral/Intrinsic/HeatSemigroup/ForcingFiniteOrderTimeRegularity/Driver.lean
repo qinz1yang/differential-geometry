@@ -1546,7 +1546,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_oneMinusConnLapIter_pa
 
 end FiniteOrderReconJetEnergy
 
-theorem deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass
+theorem contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder
     (g₀ g_bg : SmoothRiemannianMetric I M) {T : ℝ} (hT : 0 < T) (k : ℕ)
     (F : ℝ → SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : ∀ t : ℝ, metricCauchySchwarzBound (I := I) (M := M) g₀
@@ -1778,7 +1778,7 @@ private theorem deTurckRHSReconstructedFiniteOrderSection_path_timeJet_mixed_reg
           ((Set.univ : Set M) ×ˢ Set.Icc (0 : ℝ) T)) := by
   classical
   obtain ⟨hcoeffCk, hjetmass⟩ :=
-    deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass (I := I) (M := M)
+    contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
   have hUD : UniqueDiffOn ℝ (Set.Icc (0 : ℝ) T) := uniqueDiffOn_Icc hT
@@ -2089,7 +2089,7 @@ private theorem deTurckRemainder_pathCoeff_finiteOrder_timeContDiff_withinMass
   classical
   set hc := tensorResolventL2_isCompactOperator (I := I) (M := M) g₀ 0 2 with hhc
   obtain ⟨hrecon_smooth, hrecon_mass⟩ :=
-    deTurckRHSReconstructedFiniteOrderSection_pathCoeff_timeContDiff_spectralJetMass (I := I) (M := M)
+    contDiffOn_tensorL2Coeff_deTurckRHSReconSectionFiniteOrder (I := I) (M := M)
       g₀ g_bg hT k F hδ_lt hδ φ hφ_smooth hcoeff hmodemass
   set reconRaw : TensorEigenIdx (I := I) (M := M) g₀ 0 2 → ℝ → ℝ :=
     fun i s => tensorL2Coeff (I := I) (M := M) hc

@@ -60,7 +60,7 @@ theorem edge_supply {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
           ∀ j ∈ edgeComparisonList S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB i,
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * S.rho i),
             |S.rho j / S.rho i * S.edgeEta j x -
-              (a * S.edgeEta i x + S.rho j / S.rho i * egpRaw_BAUGP S.family.edgeB j i)| < θ := by
+              (a * S.edgeEta i x + S.rho j / S.rho i * edgeGraphCoordinate S.family.edgeB j i)| < θ := by
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := edge hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro K A β βd εN Λ w σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz W _ g δn n B oM S

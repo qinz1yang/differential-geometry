@@ -62,14 +62,14 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 open DifferentialGeometry.Topology.Manifold
 
-theorem EdgeBundle.exists_endpoint_regular_JN74 {W : CompactCarrier.{u}} (P : EdgeBundle W)
+theorem EdgeBundle.exists_frontier_defining_function_regular {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (e : P.EdgeEnd) :
     ∃ (b : P.Base → ℝ) (U : TopologicalSpace.Opens P.Base), e.1 ∈ U ∧
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U ∧ b e.1 = 0 ∧
       (∀ c ∈ U, mfderiv (𝓡 1) 𝓘(ℝ, ℝ) b c ≠ 0) ∧
       P.cbase ∩ U = {c | c ∈ U ∧ 0 ≤ b c} ∧
       ∀ c ∈ U, (c ∈ e.component.1 ↔ 0 ≤ b c) := by
-  obtain ⟨b, U, heU, hb, hb0, hreg, hcU, hcomp⟩ := P.exists_endpoint_chart_JN74 e
+  obtain ⟨b, U, heU, hb, hb0, hreg, hcU, hcomp⟩ := P.exists_frontier_defining_function e
   obtain ⟨U', heU', hU'U, hreg'⟩ := exists_nhds_mfderiv_ne_zero heU hb hreg
   refine ⟨b, U', heU', hb.mono hU'U, hb0, hreg', ?_, fun c hc => hcomp c (hU'U hc)⟩
   ext c

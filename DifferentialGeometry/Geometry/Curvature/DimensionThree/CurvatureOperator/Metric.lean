@@ -65,7 +65,7 @@ theorem tensor04CurvatureOperatorMatrixAt_sub {x : M}
     (vec4 (basis (bivectorIndex3 i).1) (basis (bivectorIndex3 i).2)
       (basis (bivectorIndex3 j).2) (basis (bivectorIndex3 j).1))
 
-lemma sum_fin3 {α : Type*} [AddCommMonoid α] (f : Fin 3 → α) :
+lemma sum_fin_three {α : Type*} [AddCommMonoid α] (f : Fin 3 → α) :
     (∑ k : Fin 3, f k) = f 0 + f 1 + f 2 := by
   classical
   rw [Fin.sum_univ_succ]
@@ -102,7 +102,7 @@ private lemma sum_tuple_eq_sum_slots
       exact slots4Equiv.left_inv I0
     rw [hslot]
 
-lemma sum_four_by_pairs
+lemma sum_eq_four_mul_sum_bivectorIndex3
     (X : Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ)
     (hij : ∀ i j k l : Fin 3, X i j k l = X j i k l)
     (hkl : ∀ i j k l : Fin 3, X i j k l = X i j l k)
@@ -117,10 +117,10 @@ lemma sum_four_by_pairs
       (∑ k : Fin 3, ∑ l : Fin 3, X i j k l) =
         2 * (∑ q : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2) := by
     intro i j
-    rw [sum_fin3 (fun k : Fin 3 => ∑ l : Fin 3, X i j k l)]
-    rw [sum_fin3 (fun l : Fin 3 => X i j 0 l), sum_fin3 (fun l : Fin 3 => X i j 1 l),
-      sum_fin3 (fun l : Fin 3 => X i j 2 l)]
-    rw [sum_fin3 (fun q : Fin 3 => X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [sum_fin_three (fun k : Fin 3 => ∑ l : Fin 3, X i j k l)]
+    rw [sum_fin_three (fun l : Fin 3 => X i j 0 l), sum_fin_three (fun l : Fin 3 => X i j 1 l),
+      sum_fin_three (fun l : Fin 3 => X i j 2 l)]
+    rw [sum_fin_three (fun q : Fin 3 => X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
     rw [hkl i j 1 0, hkl i j 2 0, hkl i j 2 1, hdj i j 0 0, hdj i j 1 1, hdj i j 2 2]
     simp [bivectorIndex3]
     ring
@@ -129,11 +129,11 @@ lemma sum_four_by_pairs
         2 * (∑ p : Fin 3, X (bivectorIndex3 p).1 (bivectorIndex3 p).2
           (bivectorIndex3 q).1 (bivectorIndex3 q).2) := by
     intro q
-    rw [sum_fin3 (fun i : Fin 3 => ∑ j : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
-    rw [sum_fin3 (fun j : Fin 3 => X 0 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
-      sum_fin3 (fun j : Fin 3 => X 1 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
-      sum_fin3 (fun j : Fin 3 => X 2 j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
-    rw [sum_fin3 (fun p : Fin 3 => X (bivectorIndex3 p).1 (bivectorIndex3 p).2
+    rw [sum_fin_three (fun i : Fin 3 => ∑ j : Fin 3, X i j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [sum_fin_three (fun j : Fin 3 => X 0 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
+      sum_fin_three (fun j : Fin 3 => X 1 j (bivectorIndex3 q).1 (bivectorIndex3 q).2),
+      sum_fin_three (fun j : Fin 3 => X 2 j (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
+    rw [sum_fin_three (fun p : Fin 3 => X (bivectorIndex3 p).1 (bivectorIndex3 p).2
       (bivectorIndex3 q).1 (bivectorIndex3 q).2)]
     rw [hij 1 0 (bivectorIndex3 q).1 (bivectorIndex3 q).2,
       hij 2 0 (bivectorIndex3 q).1 (bivectorIndex3 q).2,
@@ -400,7 +400,7 @@ theorem inner0S_algebraic_eq_four_mul_operatorInner
         funext a
         fin_cases a <;> simp [slots4, vec4]]
   rw [hX]
-  have hmain := sum_four_by_pairs X
+  have hmain := sum_eq_four_mul_sum_bivectorIndex3 X
     (by
       intro i j k l
       have h1 := hA1.1 (basis i) (basis j) (basis k) (basis l)

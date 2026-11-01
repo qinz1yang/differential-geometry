@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageTubes74
 import DifferentialGeometry.Topology.Maps.ClosedMap
 

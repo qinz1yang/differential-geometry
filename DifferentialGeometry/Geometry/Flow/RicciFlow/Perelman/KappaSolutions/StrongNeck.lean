@@ -1,5 +1,5 @@
 import Mathlib
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.MixedJetCovariantDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Ricci.Regularity.Joint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.ConcurrentRicciEvolution

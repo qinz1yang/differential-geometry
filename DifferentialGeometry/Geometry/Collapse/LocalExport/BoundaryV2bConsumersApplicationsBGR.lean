@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGaf02ChainE
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 
 set_option autoImplicit false
 

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformCrossing
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongWindowAssemblyDeepC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowDeepBackwardNecks
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdp06
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ theorem exists_partialClosedThresholdValidityRows_staged (K : ℕ) (hK : 10 ≤ 
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = sharedNb ∧ T.cw = sharedCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         R.later.circle.βc < R.later.circle.γc / 1000 ∧ 3 * R.later.circle.βc ≤ R.β 2 ∧
@@ -29,7 +29,7 @@ theorem exists_partialClosedThresholdValidityRows_staged (K : ℕ) (hK : 10 ≤ 
         R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
-    exists_closed_realization_VAL6 K hK A hA Wseq gseq hf hg
+    exists_closed_realization_with_registers K hK A hA Wseq gseq hf hg
       (rowsStrategyNb (earlyDataShared K)).withCollarβ₂
   have hcap : ClosedStrategyBelow T (rowsStrategyNb (earlyDataShared K)).withCollarβ₂ :=
     hTU.below

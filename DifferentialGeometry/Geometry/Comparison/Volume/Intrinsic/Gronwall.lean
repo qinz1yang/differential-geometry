@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.Covariant.Gronwall
 import DifferentialGeometry.Geometry.Curvature.Bounds.RiemannTensorOperator
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 set_option autoImplicit false
 
@@ -270,7 +270,7 @@ theorem intrinsicJacobi_bounds
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
+    DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card
@@ -388,7 +388,7 @@ theorem intrinsicForce_pair
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
+    DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card
@@ -483,7 +483,7 @@ theorem intrinsicJacobi_pair
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
+    DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
       (I := I) g γ (N := 2) (by norm_num) hγ2 hb basis hON0
   have hcard : ∀ t : Real,
       Fintype.card

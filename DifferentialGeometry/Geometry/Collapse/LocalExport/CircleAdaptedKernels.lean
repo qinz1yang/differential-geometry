@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CirclePacket
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleChart
 import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
@@ -421,7 +421,7 @@ theorem exists_circleChart_with_tests :
     rw [← NNReal.coe_le_coe, Real.coe_toNNReal _ (by linarith)]
     push_cast
     linarith
-  obtain ⟨h102, h2⟩ := circlePacket_enclosures F hβsmall hres' hclose'
+  obtain ⟨h102, h2⟩ := circleFiberBundle_enclosures F hβsmall hres' hclose'
   obtain ⟨-, -, hprop, hsurj, hfib, htriv⟩ :=
     circleFiber_local_model g hEnorm hη hrank hlip2 hq h102 h2
   refine ⟨{ center := q

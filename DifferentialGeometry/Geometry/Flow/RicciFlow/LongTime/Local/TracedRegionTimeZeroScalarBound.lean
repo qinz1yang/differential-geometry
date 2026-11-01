@@ -43,7 +43,7 @@ attribute [local instance] CheegerGromovCompactness.PointedRiemannianManifold.to
   CheegerGromovCompactness.PointedRiemannianManifold.t2
   CheegerGromovCompactness.PointedRiemannianManifold.sigmaCompact
 
-theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
+theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) (τ : ℕ → ℝ) (hτ : ∀ k, 0 < τ k) (hτ1 : ∀ k, τ k ≤ 1)
@@ -161,7 +161,7 @@ theorem exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
       exact mul_div_cancel_left₀ s hRm.ne'
   obtain ⟨σ₀, hσ₀, hσ₀E⟩ := exists_tendsto_forall_notMem_of_finite_diff_Icc (ζ := fun _ => (0 : ℝ))
     tendsto_const_nhds hE' le_rfl
-  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_P6L.{u}
+  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_local.{u}
   obtain ⟨C, hC⟩ : ∃ C : ℝ, C = max 1 (max (2 * |C1|) C2) := ⟨_, rfl⟩
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1|) C2 ≤ C := hC ▸ le_max_right _ _

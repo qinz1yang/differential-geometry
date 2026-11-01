@@ -487,7 +487,7 @@ structure CanonicalRicciRegularOn
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 2
       D.carrier
       (fun t x => S.ricci t x)
-  rm04_cont :
+  riemann_tensor_family_continuousOnSet :
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       D.carrier
       (fun t x => S.base.rm04 t x)
@@ -520,7 +520,7 @@ theorem rm04FamilyContinuousOnSet
     DifferentialGeometry.Geometry.Curvature.tensor0SFamilyContinuousOnSet (I := I) (M := M) 4
       D.carrier
       (fun t x => S.base.rm04 t x) :=
-  hreg.rm04_cont
+  hreg.riemann_tensor_family_continuousOnSet
 
 end CanonicalRicciRegularOn
 

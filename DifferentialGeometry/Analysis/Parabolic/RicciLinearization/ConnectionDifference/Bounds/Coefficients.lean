@@ -112,7 +112,7 @@ attribute [-instance] Tensor0SBundle.tensorRSSpaceNormedAddCommGroup
   Tensor0SBundle.tensorRSSpaceNormedSpace in
 omit [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency true in
-theorem exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope
+theorem exists_uniform_bound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (B : ℝ) (hB : 0 ≤ B) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -463,7 +463,7 @@ theorem exists_uniformBound_sqrt_riemannianFiberNormSq_linRicciConnectionDiffere
   obtain ⟨Csob, hCsob_nn, hCsob⟩ :=
     exists_Csob_convexPerturbation_pointwise_C2_le (I := I) (M := M) g₀ a ha_super
   obtain ⟨C, hC0, hcore⟩ :=
-    exists_uniformBound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope (I := I)
+    exists_uniform_bound_riemannianFiberNormSq_linearizedRicciConnectionDifferenceFib_of_jetEnvelope (I := I)
       (M := M) g₀ hδ₀ (Csob * R)
       (mul_nonneg hCsob_nn hR)
   refine ⟨Real.sqrt C, Real.sqrt_nonneg _, ?_⟩

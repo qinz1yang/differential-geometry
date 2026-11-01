@@ -37,7 +37,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-def stageDomain_BIF (Δ : ℝ) : Fin 3 → ℝ :=
+def boundaryStageDomain (Δ : ℝ) : Fin 3 → ℝ :=
   ![10, 20 * Δ, 950000 * Δ]
 
 namespace BoundarySupplyCore
@@ -68,7 +68,7 @@ def SeparatedCollarZero : Prop :=
       ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
   Disjoint (⋃ z, ⋃ hz : z ∈ S.family.zero.centres,
       riemannianBallOf g z.val (S.family.zero.zero z hz).radius)
-    (⋃ i, tsupport (S.packet.toBoundaryCollarPacket.block i))
+    (⋃ i, tsupport (S.packet.toBoundaryCollar.block i))
 
 theorem geometric_cases_BIF : S.LabelledWholeProduct ∨ S.SeparatedCollarZero := by
   unfold LabelledWholeProduct SeparatedCollarZero
@@ -89,7 +89,7 @@ open Classical in
 def edgeEta (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
-  if hj : j ∈ S.family.edgeB.centres then S.family.edgeB.coord_BCG1 j hj else fun _ => 0
+  if hj : j ∈ S.family.edgeB.centres then S.family.edgeB.coordOfMem j hj else fun _ => 0
 
 open Classical in
 def slimEta (j : W.pieceInterior ⊤) : W.pieceInterior ⊤ → ℝ :=
@@ -114,7 +114,7 @@ def circleRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ² �
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : j ∈ S.family.forgetBFR.circle.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (10 * S.rho j) then
     (EuclideanSpace.proj (0 : Fin 1)).comp (Classical.choose (S.ba_spec.1 j h.1 i h.2))
   else 0
@@ -124,7 +124,7 @@ def edgeRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[�
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : j ∈ S.family.forgetBFR.edgeB.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.1 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
@@ -134,13 +134,13 @@ def slimRow (j : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count) : ℝ →L[�
   letI := inducedMetricSpace S.completion.metric
   letI := S.completion.complete
   if h : j ∈ S.family.forgetBFR.slim.centres ∧
-      ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+      ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
         riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * S.rho j) then
     Classical.choose (S.ba_spec.2.2 j h.1 i h.2) • ContinuousLinearMap.id ℝ ℝ
   else 0
 
 def boundaryList (st : Fin 3) (a : W.pieceInterior ⊤) : Set (Fin S.packet.cusp.count) :=
-  S.packet.toBoundaryCollarPacket.boundarySupportList a.val (stageDomain_BIF Δ st * S.rho a)
+  S.packet.toBoundaryCollar.boundarySupportList a.val (boundaryStageDomain Δ st * S.rho a)
 
 end BoundarySupply
 
@@ -188,9 +188,9 @@ theorem BoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap
     (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
       W g δn n B oM) (p : W.Carrier) (i : Fin S.packet.cusp.count) :
     augmentedBoundaryCoord i (S.boundaryOriginalMap p) =
-      S.packet.toBoundaryCollarPacket.block i p :=
+      S.packet.toBoundaryCollar.block i p :=
   augmentedBoundaryCoord_boundaryAugmentedMap S.interiorMapW
-    S.packet.toBoundaryCollarPacket.block p i
+    S.packet.toBoundaryCollar.block p i
 
 section References
 
@@ -210,7 +210,7 @@ structure BoundaryStageReferences (Φ : BoundaryInteriorSlots S) (st : Fin 3) (E
   pre_spec : ∀ x : Φ.stageCloud st,
     Φ.stageProj st (S.boundaryOriginalMap (planes.pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (planes.pre x) (planes.ref x) < stageDomain_BIF Δ st * S.rho (planes.ref x))
+       dist (planes.pre x) (planes.ref x) < boundaryStageDomain Δ st * S.rho (planes.ref x))
   model_listed : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a, ∀ z : E,
     planes.model a z (Sum.inr i) = planeBlockEmbed
       (boundaryModel (S.packet.height i a) (S.rho a) (row a i) (eta a a) z)

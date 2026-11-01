@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesM2JN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceBoundary
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaces
@@ -33,33 +33,33 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
-variable (hK : 5 ≤ K) (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+variable (hK : 5 ≤ K) (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 def faces3 (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
-    EDP05HorizontalExitU74 (S.stagesAtZ B hT hεr A)
+    JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr) (S.slimExitAt3 B hT hεr A hK))
       edge final :=
   ⟨S.junctionFaceFacts_ofPrimitives B hT hεr A (S.zsp02SmoothExit74 hεr) Htail hNb hcw
     (S.rows3 B hT hεr A hK edge final)
-    (fun e => Classical.choose (S.label_at_JN74 B hT hεr A hK edge final Htail hNb hcw e))
-    (fun e => Classical.choose_spec (S.label_at_JN74 B hT hεr A hK edge final Htail hNb hcw e))
+    (fun e => Classical.choose (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
+    (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
     (fun Fl => StageCutRows74.edge_inter_residualSet (S.rows3 B hT hεr A hK edge final) _
-      (fun e => Classical.choose_spec (S.label_at_JN74 B hT hεr A hK edge final Htail hNb hcw e))
-      (S.frontier_M₂_at_JN74 B hT hεr A hK)
+      (fun e => Classical.choose_spec (S.edge_disk_subset_residual_face B hT hεr A hK edge final Htail hNb hcw e))
+      (S.frontier_M₂ B hT hεr A hK)
       (fun x hx => by
         obtain ⟨e, he⟩ := mem_iUnion.1 (S.edgeSet_frontier_subset_disks B hT hεr A
           (S.zsp02SmoothExit74 hεr) Htail (S.rows3 B hT hεr A hK edge final).edgeFacts hNb
           hcw hx)
         exact ⟨e, he⟩)
       (fun hne => residualSet_disjoint (S.rows3 B hT hεr A hK edge final)
-        (S.zeroFace_slim_relInt_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr))
-        (S.newEnd_subset_M₂_at_JN74 B hT hεr A hK) hne) Fl)
-    (S.frontier_M₂_at_JN74 B hT hεr A hK) (S.slim_M₂_at_JN74 B hT hεr A hK)
-    (S.shared_removed_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)
+        (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zsp02SmoothExit74 hεr))
+        (S.slimEnd_subset_M₂ B hT hεr A hK) hne) Fl)
+    (S.frontier_M₂ B hT hεr A hK) (S.slim_M₂ B hT hεr A hK)
+    (S.sharedFace_endSet_subset_relInt B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.rows3 B hT hεr A hK edge final))⟩
 
 end At

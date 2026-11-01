@@ -1,17 +1,17 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroProducer
@@ -22,7 +22,7 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 import DifferentialGeometry.Geometry.Collapse.SmallGeometry
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
@@ -31,7 +31,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacketApplications
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportPointwiseBound
 import DifferentialGeometry.Geometry.Fibration.EdgeCloudCoverageApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeGraph
@@ -56,7 +56,7 @@ import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 import DifferentialGeometry.Topology.Manifold.ModelChange.ContinuousLinearEquiv
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -269,7 +269,7 @@ def Sgp06Out
 
 end Outs
 
-theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
+theorem exists_circle_graph_approximation {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
     θ < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -291,7 +291,7 @@ theorem tcp05_row_out_VAL3 {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (h
   have h := exists_c1_model_graph_of_circle_centre heg heg1 hν hν1
   exact h
 
-theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem exists_edge_graph_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (heg : 0 < eg) (heg1 : eg < 1 / 100) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -314,7 +314,7 @@ theorem egp06_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
   have h := exists_edge_graph_comparison hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
-theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem exists_slim_graph_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (heg : 0 < eg)
     (heg1 : eg < 1 / 100) :
     ∃ θ : ℝ, 0 < θ ∧ θ < 1 ∧ ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
@@ -334,7 +334,7 @@ theorem sgp04_row_out_VAL3 {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
   have h := slim_model_approximation hΔ hβ₂ hβ₂1 heg heg1
   exact h
 
-theorem tcp06_row_out_VAL3 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
+theorem exists_circle_plane_approximation {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -392,13 +392,13 @@ theorem row_C14_out {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         εr < eg / (20 * egpGraphConst) / (100 * (1000000 * Δ)) →
         Egp07Out P Γ Sg eg := by
   obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ :=
-    egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+    exists_edge_cloud_plane_rank_one hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   rw [Egp07Out]
   with_reducible exact hrow X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
 
-theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem exists_slim_plane_approximation {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hΓ : 0 < Γ)
     (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
@@ -418,7 +418,7 @@ theorem sgp06_row_C14_out_VAL3 {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ�
         εr < θ / (100 * (1000000 * Δ)) →
         Sgp06Out P Γ sg eg := by
   obtain ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, hrow⟩ :=
-    sgp06_row_C14 hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
+    exists_rank_one_plane_field_of_edge_sections hΔ hβ₂ hβ₂1 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ
   refine ⟨θ, hθ, hθ1, Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
   rw [Sgp06Out]

@@ -52,9 +52,9 @@ theorem slice_canonical_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSurg
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (stageMetric_heq_of_index_eq_O3 _ hlast.symm (v : ℝ)).trans ?_
+    refine (stageMetric_heq_of_index_eq _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
-  exact stageMetric_transport_O3 hst' hm'
+  exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (fun x hx => Hp.canonical v hv0 x hx)
@@ -78,7 +78,7 @@ theorem canonical_prefix_neck {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
       (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v1 ^ 2)⁻¹ < metricScalarAt m x →
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon)
     (slice_canonical_neck Hp s v')

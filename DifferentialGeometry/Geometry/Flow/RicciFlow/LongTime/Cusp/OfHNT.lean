@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.Reduction
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_attained_leastExteriorDiskArea_of_hNT_MYN
+theorem exists_attained_leastExteriorDiskArea_of_no_transverse_coincidence
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {cores : PersistentHyperbolicCores F (K + 4)} (M : PrescribedCuspMeridian cores)
     (hNT : ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (a : ℝ) (ha : 0 < a)
@@ -66,7 +66,7 @@ theorem exists_attained_leastExteriorDiskArea_of_hNT_MYN
         (M.loopAfter T (h₀.trans h)) ∧
       ∀ t ∈ Ici T, 0 < exteriorDiskArea F.observation M.exterior.region T
         (M.loopAfter T (h₀.trans h)) t := by
-  refine exists_attained_leastExteriorDiskArea_of_hMY_MY M ?_
+  refine exists_attained_leastExteriorDiskArea_of_profile_disk_regularity M ?_
   intro t ht a ha ρ hρ hreg hcpt hcvx U δ hδ hU G ι γU q hγ hsm hMor hrange hint hneg hbd hweak hloc
   exact hMY_concl_of_hNT t a ha ρ hρ hcvx γU q hsm hMor hneg hbd
     (hNT t ht a ha ρ hρ hreg hcpt hcvx γU q hγ hsm hMor hrange hint hneg hbd hweak hloc)

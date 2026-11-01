@@ -39,10 +39,10 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem gaf07_row_strong_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_slim_local_triviality (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3) :
-    type_of% (C.gaf07_row_GAFD hβ hd hK oM) ∧
+    type_of% (C.circle_and_slim_rows hβ hd hK oM) ∧
     (∀ i : P.toLocalChartFamily.circle.finite_centres.toFinset,
       type_of% (C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i) ∧
       type_of% (C.toChain.circle_chart_map C.c_two_lt hβ hd i) ∧
@@ -63,7 +63,7 @@ theorem gaf07_row_strong_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
       (hr : ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero i)) w‖ <
         4 * (10 ^ 5 * Δ) * gafSlimMarker P.toLocalChartFamily P.zero i w),
       type_of% (C.toGaf02ChainE.slim_isotopy C.c_two_lt w hW i hm hr) :=
-  ⟨C.gaf07_row_GAFD hβ hd hK oM,
+  ⟨C.circle_and_slim_rows hβ hd hK oM,
     fun i => ⟨C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i,
       C.toChain.circle_chart_map C.c_two_lt hβ hd i,
       C.toChain.circle_local_trivial C.c_two_lt hβ hd i⟩,

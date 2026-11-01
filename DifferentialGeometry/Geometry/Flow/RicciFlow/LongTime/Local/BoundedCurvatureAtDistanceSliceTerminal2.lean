@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L
+theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_on_region
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) {Cq θ₀ : ℝ} (hθ₀ : 0 < θ₀)
     (H : ℕ → RetainedCoreHistory.{u})
@@ -93,7 +93,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
         (G n).flow.scalar (t n) z ≤ Q * (G n).flow.scalar (t n) (y n) := by
   intro A hA
   obtain ⟨Q, Λ, Dcap, Rrad, ζ₀, Rad, hQ, _, _, _, hζ₀, hmain⟩ :=
-    RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L hεle κ
+    Topology.RetainedCoreHistory.exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_on_region hεle κ
       C1 C2 hκ Ctime Cgrad hphi A hA Cq θ₀ hθ₀
   refine ⟨Q, hQ, ?_⟩
   filter_upwards [hradius.eventually_ge_atTop Rrad, haccuracy ζ₀ hζ₀, hR.eventually_ge_atTop Λ,
@@ -105,7 +105,7 @@ theorem RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindow
     hn8 hn9 hn10 hn11 (hpinch n) (hpinchG n) hn12 hn5
     (fun hcw => hnot n (hcw.mono hn6 (hθ n)))
 
-theorem RetainedCoreHistory.hanchor0_of_closure_data_P6L
+theorem RetainedCoreHistory.exists_uniform_scalar_bound_at_distance_of_terminal_data
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {D θcap qcan s t ρ : ℕ → ℝ} {p₀ p : ℕ → CutoffParameters} {δb ρb : ℕ → ℝ}
@@ -189,7 +189,7 @@ theorem RetainedCoreHistory.hanchor0_of_closure_data_P6L
   have hctime : ((2 * Ctime : ℝ≥0) : ℝ) = 2 * (Ctime : ℝ) := by push_cast; ring
   intro A hA
   obtain ⟨Q, hQ, hev⟩ :=
-    RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_P6L
+    Topology.RetainedCoreHistory.eventually_scalar_bound_at_distance_of_not_capWindowPoint_terminal_on_region
       (Ctime := 2 * Ctime) (Cq := 2) hεle hκ hphi (by norm_num : (0 : ℝ) < 1 / 2) H hend s G hGi
       p₀ δb ρb records hrec hradius hord hacc t hat hts y (fun n => 2 * qcan n) ρ
       (fun n => by have := hq0 n; positivity) (fun n => by have := hqR n; linarith) hR hRt U hU

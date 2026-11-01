@@ -11,7 +11,7 @@ namespace DifferentialGeometry.MetricGeometry
 
 universe u
 
-theorem cfs12_row_CFSA
+theorem exists_finite_cover_spectral_projection_approximation
     (k : ℕ) (b B : ℝ) (hb : 1 ≤ b) (hB : 1 ≤ B) :
     ∃ C E : ℕ → ℝ≥0, ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]
@@ -76,7 +76,7 @@ theorem cfs12_row_CFSA
     nlinarith
   exact hker H S T hST hS r P hdim rmin R δ hrmin hlower hupper hδ hint hscale hcloud
 
-theorem cfs13_row_CFSA
+theorem exists_finite_cover_zeroSet_properly_embedded
     (k : ℕ) (b B : ℝ) (hb : 1 ≤ b) (hB : 1 ≤ B) :
     ∃ F : ℕ → ℝ, (∀ m, 0 ≤ F m) ∧ ∃ δ₀ : ℝ, 0 < δ₀ ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H]

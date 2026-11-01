@@ -199,7 +199,7 @@ theorem MemWkpChart.le_one
     MemWkpChart (I := I) (M := M) 1 p u :=
   MemWkpChart.le_of_le hk h
 
-theorem supercritical_statement
+theorem exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_supercritical
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
     [NeZero (Module.finrank ℝ E)]
     (g : DifferentialGeometry.SmoothRiemannianMetric I M)
@@ -679,10 +679,10 @@ theorem wkpNormChart_succ_subcritical_step
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x) with hf_def
   have hf_compact : ∀ α : M, HasCompactSupport (f α) := fun α =>
-    Chart.hasCompactSupport_chartPushedRaw_pou_mul (I := I) (M := M) α u
+    Chart.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU (I := I) (M := M) α u
   have hf_support : ∀ α : M,
       tsupport (f α) ⊆ chartTargetEuclid (I := I) (M := M) α := fun α =>
-    Chart.tsupport_chartPushedRaw_pou_mul_subset_target (I := I) (M := M) α u
+    Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid (I := I) (M := M) α u
   have hf_memWkp : ∀ α : M,
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp (d := d)
         (k + 1) p_enn (f α) (chartTargetEuclid (I := I) (M := M) α) := fun α =>
@@ -978,7 +978,7 @@ private theorem statement_holds :
       have hp_dim : (Module.finrank ℝ E : ℝ) < p := by
         have : ((0 : ℕ) + 1 : ℝ) * p = p := by ring
         linarith [hkp, this]
-      exact supercritical_statement (I := I) (M := M) g
+      exact exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_supercritical (I := I) (M := M) g
         (k := 1) (Nat.le_refl 1) hp_one hp_dim hu_meas hu
   | succ k ih =>
       intro E _ _ _ H _ I M _ _ _ _ _ _ _ _ g p hp_one hreg hkp u hu_meas hu
@@ -1052,12 +1052,12 @@ private theorem statement_holds :
           _ = C_IH * C_step *
               (wkpNormChart (I := I) (M := M) (k + 1 + 1) (ENNReal.ofReal p) u).toReal := by
               ring
-      · exact supercritical_statement (I := I) (M := M) g
+      · exact exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_supercritical (I := I) (M := M) g
           (k := k + 2) (by omega) hp_one hp_gt hu_meas hu
 
 end IteratedC0
 
-theorem statement_of_regular_exponent
+theorem exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_regular_exponent
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -1344,7 +1344,7 @@ private noncomputable def carrierK (α : M) :
 omit [I.Boundaryless] in
 private lemma carrierK_isCompact [CompactSpace M] (α : M) :
     IsCompact (carrierK (I := I) (M := M) α) :=
-  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
@@ -1360,7 +1360,7 @@ private lemma carrierK_volume_lt_top [CompactSpace M] (α : M) :
 omit [I.Boundaryless] in
 private lemma carrierK_subset_target [CompactSpace M] (α : M) :
     carrierK (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).2
 
 omit [I.Boundaryless] in
@@ -1371,7 +1371,7 @@ private lemma tsupport_chartPushedRaw_pou_mul_subset_carrier [CompactSpace M]
         : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
       carrierK (I := I) (M := M) α := by
   unfold carrierK
-  exact Chart.tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u
+  exact Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u
 
 theorem memWkp_chartPushed_mono_exponent [CompactSpace M]
     {k : ℕ} {p p' : ℝ≥0∞} (hp'_one : 1 ≤ p') (hp'_le_p : p' ≤ p)
@@ -1440,7 +1440,7 @@ theorem memWkpChart_mono_exponent [CompactSpace M]
 
 end ChartLevelMonoExp
 
-theorem iterated_sobolev_embedding_chart_C0
+theorem iterated_sobolev_embedding_chart_continuous
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -1461,7 +1461,7 @@ theorem iterated_sobolev_embedding_chart_C0
         (wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u).toReal) := by
   classical
   by_cases hreg : RegularExponent.IsRegular (Module.finrank ℝ E : ℝ) p k
-  · exact statement_of_regular_exponent (I := I) (M := M) g hk hp_one hreg
+  · exact exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_regular_exponent (I := I) (M := M) g hk hp_one hreg
       hkp hu_meas hu
   · by_cases hp_strict_one : 1 < p
     · obtain ⟨p', hp'_one, hp'_lt, hkp', hp'_regularity⟩ :=
@@ -1479,7 +1479,7 @@ theorem iterated_sobolev_embedding_chart_C0
         ChartLevelMonoExp.memWkpChart_mono_exponent (I := I) (M := M)
           hp'_one_enn hp'_le_p_enn hu
       obtain ⟨ũ, C₁, hũ_cont, hC₁_nn, hũ_ae, hũ_bound₁⟩ :=
-        statement_of_regular_exponent (I := I) (M := M) g hk hp'_one
+        exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_regular_exponent (I := I) (M := M) g hk hp'_one
           hp'_regularity hkp' hu_meas hu_p'
       have h_norm_p_lt :
           wkpNormChart (I := I) (M := M) k (ENNReal.ofReal p) u < ⊤ :=
@@ -1654,7 +1654,7 @@ theorem iterated_sobolev_embedding_chart_C0
         ChartLevelMonoExp.memWkpChart_mono_exponent (I := I) (M := M)
           hp'_one_enn hp'_le_p_1_enn h_mem_p1'
       obtain ⟨ũ, C₁, hũ_cont, hC₁_nn, hũ_ae, hũ_bound₁⟩ :=
-        statement_of_regular_exponent (I := I) (M := M) g hk'_pos hp'_one
+        exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_regular_exponent (I := I) (M := M) g hk'_pos hp'_one
           hp'_regularity hkp' hu_meas hu_p'
       have hp_enn_one : (1 : ℝ≥0∞) ≤ (ENNReal.ofReal 1) := by
         rw [show (1 : ℝ≥0∞) = ENNReal.ofReal 1 from by simp]
@@ -1826,7 +1826,7 @@ theorem sobolev_embedding_chart_C0_Hk
     rfl
   rw [h_two_eq] at hu
   obtain ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, hũ_bound⟩ :=
-    statement_of_regular_exponent (I := I) (M := M) g hk_pos hp_one
+    exists_continuous_ae_eq_and_norm_le_wkpNormChart_of_regular_exponent (I := I) (M := M) g hk_pos hp_one
       hreg hkp_real hu_meas hu
   refine ⟨ũ, C, hũ_cont, hC_nn, hũ_ae, ?_⟩
   intro x

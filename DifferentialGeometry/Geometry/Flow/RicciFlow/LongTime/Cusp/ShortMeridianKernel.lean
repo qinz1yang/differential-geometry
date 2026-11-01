@@ -32,7 +32,7 @@ theorem slide_mem (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t
     nlinarith
   have hD := collar_subset_domain E hb ht i hcol
   refine ⟨hD, ?_⟩
-  refine (mem_region_image_iff_CPA3 E (start_le_of_deep E hb ht) i hD).mpr ?_
+  refine (mem_region_image_iff E (start_le_of_deep E hb ht) i hD).mpr ?_
   exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) _).mpr (mem_iUnion.mpr ⟨q, _, rfl⟩)
 
 theorem nullhomotopic_transfer (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)

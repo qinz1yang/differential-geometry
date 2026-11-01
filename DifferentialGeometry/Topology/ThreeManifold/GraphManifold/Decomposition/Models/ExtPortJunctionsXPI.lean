@@ -163,7 +163,7 @@ theorem frontier_circleCbase {c : circleBaseOpens}
     ⟨lt_of_le_of_ne hcC.1 (Ne.symm h.1), lt_of_le_of_ne hcC.2 h.2⟩
   exact hc.2 (interior_maximal hsub hopen hmem)
 
-theorem fibre_subset_iff_XPI {c : circleBaseOpens} {ρ : ℝ} :
+theorem fibre_subset_rad_eq_iff {c : circleBaseOpens} {ρ : ℝ} :
     extportCircle.fibre c ⊆ {x | rad x = ρ} ↔ ‖c.val‖ = ρ := by
   constructor
   · intro h
@@ -198,7 +198,7 @@ theorem exists_local_face_of_radial_defining_function (c : circleBaseOpens) (F :
       have h1 : σ * (‖c'.val‖ ^ 2 - ρ ^ 2) = 0 := by
         rw [baseRadialFn] at h0
         linarith
-      exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq (norm_nonneg _) hρ.le
+      exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) hρ.le
         (sub_eq_zero.mp ((mul_eq_zero.mp h1).resolve_left hσ))
     · intro h
       rw [baseRadialFn, h, hzero]
@@ -212,7 +212,7 @@ theorem exists_local_face_of_radial_defining_function (c : circleBaseOpens) (F :
     simp only [Set.mem_ofPred_eq]
     change _ ↔ c' ∈ U ∧ c' ∈ circleCbase ∧
       extportCircle.fibre c' ⊆ extportSlim.residualSet F
-    rw [hF, fibre_subset_iff_XPI, hsq]
+    rw [hF, fibre_subset_rad_eq_iff, hsq]
   · intro g
     set f₀ : ({.horizontal F} : Finset (CircleFaceLabel extportSlim.ResidualFace
       extportEdgeBundle.EdgeBaseComponent)) := ⟨.horizontal F, Finset.mem_singleton_self _⟩
@@ -298,7 +298,7 @@ theorem extportEdge_vertical : extportEdgeBundle.vertical = ∅ := by
 theorem shared_eq : ∀ e F, extportSlim.endKind e = some F →
     extportSlim.endSet e = neighbourSet F := by
   intro e F h
-  obtain ⟨he, rfl⟩ := (slimEndKind_some_iff_XPI (e := e) (F := F)).mp h
+  obtain ⟨he, rfl⟩ := (extportSlim_endKind_some_iff (e := e) (F := F)).mp h
   rw [endSet, he, bandEndRadius_slim_false, neighbourSet_shared]
 
 theorem shared_removed : ∀ σ : SharedFace extportSlim,
@@ -307,7 +307,7 @@ theorem shared_removed : ∀ σ : SharedFace extportSlim,
   intro σ
   have he : σ.1.1.2 = false := by
     obtain ⟨F, hF⟩ := Option.isSome_iff_exists.mp σ.2
-    exact ((slimEndKind_some_iff_XPI (e := σ.1) (F := F)).mp hF).1
+    exact ((extportSlim_endKind_some_iff (e := σ.1) (F := F)).mp hF).1
   rw [endSet, he, bandEndRadius_slim_false, relInt_M1_slim]
   intro x hx
   change rad x = 1 at hx
@@ -369,7 +369,7 @@ def extportJunctions :
   edge_region := by rw [extportEdge_edgePiece, empty_inter, extportEdge_vertical]
   local_faces := local_faces
   region_eq := by rw [regionM3, extportCircle_region]
-  frontier_M2 := frontier_M2_XPI
+  frontier_M2 := frontier_regionM2_eq_boundaryM2
   region_boundary := region_boundary
   slim_M2 := slim
   shared_removed := shared_removed

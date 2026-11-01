@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessDecoupledP6P
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 

@@ -325,7 +325,7 @@ section TraceIdentity
 variable (g : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-lemma finBasis_repr_eq_invGram_inner_sum
+lemma centeredChartBasis_repr_eq_invGram_inner_sum
     (X : TangentSpace I x) (k : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr X k =
       ∑ l : Fin (Module.finrank ℝ E),
@@ -479,7 +479,7 @@ private lemma linearMap_trace_eq_invGram_bilin_sum
   intro k _
   simp only [Matrix.diag_apply]
   rw [LinearMap.toMatrix_apply]
-  exact finBasis_repr_eq_invGram_inner_sum (I := I) g x
+  exact centeredChartBasis_repr_eq_invGram_inner_sum (I := I) g x
     (T ((DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x) k)) k
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -732,7 +732,7 @@ theorem g_inner_eq_orthonormal_parseval_sum
             (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k from by
       refine Finset.sum_congr rfl ?_
       intro k _
-      have h := finBasis_repr_eq_invGram_inner_sum (I := I) g x Y k
+      have h := centeredChartBasis_repr_eq_invGram_inner_sum (I := I) g x Y k
       have h' : (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr Y k =
           ∑ l : Fin (Module.finrank ℝ E),
             chartInvGramMatrix (I := I) g x x k l *

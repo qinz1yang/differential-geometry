@@ -69,14 +69,14 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realReferenceLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     (w : TangentSpace 𝓘(ℝ, ℝ) q)
-    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 q) :
+    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 q) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    let alpha := fun s => j.symm (intrinsicGeodesic g realMetricNorm q w s)
+    let alpha := fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)
     let p : TangentBundle 𝓘(ℝ, ℝ) ℝ := ⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ)
       (j.symm : ℝ → ℝ) q w⟩
     ∀ t ∈ Icc 0 (dist (0 : ℝ) q), (p, t) ∈ g.geodesicFlowDomain ∧
@@ -84,7 +84,7 @@ theorem realReferenceLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   have hd (x y : ℝ) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
-    rw [riemannianEDistOf_eq_riemannianEDist g realMetricNorm,
+    rw [riemannianEDistOf_eq_riemannianEDist g isMetricNorm_euclideanMetric,
       ← IsRiemannianManifold.out (I := 𝓘(ℝ, ℝ)), edist_dist]
   have hball : riemannianClosedBallOf g 0 10 = Metric.closedBall (0 : ℝ) 10 := by
     ext x
@@ -105,7 +105,7 @@ theorem realReferenceLift_geodesicFlow (q : ℝ) (hq : q ∈ Metric.ball 0 3)
     rw [mfderiv_id]
     rfl
   have hsource : riemannianClosedBallOf g 0 10 ⊆ j.source := fun x hx => by trivial
-  exact bufferedReferenceLift_eq_geodesicFlow g g g realMetricNorm j 0
+  exact bufferedReferenceLift_eq_geodesicFlow g g g isMetricNorm_euclideanMetric j 0
     (by norm_num : (0 : ℝ) ≤ 0) (by norm_num) (hball ▸ isCompact_closedBall 0 10) hsource
     (fun x hx v => by rw [← hmetric x (hsource hx)]; simp)
     (fun x hx v => by rw [← hmetric x (hsource hx)]; simp) hmetric hqr hw

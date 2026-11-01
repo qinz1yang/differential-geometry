@@ -165,7 +165,7 @@ theorem exists_compatible_joint_variation_of_smooth_geodesic_pieces
     have hcoeff (i : Fin (n + 1)) :
         ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
           IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
-      lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+      lRegularizedLagrangian_continuousOn_and_lHamSq_intervalIntegrable_of_isLRegularizedGeodesicOn
         (S i) (hS i) T (alpha i)
         ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
         (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)

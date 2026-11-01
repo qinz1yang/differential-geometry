@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainComplete
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
 
 set_option autoImplicit false
 

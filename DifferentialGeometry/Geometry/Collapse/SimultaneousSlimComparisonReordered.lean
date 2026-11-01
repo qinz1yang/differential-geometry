@@ -118,7 +118,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∧
           tsupport c.cutoff ⊆
             @ball X mX.toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-          (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+          (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
           ∃ P : SlimProductModel c K,
             closedBall P.q Rm ⊆ P.j.source ∧
             (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →
@@ -151,7 +151,7 @@ theorem slimCentre_comparison_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ)
               (Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓡 2⟯ Metric.sphere (0 : E3) 1) ∨
                 Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                   (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
+  obtain ⟨βf, hβf, hfib⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{u, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
   obtain ⟨βm, hβm, hmod⟩ := slimChart_zeroFibre_smooth_type_threshold.{u, 0} hΔ1 hσs hσs1 K hK
     one_pos hv 𝒜 hεm Rm
   refine ⟨min βf βm, lt_min hβf hβm,
@@ -317,7 +317,7 @@ theorem eventually_simultaneous_slim_packets_with_comparison_reordered
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set (X i)) ∧
               tsupport c.cutoff ⊆
                 @ball (X i) (mX i).toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-              (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+              (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
               ∃ P : SlimProductModel c K,
                 closedBall P.q Rm ⊆ P.j.source ∧
                 (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →

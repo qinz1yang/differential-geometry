@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 open Perelman.CanonicalNeighborhood.FiniteHorn
 
 open private opensSigmaCompactAnchor from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingWindowAnchorBound
-open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_facts)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (depth_schedule_pos_monotone_cofinal)
 open private RetainedCoreHistory.exists_spatialCanonicalWitness_before_birth
   RetainedCoreHistory.curvatureOperatorLowerBoundAt_before_of_eventSlabsPinched from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.BirthTimeZeroBoundPort
@@ -88,7 +88,7 @@ theorem exists_subseq_windowAnchorBound_at_birth_of_depthExtendable
   have hRpos : ∀ n, 0 < R n := fun n =>
     (lt_of_lt_of_le (add_pos_of_nonneg_of_pos (Nat.cast_nonneg n) zero_lt_one)
       (hq n).1).trans (hq n).2
-  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts hT
+  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_pos_monotone_cofinal hT
   have hcT' := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ))) < s := fun s hs =>

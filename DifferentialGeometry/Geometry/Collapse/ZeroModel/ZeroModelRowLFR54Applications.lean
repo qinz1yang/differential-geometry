@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR54
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ZeroModel.ZeroModelRowLFR52Applications
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.DiscCoreSurfaceTypes
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow

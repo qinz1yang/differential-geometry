@@ -39,7 +39,7 @@ private lemma g_norm_const_smul
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (c • v) (c • v)) =
       |c| * Real.sqrt (g.inner x v v) := by
-  rw [g_inner_smul_left g x c v (c • v), g_inner_smul_right g x v c v]
+  rw [inner_smul_left g x c v (c • v), inner_smul_right g x v c v]
   rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
   rw [Real.sqrt_mul (sq_nonneg c), Real.sqrt_sq_eq_abs]
 
@@ -179,16 +179,16 @@ theorem add (g : SmoothRiemannianMetric I M)
                   ((G : M → E) x + (G' : M → E) x)
               = g.inner x ((G : M → E) x) ((G : M → E) x + (G' : M → E) x) +
                 g.inner x ((G' : M → E) x) ((G : M → E) x + (G' : M → E) x) :=
-                g_inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
+                inner_add_left g x ((G : M → E) x) ((G' : M → E) x)
                   ((G : M → E) x + (G' : M → E) x)
             _ = (g.inner x ((G : M → E) x) ((G : M → E) x) +
                   g.inner x ((G : M → E) x) ((G' : M → E) x)) +
                 (g.inner x ((G' : M → E) x) ((G : M → E) x) +
                   g.inner x ((G' : M → E) x) ((G' : M → E) x)) := by
                 congr 1
-                · exact g_inner_add_right g x ((G : M → E) x)
+                · exact inner_add_right g x ((G : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
-                · exact g_inner_add_right g x ((G' : M → E) x)
+                · exact inner_add_right g x ((G' : M → E) x)
                     ((G : M → E) x) ((G' : M → E) x)
             _ = g.inner x ((G : M → E) x) ((G : M → E) x) +
                   (g.inner x ((G : M → E) x) ((G' : M → E) x) +

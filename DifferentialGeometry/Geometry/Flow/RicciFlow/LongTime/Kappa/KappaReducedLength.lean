@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaBallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedPatch
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.EndpointBlock
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.ReducedVolume.BallVolumeLowerBound
 
 set_option autoImplicit false
 
@@ -446,7 +446,7 @@ theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P
         (q : (H.stageAt (clockSlice R t v)).Carrier),
         cutoffValue R Bf r A hbt seedTrace x v q =
           cutoffMin R Bf r A hbt seedTrace x v ∧
-        IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q ∧
+        IsRegularMinimizerEnd R Bf t (clockSlice R t v) x q ∧
         riemannianEDistOf (H.stageMetric (H.activeStage (clockSlice R t v))
             ((t : ℝ) - v ^ 2))
           (seedTrace.point (H.activeStage (clockSlice R t v))
@@ -467,7 +467,7 @@ theorem boundedReducedLength_of_maxPrinciple {P : OrientedThreeStage.{u}} {g : P
       have hmax : max m 0 < Λ A * (2 * r * v) := max_lt hm (by positivity)
       have h2v : 0 < 2 * v := by positivity
       nlinarith only [hX, hmax, h2v]
-    have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q :=
+    have hregq : IsRegularMinimizerEnd R Bf t (clockSlice R t v) x q :=
       (hK3' v ⟨hv, hvle⟩).1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr hLbound)
     exact ⟨⟨hmem1, hmem2⟩, q, hq, hregq, hreg, L, hcostL, hX⟩
   obtain ⟨v₀, ⟨hv₀pos, hv₀lt⟩, hNv₀⟩ := hinit 1 one_pos

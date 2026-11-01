@@ -132,7 +132,7 @@ theorem scalarSection_eq_trace
     DifferentialGeometry.Geometry.Curvature.scalar_eq_trace (I := I)
       scalar (tensor02ToField (I := I) Ric) gInv frame hScalar x
 
-theorem rm13_comp_eq_connection
+theorem rm13Comp_eq_connection
     {Idx : Type*} {u : Set M}
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (Rm13 : Tensor13Section (I := I) (M := M))
@@ -148,7 +148,7 @@ theorem rm13_comp_eq_connection
 
 namespace CurvatureSections
 
-theorem rm13_comp_eq_connection
+theorem rm13Comp_eq_connection
     {Idx : Type*} {u : Set M}
     (K : CurvatureSections (I := I) (M := M))
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -159,7 +159,7 @@ theorem rm13_comp_eq_connection
     rm13Comp (I := I) K.rm13 (fun i y => frame i y) hframe x a b c d =
       hframe.coeff a x ((connectionRiemannCurvatureField (I := I) cov
         (fun y => frame b y) (fun y => frame c y) (fun y => frame d y)) x) :=
-  DifferentialGeometry.Geometry.Curvature.rm13_comp_eq_connection (I := I) cov K.rm13 frame hframe
+  DifferentialGeometry.Geometry.Curvature.rm13Comp_eq_connection (I := I) cov K.rm13 frame hframe
     hRm x a b c d
 
 theorem comp_eq_connection

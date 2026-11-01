@@ -72,7 +72,7 @@ theorem reducedCostDistanceEikonal_of_slope
       Real.sqrt (redLength F.S 0 x b tau + 1) +
     Real.sqrt 3 * t ^ (-(3 / 4) : ℝ) * Real.sqrt (redLength F.S 0 x a tau + 1)
   have hGint : IntervalIntegrable G volume 0 1 :=
-    intervalIntegrable_growthIntegrand (E := E)
+    intervalIntegrable_reducedCostDistanceGrowthIntegrand (E := E)
       (Lm := redLength F.S 0 x b tau) (LM := redLength F.S 0 x a tau)
   have hcontU : ContinuousOn U (Icc 0 1) := hcont
   have hacU : ∀ c ∈ Ioc (0 : ℝ) 1, AbsolutelyContinuousOnInterval U c 1 := hac

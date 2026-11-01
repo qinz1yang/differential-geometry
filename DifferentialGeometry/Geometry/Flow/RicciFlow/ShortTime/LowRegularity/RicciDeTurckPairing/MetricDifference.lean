@@ -43,14 +43,14 @@ private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_l
     dsimp only [C]
     exact mul_nonneg hC₀
       (add_nonneg
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ)
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Φ))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Φ))
   refine ⟨C, hC, ?_⟩
   intro W
   have hW23 :
       covariantJetNormSq (I := I) (M := M) g 2 W ≤
         covariantJetNormSq (I := I) (M := M) g 3 W :=
-    covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) W
+    Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) W
   calc
     covariantJetNormSq (I := I) (M := M) g 3
         (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
@@ -66,7 +66,7 @@ private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_l
       apply mul_le_mul_of_nonneg_left _ hC₀
       exact add_le_add
         (mul_le_mul_of_nonneg_left hW23
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g Φ))
         le_rfl
     _ = C * covariantJetNormSq (I := I) (M := M) g 3 W := by
       simp only [C]
@@ -90,14 +90,14 @@ private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_r
     dsimp only [C]
     exact mul_nonneg hC₀
       (add_nonneg
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g W)
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g W)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
   refine ⟨C, hC, ?_⟩
   intro Φ
   have hΦ23 :
       covariantJetNormSq (I := I) (M := M) g 2 Φ ≤
         covariantJetNormSq (I := I) (M := M) g 3 Φ :=
-    covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ
+    Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) Φ
   calc
     covariantJetNormSq (I := I) (M := M) g 3
         (ccOperatorFieldComp (I := I) (M := M) g p r c Φ W) ≤
@@ -113,7 +113,7 @@ private theorem exists_covariantJetNormSq_three_operatorFieldComposition_fixed_r
       apply mul_le_mul_of_nonneg_left _ hC₀
       exact add_le_add le_rfl
         (mul_le_mul_of_nonneg_right hΦ23
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g W))
     _ = C * covariantJetNormSq (I := I) (M := M) g 3 Φ := by
       simp only [C]
       ring
@@ -249,7 +249,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
             covariantJetNormSq (I := I) (M := M) g 2 LT := by
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hP2 hC)
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g LT)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g LT)
       _ ≤ C * (fr * D2 ^ 2) * (Bh R) ^ 2 := by
         exact mul_le_mul_of_nonneg_left hLT2
           (mul_nonneg hC (mul_nonneg hfr (sq_nonneg D2)))
@@ -265,7 +265,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
             covariantJetNormSq (I := I) (M := M) g 2 X := by
         exact mul_le_mul_of_nonneg_right
           (mul_le_mul_of_nonneg_left hLU2 hC)
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g X)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g X)
       _ ≤ C * (Bh R) ^ 2 *
             (C * (fr * D2 ^ 2) * (Bh R) ^ 2) := by
         exact mul_le_mul_of_nonneg_left hX2
@@ -290,7 +290,7 @@ theorem exists_slotInsertEndoCc_metricComparisonEndomorphismField_covariantJetNo
         LT - LU from rfl,
     hslot,
     invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
-    covariantJetNormSq_neg (I := I) (M := M) g 2]
+    Analysis.Sobolev.covariantJetNormSq_neg (I := I) (M := M) g 2]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
@@ -515,7 +515,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_diff
   let C : ℝ := Real.sqrt L
   let B : ℝ → ℝ := fun R => C * BC R
   have hL : 0 ≤ L :=
-    mul_nonneg hCa (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P)
+    mul_nonneg hCa (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P)
   have hC : 0 ≤ C := Real.sqrt_nonneg _
   have hCsq : C ^ 2 = L := by
     simpa only [C] using Real.sq_sqrt hL
@@ -539,7 +539,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_diff
   have hG :
       covariantJetNormSq (I := I) (M := M) g 2 G ≤
         (BC R * Q) ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g D).trans hconn'
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g D).trans hconn'
   have heq :
       RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT -
           RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU =
@@ -564,7 +564,7 @@ theorem exists_ricciConnectionDerivativeCoefficient_covariantJetNormSq_tame_diff
       simpa only [L] using
         mul_le_mul_of_nonneg_left hG
           (mul_nonneg hCa
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P))
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P))
     _ = (B R * Q) ^ 2 := by
       simp only [B]
       rw [mul_pow, ← hCsq]

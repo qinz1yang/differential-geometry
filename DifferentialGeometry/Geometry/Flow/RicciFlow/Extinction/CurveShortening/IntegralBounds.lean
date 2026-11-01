@@ -1761,7 +1761,7 @@ theorem mp_deriv_deriv_nonpos_of_isLocalMax {G : ℝ → ℝ} {x₀ : ℝ}
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] hBoundary in
-theorem mp_deriv_inv_mul_nonpos {σ φ : ℝ → ℝ} {x₀ L : ℝ}
+theorem deriv_inv_mul_nonpos_of_eq_zero {σ φ : ℝ → ℝ} {x₀ L : ℝ}
     (hσ : ContinuousAt σ x₀) (hσpos : 0 < σ x₀)
     (hφ0 : φ x₀ = 0) (hφ : HasDerivAt φ L x₀) (hL : L ≤ 0) :
     deriv (fun y => (σ y)⁻¹ * φ y) x₀ ≤ 0 := by
@@ -1977,7 +1977,7 @@ theorem rfs_csf_maximum_principle (g : ℝ → SmoothRiemannianMetric I M)
         (deriv (deriv (fun z => f.lift z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := mp_deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g (c.ds g f.lift) p₀.1 p₀.2 =
         (c.speed g p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g y p₀.2)⁻¹ * deriv (fun z => f.lift z p₀.2) y) p₀.1 :=

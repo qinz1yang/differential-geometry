@@ -42,13 +42,13 @@ theorem M₁_manifold_boundary_eq_frontier (hεr : εr < 1 / 2) {rd : ℝ} (hrd 
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.M₁_BIFc,
+    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.zeroDomainCuspCoreInteriorComplement,
       letI := cs
-      IsManifold (𝓡∂ 3) ∞ ↥C.toChain.M₁_BIFc ∧ CompactSpace ↥C.toChain.M₁_BIFc ∧
-      (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔ x.1 ∈ frontier C.toChain.M₁_BIFc) := by
+      IsManifold (𝓡∂ 3) ∞ ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧ CompactSpace ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+      (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, (𝓡∂ 3).IsBoundaryPoint x ↔ x.1 ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) := by
   obtain ⟨cs, h1, -, -, h4, h5⟩ := C.M₁_isManifold hεr hrd hrd4 hrdc hprem hθ
   refine ⟨cs, h1, h5, fun x => ?_⟩
-  rw [h4 x, ← C.frontier_M₁_unconditional_BGR hεr hrd hrd4 hrdc hprem hθ]
+  rw [h4 x, ← C.frontier_M₁_eq_zeroFaces_union_cuspFronts hεr hrd hrd4 hrdc hprem hθ]
 
 end BoundaryGaf02ChainE
 

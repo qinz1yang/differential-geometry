@@ -38,7 +38,7 @@ variable {g : SmoothRiemannianMetric I M} {r s : ℕ}
 variable {a : ℝ} {T : ℝ}
 
 omit [NeZero (Module.finrank ℝ E)] in
-private theorem homModeCoeff_zero (hT : 0 ≤ T)
+private theorem homModeCoeff_zero' (hT : 0 ≤ T)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     homModeCoeff (I := I) (M := M) (a := a) (T := T)
       (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
@@ -57,7 +57,7 @@ private theorem homDerivModeCoeff_zero (hT : 0 ≤ T)
     homDerivModeCoeff (I := I) (M := M) (a := a) (T := T)
       (0 : TensorHs (I := I) (M := M) g r s (a + 2)) i = 0 := by
   rw [homDerivModeCoeff_eq_smul (I := I) (M := M) (a := a) (T := T),
-    homModeCoeff_zero (I := I) (M := M) (a := a) (T := T) hT i, smul_zero]
+    homModeCoeff_zero' (I := I) (M := M) (a := a) (T := T) hT i, smul_zero]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem maximalRegularityDuhamelMap_zero_eq_recentredCarrier (hT : 0 < T)

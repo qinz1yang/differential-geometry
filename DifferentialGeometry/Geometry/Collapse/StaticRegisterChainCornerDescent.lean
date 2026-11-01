@@ -29,7 +29,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem cornerT_fibreConst_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem cornerT_const_on_fibre (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
     (x y : Rw.circle.domain) (hx : (x : W.Carrier) ∈ Rw.edge.source)
@@ -70,7 +70,7 @@ theorem cornerT_fibreConst_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoot
     exact hTT
   exact sub_left_inj.2 hHx
 
-theorem zero_ratio_fibreConst (zero : ZSP02SmoothExit74 S) (i : Fin zero.rows.count)
+theorem zero_ratio_fibreConst (zero : ZeroDomainExit S) (i : Fin zero.rows.count)
     {x y : W.Carrier} (hx : x ∈ (zero.rows.near i : Set W.Carrier))
     (hy : y ∈ (zero.rows.near i : Set W.Carrier))
     (hE : S.chain.toChain.E (M.ψ.toEquiv.symm x) = S.chain.toChain.E (M.ψ.toEquiv.symm y)) :

@@ -141,8 +141,8 @@ private theorem koszulOp_app
         (covGrad (I := I) (M := M) g 0 2 T) =
       koszulCovecCc (I := I) g T := by
   have hs := DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ccTensor02Symm_eq_self (I := I) (M := M) g T hT
-  rw [koszulOp, app_smul_left, operatorFieldComposition_sub_left,
-    operatorFieldComposition_add_left, perm_app, perm_app, perm_app]
+  rw [koszulOp, ccOperatorFieldComp_smul_left, operatorFieldComposition_sub_left,
+    operatorFieldComposition_add_left, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
   rw [koszulCovecCc, ccTensor02SymmCovGrad3, hs]
 
 private noncomputable def kappaOp
@@ -172,7 +172,7 @@ private theorem kappaOp_app
         koszulCovecCc (I := I) g T by
       rw [← operatorFieldComposition_zero_eq_operatorFieldApply]
       exact koszulOp_app (I := I) (M := M) g T hT]
-  rw [← operatorFieldComposition_zero_eq_operatorFieldApply, perm_app]
+  rw [← operatorFieldComposition_zero_eq_operatorFieldApply, ccOperatorFieldComp_permCoeff_eq_domDomCongrSection]
   exact (kappa_self (I := I) (M := M) g gm T htie).symm
 
 omit [SigmaCompactSpace M] in
@@ -317,8 +317,8 @@ private theorem moving_pair
     (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b -
       RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
-  rw [map_sub, raised_inner (I := I) (M := M),
-    raised_inner (I := I) (M := M)]
+  rw [map_sub, metricComparisonEndomorphismField_inner_eq (I := I) (M := M),
+    metricComparisonEndomorphismField_inner_eq (I := I) (M := M)]
   rw [g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gT g x a b),
     g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gU g x a b)]
   have hlowT := connectionDifferenceLoweredCc_unitModel_apply
@@ -332,7 +332,7 @@ private theorem moving_pair
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-theorem app_sub_right
+theorem operatorFieldApply_sub_right
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : SmoothCcTensor g r s) (W V : SmoothCcTensor g 0 r) :
     operatorFieldApply (I := I) (M := M) g r s Φ (W - V) =
@@ -396,9 +396,9 @@ private theorem correction_cross
   have hW : WT - WU = -WC := by
     simp only [WT, WU, WC, metricLoweredConnectionDifference]
     module
-  have hA := app_sub_right (I := I) (M := M) g 3 3
+  have hA := operatorFieldApply_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermA) WT WU
-  have hB := app_sub_right (I := I) (M := M) g 3 3
+  have hB := operatorFieldApply_sub_right (I := I) (M := M) g 3 3
     (correctionPhi (I := I) (M := M) g U correctionPermB) WT WU
   have hAn := operatorFieldApplication_smul_right (I := I) (M := M) g 3 3
     (-1 : ℝ) (correctionPhi (I := I) (M := M) g U correctionPermA) WC
@@ -537,7 +537,7 @@ private theorem raise_cross
   rw [gU.symm x
     (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)
     (metricComparisonEndomorphismField (I := I) (M := M) g gU x c)]
-  rw [raised_inner (I := I) (M := M)]
+  rw [metricComparisonEndomorphismField_inner_eq (I := I) (M := M)]
   rw [g.symm x c (RicciFlow.DeTurck.connectionDifference (I := I) gU gT x a b)]
   have hc := RicciFlow.DeTurck.connectionDifference_cocycle
     (I := I) gT gU g x a b
@@ -614,7 +614,7 @@ private theorem moving_correction
   exact raise_cross (I := I) (M := M) g gT gU
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem jet_mono
+theorem covariantJetNormSq_mono
     (g : SmoothRiemannianMetric I M) {r s m n : ℕ}
     (hmn : m ≤ n) (S : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m S ≤
@@ -626,7 +626,7 @@ theorem jet_mono
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem jet_sub
+theorem covariantJetNormSq_sub_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S V : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m (S - V) ≤
@@ -661,7 +661,7 @@ theorem jet_sub
           ‖iteratedCovGrad (I := I) g r s q V‖ ^ 2) := by
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
 
-theorem app_h21_mul
+theorem exists_covariantJetNormSq_one_ccOperatorFieldComp_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -677,9 +677,9 @@ theorem app_h21_mul
   let A : ℝ := Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 Φ)
   let B : ℝ := Real.sqrt (covariantJetNormSq (I := I) (M := M) g 1 W)
   have hΦ0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 Φ :=
-    jetNN (I := I) (M := M) g Φ
+    covariantJetNormSq_nonneg (I := I) (M := M) g Φ
   have hW0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 1 W :=
-    jetNN (I := I) (M := M) g W
+    covariantJetNormSq_nonneg (I := I) (M := M) g W
   have hA : 0 ≤ A := Real.sqrt_nonneg _
   have hB : 0 ≤ B := Real.sqrt_nonneg _
   have hAsq : A ^ 2 = covariantJetNormSq (I := I) (M := M) g 2 Φ := by
@@ -717,14 +717,14 @@ theorem app_h21_mul
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem grad_h1_le_h2
+theorem covariantJetNormSq_one_covGrad_le_two
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g 1
         (covGrad (I := I) (M := M) g r s S) ≤
       covariantJetNormSq (I := I) (M := M) g 2 S := by
-  have h0 := grad_l2_sq (I := I) (M := M) g r s 0 S
-  have h1 := grad_l2_sq (I := I) (M := M) g r s 1 S
+  have h0 := norm_iteratedCovGrad_covGrad_sq_eq (I := I) (M := M) g r s 0 S
+  have h1 := norm_iteratedCovGrad_covGrad_sq_eq (I := I) (M := M) g r s 1 S
   unfold covariantJetNormSq
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     Nat.reduceAdd] at h0 h1 ⊢
@@ -732,7 +732,7 @@ theorem grad_h1_le_h2
   nlinarith [sq_nonneg ‖S‖]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem dom_h1
+theorem covariantJetNormSq_one_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (S : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -751,7 +751,7 @@ theorem dom_h1
       (I := I) (M := M) g σ S q x
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem dom_sub
+theorem domDomCongrSection_sub
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g 0 s) :
     domDomCongrSection (I := I) g σ (A - B) =
@@ -819,10 +819,10 @@ private theorem connSec_sub_eq
         (domDomCongrSection (I := I) g (finRotate 3)
           (metricLoweredConnectionDifferenceCoefficient (I := I) g gT -
             metricLoweredConnectionDifferenceCoefficient (I := I) g gU)) := by
-  rw [connectionDifferenceSection_eq_cometricRaiseSlot0Field' (I := I) (M := M) g gT,
-    connectionDifferenceSection_eq_cometricRaiseSlot0Field' (I := I) (M := M) g gU,
+  rw [Integral.Connection.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gT,
+    Integral.Connection.connectionDifferenceSection_eq_cometricRaiseSlot0Field (I := I) (M := M) g gU,
     ← raise_sub (I := I) (M := M) g,
-    ← dom_sub (I := I) (M := M) g]
+    ← domDomCongrSection_sub (I := I) (M := M) g]
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem raisePerm_h2
@@ -845,7 +845,7 @@ private theorem raisePerm_h2
             (I := I) (M := M) g 1
             (domDomCongrSection (I := I) g (finRotate 3) S) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
-      domperm_h2 (I := I) (M := M) g (finRotate 3) S
+      covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h2_eq
@@ -880,7 +880,7 @@ private theorem raisePerm_h1
             (I := I) (M := M) g 1
             (domDomCongrSection (I := I) g (finRotate 3) S) q]
     _ = covariantJetNormSq (I := I) (M := M) g 1 S :=
-      dom_h1 (I := I) (M := M) g (finRotate 3) S
+      covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g (finRotate 3) S
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem connSec_h1_eq
@@ -1175,7 +1175,7 @@ private theorem kerOfIns_h2
     intro i
     simp only [kerOfIns, iteratedCovGrad_neg, norm_neg,
       iteratedCovGrad_add]
-    exact c3_norm_five_le
+    exact norm_add_five_le_of_norm_eq
       (fullPerm_norm (I := I) (M := M) g kO0312 kI102 Q i)
       (fullPerm_norm (I := I) (M := M) g kO0213 kI120 Q i)
       (outPerm_norm (I := I) (M := M) g kO2301 Q i)
@@ -1423,7 +1423,7 @@ private theorem raiseLast_h2
             (fullSlot3 (I := I) (M := M) g gm) *
           covariantJetNormSq (I := I) (M := M) g 2 S := by
   obtain ⟨C, hC, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 0 3 3
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
   refine ⟨C, hC, ?_⟩
   intro gm S
   calc
@@ -1433,7 +1433,7 @@ private theorem raiseLast_h2
         (operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
           (domDomCongrSection (I := I) g (finRotate 3) S)) := by
-      exact domperm_h2 (I := I) (M := M) g connectionDifferenceLowOrderPermutation
+      exact covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g connectionDifferenceLowOrderPermutation
         (operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
           (domDomCongrSection (I := I) g (finRotate 3) S))
@@ -1447,7 +1447,7 @@ private theorem raiseLast_h2
     _ = C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 2 S := by
-      rw [domperm_h2 (I := I) (M := M)]
+      rw [covariantJetNormSq_two_domDomCongrSection (I := I) (M := M)]
 
 private theorem raiseLast_h1
     (hDim : Module.finrank ℝ E = 3)
@@ -1461,7 +1461,7 @@ private theorem raiseLast_h1
             (fullSlot3 (I := I) (M := M) g gm) *
           covariantJetNormSq (I := I) (M := M) g 1 S := by
   obtain ⟨C, hC, happ⟩ :=
-    app_h21_mul (I := I) (M := M) hDim g 0 3 3
+    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
   refine ⟨C, hC, ?_⟩
   intro gm S
   calc
@@ -1471,7 +1471,7 @@ private theorem raiseLast_h1
         (operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
           (domDomCongrSection (I := I) g (finRotate 3) S)) := by
-      exact dom_h1 (I := I) (M := M) g connectionDifferenceLowOrderPermutation
+      exact covariantJetNormSq_one_domDomCongrSection (I := I) (M := M) g connectionDifferenceLowOrderPermutation
         (operatorFieldApply (I := I) (M := M) g 3 3
           (fullSlot3 (I := I) (M := M) g gm)
           (domDomCongrSection (I := I) g (finRotate 3) S))
@@ -1485,7 +1485,7 @@ private theorem raiseLast_h1
     _ = C * covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gm) *
         covariantJetNormSq (I := I) (M := M) g 1 S := by
-      rw [dom_h1 (I := I) (M := M)]
+      rw [covariantJetNormSq_one_domDomCongrSection (I := I) (M := M)]
 
 private theorem kappa_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -1510,13 +1510,13 @@ private theorem kappa_pair_h2
             lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
         K * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
   obtain ⟨C, hC, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 0 3 3
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
   let Jop : ℝ :=
     covariantJetNormSq (I := I) (M := M) g 2
       (kappaOp (I := I) (M := M) g)
   let K : ℝ := C * Jop
   have hJop : 0 ≤ Jop :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hK : 0 ≤ K := mul_nonneg hC hJop
   refine ⟨K, hK, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
@@ -1536,7 +1536,7 @@ private theorem kappa_pair_h2
     _ ≤ C * Jop *
         covariantJetNormSq (I := I) (M := M) g 3 (T - U) :=
       mul_le_mul_of_nonneg_left
-        (grad_h2_le_h3 (I := I) (M := M) g (T - U)) hK
+        (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)) hK
     _ = K * covariantJetNormSq (I := I) (M := M) g 3 (T - U) := by
       rfl
 
@@ -1563,13 +1563,13 @@ private theorem kappa_pair_h1
             lieCorrectionZeroKappa (I := I) (M := M) g gU g) ≤
         K * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
   obtain ⟨C, hC, happ⟩ :=
-    app_h21_mul (I := I) (M := M) hDim g 0 3 3
+    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
   let Jop : ℝ :=
     covariantJetNormSq (I := I) (M := M) g 2
       (kappaOp (I := I) (M := M) g)
   let K : ℝ := C * Jop
   have hJop : 0 ≤ Jop :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hK : 0 ≤ K := mul_nonneg hC hJop
   refine ⟨K, hK, ?_⟩
   intro gT gU T U hT hU hTtie hUtie
@@ -1589,7 +1589,7 @@ private theorem kappa_pair_h1
     _ ≤ C * Jop *
         covariantJetNormSq (I := I) (M := M) g 2 (T - U) :=
       mul_le_mul_of_nonneg_left
-        (grad_h1_le_h2 (I := I) (M := M) g (T - U)) hK
+        (covariantJetNormSq_one_covGrad_le_two (I := I) (M := M) g (T - U)) hK
     _ = K * covariantJetNormSq (I := I) (M := M) g 2 (T - U) := by
       rfl
 
@@ -1669,14 +1669,14 @@ private theorem correction_diff_h2
             (metricLoweredConnectionDifference (I := I) (M := M) g gT g) := by
     simpa only [covariantJetNormSq, Nat.reduceAdd] using
       hmul gT g (T - U)
-  have hd := jet_mono (I := I) (M := M) g
+  have hd := covariantJetNormSq_mono (I := I) (M := M) g
     (by omega : 2 ≤ 3) (T - U)
   have hw' := hw gT T hT hTtie hδ_le hδ0 hδ
   have hD0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 3 (T - U) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hW0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
       (metricLoweredConnectionDifference (I := I) (M := M) g gT g) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
@@ -1735,7 +1735,7 @@ private theorem correction_diff_h2_low
       hmul gT g (T - U)
   have hw' := hw gT T hT hTtie hδ_le hδ0 hδ
   have hD0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 (T - U) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   calc
     covariantJetNormSq (I := I) (M := M) g 2
         (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g (T - U)) ≤
@@ -1821,9 +1821,9 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
     rw [hbg]
     exact (moving_correction (I := I) (M := M) g gT gU T U
       hTtie hUtie).symm
-  have hJT : 0 ≤ JT := jetNN (I := I) (M := M) g _
-  have hJU : 0 ≤ JU := jetNN (I := I) (M := M) g _
-  have hJD : 0 ≤ JD := jetNN (I := I) (M := M) g _
+  have hJT : 0 ≤ JT := covariantJetNormSq_nonneg (I := I) (M := M) g _
+  have hJU : 0 ≤ JU := covariantJetNormSq_nonneg (I := I) (M := M) g _
+  have hJD : 0 ≤ JD := covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hX : covariantJetNormSq (I := I) (M := M) g 2 X ≤ Kk * JD := by
     simpa only [X, JD] using
       hkappa gT gU T U hT hU hTtie hUtie
@@ -1833,9 +1833,9 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
     simpa only [Y, JT, JD] using
       hcorr gT T U hT hTtie hδT_le hδT0 hδT
   have hX0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 X :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hY0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 Y :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hk_up : Kk * JD ≤ Kk * (1 + JT) * JD := by
     calc
       Kk * JD = Kk * 1 * JD := by ring
@@ -1860,14 +1860,14 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
       covariantJetNormSq (I := I) (M := M) g 2 (X - Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
           covariantJetNormSq (I := I) (M := M) g 2 Y) :=
-            jet_sub (I := I) (M := M) g 2 X Y
+            covariantJetNormSq_sub_le (I := I) (M := M) g 2 X Y
       _ ≤ 2 * ((Kk + Kc) * (1 + JT) * JD) :=
         mul_le_mul_of_nonneg_left hsum (by norm_num)
       _ = 2 * (Kk + Kc) * (1 + JT) * JD := by ring
   have hinner0 :
       0 ≤ covariantJetNormSq (I := I) (M := M) g 2 (X - Y) :=
-    jetNN (I := I) (M := M) g _
-  have hJU23 := jet_mono (I := I) (M := M) g
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
+  have hJU23 := covariantJetNormSq_mono (I := I) (M := M) g
     (by omega : 2 ≤ 3) U
   have hslot2 :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -1885,7 +1885,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_boun
   have hslot0 :
       0 ≤ covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gU) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   rw [hexact]
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -2005,8 +2005,8 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
     rw [hbg]
     exact (moving_correction (I := I) (M := M) g gT gU T U
       hTtie hUtie).symm
-  have hJT0 : 0 ≤ JT := jetNN (I := I) (M := M) g _
-  have hJD0 : 0 ≤ JD := jetNN (I := I) (M := M) g _
+  have hJT0 : 0 ≤ JT := covariantJetNormSq_nonneg (I := I) (M := M) g _
+  have hJD0 : 0 ≤ JD := covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hX :
       covariantJetNormSq (I := I) (M := M) g 1 X ≤ Kk * JD := by
     simpa only [X, JD] using
@@ -2019,7 +2019,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
   have hY1 :
       covariantJetNormSq (I := I) (M := M) g 1 Y ≤
         Kc * (1 + JT) * JD := by
-    exact (jet_mono (I := I) (M := M) g
+    exact (covariantJetNormSq_mono (I := I) (M := M) g
       (by omega : 1 ≤ 2) Y).trans hY2
   have hsum :
       covariantJetNormSq (I := I) (M := M) g 1 X +
@@ -2036,13 +2036,13 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_one_sub_boun
       covariantJetNormSq (I := I) (M := M) g 1 (X - Y) ≤
           2 * (covariantJetNormSq (I := I) (M := M) g 1 X +
             covariantJetNormSq (I := I) (M := M) g 1 Y) :=
-        jet_sub (I := I) (M := M) g 1 X Y
+        covariantJetNormSq_sub_le (I := I) (M := M) g 1 X Y
       _ ≤ 2 * ((Kk + Kc * (1 + JT)) * JD) :=
         mul_le_mul_of_nonneg_left hsum (by norm_num)
       _ = 2 * (Kk + Kc * (1 + JT)) * JD := by ring
   have hinner0 :
       0 ≤ covariantJetNormSq (I := I) (M := M) g 1 (X - Y) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hslot2 :
       covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gU) ≤
@@ -2260,7 +2260,7 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
     have hW0 :
         0 ≤ covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) :=
-      jetNN (I := I) (M := M) g _
+      covariantJetNormSq_nonneg (I := I) (M := M) g _
     calc
       covariantJetNormSq (I := I) (M := M) g 2 Y ≤
           Cc * covariantJetNormSq (I := I) (M := M) g 2 (T - U) *
@@ -2275,11 +2275,11 @@ theorem exists_metricLoweredConnectionDifference_covariantJetNormSq_two_sub_tame
       covariantJetNormSq (I := I) (M := M) g 2 (X - Y) ≤
         2 * (Kk * D3 ^ 2 +
           Cc * Kw * (D2 ^ 2 + A ^ 2 * D2 ^ 2)) := by
-    exact (jet_sub (I := I) (M := M) g 2 X Y).trans
+    exact (covariantJetNormSq_sub_le (I := I) (M := M) g 2 X Y).trans
       (mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num))
   have hinner0 :
       0 ≤ covariantJetNormSq (I := I) (M := M) g 2 (X - Y) :=
-    jetNN (I := I) (M := M) g _
+    covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hslotR :
       covariantJetNormSq (I := I) (M := M) g 2
           (fullSlot3 (I := I) (M := M) g gU) ≤
@@ -2686,7 +2686,7 @@ private theorem sharp_pair
       sub_apply]
     abel]
   rw [hinv]
-  rw [raised_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie x]
+  rw [metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo (I := I) (M := M) g gT gU T U hTtie hUtie x]
   rw [show -((metricComparisonEndomorphism (I := I) g gT x).comp
         ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
           (metricComparisonEndomorphism (I := I) g gU x))) =
@@ -2698,7 +2698,7 @@ private theorem sharp_pair
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem jet_add1
+theorem covariantJetNormSq_add_le
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S V : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m (S + V) ≤
@@ -2735,7 +2735,7 @@ theorem jet_add1
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem jet_smul1
+theorem covariantJetNormSq_smul
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (c : ℝ) (S : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m (c • S) =
@@ -2748,7 +2748,7 @@ theorem jet_smul1
     mul_pow, sq_abs]
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem reindex_h2_eq
+theorem covariantJetNormSq_two_reindexCoefficientInputSlots
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (S : SmoothCcTensor g r s) (ρ : Equiv.Perm (Fin r)) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -2855,12 +2855,12 @@ private theorem correctionPhi_h2
             (correctionPhi (I := I) (M := M) g P σ) ≤
           C * covariantJetNormSq (I := I) (M := M) g 2 P := by
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 3 5 3
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 3 5 3
   let J : ℝ := covariantJetNormSq (I := I) (M := M) g 2
     (cometricDoubleTraceField (I := I) g 3)
   let C : ℝ := 27 * Ca * J
   have hJ : 0 ≤ J :=
-    jetNN (I := I) (M := M) g
+    covariantJetNormSq_nonneg (I := I) (M := M) g
       (cometricDoubleTraceField (I := I) g 3)
   have hC : 0 ≤ C :=
     mul_nonneg (mul_nonneg (by norm_num) hCa) hJ
@@ -2871,7 +2871,7 @@ private theorem correctionPhi_h2
     (reindexCoefficientInputSlots (I := I) (M := M) g 5 3
       (cometricDoubleTraceField (I := I) g 3) σ)
     (correctionPk3 (I := I) (M := M) g P)
-  rw [reindex_h2_eq (I := I) (M := M) g
+  rw [covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g
     (cometricDoubleTraceField (I := I) g 3) σ] at hraw
   calc
     covariantJetNormSq (I := I) (M := M) g 2
@@ -2939,40 +2939,40 @@ private theorem four_h2
   have hR₁ :
       covariantJetNormSq (I := I) (M := M) g 2 R₁ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    reindex_h2_eq (I := I) (M := M) g P fourTraceArgPerm0231
+    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0231
   have hR₂ :
       covariantJetNormSq (I := I) (M := M) g 2 R₂ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    reindex_h2_eq (I := I) (M := M) g P fourTraceArgPerm0321
+    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm0321
   have hR₃ :
       covariantJetNormSq (I := I) (M := M) g 2 R₃ =
         covariantJetNormSq (I := I) (M := M) g 2 P :=
-    reindex_h2_eq (I := I) (M := M) g P fourTraceArgPerm2301
+    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M) g P fourTraceArgPerm2301
   have h12 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂) ≤
         4 * covariantJetNormSq (I := I) (M := M) g 2 P := by
-    have h := jet_add1 (I := I) (M := M) g 2 R₁ R₂
+    have h := covariantJetNormSq_add_le (I := I) (M := M) g 2 R₁ R₂
     rw [hR₁, hR₂] at h
     linarith
   have h123 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂ - P) ≤
         10 * covariantJetNormSq (I := I) (M := M) g 2 P := by
-    have h := jet_sub (I := I) (M := M) g 2 (R₁ + R₂) P
-    nlinarith [jetNN (I := I) (M := M) (m := 2) g P]
+    have h := covariantJetNormSq_sub_le (I := I) (M := M) g 2 (R₁ + R₂) P
+    nlinarith [covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P]
   have h1234 :
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂ - P - R₃) ≤
         22 * covariantJetNormSq (I := I) (M := M) g 2 P := by
-    have h := jet_sub (I := I) (M := M) g 2 (R₁ + R₂ - P) R₃
+    have h := covariantJetNormSq_sub_le (I := I) (M := M) g 2 (R₁ + R₂ - P) R₃
     rw [hR₃] at h
-    nlinarith [jetNN (I := I) (M := M) (m := 2) g P]
+    nlinarith [covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g P]
   change covariantJetNormSq (I := I) (M := M) g 2
       (((1 : ℝ) / 2) • (R₁ + R₂ - P - R₃)) ≤ _
-  rw [jet_smul1]
+  rw [covariantJetNormSq_smul]
   calc
     ((1 : ℝ) / 2) ^ 2 *
         covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂ - P - R₃) ≤
       covariantJetNormSq (I := I) (M := M) g 2 (R₁ + R₂ - P - R₃) := by
-        nlinarith [jetNN (I := I) (M := M) (m := 2) g
+        nlinarith [covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
           (R₁ + R₂ - P - R₃)]
     _ ≤ 22 * covariantJetNormSq (I := I) (M := M) g 2 P := h1234
 
@@ -3080,7 +3080,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
     ricciKer_sub_tame (I := I) (M := M) hDim g
       (δ₀ := (1 : ℝ) / 3) (by norm_num) (by norm_num)
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 3 4 2
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 3 4 2
   let ρ : ℝ := min ρp ρb
   let R0 : ℝ := Ch * ρ
   let X0 : ℝ := K0 R0
@@ -3213,13 +3213,13 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
   let JT2 : ℝ := covariantJetNormSq (I := I) (M := M) g 2 T
   let DT : ℝ := Real.sqrt JT2
   have hJT2 : 0 ≤ JT2 := by
-    exact jetNN (I := I) (M := M) (m := 2) g T
+    exact covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T
   have hDT : 0 ≤ DT := Real.sqrt_nonneg _
   have hDTsq : DT ^ 2 = JT2 := by
     simpa only [DT] using Real.sq_sqrt hJT2
   have hJT23 : JT2 ≤ covariantJetNormSq (I := I) (M := M) g 3 T := by
     simpa only [JT2] using
-      jet_mono (I := I) (M := M) g (by omega : 2 ≤ 3) T
+      covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) T
   have hDTA : DT ≤ A := by
     apply le_of_sq_le_sq
     · rw [hDTsq]
@@ -3260,7 +3260,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
   have hzero2 :
       covariantJetNormSq (I := I) (M := M) g 2
           (0 : SmoothCcTensor g 0 2) = 0 := by
-    have h := jet_smul1 (I := I) (M := M) g 2 0
+    have h := covariantJetNormSq_smul (I := I) (M := M) g 2 0
       (0 : SmoothCcTensor g 0 2)
     simpa using h
   have hKTraw := hker gT g T (0 : SmoothCcTensor g 0 2)
@@ -3328,7 +3328,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
       _ ≤ Ca * (5 * Cb) ^ 2 * XD ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hTrU hCa) hKD
-          (jetNN (I := I) (M := M) (m := 2) g (KT - KU))
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
           (mul_nonneg hCa (sq_nonneg (5 * Cb)))
       _ = Z1 ^ 2 := by
         simp only [Z1]
@@ -3344,7 +3344,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
       _ ≤ Ca * (5 * Cp * N) ^ 2 * YT ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hTrD hCa) hKT
-          (jetNN (I := I) (M := M) (m := 2) g KT)
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
           (mul_nonneg hCa (sq_nonneg (5 * Cp * N)))
       _ = Z2 ^ 2 := by
         simp only [Z2]
@@ -3370,7 +3370,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
     covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 V1 +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 V1 V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 V1 V2
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 :=
@@ -3380,7 +3380,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderOneCoefficient_pairing_se
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem lieTrace_eq
+theorem deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace
     (g gm : SmoothRiemannianMetric I M)
     (σ : Equiv.Perm (Fin 4)) :
     deTurckLieTraceCoeff (I := I) (M := M) g gm σ =
@@ -3404,7 +3404,7 @@ private theorem slots_h2
           (slotExtend (I := I) (M := M) g 1 2 Ψ)) ≤
       9 * covariantJetNormSq (I := I) (M := M) g 2 Ψ := by
   have h := insert_h2 (I := I) (M := M) hDim g Ψ
-  rw [reindex_h2_eq (I := I) (M := M)] at h
+  rw [covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)] at h
   exact h
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -3456,7 +3456,7 @@ theorem liePiece_pair
             lieFirstOrderPiece (I := I) (M := M) g gU σ ρ ΨU) ≤
         (C * (Tb * Qd + Td * Qt)) ^ 2 := by
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 3 4 2
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 3 4 2
   let H : ℝ := Real.sqrt Ca
   let C : ℝ := 6 * H
   have hH : 0 ≤ H := Real.sqrt_nonneg _
@@ -3517,7 +3517,7 @@ theorem liePiece_pair
       _ ≤ Ca * Tb ^ 2 * (3 * Qd) ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hTb2 hCa) hSD
-          (jetNN (I := I) (M := M) (m := 2) g SD)
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g SD)
           (mul_nonneg hCa (sq_nonneg Tb))
       _ = Z1 ^ 2 := by
         simp only [Z1]
@@ -3537,20 +3537,20 @@ theorem liePiece_pair
       _ ≤ Ca * Td ^ 2 * (3 * Qt) ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hTd2 hCa) hST
-          (jetNN (I := I) (M := M) (m := 2) g ST)
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ST)
           (mul_nonneg hCa (sq_nonneg Td))
       _ = Z2 ^ 2 := by
         simp only [Z2]
         rw [← hHsq]
         ring
   rw [liePiece_sub (I := I) (M := M) g gT gU σ ρ ΨT ΨU,
-    reindex_h2_eq (I := I) (M := M)]
+    covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
   change covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤ _
   calc
     covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 V1 +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 V1 V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 V1 V2
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 := by
@@ -3628,20 +3628,20 @@ private theorem perturb_h2_eq
             (ccTensor02Symm (I := I) (M := M) g D)) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2
           (ccTensor02Symm (I := I) (M := M) g D) :=
-      domperm_h2 (I := I) (M := M) g
+      covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g
         (Equiv.swap (0 : Fin 2) 1)
         (ccTensor02Symm (I := I) (M := M) g D)
     _ = covariantJetNormSq (I := I) (M := M) g 2 D := by rw [hD]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem jet_neg1
+theorem covariantJetNormSq_neg
     (g : SmoothRiemannianMetric I M) {r s : ℕ} (m : ℕ)
     (S : SmoothCcTensor g r s) :
     covariantJetNormSq (I := I) (M := M) g m (-S) =
       covariantJetNormSq (I := I) (M := M) g m S := by
   simpa only [neg_one_smul, neg_one_sq, one_mul] using
-    jet_smul1 (I := I) (M := M) g m (-1 : ℝ) S
+    covariantJetNormSq_smul (I := I) (M := M) g m (-1 : ℝ) S
 
 theorem sharp_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -3679,7 +3679,7 @@ theorem sharp_pair_h2
   obtain ⟨Ks, hKs, hsharp⟩ :=
     sharp_h2_low (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 1 1 1
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 1 1 1
   obtain ⟨Ch, hCh, hhs⟩ :=
     hs2_low2 (I := I) (M := M) g 2
   let ρ : ℝ := 1
@@ -3777,7 +3777,7 @@ theorem sharp_pair_h2
       _ ≤ Ca * (Ch * N) ^ 2 * S0 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hP hCa) hST
-          (jetNN (I := I) (M := M) (m := 2) g
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
             (sharpFlatEndoCc (I := I) g gT))
           (mul_nonneg hCa (sq_nonneg (Ch * N)))
   have hY :
@@ -3792,13 +3792,13 @@ theorem sharp_pair_h2
       _ ≤ Ca * S0 * (Ca * (Ch * N) ^ 2 * S0) := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hSU hCa) hX
-          (jetNN (I := I) (M := M) (m := 2) g X)
+          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g X)
           (mul_nonneg hCa hS0)
       _ = (C * N) ^ 2 := by
         simp only [C]
         ring
   rw [sharp_pair (I := I) (M := M) g gT gU T U hTtie hUtie,
-    jet_neg1 (I := I) (M := M) g 2]
+    covariantJetNormSq_neg (I := I) (M := M) g 2]
   exact hY
 
 omit [SigmaCompactSpace M] in
@@ -3856,12 +3856,12 @@ private theorem correction_pair_h2
         (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
           metricLoweredConnectionDifference (I := I) (M := M) g gU g)
   have hA : 0 ≤ A := mul_nonneg
-    (jetNN (I := I) (M := M) g (T - U))
-    (jetNN (I := I) (M := M) g
+    (covariantJetNormSq_nonneg (I := I) (M := M) g (T - U))
+    (covariantJetNormSq_nonneg (I := I) (M := M) g
       (metricLoweredConnectionDifference (I := I) (M := M) g gT g))
   have hB : 0 ≤ B := mul_nonneg
-    (jetNN (I := I) (M := M) g U)
-    (jetNN (I := I) (M := M) g
+    (covariantJetNormSq_nonneg (I := I) (M := M) g U)
+    (covariantJetNormSq_nonneg (I := I) (M := M) g
       (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
         metricLoweredConnectionDifference (I := I) (M := M) g gU g))
   have hX :
@@ -3877,7 +3877,7 @@ private theorem correction_pair_h2
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
           covariantJetNormSq (I := I) (M := M) g 2 Y) :=
-      jet_add1 (I := I) (M := M) g 2 X Y
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
     _ ≤ 2 * (C0 * A + C1 * B) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ 2 * (max C0 C1 * A + max C0 C1 * B) := by
@@ -3903,7 +3903,7 @@ private theorem correction_h1_mul
   obtain ⟨Cφ, hCφ, hφ⟩ :=
     correctionPhi_h2 (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h21_mul (I := I) (M := M) hDim g 0 3 3
+    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 0 3 3
   let C : ℝ := Ca * Cφ
   have hC : 0 ≤ C := mul_nonneg hCa hCφ
   refine ⟨C, hC, ?_⟩
@@ -3920,8 +3920,8 @@ private theorem correction_h1_mul
     operatorFieldApply (I := I) (M := M) g 3 3 ΦB W
   let JP : ℝ := covariantJetNormSq (I := I) (M := M) g 2 P
   let JW : ℝ := covariantJetNormSq (I := I) (M := M) g 1 W
-  have hJP : 0 ≤ JP := jetNN (I := I) (M := M) g P
-  have hJW : 0 ≤ JW := jetNN (I := I) (M := M) g W
+  have hJP : 0 ≤ JP := covariantJetNormSq_nonneg (I := I) (M := M) g P
+  have hJW : 0 ≤ JW := covariantJetNormSq_nonneg (I := I) (M := M) g W
   have hA :
       covariantJetNormSq (I := I) (M := M) g 1 UA ≤ C * JP * JW := by
     calc
@@ -3952,9 +3952,9 @@ private theorem correction_h1_mul
       _ = C * JP * JW := by
         simp only [C]
         ring
-  have hadd := jet_add1 (I := I) (M := M) g 1
+  have hadd := covariantJetNormSq_add_le (I := I) (M := M) g 1
     ((1 / 2 : ℝ) • UA) ((1 / 2 : ℝ) • UB)
-  rw [jet_smul1, jet_smul1] at hadd
+  rw [covariantJetNormSq_smul, covariantJetNormSq_smul] at hadd
   rw [correction_formula (I := I) (M := M) g gm g_bg P]
   change covariantJetNormSq (I := I) (M := M) g 1
       ((1 / 2 : ℝ) • UA + (1 / 2 : ℝ) • UB) ≤ C * JP * JW
@@ -4007,11 +4007,11 @@ theorem metricCorrection_pair_h1
     covariantJetNormSq (I := I) (M := M) g 2 U *
       covariantJetNormSq (I := I) (M := M) g 1 (WT - WU)
   have hA : 0 ≤ A := mul_nonneg
-    (jetNN (I := I) (M := M) g (T - U))
-    (jetNN (I := I) (M := M) g WT)
+    (covariantJetNormSq_nonneg (I := I) (M := M) g (T - U))
+    (covariantJetNormSq_nonneg (I := I) (M := M) g WT)
   have hB : 0 ≤ B := mul_nonneg
-    (jetNN (I := I) (M := M) g U)
-    (jetNN (I := I) (M := M) g (WT - WU))
+    (covariantJetNormSq_nonneg (I := I) (M := M) g U)
+    (covariantJetNormSq_nonneg (I := I) (M := M) g (WT - WU))
   have hX :
       covariantJetNormSq (I := I) (M := M) g 1 X ≤ C0 * A := by
     simpa only [X, A, WT, mul_assoc] using hmul gT g (T - U)
@@ -4025,9 +4025,9 @@ theorem metricCorrection_pair_h1
       (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g U -
         metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gU g U) ≤ C0 * B
     rw [correction_cross (I := I) (M := M) g gT gU U,
-      jet_neg1 (I := I) (M := M) g 1]
+      covariantJetNormSq_neg (I := I) (M := M) g 1]
     have hraw := hmul gU gT U
-    rw [hWcross, jet_neg1 (I := I) (M := M) g 1] at hraw
+    rw [hWcross, covariantJetNormSq_neg (I := I) (M := M) g 1] at hraw
     simpa only [B, WT, WU, mul_assoc] using hraw
   rw [correction_tel (I := I) (M := M) g gT gU T U]
   change covariantJetNormSq (I := I) (M := M) g 1 (X + Y) ≤ C * (A + B)
@@ -4035,7 +4035,7 @@ theorem metricCorrection_pair_h1
     covariantJetNormSq (I := I) (M := M) g 1 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 1 X +
           covariantJetNormSq (I := I) (M := M) g 1 Y) :=
-      jet_add1 (I := I) (M := M) g 1 X Y
+      covariantJetNormSq_add_le (I := I) (M := M) g 1 X Y
     _ ≤ 2 * (C0 * A + C0 * B) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ = C * (A + B) := by
@@ -4130,8 +4130,8 @@ theorem fullRev_sub
     rw [hself, ContinuousLinearMap.id_apply]
     exact metricComparisonEndomorphism_eq_diff_add_id (I := I) gm g x v
   rw [hdec gT, hdec gU,
-    ← raise_eq_diff (I := I) (M := M) g gT T hTtie,
-    ← raise_eq_diff (I := I) (M := M) g gU U hUtie, hsub]
+    ← symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g gT T hTtie,
+    ← symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g gU U hUtie, hsub]
   module
 
 theorem revSlot_pair_h2
@@ -4205,7 +4205,7 @@ theorem reverse_slot_sobolev_two_bound
   let Z : ℝ := 2 * (fr ^ 2 + J0)
   let C : ℝ := Real.sqrt Z
   have hJ0 : 0 ≤ J0 :=
-    jetNN (I := I) (M := M) g A0
+    covariantJetNormSq_nonneg (I := I) (M := M) g A0
   have hZ : 0 ≤ Z :=
     mul_nonneg (by norm_num)
       (add_nonneg (sq_nonneg fr) hJ0)
@@ -4272,7 +4272,7 @@ theorem reverse_slot_sobolev_two_bound
     covariantJetNormSq (I := I) (M := M) g 2 ((A - A0) + A0) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 (A - A0) +
           covariantJetNormSq (I := I) (M := M) g 2 A0) :=
-      jet_add1 (I := I) (M := M) g 2 (A - A0) A0
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 (A - A0) A0
     _ ≤ 2 * (fr ^ 2 * R ^ 2 + J0) :=
       mul_le_mul_of_nonneg_left
         (add_le_add hpairR le_rfl) (by norm_num)
@@ -4404,7 +4404,7 @@ theorem mcd_pair_h2
             (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
         D2 ^ 2 * (Kw * (1 + A ^ 2)) :=
           mul_le_mul hTU2 hWT
-            (jetNN (I := I) (M := M) g
+            (covariantJetNormSq_nonneg (I := I) (M := M) g
               (metricLoweredConnectionDifference (I := I) (M := M) g gT g))
             (sq_nonneg D2)
       _ = Hw ^ 2 * ((1 + A ^ 2) * D2 ^ 2) := by
@@ -4423,7 +4423,7 @@ theorem mcd_pair_h2
           covariantJetNormSq (I := I) (M := M) g 2 WD ≤
         R ^ 2 * X ^ 2 :=
           mul_le_mul hU2 hWD
-            (jetNN (I := I) (M := M) g WD)
+            (covariantJetNormSq_nonneg (I := I) (M := M) g WD)
             (sq_nonneg R)
       _ = Y ^ 2 := by
         simp only [Y]
@@ -4459,7 +4459,7 @@ theorem mcd_pair_h2
     covariantJetNormSq (I := I) (M := M) g 2 (WD + CD) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 WD +
           covariantJetNormSq (I := I) (M := M) g 2 CD) :=
-      jet_add1 (I := I) (M := M) g 2 WD CD
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 WD CD
     _ ≤ 2 * (X ^ 2 + Z ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hWD hCD) (by norm_num)
     _ ≤ (2 * (X + Z)) ^ 2 :=
@@ -4522,7 +4522,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
     exact hraw.trans
       (mul_le_mul
         (mul_le_mul_of_nonneg_left hP2 hCc) hX
-        (jetNN (I := I) (M := M) g X)
+        (covariantJetNormSq_nonneg (I := I) (M := M) g X)
         (mul_nonneg hCc (sq_nonneg R)))
   rw [metricConnectionDifferenceLoweredCoefficient_eq_lowered_add_correction (I := I) (M := M) g gm g P htie]
   change covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤ _
@@ -4534,7 +4534,7 @@ theorem metric_connection_difference_coefficient_sobolev_two_bound
     covariantJetNormSq (I := I) (M := M) g 2 (X + Y) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 X +
           covariantJetNormSq (I := I) (M := M) g 2 Y) :=
-      jet_add1 (I := I) (M := M) g 2 X Y
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y
     _ ≤ 2 * (Kw * (1 + A ^ 2) +
         Cc * R ^ 2 * (Kw * (1 + A ^ 2))) :=
       mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
@@ -4621,7 +4621,7 @@ theorem mcd_pair_h1
         (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
         covariantJetNormSq (I := I) (M := M) g 2
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) :=
-      jet_mono (I := I) (M := M) g (by norm_num) _
+      covariantJetNormSq_mono (I := I) (M := M) g (by norm_num) _
     refine hmono.trans (h2.trans ?_)
     have : 1 + covariantJetNormSq (I := I) (M := M) g 3 T ≤ 1 + A ^ 2 := by
       linarith [hT3]
@@ -4638,18 +4638,18 @@ theorem mcd_pair_h1
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g) ≤
         D2 ^ 2 * (Kw * (1 + A ^ 2)) :=
       mul_le_mul hTU2 hws
-        (jetNN (I := I) (M := M) g _) (sq_nonneg _)
+        (covariantJetNormSq_nonneg (I := I) (M := M) g _) (sq_nonneg _)
     have hy : covariantJetNormSq (I := I) (M := M) g 2 U *
         covariantJetNormSq (I := I) (M := M) g 1
           (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
             metricLoweredConnectionDifference (I := I) (M := M) g gU g) ≤
         R ^ 2 * (W0 R * D2 + W1 R * A * D2) ^ 2 :=
       mul_le_mul hU2 hwd
-        (jetNN (I := I) (M := M) g _) (sq_nonneg _)
+        (covariantJetNormSq_nonneg (I := I) (M := M) g _) (sq_nonneg _)
     linarith
   have hsub := mcd_sub_eq (I := I) (M := M) g gT gU T U hTtie hUtie
   rw [hsub]
-  have hadd := jet_add1 (I := I) (M := M) g 1
+  have hadd := covariantJetNormSq_add_le (I := I) (M := M) g 1
     (metricLoweredConnectionDifference (I := I) (M := M) g gT g -
       metricLoweredConnectionDifference (I := I) (M := M) g gU g)
     (metricLoweredConnectionDifferenceCorrection (I := I) (M := M) g gT g T -
@@ -4659,7 +4659,7 @@ theorem mcd_pair_h1
     calc
       (W0 R * D2 + W1 R * A * D2) ^ 2 ≤
           2 * (W0 R * D2) ^ 2 + 2 * (W1 R * A * D2) ^ 2 :=
-        sq_add_le_two_mul_sq_add_sq_local _ _
+        sq_add_le_two_mul_sq_add_sq _ _
       _ = 2 * (W0 R) ^ 2 * D2 ^ 2 +
           2 * (W1 R) ^ 2 * (A ^ 2 * D2 ^ 2) := by ring
   have hs0 : Real.sqrt (Q0 R) ^ 2 = Q0 R :=
@@ -4859,7 +4859,7 @@ theorem fullSlot_pair_h1
   obtain ⟨K, hK, hfull⟩ :=
     fullSlot1_h2 (I := I) (M := M) g hδ₀0 hδ₀
   obtain ⟨Cm, hCm, happ⟩ :=
-    app_h21_mul (I := I) (M := M) hDim g 2 2 2
+    exists_covariantJetNormSq_one_ccOperatorFieldComp_le (I := I) (M := M) hDim g 2 2 2
   let fr : ℝ := Module.finrank ℝ E
   have hfr : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
   let Z : ℝ := Cm ^ 2 * K ^ 2 * fr
@@ -4909,7 +4909,7 @@ theorem fullSlot_pair_h1
       inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
       ← slotInsertEndoCc_sub, ← slotInsertEndoCc_sub, hdiff]
   have hT2 : covariantJetNormSq (I := I) (M := M) g 2 T ≤ A ^ 2 :=
-    (jet_mono (I := I) (M := M) (m := 2) (n := 3) g
+    (covariantJetNormSq_mono (I := I) (M := M) (m := 2) (n := 3) g
       (by norm_num) T).trans hT3
   have hbdU : covariantJetNormSq (I := I) (M := M) g 2
       (endoSlotZeroCcTensor (I := I) (M := M) g 1
@@ -4927,7 +4927,7 @@ theorem fullSlot_pair_h1
       (endoSlotZeroCcTensor (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)) ≤
       K * (1 + A ^ 2) :=
-    (jet_mono (I := I) (M := M) (m := 1) (n := 2) g
+    (covariantJetNormSq_mono (I := I) (M := M) (m := 1) (n := 2) g
       (by norm_num) _).trans hbdT2
   have hbdP : covariantJetNormSq (I := I) (M := M) g 2
       (endoSlotZeroCcTensor (I := I) (M := M) g 1
@@ -4985,12 +4985,12 @@ theorem fullSlot_pair_h1
         (metricComparisonEndomorphismField (I := I) (M := M) g gT)))
   rw [hslot,
     invSlot_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie,
-    jet_neg1]
+    covariantJetNormSq_neg]
   refine (harith _ _ _ _ _ houter hinner hbdU hbdP hbdT1
-    (jetNN (I := I) (M := M) (m := 2) g _)
-    (jetNN (I := I) (M := M) (m := 2) g _)
-    (jetNN (I := I) (M := M) (m := 1) g _)
-    (jetNN (I := I) (M := M) (m := 1) g _)).trans ?_
+    (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+    (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+    (covariantJetNormSq_nonneg (I := I) (M := M) (m := 1) g _)
+    (covariantJetNormSq_nonneg (I := I) (M := M) (m := 1) g _)).trans ?_
   have hBsq : (B R) ^ 2 = Q R := by
     simpa only [B] using Real.sq_sqrt (hQ R hR)
   have hexp : (B R * D2 + B R * A * D2) ^ 2 =
@@ -5022,7 +5022,7 @@ theorem fullSlot_pair_h1
 end RicciDeTurckLowOrder
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem raiseDom_h2
+theorem covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection
     (g : SmoothRiemannianMetric I M)
     (ρ : Equiv.Perm (Fin 3)) (S : SmoothCcTensor g 0 3) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -5042,7 +5042,7 @@ theorem raiseDom_h2
             (I := I) (M := M) g 1
             (domDomCongrSection (I := I) g ρ S) q]
     _ = covariantJetNormSq (I := I) (M := M) g 2 S :=
-      domperm_h2 (I := I) (M := M) g ρ S
+      covariantJetNormSq_two_domDomCongrSection (I := I) (M := M) g ρ S
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_h2
@@ -5051,7 +5051,7 @@ private theorem psiLeft_h2
         (psiLeft (I := I) (M := M) g gm) =
       covariantJetNormSq (I := I) (M := M) g 2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gm g) := by
-  exact raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 _
 
 omit [NeZero (Module.finrank ℝ E)] in
 private theorem psiLeft_sub_h2
@@ -5069,8 +5069,8 @@ private theorem psiLeft_sub_h2
         (deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gT g -
           deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g gU g)) by
     simp only [psiLeft]
-    rw [dom_sub, raise_sub]]
-  exact raiseDom_h2 (I := I) (M := M) g lieFirstOrderRhoSlot0 _
+    rw [domDomCongrSection_sub, raise_sub]]
+  exact covariantJetNormSq_two_cometricRaiseSlot0Field_domDomCongrSection (I := I) (M := M) g lieFirstOrderRhoSlot0 _
 
 private theorem psi_pair_h2
     (hDim : Module.finrank ℝ E = 3)
@@ -5124,7 +5124,7 @@ private theorem psi_pair_h2
   obtain ⟨Ch, hCh, hhs⟩ :=
     hs2_low2 (I := I) (M := M) g 2
   obtain ⟨Ca, hCa, happ⟩ :=
-    app_h2_mul (I := I) (M := M) hDim g 1 1 2
+    exists_covariantJetNormSq_two_ccOperatorFieldComp_le (I := I) (M := M) hDim g 1 1 2
   let ρ : ℝ := ρs
   let R0 : ℝ := Ch * ρ
   let S0 : ℝ := Ks * (1 + R0 ^ 2)
@@ -5238,7 +5238,7 @@ private theorem psi_pair_h2
       hδT_le hδT0 hδT R0 A hR0 hA hT2 hT3
     rw [metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa
       (I := I) (M := M) g gT g,
-      jet_neg1 (I := I) (M := M) g 2] at hraw
+      covariantJetNormSq_neg (I := I) (M := M) g 2] at hraw
     simpa only [KT] using hraw
   have hLT :
       covariantJetNormSq (I := I) (M := M) g 2 LT ≤
@@ -5261,7 +5261,7 @@ private theorem psi_pair_h2
     have hsign : -KT - -KU = -(KT - KU) := by
       simp only [KT, KU]
       module
-    rw [hsign, jet_neg1 (I := I) (M := M) g 2] at hraw
+    rw [hsign, covariantJetNormSq_neg (I := I) (M := M) g 2] at hraw
     simpa only [XD] using hraw
   have hLD :
       covariantJetNormSq (I := I) (M := M) g 2 (LT - LU) ≤ XD ^ 2 := by
@@ -5284,7 +5284,7 @@ private theorem psi_pair_h2
       _ ≤ Ca * (Mb R0 * (1 + A)) ^ 2 * S0 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hLT hCa) hST
-          (jetNN (I := I) (M := M) g ST)
+          (covariantJetNormSq_nonneg (I := I) (M := M) g ST)
           (mul_nonneg hCa (sq_nonneg (Mb R0 * (1 + A))))
       _ = (P * (1 + A)) ^ 2 := by
         rw [← hHsq, ← hBssq]
@@ -5318,7 +5318,7 @@ private theorem psi_pair_h2
       _ ≤ Ca * (Mb R0 * (1 + A)) ^ 2 * (Cs * N) ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hLT hCa) hSD
-          (jetNN (I := I) (M := M) g (ST - SU))
+          (covariantJetNormSq_nonneg (I := I) (M := M) g (ST - SU))
           (mul_nonneg hCa (sq_nonneg (Mb R0 * (1 + A))))
       _ = Z1 ^ 2 := by
         rw [← hHsq]
@@ -5334,7 +5334,7 @@ private theorem psi_pair_h2
       _ ≤ Ca * XD ^ 2 * S0 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hLD hCa) hSU
-          (jetNN (I := I) (M := M) g SU)
+          (covariantJetNormSq_nonneg (I := I) (M := M) g SU)
           (mul_nonneg hCa (sq_nonneg XD))
       _ = Z2 ^ 2 := by
         rw [← hHsq, ← hBssq]
@@ -5347,7 +5347,7 @@ private theorem psi_pair_h2
     covariantJetNormSq (I := I) (M := M) g 2 (V1 + V2) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 V1 +
           covariantJetNormSq (I := I) (M := M) g 2 V2) :=
-      jet_add1 (I := I) (M := M) g 2 V1 V2
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 V1 V2
     _ ≤ 2 * (Z1 ^ 2 + Z2 ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hV1 hV2) (by norm_num)
     _ ≤ (2 * (Z1 + Z2)) ^ 2 :=
@@ -5409,7 +5409,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 Z1 +
             covariantJetNormSq (I := I) (M := M) g 2 Z2) := by
               simpa only [A12] using
-                jet_add1 (I := I) (M := M) g 2 Z1 Z2
+                covariantJetNormSq_add_le (I := I) (M := M) g 2 Z1 Z2
       _ ≤ 2 * (Q ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add h1 h2) (by norm_num)
       _ = (2 * Q) ^ 2 := by ring
@@ -5420,7 +5420,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A12 +
             covariantJetNormSq (I := I) (M := M) g 2 Z3) := by
               simpa only [A123] using
-                jet_sub (I := I) (M := M) g 2 A12 Z3
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A12 Z3
       _ ≤ 2 * ((2 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA12 h3) (by norm_num)
       _ ≤ (4 * Q) ^ 2 := by
@@ -5433,7 +5433,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A123 +
             covariantJetNormSq (I := I) (M := M) g 2 Z4) := by
               simpa only [A1234] using
-                jet_sub (I := I) (M := M) g 2 A123 Z4
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A123 Z4
       _ ≤ 2 * ((4 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA123 h4) (by norm_num)
       _ ≤ (6 * Q) ^ 2 := by
@@ -5446,7 +5446,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A1234 +
             covariantJetNormSq (I := I) (M := M) g 2 Z5) := by
               simpa only [A12345] using
-                jet_sub (I := I) (M := M) g 2 A1234 Z5
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A1234 Z5
       _ ≤ 2 * ((6 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA1234 h5) (by norm_num)
       _ ≤ (9 * Q) ^ 2 := by
@@ -5459,7 +5459,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A12345 +
             covariantJetNormSq (I := I) (M := M) g 2 Z6) := by
               simpa only [A1] using
-                jet_sub (I := I) (M := M) g 2 A12345 Z6
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A12345 Z6
       _ ≤ 2 * ((9 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA12345 h6) (by norm_num)
       _ ≤ (13 * Q) ^ 2 := by
@@ -5472,7 +5472,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 Z7 +
             covariantJetNormSq (I := I) (M := M) g 2 Z8) := by
               simpa only [A78] using
-                jet_add1 (I := I) (M := M) g 2 Z7 Z8
+                covariantJetNormSq_add_le (I := I) (M := M) g 2 Z7 Z8
       _ ≤ 2 * (Q ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add h7 h8) (by norm_num)
       _ = (2 * Q) ^ 2 := by ring
@@ -5483,7 +5483,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A78 +
             covariantJetNormSq (I := I) (M := M) g 2 Z9) := by
               simpa only [A789] using
-                jet_sub (I := I) (M := M) g 2 A78 Z9
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A78 Z9
       _ ≤ 2 * ((2 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA78 h9) (by norm_num)
       _ ≤ (4 * Q) ^ 2 := by
@@ -5496,7 +5496,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A789 +
             covariantJetNormSq (I := I) (M := M) g 2 Z10) := by
               simpa only [A78910] using
-                jet_sub (I := I) (M := M) g 2 A789 Z10
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A789 Z10
       _ ≤ 2 * ((4 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA789 h10) (by norm_num)
       _ ≤ (6 * Q) ^ 2 := by
@@ -5510,7 +5510,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A78910 +
             covariantJetNormSq (I := I) (M := M) g 2 Z11) := by
               simpa only [A7891011] using
-                jet_sub (I := I) (M := M) g 2 A78910 Z11
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A78910 Z11
       _ ≤ 2 * ((6 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA78910 h11) (by norm_num)
       _ ≤ (9 * Q) ^ 2 := by
@@ -5523,7 +5523,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 A7891011 +
             covariantJetNormSq (I := I) (M := M) g 2 Z12) := by
               simpa only [A2] using
-                jet_sub (I := I) (M := M) g 2 A7891011 Z12
+                covariantJetNormSq_sub_le (I := I) (M := M) g 2 A7891011 Z12
       _ ≤ 2 * ((9 * Q) ^ 2 + Q ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hA7891011 h12) (by norm_num)
       _ ≤ (13 * Q) ^ 2 := by
@@ -5536,7 +5536,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 Z0 +
             covariantJetNormSq (I := I) (M := M) g 2 A1) := by
               simpa only [O1] using
-                jet_add1 (I := I) (M := M) g 2 Z0 A1
+                covariantJetNormSq_add_le (I := I) (M := M) g 2 Z0 A1
       _ ≤ 2 * (Q ^ 2 + (13 * Q) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add h0 hA1) (by norm_num)
       _ ≤ (19 * Q) ^ 2 := by
@@ -5549,7 +5549,7 @@ private theorem jet14
           2 * (covariantJetNormSq (I := I) (M := M) g 2 O1 +
             covariantJetNormSq (I := I) (M := M) g 2 A2) := by
               simpa only [O2] using
-                jet_add1 (I := I) (M := M) g 2 O1 A2
+                covariantJetNormSq_add_le (I := I) (M := M) g 2 O1 A2
       _ ≤ 2 * ((19 * Q) ^ 2 + (13 * Q) ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hO1 hA2) (by norm_num)
       _ ≤ (33 * Q) ^ 2 :=
@@ -5559,7 +5559,7 @@ private theorem jet14
     covariantJetNormSq (I := I) (M := M) g 2 (O2 + Z13) ≤
         2 * (covariantJetNormSq (I := I) (M := M) g 2 O2 +
           covariantJetNormSq (I := I) (M := M) g 2 Z13) :=
-      jet_add1 (I := I) (M := M) g 2 O2 Z13
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 O2 Z13
     _ ≤ 2 * ((33 * Q) ^ 2 + Q ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hO2 h13) (by norm_num)
     _ ≤ (47 * Q) ^ 2 := by
@@ -5783,8 +5783,8 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           (deTurckLieTraceCoeff (I := I) (M := M) g gU σ) ≤
         Tb ^ 2 := by
     intro σ
-    rw [lieTrace_eq (I := I) (M := M) g gU σ,
-      reindex_h2_eq (I := I) (M := M)]
+    rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
+      covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htraceBdd U gU hUtie hUHsb
   have hTrD : ∀ σ : Equiv.Perm (Fin 4),
       covariantJetNormSq (I := I) (M := M) g 2
@@ -5798,10 +5798,10 @@ theorem deTurckLieFirstOrder_pairing_h2_bound
           reindexCoefficientInputSlots (I := I) (M := M) g 4 2
             (pureTrace (I := I) (M := M) g gT 2 -
               pureTrace (I := I) (M := M) g gU 2) σ := by
-      rw [lieTrace_eq (I := I) (M := M) g gT σ,
-        lieTrace_eq (I := I) (M := M) g gU σ,
+      rw [deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gT σ,
+        deTurckLieTraceCoeff_eq_reindexCoefficientInputSlots_pureTrace (I := I) (M := M) g gU σ,
         reindex_sub_c1 (I := I) (M := M) g 4 2]
-    rw [heq, reindex_h2_eq (I := I) (M := M)]
+    rw [heq, covariantJetNormSq_two_reindexCoefficientInputSlots (I := I) (M := M)]
     exact htracePair T U gT gU hTtie hUtie hTHst hUHst
   have hCT :
       covariantJetNormSq (I := I) (M := M) g 2 CT ≤
@@ -6155,7 +6155,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_pairing_h2_bound
   have hRicS :
       covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • VR) ≤
         (2 * XR) ^ 2 := by
-    rw [jet_smul1 (I := I) (M := M) g 2]
+    rw [covariantJetNormSq_smul (I := I) (M := M) g 2]
     calc
       (-2 : ℝ) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2 VR ≤
           (-2 : ℝ) ^ 2 * XR ^ 2 :=
@@ -6168,7 +6168,7 @@ theorem ricciDeTurckRemainderFirstOrderCoefficient_pairing_h2_bound
         ((-2 : ℝ) • VR + VL) ≤
       2 * (covariantJetNormSq (I := I) (M := M) g 2 ((-2 : ℝ) • VR) +
         covariantJetNormSq (I := I) (M := M) g 2 VL) :=
-      jet_add1 (I := I) (M := M) g 2 ((-2 : ℝ) • VR) VL
+      covariantJetNormSq_add_le (I := I) (M := M) g 2 ((-2 : ℝ) • VR) VL
     _ ≤ 2 * ((2 * XR) ^ 2 + XL ^ 2) :=
       mul_le_mul_of_nonneg_left (add_le_add hRicS hVL) (by norm_num)
     _ ≤ (2 * (2 * XR + XL)) ^ 2 := by

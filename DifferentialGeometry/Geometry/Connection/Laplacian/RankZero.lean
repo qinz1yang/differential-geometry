@@ -27,7 +27,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [SigmaCompactSpace M] in
-theorem nablaRS_toRS0
+theorem tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative
     (cov : CovariantDerivative I E (TangentSpace I : M → Type _))
     [ContMDiffCovariantDerivative cov ∞]
     {s : ℕ}
@@ -35,7 +35,7 @@ theorem nablaRS_toRS0
     (x : M) (v : TangentSpace I x) :
     TensorRSNabla.tensorRSCovariantDerivative I M 0 s cov
         (A.toTensorRSField ∞) x v =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         (Tensor0SNabla.tensor0SCovariantDerivative I M s cov A x v) := by
   classical
   let one0 : Tensor0SField ∞ 0 (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) :=
@@ -100,7 +100,7 @@ theorem nablaRS_toRS0
             (A.toTensorRSField ∞) x v) (one0 x) := by rw [map_smul]
     _ = tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x c •
         Tensor0SNabla.tensor0SCovariantDerivative I M s cov A x v := by rw [hunit]
-    _ = Tensor0SSpace.toRS0
+    _ = Tensor0SSpace.toTensorRSSpace
         (Tensor0SNabla.tensor0SCovariantDerivative I M s cov A x v) c := rfl
 
 private noncomputable def cov0SAlong
@@ -155,12 +155,12 @@ private theorem orthoBasis_apply
   rw [coe_basisOfLinearIndependentOfCardEqFinrank]
 
 omit [SigmaCompactSpace M] in
-theorem rawLap_toRS0
+theorem rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (A : Tensor0SField ∞ s (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M))
     (x : M) :
     rawTensorConnLap (I := I) g 0 s (fun y => A.toTensorRSField ∞ y) x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         (∑ i : Fin (Module.finrank ℝ E), (
           Tensor0SNabla.tensor0SCovariantDerivative I M s (LeviCivita (I := I) g)
               (cov0SAlong (LeviCivita (I := I) g)
@@ -189,8 +189,8 @@ theorem rawLap_toRS0
     funext y
     calc
       covApply covRS (B i) (fun z => A.toTensorRSField ∞ z) y =
-          Tensor0SSpace.toRS0 (cov0 A y (B i y)) := by
-            exact nablaRS_toRS0 (I := I) (M := M) (LeviCivita (I := I) g) A y (B i y)
+          Tensor0SSpace.toTensorRSSpace (cov0 A y (B i y)) := by
+            exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g) A y (B i y)
       _ = (dA i).toTensorRSField ∞ y := by
         rw [Tensor0SField.toRS0_eq]
         rfl
@@ -206,13 +206,13 @@ theorem rawLap_toRS0
       covRS (fun y => A.toTensorRSField ∞ y) x (W i)) c = _
   rw [hfirst i]
   rw [show covRS (fun y => (dA i).toTensorRSField ∞ y) x (B i x) =
-      Tensor0SSpace.toRS0 (cov0 (dA i) x (B i x)) by
-        exact nablaRS_toRS0 (I := I) (M := M) (LeviCivita (I := I) g)
+      Tensor0SSpace.toTensorRSSpace (cov0 (dA i) x (B i x)) by
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g)
           (dA i) x (B i x)]
   rw [show covRS (fun y => A.toTensorRSField ∞ y) x (W i) =
-        Tensor0SSpace.toRS0
+        Tensor0SSpace.toTensorRSSpace
           (cov0 A x (W i)) by
-        exact nablaRS_toRS0 (I := I) (M := M) (LeviCivita (I := I) g) A x
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M) (LeviCivita (I := I) g) A x
           (W i)]
   simp only [smul_sub]
   rfl
@@ -301,7 +301,7 @@ theorem secondRS_scalar
           (fun y : M =>
             (Tensor0SField.fromScalarField ∞ f hf).toTensorRSField ∞ y) x
           ((LeviCivita (I := I) g).toFun B x (B x)) =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
           (hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf x
             (vec2 (I := I) (B x) (B x)))) := by
@@ -320,8 +320,8 @@ theorem secondRS_scalar
     funext y
     calc
       covApply covRS B (fun z => A.toTensorRSField ∞ z) y =
-          Tensor0SSpace.toRS0 (cov0 A y (B y)) := by
-            exact nablaRS_toRS0 (I := I) (M := M)
+          Tensor0SSpace.toTensorRSSpace (cov0 A y (B y)) := by
+            exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
               (LeviCivita (I := I) g) A y (B y)
       _ = dA.toTensorRSField ∞ y := by
         rw [Tensor0SField.toRS0_eq]
@@ -341,14 +341,14 @@ theorem secondRS_scalar
         ((LeviCivita (I := I) g).toFun B x (B x)) = _
   rw [hfirst]
   rw [show covRS (fun y => dA.toTensorRSField ∞ y) x (B x) =
-      Tensor0SSpace.toRS0 (cov0 dA x (B x)) by
-        exact nablaRS_toRS0 (I := I) (M := M)
+      Tensor0SSpace.toTensorRSSpace (cov0 dA x (B x)) by
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
           (LeviCivita (I := I) g) dA x (B x)]
   rw [show covRS (fun y => A.toTensorRSField ∞ y) x
         ((LeviCivita (I := I) g).toFun B x (B x)) =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         (cov0 A x ((LeviCivita (I := I) g).toFun B x (B x))) by
-        exact nablaRS_toRS0 (I := I) (M := M)
+        exact tensorRSCovariantDerivative_eq_toRS0_tensor0SCovariantDerivative (I := I) (M := M)
           (LeviCivita (I := I) g) A x
           ((LeviCivita (I := I) g).toFun B x (B x))]
   rw [← harg]
@@ -364,7 +364,7 @@ theorem rawLap_scalar
     rawTensorConnLap (I := I) g 0 0
         (fun y : M =>
           (Tensor0SField.fromScalarField ∞ f hf).toTensorRSField ∞ y) x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
           (laplacian (I := I) (LeviCivita (I := I) g) g f x)) := by
   classical
@@ -378,8 +378,8 @@ theorem rawLap_scalar
   let Hess := hessianSec (I := I) (LeviCivita (I := I) g) hcov f hf
   change rawTensorConnLap (I := I) g 0 0
       (fun y : M => A.toTensorRSField ∞ y) x = _
-  rw [rawLap_toRS0 (I := I) (M := M) g A x]
-  apply congrArg Tensor0SSpace.toRS0
+  rw [rawTensorConnLap_eq_toRS0_sum_tensor0SCovariantDerivative (I := I) (M := M) g A x]
+  apply congrArg Tensor0SSpace.toTensorRSSpace
   apply (Tensor0SNabla.tensor0Iso I M x).injective
   rw [map_sum, ContinuousLinearEquiv.apply_symm_apply]
   calc

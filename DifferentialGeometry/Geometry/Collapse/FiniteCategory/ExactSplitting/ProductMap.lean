@@ -175,7 +175,7 @@ local instance realProductDimension : NeZero (Module.finrank ℝ ℝ) :=
   ⟨by rw [Module.finrank_self]; decide⟩
 
 def realProductInitialDiffeomorph :=
-  splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm
+  splittingProductInitialDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
     realFrameSplitting
 
 end DifferentialGeometry.Geometry.ExactSplitting

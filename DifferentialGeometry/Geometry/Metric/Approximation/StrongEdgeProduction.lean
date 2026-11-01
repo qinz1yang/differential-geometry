@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleEndpointModels
+import DifferentialGeometry.Geometry.Metric.Approximation.CompatibleFactorModels
 import DifferentialGeometry.Geometry.Metric.Approximation.StrongEdgeDensity
 import DifferentialGeometry.Geometry.Metric.Approximation.WeakEdgeDensity
 

@@ -20,7 +20,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {q : M}
 
-theorem canonical_neck_radius_le_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
+theorem canonical_neck_radius_le_of_mem_domain (W : SpatialCanonicalWitness g eps C1 C2 q)
     {z : M} (hz : z ∈ W.domain.carrier) (hRz : 0 < metricScalarAt g z) :
     30 / Real.sqrt (metricScalarAt g z) ≤
       30 * max C2 1 / Real.sqrt (metricScalarAt g q) := by
@@ -44,7 +44,7 @@ theorem canonical_neck_radius_le_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q
   apply (div_le_div_iff₀ (Real.sqrt_pos.mpr hRz) (Real.sqrt_pos.mpr W.Q_pos)).mpr
   nlinarith
 
-theorem canonical_cap_neck_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
+theorem exists_spatialNeck_of_cap_alternative (W : SpatialCanonicalWitness g eps C1 C2 q)
     (hchart : W.capTubeHasNeckChart eps)
     (cap : SpatialLocalCap g eps q W.domain.carrier)
     (depth : ∀ y ∈ cap.tube,
@@ -63,7 +63,7 @@ theorem canonical_cap_neck_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
     rw [cap.union_eq]
     exact Or.inr htube
   have hdist : riemannianEDistOf g q z < ENNReal.ofReal (2 * W.radius) := W.inside_ball hz
-  have hrad := canonical_neck_radius_le_CX10 W hz nk.Q_pos
+  have hrad := canonical_neck_radius_le_of_mem_domain W hz nk.Q_pos
   have hs : 0 < Real.sqrt (metricScalarAt g q) := Real.sqrt_pos.mpr W.Q_pos
   have hWrad : 0 < W.radius := (inv_pos.mpr hs).trans_le W.radius_lower
   have htotal : 2 * W.radius + 30 / Real.sqrt (metricScalarAt g z) ≤
@@ -84,7 +84,7 @@ theorem canonical_cap_neck_CX10 (W : SpatialCanonicalWitness g eps C1 C2 q)
         (div_nonneg (by norm_num) (Real.sqrt_nonneg _))]
     _ ≤ _ := ENNReal.ofReal_le_ofReal htotal
 
-theorem canonical_volume_deficit_explicit_CX10
+theorem exists_ball_volume_deficit_of_riemannianEDist
     (W : SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
@@ -98,22 +98,22 @@ theorem canonical_volume_deficit_explicit_CX10
   | neck data =>
     refine ⟨q, 30 / Real.sqrt (metricScalarAt g q),
       div_pos (by norm_num) (Real.sqrt_pos.mpr W.Q_pos), ?_,
-      spatialNeck_volume_deficit_CX10 data.neck heps100⟩
+      spatialNeck_ballVolume_le_half_euclideanBallVolume data.neck heps100⟩
     have hA : (30 : ℝ) ≤ 2 * max C1 1 + 30 * max C2 1 := by
       nlinarith [le_max_right C1 1, le_max_right C2 1]
     simp only [riemannianEDistOf_self, zero_add]
     exact ENNReal.ofReal_le_ofReal (div_le_div_of_nonneg_right hA (Real.sqrt_nonneg _))
   | cap data depth =>
-    obtain ⟨z, ⟨nk⟩, hdist⟩ := canonical_cap_neck_CX10 W hchart data depth halt
+    obtain ⟨z, ⟨nk⟩, hdist⟩ := exists_spatialNeck_of_cap_alternative W hchart data depth halt
     exact ⟨z, 30 / Real.sqrt (metricScalarAt g z),
       div_pos (by norm_num) (Real.sqrt_pos.mpr nk.Q_pos), hdist,
-      spatialNeck_volume_deficit_CX10 nk heps100⟩
+      spatialNeck_ballVolume_le_half_euclideanBallVolume nk heps100⟩
   | positive whole _ hsec =>
-    exact (canonical_positive_excluded_CX10 W hneg whole hsec).elim
+    exact (false_of_spatialCanonicalWitness_and_secLower W hneg whole hsec).elim
   | round whole data =>
-    exact (canonical_round_excluded_CX10 W heps hneg whole data).elim
+    exact (false_of_spatialCanonicalWitness_and_spatialRoundComponent W heps hneg whole data).elim
 
-theorem canonical_volume_deficit_metricDistance_CX10
+theorem exists_ball_volume_deficit_of_metricDistance
     (W : SpatialCanonicalWitness g eps C1 C2 q)
     (heps : eps ≤ 1 / 100) (hchart : W.capTubeHasNeckChart eps)
     (hneg : ∃ y ∈ connectedComponent q, ¬ SectionalBoundedBelowAt g y 0) :
@@ -121,7 +121,7 @@ theorem canonical_volume_deficit_metricDistance_CX10
       metricDistance g q z + b ≤
         (2 * max C1 1 + 30 * max C2 1) / Real.sqrt (metricScalarAt g q) ∧
       ballVolume g z b ≤ ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * b ^ 3) := by
-  obtain ⟨z, b, hb, hd, hv⟩ := canonical_volume_deficit_explicit_CX10 W heps hchart hneg
+  obtain ⟨z, b, hb, hd, hv⟩ := exists_ball_volume_deficit_of_riemannianEDist W heps hchart hneg
   have hfinite : riemannianEDistOf g q z ≠ ⊤ := by
     apply ne_top_of_le_ne_top ENNReal.ofReal_ne_top
     exact (le_add_of_nonneg_right (show 0 ≤ ENNReal.ofReal b from bot_le)).trans hd
@@ -132,7 +132,7 @@ theorem canonical_volume_deficit_metricDistance_CX10
     ENNReal.toReal_ofReal (div_nonneg hA.le (Real.sqrt_nonneg _))] at h
   exact ⟨z, b, hb, h, hv⟩
 
-theorem canonical_volume_deficit_R2 (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
+theorem exists_ball_volume_deficit (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
     ∃ A_can η_can : ℝ, 0 < A_can ∧ 0 < η_can ∧ η_can < 1 ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
         [IsManifold I3 ∞ M] [T2Space M] [SigmaCompactSpace M]
@@ -149,6 +149,6 @@ theorem canonical_volume_deficit_R2 (eps C1 C2 : ℝ) (heps : eps ≤ 1 / 100) :
   · nlinarith [le_max_right C1 1, le_max_right C2 1]
   · intro M _ _ _ _ _ g q W hchart hneg
     simpa only [show (1 : ℝ) - 1 / 2 = 1 / 2 by norm_num] using
-      canonical_volume_deficit_explicit_CX10 W heps hchart hneg
+      exists_ball_volume_deficit_of_riemannianEDist W heps hchart hneg
 
 end DifferentialGeometry.RicciFlow.LongTime

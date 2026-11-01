@@ -183,7 +183,7 @@ theorem ccTensorBilinSymm_eigenSeries_eq
             eigenBilinScalar (I := I) g x v w i)
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g Trep x v w)) := by
-    have h := spectralPartialSum_ccTensorBilinSymm_tendsto
+    have h := tendsto_ccTensorBilinSymm_spectralPartialSum
       (I := I) (M := M) g u hu Trep hTrep x v w
     exact h.congr (fun n => hpartial n)
   have htend_tsum : Filter.Tendsto

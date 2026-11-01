@@ -49,7 +49,7 @@ theorem circle_difference {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
           ∀ x y, dist x i < 1000 * ρ i → dist y i < 1000 * ρ i →
             ‖(ρ j / ρ i) • (circleRaw P j x - circleRaw P j y) -
               A (circleRaw P i x - circleRaw P i y)‖ < 2 * E₀ := by
-  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := tcp02_row hE hν hν1
+  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := exists_raw_alignment_parameters hE hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩

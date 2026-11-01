@@ -44,7 +44,7 @@ theorem M₂_eq_edgePiece_union_remainder (Kc : CompactSlimChoice Bs) :
     Kc.M₂ = Kc.edgePiece ∪ Kc.remainder := by
   refine Subset.antisymm (fun x hx => ?_) (union_subset (fun x hx => hx.1) fun x hx => hx.1)
   by_cases h : x ∈ relInterior Kc.M₂ Kc.edgePiece
-  · exact Or.inl (relInterior_subset_BIF _ _ h)
+  · exact Or.inl (relInterior_subset_right _ _ h)
   · exact Or.inr ⟨hx, h⟩
 
 theorem piece_decomposition (Z : BoundaryZeroDomains C Bs)

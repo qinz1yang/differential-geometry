@@ -45,7 +45,7 @@ noncomputable def scalarCompOn [CompactSpace M]
     TensorRSField.scalar0 (scalarCompOn u F hF hu).toSection =
       fun x => F (fun i => TensorRSField.scalar0 (u i).toSection x) := by
   unfold scalarCompOn TensorRSField.scalar0
-  rw [TensorRSField.rs0_toRS0]
+  rw [TensorRSField.toTensor0SField_toTensorRSField]
   exact Tensor0SField.toScalarField_fromScalarField _ _ _
 
 noncomputable def scalarComp [CompactSpace M]
@@ -163,7 +163,7 @@ noncomputable def scalarCompParamOn [CompactSpace M]
     TensorRSField.scalar0 (scalarCompParamOn u F hF hu).toSection =
       fun x => F (x, fun i => TensorRSField.scalar0 (u i).toSection x) := by
   unfold scalarCompParamOn TensorRSField.scalar0
-  rw [TensorRSField.rs0_toRS0]
+  rw [TensorRSField.toTensor0SField_toTensorRSField]
   exact Tensor0SField.toScalarField_fromScalarField _ _ _
 
 noncomputable def scalarCompParam [CompactSpace M]

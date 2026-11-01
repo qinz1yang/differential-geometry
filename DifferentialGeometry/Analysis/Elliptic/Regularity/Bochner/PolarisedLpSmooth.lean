@@ -63,8 +63,8 @@ theorem bochner_polarised_pointwise
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_of_smoothness (I := I) (M := M) g φ v
-    (smoothAddOfTwoSmooth (I := I) (M := M) φ v)
-    (smoothSubOfTwoSmooth (I := I) (M := M) φ v)
+    (contMDiff_add (I := I) (M := M) φ v)
+    (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
 
 omit [CompactSpace M] in
@@ -89,8 +89,8 @@ theorem bochner_polarised_pointwise_oneSubLap
               (gradFun (I := I) g (φ : M → ℝ) x)
               (gradFun (I := I) g (v : M → ℝ) x) :=
   bochner_polarised_pointwise_oneSubLap_of_smoothness (I := I) (M := M) g φ v
-    (smoothAddOfTwoSmooth (I := I) (M := M) φ v)
-    (smoothSubOfTwoSmooth (I := I) (M := M) φ v)
+    (contMDiff_add (I := I) (M := M) φ v)
+    (contMDiff_sub (I := I) (M := M) φ v)
     (contMDiff_g_inner_grad_phi_grad_v (I := I) (M := M) g φ v) x
 
 omit [T2Space M] [CompactSpace M] [SigmaCompactSpace M] in

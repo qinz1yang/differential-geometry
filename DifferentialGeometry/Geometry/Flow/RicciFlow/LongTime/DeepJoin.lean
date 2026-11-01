@@ -57,14 +57,14 @@ theorem GeometricCutoffRecord.deepNecks_rawInitialPrefix {H J : RetainedCoreHist
     (h : old.DeepNecks θ) : R.DeepNecks θ := by
   have hevent (j : Fin H.eventCount) :
       HEq (J.toHistory.event (j.castLE I.count_le)) (H.toHistory.event j) :=
-    metric_event_heq_of_retained_event_heq (I.stage_eq j.castSucc) (I.stage_eq j.succ)
+    metricCutCapEvent_heq_of_retainedCoreEvent_heq (I.stage_eq j.castSucc) (I.stage_eq j.succ)
       (I.time_eq j.castSucc) (I.time_eq j.succ) (I.event_heq j)
   exact deep_join_family_aux_C12X (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ) (hevent i)
     old.nominalRadius R.nominalRadius old.neck R.neck hnom hd ho hN
     (fun N r => Nonempty (IncomingBackwardNeckDeep H.toHistory i N r θ))
     (fun N' r => Nonempty (IncomingBackwardNeckDeep J.toHistory (i.castLE I.count_le) N' r θ))
-    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
+    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep.ofInitialEmbedding
       (H := H.toHistory) (J := J.toHistory) I.count_le I.time_eq I.stage_eq hevent hN'))
     h
 
@@ -78,7 +78,7 @@ theorem GeometricCutoffRecord.deepNecks_affineEventPrefix {K J : RetainedCoreHis
     (h : tail.DeepNecks θ) : R.DeepNecks θ := by
   have hE : HEq (J.toHistory.event (A.eventIndex i))
       (translate_retained_event (K.coreEvent i) c).toMetricCutCapEvent :=
-    metric_event_heq_of_retained_event_heq (A.stage_eq i.castSucc) (A.stage_eq i.succ)
+    metricCutCapEvent_heq_of_retainedCoreEvent_heq (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i)
   let F : ∀ α, NormalizedNeck (translate_retained_event (K.coreEvent i) c).terminal.metric
       (tail.delta α) (tail.order α) :=

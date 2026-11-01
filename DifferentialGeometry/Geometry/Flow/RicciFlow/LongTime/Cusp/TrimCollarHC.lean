@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TrimCollar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

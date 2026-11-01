@@ -157,7 +157,7 @@ def rowsStrategyNbMaxC (D : ClosedEarlyData) : ClosedStaticThresholds D :=
 
 theorem rowsStrategyNbMaxC_below (D : ClosedEarlyData) :
     ClosedStrategyBelow (rowsStrategyNbMaxC D) (rowsStrategy D) where
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => le_rfl
   ΔLow_ge := fun _ _ _ _ => le_rfl
@@ -176,14 +176,14 @@ theorem rowsStrategyNbMaxC_below (D : ClosedEarlyData) :
 
 theorem ClosedStaticRegister.scaleConstant_maxNb {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (R : ClosedStaticRegister D T) :
-    closedScaleConstantV4 D T R.stage = 100 * (D.L₀ + 1) *
+    closedStaticScaleConstant D T R.stage = 100 * (D.L₀ + 1) *
       (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) ∧
     (∀ j, stageNbAt R.stage j ≤ T.Nb R.stage ∧ stageCwAt R.stage j ≤ T.cw R.stage) ∧
     100 * (D.L₀ + 1) * (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) *
       R.later.excl.Δ * R.later.scale.Λ < 1 / 10 ^ 6 := by
-  have hC : closedScaleConstantV4 D T R.stage = 100 * (D.L₀ + 1) *
+  have hC : closedStaticScaleConstant D T R.stage = 100 * (D.L₀ + 1) *
       (1 + D.bcut + maxNb R.stage * maxCw R.stage / R.stage.Sig 0) := by
-    unfold closedScaleConstantV4
+    unfold closedStaticScaleConstant
     rw [hNb, hcw]
   refine ⟨hC, fun j => ⟨hNb ▸ stageNbAt_le_max R.stage j,
     hcw ▸ stageCwAt_le_max R.stage j⟩, ?_⟩
@@ -197,8 +197,8 @@ theorem ClosedStaticThresholds.inf_constants {D : ClosedEarlyData} (U₁ U₂ : 
 
 theorem closedScaleConstant_inf_ge_right {D : ClosedEarlyData} {U₁ U₂ : ClosedStaticThresholds D}
     (hNb : ∀ st, U₂.Nb st ≤ U₁.Nb st) (hcw : ∀ st, U₂.cw st ≤ U₁.cw st) (st : ClosedStage D) :
-    closedScaleConstantV4 D U₂ st ≤ closedScaleConstantV4 D (U₁.inf U₂) st := by
-  unfold closedScaleConstantV4
+    closedStaticScaleConstant D U₂ st ≤ closedStaticScaleConstant D (U₁.inf U₂) st := by
+  unfold closedStaticScaleConstant
   have hL : 0 ≤ 100 * (D.L₀ + 1) := by have := D.one_le_L₀; positivity
   apply mul_le_mul_of_nonneg_left _ hL
   have hS := st.Sig_pos 0
@@ -208,9 +208,9 @@ theorem closedScaleConstant_inf_ge_right {D : ClosedEarlyData} {U₁ U₂ : Clos
   linarith
 
 theorem regScale_Cρ_of_le {D : ClosedEarlyData} {T U : ClosedStaticThresholds D}
-    (R : ClosedStaticRegister D T) (h : closedScaleConstantV4 D U R.stage ≤
-      closedScaleConstantV4 D T R.stage) :
-    closedScaleConstantV4 D U R.stage * R.later.excl.Δ * R.later.scale.Λ < 1 / 10 ^ 6 := by
+    (R : ClosedStaticRegister D T) (h : closedStaticScaleConstant D U R.stage ≤
+      closedStaticScaleConstant D T R.stage) :
+    closedStaticScaleConstant D U R.stage * R.later.excl.Δ * R.later.scale.Λ < 1 / 10 ^ 6 := by
   have hΔ := R.later.Δ_pos
   have hΛ := R.later.Λ_pos
   have hDL : 0 < R.later.excl.Δ * R.later.scale.Λ := mul_pos hΔ hΛ
@@ -221,16 +221,16 @@ theorem regScale_Cρ_of_le {D : ClosedEarlyData} {T U : ClosedStaticThresholds D
 
 theorem rowsStrategy_constants (D : ClosedEarlyData) :
     (rowsStrategy D).Nb = (scaleStrategy D).Nb ∧
-      (rowsStrategy D).Nb = (partialRowsStrategyV4 D).Nb ∧
+      (rowsStrategy D).Nb = (staticPartialRowsStrategy D).Nb ∧
       (rowsStrategy D).Nb = (circleRowsStrategy D).Nb ∧
-      (rowsStrategy D).cw = (partialRowsStrategyV4 D).cw ∧
+      (rowsStrategy D).cw = (staticPartialRowsStrategy D).cw ∧
       (rowsStrategy D).cw = (circleRowsStrategy D).cw ∧
-      (rowsStrategy D).lpa02V = (partialRowsStrategyV4 D).lpa02V ∧
+      (rowsStrategy D).lpa02V = (staticPartialRowsStrategy D).lpa02V ∧
       (rowsStrategy D).lpa02V = (circleRowsStrategy D).lpa02V ∧
-      (rowsStrategy D).H = (partialRowsStrategyV4 D).H ∧
+      (rowsStrategy D).H = (staticPartialRowsStrategy D).H ∧
       (rowsStrategy D).H = (circleRowsStrategy D).H ∧
       (rowsStrategy D).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2 ∧
-      (partialRowsStrategyV4 D).I₁ = 1 ∧ (circleRowsStrategy D).I₁ = 1 :=
+      (staticPartialRowsStrategy D).I₁ = 1 ∧ (circleRowsStrategy D).I₁ = 1 :=
   ⟨rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl, rfl⟩
 
 end DifferentialGeometry.Geometry.Collapse

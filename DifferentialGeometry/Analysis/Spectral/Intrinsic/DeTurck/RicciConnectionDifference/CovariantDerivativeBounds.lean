@@ -61,7 +61,7 @@ private lemma ric_perm_riemannianFiberNormSq (g : SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
 omit [CompactSpace M] in
-theorem ric_l2_of_riemannianFiberNormSq
+theorem tensorL2Norm_le_of_riemannianFiberNormSq_le
     (g : SmoothRiemannianMetric I M) (ra sa rb sb : Nat)
     (A : SmoothCcTensor g ra sa) (B : SmoothCcTensor g rb sb)
     {c : Real} (hc : 0 ≤ c)
@@ -99,7 +99,7 @@ private theorem ric_perm_norm_le
     ‖iteratedCovGrad (I := I) g 0 s j
         (domDomCongrSection (I := I) g sigma Q)‖ ≤
       ‖iteratedCovGrad (I := I) g 0 s j Q‖ := by
-  have h := ric_l2_of_riemannianFiberNormSq (I := I) (M := M) (c := 1)
+  have h := tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) (c := 1)
     g 0 (s + j) 0 (s + j)
     (iteratedCovGrad (I := I) g 0 s j
       (domDomCongrSection (I := I) g sigma Q))
@@ -237,10 +237,10 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
         d ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((covGrad (I := I) (M := M) g 0 2 WR).toSection x) := by
     simpa only [Phi, d] using
-      edge_extend2_one (I := I) (M := M) g WR x
+      riemannianFiberNormSq_covGrad_slotExtendIter_scale (I := I) (M := M) g WR x
   have hQ0 : riemannianFiberNormSq (I := I) (M := M) g 0 4 x
       (Q.toSection x) ≤ d ^ 4 * F * delta ^ 2 * W0 := by
-    have happ := edge_app_le (I := I) (M := M) g 2 4 Phi W x
+    have happ := riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 4 Phi W x
     have hraw : riemannianFiberNormSq (I := I) (M := M) g 0 4 x
         (Q.toSection x) ≤
           riemannianFiberNormSq (I := I) (M := M) g 2 4 x
@@ -270,7 +270,7 @@ theorem ricciPart_bds (g : SmoothRiemannianMetric I M) :
     exact covGrad_operatorFieldComposition_eq (I := I) (M := M) g 0 2 4 Phi W
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 5 x
       (U.toSection x) ≤ d ^ 4 * D0 * delta ^ 2 * W1 := by
-    refine (edge_app_le (I := I) (M := M) g 2 5
+    refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) W x).trans ?_
     rw [hPhi1]
     calc
@@ -390,7 +390,7 @@ theorem ricciBase_l2 (g : SmoothRiemannianMetric I M) :
         (show (1 / 2 : Real) < 1 by norm_num)
   refine ⟨C, hC0, ?_⟩
   intro gm P htie delta hdelta hdelta0 hPbound
-  apply ric_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 3 0 3
+  apply tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 3 0 3
     (ricciConnectionDifferenceLoweredReindex (I := I) (M := M) g gm)
     (iteratedCovGrad (I := I) g 0 2 1 P) hC0
   intro x
@@ -506,7 +506,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
     nlinarith only [mul_nonneg (sub_nonneg.mpr hsabs) hdelta0']
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    aa_bound_mono (I := I) (M := M) g P hrad
+    metricCauchySchwarzBound_ccTensorBilinSymm_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y
@@ -529,7 +529,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
   have hpt := hpart gm P W hWsymm htie hdeltaHalf hdelta0'
     hPbound hWbound hgrad
   have hR0 : ‖R‖ ≤ Real.sqrt C0 * delta * ‖W‖ := by
-    apply ric_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 4 0 2 R W
+    apply tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 4 0 2 R W
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x
     calc
@@ -545,7 +545,7 @@ theorem ricciCovariantDerivativeConnectionDifference_path_pairing_le
         rw [mul_pow, Real.sq_sqrt hC00]
   have hR1 : ‖covGrad (I := I) (M := M) g 0 4 R‖ ≤
       Real.sqrt C1 * delta * ‖D‖ := by
-    apply ric_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 5 0 3
+    apply tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 5 0 3
       (covGrad (I := I) (M := M) g 0 4 R) D
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x

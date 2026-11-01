@@ -26,10 +26,10 @@ attribute [local instance] interiorCharted interiorManifold
 
 universe u
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
-  {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+  {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem cuspCore_labelled_product_embedding_level (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
@@ -99,7 +99,7 @@ theorem cuspCore_labelled_product_embedding_level (hε : ε ≤ 1 / 1000)
   · rw [unitCylinderDiffeomorphOfProduct_apply, hDF, affineIntervalDiffeomorph_apply]
     ring
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -133,17 +133,17 @@ theorem labelled_product_embedding_level_on_chain {rd : ℝ} (hrd : 0 < rd)
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)) ∧
         ∃ a : ℝ, a < 40 ∧ ∀ p,
-          S.packet.toBoundaryCollarPacket.coreLevel i (chainBoundaryU C.toChain.E i)
+          S.packet.toBoundaryCollar.coreLevel i (chainBoundaryU C.toChain.E i)
             (D p : W.Carrier) = a + (40 - a) * (p.2 : ℝ) :=
   fun i =>
-    S.packet.toBoundaryCollarPacket.cuspCore_labelled_product_embedding_level (b := i)
+    S.packet.toBoundaryCollar.cuspCore_labelled_product_embedding_level (b := i)
       (u := chainBoundaryU C.toChain.E) (v := chainBoundaryV C.toChain.E)
       (cuspTolerance_le_thousandth _ _ _)
       (contMDiff_chainBoundaryU (C.stage_smooth 3) i)
       (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le
-      (BoundaryCollarPacket.register_R (epsBoundary_lt hrd hrdc)
-        C.validity.c_two_lt_E4)
-      ((C.bcg04_row_BGR hrd hprem).2.1 3 i) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i)
+      (BoundaryCollar.register_R (epsBoundary_lt hrd hrdc)
+        C.validity.c_two_lt_one_hundred_thousandth)
+      ((C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i) ((C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i)
       (C.derivative_on_boundary_chain i)
 
 end BoundaryGaf02ChainE

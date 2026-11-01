@@ -14,7 +14,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem common_positive_radius {ι : Type*} [Finite ι]
+theorem exists_pos_lt_all_of_finite {ι : Type*} [Finite ι]
     {R : ℝ} (hR : 0 < R) (f : ι → ℝ) (hf : ∀ i, 0 < f i) :
     ∃ r : ℝ, 0 < r ∧ r < R ∧ ∀ i, r < f i := by
   have hnear : ∀ᶠ r : ℝ in 𝓝[>] 0, ∀ i, r < f i := by
@@ -105,7 +105,7 @@ private theorem finite_outward_band [PreconnectedSpace N]
         (fun i j => i ≠ j) (fun i j hij => by
           rw [hzeroBand, hzeroBand]
           simpa only [f, PartialDiffeomorph.toFun'_toOpenPartialHomeomorph] using hdisjoint hij)
-    obtain ⟨r, hr, hrR, hrall⟩ := common_positive_radius hR
+    obtain ⟨r, hr, hrR, hrall⟩ := exists_pos_lt_all_of_finite hR
       (fun i => min (w i) (min (-a i) (b i)))
       (fun i => lt_min (hw i) (lt_min (neg_pos.mpr (hab i).1) (hab i).2))
     have hrw (i : ι) : r < w i := (hrall i).trans_le (min_le_left _ _)

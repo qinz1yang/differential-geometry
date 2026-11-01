@@ -163,7 +163,7 @@ theorem localGood.of_subset_chart_source (hn : 1 ≤ n) {A : Set M} (hA : IsComp
     (fun k => chartTransportIso R φ hA hAφ rfl k)
     (fun x hx => (chartTransportIso R φ isCompact_singleton
       (Set.singleton_subset_iff.2 (hAφ hx)) Set.image_singleton n).hom)
-    (fun x hx => ?_) (localGood.of_isCompact_EU R hn (isCompact_chartUp_image φ hA hAφ))
+    (fun x hx => ?_) (SingularPair.localGood.of_isCompact_euclideanSpace R hn (isCompact_chartUp_image φ hA hAφ))
   exact chartTransportIso_natural R φ hA hAφ isCompact_singleton
     (Set.singleton_subset_iff.2 (hAφ hx)) rfl Set.image_singleton
     (Set.singleton_subset_iff.2 hx) (Set.singleton_subset_iff.2 ⟨x, hx, rfl⟩) n

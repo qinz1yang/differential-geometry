@@ -687,7 +687,7 @@ theorem exists_ricciConnectionDifferenceQuadraticDerivativeCoefficient_pairing_s
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq x y hx0 hy0
+      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
     _ ≤ (B R * (1 + A) * D) ^ 2 :=
       pow_le_pow_left₀
         (mul_nonneg (by norm_num) (add_nonneg hx0 hy0)) hlead 2
@@ -856,7 +856,7 @@ theorem exists_ricciConnectionDifferenceDerivativeMetricWeight_pairing_secondOrd
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq x y hx0 hy0
+      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
     _ = (B R * D2) ^ 2 := by
       simp only [B, x, y]
       ring
@@ -1192,7 +1192,7 @@ theorem exists_ricciConnectionDerivativeTransposedCoefficient_pairing_secondOrde
       2 * (x ^ 2 + y ^ 2) :=
         mul_le_mul_of_nonneg_left (add_le_add hX hY) (by norm_num)
     _ ≤ (2 * (x + y)) ^ 2 :=
-      two_mul_sq_add_sq_le_four_sum_sq x y hx0 hy0
+      two_mul_sq_add_sq_le_four_mul_sum_sq x y hx0 hy0
     _ ≤ (B R * (1 + A) * Q) ^ 2 :=
       pow_le_pow_left₀ (mul_nonneg (by norm_num) (add_nonneg hx0 hy0)) hlin 2
 

@@ -1,7 +1,7 @@
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.LocallyFiniteSupportedModification
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelMotionTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.ModelTraceTransport
 import DifferentialGeometry.Topology.PiecewiseLinear.EmbeddedBallTransport

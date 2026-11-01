@@ -64,7 +64,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
-theorem tcp05_pruned_explicit_PLN_BAUGP
+theorem pruned_graph_properties
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (hΛ200 : Λ * 200 ≤ 1 / 4)
@@ -74,31 +74,31 @@ theorem tcp05_pruned_explicit_PLN_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hscale : ∀ a h, fderiv ℝ Φ a h (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) = 0) :
-    ContDiff ℝ ∞ (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ) ∧
-    (∀ a, (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ) a (.inl
+    (hscale : ∀ a h, fderiv ℝ Φ a h (scaleBlockTag P.toLocalPacketsOnB P.zero) = 0) :
+    ContDiff ℝ ∞ (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ) ∧
+    (∀ a, (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ) a (.inl
         j) =
       WithLp.toLp 2 (a, 1)) ∧
-    (∀ a, ‖fderiv ℝ (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) ∘
+    (∀ a, ‖fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) ∘
         Φ)
         a‖ ≤ tcpGraphConst ∧
-      ‖fderiv ℝ (fderiv ℝ (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero
+      ‖fderiv ℝ (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero
         (ρ j.1)) ∘ Φ)) a‖ ≤ tcpGraphConst) ∧
-    stageGraphComparison P eg (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ
+    stageGraphComparison P eg (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ
         j.1)) ∘ Φ)
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1 ∧
-    (∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a)
-        (fderiv ℝ (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ)
+    (∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a)
+        (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ)
           u v) = 0) ∧
-    ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero)
-      (fderiv ℝ (blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ)
+    ∀ u v, blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero)
+      (fderiv ℝ (blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) ∘ Φ)
         u v) = 0 := by
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
   have hd : Differentiable ℝ Φ := hsm.differentiable (by simp)
   set Kp := blockRestrict (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-    (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ j.1)) with hKp
+    (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ j.1)) with hKp
   set η := circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) with hη
   have hD : ∀ u, fderiv ℝ (Kp ∘ Φ) u = Kp.comp (fderiv ℝ Φ u) := fun u => by
     rw [fderiv_comp u Kp.differentiableAt (hd u), Kp.fderiv]
@@ -154,11 +154,11 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
@@ -170,7 +170,7 @@ private theorem tcp06_explicit_point_aux_finrank_BAUGP
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := tcp06_point_KA8_BAUGP P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
+  have hpoint := circle_tangent_model_rank_two_and_hausdorffEDist_le P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   exact hpoint.1
 
@@ -186,30 +186,30 @@ private theorem tcp06_explicit_point_aux_hausdorff_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
     (hpx : globalBlockMap P.toLocalPacketsOnB P.zero p = x) :
       hausdorffEDist (globalBlockMap P.toLocalPacketsOnB P.zero ''
           circleCoreSet P.toLocalPacketsOnB P.zero 8 ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ))
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalPacketsOnB
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) :
             Set (BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x)  := by
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x)  := by
   subst hpx
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   have hC : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   have hsm2 : ContDiff ℝ 2 Φ := hsm.of_le (by simp)
-  have hpoint := tcp06_point_KA8_BAUGP P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
+  have hpoint := circle_tangent_model_rank_two_and_hausdorffEDist_le P.toLocalPacketsOnB hΛ hΛ200 hj j rfl Φ hsm2 hown
     (fun a => (hb a).2) hΓ hΓ1 hsg hsgΓ hC hsgC heg hegΓ (fun y hy hyη => (hTG y hy hyη).1) hp hηp
   exact hpoint.2
 
@@ -225,11 +225,11 @@ private theorem tcp06_explicit_point_aux_normal_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) :
@@ -280,11 +280,11 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
@@ -293,7 +293,7 @@ private theorem tcp06_explicit_point_aux_scale_BAUGP
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)) ≤
         LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-          (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) :
+          (scaleBlockTag P.toLocalPacketsOnB P.zero) :
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)  := by
   intro w hw
@@ -313,24 +313,24 @@ private theorem tcp06_explicit_point_aux_marker_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     (p : X) (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) (x : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
     (hpx : globalBlockMap P.toLocalPacketsOnB P.zero p = x) :
       ∀ q, globalBlockMap P.toLocalPacketsOnB P.zero q = x →
-        ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-          ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
+        ∀ a : MarkerIndex P.toLocalPacketsOnB,
+          ρ (markerCentre P.toLocalPacketsOnB a) < ρ q / 5 →
           LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalPacketsOnB j.1
               ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
                   BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)) ≤
             LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero =>
                 ℝ²)
-              (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
+              (markerTag P.toLocalPacketsOnB P.zero a) :
                   BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   subst hpx
@@ -340,14 +340,14 @@ private theorem tcp06_explicit_point_aux_marker_BAUGP
     (le_trans hηp (by norm_num)) hq
   have hsc := scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ j.1) (mem_ball.mp hfm.1) hΛ200
   have hrj := hρ j.1
-  have hsa : ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 := by
+  have hsa : ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 := by
     linarith only [ha, hsc.2, hrj]
   intro w hw
   obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hw
   rw [LinearMap.mem_ker]
   exact hprune a hsa _ u
 
-theorem tcp06_explicit_point_PLN_BAUGP
+theorem first_stage_plane_of_explicit_graph
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
@@ -359,11 +359,11 @@ theorem tcp06_explicit_point_PLN_BAUGP
     (hb : ∀ a, ‖fderiv ℝ Φ a‖ ≤ tcpGraphConst ∧ ‖fderiv ℝ (fderiv ℝ Φ) a‖ ≤ tcpGraphConst)
     (hTG : stageGraphComparison P eg Φ
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1)
-    (hprune : ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
+    (hprune : ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a) (fderiv ℝ Φ u v) = 0)
     (hscale : ∀ u v,
-      blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
+      blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero) (fderiv ℝ Φ u v) = 0)
     {p : X} (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hηp : ‖circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2) p‖ ≤
       7) {x : BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)}
@@ -373,14 +373,14 @@ theorem tcp06_explicit_point_PLN_BAUGP
             BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) = 2 ∧
       hausdorffEDist (globalBlockMap P.toLocalPacketsOnB P.zero ''
           circleCoreSet P.toLocalPacketsOnB P.zero 8 ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ))
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalPacketsOnB
           j.1 ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) :
             Set (BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x) ∧
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x) ∧
       (∀ q, globalBlockMap P.toLocalPacketsOnB P.zero q = x →
         stageNormalClauses P eg (LinearMap.range (fderiv ℝ Φ (circleCoord
             P.toLocalPacketsOnB
@@ -390,18 +390,18 @@ theorem tcp06_explicit_point_PLN_BAUGP
           ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)) ≤
         LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-          (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) :
+          (scaleBlockTag P.toLocalPacketsOnB P.zero) :
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) ∧
       ∀ q, globalBlockMap P.toLocalPacketsOnB P.zero q = x →
-        ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-          ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
+        ∀ a : MarkerIndex P.toLocalPacketsOnB,
+          ρ (markerCentre P.toLocalPacketsOnB a) < ρ q / 5 →
           LinearMap.range (fderiv ℝ Φ (circleCoord P.toLocalPacketsOnB j.1
               ((Set.Finite.mem_toFinset _).mp j.2) p) : ℝ² →ₗ[ℝ]
                   BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)) ≤
             LinearMap.ker ((blockMarkerCLM (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero =>
                 ℝ²)
-              (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
+              (markerTag P.toLocalPacketsOnB P.zero a) :
                   BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
               BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   refine ⟨tcp06_explicit_point_aux_finrank_BAUGP P hΛ hΛ200 hβ hγβ Γ sg eg hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hsm hown hb hTG hprune hscale p hp hηp x hpx,
@@ -425,46 +425,46 @@ theorem first_stage_planes_of_table
         (cc : BlockTag P.toLocalPacketsOnB P.zero → ℝ²)
         (A1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ)
         (c1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
-        (∀ a, ‖fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+        (∀ a, ‖fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
               (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                   P.toLocalPacketsOnB i)
               Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
-          ‖fderiv ℝ (fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+          ‖fderiv ℝ (fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
               (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                   P.toLocalPacketsOnB i)
               Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst) ∧
         ∀ x ∈ ball i (200 * ρ i), ‖circleCoord P.toLocalPacketsOnB i hi x‖ ≤ 8 →
           ‖(ρ i)⁻¹ • globalBlockMap P.toLocalPacketsOnB P.zero x -
-              (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+              (blockModelGraph P.toLocalPacketsOnB P.zero i
               (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                   P.toLocalPacketsOnB i)
               Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)‖ < eg ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalPacketsOnB P.zero) x w -
-                fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+                fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
               (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                   P.toLocalPacketsOnB i)
               Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)
                   (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
               eg * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
-    Nonempty (FirstStagePlanes_PLN_BAUGP P Γ sg eg) := by
+    Nonempty (FirstStagePlaneFamily P Γ sg eg) := by
   have hm : ∀ a : P.toLocalPacketsOnB.circle.finite_centres.toFinset, a.1 ∈ P.circle.centres :=
     fun a => (Set.Finite.mem_toFinset _).mp a.2
   choose Acf ccf A1f c1f Bτf cτf hspec using
     (fun a : P.toLocalPacketsOnB.circle.finite_centres.toFinset => hTab a.1 (hm a))
   let model : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →
       BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) :=
-    fun a => tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
+    fun a => blockModelGraph P.toLocalPacketsOnB P.zero a.1
       (listedBlockTags P.toLocalPacketsOnB P.zero a.1)
       (listedEdgeTags P.toLocalPacketsOnB a.1)
       (Acf a) (ccf a) (A1f a) (c1f a) (Bτf a) (cτf a)
   have hpr := fun a : P.toLocalPacketsOnB.circle.finite_centres.toFinset =>
-    tcp05_pruned_explicit_PLN_BAUGP P hΔ hΛ hsmall hΛ200 a (model a)
-      (contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _)
-      (fun u => tcpModelGraph_own_BAUGP _ _ _ _ _ _ _ _ _ _ _ a rfl u)
+    pruned_graph_properties P hΔ hΛ hsmall hΛ200 a (model a)
+      (contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _)
+      (fun u => blockModelGraph_own_apply _ _ _ _ _ _ _ _ _ _ _ a rfl u)
       (hspec a).1
       (hspec a).2
-      (fun u h => tcpModelGraph_scale_fderiv_GAFS_BAUGP _ _ _ _ _ _ _ _ _ _ _ u h)
+      (fun u h => tcpModelGraph_fderiv_scale_block _ _ _ _ _ _ _ _ _ _ _ u h)
   have hpt : ∀ x : stageCloud P.toLocalPacketsOnB P.zero 0,
       ∃ (p : X) (j : P.toLocalPacketsOnB.circle.finite_centres.toFinset),
         p ∈ ball j.1 (200 * ρ j.1) ∧ ‖circleCoord P.toLocalPacketsOnB j.1 (hm j) p‖ ≤ 7 ∧
@@ -490,12 +490,12 @@ theorem first_stage_planes_of_table
       (stageCloudEnlarged P.toLocalPacketsOnB P.zero 0) :=
     ⟨rpre, pre, ref, model,
       fun a => blockRestrict (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-        (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ a.1)),
+        (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ a.1)),
       fun a => circleCoord P.toLocalPacketsOnB a.1 (hm a)⟩
   have hDpl : ∀ x (hx : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0),
       D.plane x = LinearMap.range (fderiv ℝ
         (blockRestrict (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-          (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ (ref ⟨x, hx⟩).1)) ∘
+          (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ (ref ⟨x, hx⟩).1)) ∘
           model (ref ⟨x, hx⟩))
         (circleCoord P.toLocalPacketsOnB (ref ⟨x, hx⟩).1 (hm (ref ⟨x, hx⟩)) (pre ⟨x, hx⟩))
             :
@@ -503,10 +503,10 @@ theorem first_stage_planes_of_table
               => D.plane_of_mem hx
   have hFx : ∀ x (hx : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0),
       globalBlockMap P.toLocalPacketsOnB P.zero (pre ⟨x, hx⟩) = x := fun x hx => by
-    rw [← cgpProjMap_univ_GAF_BAUGP P.toLocalPacketsOnB P.zero]
+    rw [← projectedGlobalMap_univ P.toLocalPacketsOnB P.zero]
     exact (hpre ⟨x, hx⟩).2.2
   have hpoint := fun x (hx : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0) =>
-    tcp06_explicit_point_PLN_BAUGP P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1
+    first_stage_plane_of_explicit_graph P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1
       hegΓ (ref ⟨x, hx⟩) _ (hpr (ref ⟨x, hx⟩)).1 (hpr (ref ⟨x, hx⟩)).2.1
       (hpr (ref ⟨x, hx⟩)).2.2.1 (hpr (ref ⟨x, hx⟩)).2.2.2.1 (hpr (ref ⟨x, hx⟩)).2.2.2.2.1
       (hpr (ref ⟨x, hx⟩)).2.2.2.2.2 (hpre ⟨x, hx⟩).1 (hpre ⟨x, hx⟩).2.1 (hFx x hx)
@@ -525,11 +525,11 @@ theorem first_stage_planes_of_table
       7,
       hausdorffEDist (globalBlockMap P.toLocalPacketsOnB P.zero ''
           circleCoreSet P.toLocalPacketsOnB P.zero 8 ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ))
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ))
         ((AffineSubspace.mk' x (D.plane x) : Set (BlockSpace
             (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))) ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) sg x) := by
+          ball x (scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag P.toLocalPacketsOnB P.zero) sg x) := by
     intro x hx
     have hxS : x ∈ stageCloud P.toLocalPacketsOnB P.zero 0 := by
       rw [first_stage_cloud_zero]
@@ -563,7 +563,7 @@ theorem first_stage_planes_of_table
     rw [hDpl x hx]
     exact (hpoint x hx).2.2.2.1
   · have hq' : globalBlockMap P.toLocalPacketsOnB P.zero q = x := by
-      rw [← cgpProjMap_univ_GAF_BAUGP P.toLocalPacketsOnB P.zero]
+      rw [← projectedGlobalMap_univ P.toLocalPacketsOnB P.zero]
       exact hq
     change D.plane x ≤ _
     rw [hDpl x hx]
@@ -588,9 +588,9 @@ theorem exists_circle_stage_planes {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ
       b ≤ η₁ → β 1 ≤ η₁ → 0 < σs → σs ≤ θ ^ 2 / 1000 → vs ≤ θ / 100 → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       1000 * tcpGraphConst * Δ * Λ < eg →
-      Nonempty (FirstStagePlanes_PLN_BAUGP P Γ sg eg) := by
+      Nonempty (FirstStagePlaneFamily P Γ sg eg) := by
   obtain ⟨σ, hσ, hσ1, η₂, γ₀, ηc, θ, hη₂, hγ₀, hηc, hθ, hθ1, hrow⟩ :=
-    tcp05_row_table_PLN_BAUGP heg heg1 hν hν1
+    exists_blockModelGraph_approximation_parameters heg heg1 hν hν1
   refine ⟨σ, hσ, hσ1, min η₂ (1 / 10000000), min γ₀ (1 / 20), ηc, θ, lt_min hη₂ (by norm_num),
     lt_min hγ₀ (by norm_num), hηc, hθ, hθ1, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, h⟩ := hrow Δ hΔ

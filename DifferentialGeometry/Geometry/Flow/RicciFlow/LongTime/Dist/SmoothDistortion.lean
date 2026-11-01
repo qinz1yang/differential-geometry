@@ -19,7 +19,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem edist_le_add_of_endpoint_ricci_solution_C11D {P : OrientedThreeStage.{u}}
+theorem edist_le_add_of_local_ricci_upper_bound {P : OrientedThreeStage.{u}}
     {D : RealTimeInterval} (S : SolutionOn (I := ThreeModel) (M := P.Carrier) D)
     (hS : IsSolutionOn S) {a b ℓ : ℝ} (hab : a ≤ b) (hℓ : 0 < ℓ)
     (hcarrier : Icc a b ⊆ D.carrier) (hregular : Ioo a b ⊆ D.regular) (p x : P.Carrier)
@@ -51,7 +51,7 @@ theorem smooth_distance_distortion (H : ObservedHistory.{u})
   | last =>
     by_cases hlt : H.time (Fin.last H.eventCount) < H.horizon
     · simp only [stageMetric_last_of_lt (h := hlt)] at hRic ⊢
-      exact edist_le_add_of_endpoint_ricci_solution_C11D (H.finalSlab hlt).flow
+      exact edist_le_add_of_local_ricci_upper_bound (H.finalSlab hlt).flow
         (H.finalSlab hlt).equation h12 hℓ (fun t ht => ⟨hk.trans ht.1, ht.2.trans hhor⟩)
         (fun t ht => ⟨lt_of_le_of_lt hk ht.1, lt_of_lt_of_le ht.2 hhor⟩) p q hRic
     · have h1 : t₁ = t₂ := by
@@ -62,7 +62,7 @@ theorem smooth_distance_distortion (H : ObservedHistory.{u})
   | cast e =>
     simp only [stageMetric_castSucc_apply] at hRic ⊢
     have hlt := hnext e rfl
-    exact edist_le_add_of_endpoint_ricci_solution_C11D (H.event e).incoming.flow
+    exact edist_le_add_of_local_ricci_upper_bound (H.event e).incoming.flow
       (H.event e).incoming.equation h12 hℓ (fun t ht => ⟨hk.trans ht.1, lt_of_le_of_lt ht.2 hlt⟩)
       (fun t ht => ⟨lt_of_le_of_lt hk ht.1, ht.2.trans hlt⟩) p q hRic
 
@@ -70,7 +70,7 @@ theorem ricciTensor_le_of_sqrt_rmNormSq_le {P : OrientedThreeStage.{u}} (g : P.M
     (x : P.Carrier) {K : ℝ} (hK : Real.sqrt (normSq0S g x 4 (metricRm04At g x)) ≤ K)
     (w : TangentSpace ThreeModel x) :
     ricciTensor g x w w ≤ 3 * K * g.inner x w w := by
-  have h := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq g x w
+  have h := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner g x w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp
   rw [hdim] at h
   have hg : 0 ≤ g.inner x w w := metric_inner_self_nonneg g x w

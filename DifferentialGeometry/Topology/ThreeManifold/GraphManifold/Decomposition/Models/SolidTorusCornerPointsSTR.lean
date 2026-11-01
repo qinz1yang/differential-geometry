@@ -25,16 +25,16 @@ def qPlus : ℂ := ⟨4 / 5, √119 / 20⟩
 def qMinus : ℂ := ⟨4 / 5, -(√119 / 20)⟩
 
 theorem zRim_sq {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) :
-    zRim τ ^ 2 = (rr_STR + kap) / (rr_STR - kap) := by
+    zRim τ ^ 2 = (rimRadius + kap) / (rimRadius - kap) := by
   have h : (1 - 2 * τ) ^ 2 = 1 := by rcases hτ with rfl | rfl <;> norm_num
   rw [zRim, mul_pow, h, one_mul]
   exact cR_sq kap_lt_rr
 
 theorem re_qRim {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) : (qRim τ).re = 4 / 5 := by
   rw [qRim, qOf_re, zRim_sq hτ]
-  have h1 : 0 < rr_STR - kap := sub_pos.2 kap_lt_rr
+  have h1 : 0 < rimRadius - kap := sub_pos.2 kap_lt_rr
   have hk : kap = 4 / 5 := rfl
-  have h2 : 0 < rr_STR + kap := by rw [hk]; linarith [rr_pos]
+  have h2 : 0 < rimRadius + kap := by rw [hk]; linarith [rr_pos]
   field_simp
   rw [hk]
   ring
@@ -55,7 +55,7 @@ theorem im_qRim_zero : (qRim 0).im = √119 / 20 := by
   have hc := cR_pos kap_lt_rr
   have hpos : 0 < (qRim 0).im := by
     rw [qRim, qOf_im, zRim]
-    have this : 0 < (1 - 2 * (0 : ℝ)) * cR_STR rr_STR := by simpa using hc
+    have this : 0 < (1 - 2 * (0 : ℝ)) * edgeRadialScale rimRadius := by simpa using hc
     exact div_pos (mul_pos (mul_pos two_pos rr_pos) this) (by positivity)
   have h := im_sq_qRim (Or.inl rfl : (0 : ℝ) = 0 ∨ (0 : ℝ) = 1)
   have hs : 0 ≤ √119 / 20 := by positivity
@@ -65,9 +65,9 @@ theorem im_qRim_one : (qRim 1).im = -(√119 / 20) := by
   have hc := cR_pos kap_lt_rr
   have hneg : (qRim 1).im < 0 := by
     rw [qRim, qOf_im, zRim]
-    have : (1 - 2 * (1 : ℝ)) * cR_STR rr_STR < 0 := by nlinarith
-    have h2 : 0 < rr_STR := rr_pos
-    have h3 : 0 < ((1 - 2 * (1 : ℝ)) * cR_STR rr_STR) ^ 2 + 1 := by positivity
+    have : (1 - 2 * (1 : ℝ)) * edgeRadialScale rimRadius < 0 := by nlinarith
+    have h2 : 0 < rimRadius := rr_pos
+    have h3 : 0 < ((1 - 2 * (1 : ℝ)) * edgeRadialScale rimRadius) ^ 2 + 1 := by positivity
     rw [div_neg_iff]
     right
     exact ⟨by nlinarith, h3⟩
@@ -114,11 +114,11 @@ theorem corner_labels (e : rows.edge.EdgeEnd) :
   have hcb : rimBase e.1 ∈ rows.circle.cbase :=
     mem_cbase.2 ⟨hA.le, hV.le, hB.le⟩
   refine ⟨hB, hV, hA, ?_, ?_, rim_fibre e.1⟩
-  · have h := (fibre_iff_STR (f := labBall) hcb).2 hB
+  · have h := (fibre_subset_circleFaceSet_iff_phiL_eq_zero (f := labBall) hcb).2 hB
     exact h
   · have hc : e.component = cbaseComp := actualComponent_eq _
     rw [hc]
-    exact (fibre_iff_STR (f := labVert) hcb).2 hV
+    exact (fibre_subset_circleFaceSet_iff_phiL_eq_zero (f := labVert) hcb).2 hV
 
 theorem corner_incidences : ∃ e₀ e₁ : rows.edge.EdgeEnd, e₀ ≠ e₁ ∧
     faces.horizontal e₀ = faces.horizontal e₁ ∧

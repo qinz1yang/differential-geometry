@@ -1407,7 +1407,7 @@ theorem Tensor02NormSecondProductInBasis.of_hessian_product
                   tensor02NablaNormCoord (I := I) basis gInv nablaA) := by
                   rw [hR, hN]
 
-theorem second_norm02_mc
+theorem tensor02NormSecondProductInBasis_of_metricCompatible
     [T2Space M]
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
@@ -1637,7 +1637,7 @@ theorem ricci_lap_mc
       hframe hlapTrace ?_ hAComp hroughComp hnablaComp
   intro t x
   exact
-    second_norm02_mc (I := I) (G.connection t) (G.metric t)
+    tensor02NormSecondProductInBasis_of_metricCompatible (I := I) (G.connection t) (G.metric t)
       (G.metricCompatible t) (basis x) (gInv t x) (hinv t x)
       (X x) (hfields x) (A t) (roughA t x) (nablaA t) (nabla2A t)
       (hA t) (h2 t) (du t) (normSecond t) (hdu t) (hHess t x)

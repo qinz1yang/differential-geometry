@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalLocP6KT2c
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalJointPrefixAlternativesExclusion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RerunEvent8LocP6KT2c
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedKernelSelection
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -1555,7 +1555,7 @@ theorem exists_cutoffRecords_of_kernels :
     hfootE htransE hlocH hcan₁ hdomF
   have hC2' : 0 ≤ C2 := zero_le_one.trans (hC.trans hC2)
   have hηε : ηf ≤ ε := (LongTime.p6FineEta_le ε).trans (half_le_self hε.le)
-  exact hrestP_of_slots_P6HP3 hcapWL hcenE hfootE htransE hlocH
+  exact false_of_joint_prefix_slots hcapWL hcenE hfootE htransE hlocH
     (hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8)
     (false_of_jointPrefix_finalRerun8_loc hkerF8 hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8)
     (hF' hC1 hC2 hCt T₀ Qt hgapJF) hcan₁ hdomF hηε hsmall hanti hT₀m hQm

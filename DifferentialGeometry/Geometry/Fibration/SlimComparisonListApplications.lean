@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 import DifferentialGeometry.Geometry.Fibration.SlimComparisonList
 
 set_option autoImplicit false
@@ -40,7 +40,7 @@ local instance instMetricCSA_ZERO
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem sgp01_active_count_ZERO
+theorem slim_and_zero_active_count_le
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :

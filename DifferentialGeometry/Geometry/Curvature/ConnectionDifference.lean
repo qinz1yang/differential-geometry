@@ -163,7 +163,7 @@ theorem connectionDifferenceQuadraticField_apply (G g : SmoothRiemannianMetric I
   classical
   obtain ⟨b, hb⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis G x
   have hi := metricInverseInBasis_identity_of_orthonormal G b hb
-  rw [connectionDifferenceQuadraticField, trace_orthonormal G _ x b hi w]
+  rw [connectionDifferenceQuadraticField, metricTraceFirstTwoField_eq_sum_orthonormalBasis G _ x b hi w]
   simp_rw [quadratic_product_eval]
   let Z := RicciFlow.DeTurck.connectionDifference g G x (w 2) (w 1)
   have hrepr (i) : b.repr Z i = G.inner x Z (b i) := by

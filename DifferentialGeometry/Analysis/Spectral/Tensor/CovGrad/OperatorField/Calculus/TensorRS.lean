@@ -366,7 +366,7 @@ theorem covGrad_operatorFieldComposition_eq (g : SmoothRiemannianMetric I M) (a 
       (show Tensor0SSpace b I x →L[ℝ] Tensor0SSpace c I x from Φ.toSection x)
       ((show Tensor0SSpace a I x →L[ℝ] Tensor0SSpace (b + 1) I x from
         (covGrad (I := I) (M := M) g a b W).toSection x) d) (v 0) (Matrix.vecTail v)]
-    rw [curry_covGrad_apply_eq (I := I) (M := M) g a b W x d (v 0)]
+    rw [tensor0SCurry_covGrad_apply (I := I) (M := M) g a b W x d (v 0)]
     simp only [Fin.cons_zero, Matrix.vecTail]
     rw [show (Fin.cons (v 0) (v ∘ Fin.succ) ∘ Fin.succ) = v ∘ Fin.succ from
       funext (fun j => by simp [Fin.cons_succ])]
@@ -425,7 +425,7 @@ private lemma exists_orthoFrame_repr_anyRank
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-lemma fiberNormSqComponent_comp_anyRank_eq
+lemma fiberNormSqComponent_comp
     (g : SmoothRiemannianMetric I M) (a b c : ℕ) (x : M)
     (Φx : TensorRSSpace b c I x) (Wx : TensorRSSpace a b I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -519,7 +519,7 @@ theorem riemannianFiberNormSq_compRS_le_mul
         ∑ P : Fin b → Fin n,
           fiberNormSqComponent (I := I) (M := M) g x a b Wx n e K P *
             fiberNormSqComponent (I := I) (M := M) g x b c Φx n e P J :=
-    fun K J => fiberNormSqComponent_comp_anyRank_eq (I := I) (M := M) g a b c x Φx Wx e bse hbse
+    fun K J => fiberNormSqComponent_comp (I := I) (M := M) g a b c x Φx Wx e bse hbse
                  horth K J
   rw [Finset.sum_congr rfl (fun K (_ : K ∈ Finset.univ) =>
     Finset.sum_congr rfl (fun J (_ : J ∈ Finset.univ) => by rw [hcomp_eq K J]))]

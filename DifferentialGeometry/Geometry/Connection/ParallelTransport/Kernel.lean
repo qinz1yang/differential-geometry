@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Bundle.ContinuousLinearMapSection.Basic
 import DifferentialGeometry.Geometry.Bundle.SmoothSubbundle.Range
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Alternating
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.Cone.Invariant
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Connection.Realization.TensorNabla
 import DifferentialGeometry.Geometry.Metric.TensorInner.Fiber.MetricData
 import DifferentialGeometry.Geometry.TensorField.Alternating.Bundle.Defs

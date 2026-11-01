@@ -113,7 +113,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution
     scalarTraceInFrame_hasDerivWithinAt
       (I := I) S Rm04 gInv frame roughLapRic h_inv h_ricci t x
   have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame :=
-    scalarRmRicciTraceInFrame_of_rm04_first_trace
+    scalarRmRicciTraceInFrame_of_metricRm04_first_trace
       (I := I) S Rm04 gInv frame hframe hcover hTrace hOutput hinv hRicSym
   have hInvSym : forall s y i j, gInv s y i j = gInv s y j i := by
     intro s y i j
@@ -165,7 +165,7 @@ theorem scalarEvolutionEquationOn_of_ricciEvolution_regular
     scalarTraceInFrame_hasDerivWithinAt
       (I := I) S Rm04 gInv frame roughLapRic h_inv h_ricci t x
   have hRmTrace : ScalarRmRicciTraceInFrame (I := I) S Rm04 gInv frame :=
-    scalarRmRicciTraceInFrame_of_rm04_first_trace_regular
+    scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
       (I := I) S Rm04 gInv frame hframe hcover hTrace hOutput hinv hRicSym
   have hInvSym : forall (τ : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime
     D) y i j,

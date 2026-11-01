@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 
 set_option autoImplicit false
 

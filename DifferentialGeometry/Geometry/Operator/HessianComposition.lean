@@ -13,7 +13,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {f : ℝ → ℝ} {u : M → ℝ}
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-theorem differential_scalar_comp (x : M)
+theorem mvfderiv_comp_eq_deriv_mul (x : M)
     (hf : DifferentiableAt ℝ f (u x)) (hu : MDifferentiableAt I 𝓘(ℝ) u x)
     (v : TangentSpace I x) :
     mvfderiv I (fun y => f (u y)) x v = deriv f (u x) * mvfderiv I u x v := by
@@ -49,7 +49,7 @@ theorem hessFun_comp (g : SmoothRiemannianMetric I M)
   simp only [add_apply, smul_apply, ContinuousLinearMap.smulRight_apply] at hc
   change _ = deriv f (u x) • (LeviCivita g).toFun (fun y : M => gradFun g u y) x v +
     mvfderiv I (fun y => deriv f (u y)) x v • gradFun g u x at hc
-  rw [differential_scalar_comp x ((hd.differentiable (by simp)) (u x))
+  rw [mvfderiv_comp_eq_deriv_mul x ((hd.differentiable (by simp)) (u x))
     (hu.mdifferentiable (by simp) x)] at hc
   rw [hessFun_eq_cov_grad g hcomp, hgrad, hc]
   simp only [map_add, add_apply, map_smul, smul_apply, smul_eq_mul]

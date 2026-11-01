@@ -16,7 +16,7 @@ abbrev circleBundle : CircleBundle Wc :=
     circleFacts
 
 theorem circleBundle_region :
-    circleBundle.region = {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
+    circleBundle.region = {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
       RadialBand.height p ≤ -(1 / 4 : ℝ)} :=
   ((cutChoice ballZeroDomainsL).region_circleBundle74_eq_M₃ circleFacts).trans
     M3_eq

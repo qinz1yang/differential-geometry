@@ -1370,7 +1370,7 @@ private theorem clExact (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ�
         ((iteratedCovGrad (I := I) g₀ 3 3 (i + 1) Y).toSection x) := by
     refine riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 3 3
       connectionDifferenceLowOrderPermutation Y (connectionDifferenceLowOrderOperator (I := I) (M := M) g₀ g₁) (fun y d => ?_) (i + 1) x
-    rw [conn_low_nf (I := I) (M := M) g₀ g₁, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
+    rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc (I := I) (M := M) g₀ g₁, operatorFieldComposition_toSection, ContinuousLinearMap.comp_apply]
     change Tensor0SSpace.toModel
         (slotPermCLM (I := I) connectionDifferenceLowOrderPermutation y
           ((show Tensor0SSpace 3 I y →L[ℝ] Tensor0SSpace 3 I y from Y.toSection y) d)) = _

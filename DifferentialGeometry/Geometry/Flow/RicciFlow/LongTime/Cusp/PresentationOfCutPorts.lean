@@ -25,9 +25,9 @@ theorem ports_incompressible_of_decomposition_presentation (L : LateCutFamily F 
         Function.Injective (FundamentalGroup.map
           ((L.truncation j (L.port j hj ⟨C, s'⟩).1).boundary.boundaryMap
             (L.port j hj ⟨C, s'⟩).2) y)) →
-      ∀ i, ((dp_CPG (L.decomposition j C)).presentation.pieceBoundaryTori i).incompressible := by
+      ∀ i, ((decompositionPresentation (L.decomposition j C)).presentation.pieceBoundaryTori i).incompressible := by
   intro hE hC i m x
-  let G := (dp_CPG (L.decomposition j C)).presentation
+  let G := (decompositionPresentation (L.decomposition j C)).presentation
   obtain ⟨j', ν, hν⟩ := side_data L j C ((Fintype.equivFin (G.OwnedSide i)).symm m).val
   obtain ⟨e, he⟩ := exists_seam_reparam L j hj C j' (slicePhi (slices j))
     (slicePhi_spec (slices j))

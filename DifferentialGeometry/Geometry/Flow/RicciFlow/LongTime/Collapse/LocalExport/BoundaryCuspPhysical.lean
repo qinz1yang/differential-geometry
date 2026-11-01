@@ -64,7 +64,7 @@ theorem cusp_physical_req
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ (∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ ∃ ρ : (W n).Carrier → ℝ, (∀ p, 0 < ρ p) ∧
           ∀ L H ϑ c₃ : ℝ, 0 < L → 0 < H → 0 < ϑ → 0 ≤ c₃ →
@@ -79,7 +79,7 @@ theorem cusp_physical_req
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -122,7 +122,7 @@ theorem cusp_physical_req
   have hr0 := cuspPhysicalScale_pos hβd hL hH hϑ hc₃
   have hsmall := hcert _ hr0 hcond
   refine ⟨fun i q hq => ?_, fun C p b hC hΛC hmeet =>
-    P.toBoundaryCollarPacket.reference_domain (by linarith) hρpos hΛ.le hlip hsmall hL hC
+    P.toBoundaryCollar.reference_domain (by linarith) hρpos hΛ.le hlip hsmall hL hC
       hΛC (cuspPhysicalScale_mul_L hβd hL hH hϑ hc₃) hmeet⟩
   have h := hsmall i q hq
   have hρ0 := hρpos ((P.cusp.collar i).toFun q)

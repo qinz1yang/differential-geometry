@@ -65,7 +65,7 @@ theorem IncomingBackwardNeckDeep.abs_scalar_ratio_sub_le {H : ObservedHistory.{u
     (hscale : neck.scale = (r ^ 2)⁻¹) (x : neckBuffer δ) (hx : x ∈ neckClosedTest δ) :
     |metricScalarAt (H.event i).terminal.metric (neck.chart x) * r ^ 2 - 1| ≤
       3 * ((240 * 3 * δ + δ * (2 * (1 - 0))⁻¹) / (1 - δ)) := by
-  obtain ⟨η, hηδ, hb⟩ := D.derivNorm_le_C12X
+  obtain ⟨η, hηδ, hb⟩ := D.derivNorm_le
   have hθ : -θ ≤ 0 := by linarith [D.one_le_depth]
   have hsmall : ∀ m : ℕ, m ≤ 2 → metricDerivNorm m (D.metric 0)
       ((DifferentialGeometry.RicciFlow.shrinkingCylinderMetric (E := ThreeSpace) 0).restrictOpen (neckBuffer δ))
@@ -273,7 +273,7 @@ theorem RetainedCoreHistory.far_full_of_splice {ε : ℝ} (hε : 0 < ε) (hε11 
     have h1 := abs_sub_abs_le_abs_sub x.2
       ((u : neckBuffer ((records d.j).delta d.b.1.1)) : NeckCylinder).2
     linarith only [h1, huc, hx, hδαinv, hε0]
-  obtain ⟨ηD, hηD, hDcl⟩ := D.derivNorm_le_C12X
+  obtain ⟨ηD, hηD, hDcl⟩ := D.derivNorm_le
   refine (hTF P.flow P.sol Sv.U Sv.Ψ Sv.Ψ_diffeo Sv.Ψ_injective (H.time d.j.succ)
     ((records d.j).nominalRadius ⟨d.b.1.1⟩) d.scale (d.scale * (t - H.time d.j.succ)) θ
     D.radius_pos hq0 u hτt (hqr.trans hηη₂) ?band ?pre ?post (by rw [htt, hRS]; exact hR)

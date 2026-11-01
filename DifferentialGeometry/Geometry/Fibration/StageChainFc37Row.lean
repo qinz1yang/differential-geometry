@@ -44,7 +44,7 @@ theorem edge_disk_bundle_partial_row
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
     type_of% (C.toGaf02ChainE.edgeBase_exact_row hΔ2) ∧
-    (∀ w ∈ C.toGaf02ChainE.edgeBase_EDP23,
+    (∀ w ∈ C.toGaf02ChainE.edgeMarkedBase,
       ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
         range φ = {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (C.toChain.E x) = w ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector

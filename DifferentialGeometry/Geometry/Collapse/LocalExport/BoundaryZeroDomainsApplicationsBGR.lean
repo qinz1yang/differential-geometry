@@ -35,15 +35,15 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {Bs : Bases C.toChain}
 
-theorem slim_baseDomain_facts_of_zeroDomains_BGR (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
+theorem slim_baseDomain_source_inter_and_relFrontier_subset_of_zeroDomains (WF : BoundaryWholeFiberSpecV2b C.toChain Bs)
     (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-        C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∧
       Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-        C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) := by
+        C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) := by
   obtain ⟨Z⟩ := C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ
   exact ⟨Z.slimSource_inter_preimage, Z.relFrontier_slimBaseDomain_subset⟩
 

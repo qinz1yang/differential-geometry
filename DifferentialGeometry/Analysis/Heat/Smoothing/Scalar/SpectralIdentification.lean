@@ -204,7 +204,7 @@ private lemma rawLapSection_eq_toRS0 (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) :
     rawTensorConnLap g 0 0 (fun y : M => S.toSection y) x =
       ((Tensor0SNabla.tensor0Iso I M x).symm (laplacian (LeviCivita g) g
-        (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)).toRS0 := by
+        (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) x)).toTensorRSSpace := by
   have hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ (TensorRSField.scalar0 (n := (∞ : WithTop ℕ∞)) S.toSection) :=
     TensorRSField.scalar0_smooth (n := (∞ : WithTop ℕ∞)) S.toSection
   have hraw := rawLap_scalar (I := I) (M := M) g hf x

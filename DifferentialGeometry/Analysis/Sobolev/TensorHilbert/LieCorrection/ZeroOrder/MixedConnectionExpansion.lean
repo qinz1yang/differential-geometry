@@ -53,13 +53,13 @@ theorem reindexedPureTrace_toSection (g₀ g₁ : SmoothRiemannianMetric I M) (p
   congr 1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma unitTensor_model (x : M) (m : Fin 0 → E) :
+lemma toModel_unitTensor_apply (x : M) (m : Fin 0 → E) :
     Tensor0SSpace.toModel (unitTensor (I := I) (M := M) x) m = 1 := by
   rw [unitTensor, Tensor0SSpace.toModel_ofModel]
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
+lemma tensor0SCurry_zero_apply (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
     tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 0 x D
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v₀) =
       (Tensor0SSpace.toModel D (fun _ : Fin 1 => v₀)) •
@@ -75,14 +75,14 @@ lemma curry_zero (x : M) (D : Tensor0SSpace 1 I x) (v₀ : E) :
     TensorMultilinear.tensor0S_curry_toModel_apply (I := I) (M := M) (n := 0)
       (T := D) (v0 := v₀) (vs := m)
   rw [h₁, Tensor0SSpace.toModel_smul, smul_apply,
-    unitTensor_model (I := I) (M := M) x m, smul_eq_mul, mul_one]
+    toModel_unitTensor_apply (I := I) (M := M) x m, smul_eq_mul, mul_one]
   congr 1
   funext k
   refine Fin.cases ?_ (fun j => j.elim0) k
   rfl
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma clm_unit_smul (x : M) (s : ℕ)
+lemma map_smul_unitTensor (x : M) (s : ℕ)
     (A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x) (c : ℝ) :
     A (c • unitTensor (I := I) (M := M) x) =
       c • A (unitTensor (I := I) (M := M) x) := A.map_smul c _
@@ -132,8 +132,8 @@ lemma slotExtendIter_rank_two_by_rank_three_apply (g₀ : SmoothRiemannianMetric
       fin_cases k <;> rfl]
     rw [DifferentialGeometry.Integral.Connection.slotExtendFib_apply_eval (I := I) (M := M) 0 3 x _ D₁
       (m 1) (fun j : Fin 3 => m (Fin.natAdd 2 j))]
-    rw [curry_zero (I := I) (M := M) x D₁ (m 1)]
-    rw [clm_unit_smul (I := I) (M := M) x 3 _ _]
+    rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
+    rw [map_smul_unitTensor (I := I) (M := M) x 3 _ _]
     rw [← hκ, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =

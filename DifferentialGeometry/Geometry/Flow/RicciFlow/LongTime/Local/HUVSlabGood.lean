@@ -77,7 +77,7 @@ theorem witness_of_hgood_slab {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
   let xm : (H.stage (H.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (H.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (H.stageMetric (H.activeStage τI) τI)
       (seedTrace.point (H.activeStage τI) (H.activeStage_mono hav)

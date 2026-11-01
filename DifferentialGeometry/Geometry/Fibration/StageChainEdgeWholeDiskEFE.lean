@@ -59,7 +59,7 @@ theorem Gaf02Chain.whole_disk
   obtain ⟨Q, hQc, hQY, hQa⟩ := trace_compact C hcw hSΞ hc hϑ hε0 hε hμ hτ hσc hb hj
   obtain ⟨hint, -⟩ := hQa a ha
   obtain ⟨φ₀, hφ₀, hφ₀r, hφ₀b⟩ := L.edge_levelDisk hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj ha
-  obtain ⟨-, -, hT, hg⟩ := (C.final_smooth_EDPE).2
+  obtain ⟨-, -, hT, hg⟩ := (C.contMDiff_height_scale_and_normalized_coordinates).2
   obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.derivative
   have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj
   obtain ⟨hcn, hco⟩ := C.edge_homotopy_conorm hcw hSΞ hc hϑ hε0 hε hγc hγc1 hβc1 hj

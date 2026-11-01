@@ -46,7 +46,7 @@ local instance instMetricCC14A_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs15_firstStagePlanes_CFSA (Kj : ℕ) :
+theorem exists_firstStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -63,7 +63,7 @@ theorem cfs15_firstStagePlanes_CFSA (Kj : ℕ) :
         Nonempty (Cfs15StageOutput (gafStageDim 0) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 0) (gafCloudEnlarged P.toLocalChartFamily P.zero 0)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_row_CFSA 0 Kj
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 0 Kj
   refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hΓθ => ?_⟩
   have hcw := (h Γ hΓ hΓθ).2.2
   refine ⟨hcw.choose, hcw.choose_spec.1, ?_⟩
@@ -76,7 +76,7 @@ theorem cfs15_firstStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-theorem cfs15_edgeStagePlanes_CFSA (Kj : ℕ) :
+theorem exists_edgeStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -93,7 +93,7 @@ theorem cfs15_edgeStagePlanes_CFSA (Kj : ℕ) :
         Nonempty (Cfs15StageOutput (gafStageDim 1) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 1) (gafCloudEnlarged P.toLocalChartFamily P.zero 1)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_row_CFSA 1 Kj
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 1 Kj
   refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hΓθ => ?_⟩
   have hcw := (h Γ hΓ hΓθ).2.2
   refine ⟨hcw.choose, hcw.choose_spec.1, ?_⟩
@@ -106,7 +106,7 @@ theorem cfs15_edgeStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-theorem cfs15_slimStagePlanes_CFSA (Kj : ℕ) :
+theorem exists_slimStageSmoothing_of_tendsto_zero_scale (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -123,7 +123,7 @@ theorem cfs15_slimStagePlanes_CFSA (Kj : ℕ) :
         Nonempty (Cfs15StageOutput (gafStageDim 2) Kj (Ξ Γ) cw
           (gafCloud P.toLocalChartFamily P.zero 2) (gafCloudEnlarged P.toLocalChartFamily P.zero 2)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
-  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := cfs15_row_CFSA 2 Kj
+  obtain ⟨θ₁, hθ₁, Ξ, hΞ, h⟩ := exists_smoothing_modulus 2 Kj
   refine ⟨θ₁, hθ₁, Ξ, hΞ, fun Γ hΓ hΓθ => ?_⟩
   have hcw := (h Γ hΓ hΓθ).2.2
   refine ⟨hcw.choose, hcw.choose_spec.1, ?_⟩
@@ -136,7 +136,7 @@ theorem cfs15_slimStagePlanes_CFSA (Kj : ℕ) :
     vs ζ Λz P hΛ hΔ hμ hτ he hLΛ (A.rsel x₀) hsel sg hsg hsgΞ A.plane
     (fun x hx => (A.dimension x hx).1) (A.cloudy (A.rsel x₀) hsel)
 
-theorem cfs14_firstStagePlanes_CFSA (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
+theorem exists_firstStageSmoothing_of_tolerance (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
     ∃ dstar : ℝ, 0 < dstar ∧ ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -152,7 +152,7 @@ theorem cfs14_firstStagePlanes_CFSA (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
         Nonempty (Cfs15StageOutput (gafStageDim 0) Kj εa cw
           (gafCloud P.toLocalChartFamily P.zero 0) (gafCloudEnlarged P.toLocalChartFamily P.zero 0)
           (fun x => sg * ρ (A.rsel x₀ x)) A.plane) := by
-  obtain ⟨dstar, hdstar, cw, hcw, h⟩ := cfs14_row_CFSA 0 Kj εa hεa hεa10
+  obtain ⟨dstar, hdstar, cw, hcw, h⟩ := exists_smoothing_on_cloud 0 Kj εa hεa hεa10
   refine ⟨dstar, hdstar, cw, hcw, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ Γ sg eg hΓ hΓd hsg hmo A x₀

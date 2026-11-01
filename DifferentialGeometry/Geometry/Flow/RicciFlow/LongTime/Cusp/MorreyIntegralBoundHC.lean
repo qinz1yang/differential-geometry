@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibili
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MeridianTop
 import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 import DifferentialGeometry.Topology.Quotient.ShortGeodesicPrimitiveBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
@@ -13,7 +13,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Parameters
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckIsometryGlobal
 import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -35,7 +35,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem AnalyticSurgeryProfile.integral_bound_of_confined_morrey_HC_GB
+theorem AnalyticSurgeryProfile.integral_bound_of_confined_morrey
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ' : ℝ → ℝ}
     (H : AnalyticSurgeryProfile F δ') {t : ℝ} (ht0 : 0 ≤ t)
     (Gfam : ℝ → SmoothRiemannianMetric ThreeModel (postStage F.observation t).Carrier)

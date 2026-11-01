@@ -218,7 +218,7 @@ theorem foldE₂_local_one {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.t
   exact σ.foldE₂_of_one hθ hw2.le hw1
 
 include hθ h₁ h₂ in
-theorem foldE₂_local_J1 {p q : ℕ} (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE₂_local_of_etaTwoC_eq_foldH {p q : ℕ} (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ σ.triangle)
     (he : σ.etaTwoC z = σ.foldH) (hs : σ.sinhN z < 1 / 10 ∨ 7 / 50 < σ.sinhN z) :
     σ.LocalForm (σ.foldE₂ hθ p q) z := by
   obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.regionTwoC_local hθ h₁ h₂ hq hz he.le
@@ -256,7 +256,7 @@ theorem foldE₂_local_J1 {p q : ℕ} (hq : 1 ≤ q) {z : ℂ} (hz : z ∈ σ.tr
         (σ.blendWeight_eq_zero hwbl.le) hwy.le
 
 include hθ h₁ h₂ in
-theorem foldE₂_local_J2 {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
+theorem foldE₂_local_of_etaOne_eq_foldH {p q : ℕ} (hp : 1 ≤ p) {z : ℂ} (hz : z ∈ σ.triangle)
     (h2 : σ.foldH < σ.etaTwoC z) (he : σ.etaOne z = σ.foldH)
     (hs : σ.sinhN z < 1 / 10 ∨ 7 / 50 < σ.sinhN z) : σ.LocalForm (σ.foldE₂ hθ p q) z := by
   obtain ⟨g, D, hD, hzD, hg, hEg, hdet⟩ := σ.coneRegion_local hθ h₁ h₂ hp hz he.le
@@ -376,16 +376,16 @@ theorem foldE₂_local {p q : ℕ} (hp : 1 ≤ p) (hq : 1 ≤ q) {z : ℂ} (hz :
   rcases lt_trichotomy (σ.etaTwoC z) σ.foldH with h2 | h2 | h2
   · exact σ.foldE₂_local_two hθ h₁ h₂ hq hz h2
   · rcases lt_or_ge (σ.sinhN z) (1 / 10) with hs | hs
-    · exact σ.foldE₂_local_J1 hθ h₁ h₂ hq hz h2 (Or.inl hs)
+    · exact σ.foldE₂_local_of_etaTwoC_eq_foldH hθ h₁ h₂ hq hz h2 (Or.inl hs)
     rcases lt_or_ge (7 / 50) (σ.sinhN z) with hs' | hs'
-    · exact σ.foldE₂_local_J1 hθ h₁ h₂ hq hz h2 (Or.inr hs')
+    · exact σ.foldE₂_local_of_etaTwoC_eq_foldH hθ h₁ h₂ hq hz h2 (Or.inr hs')
     · exact absurd (σ.inner_core_of_windowTwoC hθ h₁ h₂ hz h2 hs hs') hc
   · rcases lt_trichotomy (σ.etaOne z) σ.foldH with h1 | h1 | h1
     · exact σ.foldE₂_local_one hθ h₁ h₂ hp hz h2 h1
     · rcases lt_or_ge (σ.sinhN z) (1 / 10) with hs | hs
-      · exact σ.foldE₂_local_J2 hθ h₁ h₂ hp hz h2 h1 (Or.inl hs)
+      · exact σ.foldE₂_local_of_etaOne_eq_foldH hθ h₁ h₂ hp hz h2 h1 (Or.inl hs)
       rcases lt_or_ge (7 / 50) (σ.sinhN z) with hs' | hs'
-      · exact σ.foldE₂_local_J2 hθ h₁ h₂ hp hz h2 h1 (Or.inr hs')
+      · exact σ.foldE₂_local_of_etaOne_eq_foldH hθ h₁ h₂ hp hz h2 h1 (Or.inr hs')
       · exact absurd (σ.inner_core_of_windowOne h₁ h₂ hz h1 hs hs') hc
     · rcases lt_trichotomy |σ.sinhN z| (1 / 10) with hL | hL | hL
       · exact σ.foldE₂_local_lens hθ h₁ h₂ hp hz h2 h1 hL

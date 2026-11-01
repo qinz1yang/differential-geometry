@@ -38,7 +38,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem circleLabels_package_G6C (dec : BoundaryDecompositionV2b C.toChain) {rd : ℝ}
+theorem circleLabels_cover_fibre (dec : BoundaryDecompositionV2b C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (hrem : dec.slim.remainder ⊆ dec.bases.source 0)
@@ -53,7 +53,7 @@ theorem circleLabels_package_G6C (dec : BoundaryDecompositionV2b C.toChain) {rd 
     (C.card_circleLabelsAt_le_two dec.zero hrd hrd4 hrdc hprem hθ dec.slim hrem hsat hy).2.2,
     fun f hf => mem_circleLabelsAt.mpr hf⟩
 
-theorem circleLabels_independent_G6C (dec : BoundaryDecompositionV2b C.toChain) {rd : ℝ}
+theorem circleLabels_surjective_mvfderiv (dec : BoundaryDecompositionV2b C.toChain) {rd : ℝ}
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (hrem : dec.slim.remainder ⊆ dec.bases.source 0)

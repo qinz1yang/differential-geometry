@@ -20,7 +20,7 @@ theorem tracedRegion_mono_radius {H : ObservedHistory.{u}} {u : Icc (0 : ℝ) H.
     (hr0 : 0 < r0) : H.isTracedRegion u p (r0 / 40) τ K :=
   h.mono_radius (by positivity) (by linarith)
 
-theorem hG2c_v2_of_v1_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedRegion_radius_fortieth_of_eighth {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hG2c : ∃ ε C₁ K τ₁ τ₂ b T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < b ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -82,7 +82,7 @@ theorem hG2c_v2_of_v1_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨a, hat, X, haeq, hTF⟩ := hc s hs x0 r0 hr0 hrb hrec hsec hvol
   exact ⟨a, hat, X, haeq, fun u hau hut => tracedRegion_mono_radius (hTF u hau hut) hr0⟩
 
-theorem sub86_3_v2_of_v1_O22 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem tracedRegion_radius_fortieth_of_eighth_of_neckRadius {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (h86 : ∃ ε C₁ K τ₁ τ₂ T : ℝ, 0 < ε ∧ 1 ≤ C₁ ∧ 0 < K ∧ 0 < τ₁ ∧ 0 < τ₂ ∧ 0 < T ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →

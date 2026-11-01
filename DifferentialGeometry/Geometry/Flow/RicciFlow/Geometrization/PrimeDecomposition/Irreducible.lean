@@ -16,7 +16,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold
 
 universe u
 
-theorem diffeomorph_sphere_of_simplyConnected
+theorem nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected
     (A : ConnectedClosedOrientedManifold.{u} 3) [SimplyConnectedSpace A.Carrier] :
     Nonempty (A.Carrier ≃ₘ⟮𝓡 3, 𝓡 3⟯ standardThreeSphereLift.{u}.Carrier) := by
   obtain ⟨f⟩ := smooth_poincare_conjecture A.Carrier
@@ -32,7 +32,7 @@ private theorem diffeomorph_sphere_of_mem_of_diffeomorph
   have hR : SimplyConnectedSpace (finiteConnectedSum R).Carrier :=
     f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
   have := (simplyConnectedSpace_finiteConnectedSum_iff R).mp hR B hB
-  exact diffeomorph_sphere_of_simplyConnected B
+  exact nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected B
 
 theorem diffeomorph_sphere_or_of_subperm_of_isPrime {M : ConnectedClosedOrientedManifold.{u} 3}
     (hM : IsPrime M) {F : List (ConnectedClosedOrientedManifold.{u} 3)}
@@ -82,7 +82,7 @@ theorem diffeomorph_sphereTwoTimesCircle_or_exists_capComponent_of_isPrime
         exact f.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr inferInstance
       have : SimplyConnectedSpace M.Carrier :=
         D₀.toHomeomorph.toHomotopyEquiv.simplyConnectedSpace_iff.mpr hsc
-      obtain ⟨g⟩ := diffeomorph_sphere_of_simplyConnected M
+      obtain ⟨g⟩ := nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected M
       obtain ⟨f⟩ := hS K₀
       exact ⟨K₀, ⟨f.trans g.symm⟩, fun K _ => hS K⟩
     · obtain ⟨K₀, hK₀⟩ := not_forall.mp hS

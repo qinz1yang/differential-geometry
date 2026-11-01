@@ -25,7 +25,7 @@ private theorem inclusionTangentEquiv_apply (U : TopologicalSpace.Opens M) (x : 
   rfl
 
 omit [BoundarylessManifold I M] in
-theorem restrict_inner (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
+theorem inner_restrictOpen (g : SmoothRiemannianMetric I M) (U : TopologicalSpace.Opens M)
     (x : U) (v w : TangentSpace I x) :
     (g.restrictOpen U).inner x v w = g.inner (x : M)
       (mfderiv I I (Subtype.val : U → M) x v) (mfderiv I I (Subtype.val : U → M) x w) := by
@@ -44,7 +44,7 @@ theorem riemannOp_restrictOpen
   obtain ⟨q, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
   rw [inclusionTangentEquiv_apply]
   have h := metricRm04StandardAt_restrictOpen g U x u v w q
-  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, restrict_inner] at h
+  rw [metricRm04StandardAt_eq_inner_riemannOp, metricRm04StandardAt_eq_inner_riemannOp, inner_restrictOpen] at h
   exact (g.symm (x : M) _ _).trans (h.trans (g.symm (x : M) _ _))
 
 theorem ricciTensor_restrictOpen
@@ -77,7 +77,7 @@ theorem ricciSharp_restrictOpen
   ext z
   simp only [tangentFlatLinear_apply]
   obtain ⟨w, rfl⟩ := (inclusionTangentEquiv (I := I) U x).surjective z
-  rw [inclusionTangentEquiv_apply, ← restrict_inner, inner_ricciSharp, inner_ricciSharp]
+  rw [inclusionTangentEquiv_apply, ← inner_restrictOpen, inner_ricciSharp, inner_ricciSharp]
   exact ricciTensor_restrictOpen g U x v w
 
 end DifferentialGeometry.Geometry.Curvature

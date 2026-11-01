@@ -18,7 +18,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-lemma memLp_two_v_test
+lemma memLp_two_nirenbergTestFunction
     {u : E → ℝ} (hu_l2 : MemLp u 2 (volume : Measure E))
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
     (k : Fin d) (h : ℝ) :
@@ -110,7 +110,7 @@ theorem c_term_bound_nonsmooth_quantitative
   have h_v_test_aesm : AEStronglyMeasurable v_test (volume : Measure E) :=
     aestronglyMeasurable_v_test (d := d) hu_l2 hη k h
   have h_v_test_l2 : MemLp v_test 2 (volume : Measure E) :=
-    memLp_two_v_test (d := d) hu_l2 hη hη_support k h
+    memLp_two_nirenbergTestFunction (d := d) hu_l2 hη hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport (fun hy => hx (h_v_test_in_Ω hy))
   have h_v_test_zero_outside_Ω' : ∀ x ∉ Ω', v_test x = 0 := fun x hx =>

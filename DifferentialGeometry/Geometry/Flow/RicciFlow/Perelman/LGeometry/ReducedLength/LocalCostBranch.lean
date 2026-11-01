@@ -6,7 +6,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Cost.Cont
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.CutLocus.Minimizer.Domain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.ConjugatePoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Geodesic.Uniqueness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.EndpointVariation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Ray.TerminalVariation
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Analysis.Calculus.UpperSupport.Barrier
 import DifferentialGeometry.Geometry.Comparison.Variation.CutLocus

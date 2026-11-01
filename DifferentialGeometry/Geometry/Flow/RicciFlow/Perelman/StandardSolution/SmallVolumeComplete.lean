@@ -42,7 +42,7 @@ private theorem original_inj_min_nonconj
     (hZ : Z ∈ lInjDomain S T x tau) :
     (Z, tau) ∈ lMinDomain S T x ∧ ¬ IsLConjugate S T x Z tau := by
   obtain ⟨sigma, hlt, hmin⟩ := hZ
-  obtain ⟨K, hK⟩ := rm_bound_of_original_min S T x hRm hmin
+  obtain ⟨K, hK⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hmin
   exact ⟨lMinDomain_down_of_rm S hS K T x Z hmin htau hlt.le hK,
     lMinVec_nconj_lt_of_rm S hS K T x hmin hlt hK⟩
 
@@ -190,7 +190,7 @@ theorem redVolume_zero_lim_of_rm
     have hZev := lInj_eventually_of_rm S hS T hg x hRm Z hT
     obtain ⟨rho, hZrho⟩ := hZev.exists
     obtain ⟨sigma, _hrhosigma, hminSigma⟩ := hZrho
-    obtain ⟨K, hK⟩ := rm_bound_of_original_min S T x hRm hminSigma
+    obtain ⟨K, hK⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hminSigma
     have hraw := (lRedJac_tau_lim_of_rm S hS K T x Z hminSigma hK).mul_const
       (lSourceDensity S T x)
     have hof := ENNReal.continuous_ofReal.continuousAt.tendsto.comp hraw

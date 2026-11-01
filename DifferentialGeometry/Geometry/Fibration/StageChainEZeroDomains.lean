@@ -94,7 +94,7 @@ theorem Gaf02ChainE.zeroDomain_isCompact_and_defined
   exact ⟨h1, h2, h3, h4, h5, h6, zsp_defining P.toLocalChartFamily P.zero k Ĉ.E hf hF hδ₀
     (hZE k) hHd hder hεr he⟩
 
-theorem Gaf02ChainE.zsp02_ZB_ZSP35
+theorem Gaf02ChainE.zeroDomain_radius_bounds
     {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz} (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     (k : P.zero.finite_centres.toFinset) :
@@ -245,7 +245,7 @@ theorem Gaf02ChainE.zeroDomain_row
         ball (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).center
           (42 / 100 * (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius)) := by
   refine ⟨fun k => ?_, fun k k' hkk => Ĉ.disjoint hεr hkk,
-    fun he k => Ĉ.zsp02_ZB_ZSP35 hεr he k⟩
+    fun he k => Ĉ.zeroDomain_radius_bounds hεr he k⟩
   obtain ⟨h1, h2, h3, h4, h5, -, h7⟩ := Ĉ.zeroDomain_isCompact_and_defined hεr k
   exact ⟨h1, h2, h3, h4, h5, h7, Ĉ.zeroDomain_types hεr k⟩
 

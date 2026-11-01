@@ -21,7 +21,7 @@ noncomputable def presentationComponentEquiv : ConnectedComponents E.capped.Carr
     rw [Continuous.connectedComponentsMap_mk, Continuous.connectedComponentsMap_mk,
       E.presentation.apply_symm_apply]
 
-theorem presentationComponentEquiv_actual (x : E.capped.Carrier) :
+theorem presentationComponentEquiv_mk (x : E.capped.Carrier) :
     presentationComponentEquiv E (ConnectedComponents.mk x) =
       ConnectedComponents.mk (E.presentation x) := rfl
 

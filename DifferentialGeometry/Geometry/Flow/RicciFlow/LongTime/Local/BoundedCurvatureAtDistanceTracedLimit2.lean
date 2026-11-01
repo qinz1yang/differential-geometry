@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTermin
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalCurvatureEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NormalizedTerminalBallVolumeRegion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -205,7 +205,7 @@ theorem RetainedCoreHistory.exists_pointed_convergence_at_scalar_escape_of_trace
     exact (A i).eventually_moving_ball_subset_of_terminal_ball (U i) (x i).val hρ
       (endpoint_ball_subset_of_scaled_limit_ball_P6L (A i) (hQpos i) (x i) (U i) hrad (hU i))
   obtain ⟨rho, ind, hrho, hind, hinner, z, hfinite, hdist, hscalarEscape⟩ :=
-    exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
+    exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
       (fun i => (H i).stage (Fin.last (H i).eventCount))
       (fun i => (H i).time (Fin.last (H i).eventCount)) time G L x
       (fun i => (A i).flow.scalar (time i) (x i).val) hQpos Cgrad q hqQ U hgradient hUt

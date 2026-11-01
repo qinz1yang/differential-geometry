@@ -40,7 +40,7 @@ private theorem finiteJetI_eventuallyEq {s : ℕ} (U : Opens M) (A : (x : M) →
           (Tensor0SSpace.toModel (A (z : M)))) =ᶠ[𝓝 (extChartAt I (x : M) x)]
       tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := M) s (x : M) A := by
   filter_upwards [finiteJetI_target_mem_nhds U x hx] with y hy
-  exact finiteJetR_model_eq U A x hy
+  exact tensor0SModelInChart_openSubtype_eq U A x hy
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [IsManifold I ∞ M] in
 private theorem finiteJetI_fderivWithin {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]

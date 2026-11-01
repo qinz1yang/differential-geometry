@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingComparison
 import DifferentialGeometry.Geometry.Fibration.RawAlignmentZeroApplications
 import DifferentialGeometry.Geometry.Fibration.ZeroConstantComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
@@ -564,7 +564,7 @@ theorem high
       ((hsmooth x hx).mdifferentiableAt (by simp)) hlip A hA hTR htest w
     set ε' := γ + γc + θ ^ 2 / 200000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 (θ := θ / 10) (by positivity) (by linarith only [hθ, hθ1])
+    have hbud := riesz_sqrt_two_budget (θ := θ / 10) (by positivity) (by linarith only [hθ, hθ1])
       (ε := ε') hε0 (by rw [hε']; nlinarith only [hγ, hγcθ, hβ2])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
       have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]

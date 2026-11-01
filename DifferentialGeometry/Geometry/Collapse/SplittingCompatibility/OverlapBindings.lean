@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.OverlapComparisonChain
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.CoisometryAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.CommonEndpointTests
+import DifferentialGeometry.Geometry.Metric.Approximation.CommonLongChordEstimates
 
 set_option autoImplicit false
 

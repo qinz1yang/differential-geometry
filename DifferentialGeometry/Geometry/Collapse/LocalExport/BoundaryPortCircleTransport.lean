@@ -178,7 +178,7 @@ theorem circleScale_of_cgp
       letI := S.family.instMetricN
       letI := S.family.instChartedN
       letI := S.family.instMetricC
-      ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
+      ∀ u v, blockMarkerCLM (scaleBlockTag S.family.toLocalPacketsOnB S.family.zero)
         (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ
           cτ) u v) = 0) :
     ∀ u v : ℝ², ((fderiv ℝ (S.circleModelOf a Ac cc A1 c1 Bτ cτ) u v) S.scaleTag).snd =
@@ -231,10 +231,10 @@ theorem circle_row_cgp {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν :
             (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1 Bτ cτ)
             (circleCoord S.family.toLocalPacketsOnB a.1
               ((Set.Finite.mem_toFinset _).mp a.2)) a.1 ∧
-          ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero)
+          ∀ u v, blockMarkerCLM (scaleBlockTag S.family.toLocalPacketsOnB S.family.zero)
             (fderiv ℝ (tcpPrunedModel S.family.toLocalPacketsOnB S.family.zero a.1 Ac cc A1 c1
               Bτ cτ) u v) = 0 := by
-  refine (tcp05_row_table_PLN_BAUGP heg heg1 hν hν1).elim fun σ hσ => ?_
+  refine (exists_blockModelGraph_approximation_parameters heg heg1 hν hν1).elim fun σ hσ => ?_
   refine ⟨σ, hσ.1, hσ.2.1, ?_⟩
   refine hσ.2.2.elim fun η₂ hη₂ => ?_
   refine hη₂.elim fun γ₀ hγ₀ => ?_

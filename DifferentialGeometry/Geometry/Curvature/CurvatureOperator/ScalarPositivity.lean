@@ -41,7 +41,7 @@ private theorem curvatureOperatorEndomorphismAt_pair_apply_orthonormal
   simp only [hvec] at hlast
   linarith
 
-theorem metricScalarAt_eq_sum_rm04_orthonormal
+theorem metricScalarAt_eq_sum_metricRm04_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) (x : M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
@@ -57,7 +57,7 @@ theorem metricScalarAt_eq_sum_rm04_orthonormal
     Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   apply Finset.sum_congr rfl
   intro i _
-  exact ricci_diag_eq_sum_rm04_diag_of_orthonormal (I := I) g basis
+  exact ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal (I := I) g basis
     (metricRicci (I := I) g) (metricRm13 (I := I) g) (metricRm04 (I := I) g)
     (metricCurvatureSections (I := I) g).ricciRealizes
     (rm04LowersRm13At_of_realizes (I := I) g (metricCov (I := I) g)
@@ -170,7 +170,7 @@ theorem trace_curvatureOperatorEndomorphismAt_eq_half_metricScalarAt
   rw [ContinuousAlternatingMap.trace_eq_half_sum_pair basis]
   simp_rw [ContinuousLinearMap.coe_coe,
     curvatureOperatorEndomorphismAt_pair_apply_orthonormal g x basis horth]
-  rw [metricScalarAt_eq_sum_rm04_orthonormal g x basis horth]
+  rw [metricScalarAt_eq_sum_metricRm04_orthonormal g x basis horth]
   rw [Finset.sum_comm]
   simp only [div_eq_mul_inv, one_mul]
   rw [mul_comm]

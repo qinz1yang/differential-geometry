@@ -295,7 +295,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
     (hf j).contMDiffAt (Metric.isOpen_ball.mem_nhds hy)
   have hD (y : M) (hy : y ∈ ball x 305) :
       q • mvfderiv (I := I) χ y = mvfderiv (I := I) F y := by
-    rw [reference_scaled_derivative ((hFAt y hy).mdifferentiableAt (by simp)),
+    rw [mvfderiv_const_smul ((hFAt y hy).mdifferentiableAt (by simp)),
       smul_smul, mul_inv_cancel₀ hqpos.ne', one_smul]
   have hGram (y : M) (hy : y ∈ ball x 305) :
       ‖(mvfderiv (I := I) F y).comp (mvfderiv (I := I) F y).adjoint -
@@ -335,7 +335,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
       apply rankTwo_norm_le (by positivity)
       intro j
       simpa only [F, edgeReferenceCoordinates, PiLp.sub_apply] using (hvalue j y hRy).le
-    rw [reference_plane_scale]
+    rw [planeReferenceIsometry_planeComparisonMap_scale]
     change ‖q⁻¹ • F y - q⁻¹ • planeReferenceIsometry
       (planeComparisonMap Q p x Δ 1 y)‖ < _
     rw [← smul_sub, norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hqpos)]
@@ -433,7 +433,7 @@ theorem exists_edge_reference_chart_parameters_uniform {β γ ι : ℝ}
         (dist y z)⁻¹ •
           (planeReferenceIsometry (planeComparisonMap Q p x Δ 1 z) -
             planeReferenceIsometry (planeComparisonMap Q p x Δ 1 y)) := by
-      rw [reference_plane_scale Q p x z Δ q, reference_plane_scale Q p x y Δ q,
+      rw [planeReferenceIsometry_planeComparisonMap_scale Q p x z Δ q, planeReferenceIsometry_planeComparisonMap_scale Q p x y Δ q,
         ← smul_sub, smul_smul]
       congr 1
       field_simp

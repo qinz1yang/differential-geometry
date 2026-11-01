@@ -526,7 +526,7 @@ private theorem sum_fin_four_fun {A : Type*} [Fintype A]
   rw [Tensor0SBundle.sum_fin_succ_fun 3]
   apply Finset.sum_congr rfl
   intro a _
-  rw [sum_fin_three_fun]
+  rw [sum_fin_three_eq_nested_sum]
   apply Finset.sum_congr rfl
   intro b _
   apply Finset.sum_congr rfl
@@ -567,7 +567,7 @@ theorem hamiltonQuadraticAt_eq_hamiltonBlockQuadratic
   rw [hamiltonBlockQuadratic_eq_hamiltonQuadraticForm]
   unfold hamiltonQuadraticForm
   simp only [component0S_apply]
-  rw [sum_fin_three_fun, sum_fin_two_fun]
+  rw [sum_fin_three_eq_nested_sum, sum_fin_two_fun]
   have hPprod (a b c : A) :
       (U.toTensor0S.product W) (fun i => basis (![a, b, c] i)) =
         U ![basis a, basis b] * W ![basis c] := by

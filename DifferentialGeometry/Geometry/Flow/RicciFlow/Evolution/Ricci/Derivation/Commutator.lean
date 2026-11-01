@@ -536,7 +536,7 @@ theorem ricciSecCommLocalId
         (fun a b : Idx => gInv (t : Real) x a b)
         (hframe.toBasisAt hx) := by
     exact
-      DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+      DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
         (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx)
         (fun a b : Idx => gInv (t : Real) x a b) hinvAt
         (S.ricci (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))

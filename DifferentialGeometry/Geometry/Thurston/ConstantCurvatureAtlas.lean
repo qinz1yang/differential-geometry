@@ -178,10 +178,10 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hγ2' : ContMDiff 𝓘(ℝ, ℝ) I' (2 : ℕ∞) γ' :=
     hγ'.of_le (by norm_num)
   obtain ⟨frame, hframe0, hframeDiff, hframePar, hframeON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
       (by norm_num : (0 : ℝ) < 1) basis hseed
   obtain ⟨frame', hframe0', hframeDiff', hframePar', hframeON'⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I') g' γ' (N := 2) (by norm_num) hγ2'
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I') g' γ' (N := 2) (by norm_num) hγ2'
       (by norm_num : (0 : ℝ) < 1) (fun a => i (basis a)) hseed'
   have hVdiff : ∀ t ∈ Icc (0 : ℝ) 1,
       DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
@@ -200,7 +200,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hVpar : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I) g γ V t = 0 := by
     intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t
       (hγ.contMDiffAt.of_le (by norm_num))
     simpa only [γ] using
@@ -209,7 +209,7 @@ theorem expDiff_sq_xfer_smul (κ : ℝ)
   have hVpar' : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I') g' γ' V' t = 0 := by
     intro t _
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I') g' γ' t
       (hγ'.contMDiffAt.of_le (by norm_num))
     simpa only [γ'] using
@@ -1000,7 +1000,7 @@ private theorem lineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ)
     (fun q => Real.exp_pos (-κ * lineDepth q)) p a b c 0 (lineUnit p.1)
   have ha : h.inner p.2 0 a = 0 := by rw [map_zero]; rfl
   have hb : h.inner p.2 0 b = 0 := by rw [map_zero]; rfl
-  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := sectional_zero_four hRf a b c
+  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := IsAlgCurvForm.apply_eq_zero_of_last_eq_zero hRf a b c
   erw [hz, ha, hb] at hh
   erw [hh]
   ring
@@ -1093,7 +1093,7 @@ private theorem lineExp_sectional
     κ ^ 2 * ((lineWarped h κ).inner p v v * (lineWarped h κ).inner p w w -
       (lineWarped h κ).inner p v w ^ 2)
   rw [lineWarped_pair, lineWarped_pair, lineWarped_pair]
-  exact exponential_sectional_scalar κ (Real.exp (-2 * κ * p.1 0))
+  exact exponentialWarpedEnd_sectionalCurvatureNumerator_identity κ (Real.exp (-2 * κ * p.1 0))
     (v.1 0) (w.1 0) (h.inner p.2 v.2 v.2) (h.inner p.2 w.2 w.2)
     (h.inner p.2 v.2 w.2) (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2)
 

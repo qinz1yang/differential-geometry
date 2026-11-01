@@ -368,7 +368,7 @@ theorem conjugating_flow_pullback_metric_hasDerivWithinAt
     have h := hDT_deriv t ht_Ico ((Φ_fam t : M → M) x)
       (mfderiv I I (Φ_fam t : M → M) x v) (mfderiv I I (Φ_fam t : M → M) x w)
     rwa [deTurckRicciRHS_apply] at h
-  have h_push := flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux (I := I) (g_DT t)
+  have h_push := hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity (I := I) (g_DT t)
     (fun s => deTurckVF (I := I) (g_DT s) g_bg) T Φ_fam hΦode hjoint t ht x v w
   obtain ⟨Q', hQ'⟩ := evalForm_joint (I := I) g_DT T Φ_fam hjoint hgram_DT
     t ht x v w

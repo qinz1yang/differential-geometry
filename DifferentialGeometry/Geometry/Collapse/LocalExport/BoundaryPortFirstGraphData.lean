@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortRawAlignment
 import DifferentialGeometry.Geometry.Fibration.FirstGraphData
@@ -40,7 +40,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-def tcpListedPred_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def isListedBlockTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
         Prop
@@ -56,7 +56,7 @@ def listedBlockTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc �
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : Finset
         (BlockTag L Z) :=
-  Finset.univ.filter (tcpListedPred_BAUGP L Z i)
+  Finset.univ.filter (isListedBlockTag L Z i)
 
 open Classical in
 def listedEdgeTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
@@ -64,16 +64,16 @@ def listedEdgeTags (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ
     (i : X) : Finset L.edgeB.finite_centres.toFinset :=
   Finset.univ.filter fun j => (tsupport (L.edgeB.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty
 
-theorem mem_tcpListedTags_KA7_BAUGP
+theorem mem_listedBlockTags
     {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂}
     {Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂} {i : X} {t : BlockTag L
         Z} :
-    t ∈ listedBlockTags L Z i ↔ tcpListedPred_BAUGP L Z i t := by
+    t ∈ listedBlockTags L Z i ↔ isListedBlockTag L Z i t := by
   classical
   simp [listedBlockTags]
 
-theorem mem_tcpListedEdges_KA7_BAUGP
+theorem mem_listedEdgeTags
     {L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂} {i : X}
     {j : L.edgeB.finite_centres.toFinset} :
@@ -83,7 +83,7 @@ theorem mem_tcpListedEdges_KA7_BAUGP
   simp [listedEdgeTags]
 
 open Classical in
-theorem tcpListed_card_KA7_BAUGP
+theorem card_listedBlockTags_add_card_listedEdgeTags_le
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -131,7 +131,7 @@ theorem tcpListed_card_KA7_BAUGP
         Ss.image (fun j => (.inr (.inl j) : BlockTag L Z))) ∪
         Sz.image (fun k => (.inr (.inr (.inr (.inl k))) : BlockTag L Z)) := by
     intro t ht
-    rw [mem_tcpListedTags_KA7_BAUGP] at ht
+    rw [mem_listedBlockTags] at ht
     simp only [Finset.mem_union, Finset.mem_image]
     rcases t with j | j | j | k | q
     · rcases ht with h | h
@@ -202,7 +202,7 @@ local instance instMetricC_TCP05D_KA7_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-def tcpAcOf_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def circleBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -211,14 +211,14 @@ def tcpAcOf_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
   | .inl j => Acf j.1
   | .inr _ => 0
 
-def tcpCcOf_BAUGP
+def circleBlockOffset
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (i : X) : BlockTag P P.zero → ℝ²
-  | .inl j => (ρ j.1 / ρ i) • circleRaw_KA3_BAUGP P j.1 i
+  | .inl j => (ρ j.1 / ρ i) • circleRawCoord P j.1 i
   | .inr _ => 0
 
-def tcpA1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def scalarBlockLinear (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
@@ -230,15 +230,15 @@ def tcpA1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ 
   | .inr (.inr (.inr (.inl k))) => (EuclideanSpace.proj (0 : Fin 1)).comp (Azf k.1)
   | .inr (.inr (.inr (.inr _))) => 0
 
-def tcpC1Of_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
+def scalarBlockOffset (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ
     δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
     [∀ a, MetricSpace (C a)] {o : ∀ a, C a}
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
     (i : X) : BlockTag L Z → ℝ
   | .inl _ => 0
-  | .inr (.inl j) => ρ j.1 / ρ i * slimRaw_KA3_BAUGP L j.1 i
-  | .inr (.inr (.inl j)) => edgeRaw_KA3_BAUGP L j.1 i
+  | .inr (.inl j) => ρ j.1 / ρ i * slimRawCoord L j.1 i
+  | .inr (.inr (.inl j)) => edgeRawCoord L j.1 i
   | .inr (.inr (.inr (.inl k))) =>
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i *
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
@@ -255,7 +255,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem tcp05_height_data_KA7_BAUGP
+theorem exists_edgeHeight_approximation
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 ≤ θ)
@@ -314,7 +314,7 @@ theorem tcp05_height_data_KA7_BAUGP
   · rcases hH.2 hex with hlow | ⟨B, hB, hhigh⟩
     · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
       · intro y hy k hk
-        have hkl := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hk
+        have hkl := (mem_listedEdgeTags (i := i)).mp hk
         have hkc := (Set.Finite.mem_toFinset _).mp k.2
         rw [(hlow y hy).2 k.1 hkc (hball k.1 hkc hkl hy), zero_div, hg0, mul_one]
       · intro y hy
@@ -331,7 +331,7 @@ theorem tcp05_height_data_KA7_BAUGP
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one B hB),
         ?_, fun y _ => Or.inl rfl, fun x hx => ?_⟩
       · intro y hy k hk
-        have hkl := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hk
+        have hkl := (mem_listedEdgeTags (i := i)).mp hk
         have hkc := (Set.Finite.mem_toFinset _).mp k.2
         exact P.edgeB.cutoff_eq_formula hkc (hball k.1 hkc hkl hy)
       · obtain ⟨-, -, hsm, hval, hder⟩ := hhigh x hx
@@ -357,7 +357,7 @@ theorem tcp05_height_data_KA7_BAUGP
           exact h
   · refine ⟨fun _ => 0, 0, 0, by rw [norm_zero]; exact zero_le_one, ?_, ?_, hconst⟩
     · intro y _ k hk
-      have hkl := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hk
+      have hkl := (mem_listedEdgeTags (i := i)).mp hk
       exact (hex ⟨k.1, (Set.Finite.mem_toFinset _).mp k.2, hkl⟩).elim
     · intro y hy
       right

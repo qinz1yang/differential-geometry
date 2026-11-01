@@ -362,7 +362,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
         e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
       calc
         2 * Cmix * y * z * q = 2 * z * (Cmix * y * q) := by ring
-        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_eps he
+        _ ≤ e * z ^ 2 + e⁻¹ * (Cmix * y * q) ^ 2 := two_mul_le_eta_mul_sq_add_inv_mul_sq he
         _ = e * z ^ 2 + Gmix * y ^ 2 * q ^ 2 := by
           dsimp only [Gmix]
           ring
@@ -408,7 +408,7 @@ theorem ricciDeTurck_remainder_pairing_h5_bound_of_low_order_action_pairing_boun
     calc
       _ ≤ Gk * y * q * z := hk'
       _ = 2 * z * ((Gk * y * q) / 2) := by ring
-      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_eps he
+      _ ≤ e * z ^ 2 + e⁻¹ * ((Gk * y * q) / 2) ^ 2 := two_mul_le_eta_mul_sq_add_inv_mul_sq he
       _ ≤ e * z ^ 2 + Gcorner * y ^ 2 * q ^ 2 := by
         refine add_le_add le_rfl ?_
         calc

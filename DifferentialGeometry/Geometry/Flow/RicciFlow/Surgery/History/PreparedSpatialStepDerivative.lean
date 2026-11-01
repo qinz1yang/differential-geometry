@@ -31,7 +31,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem event_samePresentation_of_prefix
     {H J : ObservedHistory.{u}} (hp : H.IsPrefixOf J)
@@ -164,7 +164,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
         ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.base.metric u)
         ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hAff
       rw [hiOld] at hAff
-      have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.heq_retainedCoreEvent_incoming_metric
+      have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.incoming_metric_heq_of_retainedCoreEvent_heq
         (W.oldNativeRawPrefix.stage_eq i.castSucc)
         (W.oldNativeRawPrefix.stage_eq i.succ)
         (W.oldNativeRawPrefix.time_eq i.castSucc)
@@ -178,7 +178,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
       exact hFull.trans (hPrefix.trans (hAff.trans hRaw.symm))
     have hGerm : f =ᶠ[𝓝 s] (fun u => gK (u - L.shift)) := by
       filter_upwards [Ioo_mem_nhds hs.1 hs.2] with u hu
-      exact overlap_scalar_eq hStage (hMetric u hu) hPoint
+      exact metricScalarAt_eq_of_heq hStage (hMetric u hu) hPoint
     have hTimeK : s - L.shift ∈ Ioo (W.oldNative.time iK.castSucc)
         (W.oldNative.time iK.succ) := by
       rw [hTime, hEnd] at hs
@@ -250,7 +250,7 @@ theorem PreparedSpatialStepRetention.derivative_bound_on_old_native_tail
       simp only [hclock] at hNative
       exact hFull.trans hNative.symm
     have hGerm : f =ᶠ[𝓝 s] (fun u => gK (u - L.shift)) := by
-      exact Filter.Eventually.of_forall fun u => overlap_scalar_eq hStage (hMetric u) hPoint
+      exact Filter.Eventually.of_forall fun u => metricScalarAt_eq_of_heq hStage (hMetric u) hPoint
     have hTimeK : s - L.shift ∈ Ioo (W.oldNative.time kK)
         (W.oldNative.toHistory.stageEndTime kK) := by
       rw [hTime, hEnd] at hs

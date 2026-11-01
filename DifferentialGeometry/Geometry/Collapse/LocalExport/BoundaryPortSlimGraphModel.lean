@@ -164,7 +164,7 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 open Classical in
-theorem card_slim_listed_le_SGP3_BAUGP (i : L.slim.finite_centres.toFinset) :
+theorem card_filter_slimList_le (i : L.slim.finite_centres.toFinset) :
     ((Finset.univ.filter fun j : L.slim.finite_centres.toFinset =>
       j = i ∨ j.1 ∈ slimList L.slim i.1).card : ℝ) ≤
       ((slimList L.slim i.1).ncard : ℝ) + 1 := by
@@ -221,7 +221,7 @@ theorem sum_chart_tag_le (i : L.slim.finite_centres.toFinset) (f : BlockTag L Z 
           rw [Finset.sum_ite, Finset.sum_const_zero, add_zero, Finset.sum_const, nsmul_eq_mul]
       _ ≤ (Nc + 1) * c := by
           exact mul_le_mul_of_nonneg_right
-            ((card_slim_listed_le_SGP3_BAUGP L i).trans (add_le_add hN le_rfl)) hc
+            ((card_filter_slimList_le L i).trans (add_le_add hN le_rfl)) hc
   calc
     _ ≤ 0 + ((Nc + 1) * c + (0 + (c + 0))) :=
       add_le_add h1 (add_le_add h2 (add_le_add h3 (add_le_add hzero h5)))
@@ -373,7 +373,7 @@ theorem full_graph_iterated_fderiv_le (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       exact le_of_eq (sgp_sq_ite_zero_BAUGP _ sgpBlockBound)
   exact hmain.trans ((Real.sqrt_le_sqrt hsum).trans (sqrt_count_le_sgpGraphBound hN0 hN))
 
-theorem sgp04_full_model_bounds_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem fullGraph_derivative_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hs0 : ∀ k (hk : k ∈ Z.centres), zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k hk →
@@ -393,7 +393,7 @@ theorem sgp04_full_model_bounds_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   rw [← norm_iteratedFDeriv_two_eq]
   exact h2
 
-theorem sgp04_model_bounds_BAUGP (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem modelGraph_derivative_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (i : L.slim.finite_centres.toFinset) (sgn c : X → ℝ) (hsgn : ∀ j, |sgn j| ≤ 1) (a : ℝ) :
     ‖fderiv ℝ (modelGraph L Z i sgn c) a‖ ≤ sgpGraphBound ∧
       ‖fderiv ℝ (fderiv ℝ (modelGraph L Z i sgn c)) a‖ ≤ sgpGraphBound ∧

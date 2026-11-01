@@ -30,7 +30,7 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem gaf07_circle_trivial_circle_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_chart_local_trivialization (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : P.toLocalChartFamily.circle.finite_centres.toFinset) :
     ∃ hmaps : ∀ p ∈ {p | p ∈ gaf07CircleY P.toLocalChartPackets i ∧
@@ -117,8 +117,8 @@ theorem circle_trivial_circle {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10)
     (i : PZ.toLocalChartFamily.circle.finite_centres.toFinset) :
-    type_of% (Gaf02ChainEJA.gaf07_circle_trivial_circle_EFE C hβ hd i) :=
-  by exact C.gaf07_circle_trivial_circle_EFE hβ hd i
+    type_of% (Gaf02ChainEJA.circle_chart_local_trivialization C hβ hd i) :=
+  by exact C.circle_chart_local_trivialization hβ hd i
 
 end Gaf02ChainEJA
 

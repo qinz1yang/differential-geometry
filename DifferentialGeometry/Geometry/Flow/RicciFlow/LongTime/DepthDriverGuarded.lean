@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriverLocal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalGuarded2P6HK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabGuardedTimeControlWithCutoffRecords
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -283,7 +283,7 @@ theorem exists_subseq_forall_depthExtendable_of_guarded
     hclock hRr le_rfl
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀
     recordsK (Filter.Eventually.of_forall hcanK) (hacc_ev ε₁ hε₁) hordE hradE hsep hT₀
-  have hb := ObservedHistory.hbcadC_final_of_guarded2_P6HK (Cg := 4)
+  have hb := ObservedHistory.scalar_le_mul_of_traced_pair_on_terminal_slab (Cg := 4)
     (pF := fun n => pF.rescale (c n) (hc n)) (p := q) (Q := Q) hεle hκU hphi (by norm_num)
     hfin hG (fun n i => (records (ind n) i).rescale (c n) (hc n)) hHI hcanK hδF hacc hrad
     hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF _ rfl ts ys R hR hRn1 hT₀' Tn aSeed haT

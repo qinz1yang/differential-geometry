@@ -71,7 +71,7 @@ theorem eventually_rim_mem_circle_region {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
           (gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
               0).starProjection (Ĉ.toChain.E p) ∈
             Ĉ.toChain.finalBase 0 ∩ gaf07CircleRatio P.toLocalChartPackets := by
-  obtain ⟨w₀, hw₀, hrim⟩ := eventually_edp06_final_rim_circle_EDPE hΛ₀
+  obtain ⟨w₀, hw₀, hrim⟩ := eventually_rim_points_mem_stratum_and_near_circle hΛ₀
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [hrim w hw hww hwc Y gY hmY α hα hstand] with i hi

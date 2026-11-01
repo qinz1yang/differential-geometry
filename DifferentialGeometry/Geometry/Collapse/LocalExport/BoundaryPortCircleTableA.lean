@@ -210,7 +210,7 @@ theorem circleStageModel_value_derivative_comparison {eg : ℝ}
   · rw [hmodel, S.blockRestrict_stageTags_zero]
     exact h.1
   · intro w
-    have hderiv := mvfderiv_congr_BDFB (I := 𝓘(ℝ, E3))
+    have hderiv := mvfderiv_apply_congr_of_eventuallyEq (I := 𝓘(ℝ, E3))
       (f := fun y : W.pieceInterior ⊤ => blockRestrict (S.stageTags 0)
         (S.interiorMapOn y)) (f' := S.interiorMapOn)
       (Filter.Eventually.of_forall (fun y =>
@@ -259,7 +259,7 @@ theorem circleStage_preimage_selection
     letI := inducedMetricSpace S.completion.metric
     ∀ x, (jref x).1 ∈ S.stageCentres 0 ∧ (dist (pre x) (jref x).1 < 200 * S.rho (jref x).1 ∧
         ‖S.circleEta (jref x).1 (pre x)‖ ≤ 7) ∧
-      dist (pre x) (jref x).1 < stageDomain_BIF Δ 0 * S.rho (jref x).1 ∧
+      dist (pre x) (jref x).1 < boundaryStageDomain Δ 0 * S.rho (jref x).1 ∧
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1 := by
   intro x
   have h := hpre x
@@ -277,7 +277,7 @@ theorem circleStage_localization {Γ sg : ℝ} (hR0 : 0 ≤ sg / Γ) (hR : sg / 
         ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (jref ⟨x, hx⟩).1 / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 200 * S.rho (jref ⟨x, hx⟩).1 ∧
             ‖S.circleEta (jref ⟨x, hx⟩).1 q‖ ≤ 8) ∧
-          dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
+          dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = y := by
   intro x hx y hy hxy
   obtain ⟨-, q, -, -, hq⟩ := S.exists_core_of_mem_stageCloudEnlarged_zero hy
@@ -301,7 +301,7 @@ theorem circleTable {Γ sg : ℝ} (h2sg : 2 * sg / Γ ≤ 1)
       ‖u - S.circleEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
       ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 200 * S.rho (jref ⟨x, hx⟩).1 ∧
           ‖S.circleEta (jref ⟨x, hx⟩).1 q‖ ≤ 8) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.circleEta (jref ⟨x, hx⟩).1 q = u ∧
         (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
           (actualSlots S).stageCloudEnlarged 0 := by
@@ -319,7 +319,7 @@ theorem circleStage_preimage_core
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
       (dist q (jref ⟨x, hx⟩).1 < 200 * S.rho (jref ⟨x, hx⟩).1 ∧
           ‖S.circleEta (jref ⟨x, hx⟩).1 q‖ ≤ 8) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 0 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.circleEta (jref ⟨x, hx⟩).1 q = S.circleEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩) := by
   intro x hx q hq
   have h := hpre ⟨x, hx⟩

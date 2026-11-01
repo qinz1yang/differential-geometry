@@ -89,7 +89,7 @@ theorem ricciUpperBoundReact_add_smul_metric
       (I := I) (M := M) (fun _ g _ A => ricciUpperBoundReactAt (I := I) g A)
       t g A x hbilin]
   rw [hT]
-  exact ricciUpperBoundReactAt_shift_invariant (I := I) g hdim TA c v
+  exact ricciUpperBoundReactAt_add_smul_metric (I := I) g hdim TA c v
 
 private noncomputable def shiftSec
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -352,7 +352,7 @@ private theorem shiftSpatial
     TensorSpatialDerivs (I := I) (M := M)
       (fun t : Real => S.base.connection t) (shiftSec S f)
       (ricciUpperBoundNablaModel S) (ricciUpperBoundNab2ModelSec S) := by
-  have hA := ricciUpperBoundSpatialModel (I := I) S
+  have hA := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S
   constructor
   · intro t
     let := tensor0SBundleTopology (𝕜 := Real) (E := E) (H := H) (I := I) (M := M) 2

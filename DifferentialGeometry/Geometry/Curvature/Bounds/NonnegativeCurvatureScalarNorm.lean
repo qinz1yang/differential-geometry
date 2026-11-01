@@ -50,7 +50,7 @@ theorem sqrt_metricRm_normSq_le_finrank_sq_mul_scalar
       metricRicciAt (I := I) g x (vec2 (basis i) (basis j)) =
         ∑ a, Rm (vec4 (basis a) (basis i) (basis j) (basis a)) := by
     simpa only [Rm, metricRicci_apply, metricRm04_apply] using
-      ricci_diag_eq_sum_rm04_diag_of_orthonormal
+      ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) g basis (metricRicci (I := I) g) (metricRm13 (I := I) g)
         (metricRm04 (I := I) g) curvature.ricciRealizes hLower hON i j
   have hsec (i j : Fin (Module.finrank ℝ (TangentSpace I x))) :

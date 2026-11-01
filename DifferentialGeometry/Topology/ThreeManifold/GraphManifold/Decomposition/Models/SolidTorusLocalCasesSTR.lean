@@ -66,9 +66,9 @@ private theorem zeroSet_phiL_STR (f : Lab) (U : TopologicalSpace.Opens rows.circ
   ext c'
   constructor
   · rintro ⟨hU, hcb', h0⟩
-    exact ⟨hU, hcb', (fibre_iff_STR hcb').2 h0⟩
+    exact ⟨hU, hcb', (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcb').2 h0⟩
   · rintro ⟨hU, hcb', hs⟩
-    exact ⟨hU, hcb', (fibre_iff_STR hcb').1 hs⟩
+    exact ⟨hU, hcb', (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcb').1 hs⟩
 
 theorem localFaces_single (c : rows.circle.Base) (f : Lab)
     (U : TopologicalSpace.Opens rows.circle.Base) (hcU : c ∈ U) (hz : phiL f c = 0)

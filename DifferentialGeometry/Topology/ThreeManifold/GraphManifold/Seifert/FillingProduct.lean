@@ -564,7 +564,7 @@ private theorem sq_lt_sq_of_lt {a b : ℝ} (ha : 0 ≤ a) (hab : a < b) : a ^ 2 
 
 private theorem lt_of_sq_lt_sq {a b : ℝ} (hb : 0 ≤ b) (h : a ^ 2 < b ^ 2) : a < b := by
   by_contra hle
-  exact absurd (sq_le_of_mem hb (not_lt.mp hle)) (not_le.mpr h)
+  exact absurd (sq_le_sq_of_nonneg_of_le hb (not_lt.mp hle)) (not_le.mpr h)
 
 def cappingOuterRadius (t : Circle) : ℝ :=
   (3 / 2) * (t : ℂ).re + Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4)
@@ -625,7 +625,7 @@ theorem cappingPolarPoint_outer (t : Circle) :
   have hsq : ‖cappingPolarPoint (cappingOuterRadius t) t‖ ^ 2 = 3 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq hp (by norm_num) hsq
+  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
 
 theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
     ConeFilling.filledFunction (cappingPolarPoint r t) ≤ 0 ↔
@@ -646,7 +646,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
         Real.sqrt ((9 / 4) * (t : ℂ).re ^ 2 + 27 / 4) := by
       by_contra hle
       push Not at hle
-      linarith [sq_le_of_mem hsp hle, h1]
+      linarith [sq_le_sq_of_nonneg_of_le hsp hle, h1]
     dsimp [cappingOuterRadius]
     linarith
   have hf : r ^ 2 - 3 * (t : ℂ).re * r - 27 / 4 =
@@ -659,7 +659,7 @@ theorem cappingPolarPoint_mem_iff (r : ℝ) (hr : 1 / 2 ≤ r) (t : Circle) :
         (cappingOuterRadius t + r - 3 * (t : ℂ).re) ≤ 0 := by
       rw [← hf]
       have h9 : ‖cappingPolarPoint r t‖ ^ 2 ≤ 3 ^ 2 :=
-        sq_le_of_mem (norm_nonneg _) h
+        sq_le_sq_of_nonneg_of_le (norm_nonneg _) h
       linarith [hn]
     exact sub_nonpos.mp ((mul_nonpos_iff.mp hprod).resolve_left
       (by intro h; exact (not_le.mpr hsq) h.2)).1
@@ -1308,7 +1308,7 @@ theorem outerCapping_inverse_mem_iff (z : ℂ) (hne : z - (3 / 2 : ℂ) ≠ 0) :
           ‖z - (3 / 2 : ℂ)‖ ^ 2 :=
       mul_nonneg
         (by
-          have h35 := sq_le_of_mem (by norm_num : (0 : ℝ) ≤ 2 / 35) hz.2
+          have h35 := sq_le_sq_of_nonneg_of_le (by norm_num : (0 : ℝ) ≤ 2 / 35) hz.2
           linarith)
         (sq_nonneg ‖z - (3 / 2 : ℂ)‖)
     constructor
@@ -1452,11 +1452,11 @@ theorem outerCappingFunction_nonpos_iff (z : ℂ) :
   · rintro ⟨h1, h2⟩
     exact mul_nonpos_of_nonpos_of_nonneg
       (by
-        have h3 : ‖z‖ ^ 2 ≤ 2 ^ 2 := sq_le_of_mem hz h1
+        have h3 : ‖z‖ ^ 2 ≤ 2 ^ 2 := sq_le_sq_of_nonneg_of_le hz h1
         linarith)
       (by
         have h3 : (2 / 35 : ℝ) ^ 2 ≤ ‖z + (12 / 35 : ℂ)‖ ^ 2 :=
-          sq_le_of_mem (by norm_num) h2
+          sq_le_sq_of_nonneg_of_le (by norm_num) h2
         linarith)
 
 theorem outerCappingFunction_regular {z : ℂ} (hz : outerCappingFunction z = 0) :
@@ -1576,7 +1576,7 @@ theorem outerCapping_cover (y : outerCappingBaseSet.{u}) :
   · right
     refine ⟨ULift.up ⟨z, ?_⟩, ?_⟩
     · change ‖z‖ ^ 2 ≤ 1
-      have h3 : ‖z‖ ^ 2 ≤ 1 ^ 2 := sq_le_of_mem (norm_nonneg z) hz
+      have h3 : ‖z‖ ^ 2 ≤ 1 ^ 2 := sq_le_sq_of_nonneg_of_le (norm_nonneg z) hz
       simpa using h3
     · apply Subtype.ext
       exact ULift.ext he.symm
@@ -1690,7 +1690,7 @@ theorem outerCappingPolarPoint_outer (t : Circle) :
   have hsq : ‖outerCappingPolarPoint (outerCappingOuterRadius t) t‖ ^ 2 = 2 ^ 2 := by
     rw [hn, he]
     norm_num
-  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_sq_eq hp (by norm_num) hsq
+  exact Analysis.Parabolic.TensorSpectral.eq_of_nonneg_of_sq_eq_sq hp (by norm_num) hsq
 
 theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle) :
     outerCappingFunction (outerCappingPolarPoint r t) ≤ 0 ↔
@@ -1711,7 +1711,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
         Real.sqrt ((144 / 1225) * (t : ℂ).re ^ 2 + 4756 / 1225) := by
       by_contra hle
       push Not at hle
-      linarith [sq_le_of_mem hsp hle, h1]
+      linarith [sq_le_sq_of_nonneg_of_le hsp hle, h1]
     dsimp [outerCappingOuterRadius]
     linarith
   have hf : r ^ 2 - (24 / 35) * (t : ℂ).re * r - 4756 / 1225 =
@@ -1724,7 +1724,7 @@ theorem outerCappingPolarPoint_mem_iff (r : ℝ) (hr : 2 / 35 ≤ r) (t : Circle
         (outerCappingOuterRadius t + r - (24 / 35) * (t : ℂ).re) ≤ 0 := by
       rw [← hf]
       have h9 : ‖outerCappingPolarPoint r t‖ ^ 2 ≤ 2 ^ 2 :=
-        sq_le_of_mem (norm_nonneg _) h
+        sq_le_sq_of_nonneg_of_le (norm_nonneg _) h
       linarith [hn]
     exact sub_nonpos.mp ((mul_nonpos_iff.mp hprod).resolve_left
       (by intro h; exact (not_le.mpr hsq) h.2)).1

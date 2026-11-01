@@ -847,7 +847,7 @@ theorem hamiltonMAt_metricTrace_eq
         (metricRicci (I := I) (M := M) (S.family.metric clock.time) x)
         (metricRm04 (I := I) (M := M) (S.family.metric clock.time) x)
         gInv basis := by
-      exact ricciFirstTraceAt_of_rm13_section (I := I)
+      exact ricciFirstTraceAt_of_curvatureTensor_section (I := I)
         (S.family.metric clock.time) basis gInv hinv
         (metricRicci (I := I) (M := M) (S.family.metric clock.time))
         (metricRm13 (I := I) (M := M) (S.family.metric clock.time))

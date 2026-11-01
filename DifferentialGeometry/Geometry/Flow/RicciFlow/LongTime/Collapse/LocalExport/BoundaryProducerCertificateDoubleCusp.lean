@@ -32,7 +32,7 @@ attribute [local instance] interiorCharted interiorManifold
 attribute [local instance] BoundaryStandingSequence.conn
 
 open Classical in
-theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
+theorem exists_boundaryAugmentedPlaneModel_doubleCusp_of_circlePort
     (hport : ∀ {ν Γ sg eg : ℝ}, 0 < Γ → Γ < 1 → 0 < sg → sg < Γ / 200 →
       sg < Γ ^ 3 / (100 * tcpGraphConst) → 0 < eg → eg < 1 / 100 → eg < Γ * sg / 100 →
       0 < ν → ν < 1 →
@@ -85,27 +85,27 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
         (∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
         (∀ x, ref x ∈ S.stageCentres 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧
           ‖S.circleEta (ref x) (pre x)‖ ≤ 7) ∧
-          dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
+          dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x) ∧
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0),
           ∀ y ∈ (actualSlots S).stageCloudEnlarged 0,
             ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
             ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
               ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-              dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+              dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
               (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ u : ℝ²,
           ‖u - S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
             ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = u ∧
             (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
               (actualSlots S).stageCloudEnlarged 0) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤
-            8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            8) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
@@ -155,7 +155,7 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
     (hν : 0 < ν) (hν3 : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) :
     ∃ A : ℝ → ℝ, ∃ hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w,
     ∃ EW : BoundaryEarlyWithChoice K hK A hA (fun e : Fin 3 → ℝ => fun j => e j / 2),
-      ValidDPThresholds_BAUGC Γ Sg eg EW.χ ∧
+      validBoundaryChainThresholds Γ Sg eg EW.χ ∧
       ∃ Sq : BoundaryStandingSequence K A
           (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar,
         (∀ n, (Sq.B n).count = 2) ∧
@@ -166,20 +166,20 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
               EW.early.ε EW.early.γc EW.early.βc R.Lmax EW.early.τ EW.early.γ R.δlocal
               EW.early.εr EW.early.e EW.early.T V EW.early.vs EW.early.ζ EW.early.Λz EW.θ (Sq.W m)
               (Sq.g m) (boundaryCounterexampleRatio Sq.δ₀ (m + 1)) (m + 1) (Sq.B m) oM,
-            ProducerPremises_BAUGC EW.χ eg EW.early.β₂ EW.early.β EW.early.Λ EW.early.μ
+            boundaryProducerPremises EW.χ eg EW.early.β₂ EW.early.β EW.early.Λ EW.early.μ
               EW.early.τ EW.early.Δ R.Lmax EW.early.e EW.early.T EW.early.ε EW.early.σc
               EW.early.γ EW.early.γc EW.early.βc EW.early.b EW.early.s EW.early.σs EW.early.vs
               EW.early.ζ EW.early.εr EW.early.Λz V EW.θ ∧
             (Sup.SeparatedCollarZero →
               Nonempty (BoundaryAugmentedPlaneModel Sup (actualSlots Sup) Γ Sg eg)) := by
-  obtain ⟨χ, -, hχ⟩ := exists_validDPThresholds_of_circlePort_BAUGC hport hΓ hΓ1 hsg hsgΓ hsgC0
+  obtain ⟨χ, -, hχ⟩ := exists_validBoundaryChainThresholds_of_circlePort hport hΓ hΓ1 hsg hsgΓ hsgC0
     hsgC1 hsgC2 heg heg1 hegΓ hν hν3
   clear hport
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio K
   have hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w := fun w _ _ => hApos w
   obtain ⟨EW, -, hEWχ⟩ := exists_boundaryEarlyWithChoice K hK A hA
     (fun e : Fin 3 → ℝ => fun j => e j / 2) eg χ (funext hχ.1)
-  have hv : ValidDPThresholds_BAUGC Γ Sg eg EW.χ := by
+  have hv : validBoundaryChainThresholds Γ Sg eg EW.χ := by
     rw [hEWχ]
     exact hχ
   have hδ := (bdryThresholdsBA K hK A hA EW.θ EW.νBA).δStar_pos
@@ -191,7 +191,7 @@ theorem exists_boundaryDP_doubleCusp_of_circlePort_BAUGC
   refine ⟨A, hA, EW, hv, Sq, hc, V, R, n₀, fun m hm oM => ?_⟩
   obtain ⟨-, hsupply, -, -, -⟩ := hR m hm
   obtain ⟨Sup⟩ := hsupply oM
-  exact ⟨Sup, R.toBoundaryRegisterOverX.producerPremises_BAUGC hv.1 EW.θ_pos.le EW.θ_le,
-    fun hsep => R.toBoundaryRegisterOverX.nonempty_dp_BAUGC hv EW.θ_pos.le EW.θ_le Sup hsep⟩
+  exact ⟨Sup, R.toBoundaryRegisterOverX.producerPremises hv.1 EW.θ_pos.le EW.θ_le,
+    fun hsep => R.toBoundaryRegisterOverX.nonempty_boundaryAugmentedPlaneModel hv EW.θ_pos.le EW.θ_le Sup hsep⟩
 
 end DifferentialGeometry.Geometry.Collapse

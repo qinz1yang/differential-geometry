@@ -74,7 +74,7 @@ private theorem sheet_flux_from_harmonic_reparametrization
   exact integral_halfdisk_ambient_divergence_eq_outward_conormal_flux g F p hr
     hF hiF hFinterior hmean Y hY havoid
 
-theorem uniqueMDiffOn_closed_halfdisk {r : ℝ} (hr : 0 < r) :
+theorem uniqueMDiffOn_closedHalfDisk_zero {r : ℝ} (hr : 0 < r) :
     UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 r) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex
@@ -162,7 +162,7 @@ private theorem sheet_data_from_buffered_chart
   refine ⟨hψsm, hψism, hψbij, hF, hFinj, hψsub, hmaps, hbij,
     (hF.mono hHs).of_le (by simp), ?_⟩
   intro z hz
-  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz)
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz)
     ((hF.contMDiffAt (Metric.isOpen_ball.mem_nhds (hHs hz))).mdifferentiableAt (by simp))]
   exact hi z hz
 

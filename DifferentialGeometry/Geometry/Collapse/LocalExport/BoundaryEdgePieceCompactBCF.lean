@@ -110,13 +110,13 @@ theorem slim_exclusion_of_mem_M₂ (Kc : CompactSlimChoice Bs) (hΔ : 0 ≤ Δ)
     rw [← hyeq]
     have hy' := interior_subset hy
     exact hy'
-  have hRS : ∀ p ∈ R, p.val ∈ C.M₁_BIFc → p.val ∈ Kc.piece := by
+  have hRS : ∀ p ∈ R, p.val ∈ C.zeroDomainCuspCoreInteriorComplement → p.val ∈ Kc.piece := by
     intro p hp hpM
     exact ⟨hX₃ p hp, hK₃ p hp, ⟨p.val, ⟨hpM, hX₃ p hp⟩, rfl⟩⟩
   have hRW : IsOpen (Subtype.val '' R : Set W.Carrier) :=
     (W.pieceInterior ⊤).isOpen.isOpenMap_subtype_val R hRopen
-  have hqM₁ : q.val ∈ C.M₁_BIFc := hqM.1
-  have hrel : q.val ∈ relInterior C.M₁_BIFc Kc.piece := by
+  have hqM₁ : q.val ∈ C.zeroDomainCuspCoreInteriorComplement := hqM.1
+  have hrel : q.val ∈ relInterior C.zeroDomainCuspCoreInteriorComplement Kc.piece := by
     refine ⟨⟨q.val, hqM₁⟩, ?_, rfl⟩
     refine mem_interior.mpr ⟨Subtype.val ⁻¹' (Subtype.val '' R), ?_,
       hRW.preimage continuous_subtype_val, ⟨q, hqR, rfl⟩⟩

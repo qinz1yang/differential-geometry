@@ -52,7 +52,7 @@ theorem twistedStripCell_exists_singular_complex :
             frontier twistedStripSide := by
   classical
   obtain ⟨K, hfin, hman, hspace, hboundary⟩ :=
-    exists_vertical_complex (-1 / 2)
+    exists_vertical_segment_complex (-1 / 2)
   refine ⟨K, hfin, hman, ?_, ?_, ?_⟩
   · rw [hspace]
     rintro _ ⟨⟨⟨x, y⟩, t⟩, ⟨hxy, ht⟩, rfl⟩

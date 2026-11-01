@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem blockRestrict_singleton_eq_zero_CFSB {κ : Type*} [Finite κ] [DecidableEq κ] (t : κ)
+theorem blockRestrict_singleton_eq_zero {κ : Type*} [Finite κ] [DecidableEq κ] (t : κ)
     (w : BlockSpace (fun _ : κ => ℝ²)) (hw : w t = 0) :
     blockRestrict {t} w = 0 := by
   have := Fintype.ofFinite κ
@@ -43,7 +43,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
 open Classical in
-theorem cfs28_to_cfs24_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3)
+theorem blockRestrict_marker_starProjection_eq_zero (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3)
     (O : Cfs15StageOutput (gafStageDim st) Kj (Ξ st) (cw st)
       (gafCloud P.toLocalChartFamily P.zero st) (gafCloudEnlarged P.toLocalChartFamily P.zero st)
       (fun x => S st * ρ (C.toChain.sel st x)) (C.toChain.plane st))
@@ -69,8 +69,8 @@ theorem cfs28_to_cfs24_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (st : Fin 3)
               BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) := by
     intro u hu hmeet
     have h := C.whole_block_locality st hpx hx (O.I_subset hu) hmeet i hi
-    refine ⟨blockRestrict_singleton_eq_zero_CFSB _ u h.1, fun w hw => ?_⟩
-    exact blockRestrict_singleton_eq_zero_CFSB _ w (h.2 w hw)
+    refine ⟨blockRestrict_singleton_eq_zero _ u h.1, fun w hw => ?_⟩
+    exact blockRestrict_singleton_eq_zero _ w (h.2 w hw)
   exact (marker_locality C.toChain st O hO {cgpMarkerTag P.toLocalChartFamily P.zero i} hx
     hZL).2.2.1
 

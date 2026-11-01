@@ -48,7 +48,7 @@ open DifferentialGeometry.Geometry.Operator (chartGramOnE chartInvGramOnE)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma lieTerm_frame0_eq_unitTensor (x b : M) :
+lemma chartFrameBasisModel_zero_eq_unitTensor (x b : M) :
     chartFrameBasisModel (I := I) (M := M) x b 0 ![] = unitTensor (I := I) (M := M) b := by
   apply ContinuousMultilinearMap.ext
   intro v
@@ -64,7 +64,7 @@ private lemma lieTerm_rawComponent_eq_unitModel_frame
       unitModel (I := I) (M := M) g s W b
         (fun j => (show E from DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x (Jdx j) b)) := by
   rw [tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g 0 s W x hb ![] Jdx]
-  rw [lieTerm_frame0_eq_unitTensor (I := I) (M := M) x b]
+  rw [chartFrameBasisModel_zero_eq_unitTensor (I := I) (M := M) x b]
   rfl
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
@@ -129,7 +129,7 @@ private lemma lieTerm_scalarOnE_ccTensor02Symm_eventuallyEq_realizedGramDeriv
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma lieTerm_unitModel3_basisChart_decomposition
+lemma unitModel_iteratedCovGrad_one_eq_euclidPartial_add_correction
     (g₀ : SmoothRiemannianMetric I M) (h : SmoothCcTensor g₀ 0 2) (x : M)
     (a b c : Fin (Module.finrank ℝ E)) :
     unitModel (I := I) (M := M) g₀ 3 (iteratedCovGrad (I := I) g₀ 0 2 1 h) x
@@ -181,7 +181,7 @@ theorem lieU3_chartComponent_decomposition (hδ_lt : δ < 1)
         + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀
             (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x ![a, b, c] := by
   classical
-  rw [lieTerm_unitModel3_basisChart_decomposition (I := I) (M := M) g₀
+  rw [unitModel_iteratedCovGrad_one_eq_euclidPartial_add_correction (I := I) (M := M) g₀
     (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x a b c]
   refine congrArg (fun t : ℝ =>
     t + firstOrderCovariantDerivativeCorrection (I := I) (M := M) g₀

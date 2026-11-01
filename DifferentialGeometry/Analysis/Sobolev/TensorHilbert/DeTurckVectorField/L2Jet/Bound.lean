@@ -1767,7 +1767,7 @@ private lemma jetL2_sum_lowShift
     linarith
   linarith [hA, hB]
 
-lemma engineRem_le_grid (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
+lemma sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) (j : ℕ) :
     ∑ k ∈ Finset.range j,
         b (j - k) * Combinatorics.antidiagonalTupleGrid b (k + 1) ≤
       (∑ k ∈ Finset.range j,
@@ -1873,7 +1873,7 @@ private theorem exists_riemannianFiberNormSq_connectionDifference_topsep
         Combinatorics.antidiagonalTupleGridCount (j - k) *
           Combinatorics.antidiagonalTupleGridCount (k + 1)) *
         Combinatorics.antidiagonalTupleGridWindow b (j + 2)) :=
-    le_trans hrem (mul_le_mul_of_nonneg_left (engineRem_le_grid b hb j) (hKc0_nn j))
+    le_trans hrem (mul_le_mul_of_nonneg_left (sum_mul_antidiagonalTupleGrid_le_count_product_sum_mul_window b hb j) (hKc0_nn j))
   calc riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x
           ((iteratedCovGrad (I := I) g₀ 1 2 j (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
       ≤ 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + j) x (Hd.toSection x) +
@@ -2052,7 +2052,7 @@ private theorem wXi_L2_topsep
     sq_nonneg (‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ -
       ‖iteratedCovGrad (I := I) g₀ 0 3 n (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g_bg)‖)]
 
-lemma sum_antidiagonal_mul_le_triangular_grid
+lemma sum_antidiagonal_mul_le_triangular_sum
     (A B : ℕ → ℝ) (hA : ∀ i, 0 ≤ A i) (hB : ∀ l, 0 ≤ B l) (n : ℕ) :
     ∑ k ∈ Finset.range n, A (n - k) * B k ≤
       ∑ i ∈ Finset.range (n + 1), A i * ∑ l ∈ Finset.range (n + 1 - i), B l := by
@@ -2215,7 +2215,7 @@ private theorem wOmega_L2_topsep
           (M := M) g₀ g₁ g_bg) n x) ?_
       refine mul_le_mul_of_nonneg_left ?_
         (mul_nonneg (Nat.cast_nonneg n) (operatorFieldApplicationGdiag_nonneg (E := E) n))
-      exact sum_antidiagonal_mul_le_triangular_grid
+      exact sum_antidiagonal_mul_le_triangular_sum
         (fun i => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
           ((iteratedCovGrad (I := I) g₀ 3 1 i
             (cometricDoubleTraceCastG0 (I := I) g₀ g₁)).toSection x))

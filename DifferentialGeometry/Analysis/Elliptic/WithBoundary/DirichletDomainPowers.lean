@@ -101,7 +101,7 @@ theorem exists_resolventDirichletL2_pow_preimage_of_weighted_coeff_summable
   calc
     (b.repr v) i * i.1.1 ^ k = c i * i.1.1 ^ k :=
       congrArg (fun z => z * i.1.1 ^ k) (hv_coeff i)
-    _ = (b.repr u) i := HeatEquation.one_add_pow_mul_resolvent_pow_cancel i.1.1
+    _ = (b.repr u) i := HeatEquation.pow_mul_pow_mul_eq_of_mul_eq_one i.1.1
       (dirichletLaplacianEigenvalue i) ((b.repr u) i) k (by
         rw [one_add_dirichletLaplacianEigenvalue_eq_inv,
           mul_inv_cancel₀ (ne_of_gt (resolvent_eigenvalue_pos g i.1.property))])

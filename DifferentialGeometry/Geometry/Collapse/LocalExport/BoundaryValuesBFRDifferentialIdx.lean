@@ -80,7 +80,7 @@ theorem abs_mvfderiv_le_of_edge_clause {β : ℕ → ℝ} {Δ σc μ b s b' s' �
     (hj : j ∈ E.centres) (hσc : 0 ≤ σc) (hΔ : 0 ≤ Δ) {U : X → ℝ} {a θ : ℝ}
     (ha : a = 1 ∨ a = -1) {x : X} (hx : dist x j < 20 * Δ * ρ j)
     (hdiff : ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) x,
-      |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) x u| ≤
+      |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) x u| ≤
         θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner
           x u u))
     (u : TangentSpace 𝓘(ℝ, E3) x) :
@@ -93,7 +93,7 @@ theorem abs_mvfderiv_le_of_edge_clause {β : ℕ → ℝ} {Δ σc μ b s b' s' �
     have h1 : 20 * Δ * ρ j ≤ 100 * Δ * ρ j := by nlinarith only [hΔ, hρj]
     linarith only [hx, h1]
   have ha1 : |a| = 1 := by rcases ha with rfl | rfl <;> norm_num
-  have hh : ∀ v : TangentSpace 𝓘(ℝ, E3) x, |a * mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) x v| ≤
+  have hh : ∀ v : TangentSpace 𝓘(ℝ, E3) x, |a * mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) x v| ≤
       (1 + σc) *
         Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner x v v) := by
     intro v

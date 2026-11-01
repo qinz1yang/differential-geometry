@@ -327,7 +327,7 @@ private lemma jet_fst_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
       rw [heq]
-      exact norm_iteratedFDeriv_clm_le L j hj q)
+      exact norm_iteratedFDeriv_continuousLinearMap_le L j hj q)
   change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.1)
       (A ×ˢ B) q‖ ≤
     (n.factorial : ℝ) * C *
@@ -364,7 +364,7 @@ private lemma jet_snd_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_snd (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
       rw [heq]
-      exact norm_iteratedFDeriv_clm_le L j hj q)
+      exact norm_iteratedFDeriv_continuousLinearMap_le L j hj q)
   change ‖iteratedFDerivWithin ℝ n (fun y : ℝ × X => f y.2)
       (A ×ˢ B) q‖ ≤
     (n.factorial : ℝ) * C *

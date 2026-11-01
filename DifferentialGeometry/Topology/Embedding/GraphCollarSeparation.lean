@@ -1,5 +1,5 @@
 import Mathlib.Order.Interval.Set.OrdConnected
-import DifferentialGeometry.Topology.Connected.EndpointCollarStrip
+import DifferentialGeometry.Topology.Connected.TerminalCollarStrip
 import DifferentialGeometry.Topology.Embedding.GraphCollarCover
 import DifferentialGeometry.Topology.Embedding.ProductChartInwardSegment
 

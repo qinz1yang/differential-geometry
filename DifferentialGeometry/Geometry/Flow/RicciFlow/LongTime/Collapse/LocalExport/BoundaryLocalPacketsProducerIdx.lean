@@ -28,7 +28,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
+theorem eventually_nonempty_boundary_local_packets_successor
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -114,7 +114,7 @@ theorem eventually_nonempty_boundaryLocalPackets_BDRY1_IDX
                       @isEdgePoint.{0, 0} _ ((inducedMetricSpace (g n)).rescale (ρ y)⁻¹
                         (inv_pos.mpr (hρpos y))) y Δ b' s'})) := by
   obtain ⟨δZ, hδZ, hZ⟩ := eventually_zeroModelFamilyOn_gBalls_boundary_succ
-  obtain ⟨δR, hδR, hR⟩ := bsa06_row_eventually_strict_BDRY4_IDX.{0}
+  obtain ⟨δR, hδR, hR⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_normalizedCenterMetric_bounds_succ.{0}
   obtain ⟨a₂, ha₂, hbind⟩ := exists_interior_chartFamilyEA hσs hσs1 K (by omega) A
   refine ⟨min δZ δR, lt_min hδZ hδR, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hbind⟩ := hbind γ hγ hγ1

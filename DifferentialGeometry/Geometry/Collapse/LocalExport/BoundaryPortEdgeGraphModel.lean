@@ -111,7 +111,7 @@ def edgeModelListed (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc �
   | .inr (.inr (.inr (.inr _))) => False
 
 open Classical in
-theorem egpModelComponent_eq_zero_BAUGP
+theorem edgeModelComponent_eq_zero_of_not_listed
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -128,7 +128,7 @@ theorem egpModelComponent_eq_zero_BAUGP
   · rfl
 
 open Classical in
-theorem contDiff_egpModelComponent_BAUGP
+theorem contDiff_edgeModelComponent
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -145,7 +145,7 @@ theorem contDiff_egpModelComponent_BAUGP
   · simp only [edgeModelComponent]
     split_ifs
     · exact blockLift.contDiff.comp own_block_bounds.1
-    · exact blockLift.contDiff.comp ((contDiff_graphPacketModelBlock _ _).comp (haff _ _))
+    · exact blockLift.contDiff.comp ((contDiff_scaledModelBlock _ _).comp (haff _ _))
     · exact contDiff_const
   · simp only [edgeModelComponent]
     split_ifs
@@ -153,14 +153,14 @@ theorem contDiff_egpModelComponent_BAUGP
     · exact contDiff_const
   · exact contDiff_const
 
-theorem contDiff_egpModelGraph_BAUGP
+theorem contDiff_edgeModelGraph
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (sgn c : BlockTag L Z → ℝ) : ContDiff ℝ ∞ (edgeModelGraph L Z i sgn c) :=
-  contDiff_blockGraph (contDiff_egpModelComponent_BAUGP L Z i sgn c)
+  contDiff_blockGraph (contDiff_edgeModelComponent L Z i sgn c)
 
-theorem egpModelGraph_own_BAUGP
+theorem edgeModelGraph_own_block
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -171,19 +171,19 @@ theorem egpModelGraph_own_BAUGP
   rfl
 
 open Classical in
-theorem blockRestrict_egpModelGraph_BAUGP
+theorem blockRestrict_edgeModelGraph
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (sgn c : BlockTag L Z → ℝ) (a : ℝ) :
-    blockRestrict (cgpQ2Tags_BPE L Z) (edgeModelGraph L Z i sgn c a) = edgeModelGraph L Z
+    blockRestrict (edgeModelBlockTags L Z) (edgeModelGraph L Z i sgn c a) = edgeModelGraph L Z
         i sgn c a := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
   split_ifs with ht
   · rfl
   · have h0 : edgeModelComponent L Z i sgn c t = 0 := by
-      apply egpModelComponent_eq_zero_BAUGP
+      apply edgeModelComponent_eq_zero_of_not_listed
       rcases t with j | j | j | k | q
       · exact fun h => h
       · exact (ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩)).elim
@@ -232,14 +232,14 @@ theorem edge_model_kernel_bounds
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [edgeModelComponent, hji, ite_true]
-        have h := clm_comp_bounds_KC3 blockLift norm_blockLift_le
+        have h := clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le
           (own_block_bounds.1.of_le (by simp)) (fun y => (own_block_bounds.2 y).1)
           (fun y => (own_block_bounds.2 y).2) a
         exact ⟨h.1.trans hB1, h.2.trans hB1⟩
       · have hl' : j.1 ∈ edgeComparisonList L i := hl.resolve_left hji
-        have hW (y : ℝ) := graphPacketModelBlock_derivative_bounds hΔ (hE j.1 hl') y
+        have hW (y : ℝ) := scaledModelBlock_derivative_bounds hΔ (hE j.1 hl') y
         simp only [edgeModelComponent, hji, hl', ite_true, ite_false]
-        exact lifted_affine_bounds ((contDiff_graphPacketModelBlock _ _).of_le (by simp))
+        exact lifted_affine_bounds ((contDiff_scaledModelBlock _ _).of_le (by simp))
           (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPe]))
           (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPe])) a
     · have hl' : k.1 ∈ zeroMeetingList_BPE Z i (20 * Δ) := hl
@@ -251,10 +251,10 @@ theorem edge_model_kernel_bounds
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPz])) a
     · exact hl.elim
   have hz : ∀ t, t ∉ S → edgeModelComponent L Z i sgn c t = 0 := fun t ht =>
-    egpModelComponent_eq_zero_BAUGP L Z i sgn c t fun hl =>
+    edgeModelComponent_eq_zero_of_not_listed L Z i sgn c t fun hl =>
       ht (Finset.mem_filter.mpr ⟨Finset.mem_univ _, hl⟩)
   have hmain := blockGraph_bounds
-    (fun t => (contDiff_egpModelComponent_BAUGP L Z i sgn c t).of_le (by simp)) S hB hz
+    (fun t => (contDiff_edgeModelComponent L Z i sgn c t).of_le (by simp)) S hB hz
     (fun t ht a => (hblock t ht a).1) (fun t ht a => (hblock t ht a).2) a
   have hown : (.inr (.inr (.inl ⟨i, (Set.Finite.mem_toFinset _).mpr hi⟩)) : BlockTag L Z) ∈ S :=
     Finset.mem_filter.mpr ⟨Finset.mem_univ _, Or.inl rfl⟩
@@ -329,7 +329,7 @@ private theorem card_filter_centres_le_ncard_BPEm {α : Type} {s t : Set α}
   exact h.trans (Set.ncard_le_ncard (fun _ hy => hy.2) ht)
 
 open Classical in
-theorem egpModelListed_card_le_BAUGP
+theorem edgeModelListed_card_le
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -395,7 +395,7 @@ theorem edge_model_bounds
       (∀ (j : P.edgeB.finite_centres.toFinset), j.1 = i → ∀ a,
         edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a (.inr (.inr (.inl j))) =
           WithLp.toLp 2 (planeAxis a, 1)) ∧
-      (∀ a, blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+      (∀ a, blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
         (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) =
           edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) ∧
       ∀ a, ‖fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c) a‖ ≤ egpGraphConst ∧
@@ -443,18 +443,18 @@ theorem edge_model_bounds
         linarith only [hT, hΔ0, hT0]
       have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
       linarith only [h1, h2]
-    obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i (by positivity) hsmall
+    obtain ⟨-, hcl⟩ := zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i (by positivity) hsmall
     have h := ((hcl k hk' hm).1 i (mem_ball_self (by positivity))).2.2.2.2
     have hT20 : 1 ≤ T / 20 := by
       rw [le_div_iff₀ (by norm_num1)]
       have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by nlinarith only [hΔ]
       linarith only [this, hT]
     exact hT20.trans h
-  refine ⟨contDiff_egpModelGraph_BAUGP _ _ i sgn c, fun j hj a => egpModelGraph_own_BAUGP _ _ i sgn
+  refine ⟨contDiff_edgeModelGraph _ _ i sgn c, fun j hj a => edgeModelGraph_own_block _ _ i sgn
       c j hj a,
-    fun a => blockRestrict_egpModelGraph_BAUGP _ _ i sgn c a, fun a => ?_⟩
+    fun a => blockRestrict_edgeModelGraph _ _ i sgn c a, fun a => ?_⟩
   exact edge_model_kernel_bounds P.toLocalPacketsOnB P.zero hi sgn c hΔ hsgn hS hE hZ
-    (egpModelListed_card_le_BAUGP P hΛ hΔ hLΛ he hT i) a
+    (edgeModelListed_card_le P hΛ hΔ hLΛ he hT i) a
 
 end Family
 
@@ -470,7 +470,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem egpModelGraph_lower_bound_BAUGP
+theorem edgeModelGraph_fderiv_norm_lower_bound
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) {i : X}
@@ -480,7 +480,7 @@ theorem egpModelGraph_lower_bound_BAUGP
   exact DifferentialGeometry.Geometry.Fibration.blockGraph_norm_le_fderiv_of_own_block
     (κ := BlockTag L Z) (V := fun _ => WithLp 2 (ℝ² × ℝ))
     (φ := edgeModelComponent L Z i sgn c)
-    (fun t => (contDiff_egpModelComponent_BAUGP L Z i sgn c t).differentiable (by simp))
+    (fun t => (contDiff_edgeModelComponent L Z i sgn c t).differentiable (by simp))
     (.inr (.inr (.inl j))) blockLift norm_blockLift_apply
     (by simp only [edgeModelComponent, j, ite_true]) a x
 
@@ -500,7 +500,7 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem egpEdgeList_ratio_GAF4_BAUGP (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem edgeComparisonList_ratio_gt (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {i j : X} (hj : j ∈ edgeComparisonList L i) : 99 / 100 * ρ i < ρ j := by
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨-, y, hy1, hy2⟩ := hj
@@ -515,7 +515,7 @@ theorem egpEdgeList_ratio_GAF4_BAUGP (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 100
   have h := (lt_div_iff₀ (hρ i)).mp h1
   linarith
 
-theorem egpSlimList_ratio_GAF4_BAUGP (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
+theorem slimComparisonList_ratio_gt (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     {i j : X} (hj : j ∈ slimComparisonList L i) : 99 / 100 * ρ i < ρ j := by
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   obtain ⟨hjc, y, hy1, hy2⟩ := hj
@@ -545,7 +545,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-theorem egpModelGraph_marker_fderiv_GAFS_BAUGP
+theorem edgeModelGraph_marker_fderiv_eq_zero
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (i : X)
@@ -558,7 +558,7 @@ theorem egpModelGraph_marker_fderiv_GAFS_BAUGP
       = 0 := by
   classical
   have hΦ : DifferentiableAt ℝ (edgeModelGraph L Z i sgn c) a :=
-    ((contDiff_egpModelGraph_BAUGP L Z i sgn c).differentiable (by simp)) a
+    ((contDiff_edgeModelGraph L Z i sgn c).differentiable (by simp)) a
   have hval : ∀ y, edgeModelGraph L Z i sgn c y (.inr (.inr (.inl j))) =
       edgeModelComponent L Z i sgn c (.inr (.inr (.inl j))) y := fun _ => rfl
   by_cases hji : j.1 = i

@@ -508,7 +508,7 @@ theorem inv_cov_expand
     ((hb.metric_equiv k x).coercive hzMetric) V hVmd v
   simpa only [V, VTan, DifferentialGeometry.Geometry.Curvature.metricCov] using hcov
 
-theorem hess_inv_lower_aux
+theorem halfSqDist_hess_lower_bound
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
     (hcomplete : MetricComplete (I := I) (X.obj k))
@@ -721,7 +721,7 @@ theorem hess_inv_lower_aux
     (le_abs_self _).trans hKabs
   nlinarith
 
-theorem hess_inv_sixth_aux
+theorem halfSqDist_hess_lower_bound_one_sixth
     {X : PointedRiemannianSeq.{u, uE, uH} (I := I)}
     (hb : NormalCoordMetricBounds (I := I) X) (k : Nat)
     (hcomplete : MetricComplete (I := I) (X.obj k))
@@ -815,7 +815,7 @@ theorem hess_inv_sixth_aux
     HopfRinow.riemMetricSpace (I := I) (M := (X.obj k).M)
   dsimp only
   intro hρ hρq hρmetric hρexp hpairs
-  have hlower := hess_inv_lower_aux (I := I) hb k hcomplete hconn x hq he hf
+  have hlower := halfSqDist_hess_lower_bound (I := I) hb k hcomplete hconn x hq he hf
     happrox hw hzQ hzMetric v hρ hρq hρmetric hρexp hpairs
   have hqReal : 0 < (q : Real) := by exact_mod_cast hq
   have hqCoef : 12 * hb.metricC 1 * (q : Real) ≤ (2 / 3 : Real) := by
@@ -917,7 +917,7 @@ theorem hessian_halfSqDist_lower_bound
           (expMapDiffeo (I := I) Y.metric x xi))
         (expMapDiffeo (I := I) Y.metric x z)
         (dExp v) (dExp v) := by
-  exact IsNormalDiag.hess_inv_lower_aux (X := constSeq Y) (k := 0)
+  exact IsNormalDiag.halfSqDist_hess_lower_bound (X := constSeq Y) (k := 0)
     hb hcomplete hconn x hq he hf happrox hw hzQ hzMetric v
 
 theorem hessian_halfSqDist_sixth
@@ -980,7 +980,7 @@ theorem hessian_halfSqDist_sixth
           (expMapDiffeo (I := I) Y.metric x xi))
         (expMapDiffeo (I := I) Y.metric x z)
         (dExp v) (dExp v) := by
-  exact IsNormalDiag.hess_inv_sixth_aux (X := constSeq Y) (k := 0)
+  exact IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (X := constSeq Y) (k := 0)
     hb hcomplete hconn x hq he hf happrox heta hqAcc hw hzQ hzMetric v
 
 end Geometry.Riemannian

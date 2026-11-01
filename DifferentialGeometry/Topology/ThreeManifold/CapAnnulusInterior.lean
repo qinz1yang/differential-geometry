@@ -51,7 +51,7 @@ theorem capInteriorChart_apply (b : T.Boundary)
     C.capInteriorChart b B x = C.cap b (B ⟨x, hx.le⟩) :=
   (C.exists_capInteriorChart b B).choose_spec.2.2 x hx
 
-theorem norm_sphere_smul (q : Sphere × ℝ) (hq : 0 < q.2) :
+theorem norm_smul_sphere_of_pos (q : Sphere × ℝ) (hq : 0 < q.2) :
     ‖q.2 • q.1.val‖ = q.2 := by
   rw [norm_smul, Real.norm_eq_abs, abs_of_pos hq, norm_eq_of_mem_sphere, mul_one]
 
@@ -70,21 +70,21 @@ def capAnnulusInteriorChart (b : T.Boundary)
   constructor
   · rintro ⟨h0,h1⟩
     exact ⟨h0, by simpa only [mem_preimage, Manifold.spherePolarChart_apply,
-      mem_ball_zero_iff, norm_sphere_smul q h0] using h1⟩
+      mem_ball_zero_iff, norm_smul_sphere_of_pos q h0] using h1⟩
   · rintro ⟨h0,h1⟩
     refine ⟨h0, ?_⟩
     change q.2 • q.1.val ∈ ball (0 : E3) 1
-    rwa [mem_ball_zero_iff, norm_sphere_smul q h0]
+    rwa [mem_ball_zero_iff, norm_smul_sphere_of_pos q h0]
 
 theorem capAnnulusInteriorChart_apply (b : T.Boundary)
     (B : ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (v : Sphere)
     (q : Sphere × ℝ) (hq : q.2 ∈ Ioo (0 : ℝ) 1) :
     C.capAnnulusInteriorChart b B v q = C.cap b (B ⟨q.2 • q.1.val, by
-      rw [norm_sphere_smul q hq.1]
+      rw [norm_smul_sphere_of_pos q hq.1]
       exact hq.2.le⟩) :=
   by
     change C.capInteriorChart b B (q.2 • q.1.val) = _
-    exact C.capInteriorChart_apply b B (by rw [norm_sphere_smul q hq.1]; exact hq.2)
+    exact C.capInteriorChart_apply b B (by rw [norm_smul_sphere_of_pos q hq.1]; exact hq.2)
 
 theorem isLocalDiffeomorphAt_capAnnulusInteriorChart (b : T.Boundary)
     (B : ClosedCell 3 ≃ₘ⟮𝓡∂ 3, 𝓡∂ 3⟯ ClosedCell 3) (v : Sphere)
@@ -130,7 +130,7 @@ theorem capAnnulusInteriorChart_notMem_iUnion_capBallChart_closedBall
   rw [C.capAnnulusInteriorChart_apply b B v q ⟨hq0,hq.2⟩]
   apply C.cap_comp_homeomorph_notMem_iUnion_capBallChart_closedBall b B.toHomeomorph hsmall
   change 1 / 4 < ‖q.2 • q.1.val‖
-  rw [norm_sphere_smul q hq0]
+  rw [norm_smul_sphere_of_pos q hq0]
   exact hq.1
 
 end DifferentialGeometry.Topology.SphericalCapping

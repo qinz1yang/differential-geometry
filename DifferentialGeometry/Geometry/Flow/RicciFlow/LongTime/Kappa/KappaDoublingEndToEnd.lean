@@ -39,7 +39,7 @@ theorem exists_pre841Data_of_retention_blockRadius (P : OrientedThreeStage.{u})
       ((∃ C' : ℝ, ∃ k₀ : ℕ, ∀ j : ℕ, k₀ ≤ j → rad j ≤ C' * rad (j + 1)) →
       ∀ {A : ℝ}, 0 < A → CollarWindowSupply.{u} N.params →
       ModelConstraintsSupply N.params εProf.{u} →
-      N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P →
+      N.params.modelAccuracy ≤ epsilon0ScaleSeed N.epsilon N.C1 N.C2 P →
       ∀ (ind : ℕ → ℕ)
         (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
         (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ),

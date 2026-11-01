@@ -52,14 +52,14 @@ theorem edge_height_row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ
     (∀ k : L.edge.finite_centres.toFinset,
       type_of% (efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
         ((Set.Finite.mem_toFinset _).mp k.2)) ∧
-      type_of% (edp03_final_clauses_C14_EDPE L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2)) ∧
+      type_of% (height_edge_coord_smooth_and_close L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ
         hε0 hε ((Set.Finite.mem_toFinset _).mp k.2)) ∧
       type_of% (clauses L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2))) ∧
     type_of% (Ĉ.itemB_row hΔ2) :=
   ⟨fun k => ⟨efree L Ĉ.toChain.std.2.1 hμ hτ Ĉ.toChain.hlam hσc hb hγc hγc1 hβc1
       ((Set.Finite.mem_toFinset _).mp k.2),
-    edp03_final_clauses_C14_EDPE L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2),
+    height_edge_coord_smooth_and_close L Ĉ.toChain ((Set.Finite.mem_toFinset _).mp k.2),
     Ĉ.toChain.edge_height (Ĉ.rough.cw_nonneg 0) (Ĉ.rough.sigma_le 0).le hc hϑ hε0 hε
       ((Set.Finite.mem_toFinset _).mp k.2),
     clauses L Ĉ.toChain hc ((Set.Finite.mem_toFinset _).mp k.2)⟩,
@@ -67,7 +67,7 @@ theorem edge_height_row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ
 
 end Gaf02ChainE
 
-theorem edp03_row_C14Z_EDP23
+theorem edge_height_properties
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
     (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)

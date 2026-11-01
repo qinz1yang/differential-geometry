@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Analysis
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-theorem lipschitz_circle_parameter :
+theorem lipschitzWith_circleMap :
     LipschitzWith ⟨2 * Real.pi, by positivity⟩
       (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi)) := by
   have hd (t : ℝ) : HasDerivAt (fun t : ℝ => circleMap 0 1 (2 * Real.pi * t - Real.pi))
@@ -85,7 +85,7 @@ theorem norm_sq_le_boundary_energy_of_circle_anchor
       ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b : ℝ → F := fun t => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩) b :=
-    hu.comp lipschitz_circle_parameter
+    hu.comp lipschitzWith_circleMap
   have hb0 : b 0 = p := by simpa only [b, mul_zero, zero_sub] using hanchor
   obtain ⟨t, ht, htz⟩ := exists_unit_circle_parameter hz
   have he := norm_sub_start_sq_le_integral_deriv_sq hb ht
@@ -101,7 +101,7 @@ theorem integral_norm_sq_le_boundary_energy_of_circle_anchor
         ‖deriv (fun s => u (circleMap 0 1 (2 * Real.pi * s - Real.pi))) t‖ ^ 2 := by
   let b : ℝ → F := fun t => u (circleMap 0 1 (2 * Real.pi * t - Real.pi))
   have hb : LipschitzWith (C * ⟨2 * Real.pi, by positivity⟩) b :=
-    hu.comp lipschitz_circle_parameter
+    hu.comp lipschitzWith_circleMap
   have hb0 : b 0 = p := by simpa only [b, mul_zero, zero_sub] using hanchor
   have he := Calculus.integral_norm_sub_start_sq_le_integral_deriv_sq hb
   rw [hb0] at he

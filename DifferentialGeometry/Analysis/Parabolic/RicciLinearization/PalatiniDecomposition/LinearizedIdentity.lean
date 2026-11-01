@@ -305,7 +305,7 @@ private theorem lrFamily_covariantJetJointSmoothness (g₀ : SmoothRiemannianMet
   refine hCLM.congr (fun p _ => ?_)
   rfl
 
-lemma lrWindowOneThree_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
+lemma boundedFactorGridWindow_one_three_le (b : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j) {B : ℝ}
     (hB1 : b 1 ≤ B) :
     Combinatorics.boundedFactorGridWindow b 1 3 ≤ 1 + B + B ^ 2 := by
   classical
@@ -426,7 +426,7 @@ theorem exists_deTurckLieCovariantDerivativeTerm_basepointBackground_pairTraceRe
     have hb1 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 1) x
         ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x) ≤ (Csob1 * R) ^ 2 :=
       hCsob1 T hR hball x
-    exact lrWindowOneThree_le
+    exact boundedFactorGridWindow_one_three_le
       (fun l' => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l') x
         ((iteratedCovGrad (I := I) g₀ 0 2 l' T).toSection x))
       (fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _)

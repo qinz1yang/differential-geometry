@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimension
   [T3Space M] [SecondCountableTopology M]
 
 omit [T3Space M] [SecondCountableTopology M] in
-theorem preimage_component_isPreconnected_subset_R7E {U : Opens M} {ρ : M → ℝ} {c : ℝ} (x₀ : M)
+theorem preimage_component_isPreconnected_subset {U : Opens M} {ρ : M → ℝ} {c : ℝ} (x₀ : M)
     (S : Set U) (hS : IsPreconnected S) (hSρ : S ⊆ {x : U | ρ x ≤ c})
     (hSK : (S ∩ Subtype.val ⁻¹' connectedComponentIn {x | ρ x ≤ c} x₀).Nonempty) :
     S ⊆ Subtype.val ⁻¹' connectedComponentIn {x | ρ x ≤ c} x₀ := by
@@ -31,7 +31,7 @@ theorem preimage_component_isPreconnected_subset_R7E {U : Opens M} {ρ : M → �
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] [T3Space M]
   [SecondCountableTopology M] in
-theorem isCompact_sublevel_zero_U_R7E {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
+theorem isCompact_sublevel_zero_U {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
     {a : ℝ} (ha : 0 < a) (hcpt : IsCompact (closure {x | ρ x < a})) {U : Opens M}
     (hU : (U : Set M) = {x | ρ x < a}) :
     IsCompact {x : U | ρ (x : M) ≤ 0} := by
@@ -46,7 +46,7 @@ theorem isCompact_sublevel_zero_U_R7E {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ
     have : ρ x ≤ 0 := hx
     linarith)
 
-theorem exists_confined_morrey_disk_HC_R7E (hdim : Module.finrank ℝ E = 3)
+theorem exists_confined_morrey_disk (hdim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ)
     {a : ℝ} (ha : 0 < a) (hcpt : IsCompact (closure {x | ρ x < a}))
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -70,12 +70,12 @@ theorem exists_confined_morrey_disk_HC_R7E (hdim : Module.finrank ℝ E = 3)
   refine ⟨⟨interior (Subtype.val ⁻¹' connectedComponentIn {x | ρ x ≤ -b} x₀),
     isOpen_interior⟩, rfl, hSK, fun Γ hΓ hΓρ hspan => ?_⟩
   have hcpt' : IsCompact {x : U | ρ (x : M) ≤ -b + b} := by
-    have h := isCompact_sublevel_zero_U_R7E hρ ha hcpt hU
+    have h := isCompact_sublevel_zero_U hρ ha hcpt hU
     simpa only [neg_add_cancel] using h
-  exact exists_confined_morrey_disk hdim G (hρ.comp contMDiff_subtype_val) hδ hb hcpt'
+  exact Geometry.exists_confined_morrey_disk hdim G (hρ.comp contMDiff_subtype_val) hδ hb hcpt'
     hcoll hKc.isClosed hKρ hfr _ rfl hΓ hΓρ hspan
 
-theorem inf_K_eq_inf_Ko_HC_R7E (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
+theorem inf_K_eq_inf_Ko (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ : M → ℝ}
     (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) {a : ℝ} (ha : 0 < a)
     (hcpt : IsCompact (closure {x | ρ x < a}))
     (hcvx : ∀ x, 0 ≤ ρ x → ρ x < a → mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ρ x ≠ 0 ∧
@@ -101,10 +101,10 @@ theorem inf_K_eq_inf_Ko_HC_R7E (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {ρ :
   refine ⟨b, δ, hb, hδ, fun x₀ hx₀ Γ hΓρ => ?_⟩
   obtain ⟨hKc, -, hfr, hKρ, -⟩ := hcomp x₀ hx₀
   have hcpt' : IsCompact {x : U | ρ (x : M) ≤ -b + b} := by
-    have h := isCompact_sublevel_zero_U_R7E hρ ha hcpt hU
+    have h := isCompact_sublevel_zero_U hρ ha hcpt hU
     simpa only [neg_add_cancel] using h
-  exact (inf_K_eq_inf_Ko G (hρ.comp contMDiff_subtype_val) hδ hb hcpt' hcoll hKc.isClosed hKρ
-    hfr (fun S hSc hSρ hSK => preimage_component_isPreconnected_subset_R7E x₀ S hSc hSρ hSK)
+  exact (Geometry.inf_K_eq_inf_Ko G (hρ.comp contMDiff_subtype_val) hδ hb hcpt' hcoll hKc.isClosed hKρ
+    hfr (fun S hSc hSρ hSK => preimage_component_isPreconnected_subset x₀ S hSc hSρ hSK)
     _ rfl hΓρ).2.2
 
 end DifferentialGeometry.RicciFlow.LongTime

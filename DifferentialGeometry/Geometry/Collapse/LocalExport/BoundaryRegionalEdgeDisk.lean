@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
 import DifferentialGeometry.Geometry.Metric.NormalizedCenter
 
 set_option autoImplicit false

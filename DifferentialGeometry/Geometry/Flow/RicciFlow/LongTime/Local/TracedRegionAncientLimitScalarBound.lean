@@ -32,7 +32,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact
 
-theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_P6L :
+theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_local :
     ∃ epsW : ℝ, 0 < epsW ∧
     ∀ (H : ℕ → ObservedHistory.{u}) (t : ∀ n, Icc (0 : ℝ) (H n).horizon)
     (y : ∀ n, ((H n).stageAt (t n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n),
@@ -191,7 +191,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
                   ∃ C : ℝ, ∀ s ≤ 0, ∀ x : P.M, metricScalarAt (G s) x ≤ C := by
   obtain ⟨epsW, hepsW, hB11⟩ :=
     exists_scalar_bound_of_ancient_pointed_flow_limit_of_approximants_of_time_lipschitz.{u}
-  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_P6L.{u}
+  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_of_survivor_maps_local.{u}
   refine ⟨epsW, hepsW, ?_⟩
   intro H t y R hR hRlim htraced r₀ w hr₀ hw hseed κ hκ ρnc hradii hkappa Phi hPhi hpinch eps C1
     C2 Cs Cq Ctime qs qcan heps hepsW' hqs hqcan hwit hderiv X
@@ -437,7 +437,7 @@ theorem exists_bounded_ancient_pointed_flow_limit_of_spatially_canonical_before_
       have hav' : (t n : ℝ) - 2 * ((k + 2 : ℕ) : ℝ) / R n ≤ v := by rw [← ha]; exact hav
       exact hdn x hxW v hvt hav' hvt₀ hreg
         (tr0.restrictFirst ((H n).activeStage_mono hav) ((H n).activeStage_mono hvt)) hq
-    exact abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (H n) (t n) (hR n) Ctime.2
+    exact abs_derivWithin_scalar_le_of_survivor_maps_of_lt_local (H n) (t n) (hR n) Ctime.2
       (by rw [mul_comm]; exact hqcan n) a ha fs hfs hp hderS
       ⟨by
         have hslo := hs.1

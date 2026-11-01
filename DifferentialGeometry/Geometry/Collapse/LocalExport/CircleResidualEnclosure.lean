@@ -25,7 +25,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem circlePacket_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
+theorem circleChart_residual_enclosure {M Y : Type*} [MetricSpace M] [MetricSpace Y] {q : M}
     {a : Y} {β : ℝ} (F : KleinerLottApprox q (WithLp.toLp 2 ((0 : ℝ²), a)) β) (hβ : β ≤ 1 / 200)
     (hres : ∀ x ∈ ball q 200, dist (F.toFun x).snd a < 1) {η : M → ℝ²}
     (hclose : ∀ x ∈ ball q 200, ‖η x - (F.toFun x).fst‖ < 1 / 10) :
@@ -99,7 +99,7 @@ theorem exists_circleChart_with_tests_residual_at_scale :
     hres X j C cC (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp Y a σ β
       (hσ.trans (min_le_right _ _)) (hβ.trans ((min_le_right _ _).trans (min_le_left _ _))) f F x
       ((mem_ball.mp hx).le.trans (by norm_num))
-  exact circlePacket_residual_enclosure F
+  exact circleChart_residual_enclosure F
     (hβ.trans ((min_le_right _ _).trans (min_le_right _ _))) hres'
     (fun x hx => (hadapt x hx).trans hγ1)
 

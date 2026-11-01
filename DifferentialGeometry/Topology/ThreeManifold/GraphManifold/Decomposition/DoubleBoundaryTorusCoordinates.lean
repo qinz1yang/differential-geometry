@@ -148,7 +148,7 @@ theorem exists_doubleBoundaryTorusCoordinates :
     simp only [seamFlipChart_apply, neg_neg]
     change T2.seam j2 (f1 t, s / (δ1 * δ2)) = _
     rw [← div_div, hR2 (f1 t) (s / δ1) hd0 hd2, f1.symm_apply_apply,
-      BoundaryTori.shrink_collar_apply, physicalDepth_halfPoint hδ1 hs]
+      BoundaryTori.shrink_collar_apply, halfSpaceScale_halfSpacePoint_div hδ1 hs]
   · intro t s hs hlt
     have hd0 : 0 ≤ s / δ1 := div_nonneg hs hδ1.le
     have hd2 : s / δ1 < δ2 := (div_lt_iff₀ hδ1).mpr (by rw [mul_comm]; exact hlt)
@@ -158,6 +158,6 @@ theorem exists_doubleBoundaryTorusCoordinates :
     simp only [seamFlipChart_apply]
     change T2.seam j2 (f1 t, -(s / (δ1 * δ2))) = _
     rw [← div_div, hL2 (f1 t) (s / δ1) hd0 hd2, hport _ hp,
-      physicalDepth_halfPoint hδ1 hs]
+      halfSpaceScale_halfSpacePoint_div hδ1 hs]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

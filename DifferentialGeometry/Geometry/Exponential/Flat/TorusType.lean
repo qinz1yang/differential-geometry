@@ -18,7 +18,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] in
-theorem injective_mfderiv_coe_comp (L : E →L[ℝ] ℝ) (y : E) :
+theorem eq_of_mfderiv_addCircle_coe_eq (L : E →L[ℝ] ℝ) (y : E) :
     ∀ u u', mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u =
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (fun z => (L z : AddCircle (1 : ℝ))) y u' → L u = L u' := by
   have hc : MDifferentiableAt 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun t : ℝ => (t : AddCircle (1 : ℝ))) (L y) :=
@@ -85,8 +85,8 @@ theorem nonempty_diffeomorph_addCircle_prod_of_periodic_cover (hdim : Module.fin
   have hpair_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) pair y) := by
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by simp)) (h₂.mdifferentiableAt (by simp))] at h
-    have e1 := injective_mfderiv_coe_comp c₁ y u u' (congrArg Prod.fst h)
-    have e2 := injective_mfderiv_coe_comp c₂ y u u' (congrArg Prod.snd h)
+    have e1 := eq_of_mfderiv_addCircle_coe_eq c₁ y u u' (congrArg Prod.fst h)
+    have e2 := eq_of_mfderiv_addCircle_coe_eq c₂ y u u' (congrArg Prod.snd h)
     rw [← hrepr u, ← hrepr u', e1, e2]
   have hpair : IsLocalDiffeomorph 𝓘(ℝ, E) (𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)) ∞ pair :=
     DifferentialGeometry.Topology.Manifold.isLocalDiffeomorph_of_injective_mfderiv pair hpair_s

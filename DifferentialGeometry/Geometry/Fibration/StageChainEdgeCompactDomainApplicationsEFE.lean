@@ -26,7 +26,7 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem eventually_fdc02_edgeCompactDomain_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
+theorem eventually_edgeCompactDomain {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -90,7 +90,7 @@ theorem eventually_fdc02_edgeCompactDomain_C14Z_EFE {Δ β₂ Λ₀ : ℝ} (hΔ 
                   C.edgeProj '' {x : C.edgeSource |
                     (x : Y i) ∈ C.toGaf02ChainE.cutM2 K₃.carrier ∧
                       C.edgeHeight x ≤ 4 * Δ} ∩ U = {c | c ∈ U ∧ 0 ≤ φ c} := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn

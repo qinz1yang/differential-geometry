@@ -205,12 +205,12 @@ theorem mfderiv_ratioS_ne_zero (p : SphereCarrier.{0}) (hp : 0 < (sphereSecond p
   have := mfderiv_ratioS_ne_zero_chart (graphInv p) hv₀src hv₀ne
   rwa [hpv] at this
 
-theorem ratioBall_eq_zero_iff_STI {p : Wc.Carrier} :
+theorem ratioBall_eq_zero_iff {p : Wc.Carrier} :
     ratioBall p = 0 ↔ (sphereSecond p.val).re = 4 / 5 := by
   rw [ratioBall, ratioS, capLevel, sub_eq_zero]
   exact eq_comm
 
-theorem ratioBall_le_zero_iff_STI {p : Wc.Carrier} :
+theorem ratioBall_le_zero_iff {p : Wc.Carrier} :
     ratioBall p ≤ 0 ↔ 4 / 5 ≤ (sphereSecond p.val).re := by
   rw [ratioBall, ratioS, capLevel, sub_nonpos]
 
@@ -224,7 +224,7 @@ theorem cliffordHeight_lt_of_ratio {p : Wc.Carrier} (h : 4 / 5 ≤ (sphereSecond
 
 theorem ratioBall_regular (p : Wc.Carrier) (hp : ratioBall p = 0) :
     mfderiv (𝓡∂ 3) 𝓘(ℝ, ℝ) ratioBall p ≠ 0 := by
-  have hre := ratioBall_eq_zero_iff_STI.1 hp
+  have hre := ratioBall_eq_zero_iff.1 hp
   have hval := solidTorusAtlas.mfderiv_subtypeVal_bijective p
   have hf := mfderiv_ratioS_ne_zero p.val (by rw [hre]; norm_num) (by rw [hre]; norm_num)
   have hchain := mfderiv_comp p
@@ -281,14 +281,14 @@ theorem range_capPiece : range capPiece.map = {p | ratioBall p ≤ 0} := by
   · rintro ⟨x₀, rfl⟩
     let x : ClosedCell 3 := x₀
     change ratioBall (capW x) ≤ 0
-    rw [ratioBall_le_zero_iff_STI]
+    rw [ratioBall_le_zero_iff]
     change 4 / 5 ≤ (sphereSecond (capS x)).re
     rw [re_second_capS]
     apply Real.le_sqrt_of_sq_le
     have := x.property
     nlinarith [norm_nonneg x.val]
   · intro hp
-    obtain ⟨x, hx, -⟩ := exists_cap_preimage (ratioBall_le_zero_iff_STI.1 hp)
+    obtain ⟨x, hx, -⟩ := exists_cap_preimage (ratioBall_le_zero_iff.1 hp)
     exact ⟨x, hx⟩
 
 theorem closedCell_isBoundaryPoint {x : ClosedCell 3} :
@@ -305,13 +305,13 @@ theorem pieceBoundary_capPiece :
     let x : ClosedCell 3 := x₀
     have h1 : ‖x.val‖ = 1 := closedCell_isBoundaryPoint.1 hx
     change ratioBall (capW x) = 0
-    rw [ratioBall_eq_zero_iff_STI]
+    rw [ratioBall_eq_zero_iff]
     change (sphereSecond (capS x)).re = 4 / 5
     rw [re_second_capS, h1]
     rw [show (1 : ℝ) - 9 / 25 * 1 ^ 2 = (4 / 5) ^ 2 by norm_num]
     exact Real.sqrt_sq (by norm_num)
   · intro hp
-    have hre := ratioBall_eq_zero_iff_STI.1 hp
+    have hre := ratioBall_eq_zero_iff.1 hp
     obtain ⟨x, hx, hn⟩ := exists_cap_preimage (by rw [hre])
     refine ⟨x, closedCell_isBoundaryPoint.2 ?_, hx⟩
     rw [hre] at hn
@@ -336,7 +336,7 @@ def ballZeroDomains : ZeroDomains Wc where
   ratio_smooth _ := contMDiff_ratioBall
   ratio_regular _ p hp := ratioBall_regular p hp
   zero_subset_near _ _ hp :=
-    cliffordHeight_lt_of_ratio ((ratioBall_eq_zero_iff_STI.1 hp).ge)
+    cliffordHeight_lt_of_ratio ((ratioBall_eq_zero_iff.1 hp).ge)
   boundary_eq _ := pieceBoundary_capPiece
   range_eq _ := range_capPiece
   model _ := Sum.inl (.ball (Diffeomorph.refl (𝓡∂ 3) (ClosedCell 3) ∞))
@@ -358,7 +358,7 @@ theorem ball_cusp_disjoint :
   rw [RadialBand.cuspToCarrier_range] at hc
   have hr : p ∈ range capPiece.map := hp
   rw [range_capPiece] at hr
-  have := height_lt_of_ratio (ratioBall_le_zero_iff_STI.1 hr)
+  have := height_lt_of_ratio (ratioBall_le_zero_iff.1 hr)
   have hc' : -(1 / 4 : ℝ) ≤ RadialBand.height p := hc
   linarith
 

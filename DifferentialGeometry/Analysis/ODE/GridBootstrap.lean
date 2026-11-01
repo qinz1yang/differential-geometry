@@ -15,7 +15,7 @@ open scoped NNReal Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem exists_grid_le {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
+theorem exists_grid_point_mem_Icc {σ v β R : ℝ} (hβ : 0 < β) (hR : 0 < R) (hvσ : v ≤ σ) :
     ∃ j : ℕ, v ≤ σ - j * β / R ∧ σ - j * β / R - v ≤ β / R := by
   have h0 : 0 ≤ (σ - v) * R / β := div_nonneg (mul_nonneg (by linarith) hR.le) hβ.le
   refine ⟨⌊(σ - v) * R / β⌋₊, ?_, ?_⟩
@@ -221,7 +221,7 @@ theorem le_two_mul_of_grid_anchor_of_quadratic_deriv_bound
     (hstep : 2 * C * Q * β ≤ 1) :
     ∀ t ∈ Icc a σ, f t ≤ 2 * (Q * R) := by
   intro t ht
-  obtain ⟨j, hjt, hjw⟩ := exists_grid_le (v := t) hβ hR ht.2
+  obtain ⟨j, hjt, hjw⟩ := exists_grid_point_mem_Icc (v := t) hβ hR ht.2
   let w : ℝ := σ - j * β / R
   have hwt : t ≤ w := hjt
   have hwσ : w ≤ σ := by

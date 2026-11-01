@@ -1726,7 +1726,7 @@ theorem local_radial_identification_of_minimizer_engine
 
 omit [RiemannianBundle (fun x : M => TangentSpace I x)] in
 omit [I.Boundaryless] [CompleteSpace E] [T2Space (TangentBundle I M)] in
-lemma norm_le_sqrt_inner_div_sqrt_coercive
+lemma norm_le_sqrt_inner_div_sqrt_metricCoerciveConst
     (g : SmoothRiemannianMetric I M) (c : M) (x : E) :
     ‖x‖ ≤ Real.sqrt (g.inner c x x) / Real.sqrt (metricCoerciveConst (I := I) g c) := by
   have hc_pos : 0 < metricCoerciveConst (I := I) g c := metricCoerciveConst_pos (I := I) g c
@@ -1877,7 +1877,7 @@ private theorem path_confined_to_normalBall
       rw [hK_def]
       refine ⟨ψ (γ s), ?_, ?_⟩
       · rw [Metric.mem_closedBall, dist_zero_right]
-        have hnb := norm_le_sqrt_inner_div_sqrt_coercive (I := I) g c (ψ (γ s))
+        have hnb := norm_le_sqrt_inner_div_sqrt_metricCoerciveConst (I := I) g c (ψ (γ s))
         rw [← hsc_def] at hnb
         have hρs_eq : Real.sqrt (g.inner c (ψ (γ s)) (ψ (γ s))) = ρ s := rfl
         rw [hρs_eq] at hnb

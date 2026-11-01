@@ -78,7 +78,7 @@ theorem exists_regional_slimFamily_vs {Δ σs vs : ℝ} (hΔ1 : 1 ≤ Δ) (hσs 
   classical
   have hΔpos : 0 < Δ := by linarith only [hΔ1]
   obtain ⟨βs₀, hβs₀, hslimc⟩ := exists_slimChart_vs.{0, 0, 0, 0} hΔ1 hσs hσs1 hvs
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
+  obtain ⟨βf, hβf, hfib⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
   obtain ⟨βm, hβm, hmod⟩ :=
     slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv Aprof
   refine ⟨min βs₀ (min βf βm), lt_min hβs₀ (lt_min hβf hβm), fun X mX _ _ _ _ _ _ g hmetric o ρ

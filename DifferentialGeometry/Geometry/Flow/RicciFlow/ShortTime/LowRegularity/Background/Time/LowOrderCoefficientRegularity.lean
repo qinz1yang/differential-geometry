@@ -70,7 +70,7 @@ private theorem zeroData_a1
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem lowJet_zero
+theorem covariantJetNormSq_zero
     (g : SmoothRiemannianMetric I M) (r s m : ℕ) :
     covariantJetNormSq (I := I) (M := M) g m
         (0 : SmoothCcTensor g r s) = 0 := by
@@ -89,7 +89,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 3 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   have hLo : ∀ W : SmoothCcTensor g 0 2,
@@ -98,7 +98,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 2 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   obtain ⟨hHiNorm, hLoNorm, _⟩ := hpair

@@ -151,7 +151,7 @@ theorem fderiv_sgpFullGraph_own (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a z : ℝ) :
     fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a z (.inr (.inl i)) =
       sgpBlockEmbed (WithLp.toLp 2 (z, (0 : ℝ))) := by
-  have hfd := fderiv_orthogonalBlocks_apply_SGP4 (sgpFullTag L Z i sgn c zsgn zc) (a := a)
+  have hfd := fderiv_orthogonalBlocks_apply_component (sgpFullTag L Z i sgn c zsgn zc) (a := a)
     (fun t => (contDiff_sgpFullTag L Z i sgn c zsgn zc t).differentiable (by simp) _) z
     (.inr (.inl i))
   change fderiv ℝ (orthogonalBlocks (sgpFullTag L Z i sgn c zsgn zc)) a z (.inr (.inl i)) = _
@@ -341,7 +341,7 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   have hi := (Set.Finite.mem_toFinset _).mp i.2
   have hηp8 : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       8 * 10 ^ 5 * Δ := hηp.trans h78
-  have hfm := sgp05_full_marker P.toLocalChartFamily P.zero i hp hηp8 hpq
+  have hfm := slim_cutoff_and_coord_eq_of_cgpProjMap_eq P.toLocalChartFamily P.zero i hp hηp8 hpq
   obtain ⟨hcut, hηq⟩ := hfm
   have hqts : q ∈ tsupport (P.slim.cutoff i.1) := by
     apply subset_tsupport
@@ -356,7 +356,7 @@ private theorem sgp05_rank_at_preimage_SGP5 {Δ eg : ℝ} (hΔ : 1 ≤ Δ)
   have hηq8 : |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q| ≤
       8 * 10 ^ 5 * Δ := by rw [hηq]; exact hηp8
   have hSGq := (hSG q hqL hηq8).2
-  have hrb := sgp05_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
+  have hrb := slim_reference_bounds P.slim hΔ hσs hσ1 hβref hi hqD
   obtain ⟨hlow, hup⟩ := hrb
   have hs01 := slim_comparison_list P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hσs.le hσ1.le hi
   obtain ⟨-, -, -, huniq, hzero01, -⟩ := hs01

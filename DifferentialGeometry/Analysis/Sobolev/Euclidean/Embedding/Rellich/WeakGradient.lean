@@ -53,7 +53,7 @@ private theorem exists_subseq_tendsto_inner_gradient (hΩ : IsOpen Ω)
         (Classical.choose (hf (σ n)).2)) z) atTop
         (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness hv) z)) := by
   obtain ⟨_, σ, G, hσ, _, hw, hG⟩ :=
-    exists_weakly_convergent_gradients_of_tendsto_L2 hΩ hf hv.memLp hbound hlim
+    exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ hf hv.memLp hbound hlim
   rw [gradLpOfWitness_eq_of_hasWeakPartialDeriv hΩ hv hG] at hw
   exact ⟨σ, hσ, hw⟩
 

@@ -594,7 +594,7 @@ theorem slim_core (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
       (fun a ha b hb => (hsec b ((slim_section_balls hΔ ha).2 b hb).1).2.2.2.2)
       (C.slim_hplat j hO secE hsec)
 
-theorem cgp07_slim_of_graph_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem slim_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.slim.finite_centres.toFinset) (sgn cc zsgn zc : X → ℝ)
     (hsgn : ∀ j, |sgn j| ≤ 1) (hzsgn : ∀ k, |zsgn k| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1),
@@ -649,7 +649,7 @@ theorem slim_chart_one_sheet (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
               K) :=
   by
     obtain ⟨sgn, cc, zsgn, zc, hsgn, hzsgn, hcl⟩ := R.slim j
-    exact C.cgp07_slim_of_graph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl
+    exact C.slim_chart_one_sheet_of_graph R j sgn cc zsgn zc hsgn hzsgn hcl
 
 end Gaf02Chain
 

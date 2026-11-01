@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProducersFinalLocKFP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosGFCDextJ16
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapWireJ6P6HGW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalRadiusProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentCutoffNeckScaleBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -563,7 +563,7 @@ theorem canonicalNeighborhoodContract_of_recentCutoffProducers {P : OrientedThre
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-theorem hgapJF8_locCR_of_producers_J16_J6R {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localCanonicalRadiusControl_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))

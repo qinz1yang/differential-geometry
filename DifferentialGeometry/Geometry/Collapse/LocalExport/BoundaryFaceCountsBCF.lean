@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
 
 set_option autoImplicit false

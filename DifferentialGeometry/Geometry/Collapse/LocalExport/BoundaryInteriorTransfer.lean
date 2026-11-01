@@ -214,7 +214,7 @@ theorem completion_isometric_region
     (mem_interior_of_distanceToBoundary_pos W g (lt_of_le_of_lt zero_le hx)),
     fun x hx v w => (interiorInclusion_symm_isometric_of_eq W g ĝ heq hx v w).symm⟩
 
-theorem sectionalBoundedBelowAt_completion_iff_BDRY1
+theorem sectionalBoundedBelowAt_completion_iff
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 5 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     {ρ : ℝ} (hρ : 0 < ρ) (x : W.pieceInterior ⊤)

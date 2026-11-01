@@ -101,7 +101,7 @@ def reconstructionDiffeomorph : ClosedOrientedManifold.OrientedDiffeomorph
     T.quotientManifold.toClosedOrientedManifold P.toClosedOrientedManifold :=
   P.pullbackOrientedDiffeomorph T.assembledHomeomorph
 
-def assembly : Smooth T.gluing := by
+def smoothGluing : Smooth T.gluing := by
   let Q := T.quotientManifold
   let : ChartedSpace (EuclideanSpace ℝ (Fin 3)) T.gluing.Assembled := Q.charts
   let : IsManifold (𝓡 3) ∞ T.gluing.Assembled := Q.smooth
@@ -168,13 +168,13 @@ def assembly : Smooth T.gluing := by
     rw [T.seam_negative i t s hs h, he]
     exact T.reconstruction.symm_apply_apply _
 
-def assemblyReconstruction : T.assembly.Reconstruction P := T.reconstructionDiffeomorph
+def assemblyReconstruction : T.smoothGluing.Reconstruction P := T.reconstructionDiffeomorph
 
 def toTorusDecomposition : TorusDecomposition P where
   carrier := T.cutCarrier
   components := T.components
   boundary := T.gluing
-  reconstructionAtlas := T.assembly
+  reconstructionAtlas := T.smoothGluing
   reconstruction := T.assemblyReconstruction
   leftPiece := T.leftPiece
   rightPiece := T.rightPiece

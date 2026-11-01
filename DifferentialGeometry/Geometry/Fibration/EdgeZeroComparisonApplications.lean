@@ -153,7 +153,7 @@ theorem edgeComparison_row {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β
                   |(P.zero.zero k hk).radius / ρ i *
                       mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
                     a₀ * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| < θ := by
-  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := egp04_row hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := edge_slim_coordinate_c1_alignment hΔ hβ₂ hβ₂1 hθ hθ1
   obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := zero_row hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨max L₁ L₂, min η₁ η₂, lt_max_of_lt_left hL₁, lt_min hη₁ hη₂, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb

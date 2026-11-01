@@ -79,7 +79,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem mixed_real_holder_two_nonneg
+theorem integral_mul_le_Lp_mul_Lq_of_nonneg
     (g : SmoothRiemannianMetric I M) (φ ψ : M → ℝ)
     (hφc : Continuous φ) (hψc : Continuous ψ)
     (hφ0 : ∀ x, 0 ≤ φ x) (hψ0 : ∀ x, 0 ≤ ψ x)
@@ -138,7 +138,7 @@ theorem mixed_real_holder_two_nonneg
   exact (ENNReal.ofReal_le_ofReal_iff hrhs_nn).mp hHolder
 
 open DifferentialGeometry.Analysis.Sobolev.Tensor in
-theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
+theorem integral_iteratedCovGrad_fiberNormSq_prod_le
     (g : SmoothRiemannianMetric I M) (r s₁ s₂ k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ (S : Integral.L2.SmoothCcTensor g r s₁) (T : Integral.L2.SmoothCcTensor g 0 s₂)
@@ -345,7 +345,7 @@ theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
           rw [hp, hq, inv_div, inv_div, ← add_div,
             show (i : ℝ) + l = (m : ℝ) by rw [hm, Nat.cast_add]]
           exact div_self (ne_of_gt hm_posR)
-        have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
+        have hHolder := integral_mul_le_Lp_mul_Lq_of_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
         have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
         have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
@@ -380,7 +380,7 @@ theorem operatorFieldApplication_integrated_grid_twoTerm_mixed
           rw [hIφp]; exact integral_nonneg (fun x => Real.rpow_nonneg (hSj_nn i x) _)
         have hIψq_nn : 0 ≤ Iψq := by
           rw [hIψq]; exact integral_nonneg (fun x => Real.rpow_nonneg (hTj_nn l x) _)
-        have hys := young_term_split wi wl (CSf m) (CTf m) ΛS ΛT
+        have hys := young_inequality_two_term wi wl (CSf m) (CTf m) ΛS ΛT
           ‖iteratedCovGrad (I := I) g r s₁ m S‖
           ‖iteratedCovGrad (I := I) g 0 s₂ m T‖
           Iφp Iψq hwi_nn hwl_nn hwsum (hCSf_nn m) (hCTf_nn m) hΛS hΛT
@@ -520,7 +520,7 @@ theorem ccTensorContract_topOrder_l2_twoTerm_mixed_le
   have : IsFiniteMeasure (riemannianVolumeMeasure (I := I) (M := M) g₀) :=
     riemannianVolumeMeasure_isFiniteMeasure_of_compactSpace g₀
   obtain ⟨Cgrid, hCgrid_nn, hCgrid⟩ :=
-    operatorFieldApplication_integrated_grid_twoTerm_mixed (I := I) g₀ b₀ s₀ b₀ q
+    integral_iteratedCovGrad_fiberNormSq_prod_le (I := I) g₀ b₀ s₀ b₀ q
   set Gk : ℝ := diagonalGridGrowthFactor (E := E) q with hGk
   have hGk_nn : 0 ≤ Gk := operatorFieldApplicationGdiag_nonneg (E := E) q
   refine ⟨Gk * Cgrid, by positivity, ?_⟩
@@ -703,7 +703,7 @@ theorem deTurckSmoothRemainderDiff_supercritical_pointwise_jet_le_fixedWindow
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem iteratedCovGrad_compWindow_l2_eq
+theorem normSq_iteratedCovGrad_iteratedCovGrad_eq
     (g₀ : SmoothRiemannianMetric I M) (m l : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 := by
@@ -731,7 +731,7 @@ theorem iteratedCovGrad_compWindow_l2_eq
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem iteratedCovGrad_compWindow_jetSum_le
+theorem jetSum_iteratedCovGrad_iteratedCovGrad_le
     (g₀ : SmoothRiemannianMetric I M) (q m : ℕ) (W : SmoothCcTensor g₀ 0 2) :
     (∑ l ∈ Finset.range (q + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) ≤
@@ -740,7 +740,7 @@ theorem iteratedCovGrad_compWindow_jetSum_le
         ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l (iteratedCovGrad (I := I) g₀ 0 2 m W)‖ ^ 2) =
       ∑ l ∈ Finset.range (q + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 2 (m + l) W‖ ^ 2 from
-    Finset.sum_congr rfl (fun l _ => iteratedCovGrad_compWindow_l2_eq (I := I) g₀ m l W)]
+    Finset.sum_congr rfl (fun l _ => normSq_iteratedCovGrad_iteratedCovGrad_eq (I := I) g₀ m l W)]
   set f : ℕ → ℝ := fun i => ‖iteratedCovGrad (I := I) g₀ 0 2 i W‖ ^ 2 with hf_def
   have hf_nn : ∀ i, 0 ≤ f i := fun i => sq_nonneg _
   have himg : (Finset.range (q + 1)).image (fun l => m + l) ⊆ Finset.range (q + m + 1) := by

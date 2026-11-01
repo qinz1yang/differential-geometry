@@ -1096,7 +1096,7 @@ theorem support (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
   simp only [cfsBufferedEdgeCutoff, hz, Finset.sum_const_zero]
   exact cfsRamp_eq_zero hχ0 (by norm_num) (by norm_num)
 
-theorem cfs23_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
+theorem bufferedEdgeCutoff_fderiv_le_on_segment (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, χ t = 0)
     (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1) {P : ℝ} (hP1 : 1 ≤ P)
     (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (hu : ∀ i, ‖u i‖ ≤ 1) (hv : ∀ i, ‖v i‖ ≤ 1)
     (hxρ : ‖xρ‖ ≤ 1) (hx1 : ‖x1‖ ≤ 1) (hx2 : ‖x2‖ ≤ 1) {X : Type*} (hΔ : 1 ≤ Δ)
@@ -1348,7 +1348,7 @@ theorem bufferedEdgeCutoff_row (hχ : ContDiff ℝ ∞ χ) (hχ0 : ∀ t ≤ 0, 
       calc ρ p * (h (t p / Δ) * cfsRamp χ (1 / 2) 1 (∑ j, ζ j p)) ≤ ρ p * 1 :=
             mul_le_mul_of_nonneg_left hz1 (hρ p).le
         _ = ρ p := mul_one _
-    exact cfs23_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ hζI
+    exact bufferedEdgeCutoff_fderiv_le_on_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ hζI
       F f (fun i p => (hblock i p).2) hcount (fun i p hζ => (hcomp i p hζ).2.1) hpert hZM hxρF
       hx2F p hs
 

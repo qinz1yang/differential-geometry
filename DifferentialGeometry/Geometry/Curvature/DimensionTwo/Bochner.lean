@@ -81,10 +81,10 @@ theorem surfaceEntropy_hessian_norm_eq_chart
     (hessTensorAt (I := I) g f x)]
   unfold coordInner0S
   simp only [tensor0SComponent_apply]
-  rw [chartHessFrobeniusSq_def, fin_two_sum_rewrite]
+  rw [chartHessFrobeniusSq_def, sum_fin_two_eq_sum_sum]
   refine Finset.sum_congr rfl (fun i _ => ?_)
   refine Finset.sum_congr rfl (fun j _ => ?_)
-  rw [fin_two_sum_rewrite]
+  rw [sum_fin_two_eq_sum_sum]
   refine Finset.sum_congr rfl (fun k _ => ?_)
   refine Finset.sum_congr rfl (fun l _ => ?_)
   have hprod :

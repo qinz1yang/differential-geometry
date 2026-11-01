@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMixedBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -38,7 +38,7 @@ private theorem mixed_bound_of_curvature (S : PartialStandardSolution)
     exact (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
       ⟨ht.1, (ENNReal.ofReal_le_ofReal ht.2.le).trans_lt hθT⟩
   have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric S.domain S.smooth
-  have hh := curvature_endpoint_mixed_bound θ hθ N K A _ S.toSolutionOn S.isSolutionOn
+  have hh := mixed_curvature_bound_on_slab θ hθ N K A _ S.toSolutionOn S.isSolutionOn
     (uniqueDiffOn_lifetimeInterval S.lifetime S.lifetime_pos) hg (original_regular_dense S)
     (Or.inl (S.complete 0 (hslab ⟨le_rfl, hθ⟩))) hslab hreg hcurv
     (fun k _ x => hinit k x)

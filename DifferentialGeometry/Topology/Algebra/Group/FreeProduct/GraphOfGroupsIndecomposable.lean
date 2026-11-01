@@ -147,7 +147,7 @@ theorem coprodI_index_eq_of_of_eq {ι : Type v} {M : ι → Type u} [∀ i, Grou
   have hw := neWord_toWord_eq_of_prod_eq (NeWord.singleton a ha) (NeWord.singleton b hb)
     (by rw [NeWord.prod_singleton, NeWord.prod_singleton, h])
   have hf := congrArg Word.fstIdx hw
-  rw [neWord_fstIdx_toWord, neWord_fstIdx_toWord] at hf
+  rw [neWord_toWord_fstIdx, neWord_toWord_fstIdx] at hf
   exact Option.some.inj hf
 
 theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
@@ -187,7 +187,7 @@ theorem conjugateSubgroup_factor_malnormal {ι : Type v} {M : ι → Type u}
     have hk : k ≠ i := by
       intro hki
       apply p.fstIdx_ne
-      rw [← hw, neWord_fstIdx_toWord, hki]
+      rw [← hw, neWord_toWord_fstIdx, hki]
     have hwp : w.prod = p.tail.prod := by
       change w.toWord.prod = _
       rw [hw]

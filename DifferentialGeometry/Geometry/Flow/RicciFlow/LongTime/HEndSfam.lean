@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepWrap_O74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxAmbientIsotopy
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hEndSfam_v3_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_slice_approximation_family_of_near_isometry {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hHG06 : ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
@@ -198,7 +198,7 @@ theorem hEndSfam_v3_O74 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (f s hs (E (μ, y))) r)
     := by
   intro old Hold sold mold Rold H S Φ C hcan hgo hW hESC hMIN
-  exact hEnd_O74 F H wstar a S Φ C hcan hHG06 hHPS01 (hHG03 H).some (hthickW'F H S Φ hW)
+  exact exists_sliceApprox_ambientIsotopy F H wstar a S Φ C hcan hHG06 hHPS01 (hHG03 H).some (hthickW'F H S Φ hW)
     (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN
       (hold F H old Hold sold mold hHG06 hPRrev hgo) (hNewLimF old Hold sold mold H))
 

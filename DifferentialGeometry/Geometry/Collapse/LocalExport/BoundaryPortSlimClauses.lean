@@ -56,7 +56,7 @@ end SlimOn
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem stageDomain_two (Δ : ℝ) : stageDomain_BIF Δ 2 = 950000 * Δ :=
+theorem stageDomain_two (Δ : ℝ) : boundaryStageDomain Δ 2 = 950000 * Δ :=
   rfl
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -107,7 +107,7 @@ theorem slim_preimage_mem_core (hΔ : 0 < Δ) (j : S.SlimIdx) {p q : W.pieceInte
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val)) :
     letI := inducedMetricSpace S.completion.metric
     ((dist q j.1 < 1000000 * Δ * S.rho j.1 ∧ |S.slimEta j.1 q| ≤ 8 * (100000 * Δ)) ∧
-      dist q j.1 < stageDomain_BIF Δ 2 * S.rho j.1 ∧ S.slimEta j.1 q = S.slimEta j.1 p) ∧
+      dist q j.1 < boundaryStageDomain Δ 2 * S.rho j.1 ∧ S.slimEta j.1 q = S.slimEta j.1 p) ∧
       (letI := S.completion.complete; S.family.slim.cutoff j.1 q) = 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -121,7 +121,7 @@ theorem slim_preimage_mem_core (hΔ : 0 < Δ) (j : S.SlimIdx) {p q : W.pieceInte
   have hv := congrArg (S.slimVector j) hpq
   rw [S.slimVector_stageTwo j q, S.slimVector_stageTwo j p, hcp, hcq, mul_one] at hv
   have hηq : S.slimEta j.1 q = S.slimEta j.1 p :=
-    planeAxis_injective_SGP3 (smul_right_injective _ hrj.ne' hv)
+    planeAxis_injective (smul_right_injective _ hrj.ne' hv)
   have hdq := S.slim_dist_le_of_cutoff_ne_zero j (q := q) (by rw [hcq]; exact one_ne_zero)
   have h1 : 910000 * Δ * S.rho j.1 < 950000 * Δ * S.rho j.1 := by
     nlinarith only [mul_pos hΔ hrj]
@@ -131,14 +131,14 @@ theorem slim_preimage_mem_core (hΔ : 0 < Δ) (j : S.SlimIdx) {p q : W.pieceInte
   rw [stageDomain_two]
   linarith only [hdq, h1]
 
-theorem slim_localization_BPS (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx) {p q : W.pieceInterior ⊤}
+theorem slim_localization_of_projection_close (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta j.1 p| ≤ 7 * (100000 * Δ)) {R : ℝ} (hR : R < 1 / 100)
     (hpq : ‖augIntProjCLM ((actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) -
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap p.val))‖ ≤ R * S.rho j.1) :
     letI := inducedMetricSpace S.completion.metric
     (dist q j.1 < 1000000 * Δ * S.rho j.1 ∧ |S.slimEta j.1 q| ≤ 8 * (100000 * Δ)) ∧
-      dist q j.1 < stageDomain_BIF Δ 2 * S.rho j.1 := by
+      dist q j.1 < boundaryStageDomain Δ 2 * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hΔ : 0 < Δ := by linarith only [hΔ1]
@@ -187,7 +187,7 @@ theorem slim_coverage (hΔ1 : 1 ≤ Δ) (j : S.SlimIdx) {p : W.pieceInterior ⊤
     letI := inducedMetricSpace S.completion.metric
     ∃ q : W.pieceInterior ⊤,
       (dist q j.1 < 1000000 * Δ * S.rho j.1 ∧ |S.slimEta j.1 q| ≤ 8 * (100000 * Δ)) ∧
-      dist q j.1 < stageDomain_BIF Δ 2 * S.rho j.1 ∧ S.slimEta j.1 q = u ∧
+      dist q j.1 < boundaryStageDomain Δ 2 * S.rho j.1 ∧ S.slimEta j.1 q = u ∧
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
         (actualSlots S).stageCloudEnlarged 2 := by
   let _ := inducedMetricSpace S.completion.metric

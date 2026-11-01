@@ -51,7 +51,7 @@ theorem register_yields_closed_rows_gate4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
                 (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut)
               (hsat : (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.M₃ =
                 (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.circleRegion)
-              (faces : EDP05HorizontalExitU74 (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
+              (faces : JunctionFaceExitWithCharts (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
                 (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab
                   (S.zsp02SmoothExit74 N.eps_lt) X)
                 (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab

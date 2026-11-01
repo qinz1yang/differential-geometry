@@ -69,7 +69,7 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
 @[reducible]
 def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase 1) :=
-  linearChartedSpace_R74 (C.finalBase 1) _ _ _ (11 / 2 * Δ)
+  continuousLinearChartedSpace (C.finalBase 1) _ _ _ (11 / 2 * Δ)
     (fun _ => isOpen_markedCondition _ _ _ _)
     (linearChart_iso (C.finalBase 1)
       (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
@@ -97,7 +97,7 @@ def edgeChartedSpace1 (A : SmoothStageBasesOn74 C) :
 @[reducible]
 def slimChartedSpace1 (A : SmoothStageBasesOn74 C) :
     ChartedSpace (EuclideanSpace ℝ (Fin 1)) (C.finalBase 2) :=
-  linearChartedSpace_R74 (C.finalBase 2) _ _ _ (11 / 2 * (10 ^ 5 * Δ))
+  continuousLinearChartedSpace (C.finalBase 2) _ _ _ (11 / 2 * (10 ^ 5 * Δ))
     (fun _ => isOpen_markedCondition _ _ _ _)
     (linearChart_iso (C.finalBase 2)
       (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
@@ -144,11 +144,11 @@ theorem edge_isManifold1 (A : SmoothStageBasesOn74 C) :
       A.charts.edge_smooth A.charts.edge_param A.charts.edge_coord
     let κ' := fun j => oneDimIso.toContinuousLinearEquiv.toContinuousLinearMap.comp (κ j)
     let φ' := fun j => φ j ∘ oneDimIso.symm
-    exact ⟨linearIsManifold_R74 (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
+    exact ⟨continuousLinearIsManifold (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.edge_cover,
-      contMDiff_linearInclusion_R74 (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
+      contMDiff_subtypeVal_of_continuousLinearChart (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.edge_cover,
-      mfderiv_linearInclusion_injective_R74 (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
+      mfderiv_subtypeVal_injective_of_continuousLinearChart (C.finalBase 1) κ' φ' O (11 / 2 * Δ)
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.edge_cover⟩
 
 theorem slim_isManifold1 (A : SmoothStageBasesOn74 C) :
@@ -170,11 +170,11 @@ theorem slim_isManifold1 (A : SmoothStageBasesOn74 C) :
       A.charts.slim_smooth A.charts.slim_param A.charts.slim_coord
     let κ' := fun j => oneDimIso.toContinuousLinearEquiv.toContinuousLinearMap.comp (κ j)
     let φ' := fun j => φ j ∘ oneDimIso.symm
-    exact ⟨linearIsManifold_R74 (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
+    exact ⟨continuousLinearIsManifold (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.slim_cover,
-      contMDiff_linearInclusion_R74 (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
+      contMDiff_subtypeVal_of_continuousLinearChart (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.slim_cover,
-      mfderiv_linearInclusion_injective_R74 (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
+      mfderiv_subtypeVal_injective_of_continuousLinearChart (C.finalBase 2) κ' φ' O (11 / 2 * (10 ^ 5 * Δ))
         (fun _ => isOpen_markedCondition _ _ _ _) ht.1 ht.2.1 ht.2.2 A.charts.slim_cover⟩
 
 end SmoothStageBasesOn74

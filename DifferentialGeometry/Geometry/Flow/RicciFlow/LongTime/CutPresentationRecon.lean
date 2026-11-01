@@ -59,10 +59,10 @@ end RhoHat
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
 
 theorem rmapK_sideTorus_left (i : Fin F.count) (t : Torus) :
-    rmapK F (sideTorus F i hL_C2a t) = F.collar i (t, 0) := by
+    rmapK F (sideTorus F i neg_one_eq_one_or_eq_neg_one t) = F.collar i (t, 0) := by
   have hq : (t, sideParam (-1) 0) ∈ signedCollarSource :=
-    sideParam_mem_source hL_C2a t le_rfl zero_lt_one
-  change rmap (sideTorus F i hL_C2a t) = _
+    sideParam_mem_source neg_one_eq_one_or_eq_neg_one t le_rfl zero_lt_one
+  change rmap (sideTorus F i neg_one_eq_one_or_eq_neg_one t) = _
   rw [rmap_collar i hq rfl]
   have : sideParam (-1) 0 = -(1/2) := by simp [sideParam]
   change F.collar i (t, rhoHat (sideParam (-1) 0)) = _
@@ -71,28 +71,28 @@ theorem rmapK_sideTorus_left (i : Fin F.count) (t : Torus) :
   simp
 
 theorem rmapK_sideTorus_right (i : Fin F.count) (t : Torus) :
-    rmapK F (sideTorus F i hR_C2a t) = F.collar i (t, 0) := by
+    rmapK F (sideTorus F i one_eq_one_or_eq_neg_one t) = F.collar i (t, 0) := by
   have hq : (t, sideParam 1 0) ∈ signedCollarSource :=
-    sideParam_mem_source hR_C2a t le_rfl zero_lt_one
-  change rmap (sideTorus F i hR_C2a t) = _
+    sideParam_mem_source one_eq_one_or_eq_neg_one t le_rfl zero_lt_one
+  change rmap (sideTorus F i one_eq_one_or_eq_neg_one t) = _
   rw [rmap_collar i hq rfl]
   have : sideParam 1 0 = 1/2 := by simp [sideParam]
   change F.collar i (t, rhoHat (sideParam 1 0)) = _
   rw [this, rhoHat_of_nonneg (by norm_num), rho_half]
 
 theorem sideTorus_val_left (i : Fin F.count) (t : Torus) :
-    (sideTorus F i hL_C2a t).1 = F.collar i (t, -1/2) := by
+    (sideTorus F i neg_one_eq_one_or_eq_neg_one t).1 = F.collar i (t, -1/2) := by
   change F.collar i (t, sideParam (-1) 0) = _
   congr 2; simp [sideParam]; norm_num
 
 theorem sideTorus_val_right (i : Fin F.count) (t : Torus) :
-    (sideTorus F i hR_C2a t).1 = F.collar i (t, 1/2) := by
+    (sideTorus F i one_eq_one_or_eq_neg_one t).1 = F.collar i (t, 1/2) := by
   change F.collar i (t, sideParam 1 0) = _
   congr 2; simp [sideParam]
 
 theorem rmapK_cases {a b : (cutCarrier F).Carrier} (h : rmapK F a = rmapK F b) :
-    a = b ∨ (∃ i t, a = sideTorus F i hL_C2a t ∧ b = sideTorus F i hR_C2a t) ∨
-      (∃ i t, a = sideTorus F i hR_C2a t ∧ b = sideTorus F i hL_C2a t) := by
+    a = b ∨ (∃ i t, a = sideTorus F i neg_one_eq_one_or_eq_neg_one t ∧ b = sideTorus F i one_eq_one_or_eq_neg_one t) ∨
+      (∃ i t, a = sideTorus F i one_eq_one_or_eq_neg_one t ∧ b = sideTorus F i neg_one_eq_one_or_eq_neg_one t) := by
   have hparam : ∀ (x : (cutCarrier F).Carrier) (i : Fin F.count), x.1 ∈ (F.collar i).target →
       ∃ q : Torus × ℝ, q ∈ signedCollarSource ∧ x.1 = F.collar i q ∧ 1/2 ≤ |q.2| ∧
         rmapK F x = F.collar i (q.1, rhoHat q.2) := by
@@ -204,8 +204,8 @@ theorem rmapK_surjective : Surjective (rmapK F) := by
     exact rmap_of_not_mem (x := ⟨y, hK⟩) hy
 
 theorem quotient_left_right (i : Fin F.count) (t : Torus) :
-    (cutPairing F).quotientMap (sideTorus F i hL_C2a t) =
-      (cutPairing F).quotientMap (sideTorus F i hR_C2a t) :=
+    (cutPairing F).quotientMap (sideTorus F i neg_one_eq_one_or_eq_neg_one t) =
+      (cutPairing F).quotientMap (sideTorus F i one_eq_one_or_eq_neg_one t) :=
   (cutGluing F).matched_sides_equal i t
 
 theorem rmapK_rel {a b : (cutCarrier F).Carrier}
@@ -213,18 +213,18 @@ theorem rmapK_rel {a b : (cutCarrier F).Carrier}
   rcases h with rfl | ⟨i, hx, rfl⟩
   · rfl
   · rcases hx with ⟨t, rfl⟩ | ⟨t, rfl⟩
-    · have hf : (cutPairing F).gluing.flip i (sideTorus F i hL_C2a t) =
-          sideTorus F i hR_C2a t := by
+    · have hf : (cutPairing F).gluing.flip i (sideTorus F i neg_one_eq_one_or_eq_neg_one t) =
+          sideTorus F i one_eq_one_or_eq_neg_one t := by
         have h1 := (cutPairing F).gluing.flip_of_mem_left (i := i)
-          (x := sideTorus F i hL_C2a t) ⟨t, rfl⟩
+          (x := sideTorus F i neg_one_eq_one_or_eq_neg_one t) ⟨t, rfl⟩
         rw [h1]
         exact congrArg Subtype.val ((cutPairing F).matching_eq i t)
       rw [hf]
       exact (rmapK_sideTorus_left F i t).trans (rmapK_sideTorus_right F i t).symm
-    · have hf : (cutPairing F).gluing.flip i (sideTorus F i hR_C2a t) =
-          sideTorus F i hL_C2a t := by
+    · have hf : (cutPairing F).gluing.flip i (sideTorus F i one_eq_one_or_eq_neg_one t) =
+          sideTorus F i neg_one_eq_one_or_eq_neg_one t := by
         have h1 := (cutPairing F).gluing.flip_of_mem_right (i := i)
-          (x := sideTorus F i hR_C2a t) ⟨t, rfl⟩
+          (x := sideTorus F i one_eq_one_or_eq_neg_one t) ⟨t, rfl⟩
         rw [h1]
         have h2 := (cutPairing F).matching_eq i t
         have h3 : ((cutPairing F).gluing.attaching i).symm

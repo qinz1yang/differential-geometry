@@ -127,7 +127,7 @@ omit [BoundarylessManifold I M] in
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn
+lemma chartGramMatrix_metricPerturbationPath_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (T T' : SmoothCcTensor g₀ 0 2)
     {δ : ℝ} (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ' : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T')
@@ -168,7 +168,7 @@ lemma correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn
 
 omit [CompactSpace M] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma correctionField_chartInvGramMatrix_g0_jointContMDiffOn
+lemma chartInvGramMatrix_jointContMDiffOn
     (g₀ : SmoothRiemannianMetric I M) (α : M) (i j : Fin (Module.finrank ℝ E)) {S : Set ℝ} :
     ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ => chartInvGramMatrix (I := I) g₀ α p.1 i j)
@@ -408,7 +408,7 @@ private lemma correctionField_riemannChartLoweredScalar_metricPerturbationPath_j
     refine contMDiffOn_finsetSum (fun m _ => ?_)
     have hriem := correctionField_metricPerturbationPath_chartRiemannTensor_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α k i j m
-    have hgram := correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn
+    have hgram := chartGramMatrix_metricPerturbationPath_jointContMDiffOn
       (I := I) g₀ T T' hδ hδ' α m l
     exact hriem.mul hgram
   refine hRm.congr (fun p hp => ?_)
@@ -609,7 +609,7 @@ omit [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma correctionField_raisedKoszulVec_metricPerturbationPath_chartα
+lemma raisedKoszulVec_metricPerturbationPath_chartBasis_expansion
     (g₀ : SmoothRiemannianMetric I M) (g₁ : SmoothRiemannianMetric I M) (α : M)
     {x : M} (hx : x ∈ chartLeviCivitaGoodSet (I := I) α)
     (j k : Fin (Module.finrank ℝ E)) :
@@ -687,21 +687,21 @@ private lemma correctionField_raisedKoszulFibAppOm_chartCoord_jointContMDiffOn
     refine contMDiffOn_finsetSum (fun r _ => ?_)
     refine ContMDiffOn.mul ?_ (omAppChartBasisVec_jointContMDiffOn (I := I) om α r)
     refine contMDiffOn_finsetSum (fun l _ => ?_)
-    refine (correctionField_chartInvGramMatrix_g0_jointContMDiffOn (I := I) g₀ α r l).mul ?_
+    refine (chartInvGramMatrix_jointContMDiffOn (I := I) g₀ α r l).mul ?_
     refine contMDiffOn_finsetSum (fun q _ => ?_)
     refine ContMDiffOn.mul ?_
-      (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α q l)
+      (chartGramMatrix_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α q l)
     refine ContMDiffOn.sub ?_ ?_
     · have hΓs := correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ'
         α (σ 1) (σ 0) q
       exact hΓs.mono (fun z hz => ⟨hz.1, hz.2⟩)
-    · exact christ_const_joint (I := I) g₀ α (σ 1) (σ 0) q
+    · exact contMDiffOn_chartChristoffel_const (I := I) g₀ α (σ 1) (σ 0) q
   refine hcomb.congr (fun p hp => ?_)
   obtain ⟨hx, _hs⟩ := hp
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]
     exact hx
-  rw [correctionField_raisedKoszulVec_metricPerturbationPath_chartα (I := I) g₀
+  rw [raisedKoszulVec_metricPerturbationPath_chartBasis_expansion (I := I) g₀
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' p.2) α hxgood (σ 0) (σ 1)]
   set φ : TangentSpace I p.1 →L[ℝ] ℝ :=
     continuousMultilinearCurryFin1 ℝ (TangentSpace I p.1) ℝ

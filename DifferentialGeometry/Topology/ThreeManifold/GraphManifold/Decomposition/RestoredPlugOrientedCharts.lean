@@ -125,7 +125,7 @@ theorem exists_restoredPlugOrientedBallChart :
     have ht : M.orientation.orientation (f ((Pᵢ).chart x)) =
         M.orientation.orientation (c.chart x) := by
       have hpoint : f ((Pᵢ).chart x) = c.chart x := (hcx x).symm
-      exact markedOrientation_point M _ _ hpoint
+      exact orientation_apply_eq_of_eq M _ _ hpoint
     exact restoredPlugOrientation_map _ _ _ _ _ _ _ _ hchain hstd hP hH'O ht
   let c' : OrientedBallChart M.toClosedOrientedManifold :=
     { toBallChart := c

@@ -125,7 +125,7 @@ theorem IsMorreyDisk.equal_area_two_sheet_conormal_sum_eq_zero_on_arc
   have hV₂K : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 (U₂ ∘ ψ₂)
       (closedHalfDisk 0 (1 / 4)) := (hV₂.mono hKball).of_le (by simp)
   have hunique : UniqueDiffOn ℝ (closedHalfDisk x (1 / 8)) :=
-    uniqueDiffOn_fold_halfdisk x (by norm_num : (0 : ℝ) < 1 / 8)
+    uniqueDiffOn_closedHalfDisk x (by norm_num : (0 : ℝ) < 1 / 8)
   have hderiv₁ (z : ℂ) (hz : z ∈ closedHalfDisk x (1 / 8)) :
       (show ℂ →L[ℝ] E from mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (diskExtension d) (closedHalfDisk x (1 / 8)) z) =

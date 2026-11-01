@@ -396,7 +396,7 @@ theorem sphereCapBall_isSmoothEmbedding (i : Fin B.sphereCount) :
     have hp : p ∈ sphereCapBallCollar.{u}.source := sphereCapBallCollar.map_target ht
     have he : sphereCapBallCollar.{u} p = x := sphereCapBallCollar.right_inv ht
     rw [← he]
-    apply CircleFibration.boundedParameterImmersion sphereCapBallCollar.{u} (B.sphereCapBall i)
+    apply CircleFibration.isImmersionAtOfComplement_of_comp_partialDiffeomorph sphereCapBallCollar.{u} (B.sphereCapBall i)
       (B.sphereCapBall_smooth hA i) capHalfProductDiffeomorph
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
       DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp
@@ -446,7 +446,7 @@ theorem sphereCapCore_isSmoothEmbedding :
         change (0 : ℝ) < 1
         exact zero_lt_one
       rw [← hz]
-      apply CircleFibration.boundedParameterImmersion (B.sphere i) B.sphereCapCore
+      apply CircleFibration.isImmersionAtOfComplement_of_comp_partialDiffeomorph (B.sphere i) B.sphereCapCore
         (B.sphereCapCore_smooth hA) capHalfProductDiffeomorph
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdCoordinates
         DifferentialGeometry.Manifold.euclideanHalfSpaceProdHomeomorph_model hp

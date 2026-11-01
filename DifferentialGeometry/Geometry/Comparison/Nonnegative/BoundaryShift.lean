@@ -33,7 +33,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [T2Space (TangentBundle I M)]
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-theorem shift_dist_le_radius
+theorem dist_intrinsicGeodesic_le_speed_mul
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p : M) (v : TangentSpace I p) {t : ℝ} (ht : 0 ≤ t) :
     dist p (intrinsicGeodesic (I := I) g hEnorm p v t)
@@ -77,12 +77,12 @@ theorem interior_nonempty_of_maxSliceDim_eq
   exact ⟨z, ((isOpen_maxSliceLocus_of_maxSliceDim (I := I) hEnorm hC
     hdim).subset_interior_iff).2 maxSliceLocus_subset hz⟩
 
-theorem exists_minimizingVec_radius_near
+theorem exists_minimizingVec_eq_near
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g) (p : M) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
       Real.sqrt (g.inner y v v) < r →
       minimizingVec (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v) = v := by
-  obtain ⟨A, hA, r, hr, hsrc⟩ := branch_source_tube (standardDiagonalInverseBranch (I := I) g hEnorm p)
+  obtain ⟨A, hA, r, hr, hsrc⟩ := exists_branch_source_tube (standardDiagonalInverseBranch (I := I) g hEnorm p)
   refine ⟨A, hA, r, hr, ?_⟩
   intro y hy v hv
   have hvsrc : (⟨y, v⟩ : TangentBundle I M) ∈ (standardDiagonalInverseBranch (I := I) g hEnorm p).hom.source :=
@@ -92,7 +92,7 @@ theorem exists_minimizingVec_radius_near
     (standardDiagonalInverseBranch (I := I) g hEnorm p).inv_eq_of_exp hvsrc rfl
   have hdist : dist y (expMapIntrinsic (I := I) g hEnorm y v)
       ≤ Real.sqrt (g.inner y v v) := by
-    have h := shift_dist_le_radius (I := I) g hEnorm y v (show (0 : ℝ) ≤ 1 by norm_num)
+    have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y v (show (0 : ℝ) ≤ 1 by norm_num)
     rwa [mul_one, ← expMapIntrinsic_def] at h
   have hlen : Real.sqrt (g.inner y
       (minimizingVec (I := I) g hEnorm y (expMapIntrinsic (I := I) g hEnorm y v))
@@ -127,7 +127,7 @@ theorem exists_uniform_cone_radius
         q ∈ maxSliceLocus I C → p ∈ C → ∀ t ∈ Ioc (0 : ℝ) 1,
           minJoin (I := I) g hEnorm p q t ∈ maxSliceLocus I C) := by
     intro c
-    obtain ⟨A, hA, r₀, hr₀, hmin⟩ := exists_minimizingVec_radius_near (I := I) g hEnorm c
+    obtain ⟨A, hA, r₀, hr₀, hmin⟩ := exists_minimizingVec_eq_near (I := I) g hEnorm c
     obtain ⟨P, Q, hP, hcP, hQ, hcQ, hPQ⟩ := mem_nhds_prod_iff'.1
       (maxSliceLocus_pair (I := I) hEnorm hC (standardDiagonalInverseBranch (I := I) g hEnorm c))
     obtain ⟨ε₁, hε₁, hb₁⟩ := Metric.mem_nhds_iff.1 hA
@@ -162,7 +162,7 @@ theorem exists_uniform_cone_radius
   have hpball : p ∈ Metric.ball c (2 * δ c) :=
     _root_.Metric.ball_subset_ball (by linarith [hδpos c]) hpc
   have hpq : dist p (expMapIntrinsic (I := I) g hEnorm p v) ≤ Real.sqrt (g.inner p v v) := by
-    have h := shift_dist_le_radius (I := I) g hEnorm p v (show (0 : ℝ) ≤ 1 by norm_num)
+    have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm p v (show (0 : ℝ) ≤ 1 by norm_num)
     rwa [mul_one, ← expMapIntrinsic_def] at h
   have hvδ : Real.sqrt (g.inner p v v) < δ c := lt_of_lt_of_le hv hδle
   have hqball : expMapIntrinsic (I := I) g hEnorm p v ∈ Metric.ball c (2 * δ c) := by
@@ -181,7 +181,7 @@ theorem exists_uniform_cone_radius
   rw [expMapIntrinsic_def, intrinsicGeodesic_smul]
   exact hjoin
 
-theorem exists_locus_propagation
+theorem exists_maxSliceLocus_propagation
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) g)
     {C : Set M} (hC : IsTotallyConvex (I := I) g C) (q : M) (v : TangentSpace I q)
     (t₀ : ℝ) :
@@ -220,7 +220,7 @@ theorem hasOpenCore_relBoundary
   intro γ a b _ hgeo hcont hmaps hex t ht
   have hab : a < b := lt_trans ht.1 ht.2
   obtain ⟨q, v, r, heq⟩ :=
-    geodesicSegment_eqOn_intrinsic (I := I) g hEnorm hab hgeo hcont
+    exists_intrinsicGeodesic_eqOn_of_isGeodesicOn (I := I) g hEnorm hab hgeo hcont
   have hγeq : ∀ y ∈ Icc a b, γ y = intrinsicGeodesic (I := I) g hEnorm q v (y - r) :=
     fun y hy => heq hy
   have hmapsσ : ∀ s : ℝ, s ∈ Icc (a - r) (b - r) →
@@ -252,7 +252,7 @@ theorem hasOpenCore_relBoundary
   have hVmem : ∀ s : ℝ, s ∈ Ioo (a - r) (b - r) →
       intrinsicGeodesic (I := I) g hEnorm q v s ∉ maxSliceLocus I C → s ∈ V := by
     intro s hs hsN
-    obtain ⟨δ, hδ, hkey⟩ := exists_locus_propagation (I := I) g hEnorm hC q v s
+    obtain ⟨δ, hδ, hkey⟩ := exists_maxSliceLocus_propagation (I := I) g hEnorm hC q v s
     refine ⟨min δ (min (s - (a - r)) ((b - r) - s)), lt_min hδ
       (lt_min (by linarith [hs.1]) (by linarith [hs.2])), ?_⟩
     intro z hz hzs hzN
@@ -285,7 +285,7 @@ theorem hasOpenCore_relBoundary
       rwa [hγeq t₀ ht₀] at hmem
     have hs₀ : t₀ - r ∈ Icc (a - r) (b - r) := ⟨by linarith [ht₀.1], by linarith [ht₀.2]⟩
     obtain ⟨δ, hδ, hkey⟩ :=
-      exists_locus_propagation (I := I) g hEnorm hC q v (t₀ - r)
+      exists_maxSliceLocus_propagation (I := I) g hEnorm hC q v (t₀ - r)
     set m : ℝ := ((a - r) + (b - r)) / 2 with hm
     have hmIoo : m ∈ Ioo (a - r) (b - r) := ⟨by rw [hm]; linarith, by rw [hm]; linarith⟩
     set η : ℝ := min 1 (δ / (|m - (t₀ - r)| + 1)) with hη
@@ -381,7 +381,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
     rw [Metric.mem_ball, dist_comm]
     have h1 : dist y (parallelShift (I := I) g hEnorm y u ξ h 0) ≤ h := by
       rw [hc0]
-      have h := shift_dist_le_radius (I := I) g hEnorm y w hh0
+      have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y w hh0
       rwa [hw, Real.sqrt_one, one_mul] at h
     have h2 : dist x (parallelShift (I := I) g hEnorm y u ξ h 0)
         ≤ dist x y + dist y (parallelShift (I := I) g hEnorm y u ξ h 0) := dist_triangle _ _ _
@@ -392,7 +392,7 @@ theorem hasOrthogonalBoundaryShift_relBoundary
     intro hmem
     have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := relBoundary_subset hend
     have hyp : dist y (intrinsicGeodesic (I := I) g hEnorm y u l) ≤ l := by
-      have h := shift_dist_le_radius (I := I) g hEnorm y u hlpos.le
+      have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y u hlpos.le
       rwa [hu, Real.sqrt_one, one_mul] at h
     have hpK : intrinsicGeodesic (I := I) g hEnorm y u l ∈ Metric.closedBall x (L + 1) := by
       rw [Metric.mem_closedBall, dist_comm]

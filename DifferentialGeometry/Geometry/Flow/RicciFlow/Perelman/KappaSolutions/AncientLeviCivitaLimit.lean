@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.Convergence.Endpoint
+import DifferentialGeometry.Geometry.Connection.Convergence.CovariantDerivativeLimit
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientConnectionContinuity
 
 set_option autoImplicit false

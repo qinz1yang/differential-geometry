@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedWitness
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyJointWitness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerWitness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14Producer

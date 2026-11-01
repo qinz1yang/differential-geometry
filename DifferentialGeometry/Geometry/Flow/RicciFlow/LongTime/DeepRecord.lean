@@ -122,7 +122,7 @@ theorem GeometricCutoffRecord.deepNecks_appendEvent_castSucc
     (fun N r => Nonempty (IncomingBackwardNeckDeep H.toHistory i N r θ))
     (fun N' r => Nonempty (IncomingBackwardNeckDeep (H.appendEvent hs E hinit).toHistory
       i.castSucc N' r θ))
-    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep.appendEvent_C12X H hs E hinit hN'))
+    (fun _ _ _ hN' hD => hD.map (IncomingBackwardNeckDeep.appendEvent H hs E hinit hN'))
     h
 
 theorem RecordHypFar.appendEvent_family
@@ -168,7 +168,7 @@ theorem GeometricCutoffRecord.deepNecks_extendHorizon {H : RetainedCoreHistory.{
     (GeometricCutoffRecord.extendHorizon T hT S hS R).DeepNecks θ := by
   intro α
   obtain ⟨D⟩ := h α
-  exact ⟨IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
+  exact ⟨IncomingBackwardNeckDeep.ofInitialEmbedding
     (H := H.toHistory) (J := (H.extendHorizon T hT S hS).toHistory) le_rfl (fun _ => rfl)
     (fun _ => rfl)
     (fun _ => HEq.rfl) HEq.rfl D⟩

@@ -82,7 +82,7 @@ def GeometricDecomposition.opposite {P : ConnectedClosedOrientedManifold.{u} 3}
   carrier := D.carrier.opposite
   components := D.components.opposite
   boundary := D.boundary.opposite
-  assembly := D.assembly.opposite
+  smoothGluing := D.smoothGluing.opposite
   reconstruction := ⟨D.reconstruction.val,
     Diffeomorph.preservesOrientation_opposite D.reconstruction.property⟩
   incompressible := D.incompressible
@@ -99,8 +99,8 @@ theorem GeometricDecomposition.opposite_geometry
 theorem GeometricDecomposition.opposite_torus_maps
     {P : ConnectedClosedOrientedManifold.{u} 3} (D : GeometricDecomposition P)
     (i : Fin D.boundary.count) :
-    D.opposite.assembly.torusInPrime D.opposite.reconstruction i =
-      D.assembly.torusInPrime D.reconstruction i := rfl
+    D.opposite.smoothGluing.torusInPrime D.opposite.reconstruction i =
+      D.smoothGluing.torusInPrime D.reconstruction i := rfl
 
 def GeometrizationCertificate.opposite {M : ConnectedClosedOrientedManifold.{u} 3}
     (C : GeometrizationCertificate M) : GeometrizationCertificate M.opposite := by

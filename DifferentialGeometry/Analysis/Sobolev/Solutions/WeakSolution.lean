@@ -69,7 +69,7 @@ theorem contDiff_classicalApply
   · exact B.smooth_c.mul hv
 
 omit [NeZero d] in
-lemma ibp_smooth_against_test_inner
+lemma integral_mul_fderiv_eq_neg_integral_fderiv_mul
     {f : E → ℝ} (hf : ContDiff ℝ (⊤ : ℕ∞) f)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {ψ : E → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
@@ -145,7 +145,7 @@ private lemma integrable_principalIntegrand_term_smooth_test
     exact hψ_partial_support.mul_left
   exact (h_cont.integrable_of_hasCompactSupport h_support).restrict
 
-lemma bilin_decomp_smooth
+lemma bilin_eq_sum_integrals_add_integral_of_contDiff
     {Ω : Set E} (B : SmoothEllipticBilinearForm d Ω)
     {v ψ : E → ℝ} (hv : ContDiff ℝ (⊤ : ℕ∞) v) (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (hψ_support : HasCompactSupport ψ) :
@@ -208,7 +208,7 @@ private lemma ibp_innerSum_against_test
       (fun y : E => ∑ j : Fin d, B.a y i j *
         (fderiv ℝ v y) (EuclideanSpace.single j 1)) :=
     contDiff_innerSum (d := d) B hv i
-  exact ibp_smooth_against_test_inner (d := d) h_inner_smooth hΩ hψ hψ_support
+  exact integral_mul_fderiv_eq_neg_integral_fderiv_mul (d := d) h_inner_smooth hΩ hψ hψ_support
     hψ_tsub i
 
 private lemma principal_eq_neg_classical
@@ -315,7 +315,7 @@ theorem isSmoothWeakSolution_classicalApply
     B.IsSmoothWeakSolution v (B.classicalApply v) := by
   refine ⟨hv, ?_⟩
   intro ψ hψ_smooth hψ_support hψ_tsub
-  rw [bilin_decomp_smooth (d := d) B hv hψ_smooth hψ_support]
+  rw [bilin_eq_sum_integrals_add_integral_of_contDiff (d := d) B hv hψ_smooth hψ_support]
   rw [principal_eq_neg_classical (d := d) hΩ B hv hψ_smooth hψ_support hψ_tsub]
   unfold SmoothEllipticBilinearForm.classicalApply
   have h_class_int : ∀ i : Fin d, Integrable (fun x : E =>

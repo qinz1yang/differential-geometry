@@ -266,7 +266,7 @@ theorem exists_regularCutData_of_badVertexCount_eq_zero [Nonempty W.Carrier]
     rw [hj']
     exact D.circ.rawPiece_of_roundedRegionPiece j₀
 
-theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 [Nonempty W.Carrier]
+theorem nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_ballHandleCycle [Nonempty W.Carrier]
     (hsph : D.sphereSeamCount = 0) (hbad : D.badVertexCount = 0)
     (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hslim : ¬ ∃ (k : Fin D.vertexCount) (P : PieceEmbedding W) (p : P.Piece → Circle)

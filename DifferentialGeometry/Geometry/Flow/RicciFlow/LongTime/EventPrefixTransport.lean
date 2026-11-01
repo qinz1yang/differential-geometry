@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.EarlierGoodTraceLocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.GoodCoeff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceHistoryBridgeP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 
 set_option autoImplicit false
 
@@ -19,7 +19,7 @@ universe u
 
 namespace ObservedHistory
 
-theorem hwitC_hderivC_of_hdistC_Cg_P6CD {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
+theorem canonicalWitness_and_scalarDerivativeBound_of_tracedRegion {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
     (Kh : ℕ → ObservedHistory.{u}) (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (p : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

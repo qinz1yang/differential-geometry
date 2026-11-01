@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimPacketClauses
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimChartEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimChart
 import DifferentialGeometry.Geometry.Collapse.RankOneValueCoordinates
 
@@ -44,7 +44,7 @@ def SlimChart.ofCoordinate (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNo
       intrinsicGeodesic g hEnorm x w (dist x x') = x' →
       |mvfderiv (I := I) η x w - ((α.toFun x').fst - (α.toFun x).fst) / dist x x'| < σ) :
     SlimChart g hEnorm Δ σ α :=
-  have hcl := slimPacket_clauses_of_coordinate g hEnorm hΔ hσ hσ1 hβΔ α hD hO hLO hη hηl hval h19
+  have hcl := slimChart_properties_of_coordinate g hEnorm hΔ hσ hσ1 hβΔ α hD hO hLO hη hηl hval h19
   have hψ := exists_slim_profile (by linarith : (0 : ℝ) < Δ)
   let ψ := Classical.choose hψ
   have hψs := Classical.choose_spec hψ

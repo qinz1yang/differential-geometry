@@ -44,7 +44,7 @@ theorem trace_traceNormalizedCurvatureEndomorphism_metricRm04At
     exact b.inner_eq_ite i j
   have htrace := trace_curvature_operator_eq_half_scalar (V := TangentSpace I x)
     (T := metricRm04At g x) hT b
-  rw [htrace, DifferentialGeometry.Geometry.Curvature.metricScalarAt_eq_sum_rm04_orthonormal g x b.toBasis horth]
+  rw [htrace, DifferentialGeometry.Geometry.Curvature.metricScalarAt_eq_sum_metricRm04_orthonormal g x b.toBasis horth]
   simp only [metricRm04_apply]
   conv_rhs => rw [Finset.sum_comm]
   apply Finset.sum_congr rfl

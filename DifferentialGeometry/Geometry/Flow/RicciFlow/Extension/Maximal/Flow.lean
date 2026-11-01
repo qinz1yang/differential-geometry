@@ -89,7 +89,7 @@ omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [CompactSpace M] [I.B
 theorem flow_to_extend
     {g0 : SmoothRiemannianMetric I M} {T : Real}
     (P : FlowTo (I := I) (M := M) g0 T)
-    (hext : ExtendsPastEndpoint (I := I) P.time_pos P.S) :
+    (hext : extendsPastTerminalTime (I := I) P.time_pos P.S) :
     ∃ eps : Real, 0 < eps ∧
       Nonempty (FlowTo (I := I) (M := M) g0 (T + eps)) := by
   rcases hext with ⟨eps, heps, hwide, Shat, hShat, hagree⟩
@@ -160,7 +160,7 @@ theorem exists_maximal_flowTo_of_bddAbove
     (g0 : SmoothRiemannianMetric I M)
     (hbounded : BddAbove {T : ℝ | Nonempty (FlowTo (I := I) (M := M) g0 T)}) :
     ∃ omega : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 omega,
-      IsMaximalAtEndpoint (I := I) P.time_pos P.S := by
+      isMaximalAtTerminalTime (I := I) P.time_pos P.S := by
   classical
   let ends : Set Real :=
     {T : Real | Nonempty (FlowTo (I := I) (M := M) g0 T)}
@@ -269,9 +269,9 @@ theorem exists_maximal_flowTo_of_bddAbove
     simpa [Smax] using hpde
   let Pmax : FlowTo (I := I) (M := M) g0 omega :=
     ⟨h0omega, Smax, hSmax, hstart_max, hjoint_max, hpde_max⟩
-  have hmaximal : IsMaximalAtEndpoint (I := I) h0omega Smax := by
+  have hmaximal : isMaximalAtTerminalTime (I := I) h0omega Smax := by
     intro hext
-    have hext_P : ExtendsPastEndpoint (I := I) Pmax.time_pos Pmax.S := by
+    have hext_P : extendsPastTerminalTime (I := I) Pmax.time_pos Pmax.S := by
       simpa [Pmax] using hext
     rcases flow_to_extend (I := I) (M := M) Pmax hext_P with
       ⟨eps, heps, hlong⟩
@@ -288,7 +288,7 @@ theorem exists_flowTo_beyond_or_maximal_before
     (g0 : SmoothRiemannianMetric I M) (B : ℝ) :
     (∃ T : ℝ, B < T ∧ Nonempty (FlowTo (I := I) (M := M) g0 T)) ∨
       ∃ omega : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 omega,
-        omega ≤ B ∧ IsMaximalAtEndpoint (I := I) P.time_pos P.S := by
+        omega ≤ B ∧ isMaximalAtTerminalTime (I := I) P.time_pos P.S := by
   classical
   by_cases h : ∃ T : ℝ, B < T ∧ Nonempty (FlowTo (I := I) (M := M) g0 T)
   · exact Or.inl h
@@ -310,7 +310,7 @@ theorem exists_max_flow
           (RealTimeInterval.closedOpen 0 omega h0omega),
         IsSolutionOn (I := I) Smax ∧
           Smax.family.metric 0 = g0 ∧
-          IsMaximalAtEndpoint (I := I) h0omega Smax := by
+          isMaximalAtTerminalTime (I := I) h0omega Smax := by
   classical
   have hscalar_cont : Continuous (fun x : M =>
       metricScalarAt (I := I) (M := M) g0 x) := by

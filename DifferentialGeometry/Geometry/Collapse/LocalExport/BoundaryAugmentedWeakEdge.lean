@@ -89,7 +89,7 @@ theorem exists_edgeB_cutoff_ne_zero_of_half_le {x : X} (hx : 1 / 2 ≤ F.edgeBSu
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
-theorem mem_edgeBDomain_of_BAUGA (hΔ : 0 < Δ) {j x : X} (hjx : F.edgeB.cutoff j x ≠ 0)
+theorem mem_edgeBDomain_of_cutoff_ne_zero (hΔ : 0 < Δ) {j x : X} (hjx : F.edgeB.cutoff j x ≠ 0)
     (h1 : Δ / 5 ≤ F.edgeBHeight x) (h2 : F.edgeBHeight x ≤ 9 * Δ) :
     x ∈ F.edgeBDomain := by
   obtain ⟨hj, hball, hcoord, -⟩ := F.edgeB.mem_of_cutoff_ne_zero hΔ hjx
@@ -154,7 +154,7 @@ theorem contMDiff_edgeBMarker (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 
     (F.contMDiff_edgeBSum hΛ hΔ hμ hτ hΔΛ) ?_
   intro x hx h1 h2
   obtain ⟨j, -, hjx⟩ := F.exists_edgeB_cutoff_ne_zero_of_half_le hx
-  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := F.mem_edgeBDomain_of_BAUGA hΔ hjx h1 h2
+  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := F.mem_edgeBDomain_of_cutoff_ne_zero hΔ hjx h1 h2
   exact F.edgeB.contMDiffAt_height_of_collar hk hxk hck.le hk1.le hk2.le
 
 theorem edgeBMarker_ne_zero (hΔ : 0 < Δ) {x : X} (hx : F.edgeBMarker x ≠ 0) :
@@ -194,7 +194,7 @@ theorem tsupport_edgeBMarker_subset_domain (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ 
   intro x hx
   obtain ⟨h1, h2, h3⟩ := closure_minimal hsupp hS hx
   obtain ⟨j, -, hjx⟩ := F.exists_edgeB_cutoff_ne_zero_of_half_le h3
-  exact F.mem_edgeBDomain_of_BAUGA hΔ hjx h1 h2
+  exact F.mem_edgeBDomain_of_cutoff_ne_zero hΔ hjx h1 h2
 
 theorem tsupport_edgeBMarker_subset_closedBalls (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :

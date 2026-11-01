@@ -1,11 +1,11 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
@@ -15,7 +15,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorLocalM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorRanks
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZEligibility
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRZJointBABIND
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortChartFamilyBindings
@@ -86,7 +86,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
 import DifferentialGeometry.Geometry.Comparison.Volume.BoundaryInteriorAtlasMetric
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacketApplications
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportPointwiseBound
 import DifferentialGeometry.Geometry.Fibration.CloudPlaneCoherenceApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignmentApplications
@@ -170,7 +170,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem zero_chain_PLN_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
+theorem stageCloud_rho_ratio_of_meet (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc
     βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (st : Fin 3)
@@ -263,7 +263,7 @@ local instance instMetricCR_PLNz_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_meet_absurd_PLN_BAUGP
+theorem zero_support_not_mem_ball_of_radius_lt
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {k : X}
@@ -272,7 +272,7 @@ theorem zero_meet_absurd_PLN_BAUGP
       ((P.zero.zero k hk).radial y)))
     (hza : dist z a < Cr * ρ a) (hC : Λ * Cr ≤ 1 / 4)
     (hρa : 80 / 3 * ((P.zero.zero k hk).radius / T) < ρ a) : False := by
-  have h1 := zero_cutoff_ratio_GAF_BAUGP P hT he hεr hk hz
+  have h1 := rho_le_of_mem_tsupport_zero_annularCutoff P hT he hεr hk hz
   have h2 := (scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ a) hza hC).1
   have h3 : 20 * (P.zero.zero k hk).radius / T = 20 * ((P.zero.zero k hk).radius / T) := by ring
   linarith only [h1, h2, h3, hρa]
@@ -289,9 +289,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
 open Classical in
-theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
+theorem FirstStagePlaneFamily.zero_block_eq_zero_and_plane_le_ker
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
+        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg) (hΔ : 1 ≤ Δ)
             (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr)
     {εc σ : ℝ} (hε : 0 < εc) (hσε : σ ≤ εc / 10000) (x₀ : X)
@@ -326,7 +326,7 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
   have hsel := A.toStagePlaneData.rsel_spec x₀
     (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0))
     fun z => (A.rpre_spec z).2
-  have hchain := zero_chain_PLN_BAUGP P.toLocalPacketsOnB P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
+  have hchain := stageCloud_rho_ratio_of_meet P.toLocalPacketsOnB P.zero hΔ hΛ hsmall 0 (A.rsel x₀) hsel hε
     hσε hpx hx hy hqy' hmeet
   have hρp' : 200 * ((P.zero.zero k.1 hk).radius / T) < ρ p := by
     have : 200 * (P.zero.zero k.1 hk).radius / T = 200 * ((P.zero.zero k.1 hk).radius / T) := by
@@ -340,7 +340,7 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     (by nlinarith only [hLΛ, hΔ, hΛ] : Λ * (200) ≤ 1 / 4)
   have hρa : 80 / 3 * ((P.zero.zero k.1 hk).radius / T) < ρ a.1 := by linarith only [hchain, hρp', hRT, hsa.2]
   refine ⟨?_, ?_⟩
-  · have hz := zsp01_original_zero_block_BAUGP P hT he hεr k hρq
+  · have hz := globalBlockMap_zero_block_eq_zero_of_rho_gt P hT he hεr k hρq
     rw [blockProjCLM_apply, ← hqy']
     change blockRestrict _ (globalBlockMap P.toLocalPacketsOnB P.zero q) _ = 0
     rw [blockRestrict_apply]
@@ -350,15 +350,15 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
   have habs : (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalPacketsOnB P.zero) ∉
       listedBlockTags P.toLocalPacketsOnB P.zero a.1 := by
     intro h
-    obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7_BAUGP (i := a.1)).mp h
-    exact zero_meet_absurd_PLN_BAUGP P hΛ hT he hεr hk hz (mem_ball.mp hza)
+    obtain ⟨z, hz, hza⟩ := (mem_listedBlockTags (i := a.1)).mp h
+    exact zero_support_not_mem_ball_of_radius_lt P hΛ hT he hεr hk hz (mem_ball.mp hza)
       (by nlinarith only [hLΛ, hΔ, hΛ]) hρa
   rw [A.toStagePlaneData.plane_of_mem hy]
   refine stagePlane_le_ker_proj A.model A.prune A.coord a q _ ?_
     (Eventually.of_forall fun u => ?_)
   · refine (A.prune a).differentiableAt.comp _ ?_
     rw [A.model_eq a]
-    exact ((contDiff_tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
+    exact ((contDiff_blockModelGraph P.toLocalPacketsOnB P.zero a.1
         (listedBlockTags P.toLocalPacketsOnB P.zero a.1)
         (listedEdgeTags P.toLocalPacketsOnB a.1)
         (A.Ac a) (A.cc a) (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a)).differentiable (by simp)) _
@@ -374,13 +374,13 @@ theorem FirstStagePlanes_PLN_BAUGP.zero_block_BAUGP
     · rfl
 
 open Classical in
-theorem FirstStagePlanes_PLN_BAUGP.small_block_zero_BAUGP
+theorem FirstStagePlaneFamily.pruned_model_marker_block_eq_zero
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg)
+        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg)
     (a : P.toLocalPacketsOnB.circle.finite_centres.toFinset)
-        (c : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB)
-    (hc : ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB c) ≤ ρ a.1 / 2) (u : ℝ²) :
-    (A.prune a ∘ A.model a) u (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero c) = 0 := by
+        (c : MarkerIndex P.toLocalPacketsOnB)
+    (hc : ρ (markerCentre P.toLocalPacketsOnB c) ≤ ρ a.1 / 2) (u : ℝ²) :
+    (A.prune a ∘ A.model a) u (markerTag P.toLocalPacketsOnB P.zero c) = 0 := by
   rw [Function.comp_apply, A.prune_eq a, blockRestrict_apply,
     ite_eq_right (first_keep_marker P.toLocalPacketsOnB P.zero c hc)]
 

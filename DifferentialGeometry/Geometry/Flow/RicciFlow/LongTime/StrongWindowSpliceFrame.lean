@@ -29,7 +29,7 @@ section Deep
 variable {H : ObservedHistory.{u}} {i : Fin H.eventCount} {δ : ℝ} {k : ℕ}
   {neck : NormalizedNeck (H.event i).terminal.metric δ k} {r θ : ℝ}
 
-theorem IncomingBackwardNeckDeep.derivNorm_le_C12X
+theorem IncomingBackwardNeckDeep.derivNorm_le
     (D : IncomingBackwardNeckDeep H i neck r θ) :
     ∃ η : ℝ, η < δ ∧ ∀ v : ℝ, v ∈ Icc (-θ) 0 → ∀ x ∈ neckClosedTest δ, ∀ m : ℕ, m ≤ k →
       metricDerivNorm m (D.metric v)

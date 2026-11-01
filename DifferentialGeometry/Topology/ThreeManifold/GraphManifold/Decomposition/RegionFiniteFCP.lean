@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.Connected.FibreComponentsFCP
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChart
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
 set_option autoImplicit false
 

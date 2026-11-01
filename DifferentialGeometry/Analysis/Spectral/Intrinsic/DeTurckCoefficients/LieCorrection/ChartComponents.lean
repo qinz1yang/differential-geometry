@@ -710,7 +710,7 @@ lemma covDerivLowerOrderTerm03_center_hout
     chartChristoffel_symm (I := I) g₀ x d m (J' 2) (extChartAt I x x)]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma sum_fin3_collapse_gen
+lemma sum_fin_three_eq_triple_sum
     (F : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) →
       Fin (Module.finrank ℝ E) → ℝ) :
     (∑ J' : Fin 3 → Fin (Module.finrank ℝ E), F (J' 0) (J' 1) (J' 2)) =
@@ -789,15 +789,15 @@ lemma covDerivLowerOrderTerm03_center_eq
             funext j; fin_cases j <;> rfl]
           ring)]
     rw [Finset.sum_add_distrib, Finset.sum_add_distrib]
-    rw [sum_fin3_collapse_gen
+    rw [sum_fin_three_eq_triple_sum
         (fun a0 a1 a2 => -(chartChristoffel (I := I) g₀ x m b a0 (extChartAt I x x) *
           tensorChartComponentRaw (I := I) (M := M) g₀ 0 3 W x ![] ![a0, a1, a2] x) *
           ((if c = a1 then (1 : ℝ) else 0) * (if d = a2 then (1 : ℝ) else 0))),
-      sum_fin3_collapse_gen
+      sum_fin_three_eq_triple_sum
         (fun a0 a1 a2 => -(chartChristoffel (I := I) g₀ x m c a1 (extChartAt I x x) *
           tensorChartComponentRaw (I := I) (M := M) g₀ 0 3 W x ![] ![a0, a1, a2] x) *
           ((if b = a0 then (1 : ℝ) else 0) * (if d = a2 then (1 : ℝ) else 0))),
-      sum_fin3_collapse_gen
+      sum_fin_three_eq_triple_sum
         (fun a0 a1 a2 => -(chartChristoffel (I := I) g₀ x m d a2 (extChartAt I x x) *
           tensorChartComponentRaw (I := I) (M := M) g₀ 0 3 W x ![] ![a0, a1, a2] x) *
           ((if b = a0 then (1 : ℝ) else 0) * (if c = a1 then (1 : ℝ) else 0)))]

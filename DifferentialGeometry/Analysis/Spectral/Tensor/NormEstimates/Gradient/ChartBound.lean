@@ -46,7 +46,7 @@ theorem exists_chartInvGramMatrix_l1Sum_sup_on_pouTsupport
   have hK_compact : IsCompact K :=
     tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
   have hK_subset : K ⊆ (chartAt H α).source :=
-    Sobolev.HebeyBlock.covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have h_cont : ContinuousOn
       (chartInvGramMatrixL1Sum (I := I) (M := M) g α) K :=
     (chartInvGramMatrix_l1Sum_continuousOn (I := I) (M := M) g α).mono hK_subset
@@ -398,7 +398,7 @@ theorem exists_sum_sq_partialDeriv_scalarOnE_chartAtlasPOU_sup
   have hK_compact : IsCompact K :=
     tsupport_chartAtlasPOU_isCompact (I := I) (M := M) α
   have hK_subset_chartSource : K ⊆ (chartAt H α).source :=
-    Sobolev.HebeyBlock.covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   have hK_subset_extSource : K ⊆ (extChartAt I α).source := by
     intro x hx
     rw [extChartAt_source_eq_chartAt_source (I := I)]
@@ -443,7 +443,7 @@ private lemma chartBasisVecFiber_eq_trivFromE_chartModelBasis
     DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k b =
       trivFromE (I := I) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) := rfl
 
-lemma sq_add_le_two_mul_sq_add_sq_local (a b : ℝ) :
+lemma sq_add_le_two_mul_sq_add_sq (a b : ℝ) :
     (a + b) ^ 2 ≤ 2 * a ^ 2 + 2 * b ^ 2 := by
   have h : (a + b) ^ 2 + (a - b) ^ 2 = 2 * a ^ 2 + 2 * b ^ 2 := by ring
   have hsq : 0 ≤ (a - b) ^ 2 := sq_nonneg _
@@ -507,7 +507,7 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
   intro S Idx Jdx b hb
   set z : E := extChartAt I α b with hz_def
   have hb_chart_source : b ∈ (chartAt H α).source :=
-    Sobolev.HebeyBlock.covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α hb
+    Sobolev.HebeyBlock.tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α hb
   have hb_goodSet : b ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α,
         extChartAt_source_eq_chartAt_source (I := I)]
@@ -608,7 +608,7 @@ private theorem g_inner_gradFun_tensorChartComponentScalar_le_const_on_pouTsuppo
                 g r s S α Idx Jdx)) z) ^ 2) := by
     intro k
     rw [h_leibniz k]
-    have h_tri := sq_add_le_two_mul_sq_add_sq_local
+    have h_tri := sq_add_le_two_mul_sq_add_sq
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) k (scalarOnE (I := I) α
         (fun x : M => ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x)) z *
           raw_z)

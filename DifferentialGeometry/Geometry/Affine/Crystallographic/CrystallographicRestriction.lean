@@ -53,7 +53,7 @@ theorem trace_bounds_of_fixed_vector (L : E3 ≃ₗᵢ[ℝ] E3) (q : E3) (hq : q
   rw [hfirst]
   constructor <;> linarith [hlow 1, hlow 2, hhigh 1, hhigh 2]
 
-theorem det_eq_one_of_pos (L : E3 ≃ₗᵢ[ℝ] E3)
+theorem linearIsometryEquiv_det_eq_one_of_pos (L : E3 ≃ₗᵢ[ℝ] E3)
     (hpos : 0 < LinearMap.det L.toLinearMap) : LinearMap.det L.toLinearMap = 1 := by
   classical
   let e := EuclideanSpace.basisFun (Fin 3) ℝ
@@ -115,7 +115,7 @@ theorem trace_cases_of_lattice
       LinearMap.trace ℝ E3 L.toLinearMap = 2 ∨
       LinearMap.trace ℝ E3 L.toLinearMap = 3 := by
   obtain ⟨A, hcast, z, hz⟩ := exists_integer_matrix_of_map_lattice L b hL
-  have hdet : LinearMap.det L.toLinearMap = 1 := det_eq_one_of_pos L hpos
+  have hdet : LinearMap.det L.toLinearMap = 1 := linearIsometryEquiv_det_eq_one_of_pos L hpos
   have hfin : Module.finrank ℝ E3 = 3 := by simp
   have hdet_ne : LinearMap.det L.toLinearMap ≠ (-1 : ℝ) ^ Module.finrank ℝ E3 := by
     rw [hdet, hfin]
@@ -162,7 +162,7 @@ theorem orderOf_cases_of_lattice
       LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap = 1
     simpa only [Matrix.star_eq_conjTranspose, Matrix.conjTranspose_eq_transpose_of_trivial]
       using hs
-  have hdL : LinearMap.det L.toLinearMap = 1 := det_eq_one_of_pos L hpos
+  have hdL : LinearMap.det L.toLinearMap = 1 := linearIsometryEquiv_det_eq_one_of_pos L hpos
   have hdet : (rho L).det = 1 := by
     change (LinearMap.toMatrix e.toBasis e.toBasis L.toLinearMap).det = 1
     rw [LinearMap.det_toMatrix]

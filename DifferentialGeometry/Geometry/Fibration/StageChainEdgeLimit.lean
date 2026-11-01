@@ -87,7 +87,7 @@ theorem isClosed_vertical (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     IsClosed ({p | P.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < C.scale p ∧
       EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero (C.E p)) /
         C.scale p ≤ 4 * Δ}) := by
-  have hT := C.final_smooth_EDPE.2.2.2.1.continuous
+  have hT := C.contMDiff_height_scale_and_normalized_coordinates.2.2.2.1.continuous
   refine IsClosed.union (isClosed_le (continuous_cgpHeight P.toLocalChartFamily)
     continuous_const) ?_
   have heq : {p | 0 < C.scale p ∧

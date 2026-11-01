@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem injective_of_morrey_obstruction_offCountable_RB {X Y : Type*} [TopologicalSpace X]
+theorem injective_of_morrey_obstruction_off_countable {X Y : Type*} [TopologicalSpace X]
     [TopologicalSpace Y] (φ : C(X, Y)) (x : X)
     (harea : ¬ Function.Injective (FundamentalGroup.map φ x) →
       ∃ (T c : ℝ) (A : ℝ → ℝ) (E : Set ℝ), E.Countable ∧ 0 ≤ T ∧ 0 < c ∧
@@ -33,7 +33,7 @@ theorem injective_of_morrey_obstruction_offCountable_RB {X Y : Type*} [Topologic
   exact not_nonnegative_of_C1_majorants_off_countable_pi_shift A T c E hE (by linarith) hn
     hleft hright hbar
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_offCountable_RB
+theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_off_countable
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {slices : ℕ → RegularSlice F.observation} (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
@@ -52,9 +52,9 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_offCountable_RB
           d < 3 * A t / (4 * (t + c)) - Real.pi)) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
   hasAttainedExteriorAreaObstructionAfter_of_injective F (L.decomposition j C)
-    fun s x => injective_of_morrey_obstruction_offCountable_RB _ x (hmorrey s x)
+    fun s x => injective_of_morrey_obstruction_off_countable _ x (hmorrey s x)
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top_offCountable_RB
+theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_of_cusp_meridian_top_off_countable
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -109,7 +109,7 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top_offCountable
     exact false_of_morreyAreaS_transport F.observation M₀.exterior.region T
       (fun t ht => M₀.transported t (hT.trans ht)) c (by linarith) E hE hL' hR hbar
 
-theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain_offCountable_RB
+theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain_off_countable
     {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (henh : LongTime.hasEnhancedAdmissibilityFull F δ)
@@ -169,7 +169,7 @@ theorem hasLateSequenceTests_of_thick_thin_and_morrey_chain_offCountable_RB
   refine ⟨max N L.first, ?_⟩
   intro j hj C
   exact ⟨L.decomposition j C, hn j ((le_max_left _ _).trans hj) C,
-    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_top_offCountable_RB K hK δ hadm hdec L j
+    hasAttainedExteriorAreaObstructionAfter_of_morrey_chain_of_cusp_meridian_top_off_countable K hK δ hadm hdec L j
       ((le_max_right _ _).trans hj) C (hmorrey L)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

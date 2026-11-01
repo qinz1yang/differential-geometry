@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 import DifferentialGeometry.Topology.Maps.SaturatedFaces
 
 set_option autoImplicit false

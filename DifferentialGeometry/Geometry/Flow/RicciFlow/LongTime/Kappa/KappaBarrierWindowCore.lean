@@ -424,7 +424,7 @@ theorem exists_window_regularCrossing_minimizer
     hfixed hscalarInitial t hδ hρp hderiv p hball first hle v hv hvE hpast hscalar
     gamma hgamma hint hrecent hnode hsmall i hf hl (hcanonical i hf hl)
 
-theorem exists_window_regularMinimizerEndpoint_C11Q2
+theorem exists_window_regularMinimizerEnd
     (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metric) :
     ∃ a₀ : ℝ, 0 < a₀ ∧
     ∀ (E A r₀ qcan Λ ρ : ℝ) (Ctime : ℝ≥0), 0 ≤ E → 0 < r₀ → 0 < qcan → 0 < Λ → 0 < ρ →

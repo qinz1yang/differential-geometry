@@ -35,7 +35,7 @@ private theorem splitFrame_det (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V)
   have h2 : (⇑((bF.prod bV').reindex σ) ∘ ⇑σ) = ⇑(bF.prod bV') := by
     funext i
     simp
-  rw [h2, Basis.det_apply, Basis.det_apply, Topology.Manifold.prod_toMatrix_eq_fromBlocks,
+  rw [h2, Basis.det_apply, Basis.det_apply, Topology.Manifold.basis_prod_toMatrix_eq_fromBlocks,
     Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul]
 
 open Classical in
@@ -64,7 +64,7 @@ private theorem splitOrientationAux_basis_independent (bF : Basis ιF ℝ F)
       intro h
       rw [eq_comm, Basis.orientation_eq_iff_det_pos, hdet] at h
       exact lt_asymm hneg h
-    have hiff := Topology.Manifold.orientation_cases_of_neg hE
+    have hiff := Topology.Manifold.orientation_eq_iff_not_eq_neg_of_eq_or_eq_neg hE
       ((splitFrame bF bV σ L).orientation_eq_or_eq_neg oE)
     by_cases h : (splitFrame bF bV σ L).orientation = oE
     · rw [ite_eq_left h, ite_eq_right (hiff.mp h), hV]

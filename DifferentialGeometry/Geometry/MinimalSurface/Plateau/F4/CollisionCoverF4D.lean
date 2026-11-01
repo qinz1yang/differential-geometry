@@ -215,7 +215,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 theorem exists_finite_nodal_cover {F : ℂ → M} {K : Set ℂ} (hK : IsCompact K)
     (hKC : K ⊆ collisionSet F) (hCb : collisionSet F ⊆ Metric.ball (0 : ℂ) 1)
     (hnodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodal_FIX2 (E := E) F z w) :
+      IsCollisionNodalHalfOpen (E := E) F z w) :
     ∃ (t : Finset (ℂ × ℂ)) (ρ : ℂ × ℂ → ℝ),
       (∀ p ∈ t, p.1 ∈ K ∧ p.2 ∈ collisionSet F ∧ p.1 ≠ p.2 ∧ F p.1 = F p.2 ∧
         IsCollisionNodalAt (E := E) F p.1 p.2 (ρ p)) ∧
@@ -281,11 +281,11 @@ theorem collisionPairs_compact [T2Space M] {f : C(closedDisk, M)} {F : ℂ → M
   collisionPairs_compact_of_locallyInjOn hext hcollar
     (locallyInjOn_of_closedDisk_immersion hext hrank)
 
-theorem IsPreparedSheetComplex_FIX2.collisionSet_nodal_cover [T2Space M]
+theorem IsCollaredPreparedSheetComplex.collisionSet_nodal_cover [T2Space M]
     {f : C(closedDisk, M)} {F : ℂ → M} {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ}
     {N : ℕ} {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
+    (hprep : IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h) :
     IsCompact (collisionSet F) ∧ collisionSet F ⊆ Metric.ball (0 : ℂ) 1 ∧
       ∃ (t : Finset (ℂ × ℂ)) (ρ : ℂ × ℂ → ℝ),
         (∀ p ∈ t, p.1 ∈ collisionSet F ∧ p.2 ∈ collisionSet F ∧ p.1 ≠ p.2 ∧

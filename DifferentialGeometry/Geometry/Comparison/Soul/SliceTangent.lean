@@ -19,7 +19,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mem_of_hasDerivAt_of_eventually {F : Type*} [NormedAddCommGroup F]
+theorem mem_of_hasDerivAt_of_eventually_sub_mem {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {p : Submodule ℝ F} (hp : IsClosed (p : Set F)) {γ : ℝ → F}
     {c : F} (hγ : HasDerivAt γ c 0)
     (h : ∀ᶠ t in 𝓝[>] (0 : ℝ), γ t - γ 0 ∈ p) : c ∈ p := by
@@ -112,7 +112,7 @@ theorem sliceTangent_eq_comap {S : Set M} {x : M} (hx : x ∈ S)
       filter_upwards [hS, hsrc.filter_mono nhdsWithin_le_nhds] with t htS htsrc
       have h2 : c (f 0) ∈ A := by rw [hxf]; exact hxA
       exact A.vsub_mem_direction ((himage.apply_mem_iff htsrc).2 htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually hclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres
@@ -213,7 +213,7 @@ theorem mfderiv_mem_of_eventually_mem {S : Set M} {x : M}
         rw [hxf]
         exact hxK
       exact K.sub_mem (htK htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually hKclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hKclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres
@@ -276,7 +276,7 @@ theorem IsEmbeddedSlice.preimage_val_mem_nhds {L : Submodule ℝ E} {S : Set E} 
     have hUev : ∀ᶠ t in 𝓝 (0 : ℝ), t • u ∈ U := by
       refine hcont.preimage_mem_nhds ?_
       simpa using hUopen.mem_nhds h0U
-    refine mem_of_hasDerivAt_of_eventually hLclosed hcurve ?_
+    refine mem_of_hasDerivAt_of_eventually_sub_mem hLclosed hcurve ?_
     filter_upwards [hUev.filter_mono nhdsWithin_le_nhds] with t ht
     have hb1 : f (t • u) ∈ L := hSL (hfU _ ht)
     have hb2 : f ((0 : ℝ) • u) ∈ L := by

@@ -6,7 +6,7 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
-local instance carrierCharts_FaceLayerX135 :
+local instance radialFaceLayerCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance

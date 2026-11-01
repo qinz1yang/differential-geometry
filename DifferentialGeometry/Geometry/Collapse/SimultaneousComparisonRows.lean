@@ -48,7 +48,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem lcp03_original_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
+theorem exists_radial_calibration {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
       let δσ := min (1 / 600 : ℝ) (min (1 / 60) ((1 - cos θ) / 600))
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace H M]
@@ -101,7 +101,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem lcp05_edge_nearest_directions (g : SmoothRiemannianMetric I M)
+theorem edge_nearest_directions (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -131,7 +131,7 @@ theorem lcp05_edge_nearest_directions (g : SmoothRiemannianMetric I M)
 
 end Edge
 
-theorem lpa03_circle_tolerance_precedes_noncollapse :
+theorem circle_tolerance_precedes_noncollapse :
     ∃ a₂ : ℝ, 0 < a₂ ∧ a₂ < 1 / 10 ∧
       (∀ (Z : Type u) [MetricSpace Z] (z : Z)
           (C : Type v) [MetricSpace C] [CompleteSpace C] (c : C),

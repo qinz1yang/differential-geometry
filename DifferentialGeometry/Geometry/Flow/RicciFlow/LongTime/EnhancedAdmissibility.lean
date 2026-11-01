@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HP6bAssemblyV2CollarP6HPB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCollarFromGaps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -79,7 +79,7 @@ theorem exists_injOn_dist_ball_at_segment_interior_of_dimH_le_one
     hcurves (hcomp.of_zero (by norm_num)) (subset_univ _) (subset_univ _)
     ha₀ (β := β) (q := σ p) (r := r) (by norm_num [β]) (by norm_num [β])
     hδ (by norm_num [δ, β]) hbounds (fun z _ => hcomplete z)
-    (fun z _ c d _ => not_pairedComparisonPacket_of_dimH_le_one hcurves hcomp hcomplete
+    (fun z _ c d _ => not_pairedAngleComparison_of_dimH_le_one hcurves hcomp hcomplete
       hdim (by norm_num) z c d)
     hr ((ball_subset_ball (show 3*r ≤ R by linarith)).trans hRV)
     (by linarith) (by linarith) hrK

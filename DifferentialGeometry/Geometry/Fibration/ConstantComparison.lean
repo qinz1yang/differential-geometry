@@ -41,7 +41,7 @@ theorem kl_lift {X Y : Type*} [MetricSpace X] [MetricSpace Y] {k : ℕ} {p : X} 
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs, abs_of_nonneg ht,
       mul_one]
   have hy1 : dist ys (sp.toFun x) = t :=
-    (dist_toLp_same_snd_KA2 ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
+    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ys (WithLp.toLp 2 ((0 : EuclideanSpace ℝ (Fin k)), a)) < β⁻¹ - β := by
     rw [← hbase]
     have := dist_triangle ys (sp.toFun x) (sp.toFun p)
@@ -527,7 +527,7 @@ theorem circle_quality_nonneg
       (by norm_num)
   exact (norm_nonneg _).trans (hA i hiB).le
 
-theorem riesz_budget_KA4 {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 ≤ ε)
+theorem riesz_sqrt_two_budget {θ ε : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hε0 : 0 ≤ ε)
     (hε : ε ≤ 3 * θ ^ 2 / 1000) : 2 * Real.sqrt (2 * (4 * ε + ε ^ 2)) ≤ θ / 2 := by
   have hθsq : θ ^ 2 ≤ θ := by nlinarith only [hθ, hθ1]
   have hε1 : ε ≤ 1 := by linarith only [hε, hθsq, hθ1]
@@ -607,7 +607,7 @@ theorem circle_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (
     let _ := Ai.instY
     have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ Ai.split
-    have hb := riesz_budget_KA4 hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2)
+    have hb := riesz_sqrt_two_budget hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2)
       (by linarith only [hγ0, hE₀, hβpos]) (by linarith only [hγ, hβθ])
     exact hd.trans (mul_le_mul_of_nonneg_right hb (Real.sqrt_nonneg _))
 

@@ -19,7 +19,7 @@ variable {Z : Type*} [TopologicalSpace Z] [ChartedSpace E2 Z] [IsManifold (𝓡 
   [T2Space Z] [CompactSpace Z] [ConnectedSpace Z]
 
 omit [CompactSpace Z] [ConnectedSpace Z] in
-theorem riemannOp_eq_zero_of_rm04_eq_zero (h : SmoothRiemannianMetric (𝓡 2) Z)
+theorem riemannOp_eq_zero_of_flat (h : SmoothRiemannianMetric (𝓡 2) Z)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt h x v w z u = 0)
     (x : Z) (X Y W : TangentSpace (𝓡 2) x) :
     riemannOp (LeviCivita (I := 𝓡 2) h) x X Y W = 0 := by
@@ -32,7 +32,7 @@ private instance finrankTwoNeZero : NeZero (Module.finrank ℝ E2) := ⟨by simp
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem nonempty_diffeomorph_torus_of_rm04_eq_zero (o : ManifoldOrientation (𝓡 2) Z 2)
+theorem nonempty_diffeomorph_torus_of_flat (o : ManifoldOrientation (𝓡 2) Z 2)
     (h : SmoothRiemannianMetric (𝓡 2) Z)
     (hflat : ∀ x (v w z u : TangentSpace (𝓡 2) x), metricRm04StandardAt h x v w z u = 0) :
     Nonempty (Z ≃ₘ⟮𝓡 2, 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯ (AddCircle (1 : ℝ) × AddCircle (1 : ℝ))) := by
@@ -48,6 +48,6 @@ theorem nonempty_diffeomorph_torus_of_rm04_eq_zero (o : ManifoldOrientation (�
   have hEg : IsMetricNorm (I := 𝓡 2) (M := Z) h := fun z v =>
     tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 2) h z v
   exact nonempty_diffeomorph_addCircle_prod_of_flat (I := 𝓡 2) (by simp) o h hEg
-    (riemannOp_eq_zero_of_rm04_eq_zero h hflat)
+    (riemannOp_eq_zero_of_flat h hflat)
 
 end DifferentialGeometry.Geometry.ClosedSurface

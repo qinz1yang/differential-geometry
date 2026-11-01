@@ -22,7 +22,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [CompleteSpace E] in
-theorem toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
+theorem timeH1_toFun_cast {a b : Real} (h : a = b) (v : timeH1 E b) :
     ((h.symm ▸ v : timeH1 E a).toFun) = v.toFun := by
   subst b
   rfl
@@ -65,7 +65,7 @@ theorem exists_strict_chart_partition
       (Icc (0 : Real) (partitionIntervalLength s i)) := by
     have hu : (u' i).toFun = (u (q i)).toFun := by
       dsimp only [u']
-      exact toFun_cast (hlen i) (u (q i))
+      exact timeH1_toFun_cast (hlen i) (u (q i))
     rw [hu]
     simpa only [p', (hseg i).1, hlen i] using hrep (q i)
   exact ⟨k, s, q, p', u', hs, hq, hfirst, hlast, hseg,

@@ -53,7 +53,7 @@ theorem exists_uniform_strut_chart_of_euclidean_tangent
     (by change dist q p < 8 * R; linarith)
   intro e he hangular
   let : ∀ x : ball p R, HasAnglesAt x.val := hA
-  obtain ⟨σ, _, hσ⟩ := exists_consistent_endpoint_representatives_of_eight_buffer hcurves p hR
+  obtain ⟨σ, _, hσ⟩ := exists_consistent_geodesic_representatives_of_locally_compact_ball hcurves p hR
   let D := fun x : ball p R => SpaceOfDirections x.val
   let direction : ∀ x y : ball p R, x.val ≠ y.val → D x :=
     fun x y hxy => (σ x y hxy).direction

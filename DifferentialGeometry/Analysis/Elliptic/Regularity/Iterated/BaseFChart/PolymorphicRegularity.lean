@@ -837,7 +837,7 @@ theorem smoothApproxSeqWkpM_smoothFChartResidual_limit_eq_fChartResidual_wkpM
       (chartTargetEuclid (I := I) (M := M) α))
     (ν := (chartPulledWeightedMeasure (I := I) g α).restrict
       (chartTargetEuclid (I := I) (M := M) α))
-    (vol_abs_chartPulledWeighted_on_chartTarget
+    (volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
       (I := I) (M := M) g α)
     h_tim_weighted h_tim_volume).symm
 
@@ -1073,7 +1073,7 @@ lemma base_f_chart_ae_eq_piecePreimage_add_residual
         DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl.fChartResidual
           (I := I) (M := M) g α u_h y) := by
   classical
-  exact (vol_abs_chartPulledWeighted_on_chartTarget
+  exact (volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
     (I := I) (M := M) g α).ae_le
     (base_f_chart_ae_eq_piecePreimage_add_residual_weighted
       (I := I) (M := M) g α hu_h_lapdom)

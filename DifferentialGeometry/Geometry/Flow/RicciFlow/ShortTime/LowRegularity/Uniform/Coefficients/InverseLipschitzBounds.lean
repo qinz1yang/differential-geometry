@@ -84,7 +84,7 @@ private theorem perturbICG
         (slotInsertEndoCc (I := I) (M := M) g 1
           (symmRaiseEndo (I := I) (M := M) g T))‖ ≤
       3 * ‖iteratedCovGrad (I := I) g 0 2 i T‖ := by
-  have hslot := insOneICG (I := I) (M := M) hDim g i
+  have hslot := iteratedCovGrad_slotInsertEndoCc_one_le_three_mul_slotInsertEndoCc_zero (I := I) (M := M) hDim g i
     (symmRaiseEndo (I := I) (M := M) g T)
   have hbase :
       ‖iteratedCovGrad (I := I) g 1 1 i
@@ -127,15 +127,15 @@ private theorem idSlotJet
     exact norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g 2 2
       (slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g)) 27
-      (idSlotPt (I := I) (M := M) hDim g)
+      (riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le (I := I) (M := M) hDim g)
   have h1 : ‖iteratedCovGrad (I := I) g 2 2 1
       (slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ = 0 :=
-    idSlotSucc (I := I) (M := M) hDim g 0
+    iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 0
   have h2 : ‖iteratedCovGrad (I := I) g 2 2 2
       (slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ = 0 :=
-    idSlotSucc (I := I) (M := M) hDim g 1
+    iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 1
   have hexp : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 2 2 j
         (slotInsertEndoCc (I := I) (M := M) g 1
@@ -290,7 +290,7 @@ theorem invCoeff_h2_lip_uniform
           (slotInsertEndoCc (I := I) (M := M) g 1
             (metricComparisonEndomorphismField (I := I) (M := M) g gm))‖ ^ 2) ≤ A ^ 2 := by
     intro gm W hW hWtie
-    rw [fullSlotSplit (I := I) (M := M) g gm]
+    rw [slotInsertEndoCc_metricComparisonEndomorphismField_eq_inverseMetricDifferenceSlotCoefficient_add_slotInsertEndoCc_self (I := I) (M := M) g gm]
     have hdiff := (hinv g hEq hjet W gm hW hWtie).2
     calc
       _ ≤ 2 * ((∑ j ∈ Finset.range 3,

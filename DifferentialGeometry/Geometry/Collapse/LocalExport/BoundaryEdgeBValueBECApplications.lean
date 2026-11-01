@@ -17,7 +17,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem egp04_edgeB_value_ofClosedC14_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edgeB_value_of_zeroCurvatureChartFamily {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -31,15 +31,15 @@ theorem egp04_edgeB_value_ofClosedC14_BEC {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
       s < 1 / 1000000 → 0 ≤ Λ → 1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 →
       μ * Δ < θ / 100 →
       ∀ (i : X) (hi : i ∈ P.edge.centres) (j : X) (hj : j ∈ P.edge.centres),
-      (tsupport ((LocalPacketsOnBF.ofClosedC14 P).edgeB.cutoff j) ∩
+      (tsupport ((LocalPacketsOnBF.ofClosed P).edgeB.cutoff j) ∩
         ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-        |ρ j / ρ i * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 j hj x -
-          (a * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 i hi x +
-            ρ j / ρ i * (LocalPacketsOnBF.ofClosedC14 P).edgeB.coord_BCG1 j hj i)| < θ := by
+        |ρ j / ρ i * (LocalPacketsOnBF.ofClosed P).edgeB.coordOfMem j hj x -
+          (a * (LocalPacketsOnBF.ofClosed P).edgeB.coordOfMem i hi x +
+            ρ j / ρ i * (LocalPacketsOnBF.ofClosed P).edgeB.coordOfMem j hj i)| < θ := by
   obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
-  exact h (LocalPacketsOnBF.ofClosedC14 P).toLocalPacketsOnB
+  exact h (LocalPacketsOnBF.ofClosed P).toLocalPacketsOnB
 
 end DifferentialGeometry.Geometry.Collapse

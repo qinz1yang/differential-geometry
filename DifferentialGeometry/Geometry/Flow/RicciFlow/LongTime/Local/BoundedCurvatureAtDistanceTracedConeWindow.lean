@@ -3,11 +3,11 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BackwardTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryTerminalVolumeWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.ParabolicTerminalBallFlowWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactnessWindow_P6WA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactnessWindowStart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistorySurvivorIncomingPinchingWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2Window
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedCone
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3Window_P6WA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NonnegativeLocalFlowWindowComparison
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Metric.Distance.Ball
@@ -223,7 +223,7 @@ theorem
     tendsto_atTop_mono (fun m => mul_le_mul_of_nonneg_right (hQQ₂ m)
       (sub_nonneg.mpr (ha _).le)) (hQa.comp hfk.tendsto_atTop)
   have hbuffer₂ :=
-    final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
+    last_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => U (f (k m))) (fun m => hW (f (k m))) hqy (Eventually.of_forall hyU)

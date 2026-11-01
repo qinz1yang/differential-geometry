@@ -207,7 +207,7 @@ theorem slim_selection (hΔ0 : 0 < Δ)
     letI := inducedMetricSpace S.completion.metric
     ∀ x, (jref x).1 ∈ S.stageCentres 2 ∧ (dist (pre x) (jref x).1 < 1000000 * Δ * S.rho (jref x).1 ∧
         |S.slimEta (jref x).1 (pre x)| ≤ 7 * (100000 * Δ)) ∧
-      dist (pre x) (jref x).1 < stageDomain_BIF Δ 2 * S.rho (jref x).1 ∧
+      dist (pre x) (jref x).1 < boundaryStageDomain Δ 2 * S.rho (jref x).1 ∧
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1 := by
   intro x
   have h := hpre x
@@ -230,7 +230,7 @@ theorem slim_localization {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (hR : sg / Γ < 1 / 10
         ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (jref ⟨x, hx⟩).1 / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 1000000 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
             |S.slimEta (jref ⟨x, hx⟩).1 q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
+          dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y := by
   intro x hx y hy hxy
   obtain ⟨q, -, hq⟩ := hy
@@ -242,7 +242,7 @@ theorem slim_localization {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (hR : sg / Γ < 1 / 10
     have hq' : (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y := hq
     rw [hq', h.2.2, ← he]
     exact hxy
-  have hloc := S.slim_localization_BPS hΔ1 (jref ⟨x, hx⟩) h.1 h.2.1 hR hb
+  have hloc := S.slim_localization_of_projection_close hΔ1 (jref ⟨x, hx⟩) h.1 h.2.1 hR hb
   exact ⟨q, hloc.1, hloc.2, hq⟩
 
 theorem slimTable {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 100)
@@ -255,7 +255,7 @@ theorem slimTable {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 10
       ‖u - S.slimEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
       ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 1000000 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
           |S.slimEta (jref ⟨x, hx⟩).1 q| ≤ 8 * (100000 * Δ)) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.slimEta (jref ⟨x, hx⟩).1 q = u ∧
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
           (actualSlots S).stageCloudEnlarged 2 := by
@@ -274,7 +274,7 @@ theorem slim_preimage_core (hΔ0 : 0 < Δ)
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
       (dist q (jref ⟨x, hx⟩).1 < 1000000 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
           |S.slimEta (jref ⟨x, hx⟩).1 q| ≤ 8 * (100000 * Δ)) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 2 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.slimEta (jref ⟨x, hx⟩).1 q = S.slimEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩) := by
   intro x hx q hq
   have h := hpre ⟨x, hx⟩

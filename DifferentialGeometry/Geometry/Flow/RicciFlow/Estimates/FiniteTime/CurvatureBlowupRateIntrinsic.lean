@@ -353,7 +353,7 @@ theorem curvatureDoublingSpan_le_of_maximal_of_bddOn_initial
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
+    (hmax : isMaximalAtTerminalTime (I := I) halphaomega S)
     (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
@@ -412,7 +412,7 @@ theorem curvatureDoublingSpan_le_of_maximal_dim_three
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
+    (hmax : isMaximalAtTerminalTime (I := I) halphaomega S)
     (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)
@@ -422,14 +422,14 @@ theorem curvatureDoublingSpan_le_of_maximal_dim_three
     halphat0 ht0omega hQ
     (exists_bound_nablaKRm04NormSqIntrinsic_zero_on_initial_Icc (I := I) hS ht0omega)
 
-theorem one_div_le_endpoint_sub_of_maximal_dim_three
+theorem one_div_le_terminal_time_sub_of_maximal_of_finrank_three
     {alpha omega : Real} {halphaomega : alpha < omega}
     {S : SolutionOn (I := I) (M := M)
       (RealTimeInterval.closedOpen alpha omega halphaomega)}
     {Rm04 : Real -> Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank Real E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) halphaomega S)
+    (hmax : isMaximalAtTerminalTime (I := I) halphaomega S)
     (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
     {t0 Q0 : Real} (hQ0 : 0 < Q0)
     (halphat0 : alpha < t0) (ht0omega : t0 < omega)

@@ -94,7 +94,7 @@ theorem first_cloud_spectral_inputs
 
 end Inputs
 
-theorem cfs12_first_cloud_GAFS2 (bb : ℝ) (hbb : 1 ≤ bb) :
+theorem exists_circle_cloud_cutoff_jet_bound (bb : ℝ) (hbb : 1 ≤ bb) :
     ∃ C : ℕ → ℝ≥0,
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)

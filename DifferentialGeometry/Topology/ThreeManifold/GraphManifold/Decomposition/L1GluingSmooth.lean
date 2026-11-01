@@ -15,16 +15,16 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance ballCharts_ASML1d : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
+local instance ballChartsGluedMap : ChartedSpace (EuclideanHalfSpace 3) (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 2
 
-local instance ballSmooth_ASML1d : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
+local instance ballSmoothGluedMap : IsManifold (𝓡∂ 3) ∞ (ClosedCell 3) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 2
 
-local instance diskCharts_ASML1d : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsGluedMap : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_ASML1d : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothGluedMap : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
 local instance ballChartsSucc :

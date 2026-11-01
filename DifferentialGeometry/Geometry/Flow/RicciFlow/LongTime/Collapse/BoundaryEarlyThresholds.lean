@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBASeq
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryPacketsOutBASeq
 
 set_option autoImplicit false
@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem exists_bdryThresholdsBA_of_BSTD2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_bdryThresholdsBA_of_parameter_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) {θ ν : ℝ} (hθ : 0 < θ)
     (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1 / 1000000) :
     ∃ Θ : BoundaryProducerThresholdsBA, ∀ (E : BoundaryEarlyOverBA Θ θ ν)
@@ -227,7 +227,7 @@ theorem exists_bdryThresholdsBA (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (S.B n) ((n + 1 : ℕ) : ℝ) E.Λ E.w E.β E.Δ E.σs E.σc E.μ E.b E.s E.b' E.s' E.ε E.γc E.βc
           Lmax E.τ E.γ δ E.εr E.e E.T V E.vs E.ζ E.Λz βd εN θ := by
   by_cases h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 / 1000000
-  · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsBA_of_BSTD2 K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
+  · obtain ⟨Θ, hΘ⟩ := exists_bdryThresholdsBA_of_parameter_bounds K hK A hA h.1 h.2.1 h.2.2.1 h.2.2.2
     exact ⟨Θ, fun _ _ _ _ => hΘ⟩
   · let Θ : BoundaryProducerThresholdsBA :=
       ⟨bdryThresholds K hK A hA, 1, 1, fun _ => 1, fun _ => 1, fun _ => 1,

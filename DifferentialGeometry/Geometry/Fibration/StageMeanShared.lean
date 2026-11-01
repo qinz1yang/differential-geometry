@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 import DifferentialGeometry.Geometry.Fibration.StageNearest
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 

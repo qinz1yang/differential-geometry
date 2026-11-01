@@ -17,29 +17,29 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
 attribute [local instance] uliftChartedSpace isManifold_ulift finrank_real_complex_fact'
 
-local instance projectivePlaneFinrank_X127 :
+local instance projectivePlaneFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
-local instance sphereFourFinrank_X127 :
+local instance sphereFourFinrank :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 4)) = 3 + 1) :=
   ⟨finrank_euclideanSpace_fin⟩
 
-local instance sphereCarrierCharts_X127 :
+local instance sphereCarrierCharts :
     ChartedSpace (EuclideanSpace ℝ (Fin 3)) SphereCarrier :=
   standardThreeSphereLift.charts
 
-local instance sphereCarrierSmooth_X127 : IsManifold (𝓡 3) ∞ SphereCarrier :=
+local instance sphereCarrierSmooth : IsManifold (𝓡 3) ∞ SphereCarrier :=
   standardThreeSphereLift.smooth
 
-local instance projectivePlaneManifold_X127 :
+local instance projectivePlaneManifold :
     IsManifold (𝓡 2) ∞ RealProjectivePlane := inferInstance
 
-local instance projectivePlaneSecondCountable_X127 :
+local instance projectivePlaneSecondCountable :
     SecondCountableTopology RealProjectivePlane :=
   Topology.IsOpenQuotientMap.secondCountableTopology
     realProjectivePlaneQuotientMap_isOpenQuotientMap
 
-noncomputable abbrev realProjectivePlaneSurface_X127 : CompactSurface.{0} where
+noncomputable abbrev realProjectivePlaneSurface : CompactSurface.{0} where
   kind := .closed
   Carrier := RealProjectivePlane
   topology := inferInstance
@@ -50,23 +50,23 @@ noncomputable abbrev realProjectivePlaneSurface_X127 : CompactSurface.{0} where
   secondCountable := inferInstance
   connected := inferInstance
 
-local instance projectivePlaneSurfaceChartedSpace_X127 :
-    ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
-      RealProjectivePlane := realProjectivePlaneSurface_X127.charts
+local instance projectivePlaneSurfaceChartedSpace :
+    ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface.kind)
+      RealProjectivePlane := realProjectivePlaneSurface.charts
 
-local instance projectivePlaneSurfaceManifold_X127 :
-    IsManifold (SurfaceModel.model realProjectivePlaneSurface_X127.kind) ∞
-      RealProjectivePlane := realProjectivePlaneSurface_X127.smooth
+local instance projectivePlaneSurfaceManifold :
+    IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
+      RealProjectivePlane := realProjectivePlaneSurface.smooth
 
-local instance projectivePlaneSurfaceBoundaryless_X127 :
-    (SurfaceModel.model realProjectivePlaneSurface_X127.kind).Boundaryless := by
+local instance projectivePlaneSurfaceBoundaryless :
+    (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless := by
   change (𝓡 2).Boundaryless
   infer_instance
 
-local instance projectivePlaneProductChartedSpace_X127
+local instance projectivePlaneProductChartedSpace
     (Q : TopologicalSpace.Opens RealProjectivePlane) :
     ChartedSpace
-      (ModelProd (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
+      (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
         (EuclideanSpace ℝ (Fin 1))) (Q × Circle) := by
   change ChartedSpace
     (ModelProd (EuclideanSpace ℝ (Fin 2)) (EuclideanSpace ℝ (Fin 1)))
@@ -80,7 +80,7 @@ private theorem mfderiv_surjective_of_localDiffeomorph_X127
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2) f x) :=
   (hf.mfderivToContinuousLinearEquiv (by simp) x).surjective
 
-theorem hopfMap_mfderiv_surjective_X127 (x : SphereCarrier.{0}) :
+theorem hopfMap_mfderiv_surjective (x : SphereCarrier.{0}) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2) hopfMap x) := by
   let b : SphereTwoLift.{0} := hopfMap x
   by_cases hb : sphereTwoHeight b = -1
@@ -202,7 +202,7 @@ private def q8HopfLiftDownDiffeomorph_X127 :
   (DifferentialGeometry.Topology.uliftDiffeomorph.{0, 0} (𝓡 2)
     (Metric.sphere (0 : E3) 1)).symm
 
-theorem projectedHopf_mfderiv_surjective_X127
+theorem projectedHopf_mfderiv_surjective
     (x : Metric.sphere (0 : E4) 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2) projectedHopf x) := by
   let d := q8HopfSourceDiffeomorph_X127
@@ -215,7 +215,7 @@ theorem projectedHopf_mfderiv_surjective_X127
     fun z => realProjectivePlaneQuotientMap (f₂ z)
   have hd : Function.Surjective (mfderiv (𝓡 3) (𝓡 3) d x) :=
     (d.mfderivToContinuousLinearEquiv (by simp) x).surjective
-  have hh := hopfMap_mfderiv_surjective_X127 (d x)
+  have hh := hopfMap_mfderiv_surjective (d x)
   have hdHopf := mfderiv_comp_surjective_X127 (f := d) (g := hopfMap) x
     (contMDiff_hopfMap.mdifferentiableAt (by simp))
     (d.contMDiff.mdifferentiableAt (by simp)) hd hh
@@ -240,7 +240,7 @@ theorem projectedHopf_mfderiv_surjective_X127
   change Function.Surjective (mfderiv (𝓡 3) (𝓡 2) f₃ x)
   exact hfinal
 
-theorem quaternionEightProjectedHopf_mfderiv_surjective_X127
+theorem quaternionEightProjectedHopf_mfderiv_surjective_at_projection
     (x : Metric.sphere (0 : E4) 1) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
       quaternionEightProjectedHopf (quaternionEightSpaceForm.projection x)) := by
@@ -254,7 +254,7 @@ theorem quaternionEightProjectedHopf_mfderiv_surjective_X127
       (by simp))
   rw [hcomp] at hchain
   intro y
-  obtain ⟨v, hv⟩ := projectedHopf_mfderiv_surjective_X127 x y
+  obtain ⟨v, hv⟩ := projectedHopf_mfderiv_surjective x y
   refine ⟨mfderiv (𝓡 3) (𝓡 3) quaternionEightSpaceForm.projection x v, ?_⟩
   have hc := congrArg (fun L => L v) hchain
   change mfderiv (𝓡 3) (𝓡 2) quaternionEightProjectedHopf
@@ -262,7 +262,7 @@ theorem quaternionEightProjectedHopf_mfderiv_surjective_X127
       (mfderiv (𝓡 3) (𝓡 3) quaternionEightSpaceForm.projection x v) = y
   exact hc.symm.trans hv
 
-theorem quaternionEightProjectedHopf_isProper_X127 :
+theorem quaternionEightProjectedHopf_isProper :
     IsProperMap quaternionEightProjectedHopf := by
   have hcont := quaternionEightProjectedHopf_smooth.continuous
   apply _root_.isProperMap_iff_isCompact_preimage.mpr
@@ -297,7 +297,7 @@ private theorem quaternionEightHopfMap_a1_flips_X127
   rw [hopfMap_lift_ambient, hopfMap_lift_ambient]
   simpa only [DifferentialGeometry.Geometry.sphereDiffeo_coe] using hpoly
 
-theorem quaternionEightProjectedHopf_fiber_connected_X127
+theorem quaternionEightProjectedHopf_fiber_connected
     (y : quaternionEightSpaceForm.Orbit) :
     IsConnected {z | quaternionEightProjectedHopf z =
       quaternionEightProjectedHopf y} := by
@@ -411,12 +411,12 @@ theorem quaternionEightProjectedHopf_fiber_connected_X127
       refine ⟨unitOf (sphereFirst x), ?_⟩
       simpa only [q, hopfUpperSection] using (eq_hopfUpperPoint hb' hbase).symm
 
-theorem quaternionEightProjectedHopf_mfderiv_surjective_all_X127
+theorem quaternionEightProjectedHopf_mfderiv_surjective
     (x : quaternionEightSpaceForm.Orbit) :
     Function.Surjective (mfderiv (𝓡 3) (𝓡 2)
       quaternionEightProjectedHopf x) := by
   obtain ⟨z, rfl⟩ := quaternionEightSpaceForm.projection_surjective x
-  exact quaternionEightProjectedHopf_mfderiv_surjective_X127 z
+  exact quaternionEightProjectedHopf_mfderiv_surjective_at_projection z
 
 private def quaternionEightProjectedHopfTopMap_X127 :
     C((⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit),
@@ -457,21 +457,21 @@ private def quaternionEightProjectedHopfOpenTransport_X127
       (⊤ : TopologicalSpace.Opens quaternionEightSpaceForm.Orbit) _).mp
     exact contMDiff_subtype_val
 
-noncomputable def quaternionEightHopfCircleFibration_X127 :
+noncomputable def quaternionEightHopfCircleFibration :
     CircleFibration (NoCuts.carrier quaternionEightSpaceForm.manifold) ⊤ := by
   let f := quaternionEightProjectedHopf
-  letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
-      RealProjectivePlane := realProjectivePlaneSurface_X127.charts
-  letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface_X127.kind) ∞
+  letI : ChartedSpace (SurfaceModel.Space realProjectivePlaneSurface.kind)
+      RealProjectivePlane := realProjectivePlaneSurface.charts
+  letI : IsManifold (SurfaceModel.model realProjectivePlaneSurface.kind) ∞
       RealProjectivePlane := by
     change IsManifold (𝓡 2) ∞ RealProjectivePlane
-    exact projectivePlaneManifold_X127
-  letI : (SurfaceModel.model realProjectivePlaneSurface_X127.kind).Boundaryless :=
-    projectivePlaneSurfaceBoundaryless_X127
+    exact projectivePlaneManifold
+  letI : (SurfaceModel.model realProjectivePlaneSurface.kind).Boundaryless :=
+    projectivePlaneSurfaceBoundaryless
   have hlocal : ∀ y : RealProjectivePlane,
       ∃ Q : TopologicalSpace.Opens RealProjectivePlane, y ∈ Q ∧
         ∃ Ψ : Diffeomorph (𝓡 3)
-          ((SurfaceModel.model realProjectivePlaneSurface_X127.kind).prod (𝓡 1))
+          ((SurfaceModel.model realProjectivePlaneSurface.kind).prod (𝓡 1))
           (⟨f ⁻¹' Q, Q.isOpen.preimage
             quaternionEightProjectedHopf_smooth.continuous⟩ :
               TopologicalSpace.Opens quaternionEightSpaceForm.Orbit)
@@ -479,18 +479,18 @@ noncomputable def quaternionEightHopfCircleFibration_X127 :
           ∀ x, (Ψ x).1.1 = f x := by
     intro y
     exact DifferentialGeometry.Topology.Ehresmann.exists_circle_trivialization_of_proper_submersion
-      (J := SurfaceModel.model realProjectivePlaneSurface_X127.kind)
+      (J := SurfaceModel.model realProjectivePlaneSurface.kind)
       f quaternionEightProjectedHopf_smooth
-      quaternionEightProjectedHopf_isProper_X127
-      quaternionEightProjectedHopf_mfderiv_surjective_all_X127
+      quaternionEightProjectedHopf_isProper
+      quaternionEightProjectedHopf_mfderiv_surjective
       (by simp)
       (fun y => by
         obtain ⟨x, hx⟩ := quaternionEightProjectedHopf_surjective y
-        simpa [hx] using quaternionEightProjectedHopf_fiber_connected_X127 x)
+        simpa [hx] using quaternionEightProjectedHopf_fiber_connected x)
       y
   choose Q hQ Ψ hΨ using hlocal
   exact
-    { base := realProjectivePlaneSurface_X127
+    { base := realProjectivePlaneSurface
       projection := quaternionEightProjectedHopfTopMap_X127
       surjective := by
         intro y
@@ -502,25 +502,25 @@ noncomputable def quaternionEightHopfCircleFibration_X127 :
       mem_neighborhood := hQ
       trivialization := fun y => by
         letI : ChartedSpace
-            (ModelProd (SurfaceModel.Space realProjectivePlaneSurface_X127.kind)
+            (ModelProd (SurfaceModel.Space realProjectivePlaneSurface.kind)
               (EuclideanSpace ℝ (Fin 1))) (Q y × Circle) :=
-          projectivePlaneProductChartedSpace_X127 (Q y)
+          projectivePlaneProductChartedSpace (Q y)
         exact (quaternionEightProjectedHopfOpenTransport_X127 (Q y)).trans (Ψ y)
       projection_trivialization := by
         intro y x
         exact hΨ y (quaternionEightProjectedHopfOpenTransport_X127 (Q y) x) }
 
-noncomputable def quaternionEightHopfRawPresentation_X127 :
+noncomputable def quaternionEightHopfRawPresentation :
     RawGraphPresentation (NoCuts.carrier quaternionEightSpaceForm.manifold) :=
   RawGraphPresentation.ofClosedCircleFibration quaternionEightSpaceForm.manifold
-    quaternionEightHopfCircleFibration_X127
+    quaternionEightHopfCircleFibration
 
 universe u
 
-theorem quaternionEightHopfRawPresentation_ulift_X127 :
+theorem quaternionEightHopfRawPresentation_ulift :
     Nonempty (RawGraphPresentation (NoCuts.carrier
       quaternionEightSpaceForm.manifold.ulift.{0, u})) :=
   RawUniverseLift.nonempty_rawGraphPresentation_ulift
-    quaternionEightSpaceForm.manifold quaternionEightHopfRawPresentation_X127
+    quaternionEightSpaceForm.manifold quaternionEightHopfRawPresentation
 
 end

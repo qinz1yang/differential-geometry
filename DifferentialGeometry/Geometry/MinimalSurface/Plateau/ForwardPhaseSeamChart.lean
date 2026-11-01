@@ -164,7 +164,7 @@ private theorem forward_sheet_injective_mfderivWithin
     (hrank : Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) Q (ψ z)))
     (hbij : Bijective (fderiv ℝ ψ z)) : Injective
       (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
-  rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdQ.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdQ.comp z hdψ),
     mfderiv_comp z hdQ hdψ]
   apply hrank.comp
   rw [mfderiv_eq_fderiv]

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactUniformExistence
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMixedBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MixedCurvatureBounds
 
 set_option autoImplicit false
 noncomputable section
@@ -78,7 +78,7 @@ theorem exists_uniform_compact_flows_of_curvature_derivative_bounds
     have hdense : D.carrier ⊆ closure D.regular := by
       change Icc 0 τ ⊆ closure (Ioo 0 τ)
       rw [closure_Ioo hτ.ne]
-    have hh := curvature_endpoint_mixed_bound τ hτ.le N K A D S hS (uniqueDiffOn_Icc hτ)
+    have hh := mixed_curvature_bound_on_slab τ hτ.le N K A D S hS (uniqueDiffOn_Icc hτ)
       hg hdense (Or.inr (inferInstance : CompactSpace M)) subset_rfl subset_rfl hcurv hinit
       a b hab t ht x
     simp only [hdim] at hh

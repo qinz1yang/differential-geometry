@@ -159,7 +159,7 @@ theorem eventually_nonempty_boundaryPackets
                   ENNReal.ofReal (10 * (F.zero.zero c hc).radius) →
                 T / 20 ≤ (F.zero.zero c hc).radius / ρ q) := by
   refine eventually_zeroModelFamilyOn_certified_gBalls_boundary_succ.elim fun δZ hZ => ?_
-  refine (bsa06_row_eventually_strict_BDRY4_IDX.{0}).elim fun δR hR => ?_
+  refine (eventually_exists_smooth_firstVolumeScale_strict_between_and_normalizedCenterMetric_bounds_succ.{0}).elim fun δR hR => ?_
   refine (exists_interior_chartFamilyEABR K (by omega) A).elim fun a₂ k1 => ?_
   refine ⟨min δZ δR, lt_min hZ.1 hR.1, a₂, k1.1, fun γ hγ hγ1 => ?_⟩
   refine (k1.2 γ hγ hγ1).elim fun β₀ k2 => ?_

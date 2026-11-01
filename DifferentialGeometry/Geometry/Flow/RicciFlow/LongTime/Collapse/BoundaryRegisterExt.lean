@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementReg
 import DifferentialGeometry.Geometry.Fibration.StageChainRow
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyStaged
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferStages
 

@@ -133,12 +133,12 @@ theorem CuspEmbedding.exists_kleinerLott_product_of_contract [ConnectedSpace W.C
     Topology.Torus ((inducedMetricSpace e.cusp.torusMetric).rescale _ hc) id surjective_id
     (fun _ _ => rfl)
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem exists_kleinerLott_product [ConnectedSpace W.Carrier]
-    (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
+    (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) {β r : ℝ} (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
     (hβ1 : β < 1) (hwβ : w₀ ≤ β ^ 2 / 1000) (hεβ : ε ≤ β ^ 2 / 1000) (hrβ : r ≤ β ^ 3 / 2000)
     (hz2 : 2 ≤ q₀.2.val 0) (hz98 : q₀.2.val 0 ≤ 98)
@@ -156,14 +156,14 @@ theorem exists_kleinerLott_product [ConnectedSpace W.Carrier]
     (by linarith only [P.threshold]) P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i)
     q₀ hr hβ hβ1 hwβ hεβ hrβ hz2 hz98 hη5 hη95
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
-namespace BoundaryExportPacket
+namespace BoundaryCollarWithProductOrSeparation
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem cusp_splitting [ConnectedSpace W.Carrier]
-    (P : BoundaryExportPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (i : Fin P.cusp.count) (β γ L r : ℝ) (q₀ : CuspHalfSpace) (hr : 0 < r) (hβ : 0 < β)
     (hβγ : β < γ) (hγ1 : γ < 1) (hL : 0 ≤ L) (hwβ : w₀ ≤ β ^ 2 / 1000)
     (hεβ : ε ≤ β ^ 2 / 1000) (hrβ : r ≤ β ^ 3 / (2000 * (1 + L)))
@@ -227,10 +227,10 @@ theorem cusp_splitting [ConnectedSpace W.Carrier]
     rw [div_le_div_iff₀ (by positivity) (by norm_num)]
     have h3 : 0 ≤ β ^ 3 := by positivity
     exact mul_le_mul_of_nonneg_left (by linarith only [hL1]) h3
-  exact ⟨P.toBoundaryCollarPacket.exists_kleinerLott_product hK hε i q₀ hr hβ
+  exact ⟨P.toBoundaryCollar.exists_kleinerLott_product hK hε i q₀ hr hβ
       (hβγ.trans hγ1) hwβ hεβ hrβ' hz2 hz98 hη5 hη95,
     P.adapted i β γ L r q₀ hr hβ hβγ hγ1 hL hwβ hεβ hrβ hz2 hz98 hη5 hη95⟩
 
-end BoundaryExportPacket
+end BoundaryCollarWithProductOrSeparation
 
 end DifferentialGeometry.Geometry.Collapse

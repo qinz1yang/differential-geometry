@@ -17,7 +17,7 @@ universe u
 
 structure LinkedAndFine {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pB Γ P g) : Prop where
-  hlinkS10 : ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
+  linked_windows_supply : ∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q), F.tower = S.tower →
     (q.fixed = pB.fixed ∧ q.modelRadius = pB.modelRadius ∧ q.modelOrder = pB.modelOrder ∧
       q.modelAccuracy = pB.modelAccuracy ∧ q.recenterConstant = pB.recenterConstant) →
@@ -29,7 +29,7 @@ structure LinkedAndFine {pB : CutoffParameters} {Γ : ClosedBirthConstants}
         HEq (records n i).neck ((S.observation n).records j).neck ∧
         HEq (records n i).static ((S.observation n).records j).static) →
     LinkedWindowsSupply records
-  hfine_S14 : ∀ {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
+  eventually_linked_canonical_window : ∀ {εcut Dcut : ℕ → ℝ} {mcut : ℕ → ℕ}
     (W : ∀ n, PreparedSpatialStepRetention (S.state n) (S.state (n + 1)) (S.accuracy n)
       (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n)),
     ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
@@ -58,7 +58,7 @@ theorem LinkedAndFine.of_fineLinked {pB : CutoffParameters}
     LinkedAndFine S :=
   ⟨hS10, fun W => lateLinkedHlink_of_fineLinked S W (hfine W)⟩
 
-theorem linkedAndFine_iff_C11GT2 {pB : CutoffParameters} {Γ : ClosedBirthConstants}
+theorem linkedAndFine_iff {pB : CutoffParameters} {Γ : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} {S : PreparedSpatialChain pB Γ P g} :
     LinkedAndFine S ↔
       ((∀ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
@@ -78,6 +78,6 @@ theorem linkedAndFine_iff_C11GT2 {pB : CutoffParameters} {Γ : ClosedBirthConsta
           (1 / ((n : ℝ) + 2)) (εcut n) (Dcut n) (mcut n)),
         ∃ k₁ : ℕ, ∀ k, k₁ ≤ k → ∀ (i : Fin (S.state (k + 1)).native.eventCount) b,
           linkedCanonicalWindow (((W k).fineRecords i).static b))) :=
-  ⟨fun h => ⟨h.hlinkS10, h.hfine_S14⟩, fun h => ⟨h.1, h.2⟩⟩
+  ⟨fun h => ⟨h.linked_windows_supply, h.eventually_linked_canonical_window⟩, fun h => ⟨h.1, h.2⟩⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

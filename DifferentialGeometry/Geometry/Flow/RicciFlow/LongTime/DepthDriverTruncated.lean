@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DriverReindexDrvW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalBodyTruncKFP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabDerivativeScalarControl
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -285,7 +285,7 @@ theorem exists_subseq_forall_depthExtendable_of_hPN_anyPos_guarded2T_Cg
     hclock hRr le_rfl
     (Filter.Eventually.of_forall fun n => hpin_rescaled_of_records F records ind c hc n) q T₀
     recordsK (Filter.Eventually.of_forall hcanK) (hacc_ev ε₁ hε₁) hordE hradE hsep hT₀
-  have hb := ObservedHistory.hbcadC_final_of_guarded2T_KFP (Cg := Cg)
+  have hb := ObservedHistory.backward_scalar_bound_of_guarded_selection (Cg := Cg)
     (pF := fun n => pF.rescale (c n) (hc n)) (p := q) (Q := Q) (tK := fun n => (Tn n : ℝ))
     hεle hκU hphi (by linarith)
     hfin hG (fun n i => (records (ind n) i).rescale (c n) (hc n)) hHI hcanK hδF hacc hrad

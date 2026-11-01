@@ -108,13 +108,13 @@ theorem kl1346_slim (B : Gaf02Bases C R) (j : P.slim.finite_centres.toFinset) :
   kl1346_patch _ _ _ _ _ (B.slim.spec.patch j).1 (B.slim.spec.patch j).2.1
     (B.slim.spec.patch j).2.2.1 (B.slim.spec.proper j)
 
-theorem final_eq_iff_BAS (B : Gaf02Bases C R) {st : Fin 3} {p p' : X}
+theorem stageQ_eq_iff_stageMap_eq (B : Gaf02Bases C R) {st : Fin 3} {p p' : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st)
     (hp' : p' ∈ gafStageDomain5 P.toLocalChartPackets st) :
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p') ↔
       C.stageMap st p = C.stageMap st p' := by
-  rw [B.later.final_factor st p, B.later.final_factor st p']
+  rw [B.later.projection_eq_laterTransport st p, B.later.projection_eq_laterTransport st p']
   exact ⟨fun h => B.later.later_injOn st (C.stageMap_mem_markedBase st hp)
     (C.stageMap_mem_markedBase st hp') h, fun h => by rw [h]⟩
 
@@ -181,7 +181,7 @@ theorem submersions (B : Gaf02Bases C R) :
     type_of% B.circle.spec.submersion ∧ type_of% B.edge.spec.submersion ∧
     type_of% B.slim.spec.submersion :=
   ⟨fun st => isOpen_gafStageDomain5 P.toLocalChartPackets st, rfl, rfl, rfl,
-    B.later.mapsTo_final, B.circle.spec.submersion, B.edge.spec.submersion,
+    B.later.mapsTo_base, B.circle.spec.submersion, B.edge.spec.submersion,
     B.slim.spec.submersion⟩
 
 theorem kl1346 (B : Gaf02Bases C R) :
@@ -199,7 +199,7 @@ theorem kl1346 (B : Gaf02Bases C R) :
     (∀ st, InjOn (C.laterTransport st) (C.markedBase st)) :=
   ⟨fun j => B.kl1346_circle j, fun j => B.kl1346_edge j, fun j => B.kl1346_slim j,
     fun st _ hw => B.exists_plateau_preimage st hw,
-    fun _ _ _ hp hp' => B.final_eq_iff_BAS hp hp', B.later.later_injOn⟩
+    fun _ _ _ hp hp' => B.stageQ_eq_iff_stageMap_eq hp hp', B.later.later_injOn⟩
 
 theorem kernels (B : Gaf02Bases C R) :
     ∀ (st : Fin 3) (p : X) (hp : p ∈ C.carrier st), type_of% (B.ker_eq st hp) :=

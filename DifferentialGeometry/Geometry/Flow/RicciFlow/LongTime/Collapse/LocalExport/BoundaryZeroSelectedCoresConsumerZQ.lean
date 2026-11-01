@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresZQ
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresConsumerZQ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGeometricExports
 
 set_option autoImplicit false
 
@@ -41,7 +41,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem boundary_strongCertificate_V32_A4_ZQ
+theorem exists_boundaryDecomposition_with_rimProductCertificate_of_geometricExports
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (hn : 32 * (1000000 * Δ) ≤ (n : ℝ)) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hbA : b ≤ 1 / (1000 * Δ))
@@ -98,7 +98,7 @@ theorem boundary_strongCertificate_V32_A4_ZQ
     hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b
     hbH hLΛ hμΔ h3βc hγ0 hG4 hG6 hG6c hG7 hdisk
   obtain ⟨Et, hEt, Rw, L⟩ :=
-    C.boundary_rows_of_actual_decomposition74_V32_ZQ dec geom hrd hrd4 hrdc hprem hθ (hlift dec)
+    C.boundary_rows_of_decomposition_with_zeroSelectedCores dec geom hrd hrd4 hrdc hprem hθ (hlift dec)
   exact ⟨dec, geom, Et, hEt, Rw, L, Decomposition.exists_strongCertificate_of_rows Rw⟩
 
 end BoundaryGaf02ChainE

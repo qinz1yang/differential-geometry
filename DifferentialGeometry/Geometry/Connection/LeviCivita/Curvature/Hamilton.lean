@@ -407,7 +407,7 @@ private theorem canRic_basis
     simp [Ric, Rm13,
       (CovariantDerivative.ricciSection_eq_trace
         (I := I) (M := M) cov hcov y)]
-  have hTrace := ricciFirstTraceAt_of_rm13_section
+  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section
     (I := I) g basis (identityInvMetric (Idx := Idx)) hinv
     Ric Rm13 Rm04 hRic13 hLower
   have h := hTrace a b

@@ -86,7 +86,7 @@ theorem on_boundary_chain {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -97,7 +97,7 @@ theorem on_boundary_chain {rd : ℝ} (hrd : 0 < rd)
   obtain ⟨hΛ, -, -, -, -, -, -, -, -, hΔ, hΛΔ, -⟩ := C.std
   have hB := C.toChain.boundary_block_norm_lt
     (fun st => (actualSlots_stageCore S st).superset) hrd hprem hΛ hΔ hΛΔ
-  refine ⟨(C.bcg04_row_BGR hrd hprem).1, fun k i p => ?_, fun i p z hz => ?_⟩
+  refine ⟨(C.augmentedBoundaryCoord_close_to_block hrd hprem).1, fun k i p => ?_, fun i p z hz => ?_⟩
   · rw [← map_sub]
     exact hB k i p
   · rw [segment_eq_image'] at hz
@@ -114,32 +114,32 @@ theorem scalar_on_boundary_chain {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.toChain.stage k p)).1 -
-          (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.toChain.stage k p)).2 -
-          (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd :=
-  (C.bcg04_row_BGR hrd hprem).2.1
+          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd :=
+  (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1
 
 theorem derivative_on_boundary_chain :
-    ∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    ∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤ c 2 * Real.sqrt (g.inner x v v) := by
+            S.packet.toBoundaryCollar.height i y) x v| ≤ c 2 * Real.sqrt (g.inner x v v) := by
   intro i x hx h38 h42 v
-  have hO : IsOpen (S.packet.toBoundaryCollarPacket.collarBand i ∩
-      {y | 32 < S.packet.toBoundaryCollarPacket.height i y ∧
-        S.packet.toBoundaryCollarPacket.height i y < 78}) :=
-    (S.packet.toBoundaryCollarPacket.isOpen_collarBand i).inter
+  have hO : IsOpen (S.packet.toBoundaryCollar.collarBand i ∩
+      {y | 32 < S.packet.toBoundaryCollar.height i y ∧
+        S.packet.toBoundaryCollar.height i y < 78}) :=
+    (S.packet.toBoundaryCollar.isOpen_collarBand i).inter
       ((isOpen_lt continuous_const
-        (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous).inter
-      (isOpen_lt (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous
+        (S.packet.toBoundaryCollar.contMDiff_height i).continuous).inter
+      (isOpen_lt (S.packet.toBoundaryCollar.contMDiff_height i).continuous
         continuous_const))
   have hη : ∀ᶠ y in 𝓝 x, (augmentedBoundaryCoord i (S.boundaryOriginalMap y)).1 =
-      S.packet.toBoundaryCollarPacket.height i y := by
+      S.packet.toBoundaryCollar.height i y := by
     filter_upwards [hO.mem_nhds ⟨hx, by linarith, by linarith⟩] with y hy
     rw [S.toBoundarySupplyCore.augmentedBoundaryCoord_boundaryOriginalMap y i,
-      S.packet.toBoundaryCollarPacket.block_eq_of_mem_safeBand i
+      S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i
         ⟨hy.1, hy.2.1.le, hy.2.2.le⟩]
   obtain ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb0, he, -⟩ := C.std
   have hEd := (C.stage_smooth 3).mdifferentiableAt (x := x) (by simp)
@@ -153,13 +153,13 @@ theorem marker_on_boundary_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 1000
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.toChain.stage k p)).2 = 1) ∧
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ interior (S.packet.toBoundaryCollarPacket.safeBand i),
+      ∀ p ∈ interior (S.packet.toBoundaryCollar.safeBand i),
         mvfderiv W.model (fun y => (augmentedBoundaryCoord i (C.toChain.stage k y)).2) p =
           0 := by
-  have h1 := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1
+  have h1 := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1
   refine ⟨h1, fun k i p hp => ?_⟩
   have heq : (fun y => (augmentedBoundaryCoord i (C.toChain.stage k y)).2) =ᶠ[𝓝 p]
       fun _ => (1 : ℝ) := by
@@ -171,22 +171,22 @@ theorem cuspCore_on_boundary_chain_component {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall :=
   C.toChain.row_chain
     (fun i => contMDiff_chainBoundaryU (C.stage_smooth 3) i)
-    (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le C.validity.c_two_lt_E4
-    ((C.bcg04_row_BGR hrd hprem).2.1 3) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3)
+    (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le C.validity.c_two_lt_one_hundred_thousandth
+    ((C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3) ((C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3)
     C.derivative_on_boundary_chain
 
 theorem cuspCore_on_boundary_chain_output {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+    BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
       (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
       S.toBoundarySupplyCore.zeroBall :=
   (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).2
@@ -195,15 +195,15 @@ theorem coreSpec_on_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+    BoundaryCollar.BoundaryCuspCoreSpec S.packet.toBoundaryCollar
       (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
       S.toBoundarySupplyCore.zeroBall := by
   have hsep := DP.toBoundaryAugmentedData.separated
-  exact S.packet.toBoundaryCollarPacket.boundaryCuspCoreSpec
+  exact S.packet.toBoundaryCollar.boundaryCuspCoreSpec
     (cuspTolerance_le_thousandth _ _ _)
     (fun i => contMDiff_chainBoundaryU (C.stage_smooth 3) i)
-    (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le C.validity.c_two_lt_E4
-    ((C.bcg04_row_BGR hrd hprem).2.1 3) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3)
+    (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le C.validity.c_two_lt_one_hundred_thousandth
+    ((C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3) ((C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3)
     C.derivative_on_boundary_chain (fun i j hij => (hsep.1 i j hij).1)
     S.toBoundarySupplyCore.zeroBall (fun z i => hsep.2.1 z.1 z.2 i)
 
@@ -213,7 +213,7 @@ theorem cuspCore_row {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hθ : θ < 1 / 100) :
     ((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -221,23 +221,23 @@ theorem cuspCore_row {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤
+            S.packet.toBoundaryCollar.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v)) ∧
     ((∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.toChain.stage k p)).2 = 1) ∧
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ interior (S.packet.toBoundaryCollarPacket.safeBand i),
+      ∀ p ∈ interior (S.packet.toBoundaryCollar.safeBand i),
         mvfderiv W.model (fun y => (augmentedBoundaryCoord i (C.toChain.stage k y)).2) p =
           0) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall :=
   ⟨C.on_boundary_chain hrd hprem, C.derivative_on_boundary_chain,

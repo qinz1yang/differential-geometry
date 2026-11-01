@@ -32,7 +32,7 @@ theorem register_yields_circleStage (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,

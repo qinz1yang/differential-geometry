@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFacesLabel
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainFacesM2JN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFaceBoundary
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSharedRemoved
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageFaceDisjoint
 
@@ -32,7 +32,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem edgeSet_frontier_subset_disks (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
@@ -42,10 +42,10 @@ theorem edgeSet_frontier_subset_disks (Htail : ClosedFdcFacts74 (S.goodCut B hT 
         frontier (S.closedStagesAt B hT hεr A zero).cut.M₂ ⊆
       (edgeBundle74 (S.closedStagesAt B hT hεr A zero).A
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
-  rw [S.horizontalDisks_at_JN74 B hT hεr A zero Htail F hNb hcw]
+  rw [S.horizontal_disks_eq_image B hT hεr A zero Htail F hNb hcw]
   rintro x ⟨hxE, hxM⟩
-  rw [S.edgeSet_at_OCL B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)] at hxE
-  rw [S.M₂_at_OCL B hT hεr A zero, ← image_frontier M.ψ] at hxM
+  rw [S.cut_edgeSet_eq_image B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)] at hxE
+  rw [S.cut_M₂_eq_image B hT hεr A zero, ← image_frontier M.ψ] at hxM
   obtain ⟨y, hyE, rfl⟩ := hxE
   obtain ⟨y', hy'M, hyy'⟩ := hxM
   have hy : y' = y := M.ψ.injective hyy'

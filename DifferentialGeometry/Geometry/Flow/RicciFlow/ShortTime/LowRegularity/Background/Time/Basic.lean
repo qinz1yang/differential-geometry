@@ -367,7 +367,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -391,7 +391,7 @@ theorem radialFirstOrderActionBackground_pairing_bound
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -625,7 +625,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
     simpa only [D, ccToHsLin_apply] using h
   have hrad₂ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T₀ - U₀)‖ ≤ D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU₂ :
       covariantJetNormSq (I := I) (M := M) g 2 (T₀ - U₀) ≤ D₂ ^ 2 := by
@@ -649,7 +649,7 @@ theorem radialFirstOrderActionThirdToSecondOrder_self
   have hrad₃ :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T₀ - U₀)‖ ≤
         L * D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -870,7 +870,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
     simpa only [D, ccToHsLin_apply] using h
   have hrad2 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T0 - U0)‖ ≤ D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     exact (lowRadial_lip (I := I) (M := M) g hρ0 T U).trans hincl
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T0 - U0) ≤ D2r ^ 2 := by
@@ -894,7 +894,7 @@ theorem radialFirstOrderActionThirdToSecondOrderBackground_pairing_bound
   have hrad3 :
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) (T0 - U0)‖ ≤
         L * D := by
-    rw [ccToHs_sub]
+    rw [ccTensorToHs_sub]
     refine (lowRadial_h3_sub (I := I) (M := M) g hρ T U).trans ?_
     have hscaled := mul_le_mul_of_nonneg_left hprod hρinv
     have hscaled' :
@@ -1488,7 +1488,7 @@ theorem radialSecondOrderActionBackground_lipschitz
     have hSV :
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤
           ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
-      rw [ccToHs_sub, ccToHs_sub]
+      rw [ccTensorToHs_sub, ccTensorToHs_sub]
       exact lowRadial_lip (I := I) (M := M) g hr0 T U
     have hbound :
         C * ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (S - V)‖ ≤

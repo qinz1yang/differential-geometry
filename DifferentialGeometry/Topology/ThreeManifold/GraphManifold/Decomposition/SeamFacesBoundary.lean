@@ -90,7 +90,7 @@ theorem faces_ball {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     change e.symm ⟨(e q).1, _⟩ = q
     rw [show (⟨(e q).1, _⟩ : ClosedCell 3) = e q from rfl, Diffeomorph.symm_apply_apply]
 
-theorem faces_puncturedRP3_GSF {W : CompactCarrier.{u}} (P : PieceEmbedding W)
+theorem faces_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}} (P : PieceEmbedding W)
     (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
     (f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier) (hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f)
     (hr : range f = {x | x ∉ c.chart '' Metric.ball (0 : EuclideanSpace ℝ (Fin 3)) 1}) :
@@ -242,7 +242,7 @@ theorem vertex_faces {W : CompactCarrier.{u}} (v : Vertex W) :
       exact htor (faces_torusFaced v (Or.inl ⟨P, e, hk⟩))
     · rw [← hk]
       exact htor (faces_torusFaced v (Or.inr (Or.inl ⟨P, e, hk⟩)))
-    · exact hsph (faces_puncturedRP3_GSF P c f hf hr)
+    · exact hsph (faces_puncturedProjectiveThreeSpace P c f hf hr)
   · exact hempty C.boundary_empty
   · rcases m with e | e | ⟨p, hp, hsub, fib, hcl⟩
     · exact hsph (faces_sphereInterval P e)

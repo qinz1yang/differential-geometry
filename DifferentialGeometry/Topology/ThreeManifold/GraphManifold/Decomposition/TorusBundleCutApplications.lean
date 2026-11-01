@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CutSystem
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleCut
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCutSystemApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SelfSeamCutDataApplications
 
 set_option autoImplicit false
 

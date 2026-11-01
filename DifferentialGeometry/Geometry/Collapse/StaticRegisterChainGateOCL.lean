@@ -27,7 +27,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 def edgeExitAt
     (facts : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
@@ -36,7 +36,7 @@ def edgeExitAt
       gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 1 ∩
         (S.chain.toGaf02ChainE.cutQ 1 ⁻¹' (S.goodCut B hT hεr).C₂ ∩
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})) :
-    EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero) :=
+    EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero) :=
   ⟨facts, (edgeBundle74_models _ _ facts).some, hE⟩
 
 theorem closed_rows_gate
@@ -50,7 +50,7 @@ theorem closed_rows_gate
           {p | S.toE.toRowsSource.height p ≤ R.edgeLevel}))
     (cf : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X) (S.edgeExitAt B hT hεr A zero facts hE)
       (S.fdc03RemainderAt B hT hεr A zero (S.edgeExitAt B hT hεr A zero facts hE)
         cf))
@@ -65,8 +65,8 @@ theorem closed_rows_gate
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, L⟩ := S.closed_rows_at_OCL B hT hεr A zero _ _ _ faces
-    (EDP06CircleAgreementU74.ofCornerData faces rims hdesc hrank)
+  obtain ⟨Rw, L⟩ := S.closed_rows_of_stage_exits B hT hεr A zero _ _ _ faces
+    (JunctionRimExitWithCharts.ofCornerData faces rims hdesc hrank)
   exact ⟨Rw, L, exists_strongCertificate_of_rows Rw⟩
 
 end At

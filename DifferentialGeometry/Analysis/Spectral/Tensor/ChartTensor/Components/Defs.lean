@@ -431,7 +431,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
+lemma tensorRS_baseSet_eq_chart_source (α : M) (r s : ℕ) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).baseSet =
       (chartAt H α).source := by
@@ -452,7 +452,7 @@ private lemma tensorTrivProj_contMDiffOn_chart_source
       (tensorTrivProj (I := I) (M := M) g r s S α)
       ((chartAt H α).source) := by
   classical
-  have hbase := rs_baseSet_eq_chart_source' (I := I) (M := M) α r s
+  have hbase := tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
@@ -689,7 +689,7 @@ private lemma tensorChartComponentPou_smul
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
+lemma chartPushedRaw_add (α : M) (u₁ u₂ : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
         (M := M) α (u₁ + u₂) =
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
@@ -718,7 +718,7 @@ lemma chartPushedRaw_add_fn (α : M) (u₁ u₂ : M → ℝ) :
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartPushedRaw_smul_fn (α : M) (c : ℝ) (u : M → ℝ) :
+lemma chartPushedRaw_smul (α : M) (c : ℝ) (u : M → ℝ) :
     DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
         (M := M) α (c • u) =
       c • DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw (I := I)
@@ -751,7 +751,7 @@ theorem tensorChartComponent_add
         tensorChartComponent (I := I) (M := M) g r s S₂ α Idx Jdx := by
   unfold tensorChartComponent
   rw [tensorChartComponentPou_add (I := I) (M := M) g r s S₁ S₂ α Idx Jdx,
-    chartPushedRaw_add_fn (I := I) (M := M) α]
+    chartPushedRaw_add (I := I) (M := M) α]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem tensorChartComponent_smul
@@ -763,7 +763,7 @@ theorem tensorChartComponent_smul
       c • tensorChartComponent (I := I) (M := M) g r s S α Idx Jdx := by
   unfold tensorChartComponent
   rw [tensorChartComponentPou_smul (I := I) (M := M) g r s c S α Idx Jdx,
-    chartPushedRaw_smul_fn (I := I) (M := M) α]
+    chartPushedRaw_smul (I := I) (M := M) α]
 
 noncomputable def tensorChartPushedRawModel
     (g : SmoothRiemannianMetric I M) (r s : ℕ)

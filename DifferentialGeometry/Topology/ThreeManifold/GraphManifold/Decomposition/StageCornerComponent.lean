@@ -116,7 +116,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 open DifferentialGeometry.Topology.Manifold
 
-theorem EdgeBundle.exists_endpoint_chart_JN74 {W : CompactCarrier.{u}} (P : EdgeBundle W)
+theorem EdgeBundle.exists_frontier_defining_function {W : CompactCarrier.{u}} (P : EdgeBundle W)
     (e : P.EdgeEnd) :
     ∃ (b : P.Base → ℝ) (U : TopologicalSpace.Opens P.Base), e.1 ∈ U ∧
       ContMDiffOn (𝓡 1) 𝓘(ℝ, ℝ) ∞ b U ∧ b e.1 = 0 ∧

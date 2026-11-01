@@ -36,7 +36,7 @@ theorem slim_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂)
                 ∀ w : TangentSpace 𝓘(ℝ, E3) i, (ρ i)⁻¹ ^ 2 * g.inner i w w = 1 →
                   |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord i w -
                     a * mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) i w| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := egp04_row hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := edge_slim_coordinate_c1_alignment hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs P hb hs
     hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs i hi j hj hmeet

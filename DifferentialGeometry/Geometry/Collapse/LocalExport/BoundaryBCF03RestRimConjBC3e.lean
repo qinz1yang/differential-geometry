@@ -80,7 +80,7 @@ section Iff
 
 variable {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
 
-theorem rim_conj_iff_BC3e :
+theorem forall_rim_conditions_iff :
     (∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.remainder ⊆ Bs.source 0 ∧ Kc.verticalFace ⊆ Kc.remainder ∧
@@ -107,7 +107,7 @@ theorem rim_conj_iff_BC3e :
     fun h Bs WF Z Kc => ⟨h.1 Bs WF Z Kc, h.2.1 Bs WF Z Kc, h.2.2.1 Bs WF Z Kc,
       h.2.2.2 Bs WF Z Kc⟩⟩
 
-theorem rim3_conj_iff_BC3e :
+theorem forall_rim_three_conditions_iff :
     (∀ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs →
       BoundaryZeroDomains C.toChain Bs → ∀ Kc : CompactSlimChoice Bs,
       Kc.verticalFace ⊆ Kc.remainder ∧

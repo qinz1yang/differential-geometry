@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 
 set_option autoImplicit false
 
@@ -115,7 +115,7 @@ def ClosedStaticThresholds.withGram {D : ClosedEarlyData} (U : ClosedStaticThres
 
 theorem ClosedStaticThresholds.withGram_below {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ClosedStrategyBelow U.withGram U where
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   circleUp_le := fun _ _ _ _ _ => min_le_left _ _
   β₂Up_le := fun _ _ _ => min_le_left _ _
   ΔLow_ge := fun _ _ _ _ => le_rfl

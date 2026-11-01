@@ -10,7 +10,7 @@ namespace DifferentialGeometry.LocalDegree
 variable {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-theorem normalize_pos_smul (z : E) {a : ℝ} (ha : 0 < a) :
+theorem normalize_smul_of_pos (z : E) {a : ℝ} (ha : 0 < a) :
     ‖a • z‖⁻¹ • (a • z) = ‖z‖⁻¹ • z := by
   rw [norm_smul, Real.norm_of_nonneg ha.le, mul_inv_rev, smul_smul,
     mul_assoc, inv_mul_cancel₀ ha.ne', mul_one]
@@ -101,7 +101,7 @@ theorem sphereMap_affineCoordinate_homotopy (A : E ≃L[ℝ] F) (x : E) (y : F)
     rw [ContinuousMap.comp_apply, linearSphereMap_apply, sphereMapParameter_apply, harg]
     simp only [map_smul, sphereMap_apply, add_sub_cancel_left]
     simpa only [map_smul] using
-      normalize_pos_smul (A.symm (V (y + A ((r : ℝ) • (v : E))))) (inv_pos.mpr hnorm)
+      normalize_smul_of_pos (A.symm (V (y + A ((r : ℝ) • (v : E))))) (inv_pos.mpr hnorm)
   exact ⟨((ContinuousMap.Homotopy.refl (linearSphereMap A.symm)).comp H).cast heq
     (by rw [sphereMapParameter_const])⟩
 

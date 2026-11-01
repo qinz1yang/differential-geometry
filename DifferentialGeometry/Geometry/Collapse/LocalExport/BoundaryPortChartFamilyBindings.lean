@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedInteriorKernels
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsB
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySlimCutoffOn
-import DifferentialGeometry.Geometry.Fibration.FinitePacketSupport
+import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
 
 set_option autoImplicit false
 

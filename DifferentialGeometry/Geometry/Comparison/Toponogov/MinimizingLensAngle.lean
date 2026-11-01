@@ -14,7 +14,7 @@ import DifferentialGeometry.Geometry.Comparison.Toponogov.CompleteTriangleEquali
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.DifferentiatedBasisIdentityOffCenter
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Curvature.Nonnegative
 import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Coordinates

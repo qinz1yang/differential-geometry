@@ -433,7 +433,7 @@ private theorem rsperm_jet_c2
   exact rspermSq (I := I) (M := M) g σ A i
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem rsperm_sub_c2
+theorem rsDomDomCongrSection_sub
     (g : SmoothRiemannianMetric I M) {r s : ℕ}
     (σ : Equiv.Perm (Fin s)) (A B : SmoothCcTensor g r s) :
     rsDomDomCongrSection (I := I) (M := M) g r s σ (A - B) =
@@ -522,7 +522,7 @@ private theorem monoExt_sub_c2
     monoExtC2 (I := I) (M := M) g σ (S - R) =
       monoExtC2 (I := I) (M := M) g σ S -
         monoExtC2 (I := I) (M := M) g σ R := by
-  rw [monoExtC2, slot4_sub_c2, rsperm_sub_c2]
+  rw [monoExtC2, slot4_sub_c2, rsDomDomCongrSection_sub]
   rfl
 
 private theorem monoExt_jet_c2
@@ -537,7 +537,7 @@ private theorem monoExt_jet_c2
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem raised_cancel_lr
+theorem metricComparisonEndomorphism_comp_eq_id
     (a b : SmoothRiemannianMetric I M) (x : M) :
     (metricComparisonEndomorphism (I := I) a b x).comp
         (metricComparisonEndomorphism (I := I) b a x) =
@@ -552,7 +552,7 @@ theorem raised_cancel_lr
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem raised_sub_factor
+theorem metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo
     (g gT gU : SmoothRiemannianMetric I M)
     (T U : SmoothCcTensor g 0 2)
     (hTtie : ∀ (y : M) (v w : TangentSpace I y),
@@ -578,7 +578,7 @@ theorem raised_sub_factor
     apply ContinuousLinearMap.ext
     intro v
     have hr := congrArg (fun F => F x)
-      (raise_eq_diff (I := I) (M := M) g gT T hTtie)
+      (symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g gT T hTtie)
     have hv := congrArg (fun L => L v) hr
     change metricComparisonEndomorphism (I := I) gT g x v = PT v + v
     rw [metricComparisonEndomorphism_eq_diff_add_id]
@@ -587,7 +587,7 @@ theorem raised_sub_factor
     apply ContinuousLinearMap.ext
     intro v
     have hr := congrArg (fun F => F x)
-      (raise_eq_diff (I := I) (M := M) g gU U hUtie)
+      (symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g gU U hUtie)
     have hv := congrArg (fun L => L v) hr
     change metricComparisonEndomorphism (I := I) gU g x v = PU v + v
     rw [metricComparisonEndomorphism_eq_diff_add_id]
@@ -617,10 +617,10 @@ theorem raised_sub_factor
     exact congrArg (fun F => F x) hs
   have hFTC : FT * RT = 1 := by
     simpa only [FT, RT, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def] using
-      raised_cancel_lr (I := I) (M := M) g gT x
+      metricComparisonEndomorphism_comp_eq_id (I := I) (M := M) g gT x
   have hUCF : RU * FU = 1 := by
     simpa only [RU, FU, ContinuousLinearMap.mul_def, ContinuousLinearMap.one_def] using
-      raised_cancel_lr (I := I) (M := M) gU g x
+      metricComparisonEndomorphism_comp_eq_id (I := I) (M := M) gU g x
   change FT - FU = -(FT.comp (P.comp FU))
   rw [show FT.comp (P.comp FU) = FT * P * FU by
     simp only [ContinuousLinearMap.mul_def, ContinuousLinearMap.comp_assoc]]
@@ -652,7 +652,7 @@ private theorem invSlot_factor
           (fullSlot2 (I := I) (M := M) g gT)) := by
   rw [inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU,
-    ← endoSlotZero_sub_h2]
+    ← endoSlotZeroCcTensor_sub]
   apply SmoothCcTensor.ext
   apply ContMDiffSection.ext
   intro x
@@ -678,7 +678,7 @@ private theorem invSlot_factor
       metricComparisonEndomorphism_eq_diff_add_id]
     abel
   rw [hinv]
-  rw [raised_sub_factor (I := I) (M := M) g gT gU T U hTtie hUtie x]
+  rw [metricComparisonEndomorphism_sub_eq_neg_comp_symmRaiseEndo (I := I) (M := M) g gT gU T U hTtie hUtie x]
   rw [show -((metricComparisonEndomorphism (I := I) g gT x).comp
         ((symmRaiseEndo (I := I) (M := M) g (T - U) x).comp
           (metricComparisonEndomorphism (I := I) g gU x))) =
@@ -885,8 +885,8 @@ private theorem fullSlot2_decomp
     fullSlot2 (I := I) (M := M) g gm =
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
         fullSlot2 (I := I) (M := M) g g := by
-  rw [fullSlot2, fullRaised_split (I := I) (M := M) g gm,
-    insert_add,
+  rw [fullSlot2, metricComparisonEndomorphismField_diff_split (I := I) (M := M) g gm,
+    endoSlotZeroCcTensor_add,
     inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gm]
   rfl
 
@@ -1303,7 +1303,7 @@ private theorem trace24_h2_lip
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [Λ]
-    rw [endoSlotZero_sub_h2,
+    rw [endoSlotZeroCcTensor_sub,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU]
   have hD₂ :
@@ -1365,7 +1365,7 @@ private theorem trace24_h2_lip
         rw [← ccOperatorFieldComp_sub_right]
         congr 1
         dsimp only [D₂, Λ]
-        rw [endoSlotZero_sub_h2]
+        rw [endoSlotZeroCcTensor_sub]
   have htrace₄ :
       pureTrace (I := I) (M := M) g gT 4 -
           pureTrace (I := I) (M := M) g gU 4 =
@@ -1389,7 +1389,7 @@ private theorem trace24_h2_lip
         rw [← ccOperatorFieldComp_sub_right]
         congr 1
         dsimp only [D₄, Λ]
-        rw [endoSlotZero_sub_h2]
+        rw [endoSlotZeroCcTensor_sub]
   have hF₂ : secondOrderCoefficientJetNormSq (I := I) (M := M) g F₂ ≤ A₂ ^ 2 := by
     rw [hA₂sq]
   have hF₄ : secondOrderCoefficientJetNormSq (I := I) (M := M) g F₄ ≤ A₄ ^ 2 := by
@@ -1632,8 +1632,8 @@ private theorem pairTrace_h2_lip
       cometricDoublePairTraceCoefficient (I := I) (M := M) g gT -
           cometricDoublePairTraceCoefficient (I := I) (M := M) g gU =
         Q₁ + Q₂ := by
-    rw [IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gT,
-      IntrinsicSpectral.lcvPair_eq (I := I) (M := M) g gU]
+    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gT,
+      IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g gU]
     dsimp only [Q₁, Q₂, P₂, P₄]
     rw [operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
     abel
@@ -2741,7 +2741,7 @@ private theorem fullInsert2_pair
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [Λ]
-    rw [endoSlotZero_sub_h2]
+    rw [endoSlotZeroCcTensor_sub]
     change
       fullSlot2 (I := I) (M := M) g gT -
           fullSlot2 (I := I) (M := M) g gU =
@@ -2756,7 +2756,7 @@ private theorem fullInsert2_pair
           fullInsert2C2 (I := I) (M := M) g gU =
         endoSlotZeroCcTensor (I := I) (M := M) g 2 Λ := by
     dsimp only [fullInsert2C2, Λ]
-    rw [endoSlotZero_sub_h2]
+    rw [endoSlotZeroCcTensor_sub]
   rw [hslot₂]
   calc
     secondOrderCoefficientJetNormSq (I := I) (M := M) g
@@ -3177,7 +3177,7 @@ private theorem dagTop_bdd
     _ = B ^ 2 := rfl
 
 omit [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem daTrans_smul
+theorem ricciConnectionDifferenceDerivativeTransposedCoefficient_smul
     (g gm : SmoothRiemannianMetric I M)
     (s : ℝ) (T : SmoothCcTensor g 0 2) :
     RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeTransposedCoefficient (I := I) (M := M) g gm (s • T) =
@@ -3214,8 +3214,8 @@ private theorem ricciRad_topOrder_smul
         (RicciDeTurckLowOrder.ricciConnectionPrincipalCoefficient
           (I := I) (M := M) g gm) := by
   rw [RicciDeTurckLowOrder.ricciConnectionDifferenceTopOrderCoefficient,
-    daTrans_smul (I := I) (M := M) g gm s T,
-    app_smul_left, smul_smul]
+    ricciConnectionDifferenceDerivativeTransposedCoefficient_smul (I := I) (M := M) g gm s T,
+    ccOperatorFieldComp_smul_left, smul_smul]
 
 private theorem ricciRad_pair
     (hDim : Module.finrank ℝ E = 3)
@@ -3704,7 +3704,7 @@ private theorem metricPrincipalDefect_diff_eq
     rw [pair_base_alg RT RU R0,
       hRT0, hRU0]
     dsimp only [ricci2Diff, D, pccDiff]
-    rw [reindex_sub_c2, rsperm_sub_c2, reindex_sub_c2]
+    rw [reindex_sub_c2, rsDomDomCongrSection_sub, reindex_sub_c2]
     exact tri_sub_alg _ _ _ _ _ _
   calc
     deTurckMetricPrincipalDefectTotal (I := I) (M := M) g gT -
@@ -4529,7 +4529,7 @@ private theorem trace1_h2_lip
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [Λ]
-    rw [endoSlotZero_sub_h2,
+    rw [endoSlotZeroCcTensor_sub,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU]
   have hD₁ :
@@ -4573,7 +4573,7 @@ private theorem trace1_h2_lip
         rw [← ccOperatorFieldComp_sub_right]
         congr 1
         dsimp only [D₁, Λ]
-        rw [endoSlotZero_sub_h2]
+        rw [endoSlotZeroCcTensor_sub]
   have hF₁ : secondOrderCoefficientJetNormSq (I := I) (M := M) g F₁ ≤ A₁ ^ 2 := by
     rw [hA₁sq]
   rw [htrace₁]
@@ -4789,7 +4789,7 @@ private theorem trace3_h2_lip
         inverseMetricDifferenceSlotCoefficient (I := I) g gT -
           inverseMetricDifferenceSlotCoefficient (I := I) g gU := by
     dsimp only [Λ]
-    rw [endoSlotZero_sub_h2,
+    rw [endoSlotZeroCcTensor_sub,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gT,
       ← inverseMetricDifferenceSlotCoefficient_eq_slotInsertEndoCc (I := I) g gU]
   have hD₃ :
@@ -4833,7 +4833,7 @@ private theorem trace3_h2_lip
         rw [← ccOperatorFieldComp_sub_right]
         congr 1
         dsimp only [D₃, Λ]
-        rw [endoSlotZero_sub_h2]
+        rw [endoSlotZeroCcTensor_sub]
   have hF₃ : secondOrderCoefficientJetNormSq (I := I) (M := M) g F₃ ≤ A₃ ^ 2 := by
     rw [hA₃sq]
   rw [htrace₃]

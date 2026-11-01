@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CoarseJointCXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointCoarse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -298,8 +298,8 @@ theorem canonicalLateCore_of_jointD_scrsPlus_coarse :
   obtain ⟨hanti, hcan, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_ceiling
     DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u}
     (DifferentialGeometry.RicciFlow.LongTime.p6CoarseC.{u} Γ.epsilon) hS F q hF hq
-  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) (le_max_right _ _) hanti hcan hder Ctime₀ T₀
+  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) (le_max_right _ _) hanti hcan hder Ctime₀ T₀
     Qt hT₀m hQm hgap hrest
 
 end ObservedHistory

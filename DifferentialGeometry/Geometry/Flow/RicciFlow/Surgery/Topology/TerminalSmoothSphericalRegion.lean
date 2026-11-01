@@ -15,7 +15,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 universe u
 
-theorem exists_ambient_spherical_region {P : OrientedThreeStage.{u}}
+theorem exists_smoothSphericalRegion_of_boundary_spheres {P : OrientedThreeStage.{u}}
     (U : TopologicalSpace.Opens P.Carrier) (C : Set U)
     [ChartedSpace (EuclideanHalfSpace 3) C] [IsManifold (𝓡∂ 3) ∞ C]
     (hcompact : IsCompact C) (hconnected : IsConnected C)
@@ -168,7 +168,7 @@ theorem TerminalLimitMetric.exists_smoothSphericalRegion_terminal_component
       rw [← hboundary] at hzfront
       obtain ⟨w, hw, hwz⟩ := hzfront
       exact Subtype.ext hwz ▸ hw
-  obtain ⟨S, label, hSregion, hSsphere⟩ := exists_ambient_spherical_region
+  obtain ⟨S, label, hSregion, hSsphere⟩ := exists_smoothSphericalRegion_of_boundary_spheres
     G.terminalRegularOpen C hcompact hconnected hinduced
       (by rw [hinterior]; exact hinteriorconnected) sphere hsphere hspheredisjoint hsphereboundary
   have hyambient : y.val ∈ interior S.region := by

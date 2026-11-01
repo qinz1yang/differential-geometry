@@ -18,7 +18,7 @@ section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-structure IsPreparedSheetComplex_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
+structure IsCollaredPreparedSheetComplex (f : C(closedDisk, M)) (F : ℂ → M)
     (T : _root_.Geometry.SimplicialComplex ℝ ℂ) (α : ℂ → ℂ) (N : ℕ)
     (A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N)))
     (φ : ℂ → EuclideanSpace ℝ (Fin N)) (h : EuclideanSpace ℝ (Fin N) → M) : Prop where
@@ -51,16 +51,16 @@ structure IsPreparedSheetComplex_FIX2 (f : C(closedDisk, M)) (F : ℂ → M)
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w))) →
     ∃ v ∈ T.vertices, α v = z
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-    IsCollisionNodal_FIX2 (E := E) F z w
+    IsCollisionNodalHalfOpen (E := E) F z w
   local_product : HasLocalProductCollapse (E := E) f F T α (h '' A.space)
   ambient_collar : HasAmbientCollar (h '' A.space)
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsPreparedSheetComplex_FIX2.nbhd_data {f : C(closedDisk, M)} {F : ℂ → M}
+theorem IsCollaredPreparedSheetComplex.nbhd_data {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
+    (hprep : IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h) :
     (∃ (N' : ℕ) (Ab : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N')))
       (hb : EuclideanSpace ℝ (Fin N') → M), Ab.faces.Finite ∧
       IsCombinatorialManifoldWithBoundary 3 Ab ∧ ContinuousOn hb Ab.space ∧ InjOn hb Ab.space ∧

@@ -17,7 +17,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem exists_C1_barrier_morreyLeastArea_of_transport_DV
+theorem exists_C1_barrier_morreyLeastArea_of_transport
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {A : ℝ → ℝ}
     (hAeq : ∀ (s : ℝ) (hs : T ≤ s), A s = morreyLeastArea (postMetric O s) (W s) (γ s hs))

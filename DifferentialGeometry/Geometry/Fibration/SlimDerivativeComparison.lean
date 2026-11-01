@@ -419,7 +419,7 @@ theorem reference_lift (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ
   have hri := hρ i
   have hΔ0 : 0 < Δ := by linarith
   have hL0 : 0 < 1000000 * Δ * ρ i := by positivity
-  obtain ⟨-, hdist, hlift⟩ := sgp02_reference_tests S hΔ hβ hi
+  obtain ⟨-, hdist, hlift⟩ := sgpSplitMap_reference_tests S hΔ hβ hi
   let iZ := (S.centre i hi).instZ
   set F := sgpSplitMap (S.centre i hi) with hF
   have hdist' : ∀ x ∈ ball i (100 * (1000000 * Δ) * ρ i),
@@ -439,7 +439,7 @@ theorem reference_lift (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_same_snd_KA2 _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_eq_dist_of_same_snd _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]
@@ -712,7 +712,7 @@ theorem model_support (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ E vs :
       _ < (89 / 10 * (ρ j / ρ i * (100000 * Δ)) + vs + E) / (ρ j / ρ i) :=
           div_lt_div_of_pos_right hb hsj
       _ < _ := hq
-  obtain ⟨-, hdist, -⟩ := sgp02_reference_tests S hΔ hβ hj
+  obtain ⟨-, hdist, -⟩ := sgpSplitMap_reference_tests S hΔ hβ hj
   let iZ := (S.centre j hj).instZ
   set F := sgpSplitMap (S.centre j hj) with hF
   have hdist' : ∀ x ∈ ball j (100 * (1000000 * Δ) * ρ j),

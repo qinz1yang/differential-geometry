@@ -132,7 +132,7 @@ theorem metric_self_sum
   · intro k hk hk0
     obtain ⟨a, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk0
     rw [iterCov_metric_zero (I := I) g a]
-    exact sqrtNormSq0SZero (I := I) g x _
+    exact sqrt_normSq0S_zero (I := I) g x _
   · simp
 
 noncomputable def revJetOneC (Λ : ℝ) : ℝ :=

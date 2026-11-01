@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ChoiceIndependence
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
 import DifferentialGeometry.Topology.ThreeManifold.PoincareStandardModels
 import DifferentialGeometry.Topology.ThreeManifold.SphericalSpaceFormOrientationClosure
 

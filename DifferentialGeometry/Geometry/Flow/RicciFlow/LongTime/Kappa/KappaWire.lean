@@ -252,7 +252,7 @@ theorem localKappaWide_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
   obtain ⟨hK3, hnodeSc, hure⟩ := nodes_of_retention N rad Df εf cap mf hrad hnr1 hev hdomK3
     hdomE hdomU
   refine localKappa_of_weightedMinBoundEnd_block ?_ hK3 (fun _ _ => le_rfl)
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)
     (fun A _ => ureBlockKappa_pos A)
   refine weightedMinBoundEnd_of_nodeData N.params N.records N.Ctime ?_
   intro A hA n R H t p r hr hacc hsmall hvol x hx ϱ₀ hϱ₀ hball hevt

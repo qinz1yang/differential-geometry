@@ -150,7 +150,7 @@ theorem scalar_le_of_rmNormSqBounded {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
   exact le_trans (le_abs_self _) (le_trans hscal
     (mul_le_mul_of_nonneg_left (Real.sqrt_le_sqrt hrm) (by positivity)))
 
-theorem exists_scalar_le_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
+theorem exists_scalar_le_on_finite_prefix {eps kappa sigma : ℝ} {Phi : ℝ → ℝ}
     (X : NormalizedSequence.{u} eps kappa sigma Phi) (N : ℕ) :
     ∃ C : ℝ, ∀ i : ℕ, i < N → ∀ y : (X.term i).M, (X.term i).S.scalar 0 y ≤ C := by
   induction N with
@@ -175,7 +175,7 @@ theorem subsequenceCurvatureEscape_of_positiveDistanceCurvatureEscape
       (fun i (y : (X.term i).M) =>
         metricDistance ((X.term i).S.base.metric 0) (X.term i).basepoint y)
       (fun i (y : (X.term i).M) => (X.term i).S.scalar 0 y)
-      hR hinner houter (exists_scalar_le_prefix X)
+      hR hinner houter (exists_scalar_le_on_finite_prefix X)
   exact ⟨R, I, hR, hI, hinner, pts, hdist, hcurv⟩
 
 theorem not_boundedAtDistance_of_subsequenceCurvatureEscape

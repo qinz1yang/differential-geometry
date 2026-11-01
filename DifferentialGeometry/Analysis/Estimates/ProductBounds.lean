@@ -272,7 +272,7 @@ theorem sqrt_sq_add_sq_mono {x' x y' y : ℝ}
   have h2 : y' ^ 2 ≤ y ^ 2 := by nlinarith
   linarith
 
-theorem sqrt_two_step_endpoint
+theorem sqrt_sq_add_sq_le_of_two_step_bounds
     (u₂ u₃ a₁ a₂ a₃ q₁ q₂ : ℝ)
     (ha₁ : 0 ≤ a₁) (ha₂ : 0 ≤ a₂) (ha₃ : 0 ≤ a₃)
     (hq₁ : 0 ≤ q₁) (hq₂ : 0 ≤ q₂)

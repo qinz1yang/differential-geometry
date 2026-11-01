@@ -72,7 +72,7 @@ theorem curvatureDerivativeNorm_eq_curvDerivNorm
     intro i j
     simpa [identityInvMetric, diagonalInvMetric] using h i j
   unfold curvatureDerivativeNorm tensor0SFiberNorm curvDerivNorm curvDerivNormSq
-  rw [iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov,
+  rw [iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov,
     curvCovDeriv_eq_iterCov, Tensor0SField.domDomCongr_apply]
   exact congrArg Real.sqrt
     (normSq0S_domDomCongr g x basis hinv (curvatureSlotEquiv k)

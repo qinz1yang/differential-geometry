@@ -308,7 +308,7 @@ theorem c14β₂Value_pos (Rq : C14StagedRequestsSTG) (p : C14PreGcSTG) :
   unfold c14β₂Value
   positivity
 
-theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr₁ : ∀ g, 0 < r₁ g)
+theorem exists_collar_parameter_refinement (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr₁ : ∀ g, 0 < r₁ g)
     {r₂ : ℝ} (hr₂ : 0 < r₂)
     {Q : ℝ → ℝ → ℝ → ℝ → Prop}
     (h : ∀ βc γc : ℝ, 0 < βc → βc < γc / 1000 → 0 < γc → γc < 1 / 100 →
@@ -340,7 +340,7 @@ theorem c14_stage_collar_STG (p : C14PreCirc) (r₁ : C14PreGcSTG → ℝ) (hr�
     σ₀_pos := hσ₀
     Δ₀_pos := hΔ₀ }, rfl, min_le_left _ _, min_le_left _ _, hQ⟩
 
-theorem c14_stage_excl_STG (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
+theorem exists_exclusion_parameter_refinement (p : C14PreCollar) {r : ℝ} (hr : 0 < r) {Q : ℝ → ℝ → Prop}
     (h : ∀ β₂ Δ : ℝ, 0 < β₂ → β₂ ≤ p.β₀ → β₂ < 1 / 100 → 100 / β₂ < Δ → p.Δ₀ ≤ Δ → Q β₂ Δ) :
     ∃ q : C14PreExcl, q.toC14PreCollar = p ∧ q.β₂ ≤ r ∧
       q.β₂ = min p.β₀ (min r (min (1 / 10000000) (p.γT / 20))) ∧

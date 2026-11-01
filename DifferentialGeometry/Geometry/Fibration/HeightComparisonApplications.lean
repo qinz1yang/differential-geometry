@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem tcp04_high_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem edge_height_c1_approximation_at_circle_centre {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -56,7 +56,7 @@ theorem tcp04_high_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
     hσL i hi).2 hmeet with hlow | ⟨B, hB, hhigh⟩
   · exact absurd (hlow x₀ hx₀).1 (not_lt.mpr hx₀t)
   refine ⟨B, hB, fun x hx => ⟨(hhigh x hx).2.2.2.1.trans_lt (by linarith), ?_, ?_⟩⟩
-  · refine opNorm_lt_of_pointwise_KA4 g (hρ i) _ (c := θ / 20) (by positivity) (by linarith)
+  · refine opNorm_lt_of_pointwise g (hρ i) _ (c := θ / 20) (by positivity) (by linarith)
       fun w => ?_
     have h := ((hhigh x hx).2.2.2.2 w).1
     rw [sub_apply]
@@ -65,7 +65,7 @@ theorem tcp04_high_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
       fin_cases k
       simp
     · rfl
-  · refine opNorm_lt_of_pointwise_KA4 g (hρ i) _ (c := 2) (by norm_num) (by norm_num) fun w => ?_
+  · refine opNorm_lt_of_pointwise g (hρ i) _ (c := 2) (by norm_num) (by norm_num) fun w => ?_
     have h := ((hhigh x hx).2.2.2.2 w).2
     have e : (mvfderiv 𝓘(ℝ, E3) (fun y => P.edge.smoothing y / ρ y) x w) •
         EuclideanSpace.single (0 : Fin 1) (1 : ℝ) =

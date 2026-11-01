@@ -68,7 +68,7 @@ theorem IsGeodesic.isMIntegralCurve_of_parallel
     rw [hX (γ t)]
     rfl
   have hWpar (t : ℝ) : covDerivAlong (I := I) g γ W t = 0 := by
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t
       hγ_two.contMDiffAt (hgamma t)
   have hVWinit : V t₀ = W t₀ := hinit.symm
   intro t

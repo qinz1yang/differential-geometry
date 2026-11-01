@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34BoundaryDiskNeighborhood
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellBoundaryDiskNeighborhood
 
 open Set Topology
 

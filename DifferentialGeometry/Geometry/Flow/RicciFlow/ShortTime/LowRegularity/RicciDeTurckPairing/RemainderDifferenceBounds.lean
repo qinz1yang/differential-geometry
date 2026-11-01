@@ -155,7 +155,7 @@ theorem exists_pathIntegrand_covariantJetNormSq_tame_difference_bound
   have hXr := hriem T U hT hU hδ_le hδ0 hδT hδU hδZ
     R A A4 D2 D3 D4 N hR hA hA4 hD2 hD3 hD4 hN hT2 hU2 hT3 hU3 hT4 hU4 hTU2 hTU3 hTU4
     (hTn.trans hρc.2.2.2.2) (hUn.trans hρc.2.2.2.2) hTUn hs
-  rw [selfLow_sub_parts (I := I) (M := M) g T U hT hU
+  rw [ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT
@@ -503,7 +503,7 @@ private theorem exists_pathIntegrand_covariantJetNormSq_difference_bound
       (mul_nonneg hC hS) ?_ 2)
     simp only [Zr]
     exact mul_le_mul_of_nonneg_left hfull hC
-  rw [selfLow_sub_parts (I := I) (M := M) g T U hT hU
+  rw [ricciDeTurckLowOrder_pathIntegrand_sub_eq_sum_parts (I := I) (M := M) g T U hT hU
     hδ_lt hδT hδU hδZ hs]
   set gmT : SmoothRiemannianMetric I M :=
     metricPerturbationPath (I := I) g T 0 hδT hδZ s with hgmT_def

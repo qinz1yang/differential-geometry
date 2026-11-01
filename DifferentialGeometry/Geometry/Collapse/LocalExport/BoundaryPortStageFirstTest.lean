@@ -37,12 +37,12 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
 theorem first_stage_cloud_zero : stageCloud L Z 0 = globalBlockMap L Z '' circleCoreSet L
     Z 7 := by
   change projectedGlobalMap L Z Finset.univ '' circleCoreSet L Z 7 = _
-  exact congrArg (fun f => f '' circleCoreSet L Z 7) (cgpProjMap_univ_GAF_BAUGP L Z)
+  exact congrArg (fun f => f '' circleCoreSet L Z 7) (projectedGlobalMap_univ L Z)
 
 theorem cloud_enlarged_zero :
     stageCloudEnlarged L Z 0 = globalBlockMap L Z '' circleCoreSet L Z 8 := by
   change projectedGlobalMap L Z Finset.univ '' circleCoreSet L Z 8 = _
-  exact congrArg (fun f => f '' circleCoreSet L Z 8) (cgpProjMap_univ_GAF_BAUGP L Z)
+  exact congrArg (fun f => f '' circleCoreSet L Z 8) (projectedGlobalMap_univ L Z)
 
 theorem stage_target_zero : stageTarget L Z 0 = ⊤ := by
   classical
@@ -58,10 +58,10 @@ theorem first_stage_comparison_transfer
     (hdim : ∀ x ∈ globalBlockMap L Z '' circleCoreSet L Z 7, Module.finrank ℝ (plane x) = 2)
     (hcs : ∀ x ∈ globalBlockMap L Z '' circleCoreSet L Z 7,
       hausdorffEDist (globalBlockMap L Z '' circleCoreSet L Z 8 ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP L Z) sg x / Γ))
+          ball x (scaleRadius (scaleBlockTag L Z) sg x / Γ))
         ((AffineSubspace.mk' x (plane x) : Set (BlockSpace (fun _ : BlockTag L Z => ℝ²))) ∩
-          ball x (scaleRadius (cgpScaleTag_BAUGP L Z) sg x / Γ)) ≤
-        ENNReal.ofReal (Γ * scaleRadius (cgpScaleTag_BAUGP L Z) sg x)) :
+          ball x (scaleRadius (scaleBlockTag L Z) sg x / Γ)) ≤
+        ENNReal.ofReal (Γ * scaleRadius (scaleBlockTag L Z) sg x)) :
     (∀ x ∈ stageCloud L Z 0, Module.finrank ℝ (plane x) = gafStageDim 0 ∧
       plane x ≤ stageTarget L Z 0) ∧
     ∀ sel : BlockSpace (fun _ : BlockTag L Z => ℝ²) → X,
@@ -79,11 +79,11 @@ theorem first_stage_comparison_transfer
   have hx8 : x ∈ globalBlockMap L Z '' circleCoreSet L Z 8 :=
     image_mono (circleCoreSet_mono L Z (by norm_num)) hx7
   have hF : globalBlockMap L Z (sel x) = x :=
-    (congrFun (cgpProjMap_univ_GAF_BAUGP L Z) (sel x)).symm.trans
+    (congrFun (projectedGlobalMap_univ L Z) (sel x)).symm.trans
       (hsel x ((cloud_enlarged_zero L Z).symm ▸ hx8))
-  have hr : scaleRadius (cgpScaleTag_BAUGP L Z) sg x = sg * ρ (sel x) := by
+  have hr : scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) := by
     have h0 := (first_cloud_scale_control L Z (L' := 0) hsg (by norm_num)).1 (sel x)
-    exact (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hF).symm.trans h0
+    exact (congrArg (scaleRadius (scaleBlockTag L Z) sg) hF).symm.trans h0
   exact (cloud_enlarged_zero L Z).symm ▸ hr ▸ hcs x hx7
 
 end Model

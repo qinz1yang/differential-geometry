@@ -1,9 +1,9 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import DifferentialGeometry.Analysis.Integration.Measure.CubeMeasureBound
-import DifferentialGeometry.Geometry.Comparison.FullRankPacket
-import DifferentialGeometry.Geometry.Comparison.PairedPacketAnchors
+import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 import DifferentialGeometry.Geometry.Comparison.UniformImageCube
-import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
+import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 import DifferentialGeometry.Geometry.Metric.Approximation.MidpointTransfer
 
 set_option autoImplicit false

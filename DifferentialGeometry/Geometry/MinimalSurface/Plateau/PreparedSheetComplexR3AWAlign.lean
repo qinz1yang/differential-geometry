@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Elliptic.Planar.AnalyticNodalArcsR3AW
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve2FIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurve
 
 set_option autoImplicit false
 noncomputable section
@@ -10,7 +10,7 @@ open scoped Topology ContDiff
 namespace DifferentialGeometry.Geometry
 
 theorem nodal_shape_align {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ} {w : ℂ → ℝ} {p : ℂ}
-    (h : DifferentialGeometry.Analysis.IsNodalHalfArcsAt_R3AW O a w p) :
+    (h : DifferentialGeometry.Analysis.IsNodalHalfArcsAtWithC1Arcs O a w p) :
     ∃ (V : Set ℂ) (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ),
       IsOpen V ∧ p ∈ V ∧ 0 < ρ ∧ 1 ≤ k ∧
       (∀ m, Γ m 0 = p ∧ ContDiffOn ℝ 1 (Γ m) (Icc 0 ρ) ∧ InjOn (Γ m) (Icc 0 ρ) ∧ v m ≠ 0 ∧

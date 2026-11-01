@@ -30,7 +30,7 @@ theorem mem_cutBlock_boundary_iff {F : CollaredTorusFamily M.Carrier}
     x ∈ ((cutPresentation M F).toTorusDecomposition.component j).model.boundary
         ((cutPresentation M F).toTorusDecomposition.component j).Carrier ↔
       ∃ (i : Fin F.count) (t : Torus), x.val.1 = F.collar i (t, 1 / 2) := by
-  refine mem_boundary_piece.trans ((cutIncl_boundary_iff_C2a F x.val).trans ?_)
+  refine mem_boundary_piece.trans ((cutIncl_boundary_iff_exists_collar_eq F x.val).trans ?_)
   constructor
   · rintro ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩
     · exact ⟨i, t, ht⟩

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVFinalP6HF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureLocalC11SC2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceScalarLowerP6SB2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarReciprocal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
@@ -101,7 +101,7 @@ theorem deriv_of_hgood {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg : ℝ}
   let xm : (K.stage (K.toHistory.activeStage τI)).Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hact.symm) x
   have hxm : HEq xm x := cast_heq _ _
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (K.toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (K.toHistory.activeStage_mono hav)
     (K.toHistory.activeStage_mono (hvs.trans hsT)) h1 h2
   have hdm : riemannianEDistOf (K.toHistory.stageMetric (K.toHistory.activeStage τI) τI)
       (seedTrace.point (K.toHistory.activeStage τI) (K.toHistory.activeStage_mono hav)
@@ -233,7 +233,7 @@ theorem scalar_le_on_ball_of_anchor {eps C1' C2' : ℝ} {Ctime' : ℝ≥0} {Cg :
         (ρ / Real.sqrt (2 * (Λ * q))) →
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w ≤ 3 * (2 * (Λ * q)) :=
     fun w0 hw0 =>
-    scalar_le_on_ball_of_gradient_bound_P6L
+    scalar_le_on_ball_of_gradient_bound_on_region
       ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow hC2 hQ0 U hU
     (fun w hwU hw ξ => by
       have hRw : Cg * R ≤ ((K.finalSlab h).restrictIncoming le_rfl h le_rfl).flow.scalar s w := by

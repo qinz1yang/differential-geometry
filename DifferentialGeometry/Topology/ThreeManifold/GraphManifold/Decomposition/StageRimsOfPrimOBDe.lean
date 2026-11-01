@@ -43,7 +43,7 @@ theorem exists_rims_of_primitives (R : StageCutRows74 A D) (F : JunctionFaceFact
      rimBase_smooth := hsm
      rim_fibre := hrim
      edge_region := hreg
-     local_faces := R.localFaces_assemble_OBDe F cov hKR rimBase hrim hreg cov.edgeSet_subset_M₂
+     local_faces := R.localFaces_assemble_of_neighbourSet F cov hKR rimBase hrim hreg cov.edgeSet_subset_M₂
        hconstT hconstH hprim }⟩
 
 theorem exists_cornerRankDescended_of_primitives (R : StageCutRows74 A D)

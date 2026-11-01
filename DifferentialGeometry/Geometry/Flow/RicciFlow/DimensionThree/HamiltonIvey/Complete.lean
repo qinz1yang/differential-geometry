@@ -501,7 +501,7 @@ private theorem continuousOn_least_curvature_eigenvalue_on_slab
   let : CompleteSpace E := FiniteDimensional.complete ℝ E
   have hclosed : IsSolutionOn (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) :=
     isSolutionOn_timeRestrict hS hslab hregular
-  exact continuousOn_leastCurvatureOperatorEigenvalueAt_rm04_time hT
+  exact continuousOn_leastCurvatureOperatorEigenvalueAt_time hT
     (S.timeRestrict (RealTimeInterval.closed 0 T hT.le)) hclosed
     (fun x => (VectorBundle.finrank_eq ℝ E (TangentSpace I) x).trans hdim) O
 

@@ -1,13 +1,13 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6Foot3GradSlotP6F5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6Foot3MarginRecordsP6F5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HP6bAssemblyP6HPB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingGradientBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingMarginAndCutoffRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenCompatP6HC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterSelectionCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedFootprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestGateLocKC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HscaleSepActualS14CXW
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCoarseConstantsKernel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScaleSeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCapWindowAvoidance
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectorCompatW9S
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectorCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -1209,7 +1209,7 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
   obtain ⟨_c₀w, -, Cbw, Rnw, ζw, δ₀w, m₀w, hCbw, hζw, hδ₀w, hRnw, hm₀w, hWr⟩ :=
     canonicalLateTimeCore_of_diagonalContradiction.{u}
   obtain ⟨_c₀r, -, Cbr, Rnr, ζr, δ₀r, m₀r, hCbr, hζr, hδ₀r, hRnr, hm₀r, -, hB⟩ :=
-    hrestP_of_jointPrefix_bad_coarse_gate_loc_KC.{u} hkerFx hkerF8
+    exists_joint_prefix_coarse_constants_of_kernel.{u} hkerFx hkerF8
   clear hkerFx hkerF8
   refine ⟨fun Γ Γf => min (εP6 Γ Γf) (min DifferentialGeometry.RicciFlow.LongTime.εProf.{u}
         (DifferentialGeometry.RicciFlow.LongTime.epsilon0 Γf.epsilon (DifferentialGeometry.RicciFlow.LongTime.chainC1 Γf)
@@ -1290,8 +1290,8 @@ theorem hP6bTwoLevelTimeCollar_of_slots_loc_sel (P : OrientedThreeStage.{u}) (g 
   have hrest := (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := C1P6.{u} p6X1std.{u} Γ) (C2 := C2P6.{u} p6X2std.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6Ctime.{u} Γ)
     (P := P) (g := g) (F := F) (q := q)
     (C1f := max (p6BadC.{u} Γ) 9 + Real.sqrt (p6BadC.{u} Γ))

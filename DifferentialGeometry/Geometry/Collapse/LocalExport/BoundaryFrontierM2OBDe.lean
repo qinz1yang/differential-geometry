@@ -49,14 +49,14 @@ include C in
 theorem hfree_of_fibre
     (hexp : ∀ e : R.slimPieces.NewEnd, ∃ y : BoundaryAmbient S.IntTag
         (Fin S.packet.cusp.count),
-      y ∉ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∧
+      y ∉ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) ∧
         R.slimPieces.endSet e.1 ⊆ dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) :
     ∀ e : R.slimPieces.NewEnd, ∀ x ∈ R.slimPieces.endSet e.1,
       x ∉ frontier (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) := by
   intro e x hx hxf
   obtain ⟨y, hy, hsub⟩ := hexp e
   obtain ⟨hxX, hxy⟩ := hsub hx
-  have hxf' : x ∈ frontier C.toChain.M₁_BIFc := by
+  have hxf' : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := by
     have h := C.regionM1_eq zc
     rw [← h]
     exact hxf

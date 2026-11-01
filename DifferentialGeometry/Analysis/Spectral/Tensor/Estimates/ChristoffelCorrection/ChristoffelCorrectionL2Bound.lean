@@ -89,7 +89,7 @@ private lemma chartTensorRSOutputSlotCorrection_norm_sq_le_of_F_bound
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma section_norm_eq_toFun_norm
+lemma norm_toSection_eq_norm_toFun
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (b : M) :
     ‖S.toSection b‖ = ‖S.toFun b‖ := rfl

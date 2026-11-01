@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMarkerContributorBGR
 
 set_option autoImplicit false
@@ -133,7 +133,7 @@ theorem contributor_boundary_zero_slot
       R.planes.prune a v (Sum.inr i) = v (Sum.inr i)) {rd : ℝ}
     (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2)
+    (hΛ : 0 ≤ Λ) (hΛC : Λ * boundaryStageDomain Δ st ≤ 1 / 2)
     {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
     (hρ : 3 * rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val) (i : Fin S.packet.cusp.count) :
     S.boundaryBlockCLM i y = 0 ∧
@@ -150,23 +150,23 @@ theorem contributor_boundary_zero_slot
     change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
     rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
       BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
-  · have hmeet := (BoundaryCollarPacket.mem_boundarySupportList_iff_edist
-      (P := S.packet.toBoundaryCollarPacket)).mp hi
+  · have hmeet := (BoundaryCollar.mem_boundarySupportList_iff_edist
+      (P := S.packet.toBoundaryCollar)).mp hi
     have h2 := S.toBoundarySupplyCore.rho_lt_two_of_meets hrd hprem hΛ hΛC hmeet
     have h3 := S.toBoundarySupplyCore.rho_le_of_dist_lt hΛ hΛC hpre.2
     linarith
 
 theorem pre_band_r
     {r : ℝ} (hr : r ≤ 1 / 10000) {i : Fin S.packet.cusp.count}
-    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollarPacket.safeBand i)
+    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollar.safeBand i)
     {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
     (hyx : dist y (Φ.stageProj st (S.boundaryOriginalMap p)) < r) :
-    (R.planes.pre ⟨y, hy⟩).val ∈ S.packet.toBoundaryCollarPacket.collarBand i ∧
+    (R.planes.pre ⟨y, hy⟩).val ∈ S.packet.toBoundaryCollar.collarBand i ∧
       31 < S.packet.height i (R.planes.pre ⟨y, hy⟩).val ∧
       S.packet.height i (R.planes.pre ⟨y, hy⟩).val < 79 ∧
       boundaryProfile (S.packet.height i (R.planes.pre ⟨y, hy⟩).val) = 1 := by
   have hpre := R.pre_spec ⟨y, hy⟩
-  have hcy : S.packet.toBoundaryCollarPacket.block i (R.planes.pre ⟨y, hy⟩).val =
+  have hcy : S.packet.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val =
       augmentedBoundaryCoord i y := by
     have h := congrArg (augmentedBoundaryCoord i) hpre.1
     rwa [Φ.augmentedBoundaryCoord_stageProj, S.augmentedBoundaryCoord_boundaryOriginalMap]
@@ -174,25 +174,25 @@ theorem pre_band_r
   have hcx : augmentedBoundaryCoord i (Φ.stageProj st (S.boundaryOriginalMap p)) =
       (S.packet.height i p, 1) := by
     rw [Φ.augmentedBoundaryCoord_stageProj, S.augmentedBoundaryCoord_boundaryOriginalMap]
-    exact S.packet.toBoundaryCollarPacket.block_eq_of_mem_safeBand i hp
+    exact S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i hp
   have hd1 := abs_augmentedBoundaryCoord_fst_sub_le y
     (Φ.stageProj st (S.boundaryOriginalMap p)) i
   have hd2 := abs_augmentedBoundaryCoord_snd_sub_le y
     (Φ.stageProj st (S.boundaryOriginalMap p)) i
   rw [← dist_eq_norm, ← hcy, hcx] at hd1 hd2
-  have hu : |(S.packet.toBoundaryCollarPacket.block i (R.planes.pre ⟨y, hy⟩).val).1 -
+  have hu : |(S.packet.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val).1 -
       S.packet.height i p| < r := lt_of_le_of_lt hd1 hyx
-  have hv : |(S.packet.toBoundaryCollarPacket.block i (R.planes.pre ⟨y, hy⟩).val).2 - 1| <
+  have hv : |(S.packet.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val).2 - 1| <
       r := lt_of_le_of_lt hd2 hyx
-  have hvpos : 0 < (S.packet.toBoundaryCollarPacket.block i (R.planes.pre ⟨y, hy⟩).val).2 := by
+  have hvpos : 0 < (S.packet.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val).2 := by
     have := (abs_lt.mp hv).1
     linarith
-  have hband : (R.planes.pre ⟨y, hy⟩).val ∈ S.packet.toBoundaryCollarPacket.collarBand i := by
+  have hband : (R.planes.pre ⟨y, hy⟩).val ∈ S.packet.toBoundaryCollar.collarBand i := by
     by_contra hnot
-    have h0 := S.packet.toBoundaryCollarPacket.block_eq_zero_of_notMem_collarBand i hnot
+    have h0 := S.packet.toBoundaryCollar.block_eq_zero_of_notMem_collarBand i hnot
     rw [h0] at hvpos
     exact lt_irrefl _ hvpos
-  have hblk := S.packet.toBoundaryCollarPacket.block_eq_of_mem_collarBand i hband
+  have hblk := S.packet.toBoundaryCollar.block_eq_of_mem_collarBand i hband
   rw [hblk, boundaryBlock_fst] at hu
   rw [hblk, boundaryBlock_snd] at hv hvpos
   have hη0 : 0 ≤ S.packet.height i p := by linarith [hp.2.1]
@@ -276,12 +276,12 @@ theorem contributor_boundary_marker_slot
       R.planes.prune a v (Sum.inr i) = v (Sum.inr i))
     (hBA : letI := inducedMetricSpace S.completion.metric
       ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a, ∀ y : W.pieceInterior ⊤,
-        dist y a < stageDomain_BIF Δ st * S.rho a →
+        dist y a < boundaryStageDomain Δ st * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a - row a i (eta a y - eta a a)| < θ)
     (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2) {i : Fin S.packet.cusp.count}
-    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollarPacket.safeBand i)
+    (hΛ : 0 ≤ Λ) (hΛC : Λ * boundaryStageDomain Δ st ≤ 1 / 2) {i : Fin S.packet.cusp.count}
+    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollar.safeBand i)
     {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
     {r : ℝ} (hr : r ≤ 1 / 10000)
     (hyx : dist y (Φ.stageProj st (S.boundaryOriginalMap p)) < r) :
@@ -295,8 +295,8 @@ theorem contributor_boundary_marker_slot
   obtain ⟨hband, hη1, hη2, hχ⟩ := R.pre_band_r hr hp hy hyx
   have hηq : 31 < S.packet.height i (R.planes.pre ⟨y, hy⟩).val ∧
       S.packet.height i (R.planes.pre ⟨y, hy⟩).val < 79 := ⟨hη1, hη2⟩
-  have hblk := S.packet.toBoundaryCollarPacket.block_eq_of_mem_collarBand i hband
-  have hcy : S.packet.toBoundaryCollarPacket.block i (R.planes.pre ⟨y, hy⟩).val =
+  have hblk := S.packet.toBoundaryCollar.block_eq_of_mem_collarBand i hband
+  have hcy : S.packet.toBoundaryCollar.block i (R.planes.pre ⟨y, hy⟩).val =
       augmentedBoundaryCoord i y := by
     have h := congrArg (augmentedBoundaryCoord i) hpre.1
     rwa [Φ.augmentedBoundaryCoord_stageProj, S.augmentedBoundaryCoord_boundaryOriginalMap]
@@ -304,23 +304,23 @@ theorem contributor_boundary_marker_slot
   refine ⟨?_, ?_⟩
   · change (augmentedBoundaryCoord i y).2 = 1
     rw [← hcy, hblk, boundaryBlock_snd, hχ]
-  have hsupp : (R.planes.pre ⟨y, hy⟩).val ∈ tsupport (S.packet.toBoundaryCollarPacket.block i) := by
+  have hsupp : (R.planes.pre ⟨y, hy⟩).val ∈ tsupport (S.packet.toBoundaryCollar.block i) := by
     refine subset_tsupport _ (Function.mem_support.mpr fun h0 => ?_)
     have := congrArg Prod.snd h0
     rw [hblk, boundaryBlock_snd, hχ] at this
     exact one_ne_zero this
-  have hCpos : 0 < stageDomain_BIF Δ st * S.rho (R.planes.ref ⟨y, hy⟩) :=
+  have hCpos : 0 < boundaryStageDomain Δ st * S.rho (R.planes.ref ⟨y, hy⟩) :=
     lt_of_le_of_lt dist_nonneg hpre.2
-  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g (R.planes.ref ⟨y, hy⟩).val x <
-        ENNReal.ofReal (stageDomain_BIF Δ st * S.rho (R.planes.ref ⟨y, hy⟩)) := by
+        ENNReal.ofReal (boundaryStageDomain Δ st * S.rho (R.planes.ref ⟨y, hy⟩)) := by
     refine ⟨_, hsupp, ?_⟩
     have h1 := riemannianEDistOf_val_le_completion W g S.completion.metric
       S.completion.inner_le (R.planes.ref ⟨y, hy⟩) (R.planes.pre ⟨y, hy⟩)
     rw [inducedMetricSpace_hmetric S.completion.metric, dist_comm] at h1
     exact lt_of_le_of_lt h1 ((ENNReal.ofReal_lt_ofReal_iff hCpos).mpr hpre.2)
   have hi : i ∈ S.boundaryList st (R.planes.ref ⟨y, hy⟩) :=
-    BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mpr hmeet
+    BoundaryCollar.mem_boundarySupportList_iff_edist.mpr hmeet
   have hRa := S.toBoundarySupplyCore.rho_lt_two_of_meets hrd hprem hΛ hΛC hmeet
   have hRpos := S.rho_pos (R.planes.ref ⟨y, hy⟩).val
   have hba := hBA _ ha i hi _ hpre.2
@@ -341,7 +341,7 @@ theorem contributor_boundary_marker_slot
   have hh := model_height_band hηq.1 hηq.2 hmodel hRθ
   exact R.plane_le_ker_marker_of_listed_slot hslot hy hi hh
 
-theorem rsel_cmp (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg) (x₀ : W.pieceInterior ⊤)
+theorem rsel_cmp (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) (x₀ : W.pieceInterior ⊤)
     {x : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hx : x ∈ Φ.stageCloud st)
     {q : W.pieceInterior ⊤} (hq : Φ.stageProj st (S.boundaryOriginalMap q.val) = x) :
     3 / 5 * S.rho q ≤ S.rho (R.planes.rsel x₀ x).val ∧
@@ -353,13 +353,13 @@ theorem rsel_cmp (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg) (x₀ : W.pieceIn
   have h2 := hR.preimage_comparable x hT q (R.planes.rpre ⟨x, hT⟩) hq hsel
   constructor <;> linarith
 
-theorem pre_ge_rsel (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg) (x₀ : W.pieceInterior ⊤)
+theorem pre_ge_rsel (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) (x₀ : W.pieceInterior ⊤)
     {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st) :
     3 / 5 * S.rho (R.planes.rsel x₀ y).val ≤ S.rho (R.planes.pre ⟨y, hy⟩).val := by
   have h := R.rsel_cmp hR x₀ hy (R.pre_spec ⟨y, hy⟩).1
   linarith [h.2]
 
-theorem radius_window (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg) (x₀ : W.pieceInterior ⊤)
+theorem radius_window (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg) (x₀ : W.pieceInterior ⊤)
     {Ξs : ℝ} (hΞ : 0 < Ξs) (hsgΞ : sg ≤ Ξs / 10000)
     {x y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) (hy : y ∈ Φ.stageCloud st)
@@ -380,11 +380,11 @@ theorem radius_window (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg) (x₀ : W.pi
   exact hR.radius_mcb (R.planes.rsel x₀) hsel (88 * Ξs⁻¹) hL hLs x
     (Set.image_mono hR.cloud_subset hx) y (Set.image_mono hR.cloud_subset hy) hd
 
-theorem contributor_zero_window (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg)
+theorem contributor_zero_window (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg)
     (x₀ : W.pieceInterior ⊤) {Ξs : ℝ} (hΞ : 0 < Ξs) (hsg : 0 < sg) (hsgΞ : sg ≤ Ξs / 10000)
     {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2)
+    (hΛ : 0 ≤ Λ) (hΛC : Λ * boundaryStageDomain Δ st ≤ 1 / 2)
     {q : W.pieceInterior ⊤} (hρq : 20 * rd < S.rho q)
     {x y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) (hqx : Φ.stageProj st (S.boundaryOriginalMap q.val) = x)
@@ -416,16 +416,16 @@ theorem contributor_zero_window (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg)
   refine R.contributor_boundary_zero_slot hR.prune_slot hrd hprem hΛ hΛC hy ?_ i
   linarith only [hrd, hρq, hcx.1, hρy, hpre]
 
-theorem contributor_marker_window (hR : BoundaryEnhancedPlaneSpecV3 R Γ sg eg)
+theorem contributor_marker_window (hR : BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg)
     (hBA : letI := inducedMetricSpace S.completion.metric
       ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a, ∀ y : W.pieceInterior ⊤,
-        dist y a < stageDomain_BIF Δ st * S.rho a →
+        dist y a < boundaryStageDomain Δ st * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a - row a i (eta a y - eta a a)| < θ)
     (x₀ : W.pieceInterior ⊤) {Ξs : ℝ} (hΞ : 0 < Ξs) (hsg : 0 < sg) (hsgΞ : sg ≤ Ξs / 10000)
     (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2) {i : Fin S.packet.cusp.count}
-    {q : W.pieceInterior ⊤} (hp : q.val ∈ S.packet.toBoundaryCollarPacket.safeBand i)
+    (hΛ : 0 ≤ Λ) (hΛC : Λ * boundaryStageDomain Δ st ≤ 1 / 2) {i : Fin S.packet.cusp.count}
+    {q : W.pieceInterior ⊤} (hp : q.val ∈ S.packet.toBoundaryCollar.safeBand i)
     (hρq : S.rho q < rd)
     {x y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     (hx : x ∈ Φ.stageCloud st) (hqx : Φ.stageProj st (S.boundaryOriginalMap q.val) = x)

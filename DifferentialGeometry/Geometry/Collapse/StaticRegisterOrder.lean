@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 
 set_option autoImplicit false
 
@@ -13,7 +13,7 @@ namespace ClosedStaticChoices
 
 variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} {st : ClosedStage D}
 
-theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : ℝ} (hβ₂ : 0 < β₂)
+theorem exists_rechoose_β₂_of_lt_bound (la₀ : ClosedStaticChoices D T st) {β₂ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂l : β₂ < min (T.β₂Up st la₀.circle.toPrefix la₀.excl.β₃) (1 / 10 ^ 6)) :
     ∃ la : ClosedStaticChoices D T st, la.excl.β₃ = la₀.excl.β₃ ∧
       la.circle.toPrefix = la₀.circle.toPrefix ∧ la.excl.β₂ = β₂ := by
@@ -32,7 +32,7 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
   obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt
     (lt_min (lt_min (div_pos hγc (by norm_num : (0 : ℝ) < 1000)) hcu)
       (div_pos hβ₂ (by norm_num : (0 : ℝ) < 3)))
-  let ci : ClosedCircleRequestsV2 := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
+  let ci : ClosedCircleParameters := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
   obtain ⟨Δ, hΔ⟩ : ∃ x, max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)) < x :=
     ⟨_, lt_add_one _⟩
   have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans hΔ.le)
@@ -73,8 +73,8 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
       (T.endpointUp_pos st ci ex co bd wk))
   obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
-  let er : ClosedErrorsV2 := ⟨co, bd, wk, s, σ⟩
-  set Cρ := closedScaleConstantV4 D T st with hCρ
+  let er : ClosedErrorParameters := ⟨co, bd, wk, s, σ⟩
+  set Cρ := closedStaticScaleConstant D T st with hCρ
   have hCρpos : 0 < Cρ := by
     have hb := D.bcut_pos
     have hL := D.one_le_L₀
@@ -82,7 +82,7 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
     have hc := T.cw_nonneg st
     have hS := st.Sig_pos 0
     rw [hCρ]
-    unfold closedScaleConstantV4
+    unfold closedStaticScaleConstant
     have h1 : (0 : ℝ) < D.L₀ + 1 :=
       add_pos_of_nonneg_of_pos (le_trans zero_le_one hL) zero_lt_one
     have h2 : (0 : ℝ) < 1 + D.bcut + T.Nb st * T.cw st / st.Sig 0 :=
@@ -129,8 +129,8 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
     τ_pos := hτ, τ_lt := (lt_min_iff.mp hτl).1
     τ_Δ := ?_, μ_pos := hμ, μ_lt := hμl, b'_pos := hb', b'_lt := hb'l
     s'_pos := hs', s'_lt := hs'l, s_pos := hs, s_lt := hsl, σcol_pos := hσ, σcol_lt := hσl
-    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, regScale_100 := ?_, regScale_Cρ := ?_
-    regScale_e := ?_, regScale_two := ?_, lfr29_Λ := hΛ7
+    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, hundred_mul_Δ_mul_scale_lt := ?_, regScale_Cρ := ?_
+    regScale_e := ?_, regScale_two := ?_, scale_lt_s' := hΛ7
     w_pos := hw, w_lt := hwl, b_pos := hb, b_lt := hbl, β₁_pos := hβ₁, β₁_lt := hβ₁l
     T₀_ge := le_rfl, V_eq := rfl, Lmax_gt := lt_add_one _, tail_ge := le_max_left _ _
     H_gt := ?_
@@ -158,31 +158,31 @@ theorem exists_rechoose_β₂_V4C (la₀ : ClosedStaticChoices D T st) {β₂ : 
   · intro α hα
     exact lt_of_lt_of_le (lt_add_one _) (hα₀ α ((le_max_right _ _).trans hα))
 
-theorem β₂_bound_eq_of_prefix_V4C (la₀ la : ClosedStaticChoices D T st) (h₃ : la.excl.β₃ = la₀.excl.β₃)
+theorem β₂_bound_eq_of_prefix (la₀ la : ClosedStaticChoices D T st) (h₃ : la.excl.β₃ = la₀.excl.β₃)
     (hp : la.circle.toPrefix = la₀.circle.toPrefix) :
     min (T.β₂Up st la.circle.toPrefix la.excl.β₃) (1 / 10 ^ 6) =
       min (T.β₂Up st la₀.circle.toPrefix la₀.excl.β₃) (1 / 10 ^ 6) := by
   rw [h₃, hp]
 
-theorem β₂_realized_iff_V4C {la₀ : ClosedStaticChoices D T st} {β₂ : ℝ} :
+theorem β₂_realized_iff {la₀ : ClosedStaticChoices D T st} {β₂ : ℝ} :
     (∃ la : ClosedStaticChoices D T st, la.excl.β₃ = la₀.excl.β₃ ∧
       la.circle.toPrefix = la₀.circle.toPrefix ∧ la.excl.β₂ = β₂) ↔
       0 < β₂ ∧ β₂ < min (T.β₂Up st la₀.circle.toPrefix la₀.excl.β₃) (1 / 10 ^ 6) := by
   constructor
   · rintro ⟨la, h₃, hp, rfl⟩
-    exact ⟨la.β₂_pos, (β₂_bound_eq_of_prefix_V4C la₀ la h₃ hp) ▸ la.β₂_lt⟩
+    exact ⟨la.β₂_pos, (β₂_bound_eq_of_prefix la₀ la h₃ hp) ▸ la.β₂_lt⟩
   · rintro ⟨h0, hl⟩
-    exact exists_rechoose_β₂_V4C la₀ h0 hl
+    exact exists_rechoose_β₂_of_lt_bound la₀ h0 hl
 
 end ClosedStaticChoices
 
-theorem ClosedStaticRegister.exists_rechoose_β₂_V4C {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+theorem ClosedStaticRegister.exists_rechoose_β₂_of_lt_bound {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (R : ClosedStaticRegister D T) {β₂ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂l : β₂ < min (T.β₂Up R.stage R.later.circle.toPrefix R.later.excl.β₃) (1 / 10 ^ 6)) :
     ∃ R' : ClosedStaticRegister D T, R'.stage = R.stage ∧ R'.later.excl.β₃ = R.later.excl.β₃ ∧
       R'.later.circle.toPrefix = R.later.circle.toPrefix ∧ R'.β 2 = β₂ ∧
       3 * R'.later.circle.βc < β₂ := by
-  obtain ⟨la, h₃, hp, h₂⟩ := R.later.exists_rechoose_β₂_V4C hβ₂ hβ₂l
+  obtain ⟨la, h₃, hp, h₂⟩ := R.later.exists_rechoose_β₂_of_lt_bound hβ₂ hβ₂l
   refine ⟨⟨R.stage, la⟩, rfl, h₃, hp, ?_, ?_⟩
   · rw [ClosedStaticRegister.β_two]
     exact h₂

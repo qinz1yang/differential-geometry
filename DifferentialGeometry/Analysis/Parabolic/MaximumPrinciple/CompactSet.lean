@@ -18,7 +18,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem compactSet_derivWithin_nonpos_at_Icc_min_of_pos
+theorem derivWithin_nonpos_of_isLocalMinOn_Icc_of_pos
     {phi : Real → Real} {T t : Real}
     (hmin : IsLocalMinOn phi (Set.Icc 0 T) t)
     (ht : t ∈ Set.Icc 0 T) (htpos : 0 < t)
@@ -44,7 +44,7 @@ theorem compactSet_derivWithin_nonpos_at_Icc_min_of_pos
   exact nonpos_of_mul_nonneg_right hnonneg (sub_neg.mpr htpos)
 
 omit [TopologicalSpace M] in
-theorem compactSet_derivWithin_add_eps_mul_time
+theorem derivWithin_add_eps_mul_time
     {w : Real → M → Real} {T t epsilon : Real} {x : M}
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
     (hw : DifferentiableWithinAt Real (fun s => w s x) (Set.Icc 0 T) t) :
@@ -144,12 +144,12 @@ theorem nonnegative_of_parabolicOperator_nonneg_on_negative_interior
         ((differentiableWithinAt_fun_id (s := Set.Icc 0 T) (x := t0)).const_mul epsilon)
     have hderiv_nonpos : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 ≤ 0 :=
-      compactSet_derivWithin_nonpos_at_Icc_min_of_pos
+      derivWithin_nonpos_of_isLocalMinOn_Icc_of_pos
         htime_min.isLocalMinOn ht0 ht0pos htime_diff
     have hderiv_eq : derivWithin
         (fun s => w s x0 + epsilon * s) (Set.Icc 0 T) t0 =
         derivWithin (fun s => w s x0) (Set.Icc 0 T) t0 + epsilon :=
-      compactSet_derivWithin_add_eps_mul_time (M := M) huniq
+      derivWithin_add_eps_mul_time (M := M) huniq
         (hw_time t0 ht0 ht0pos x0 hx0int hwneg)
     have hw_deriv_le : derivWithin (fun s => w s x0)
         (Set.Icc 0 T) t0 ≤ -epsilon := by

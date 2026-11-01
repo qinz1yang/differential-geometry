@@ -18,7 +18,7 @@ open DifferentialGeometry.Tensor.Coordinates
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace Real E]
   [FiniteDimensional Real E]
 
-lemma euclideanMetric_chartRiemannTensor
+lemma euclideanMetric_chartRiemannTensor_eq_zero
     (x : E) (i j k l : Fin (Module.finrank Real E)) :
     chartRiemannTensor (I := 𝓘(Real, E)) (euclideanMetric (E := E)) x i j k l = 0 := by
   funext y
@@ -38,7 +38,7 @@ theorem euclideanMetric_metricRm04At_eq_zero (x : E) :
     (v 0) (v 1) (v 2) (v 3) = 0
   rw [metricRm04StandardAt_eq_chartRiemannCLM,
     chartRiemannCLM_apply]
-  simp only [euclideanMetric_chartRiemannTensor, Pi.zero_apply, mul_zero, zero_smul,
+  simp only [euclideanMetric_chartRiemannTensor_eq_zero, Pi.zero_apply, mul_zero, zero_smul,
     Finset.sum_const_zero, map_zero]
 
 theorem euclideanMetric_ricciTensor
@@ -48,7 +48,7 @@ theorem euclideanMetric_ricciTensor
     (euclideanMetric (E := E)) x
     (DifferentialGeometry.Geometry.Connection.chartRiemannBasisIdentity_LeviCivita
       (euclideanMetric (E := E)) x)]
-  simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor]
+  simp only [chartRicciTensor_def, euclideanMetric_chartRiemannTensor_eq_zero]
   simp
 
 theorem euclideanMetric_scalarCurvature (x : E) :

@@ -97,7 +97,7 @@ private lemma chartTransitionTransportCLM_memWkp
       (I := I) (M := M) hcM_smooth hcM_support_α
   have hcE_smooth' : ContDiff ℝ (⊤ : ℕ∞) cE := hcE_smooth
   have hcE_compact : HasCompactSupport cE :=
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) hcM_support_α
   obtain ⟨Ccoeff, _hCcoeff_nn, hCcoeff_bound⟩ :=
     exists_uniform_iteratedFDeriv_bound_of_smooth_compactSupport

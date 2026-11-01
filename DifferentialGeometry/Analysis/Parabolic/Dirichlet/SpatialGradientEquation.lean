@@ -23,17 +23,17 @@ variable {𝕜 Z E F : Type*} [NontriviallyNormedField 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   [NormedAddCommGroup F] [NormedSpace 𝕜 F]
 
-theorem fderiv_prod_right {f : Z × E → F} {p : Z × E}
+theorem fderiv_prodMk_right {f : Z × E → F} {p : Z × E}
     (hf : DifferentiableAt 𝕜 f p) :
     fderiv 𝕜 (fun x => f (p.1, x)) p.2 =
       (fderiv 𝕜 f p).comp (ContinuousLinearMap.inr 𝕜 Z E) := by
   exact (hf.hasFDerivAt.comp p.2
     ((hasFDerivAt_const p.1 p.2).prodMk (hasFDerivAt_id p.2))).fderiv
 
-theorem fderiv_prod_right_apply {f : Z × E → F} {p : Z × E}
+theorem fderiv_prodMk_right_apply {f : Z × E → F} {p : Z × E}
     (hf : DifferentiableAt 𝕜 f p) (v : E) :
     fderiv 𝕜 (fun x => f (p.1, x)) p.2 v = fderiv 𝕜 f p (0, v) := by
-  rw [fderiv_prod_right hf]
+  rw [fderiv_prodMk_right hf]
   rfl
 
 end
@@ -236,7 +236,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation
       have hdiff : DifferentiableAt ℝ (A i j) p :=
         ((hAall i j).contDiffAt ((D.regular_isOpen.prod hΩ).mem_nhds hpa)).differentiableAt (by simp)
       exact congrArg (fun z => z * V i p * fderiv ℝ φ p (0, EuclideanSpace.single j 1))
-        (fderiv_prod_right_apply hdiff (EuclideanSpace.single k 1)).symm
+        (fderiv_prodMk_right_apply hdiff (EuclideanSpace.single k 1)).symm
     have hDAmem (i j) : MemLp (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1)) ∞ ν :=
       hlift _ (((hAall i j).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
         (by simp)).clm_apply contDiffOn_const).continuousOn

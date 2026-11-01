@@ -493,7 +493,7 @@ theorem exists_globalIntegralCurve_of_bounded
   exact hh
 
 omit [ConnectedSpace M] in
-theorem soul_distance_upper_support
+theorem exists_smooth_distance_upper_support_of_dist_pos
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (p q : M) (hpq : 0 < dist p q) :
     ∃ ρ : M → ℝ, ∃ u : TangentSpace I q,
@@ -551,7 +551,7 @@ theorem distance_growth_of_outward_integralCurve
   apply growth_of_upper_support hab (continuous_const.dist hγc).continuousOn
   intro t ht
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hup, hgrad⟩ :=
-    soul_distance_upper_support (I := I) g hEnorm p (γ t) (hpos t ht)
+    exists_smooth_distance_upper_support_of_dist_pos (I := I) g hEnorm p (γ t) (hpos t ht)
   refine ⟨fun s => ρ (γ s), -g.inner (γ t) u (V (γ t)), ?_, hval,
     hγc.continuousAt.eventually hupper, ?_⟩
   · have hd := DifferentialGeometry.Analysis.Calculus.hasDerivAt_comp_mfderiv_along

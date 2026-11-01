@@ -35,15 +35,15 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem cgp_active_tags_ncard_le_BDFB
+theorem active_blockTag_excluding_scale_and_edge_ncard_le_supportBound_add_one
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
     (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) (x : X) :
     {i : BlockTag F.toLocalPacketsOnB F.zero |
-        i ≠ cgpScaleTag_BAUGP F.toLocalPacketsOnB F.zero ∧
-        i ≠ cgpEdgeTag_BAUGP F.toLocalPacketsOnB F.zero ∧
+        i ≠ scaleBlockTag F.toLocalPacketsOnB F.zero ∧
+        i ≠ edgeMarkerBlockTag F.toLocalPacketsOnB F.zero ∧
         x ∈ tsupport (blockCutoff F.toLocalPacketsOnB F.zero i)}.ncard ≤
       tcp01SupportBound + 1 := by
   have hx : x ∈ ball x (10 * ρ x) := mem_ball_self (mul_pos (by norm_num) (hρ x))
@@ -61,7 +61,7 @@ theorem cgp_active_tags_ncard_le_BDFB
     fun j => Sum.inr (Sum.inr (Sum.inl j))
   let fZ : Z.finite_centres.toFinset → BlockTag L Z :=
     fun i => Sum.inr (Sum.inr (Sum.inr (Sum.inl i)))
-  have hsub : {i : BlockTag L Z | i ≠ cgpScaleTag_BAUGP L Z ∧ i ≠ cgpEdgeTag_BAUGP L Z ∧
+  have hsub : {i : BlockTag L Z | i ≠ scaleBlockTag L Z ∧ i ≠ edgeMarkerBlockTag L Z ∧
       x ∈ tsupport (blockCutoff L Z i)} ⊆ fC '' SC ∪ fS '' SS ∪ fE '' SE ∪ fZ '' SZ := by
     rintro (j | j | j | i | bb) ⟨h1, h2, h3⟩
     · exact Or.inl (Or.inl (Or.inl ⟨j, h3, rfl⟩))
@@ -121,7 +121,7 @@ theorem cgp_active_edge_card_le
       x ∈ tsupport (F.edgeB.cutoff i)).card ≤ tcp01SupportBound := by omega
   exact_mod_cast h
 
-theorem cgp02_row_BDFB
+theorem norm_mvfderiv_globalBlockMap_le_of_localPackets
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -146,27 +146,27 @@ theorem cgp02_row_BDFB
     (contMDiff_cgpGlobalMap_family L Z hΛ hΔ0 hμ hτ hΔΛ (by linarith) x).mdifferentiableAt
       (by simp)
   have hN0 : (0 : ℝ) ≤ tcp01SupportBound := Nat.cast_nonneg _
-  have hρE : cgpScaleTag_BAUGP L Z ≠ cgpEdgeTag_BAUGP L Z := by simp
-  have hscale := cgp02_scale_tag_budget_BDFB L Z hΛ x v
-  have hEblock : x ∈ tsupport (blockCutoff L Z (cgpEdgeTag_BAUGP L Z)) →
+  have hρE : scaleBlockTag L Z ≠ edgeMarkerBlockTag L Z := by simp
+  have hscale := global_scaleBlock_budget L Z hΛ x v
+  have hEblock : x ∈ tsupport (blockCutoff L Z (edgeMarkerBlockTag L Z)) →
       ‖mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius L Z) (blockCutoff L Z)
-        (blockCoord L Z) y (cgpEdgeTag_BAUGP L Z)) x v‖ ≤
+        (blockCoord L Z) y (edgeMarkerBlockTag L Z)) x v‖ ≤
         500 * ((tcp01SupportBound : ℝ) + 1) * cgpProfileBound ^ 2 *
           Real.sqrt (g.inner x v v) := by
     intro hx
-    refine (cgp02_edgeMarker_tag_budget_BDFB L Z hΔ hΛ hΔΛ hσc hγc hmargin hx v).trans
+    refine (global_edgeMarker_block_budget L Z hΔ hΛ hΔΛ hσc hγc hmargin hx v).trans
       (mul_le_mul_of_nonneg_right ?_ hν)
     have hn := cgp_active_edge_card_le F hΛ hΔ hLΛ hLmax x
     have hP2 : 0 ≤ cgpProfileBound ^ 2 := sq_nonneg _
     gcongr
-  have hblock : ∀ i, i ≠ cgpScaleTag_BAUGP L Z → i ≠ cgpEdgeTag_BAUGP L Z →
+  have hblock : ∀ i, i ≠ scaleBlockTag L Z → i ≠ edgeMarkerBlockTag L Z →
       x ∈ tsupport (blockCutoff L Z i) →
       ‖mvfderiv 𝓘(ℝ, E3) (fun y => blockMap (blockRadius L Z) (blockCutoff L Z)
         (blockCoord L Z) y i) x v‖ ≤
         (2 + 80 * cgpProfileBound) * Real.sqrt (g.inner x v v) := fun i h1 h2 hx =>
-    cgp02_constant_radius_tag_budget_BDFB L Z hΔ hσs hσc hγc hεr (by linarith) hmargin i h1 h2
+    global_remainingBlock_budget L Z hΔ hσs hσc hγc hεr (by linarith) hmargin i h1 h2
       hx v
-  have hcount := cgp_active_tags_ncard_le_BDFB F hΛ hΔ hLΛ hLmax he hT x
+  have hcount := active_blockTag_excluding_scale_and_edge_ncard_le_supportBound_add_one F hΛ hΔ hLΛ hLmax he hT x
   have h := norm_mvfderiv_blockMap_apply_le_fc02 (R := blockRadius L Z)
     (ζ := blockCutoff L Z) (η := blockCoord L Z) hF v hν _ _ hρE hscale hEblock hblock
     hcount
@@ -206,7 +206,7 @@ theorem norm_mvfderiv_interiorMapOn_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : 
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact cgp02_row_BDFB S.family hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x u
+  exact norm_mvfderiv_globalBlockMap_le_of_localPackets S.family hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσc hγc hεr x u
 
 end BoundarySupplyCore
 

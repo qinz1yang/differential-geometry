@@ -79,7 +79,7 @@ theorem thickSequenceHasHyperbolicSubsequence_of_curvatureBounds {P : OrientedTh
           curvatureDerivativeNorm s.normalizedMetric k q ≤ C w * (r ^ (k + 2))⁻¹)
     (w : ℝ) :
     ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w :=
-  thickSequenceHasHyperbolicSubsequence_S36 Hp hdec hneg hLTF03 hW2 w
+  thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupply Hp hdec hneg hLTF03 hW2 w
     (hQ1_of_scale (thick_scale_lower_bound Hp K hW1))
 
 end DifferentialGeometry.RicciFlow.LongTime

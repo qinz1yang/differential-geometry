@@ -100,8 +100,8 @@ theorem exists_boundaryTori_faces {C : CompactCarrier.{u}} {n m : ℕ}
     fun j => (isCompact_range (A.torusMap_smooth j).continuous).isClosed
   have hFc : ∀ r, IsClosed (F r) :=
     fun r => (isCompact_range (B.torusMap_smooth r).continuous).isClosed
-  have hEd : Pairwise fun j k => Disjoint (E j) (E k) := RelativeNormalization.pairwise_disjoint_range A
-  have hFd : Pairwise fun r s => Disjoint (F r) (F s) := RelativeNormalization.pairwise_disjoint_range B
+  have hEd : Pairwise fun j k => Disjoint (E j) (E k) := RelativeNormalization.pairwise_disjoint_range_torusMap A
+  have hFd : Pairwise fun r s => Disjoint (F r) (F s) := RelativeNormalization.pairwise_disjoint_range_torusMap B
   have hEF : ∀ j, E j ⊆ ⋃ r, F r := by
     intro j x hx
     have hb : x ∈ C.model.boundary C.Carrier := by

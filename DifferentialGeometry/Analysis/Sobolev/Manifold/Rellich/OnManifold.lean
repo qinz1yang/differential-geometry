@@ -34,7 +34,7 @@ omit [I.Boundaryless] in
 private lemma chartCompactM_isCompact (α : M) :
     IsCompact (chartCompactM (I := I) (M := M) α) := by
   unfold chartCompactM
-  exact (extChartAt_image_tsupport_pou_compact
+  exact (isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target
     (I := I) (M := M) α).1.image (toEuclidean (E := E)).continuous
 
 omit [I.Boundaryless] in
@@ -43,7 +43,7 @@ private lemma chartCompactM_subset_chartTargetEuclid (α : M) :
   unfold chartCompactM chartTargetEuclid
   rintro y ⟨z, hz, rfl⟩
   refine ⟨z, ?_, rfl⟩
-  exact (extChartAt_image_tsupport_pou_compact
+  exact (isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target
     (I := I) (M := M) α).2 hz
 
 private noncomputable def chartThickeningRadiusM (α : M) : ℝ :=

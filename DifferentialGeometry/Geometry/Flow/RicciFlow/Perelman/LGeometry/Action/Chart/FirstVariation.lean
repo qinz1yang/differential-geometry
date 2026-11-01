@@ -190,7 +190,7 @@ private theorem lWeakScalLine_cont
     with_unfolding_all exact h
   exact (hweight.domRestrict.mul hscalar').congr fun _ ↦ rfl
 
-theorem compactLine_deriv
+theorem hasDerivAt_integral_of_continuousOn
     {L : Real} (hL : 0 ≤ L) (lag dLag : Real → Real → Real)
     (hlagJoint : ContinuousOn (fun q : Real × Real ↦ lag q.1 q.2)
       (Icc (-1 : Real) 1 ×ˢ Icc (0 : Real) L))
@@ -247,7 +247,7 @@ theorem compactLine_deriv
         hslice c r hc (by
           simpa only [uIcc_of_le hL] using uIoc_subset_uIcc hr))
 
-theorem cont_zero_slice
+theorem continuousOn_zero_slice
     {Y : Type*} [TopologicalSpace Y] {L : Real}
     {f : Real × Real → Y}
     (hf : ContinuousOn f
@@ -299,7 +299,7 @@ private theorem lWeakScal_line
         ((hasDerivAt_id c).smul_const (v.toFun r)).const_add (u.toFun r)
     exact (lWeakScal_fderiv (I := I) S hS T a p r (pos (c, r))
       (hreg r hr) (hbuf ⟨hc, hr⟩)).comp_hasDerivAt c hline
-  have hparam := compactLine_deriv hL lag dLag hlagJoint hdJoint hslice
+  have hparam := hasDerivAt_integral_of_continuousOn hL lag dLag hlagJoint hdJoint hslice
   have hlineEq (c : Real) :
       (∫ r in (0 : Real)..L,
         lWeakScal (I := I) S T a p r ((u + c • v).toFun r)) =
@@ -393,7 +393,7 @@ private theorem bilin_cont_bound
     _ = C * ‖x‖ * ‖y‖ := by ring
 
 omit [NeZero (Module.finrank Real E)] in
-theorem coeff_lag_int
+theorem intervalIntegrable_coeffLineLag
     {L : Real} (hL : 0 ≤ L) (B : Real → E → E →L[Real] E)
     (u v : timeH1 E L) (C : NNReal)
     (hcont : ContinuousOn
@@ -430,7 +430,7 @@ theorem coeff_lag_int
     hAcMeas C hAcb hL wc.deriv
 
 omit [NeZero (Module.finrank Real E)] in
-theorem coeff_lag_meas
+theorem eventually_aestronglyMeasurable_coeffLineLag
     {L : Real} (hL : 0 ≤ L) (B : Real → E → E →L[Real] E)
     (u v : timeH1 E L)
     (hcont : ContinuousOn
@@ -736,7 +736,7 @@ private theorem coeff_int_deriv
         (chartGramOp_self (I := I) S.family p
           (T - (a + r) ^ 2, u.toFun r + c • v.toFun r))
   let CBn : NNReal := ⟨CB, hCB0⟩
-  have hlagInt := coeff_lag_int hL
+  have hlagInt := intervalIntegrable_coeffLineLag hL
     (lWeakCoeff (I := I) S T a p) u v CBn hBJoint
     (fun q hq ↦ by
       change ‖lWeakCoeff (I := I) S T a p q.2
@@ -746,14 +746,14 @@ private theorem coeff_int_deriv
       AEStronglyMeasurable
         (coeffLineLag (lWeakCoeff (I := I) S T a p) u v c)
         (volume.restrict (uIoc (0 : Real) L)) :=
-    coeff_lag_meas hL (lWeakCoeff (I := I) S T a p) u v hBJoint
+    eventually_aestronglyMeasurable_coeffLineLag hL (lWeakCoeff (I := I) S T a p) u v hBJoint
   have hA0 : AEStronglyMeasurable
       (fun r ↦ lWeakCoeff (I := I) S T a p r (u.toFun r))
       (timeMeasure L) := by
     have hc : ContinuousOn
         (fun r ↦ lWeakCoeff (I := I) S T a p r (pos (0, r)))
         (Icc (0 : Real) L) :=
-      cont_zero_slice hBJoint
+      continuousOn_zero_slice hBJoint
     simpa only [timeMeasure, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hA0b : ∀ᵐ r ∂timeMeasure L,
@@ -775,7 +775,7 @@ private theorem coeff_int_deriv
     have hc : ContinuousOn
         (fun r ↦ lWeakCoeffD (I := I) S T a p r (pos (0, r)))
         (Icc (0 : Real) L) :=
-      cont_zero_slice hDBJoint
+      continuousOn_zero_slice hDBJoint
     simpa only [timeMeasure, pos, zero_smul, add_zero] using
       hc.aestronglyMeasurable measurableSet_Icc
   have hdlineMeas : AEStronglyMeasurable
@@ -883,7 +883,7 @@ private theorem lWeakCoeff_line
   obtain ⟨CB₀, hCB₀⟩ := hKcompact.bddAbove_image hBNorm
   let CB : Real := max CB₀ 0
   let CBn : NNReal := ⟨CB, le_max_right CB₀ 0⟩
-  have hlag := coeff_lag_int hL (lWeakCoeff (I := I) S T a p) u v CBn
+  have hlag := intervalIntegrable_coeffLineLag hL (lWeakCoeff (I := I) S T a p) u v CBn
     hBJoint (fun q hq ↦ by
       exact (hCB₀ ⟨q, hq, rfl⟩).trans (le_max_left CB₀ 0))
   exact ⟨hlag, coeff_int_deriv (I := I) S hS T a p hL u v hreg hbuf⟩

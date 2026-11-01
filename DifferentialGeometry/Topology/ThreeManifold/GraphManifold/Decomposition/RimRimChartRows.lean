@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCornerScale
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 
 set_option autoImplicit false
 

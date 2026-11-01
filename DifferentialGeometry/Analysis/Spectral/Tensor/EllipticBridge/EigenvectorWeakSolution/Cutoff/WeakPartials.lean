@@ -188,7 +188,7 @@ private lemma eigenvectorCutoffChartComponentL2_tendsto
   have h_clm :=
     ((tensorL2ChartComponentCutoffCLM (I := I) (M := M)
         g r s α P₀).continuous.tendsto _).comp
-      (smoothApprox_smul_coe_tendsto (I := I) (M := M) g r s i)
+      (eigenvectorSmoothApprox_inv_smul_tendsto (I := I) (M := M) g r s i)
   simp only [Function.comp_def, tensorL2ChartComponentCutoffCLM_apply] at h_clm
   exact h_clm
 

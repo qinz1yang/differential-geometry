@@ -72,10 +72,10 @@ theorem rowZ {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
         (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
                 A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
                   i x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
                 E₀) ∧
         (∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
@@ -94,7 +94,7 @@ theorem rowZ {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
               ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
                 A₀ (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
                   i x)‖ < E₀ := by
-  obtain ⟨σ₀, hσ₀, hσ₀1, η₂, hη₂, hrow⟩ := tcp02_row hE hν hν1
+  obtain ⟨σ₀, hσ₀, hσ₀1, η₂, hη₂, hrow⟩ := exists_raw_alignment_parameters hE hν hν1
   obtain ⟨σz, hσz, -, ηz, hηz, hzero⟩ := exists_circle_zero_distance_alignment hE hν hν1
   refine ⟨min σ₀ σz, lt_min hσ₀ hσz, (min_le_left _ _).trans hσ₀1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ

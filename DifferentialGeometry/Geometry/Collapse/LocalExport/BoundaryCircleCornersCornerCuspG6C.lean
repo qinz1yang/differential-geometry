@@ -45,7 +45,7 @@ theorem remainder_inter_eq_corner_gen {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     {g : W.Carrier → ℝ} (hgs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ g) {U : Set W.Carrier}
     (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hUS : Disjoint U Kc.piece)
-    (hUM : C.toChain.M₁_BIFc ∩ U = {p | 0 ≤ g p} ∩ U)
+    (hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ g p} ∩ U)
     (hcorner : ∀ p ∈ U, g p = 0 → p ∈ Bs.source 1 → p ∈ Kc.M₂ →
       C.toChain.heightRatio p = 4 * Δ → Surjective fun v : TangentSpace W.model p =>
         (mvfderiv W.model g p v, mvfderiv W.model C.toChain.heightRatio p v))
@@ -60,7 +60,7 @@ theorem remainder_inter_eq_corner_gen {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcu
       exact (hUM.subset ⟨hqM.1, hq⟩).1
     · intro h0
       refine ⟨(hUM.symm.subset ⟨h0, hq⟩).1, fun hrel => ?_⟩
-      exact Set.disjoint_left.mp hUS hq (relInterior_subset_BIF _ _ hrel)
+      exact Set.disjoint_left.mp hUS hq (relInterior_subset_right _ _ hrel)
   have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
     have hqX := hq.2
     rw [Bs.parent.edgeParent_cut] at hqX
@@ -200,7 +200,7 @@ theorem cuspCorner_localData {Bs : Bases C.toChain}
     have h := (hcomp i).compact_core.isClosed.frontier_subset
     rw [(hcomp i).relative_frontier_eq] at h
     exact h
-  let Pk := S.packet.toBoundaryCollarPacket
+  let Pk := S.packet.toBoundaryCollar
   have hU₁ : IsOpen (Pk.collarBand i ∩ {x | 37 < Pk.height i x}) :=
     (Pk.isOpen_collarBand i).inter
       (isOpen_lt continuous_const (Pk.contMDiff_height i).continuous)
@@ -232,11 +232,11 @@ theorem cuspCorner_localData {Bs : Bases C.toChain}
     rw [← Kc.closure_interior_piece]
     exact isClosed_closure
   obtain ⟨hG1', -, -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hfS : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.piece := by
     intro q hq hqS
-    have hq1 : q ∈ frontier C.toChain.M₁_BIFc := hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hi hq⟩)
+    have hq1 : q ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hi hq⟩)
     exact (hG1.subset ⟨hqS, hfibM hq⟩).2 hq1
   have hfU₄ : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.edgeParent := fun q hq =>
     Bs.source_one_subset_edgeParent (hV hq).1.2
@@ -259,7 +259,7 @@ theorem cuspCorner_localData {Bs : Bases C.toChain}
     Bs.parent.isOpen_edgeParent
   have hv1 : ∀ x ∈ U, chainBoundaryV C.toChain.E i x = 1 := fun x hx =>
     interior_subset (s := {x | chainBoundaryV C.toChain.E i x = 1}) hx.1.1.1.2
-  have hUM' : C.toChain.M₁_BIFc ∩ U = {p | 40 * chainBoundaryV C.toChain.E i p ≤
+  have hUM' : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 40 * chainBoundaryV C.toChain.E i p ≤
       chainBoundaryU C.toChain.E i p} ∩ U := by
     refine C.M₁_inter_open_cusp hrd hrd4 hrdc hprem hθ i hUo ?_ ?_ ?_ hv1
     · intro k
@@ -268,7 +268,7 @@ theorem cuspCorner_localData {Bs : Bases C.toChain}
       exact Set.disjoint_left.mpr fun x hx => mem_iInter.mp hx.1.1.2.2 ⟨j, hji⟩
     · exact Set.disjoint_left.mpr fun x hx =>
         Set.disjoint_left.mp (Pk.disjoint_band_cuspNbhd35 i) hx.1.1.1.1
-  have hUM : C.toChain.M₁_BIFc ∩ U = {p | 0 ≤ g p} ∩ U := by
+  have hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ g p} ∩ U := by
     rw [hUM']
     ext q
     simp only [mem_inter_iff, mem_ofPred_eq, hgdef, sub_nonneg]

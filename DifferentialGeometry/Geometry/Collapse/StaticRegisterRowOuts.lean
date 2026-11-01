@@ -1,17 +1,17 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
+import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationImport
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketApplications
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyEdgeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitativeProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueZeroProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsZeroProducer
@@ -22,7 +22,7 @@ import DifferentialGeometry.Geometry.Collapse.SimultaneousProductionBindings
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimFibreTypeReordered
 import DifferentialGeometry.Geometry.Collapse.SimultaneousSlimPackets
 import DifferentialGeometry.Geometry.Collapse.SmallGeometry
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.DistanceBallIsotopy
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.FiniteParallelSliceApplications
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.OutwardFieldApplications
@@ -31,7 +31,7 @@ import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SeparationConsumers
 import DifferentialGeometry.Geometry.Comparison.FiniteSoul.SoulCarrier
 import DifferentialGeometry.Geometry.Comparison.OneDimensionalRecognition
 import DifferentialGeometry.Geometry.Comparison.OriginalFactorGeometry
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacketApplications
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportPointwiseBound
 import DifferentialGeometry.Geometry.Fibration.CircleGram
 import DifferentialGeometry.Geometry.Fibration.EdgeComparisonListApplications
 import DifferentialGeometry.Geometry.Fibration.EdgeRawAlignment
@@ -58,7 +58,7 @@ import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 import DifferentialGeometry.Topology.Manifold.ModelChange.ContinuousLinearEquiv
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
 import DifferentialGeometry.Topology.Surface.Recognition.DiskFaceRecognition
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -134,7 +134,7 @@ def Sgp01Out
     ∀ q ∈ ball i (10 ^ 6 * Δ * ρ i), |(P.slim.centre i hi).coord q| ≤ 8 * (100000 * Δ) →
       q ∈ ball i (91 / 100 * (10 ^ 6 * Δ) * ρ i)
 
-theorem sgp01_row_out_VAL3
+theorem slim_comparison_row_out
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
@@ -154,9 +154,9 @@ def Tcp02Out
       ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
         A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ x, dist x i < 1000 * ρ i →
-          ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+          ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
             A (circleRaw P i x) -
-            (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+            (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
             E₀) ∧
     ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
       ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
@@ -290,7 +290,7 @@ def Sgp03ZeroOut
 
 end Outs
 
-theorem tcp02_row_out_VAL3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_row_out {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -303,9 +303,9 @@ theorem tcp02_row_out_VAL3 {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 
       4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax → e < 1 / 40 → 1600 * (1000000 * Δ) ≤ T →
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → β 1 ≤ η₁ → b ≤ η₁ → σ⁻¹ ≤ Lmax →
       Tcp02Out P E₀ :=
-  tcp02_row hE hν hν1
+  exists_raw_alignment_parameters hE hν hν1
 
-theorem tcp03_zero_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_zero_row_out {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -318,9 +318,9 @@ theorem tcp03_zero_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h�
       3 * ν ≤ β 3 → β 3 < 1 → 3 * β 2 ≤ σ → β 2 ≤ η₂ → γ ≤ γ₀ → β 1 ≤ η₁ → 0 < ζ →
       ζ ≤ θ ^ 2 / 1000 → εr ≤ θ / 100 → 20 * Λz ≤ T → σ⁻¹ ≤ Lmax →
       Tcp03ZeroOut P θ :=
-  tcp03_zero_row hθ hθ1 hν hν1
+  exists_coisometric_zero_comparison hθ hθ1 hν hν1
 
-theorem tcp04_row_out_VAL3 {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_height_row_out {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -367,7 +367,7 @@ theorem row_RVZ_out {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (h
         Egp04Out P θ :=
   edgeComparison_row hΔ hβ₂ hβ₂1 hθ hθ1
 
-theorem sgp02_row_out_VAL3 {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
+theorem slim_raw_alignment_row_out {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)

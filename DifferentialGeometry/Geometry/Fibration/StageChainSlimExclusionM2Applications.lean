@@ -89,7 +89,7 @@ theorem eventually_replacement_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} (hΔ :
                 P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q)) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc01_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_marker_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
@@ -193,7 +193,7 @@ theorem eventually_compact_edgePiece_of_actualTwoStratum {Δ β₂ Λ₀ : ℝ} 
               ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartPackets.toLocalChartFamily
                   P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k))) (Ĉ.toChain.E x)‖ <
                 4 * Δ * ρY k.1})) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   refine (htail w hw hww hwc Y gY hmY α hα hstand).mono ?_

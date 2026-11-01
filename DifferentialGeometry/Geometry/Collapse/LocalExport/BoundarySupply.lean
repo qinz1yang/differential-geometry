@@ -47,7 +47,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (g : SmoothRiemannianMetric W.model W.Carrier) (δn : ℝ) (n : ℕ)
     (B : NearlyCuspidalBoundary W g K δn)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3) where
-  packet : BoundaryExportPacket W g K A δn (cuspTolerance (β 1) βd εN)
+  packet : BoundaryCollarWithProductOrSeparation W g K A δn (cuspTolerance (β 1) βd εN)
   rho : W.Carrier → ℝ
   rho_pos : ∀ p, 0 < rho p
   completion : BoundaryCompletionData W g
@@ -141,7 +141,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         20 * c₃ * rho ((packet.cusp.collar i).toFun q) < 1 / 1000000) ∧
       ∀ (C : ℝ) (p : W.Carrier) (b : Fin packet.cusp.count), C ≤ 95 / 100 * L →
         Λ * C ≤ 1 / 2 →
-        (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block b),
+        (∃ x ∈ tsupport (packet.toBoundaryCollar.block b),
           riemannianEDistOf g p x < ENNReal.ofReal (C * rho p)) →
         rho p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * rho p) →
@@ -229,7 +229,7 @@ structure BoundarySupplyCore (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
         ((packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
     Disjoint (⋃ z, ⋃ hz : z ∈ family.zero.centres,
         riemannianBallOf g z.val (family.zero.zero z hz).radius)
-      (⋃ i, tsupport (packet.toBoundaryCollarPacket.block i)))
+      (⋃ i, tsupport (packet.toBoundaryCollar.block i)))
 
 structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     (βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ)
@@ -244,7 +244,7 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
     letI := completion.complete
     (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.circle.centres)
       (bb : Fin packet.cusp.count),
-      (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
+      (∃ x ∈ tsupport (packet.toBoundaryCollar.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (10 * rho j)) →
       ∃ Ab : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1),
         Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ ∧
@@ -271,24 +271,24 @@ structure BoundarySupply (K : ℕ) (A : ℝ → ℝ) (β : ℕ → ℝ)
               (pow_pos (inv_pos.mpr (rho_pos j)) 2) completion.metric).inner x u u)) ∧
     (∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.edgeB.centres)
       (bb : Fin packet.cusp.count),
-      (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
+      (∃ x ∈ tsupport (packet.toBoundaryCollar.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * rho j)) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * rho j →
           |(packet.height bb y - packet.height bb j) / rho j -
-            a * (family.forgetBFR.edgeB.coord_BCG1 j hj y -
-              family.forgetBFR.edgeB.coord_BCG1 j hj j)| < θ) ∧
+            a * (family.forgetBFR.edgeB.coordOfMem j hj y -
+              family.forgetBFR.edgeB.coordOfMem j hj j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * rho j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ =>
                 (packet.height bb y - packet.height bb j) / rho j) x u -
-            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR.edgeB.coord_BCG1 j hj) x u| ≤
+            a * mvfderiv 𝓘(ℝ, E3) (family.forgetBFR.edgeB.coordOfMem j hj) x u| ≤
             θ' * Real.sqrt ((scaleMetric ((rho j)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (rho_pos j)) 2) completion.metric).inner x u u)) ∧
     ∀ (j : W.pieceInterior ⊤) (hj : j ∈ family.forgetBFR.slim.centres)
       (bb : Fin packet.cusp.count),
-      (∃ x ∈ tsupport (packet.toBoundaryCollarPacket.block bb),
+      (∃ x ∈ tsupport (packet.toBoundaryCollar.block bb),
         riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * rho j)) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * rho j →

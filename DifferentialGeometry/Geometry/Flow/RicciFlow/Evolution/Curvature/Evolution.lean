@@ -413,7 +413,7 @@ theorem ricTr
       (I := I) S (coordInv (I := I) S x₀)
       (coordinateFrameAt (I := I) x₀) hframe
       (coordInvLocal (I := I) S x₀) (t : Real) hx₀
-  have h := DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+  have h := DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
     (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx₀)
     (fun k l : CoordinateIdx (𝕜 := Real) E => coordInv (I := I) S x₀ (t : Real) x₀ k l)
     hinvAt (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))

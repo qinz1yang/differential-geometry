@@ -215,7 +215,7 @@ theorem clauses_of_scale :
           (firstVolumeScale_nonneg g p w')) hRtop).mpr h2nu
     exact riemannianBallOf_scaled_subset_interior W g hd hR hst (hρ p) (hρu p) hb
 
-theorem bsa06_row :
+theorem exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ),
       2 ≤ K → 0 ≤ δ → δ ≤ δStar → ∀ B : NearlyCuspidalBoundary W g K δ,

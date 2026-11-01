@@ -62,7 +62,7 @@ private theorem avrComparison_ballVolume_le_add
       k * riemannianVolumeMeasure (I := I) (M := M) g A := by
     rw [volume_scale_apply]
     dsimp only [k]
-    rw [sqrt_pow Q hQ.le, ENNReal.ofReal_pow (Real.sqrt_nonneg Q)]
+    rw [sqrt_pow_eq_pow_sqrt Q hQ.le, ENNReal.ofReal_pow (Real.sqrt_nonneg Q)]
   rw [hscale] at hlocal
   simp only [one_pow, Real.sqrt_one, _root_.ENNReal.ofReal_one, one_mul] at hlocal
   have hAsubset : A ⊆ riemannianBallOf h p r := by

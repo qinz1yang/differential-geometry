@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.RiemannianOverlapAlignment
-import DifferentialGeometry.Geometry.Metric.Approximation.TwoStratumPacketKernelsApplications
+import DifferentialGeometry.Geometry.Metric.Approximation.TwoStratumKernelModels
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution
 import Mathlib.Analysis.Calculus.ImplicitContDiff

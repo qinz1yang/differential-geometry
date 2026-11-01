@@ -31,7 +31,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 universe u w
 
-theorem lfr16_lcons_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
+theorem finite_cheeger_gromov_merge (K : ℕ) (hK : 4 ≤ K) {r v : ℝ} (hr : 0 < r) (hv : 0 < v)
     (A : ℝ → ℝ)
     {X : ℕ → Type u} [∀ i, MetricSpace (X i)]
     [∀ i, ChartedSpace (EuclideanSpace ℝ (Fin 3)) (X i)]

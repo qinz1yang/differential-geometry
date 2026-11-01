@@ -105,7 +105,7 @@ where
       ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsAxis ∧
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧
         ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.rowsHeight := by
-    have h := C.final_smooth_EDPE
+    have h := C.contMDiff_height_scale_and_normalized_coordinates
     exact ⟨h.1, h.2.1, h.2.2.2.1⟩
 
 theorem axis_value (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) :
@@ -116,7 +116,7 @@ theorem axis_value (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) :
 theorem scale_value (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) :
     |S.scale p - S.F.ρ p| ≤
-      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p := by
+      closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p := by
   have hed := (S.chain.scale_bounds (P := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
     (stageCwAt_nonneg R.stage 0) R.stage.sig_zero_le).2
   have hdom := R.stage.chain_scaleConstant_le hNb hcw
@@ -127,7 +127,7 @@ theorem scale_value (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
 theorem scale_deriv (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (S : ClosedChainRowsSource K R M δ εr Λz) (p : M.X) (v : TangentSpace 𝓘(ℝ, E3) p) :
     |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
-      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+      closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
         Real.sqrt (M.gX.inner p v v) := by
   have hed := (S.chain.scale_bounds (P := S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections)
     (stageCwAt_nonneg R.stage 0) R.stage.sig_zero_le).2
@@ -144,9 +144,9 @@ theorem facts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
         |S.axis p - cgpEdgeMarker S.F.family.toLocalChartFamily p *
             S.F.family.edge.smoothing p| < R.stage.c 2 * S.F.ρ p ∧
         |S.scale p - S.F.ρ p| ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ * S.F.ρ p ∧
         ∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) S.scale p v| ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
             Real.sqrt (M.gX.inner p v v) := by
   have h := S.smooth
   exact ⟨h.1, h.2.1, h.2.2, fun p => ⟨(S.chain.scale_pos p).2, S.axis_value p,

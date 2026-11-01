@@ -33,7 +33,7 @@ theorem tensorPouSobolevHsNorm_equiv_tensorPouSobolevNorm
     exact fibrewise_gram_twist_estimate (I := I) (M := M) g r s
   | k' + 1 =>
     obtain ⟨Cfwd, hCfwd_nn, hCfwd_bound⟩ :=
-      hs_le_pou_uniform (I := I) (M := M) g r s (k' + 1)
+      exists_tensorPouSobolevHsNorm_le_mul_tensorPouSobolevNorm (I := I) (M := M) g r s (k' + 1)
     obtain ⟨Crev, hCrev_nn, hCrev_bound⟩ :=
       uniform_chart_bounds_from_compactness (I := I) (M := M) g r s (k' + 1)
     set Mc : ℝ := max 1 Crev with hMc_def

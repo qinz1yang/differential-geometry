@@ -216,7 +216,7 @@ theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ :
   have hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * 0 *
       1200 < (1 : ℝ) / 1000000 := by norm_num
   have hE := C.toChain.eq_original_of_empty h0 h1 h2
-  refine ⟨⟨hc, C.ja_GAFC.1⟩, fun p => ⟨(C.toGaf02ChainE.edp01.2 p).1,
+  refine ⟨⟨hc, C.sigma_le_and_c_two_lt_min.1⟩, fun p => ⟨(C.toGaf02ChainE.edp01.2 p).1,
       (C.toGaf02ChainE.edp01.2 p).2.2.2⟩, ⟨hE.1, hE.2.1⟩, (C.toChain.low_branch hc).1,
     fun j hj => ?_, fun j hj => ?_, fun j hj => ?_,
     dihedralTiny PZ hβ₂ hβ₂1 C.toChain hLF,
@@ -232,7 +232,7 @@ theorem rows_dihedralTiny {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} (hβ₂ :
 
 end Generic
 
-theorem exists_gaf02_rows_dihedralTiny_CHI (Kj : ℕ) :
+theorem exists_dihedralTiny_rows (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
         (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections

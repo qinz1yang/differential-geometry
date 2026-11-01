@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCapped
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyCapped
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilySectionResidualProducer
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsValueProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartFamilySectionResidualProducer
@@ -102,7 +102,7 @@ theorem eventually_nonempty_localChartFamilyEADRSV (K : ℕ) (hK : 5 ≤ K) (A :
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X i) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c ∧
               ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X i, Continuous sec ∧
                 ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧

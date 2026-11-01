@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization

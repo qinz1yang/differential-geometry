@@ -19,7 +19,7 @@ variable {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
-lemma chartGram_partial_bound
+lemma exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le
     (gRef : SmoothRiemannianMetric I M) (α : M)
     {K : Set M} (hK : IsCompact K)
     (hKchart : K ⊆ (chartAt H α).source)
@@ -119,7 +119,7 @@ theorem exists_abs_chartRicciTensor_sub_le
           chartRicciTensor (I := I) u' α i k (extChartAt I α y)| ≤
         C * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   obtain ⟨CJ, hCJ0, hCJ⟩ := exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
@@ -307,7 +307,7 @@ theorem exists_abs_chartRicciTensor_le
       ∀ y ∈ K, ∀ i k : Fin (Module.finrank Real E),
         |chartRicciTensor (I := I) u α i k (extChartAt I α y)| ≤ C := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   set nR : Real := (Module.finrank Real E : Real) with hnR

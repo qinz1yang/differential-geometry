@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainGate7JN74
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsCertificate
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimSlim
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainHprimZero
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterChainHprimSlim
@@ -17,17 +17,17 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroExit74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainCornerRankPrim3JN74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCornerRank
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Fibration.StageChainSmoothBasesEuclid
 import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.Handle.Manifold
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageHprim
 
@@ -61,8 +61,8 @@ section At
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
-  (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem exists_faceEq (e : (S.rows3 B hT hεr A hK edge final).edge.EdgeEnd)
     (Fl : (S.rows3 B hT hεr A hK edge final).slimPieces.ResidualFace)
@@ -93,7 +93,7 @@ theorem exists_faceEq (e : (S.rows3 B hT hεr A hK edge final).edge.EdgeEnd)
     exact (heq x hn).trans (S.slim_eq B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.rows3 B hT hεr A hK edge final).edgeFacts ee x hx)
 
-theorem hprim_at_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem edge_end_has_local_model (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     ∀ e : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.EdgeEnd,
       ∃ (b : (S.rows3At B hT hεr A hK hNb hcw Htail).edge.Base → ℝ)
@@ -117,7 +117,7 @@ theorem hprim_at_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
   obtain ⟨U, heU', hb', hreg, hCU, N', hN'o, hrim, hN'eq⟩ :=
     StageCutRows74.hprim_of_eq (S.rows3At B hT hεr A hK hNb hcw Htail)
       (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts
-      (S.zeroFace_slim_relInt_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr))
+      (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zsp02SmoothExit74 hεr))
       (fun c => mem_cbase_iff_disk (S := S) (B := B) (hT := hT) (hεr := hεr) (A := A)
         (zero := S.zsp02SmoothExit74 hεr) hNb hcw (c := c))
       e b U₀ heU hb hEq

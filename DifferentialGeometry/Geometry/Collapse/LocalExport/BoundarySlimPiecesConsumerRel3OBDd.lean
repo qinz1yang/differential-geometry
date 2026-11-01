@@ -51,7 +51,7 @@ theorem exists_slim_edgeModels (dec : BoundaryDecompositionV2b C.toChain)
       (_ : EdgeComponentModels (edgeBundle74 P.stageGeometry P.cut F)),
       (∀ e : Sl.pieces.End, ∃ y ∈ dec.bases.base 2, Sl.pieces.endSet e = dec.bases.fibre 2 y ∧
         (Sl.pieces.endKind e = none ↔ y ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
       ∀ en : Sl.pieces.NewEnd,
         ∃ (Ne : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
           (e : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),

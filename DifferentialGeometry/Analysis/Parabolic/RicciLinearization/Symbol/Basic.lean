@@ -24,7 +24,7 @@ section Output
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M] in
-lemma centeredChartTangentBasis_repr_apply_add (x : M)
+lemma centeredChartTangentBasis_repr_add (x : M)
     (v₁ v₂ : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (v₁ + v₂) i =
@@ -35,7 +35,7 @@ lemma centeredChartTangentBasis_repr_apply_add (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
   [BoundarylessManifold I M] in
-lemma centeredChartTangentBasis_repr_apply_smul (x : M) (a : ℝ)
+lemma centeredChartTangentBasis_repr_smul (x : M) (a : ℝ)
     (v : TangentSpace I x)
     (i : Fin (Module.finrank ℝ E)) :
     (DifferentialGeometry.Tensor.Coordinates.centeredChartTangentBasis (I := I) x).repr (a • v) i =
@@ -59,28 +59,28 @@ def ricciSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ : E)
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [centeredChartTangentBasis_repr_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [centeredChartTangentBasis_repr_smul]
       ring)
     (fun v w₁ w₂ => by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [centeredChartTangentBasis_repr_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun k _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [centeredChartTangentBasis_repr_smul]
       ring) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
 

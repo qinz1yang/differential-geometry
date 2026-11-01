@@ -119,7 +119,7 @@ private lemma chosenMthMixedPartialChartPushedU_ae_zero_off_chartImagePOUTsuppor
           chartImagePOUTsupport (I := I) (M := M) α ⊆
             chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
       have h_step :=
-        TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+        TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
           (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
           (chartTargetEuclid_isOpen (I := I) (M := M) α)
           h_diff_open h_diff_subset
@@ -310,11 +310,11 @@ private theorem ibp_principal_pair
   set ψ_j : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     with hψ_j_def
   have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth j
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψ_j_cs : HasCompactSupport ψ_j :=
-    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs j
+    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
   have hψ_j_support : tsupport ψ_j ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    (Parabolic.TensorSpectral.tsupport_partial_subset ψ j).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_schwarz : ∀ y : EuclN,
       (fderiv ℝ (fun z : EuclN =>
         (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
@@ -327,7 +327,7 @@ private theorem ibp_principal_pair
       (fderiv ℝ
         (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
           (EuclideanSpace.single l 1)
-    exact Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y j l
+    exact Parabolic.TensorSpectral.fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l
   have h_lhs_schwarz :
       (∫ y in chartTargetEuclid (I := I) (M := M) α,
           weightedInvGramOnEuclid (I := I) g α i j y *
@@ -554,11 +554,11 @@ noncomputable def iteratedDiffChartBilinearDataStep
       set ψ_l : EuclN → ℝ := fun y =>
         (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψ_l_def
       have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
-        Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
+        Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
       have hψ_l_cs : HasCompactSupport ψ_l :=
-        Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l
+        Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
       have hψ_l_support : tsupport ψ_l ⊆ Ω :=
-        (Parabolic.TensorSpectral.tsupport_partial_subset ψ l).trans hψ_support
+        (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
       have h_level_m :=
         D_m.m_diff_variational_identity ψ_l hψ_l_smooth hψ_l_cs hψ_l_support
       set A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
@@ -655,15 +655,15 @@ noncomputable def iteratedDiffChartBilinearDataStep
         fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
       have hψ_partial_support : ∀ j : Fin (Module.finrank ℝ E),
           tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) ⊆ K :=
-        fun j => Parabolic.TensorSpectral.tsupport_partial_subset ψ j
+        fun j => Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j
       have hψ_l_partial_cont : ∀ j : Fin (Module.finrank ℝ E),
           Continuous (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) :=
         fun j => (hψ_l_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
       have hψ_l_partial_support : ∀ j : Fin (Module.finrank ℝ E),
           tsupport (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) ⊆ K :=
         fun j =>
-          (Parabolic.TensorSpectral.tsupport_partial_subset ψ_l j).trans
-            (Parabolic.TensorSpectral.tsupport_partial_subset ψ l)
+          (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ_l j).trans
+            (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l)
       have hvolK_finite : (volume : Measure EuclN) K < (⊤ : ℝ≥0∞) :=
         hK_compact.measure_lt_top
       have hvolK_finite' : (volume.restrict K : Measure EuclN) Set.univ < (⊤ : ℝ≥0∞) := by
@@ -919,7 +919,7 @@ noncomputable def iteratedDiffChartBilinearDataStep
             =ᵐ[(volume : Measure EuclN).restrict (Ω \ Kα)]
             (fun _ : EuclN => (0 : ℝ)) := by
         exact
-          TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+          TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
             (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
             hΩ_open hΩ_diff_Kα_open (fun _ hy => hy.1)
             h_fChartEffective_memW1p h_fChartEffective_ae_zero_off_K l

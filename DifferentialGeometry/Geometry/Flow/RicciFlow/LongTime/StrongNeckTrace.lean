@@ -152,7 +152,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
 import DifferentialGeometry.Topology.PiecewiseLinear.TubeApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.BandForbiddenBoundary
 import DifferentialGeometry.Topology.PiecewiseLinear.CollaredFillingIntersection
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredSheetAnnuliActual
+import DifferentialGeometry.Topology.PiecewiseLinear.CollaredSheetAnnuliEnlargement
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCells
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCore
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleLinks
@@ -175,7 +175,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.Smoothing
 import DifferentialGeometry.Topology.PiecewiseLinear.TransitionSubdivisionOnOverlap
 import DifferentialGeometry.Topology.PiecewiseLinear.VertexSectionRegularity
 import DifferentialGeometry.Topology.ThreeManifold.CutCapCollaredQuotientGluing
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -210,7 +210,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-structure RegularOpenBackwardTrace_O31 (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
+structure RegularOpenBackwardTraceWithCrossings (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1))
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) : Prop where
   survive : ∀ x ∈ U,
     Nonempty (BackwardPointTrace H first (Fin.last H.eventCount) (Fin.le_last first) x)
@@ -219,36 +219,36 @@ structure RegularOpenBackwardTrace_O31 (H : ObservedHistory.{u}) (first : Fin (H
       H.backwardSurvivorMap first (Fin.last H.eventCount) (Fin.le_last first) j hj hl
         ⟨x.1, survive x.1 x.2⟩)
 
-namespace RegularOpenBackwardTrace_O31
+namespace RegularOpenBackwardTraceWithCrossings
 
 variable {H : ObservedHistory.{u}} {first : Fin (H.eventCount + 1)}
   {U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier}
 
-def atStage (E : RegularOpenBackwardTrace_O31 H first U) (j : Fin (H.eventCount + 1))
+def atStage (E : RegularOpenBackwardTraceWithCrossings H first U) (j : Fin (H.eventCount + 1))
     (hj : first ≤ j) (hl : j ≤ Fin.last H.eventCount) : U → (H.stage j).Carrier := fun x =>
   H.backwardSurvivorMap first (Fin.last H.eventCount) (Fin.le_last first) j hj hl
     ⟨x.1, E.survive x.1 x.2⟩
 
-theorem atStage_isLocalDiffeomorph (E : RegularOpenBackwardTrace_O31 H first U)
+theorem atStage_isLocalDiffeomorph (E : RegularOpenBackwardTraceWithCrossings H first U)
     (j : Fin (H.eventCount + 1)) (hj : first ≤ j) (hl : j ≤ Fin.last H.eventCount) :
     IsLocalDiffeomorph ThreeModel ThreeModel ∞ (E.atStage j hj hl) :=
   E.localDiffeo j hj hl
 
-theorem atStage_last (E : RegularOpenBackwardTrace_O31 H first U) (x : U) :
+theorem atStage_last (E : RegularOpenBackwardTraceWithCrossings H first U) (x : U) :
     E.atStage (Fin.last H.eventCount) (Fin.le_last first) le_rfl x = x.1 :=
   H.backwardSurvivorMap_last first (Fin.last H.eventCount) (Fin.le_last first) _
 
-theorem atStage_crossing (E : RegularOpenBackwardTrace_O31 H first U) (i : Fin H.eventCount)
+theorem atStage_crossing (E : RegularOpenBackwardTraceWithCrossings H first U) (i : Fin H.eventCount)
     (hf : first ≤ i.castSucc) (hl : i.succ ≤ Fin.last H.eventCount) (x : U) :
     (H.event i).RegularCrossing
       (E.atStage i.castSucc hf ((Fin.castSucc_lt_succ (i := i)).le.trans hl) x)
       (E.atStage i.succ (hf.trans (Fin.castSucc_lt_succ (i := i)).le) hl x) :=
   (Classical.choice (E.survive x.1 x.2)).crossing i hf hl
 
-end RegularOpenBackwardTrace_O31
+end RegularOpenBackwardTraceWithCrossings
 
 theorem ofBot (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
-    RegularOpenBackwardTrace_O31 H first ⊥ where
+    RegularOpenBackwardTraceWithCrossings H first ⊥ where
   survive x hx := absurd hx (by simp)
   localDiffeo j hj hl x := by
     have hx : x.1 ∈ (⊥ : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) := x.2
@@ -257,7 +257,7 @@ theorem ofBot (H : ObservedHistory.{u}) (first : Fin (H.eventCount + 1)) :
 
 theorem ofLast (H : ObservedHistory.{u})
     (U : TopologicalSpace.Opens (H.stage (Fin.last H.eventCount)).Carrier) :
-    RegularOpenBackwardTrace_O31 H (Fin.last H.eventCount) U where
+    RegularOpenBackwardTraceWithCrossings H (Fin.last H.eventCount) U where
   survive x _ := ⟨BackwardPointTrace.singleton H (Fin.last H.eventCount) x⟩
   localDiffeo j hj hl := by
     obtain rfl : j = Fin.last H.eventCount := le_antisymm hl hj

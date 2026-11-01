@@ -1254,7 +1254,7 @@ private lemma density_crossRightTestGradTerm_partialTest_integrable
         (eigenvectorSmoothApprox (I := I) (M := M)
           g r s i n).toCcTensor α P₀ l y *
       euclidPartial (E := E) l ψ y) :=
-    hasCompactSupport_coeff_mul_test (E := E) hdψ_cs
+    hasCompactSupport_mul_of_hasCompactSupport (E := E) hdψ_cs
   exact (hcd.continuous.integrable_of_hasCompactSupport hcs).restrict
 
 omit [CompleteSpace E] in

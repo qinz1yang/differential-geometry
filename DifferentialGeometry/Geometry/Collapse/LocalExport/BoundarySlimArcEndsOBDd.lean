@@ -46,7 +46,7 @@ theorem exists_arcEnds (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -62,7 +62,7 @@ theorem exists_arcEnds (dec : BoundaryDecompositionV2b C.toChain)
           ∀ x, ends.fn b x = a (C.toChain.stageMap 2 x)) ∧
       ∀ b, ends.kind b = none ↔
         γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) := by
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) := by
   classical
   have hend : ∀ b : Bool, ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = 0 ∨
       ((iccEnd b : Icc (0 : ℝ) 1) : ℝ) = 1 := fun b => by
@@ -81,10 +81,10 @@ theorem exists_arcEnds (dec : BoundaryDecompositionV2b C.toChain)
       (kd = none → pieceSet ∩ near = {x | x ∈ near ∧ a (C.toChain.stageMap 2 x) ≤ 0}) ∧
       (kd = none → ContDiff ℝ ∞ a) ∧
       (kd = none ↔ γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) := by
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) := by
     intro b
     by_cases hy : γ'.toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)
     · obtain ⟨F, hF⟩ := hface _ hy ((hslice b) ▸ hconn b)
       refine ⟨some F, fun _ => 0, ⊥, fun F' hF' => ?_, fun h => absurd h (Option.some_ne_none _),
         fun h => absurd h (Option.some_ne_none _), fun h => absurd h (Option.some_ne_none _),

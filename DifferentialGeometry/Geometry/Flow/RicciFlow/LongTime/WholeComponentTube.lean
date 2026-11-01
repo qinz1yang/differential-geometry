@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HtransEventCXHT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventTransition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentDisjoint
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingSpatialNeck
 

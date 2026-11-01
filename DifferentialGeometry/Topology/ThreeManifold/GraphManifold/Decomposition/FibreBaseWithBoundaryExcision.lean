@@ -778,7 +778,7 @@ private def puncturedCollar :
   exact (punctureCircleCollarInv.toPartialDiffeomorph.trans
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2))).trans (puncturePD B β hβ true)
 
-theorem puncturePlanarCollar_val (p : Circle × EuclideanHalfSpace 1)
+theorem puncturePlanarCollar_apply_val (p : Circle × EuclideanHalfSpace 1)
     (hp : p ∈ circleCollarSource) :
     (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down =
       (1 / 2 + p.2.val 0 / 4 : ℝ) • (p.1 : ℂ) := by
@@ -804,7 +804,7 @@ private theorem puncturedCollar_source :
       (annulusAmbient B β).source
     rw [annulusAmbient_source B β hβ]
     change ‖(planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down‖ < 3 / 4
-    rw [puncturePlanarCollar_val p hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
+    rw [puncturePlanarCollar_apply_val p hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
     have hn := p.2.property
     change p.2.val 0 < 1 at hp
     rw [abs_of_nonneg (by linarith : 0 ≤ (1 / 2 + p.2.val 0 / 4 : ℝ))]
@@ -827,7 +827,7 @@ private theorem puncturedCollar_val (p : Circle × EuclideanHalfSpace 1)
   congr 1
   apply ULift.ext
   change (2 : ℝ) • (planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down = _
-  rw [puncturePlanarCollar_val p hp, smul_smul]
+  rw [puncturePlanarCollar_apply_val p hp, smul_smul]
   congr 1
   ring
 

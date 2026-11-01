@@ -60,7 +60,7 @@ theorem landau_geodesic {s : ℕ} (g : SmoothRiemannianMetric I M)
   have hmd : ∀ t ∈ Icc 0 ℓ, MDifferentiableAt 𝓘(ℝ, ℝ) I γ t := fun t ht =>
     ((hγ t ht).mdifferentiableAt (by norm_num))
   have hWpar : ∀ t ∈ Icc 0 ℓ, covDerivAlong (I := I) g γ W t = 0 := fun t ht =>
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t (hγ t ht) (hgeo t ht)
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t (hγ t ht) (hgeo t ht)
   have hX : ∀ a, ∀ t ∈ Icc 0 ℓ, DifferentiableAt ℝ (chartRepAt (I := I) γ (X a) t) t := by
     intro a t ht
     refine Fin.cases ?_ (fun b => ?_) a

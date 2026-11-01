@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03Unit
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02Contract
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 
 set_option autoImplicit false
 
@@ -16,12 +16,12 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem exists_of_level_le_add (P : BoundaryCollarPacket W g K A w₀ ε) (i : Fin P.cusp.count)
+theorem exists_of_level_le_add (P : BoundaryCollar W g K A w₀ ε) (i : Fin P.cusp.count)
     {y : W.Carrier} (hy : P.level i y ≤ 90) :
     ∃ p ∈ cuspDomain, (P.cusp.collar i).toFun p = y ∧ p.2.val 0 ≤ 90 + ε := by
   have hy' : y ∈ {y | P.level i y ≤ 90} := hy
@@ -36,7 +36,7 @@ theorem exists_of_level_le_add (P : BoundaryCollarPacket W g K A w₀ ε) (i : F
       linarith
 
 theorem product_or_retained_disjoint [ConnectedSpace W.Carrier]
-    (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 2) :
+    (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 2) :
     (∃ (i j : Fin P.cusp.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
         (∀ p, D p ∈ P.cusp.component i ↔ p.2.1 = 0) ∧
@@ -58,7 +58,7 @@ theorem product_or_retained_disjoint [ConnectedSpace W.Carrier]
       exact ⟨p, show p.2.val 0 ≤ 181 / 2 by linarith, rfl⟩
     exact P.cusp.bcp03b (by linarith [P.threshold]) (hdisj i j hij).1 (hsub i) (hsub j)
 
-theorem adapted_coordinate [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem adapted_coordinate [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) :
     ∀ (β γ L r : ℝ) (q₀ : CuspHalfSpace) (hr : 0 < r), 0 < β → β < γ → γ < 1 → 0 ≤ L →
       w₀ ≤ β ^ 2 / 1000 → ε ≤ β ^ 2 / 1000 → r ≤ β ^ 3 / (2000 * (1 + L)) →
@@ -110,11 +110,11 @@ theorem adapted_coordinate [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket 
   (P.cusp.collar i).of_contract hK (P.cusp.collar i).delta_nonneg
     (by linarith [P.threshold]) P.tolerance_pos hε (P.contMDiff_height i) (P.height_contract i)
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
-structure BoundaryExportPacket (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
+structure BoundaryCollarWithProductOrSeparation (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (w₀ ε : ℝ)
-    extends BoundaryCollarPacket W g K A w₀ ε where
+    extends BoundaryCollar W g K A w₀ ε where
   alternative : (∃ (i j : Fin cusp.count), i ≠ j ∧
       ∃ D : Diffeomorph (torusModel.prod (𝓡∂ 1)) W.model (Topology.Torus × Icc (0 : ℝ) 1) W.Carrier ∞,
         (∀ p, D p ∈ cusp.component i ↔ p.2.1 = 0) ∧ ∀ p, D p ∈ cusp.component j ↔ p.2.1 = 1) ∨
@@ -172,22 +172,22 @@ structure BoundaryExportPacket (W : CompactCarrier.{u}) [ConnectedSpace W.Carrie
       ∀ x : W.Carrier, r⁻¹ * (riemannianEDistOf g x ((cusp.collar i).toFun q₀)).toReal < 1 →
         |(height i x - height i ((cusp.collar i).toFun q₀)) / r| < 1 + γ
 
-namespace BoundaryExportPacket
+namespace BoundaryCollarWithProductOrSeparation
 
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-def ofCollarPacket (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000) :
-    BoundaryExportPacket W g K A w₀ ε where
-  toBoundaryCollarPacket := P
+def ofCollar (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000) :
+    BoundaryCollarWithProductOrSeparation W g K A w₀ ε where
+  toBoundaryCollar := P
   alternative := P.product_or_retained_disjoint hK (by linarith)
   adapted := P.adapted_coordinate hK hε
 
 theorem nonempty_of_premises (P : BoundaryCollapsePremises W g K A w₀) (hK : 2 ≤ K)
     (hw : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
-    Nonempty (BoundaryExportPacket W g K A w₀ ε) :=
-  ⟨ofCollarPacket (BoundaryCollarPacket.ofPremises P hK hw hε (by linarith)) (by omega) hε1⟩
+    Nonempty (BoundaryCollarWithProductOrSeparation W g K A w₀ ε) :=
+  ⟨ofCollar (BoundaryCollar.ofPremises P hK hw hε (by linarith)) (by omega) hε1⟩
 
-end BoundaryExportPacket
+end BoundaryCollarWithProductOrSeparation
 
 end DifferentialGeometry.Geometry.Collapse

@@ -288,7 +288,7 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs Lb : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →
@@ -493,12 +493,12 @@ theorem slim_differential {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν :
         (by linarith only [hz91, hsmall]))
   exact ⟨a, ha, hval, hdiff⟩
 
-theorem bcg02_slim_differential_BFR_BCG8 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem boundary_height_differential_eq_slim_coord {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs Lb ζ Λz : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →

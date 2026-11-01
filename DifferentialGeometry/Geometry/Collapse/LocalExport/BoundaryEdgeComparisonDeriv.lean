@@ -38,8 +38,8 @@ theorem edgeB_deriv_pair
     {i j : X} (hi : i ∈ L.edgeB.centres) (hj : j ∈ edgeComparisonList L i)
     (ha : a = 1 ∨ a = -1)
     (hER : ∀ x ∈ ball i (600 * Δ * ρ i),
-      |ρ j / ρ i * egpRaw_BAUGP L.edgeB j x - a * egpRaw_BAUGP L.edgeB i x -
-        ρ j / ρ i * egpRaw_BAUGP L.edgeB j i| < E) :
+      |ρ j / ρ i * edgeGraphCoordinate L.edgeB j x - a * edgeGraphCoordinate L.edgeB i x -
+        ρ j / ρ i * edgeGraphCoordinate L.edgeB j i| < E) :
     ∀ x ∈ ball i (20 * Δ * ρ i), ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w -

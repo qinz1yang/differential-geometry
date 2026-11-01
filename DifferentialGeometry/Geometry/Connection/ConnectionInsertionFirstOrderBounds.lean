@@ -341,7 +341,7 @@ theorem insert_h1
     operator_field_composition_h2_h2_to_h2_bound (I := I) (M := M) hDim g₀ 2 3 1
   obtain ⟨BC, hBC, hc⟩ := connSec_h1 (I := I) (M := M) hDim g₀ hδ₀
   obtain ⟨Ccdv, hCcdv, hcdvprod⟩ :=
-    app_h2h1_j1 (I := I) (M := M) hDim g₀ 1 2 1
+    ccOperatorFieldComp_covariantJet_bound_of_h2_h1 (I := I) (M := M) hDim g₀ 1 2 1
   let sf : ℕ → ℝ := fun w => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let BV : ℝ → ℝ := fun R => Cvv * Bt R * BK R
   let BI : ℝ → ℝ := fun R => Civ * Bt R * (sf 2 * BV R)

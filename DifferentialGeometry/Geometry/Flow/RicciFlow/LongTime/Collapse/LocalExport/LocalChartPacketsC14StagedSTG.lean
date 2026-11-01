@@ -32,7 +32,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem exists_c14d_staged_assignment_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
+theorem exists_staged_localChartFamily_of_requests (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ → ℝ)
     (hA : ∀ C v, 0 < C → 0 < v → v < 4 * Real.pi / 3 → 0 < A C v) (t : C14Tol)
     (Rq : C14StagedRequestsSTG) :
     ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
@@ -59,13 +59,13 @@ theorem exists_c14d_staged_assignment_STG (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
           P.e P.T V P.vs P.ζ P.Λz) := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_localChartFamily_with_weak_edge_density K hK A hA
   obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ t ha₂ (Rq.γ_pos t) h
-  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := c14_stage_collar_STG p1
+  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := exists_collar_parameter_refinement p1
     (fun g => min (Rq.βc g.toC14PreCirc) (c14β₂Value Rq g / 3))
     (fun g => lt_min (Rq.βc_pos _) (div_pos (c14β₂Value_pos Rq g) zero_lt_three))
     (Rq.γc_pos p1) h
   have h2 : p2.βc ≤ min p2.β₀ (min (Rq.β₂ p2.toGc) (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
-  obtain ⟨p3, rfl, h3β₂, h3v, h⟩ := c14_stage_excl_STG p2 (Rq.β₂_pos p2.toGc) h
+  obtain ⟨p3, rfl, h3β₂, h3v, h⟩ := exists_exclusion_parameter_refinement p2 (Rq.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith

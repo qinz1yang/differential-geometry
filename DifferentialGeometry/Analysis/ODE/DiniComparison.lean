@@ -14,7 +14,7 @@ open scoped Topology
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem integral_slope_ge {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
+theorem integral_average_ge_sub {g : ℝ → ℝ} {a b x : ℝ} (hg : ContinuousOn g (Icc a b))
     (hx : x ∈ Icc a b) (hxb : x < b) {ε : ℝ} (hε : 0 < ε) :
     ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ, x + h ≤ b →
       g x - ε ≤ h⁻¹ * ∫ y in x..(x + h), g y := by
@@ -66,7 +66,7 @@ theorem slope_neg_eq (f : ℝ → ℝ) (x z : ℝ) : slope (-f) x z = - slope f 
 theorem slope_eq_div (f : ℝ → ℝ) (x z : ℝ) : slope f x z = (f z - f x) / (z - x) := by
   rw [slope, smul_eq_mul, vsub_eq_sub, div_eq_mul_inv, mul_comm]
 
-theorem exists_delta_of_eventually_sdiff {P : ℝ → Prop} {a b x : ℝ}
+theorem exists_delta_of_eventually_nhdsWithin_Icc {P : ℝ → Prop} {a b x : ℝ}
     (h : ∀ᶠ z in 𝓝[Icc a b \ {x}] x, P z) (hax : a ≤ x) :
     ∃ δ > 0, ∀ h' ∈ Ioo (0 : ℝ) δ, x + h' ≤ b → P (x + h') := by
   rw [eventually_nhdsWithin_iff] at h
@@ -111,13 +111,13 @@ theorem exp_integral_deriv_bound {rho : ℝ → ℝ} {s t x : ℝ}
     rw [slope_eq_div] at hzup hzdn
     rw [abs_lt]
     exact ⟨by linarith, by linarith⟩
-  obtain ⟨δ, hδpos, hδ⟩ := exists_delta_of_eventually_sdiff
+  obtain ⟨δ, hδpos, hδ⟩ := exists_delta_of_eventually_nhdsWithin_Icc
     (P := fun z => |(Real.exp (∫ w in s..z, rho w) - Real.exp (∫ w in s..x, rho w)) / (z - x)
       - Real.exp (∫ w in s..x, rho w) * rho x| < ε) hev hx.1.le
   refine ⟨δ, hδpos, fun h hh hb => ?_⟩
   simpa only [add_sub_cancel_left] using hδ h hh hb
 
-theorem areaExpansion (h φz φx Az Ax Iz Ix P : ℝ) (hIP : Iz - Ix = P) :
+theorem area_expansion (h φz φx Az Ax Iz Ix P : ℝ) (hIP : Iz - Ix = P) :
     ((φz * Az - Iz) - (φx * Ax - Ix)) * h⁻¹ =
       φz * ((Az - Ax) / h) + Ax * ((φz - φx) / h) - P * h⁻¹ := by
   have h1 : (φz * Az - Iz) - (φx * Ax - Ix) = (φz * Az - φx * Ax) - (Iz - Ix) := by ring
@@ -201,7 +201,7 @@ theorem le_integral_of_dini_right {f g : ℝ → ℝ} {a b : ℝ} (hab : a ≤ b
     have hxab : x ∈ Icc a b := ⟨hx.1, hx.2.le⟩
     have hxb : x < b := hx.2
     obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := h x hx (r / 4) (by linarith)
-    obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := integral_slope_ge hg hxab hxb (by linarith : (0 : ℝ) < r / 4)
+    obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := integral_average_ge_sub hg hxab hxb (by linarith : (0 : ℝ) < r / 4)
     have hδpos : 0 < min (min δ₁ δ₂) (b - x) := lt_min (lt_min hδ₁pos hδ₂pos) (sub_pos.mpr hxb)
     have hx1 : x - 1 < x := by linarith
     have hx2 : x < x + min (min δ₁ δ₂) (b - x) := by linarith
@@ -394,7 +394,7 @@ theorem area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
     obtain ⟨δa, hδapos, hδa⟩ := hDini x ⟨hx.1.le, hx.2⟩ hxE ε hεpos
     obtain ⟨δb, hδbpos, hδb⟩ := (Metric.continuousWithinAt_iff.mp (hφc x hxIcc)) ε hεpos
     obtain ⟨δc, hδcpos, hδc⟩ := exp_integral_deriv_bound hrho hx hεpos
-    obtain ⟨δd, hδdpos, hδd⟩ := integral_slope_ge hWF hxIcc hx.2 hεpos
+    obtain ⟨δd, hδdpos, hδd⟩ := integral_average_ge_sub hWF hxIcc hx.2 hεpos
     refine ⟨min δa (min δb (min δc δd)),
       lt_min hδapos (lt_min hδbpos (lt_min hδcpos hδdpos)), ?_⟩
     intro h hh hb
@@ -442,7 +442,7 @@ theorem area_comparison_ode (A rho F : ℝ → ℝ) (s t : ℝ) (hst : s ≤ t)
       intervalIntegral.integral_interval_sub_left hIzx hIx
     rw [div_eq_mul_inv]
     dsimp only
-    rw [areaExpansion h (Real.exp (∫ w in s..(x + h), rho w)) φx (A (x + h)) (A x)
+    rw [area_expansion h (Real.exp (∫ w in s..(x + h), rho w)) φx (A (x + h)) (A x)
       (∫ w in s..(x + h), (Real.exp (∫ z in s..w, rho z) * F w))
       (∫ w in s..x, (Real.exp (∫ z in s..w, rho z) * F w))
       (∫ w in x..(x + h), (Real.exp (∫ z in s..w, rho z) * F w)) hIsub]

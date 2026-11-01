@@ -55,7 +55,7 @@ def IsCollisionNodalAt (F : ℂ → M) (z w : ℂ) (ρ : ℝ) : Prop :=
           (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w')))
 
 theorem isCollisionNodal_iff_exists_radius {F : ℂ → M} {z w : ℂ} :
-    IsCollisionNodal_FIX2 (E := E) F z w ↔ ∃ ρ, IsCollisionNodalAt (E := E) F z w ρ :=
+    IsCollisionNodalHalfOpen (E := E) F z w ↔ ∃ ρ, IsCollisionNodalAt (E := E) F z w ρ :=
   Iff.rfl
 
 variable {F : ℂ → M} {z w : ℂ} {ρ : ℝ}
@@ -189,7 +189,7 @@ structure F4Output (f : C(closedDisk, M)) (F : ℂ → M)
   rank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z)
   collar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-    IsCollisionNodal_FIX2 (E := E) F z w
+    IsCollisionNodalHalfOpen (E := E) F z w
   tri : IsAdaptedTriangulation T α (collisionSet F) (tangencySet (E := E) F)
   thick : IsThickeningOutput (E := E) f F T α N A φ h
 
@@ -198,7 +198,7 @@ variable {f : C(closedDisk, M)} {F : ℂ → M} {T : _root_.Geometry.SimplicialC
   {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
 
 theorem F4Output.prepared (hout : F4Output (E := E) f F T α N A φ h) :
-    IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h where
+    IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h where
   faces_finite := hout.tri.faces_finite
   dim_le := hout.tri.dim_le
   alpha_bij := hout.tri.alpha_bij
@@ -226,8 +226,8 @@ theorem F4Output.prepared (hout : F4Output (E := E) f F T α N A φ h) :
   local_product := hout.thick.local_product
   ambient_collar := hout.thick.ambient_collar
 
-theorem IsPreparedSheetComplex_FIX2.f4Output
-    (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
+theorem IsCollaredPreparedSheetComplex.f4Output
+    (hprep : IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h) :
     F4Output (E := E) f F T α N A φ h where
   ext := hprep.ext
   rank := hprep.rank
@@ -261,17 +261,17 @@ theorem IsPreparedSheetComplex_FIX2.f4Output
 
 theorem f4Output_iff_prepared :
     F4Output (E := E) f F T α N A φ h ↔
-      IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h :=
-  ⟨F4Output.prepared, IsPreparedSheetComplex_FIX2.f4Output⟩
+      IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h :=
+  ⟨F4Output.prepared, IsCollaredPreparedSheetComplex.f4Output⟩
 
 theorem prepared_of_lane_outputs (hext : SmoothDiskExtension (E := E) f F)
     (hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1, Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z))
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w)
     (hnodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodal_FIX2 (E := E) F z w)
+      IsCollisionNodalHalfOpen (E := E) F z w)
     (htri : IsAdaptedTriangulation T α (collisionSet F) (tangencySet (E := E) F))
     (hthick : IsThickeningOutput (E := E) f F T α N A φ h) :
-    IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h :=
+    IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h :=
   F4Output.prepared ⟨hext, hrank, hcollar, hnodal, htri, hthick⟩
 
 end Output
@@ -279,7 +279,7 @@ end Output
 theorem flatDisk_f4Output :
     F4Output (E := Euclidean3) flatDisk (⇑flatCLM) triComplex radialGrid 3
       bipyramid (⇑flatAffine) bipyramidRealization :=
-  flatDisk_prepared_FIX2.f4Output
+  flatDisk_collaredPrepared.f4Output
 
 theorem flatDisk_adaptedTriangulation :
     IsAdaptedTriangulation triComplex radialGrid

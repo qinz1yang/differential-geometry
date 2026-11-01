@@ -105,7 +105,7 @@ private theorem fiber_app_app_le
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem iterated_covgrad_comp_l2_sq
+theorem iteratedCovGrad_comp_normSq_eq
     (g : SmoothRiemannianMetric I M) (r s l m : ℕ)
     (S : SmoothCcTensor g r s) :
     ‖iteratedCovGrad (I := I) g r (s + l) m
@@ -123,7 +123,7 @@ theorem iterated_covgrad_comp_l2_sq
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem covgrad_jet_three_le_four
+theorem sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range 3,
@@ -141,11 +141,11 @@ theorem covgrad_jet_three_le_four
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq (I := I) (M := M) g r s 1 1 S,
+        exact iteratedCovGrad_comp_normSq_eq (I := I) (M := M) g r s 1 1 S,
     show ‖iteratedCovGrad (I := I) g r (s + 1) 2
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq (I := I) (M := M) g r s 1 2 S]
+        exact iteratedCovGrad_comp_normSq_eq (I := I) (M := M) g r s 1 2 S]
   norm_num
 
 omit [CompactSpace M] in
@@ -161,7 +161,7 @@ private theorem iter_two_h1_le_jet_four
   rw [show ‖covGrad (I := I) (M := M) g r (s + 2)
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq (I := I) (M := M) g r s 2 1 S]
+        exact iteratedCovGrad_comp_normSq_eq (I := I) (M := M) g r s 2 1 S]
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add,
     iteratedCovGrad_zero]
   nlinarith [sq_nonneg ‖S‖,
@@ -190,7 +190,7 @@ private theorem inner_fiber_l632_le
         fiberLpFun g rA sA A p * fiberLpFun g r s V p *
           fiberLpFun g rC sC C p
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      inner_fiber_le (I := I) (M := M) g r s Q V
+      abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g r s Q V
         rA sA rC sC A C K hQ
     _ = K * ∫ p,
         fiberLpFun g rA sA A p * fiberLpFun g rC sC C p *
@@ -221,7 +221,7 @@ private theorem inner_fiber_linf22_le
         fiberLpFun g rA sA A p * fiberLpFun g r s V p *
           fiberLpFun g rC sC C p
         ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-      inner_fiber_le (I := I) (M := M) g r s Q V
+      abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g r s Q V
         rA sA rC sC A C K hQ
     _ ≤ _ := mul_le_mul_of_nonneg_left hholder hK
 
@@ -486,7 +486,7 @@ theorem mixed_derivative_action_pairing_h4_uniform_bound
       (∑ j ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g 4 3 j A11‖ ^ 2) ≤
           (CB * y) ^ 2 := by
-    have hshift := covgrad_jet_three_le_four
+    have hshift := sum_iteratedCovGrad_covGrad_normSq_le_sum_iteratedCovGrad_normSq
       (I := I) (M := M) g 4 2 B
     simpa only [A11] using hshift.trans hBjet
   have hA11riemannianFiberNormSq : ∀ p : M,

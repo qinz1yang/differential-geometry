@@ -2,7 +2,7 @@ import Mathlib.CategoryTheory.Groupoid.Subgroupoid
 import Mathlib.GroupTheory.PushoutI
 import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.EssentialCircleOrder
 
 open Set

@@ -599,7 +599,7 @@ private lemma measurable_pou_mul_subcrit
     (ρ α).contMDiff.continuous
   exact hcont.measurable.mul hu
 
-lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
+lemma isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) :
     IsCompact (toEuclidean ''
         ((extChartAt I α) ''
@@ -631,7 +631,7 @@ lemma toEuclidean_extChartAt_tsupport_pou_compact_subset
   rw [← hxz]
   exact (extChartAt I α).map_source (hTα_ext_source hx_support)
 
-lemma tsupport_chartPushedRaw_pou_mul_subset
+lemma tsupport_chartPushedRaw_mul_chartAtlasPOU_subset
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     (α : M) (u : M → ℝ) :
     tsupport (chartPushedRaw (I := I) (M := M) α
@@ -647,7 +647,7 @@ lemma tsupport_chartPushedRaw_pou_mul_subset
       (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ))) with hK_def
   have hK_compact : IsCompact K :=
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).1
+    (isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid (I := I) (M := M) α).1
   have hK_closed : IsClosed K := hK_compact.isClosed
   have h_support_sub : Function.support (chartPushedRaw (I := I) (M := M) α
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -680,7 +680,7 @@ lemma tsupport_chartPushedRaw_pou_mul_subset
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
-lemma hasCompactSupport_chartPushedRaw_pou_mul
+lemma hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) (u : M → ℝ) :
     HasCompactSupport (chartPushedRaw (I := I) (M := M) α
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
@@ -688,18 +688,18 @@ lemma hasCompactSupport_chartPushedRaw_pou_mul
   have hK_compact : IsCompact (toEuclidean '' ((extChartAt I α) ''
       (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) : M → ℝ)))) :=
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).1
+    (isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid (I := I) (M := M) α).1
   exact hK_compact.of_isClosed_subset (isClosed_tsupport _)
-    (tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u)
+    (tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u)
 
-lemma tsupport_chartPushedRaw_pou_mul_subset_target
+lemma tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid
     [T2Space M] [SigmaCompactSpace M] [CompactSpace M] (α : M) (u : M → ℝ) :
     tsupport (chartPushedRaw (I := I) (M := M) α
       (fun x : M => (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α
         : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆
       chartTargetEuclid (I := I) (M := M) α :=
-  (tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u).trans
-    (toEuclidean_extChartAt_tsupport_pou_compact_subset (I := I) (M := M) α).2
+  (tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u).trans
+    (isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid (I := I) (M := M) α).2
 
 private lemma memWkp_chartPushedRaw_pou_mul_of_memWkpChart
     [T2Space M] [SigmaCompactSpace M] [I.Boundaryless]
@@ -827,9 +827,9 @@ private theorem perChart_eLpNorm_pStar_le
         1 p_enn f (chartTargetEuclid (I := I) (M := M) α) :=
     memWkp_chartPushedRaw_pou_mul_of_memWkpChart (I := I) (M := M) hp_enn_one hu α
   have hf_compact : HasCompactSupport f :=
-    hasCompactSupport_chartPushedRaw_pou_mul (I := I) (M := M) α u
+    hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU (I := I) (M := M) α u
   have hf_support : tsupport f ⊆ chartTargetEuclid (I := I) (M := M) α :=
-    tsupport_chartPushedRaw_pou_mul_subset_target (I := I) (M := M) α u
+    tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid (I := I) (M := M) α u
   have h_eucl_sob :
       eLpNorm f p_star
           ((volume : Measure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))).restrict

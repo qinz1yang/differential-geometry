@@ -122,7 +122,7 @@ private theorem ipjb_orthoFrame_basis (g : SmoothRiemannianMetric I M) (x : M) :
     fun i => congrFun (coe_basisOfLinearIndependentOfCardEqFinrank he_li hcard) i⟩
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem ipjb_orthoFrame_expansion (g : SmoothRiemannianMetric I M) (x : M)
+theorem eq_sum_inner_smoothOrthoFrame_smul (g : SmoothRiemannianMetric I M) (x : M)
     (u : TangentSpace I x) :
     u = ∑ i : Fin (Module.finrank ℝ E),
       g.inner x u (smoothOrthoFrame (I := I) g x i x) •
@@ -231,7 +231,7 @@ private lemma ipjb_slotExt2_toModel (g : SmoothRiemannianMetric I M)
   rw [unitModel]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma ipjb_cons_sum_smul {n : ℕ}
+lemma continuousMultilinearMap_cons_sum_smul {n : ℕ}
     (Zm : Tensor0SModel (n + 1) ℝ E) (d : ℕ) (t : Fin d → ℝ)
     (u : Fin d → E) (rest : Fin n → E) :
     Zm (Fin.cons (∑ c, t c • u c) rest) =
@@ -386,7 +386,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
           tangentSpaceModelContinuousLinearEquiv (I := I) x
             (smoothOrthoFrame (I := I) g x c x) := by
     have h := congrArg (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-      (ipjb_orthoFrame_expansion (I := I) (M := M) g x V)
+      (eq_sum_inner_smoothOrthoFrame_smul (I := I) (M := M) g x V)
     simpa only [map_sum, map_smul] using h
   rw [show Tensor0SSpace.toModel A
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x V) (fun k => m k)) =
@@ -396,7 +396,7 @@ theorem ipLowCc_toSec_ip (g : SmoothRiemannianMetric I M) (om : SmoothCcTensor g
             tangentSpaceModelContinuousLinearEquiv (I := I) x
               (smoothOrthoFrame (I := I) g x c x))
           (fun k => m k)) from by rw [← hVexp]]
-  exact (ipjb_cons_sum_smul (Tensor0SSpace.toModel A)
+  exact (continuousMultilinearMap_cons_sum_smul (Tensor0SSpace.toModel A)
     (Module.finrank ℝ E)
     (fun c => g.inner x V (smoothOrthoFrame (I := I) g x c x))
     (fun c => tangentSpaceModelContinuousLinearEquiv (I := I) x

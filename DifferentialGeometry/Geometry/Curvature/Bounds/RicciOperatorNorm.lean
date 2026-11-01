@@ -164,7 +164,7 @@ theorem metricRicciComp_le
           (vec4 (I := I) (basis c) (basis a) (basis b) (basis c)) := by
     intro a b
     simpa using
-      (ricci_diag_eq_sum_rm04_diag_of_orthonormal
+      (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
         (I := I) (M := M) g basis
         (metricRicci (I := I) (M := M) g)
         (metricRm13 (I := I) (M := M) g)
@@ -290,7 +290,7 @@ theorem exists_ricci_bound
           (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
     intro i j
     simpa using
-      (ricci_diag_eq_sum_rm04_diag_of_orthonormal
+      (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
         (I := I) (M := M) g basis
         (metricRicci (I := I) (M := M) g)
         (metricRm13 (I := I) (M := M) g)

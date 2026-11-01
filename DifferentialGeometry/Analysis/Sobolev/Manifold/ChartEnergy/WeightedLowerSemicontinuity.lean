@@ -305,7 +305,7 @@ private theorem norm_fderiv_comp_sq_le_dirichletEnergyDensity
     have hs := (sq_le_sq₀ (norm_nonneg _)
       (mul_nonneg C.coe_nonneg (Real.sqrt_nonneg _))).mpr h
     simpa only [mul_pow, Real.sq_sqrt (DifferentialGeometry.metric_inner_self_nonneg g (u z) _)] using hs
-  have hnorm := Sobolev.Euclidean.norm_plane_map_sq_le_columns
+  have hnorm := Sobolev.Euclidean.norm_sq_le_two_mul_sum_norm_apply_single_sq
     (fderiv ℝ (Φ ∘ u) z)
   have h0 := hdir (EuclideanSpace.single 0 1)
   have h1 := hdir (EuclideanSpace.single 1 1)

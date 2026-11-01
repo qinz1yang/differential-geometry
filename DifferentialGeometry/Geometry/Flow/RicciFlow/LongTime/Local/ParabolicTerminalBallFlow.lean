@@ -44,7 +44,7 @@ private local instance (K : Set G.terminalRegularOpen) :
     (Geometry.isSigmaCompact_of_isOpen ThreeModel
       (H.backwardSurvivorIncomingFootprint first last hle G K).isOpen)
 
-theorem exists_parabolically_controlled_incoming_terminal_ball_P6L
+theorem exists_parabolically_controlled_incoming_terminal_ball_on_traced_footprint
     (hinit : G.flow.base.metric (H.time last) = H.initialMetric last)
     (x : G.terminalRegularOpen) {r : ℝ} (hr : 0 < r)
     (hcompact : IsCompact (riemannianClosedBallOf L.metric x r))
@@ -153,7 +153,7 @@ theorem exists_parabolically_controlled_incoming_terminal_ball_P6L
   exact ⟨p, S, hp, hrange, hsol, hterminal, hslabs, hlast,
     B, rfl, rfl, htest, rfl, himage, hvolume, hcompact' ρ hρr⟩
 
-theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_P6L
+theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_on_traced_footprint
     {Phi : ℝ → ℝ} (hPhi : Perelman.AdmissiblePinchingFunction Phi)
     {θ : ℝ} (hθ : 0 < θ) :
     ∃ α : ℝ, 0 < α ∧ α ≤ 1 ∧ α ^ 2 ≤ θ ∧
@@ -227,7 +227,7 @@ theorem exists_uniform_parabolically_controlled_incoming_terminal_ball_radius_P6
     rwa [heq]
   have hwindow : (α / Real.sqrt Q) ^ 2 ≤ s - (s - θ / Q) := by
     simpa only [sub_sub_cancel] using (hchoice Q hQ).1
-  exact H.exists_parabolically_controlled_incoming_terminal_ball_P6L first last hle G L hinit x hr
+  exact H.exists_parabolically_controlled_incoming_terminal_ball_on_traced_footprint first last hle G L hinit x hr
     hcompact U hKU hq hqQ hPhi hbound hfinal hpinch hpinchFinal hscalar htrace hc hcs htime' hrho
     hradius
     hwindow (hchoice Q hQ).2

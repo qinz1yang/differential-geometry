@@ -98,7 +98,7 @@ theorem roundSphereQuotientUC_metric
   change g.inner (UniversalCover.proj (d x))
     (mfderiv (𝓡 n) (𝓡 n) (UniversalCover.proj ∘ d) x v)
     (mfderiv (𝓡 n) (𝓡 n) (UniversalCover.proj ∘ d) x w) = _
-  have hp := (UniversalCover.proj_deriv_id (I := 𝓡 n) (M := Q) (d x)).mfderiv
+  have hp := (UniversalCover.proj_hasMFDerivAt_id (I := 𝓡 n) (M := Q) (d x)).mfderiv
   rw [mfderiv_comp_apply x
       ((UniversalCover.proj_contMDiff (I := 𝓡 n) (M := Q)).mdifferentiableAt (by simp))
       (d.contMDiff.mdifferentiableAt (by simp)),

@@ -106,7 +106,7 @@ theorem isClosed_zeroUnion (Z : ZeroDomains W) :
     IsClosed (⋃ i, range (Z.piece i).map) :=
   isClosed_iUnion_of_finite fun i => (Z.piece i).isClosed_range
 
-theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem faceModel_zero_of_cutCover (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (i : Fin A.zero.count) (Fm : ModelBoundaryFace (A.zero.piece i)) {x₀ : W.Carrier}
@@ -156,7 +156,7 @@ theorem faceModel_zero_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     have hrd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (A.zero.ratio i) x :=
       ((A.zero.ratio_smooth i) x).mdifferentiableAt (by simp)
     have hxrel : x ∉ relInt (regionM1 A.zero A.cusp) D.slimSet := fun h =>
-      hxsl (relInt_subset_JN74 h)
+      hxsl (relInt_subset_right h)
     have hM2 : x ∈ D.M₂ ↔ x ∈ regionM1 A.zero A.cusp := by
       change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
@@ -226,7 +226,7 @@ theorem not_mem_zero_of_slim_regionM2 (hKR : ∀ F : NeighbourFace A.zero A.cusp
     obtain ⟨Fm, hFm⟩ := exists_zeroFace_of_pieceBoundary A.zero i hbd
     exact hM'.2 (hKR (.inl ⟨i, Fm⟩) ⟨hFm, hsl⟩)
 
-theorem faceModel_newEnd_OBDe (R : StageCutRows74 A D)
+theorem faceModel_slimEnd_of_neighbourFaces (R : StageCutRows74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
     (e : R.slimPieces.NewEnd) {x₀ : W.Carrier} (hx₀ : x₀ ∈ R.slimPieces.endSet e.1)

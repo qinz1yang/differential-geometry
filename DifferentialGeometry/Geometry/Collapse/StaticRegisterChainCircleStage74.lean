@@ -51,7 +51,7 @@ theorem circleParent_interior : (S.circleParent : Set W.Carrier) ⊆ W.interior 
 def circleProj (A : SmoothStageBases74 S) :
     C(S.circleParent, ↥(S.chain.toChain.finalBase 0)) where
   toFun x := ⟨S.stageProjW 0 x.1,
-    A.proj.mapsTo_final 0 ((mem_circleParent (S := S)).1 x.2)⟩
+    A.proj.mapsTo_base 0 ((mem_circleParent (S := S)).1 x.2)⟩
   continuous_toFun :=
     ((S.stageProjW_smooth 0).continuous.comp continuous_subtype_val).subtype_mk _
 

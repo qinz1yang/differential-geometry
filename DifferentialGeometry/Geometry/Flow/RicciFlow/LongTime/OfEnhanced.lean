@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MGLAdmission
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A09
-import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterHGA
+import DifferentialGeometry.Geometry.Hyperbolic.EndCountCkStability
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.Nonempty
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -32,7 +32,7 @@ theorem ckErr_O19_eq (H : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
     (g' : SmoothRiemannianMetric (𝓡 3) N) (c : ℝ) (f : H.Carrier → N) (k : ℕ) (p : H.Carrier) :
     LongTime.ckErr H g' c f k p = Geometry.Hyperbolic.ckErr H g' c f k p := rfl
 
-theorem hHG06_of_HGA_C11M :
+theorem exists_global_diffeomorph_of_smoothEmbedding_ckErr :
     ∀ (H : FiniteVolumeHyperbolicModel.{u}) (o : H.Carrier) (η : ℝ), 0 < η →
       ∃ ξ : ℝ, 0 < ξ ∧ ∃ n : ℕ, ξ = 1 / ((n : ℝ) + 1) ∧ η⁻¹ < ξ⁻¹ ∧
         ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (Tr : HyperbolicTruncation H)
@@ -48,7 +48,7 @@ theorem hHG06_of_HGA_C11M :
             (∀ p, localPullInner H'.metric e p = H.metric.inner p) ∧
             ∀ p ∈ riemannianClosedBallOf H.metric o η⁻¹,
               riemannianEDistOf H'.metric (e p) (f p) < ENNReal.ofReal η :=
-  hg06_S0_HGA.{u, u}
+  exists_isometry_close_of_ckErr_and_truncation_count_le.{u, u}
 
 theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
@@ -64,14 +64,14 @@ theorem exists_late_cut_family_of_enhanced {P : OrientedThreeStage.{u}} {g : P.M
     (hdec := hdec) (slices := slices) (htimes := htimes) (hnonempty := hnonempty)
     (hHG03 := nonempty_hyperbolicTruncation.{u})
     (Hp := E.toAnalyticSurgeryProfile)
-    (hP1 := p1_O2_of_C11M _ E.linked_windows) (Ctime := E.Ctime)
-    (hP2 := p2_O2_of_C11M _ _ E.time_derivative) (hP3 := p3_O2_of_C11M _ E.collar_window)
-    (hP4 := p4_O2_of_C11M _ E.epsilon_cone) (hP6 := p6_S23_of_C11M _ E.larger_ball_canonical)
-    (hP5 := p5_O13_of_C11M _ E.late_linked_records)
-    (hcompat := compat_S58_of_C11M _ E.compatible_cap_records)
-    (hStrong := hStrong_of_C11M _ E.strong) (hprof := hprof_of_C11M _ E.model_constraints)
-    (heps := heps_of_C11M _ E.epsilon_cone) (hRFCa := hRFCa_of_C11M _ E.frontier_collar_full)
-    (hCapWin := hCapWin_of_C11M _)
-    (hHG06 := hHG06_of_HGA_C11M.{u}) (hMGL := DifferentialGeometry.RicciFlow.LongTime.External.exists_thick_ball_volume_lower.{u})
+    (hP1 := hasLinkedCanonicalWindows_of_linkedWindows _ E.linked_windows) (Ctime := E.Ctime)
+    (hP2 := hasUniformScalarTimeDerivativeBound_of_supply _ _ E.time_derivative) (hP3 := allOrderCanonicalCollarWitnesses_of_collarWindowSupply _ E.collar_window)
+    (hP4 := explicitConeToleranceBound_of_coneEpsilonSupply _ E.epsilon_cone) (hP6 := hasLateCanonicalNeighbourhoods_of_largerBallSupply _ E.larger_ball_canonical)
+    (hP5 := lateLinkedRecords_of_supply _ E.late_linked_records)
+    (hcompat := compatibleUpgradedCapRecords_of_supply _ E.compatible_cap_records)
+    (hStrong := strongCanonicalWitnesses_of_supply _ E.strong) (hprof := modelConstraints_of_profile _ E.model_constraints)
+    (heps := epsilonBound_of_coneEpsilonSupply _ E.epsilon_cone) (hRFCa := frontierCollarClause_of_fullSupply _ E.frontier_collar_full)
+    (hCapWin := capWindowClause_of_profile _)
+    (hHG06 := exists_global_diffeomorph_of_smoothEmbedding_ckErr.{u}) (hMGL := DifferentialGeometry.RicciFlow.LongTime.External.exists_thick_ball_volume_lower.{u})
 
 end DifferentialGeometry.RicciFlow.LongTime

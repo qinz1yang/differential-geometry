@@ -47,7 +47,7 @@ theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : Conn
     { carrier := G.carrier
       components := G.components
       boundary := G.boundary
-      reconstructionAtlas := G.assembly
+      reconstructionAtlas := G.smoothGluing
       reconstruction := G.reconstruction
       leftPiece := G.leftPiece
       rightPiece := G.rightPiece
@@ -55,8 +55,8 @@ theorem _root_.DifferentialGeometry.Topology.geometrization_conjecture (M : Conn
       right_owned := G.right_owned }
   refine ⟨D, ?_, ?_, G.incompressible, ?_⟩
   · intro j
-    exact ⟨G.assembly.torusInPrime_smooth G.reconstruction j,
-      G.assembly.torusInPrime_isEmbedding G.reconstruction j⟩
+    exact ⟨G.smoothGluing.torusInPrime_smooth G.reconstruction j,
+      G.smoothGluing.torusInPrime_isEmbedding G.reconstruction j⟩
   · intro j k hjk
     rw [Set.disjoint_left]
     rintro x ⟨a, rfl⟩ ⟨b, h⟩

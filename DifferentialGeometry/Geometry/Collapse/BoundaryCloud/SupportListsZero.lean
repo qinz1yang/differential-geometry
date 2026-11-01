@@ -12,13 +12,13 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
 theorem disjoint_referenceDomain_of_disjoint_enlargedCollar
-    (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+    (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -35,7 +35,7 @@ theorem disjoint_referenceDomain_of_disjoint_enlargedCollar
     (P.reference_domain hε hρ hΛ hlip hsmall hL hC hΛC hr hmeet).2 y hy
   exact Set.disjoint_left.mp hZ hyZ ⟨q, show q.2.val 0 < 92 by linarith, hqy⟩
 
-theorem zero_exclusion (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem zero_exclusion (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -55,7 +55,7 @@ theorem zero_exclusion (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 
     P.disjoint_referenceDomain_of_disjoint_enlargedCollar hε hρ hΛ hlip hsmall hL hC hΛC hr
       hmeet (hsep k)⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 theorem parameters_of_cusp_scale {Λ Δ β₁ C ρc : ℝ} (hΛ : 0 < Λ) (hΔ : 0 < Δ) (hβ₁ : 0 < β₁)
     (hΛΔ : 100 * Δ * Λ ≤ 1 / 1000000) (hC : C ≤ 95 / 100 * (1000000 * Δ))

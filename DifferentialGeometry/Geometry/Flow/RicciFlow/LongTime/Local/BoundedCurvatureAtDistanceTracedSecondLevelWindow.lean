@@ -212,7 +212,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
       (2 * Real.sqrt (2 * ((K + 1) * metricScalarAt Pl.metric (g (times m))))) :=
     div_pos (localPropagationRadius_pos Cgrad.coe_nonneg) (by positivity)
   have hT0 : (0 : ℝ) ≤ times m := (times m).2.1
-  obtain ⟨N, hN0, hNT⟩ := exists_ray_chain_times (T := (times m : ℝ)) hρ
+  obtain ⟨N, hN0, hNT⟩ := exists_nat_pos_div_lt (T := (times m : ℝ)) hρ
   have hNr : (0 : ℝ) < N := by exact_mod_cast hN0
   obtain ⟨sk, hsk⟩ : ∃ sk : ℕ → Ico 0 rho,
       ∀ k, (sk k : ℝ) = min (k * (times m : ℝ) / N) (times m) :=
@@ -223,7 +223,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
   have hskN : sk N = times m := Subtype.ext (by
     rw [hsk, mul_div_cancel_left₀ _ hNr.ne', min_self])
   have hskle (k : ℕ) : (sk k : ℝ) ≤ times m := by rw [hsk]; exact min_le_right _ _
-  have hKset := isCompact_image_Iic_of_ray g (times m)
+  have hKset := isCompact_image_Iic_of_continuous g (times m)
   have href : ∀ k, (M.domain k).referenceMetric = (M.domain k).limitMetric := fun k => by
     rw [hcanonical k]
     rfl
@@ -240,7 +240,7 @@ theorem RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_windo
     refine (Filter.eventually_all_finset _).mpr fun k hk => ?_
     refine eventually_riemannianEDistOf_map_lt_of_metric_convergence M href _ _ ?_
     rw [hg]
-    exact ray_chain_step hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
+    exact ray_chain_edist_lt hN0 hT0 hNT sk hsk k (Finset.mem_range.mp hk)
   have hrho0 : 0 < rho := by
     have h := s0.2.2
     rw [hs0] at h

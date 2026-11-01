@@ -74,7 +74,7 @@ theorem le_order_of_delta_le {δ : ℝ} {m' k : ℕ} (hδ : 0 < δ)
   have hfl : m' ≤ ⌊δ⁻¹⌋₊ := Nat.le_floor (by linarith)
   omega
 
-theorem exists_fineCapRealization_of_actual_C11Q5 (fixed : StaticCapScaffold) (D' : ℝ)
+theorem exists_fineCapRealization_of_canonicalInsertion (fixed : StaticCapScaffold) (D' : ℝ)
     (hD' : StandardCap.transitionEnd ≤ D') (m' : ℕ) (ε' : ℝ) (hε' : 0 < ε') :
     ∃ δs : ℝ, 0 < δs ∧
       ∀ {P Q : OrientedThreeStage.{u}} {a s : ℝ} {E : MetricCutCapEvent P Q a s} {D ε : ℝ}
@@ -136,7 +136,7 @@ theorem fineCapRealization_of_record (fixed : StaticCapScaffold) (D' : ℝ)
         params.recenterConstant * params.delta (H.time i.succ) ≤ δs →
         ∀ b, CanonicalInsertion (R.static b) →
           FineCapRealization (R.static b) D' m' ε' := by
-  obtain ⟨δs, hδs, h⟩ := exists_fineCapRealization_of_actual_C11Q5.{u} fixed D' hD' m' ε' hε'
+  obtain ⟨δs, hδs, h⟩ := exists_fineCapRealization_of_canonicalInsertion.{u} fixed D' hD' m' ε' hε'
   refine ⟨δs, hδs, ?_⟩
   intro H i params hfixed R hR b hact
   subst hfixed

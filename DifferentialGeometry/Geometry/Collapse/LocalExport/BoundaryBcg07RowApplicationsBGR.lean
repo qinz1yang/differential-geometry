@@ -35,7 +35,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryGaf02ChainE
 
-theorem bcg07_row_of_A4_BGR
+theorem exists_stageChain_and_bases_with_zeroDomains
     (h : Nonempty (BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj))
     (hA4 : ∀ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,
       ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs)
@@ -56,33 +56,33 @@ theorem bcg07_row_of_A4_BGR
           p ∈ C.toChain.cuspFront i → C.toChain.stageMap st q = C.toChain.stageMap st p →
             q ∈ C.toChain.cuspFront i) ∧
         Nonempty (BoundaryZeroDomains C.toChain Bs) ∧
-        IsCompact C.toChain.M₁_BIFc ∧
-        C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-        frontier C.toChain.M₁_BIFc =
+        IsCompact C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+        frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
           (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
-        (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+        (∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
             Bs.source st))) ∧
         (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
           ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y)) ∧
         (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-            C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
+            C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∧
           Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-            C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ∧
+            C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ∧
           (∀ k : S.ZeroIdx, (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace k = Bs.fibre 2 y) ∧
           (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2,
               C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2) = {y}) ∧
-          (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2)).Finite ∧
-          frontier C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+          (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)).Finite ∧
+          frontier C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
           (∀ st : Fin 3, st ≠ 1 →
-            IsClosed (Subtype.val ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+            IsClosed (Subtype.val ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
               Bs.source st)) : Set (Bs.base st)))) := by
   obtain ⟨C⟩ := h
   obtain ⟨Bs, WF⟩ := hA4 C
   refine ⟨C, Bs, WF, ?_, ?_⟩
-  · exact C.bcg07_row_BGR h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF
+  · exact C.boundaryBuffer_zeroDomains_cuspFront h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF
   · exact C.row_extras hεr hrd hrd4 hrdc hprem hθ WF
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
@@ -96,10 +96,10 @@ theorem slim_base_of_row (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 �
     (hθ : θ < 1 / 100) {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
     Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-        C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∧
       Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-        C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) := by
-  obtain ⟨-, -, ⟨Z⟩, -⟩ := C.bcg07_row_BGR h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF
+        C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) := by
+  obtain ⟨-, -, ⟨Z⟩, -⟩ := C.boundaryBuffer_zeroDomains_cuspFront h3βc hβ2 hγ hγ34 hc hC hεr he hrd hrd4 hrdc hprem hθ WF
   exact ⟨Z.slimSource_inter_preimage, Z.relFrontier_slimBaseDomain_subset⟩
 
 end BoundaryGaf02ChainE

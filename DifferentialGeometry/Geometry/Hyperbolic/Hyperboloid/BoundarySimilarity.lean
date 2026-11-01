@@ -201,7 +201,7 @@ theorem stereographicComplex_boundarySimilarity (a : ℂ) (ha : a ≠ 0)
     rw [lorentzExtension_boundarySimilarity_apply] at hp
     change 0 < c * 1 + s * (ξ.val : E3) 0 at hp
     simpa only [mul_one] using hp.ne'
-  have hd := northPole_denominator_ne_zero ξ
+  have hd := one_sub_coord_zero_ne_zero_of_ne_sphereNorthPole ξ
   have hcs : c - s = r⁻¹ := by dsimp [c, s]; ring
   have hdiff : T - (s + c * (ξ.val : E3) 0) = r⁻¹ * (1 - (ξ.val : E3) 0) := by
     calc

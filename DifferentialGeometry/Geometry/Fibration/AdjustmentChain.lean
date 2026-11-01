@@ -40,7 +40,7 @@ local instance instMetricCSTA_GAF2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_stageTwo_vanishing
+theorem stageTwoCutoff_eq_zero_of_height_ge
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
@@ -58,7 +58,7 @@ theorem gaf02_stageTwo_vanishing
     hpert hZM).2.2.2.1 p hmem
   exact absurd ht (not_lt.mpr (hp j hj hη))
 
-theorem gaf02_stageThree_vanishing
+theorem stageThreeCutoff_eq_zero_of_abs_coord_ge
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)

@@ -39,7 +39,7 @@ local instance instMetricC'''_KA3
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs11_edge_cloud_unit
+theorem exists_finite_edge_cloud_cover_with_constant_bound
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e < 1 / 40)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -75,7 +75,7 @@ theorem cfs11_edge_cloud_unit
   have hds : δc ≤ min (1 / (8 * (5 / 3)))
       (min (1 / (4 * (128 * 1 * (5 / 3) + 3))) (1 / (8 * (5 / 3 + 1)))) := by
     refine le_min ?_ (le_min ?_ ?_) <;> norm_num <;> linarith
-  obtain ⟨T', hTS, hfin, -, hcover, -, -, hJ⟩ := cfs11_edge_cloud P hΛ hΔ hμ hτ (by linarith)
+  obtain ⟨T', hTS, hfin, -, hcover, -, -, hJ⟩ := exists_finite_edge_cloud_cover P hΛ hΔ hμ hτ (by linarith)
     hsmall select hselect le_rfl (by norm_num : (0 : ℝ) < 1 / 640) (by norm_num) plane hdim hδ
     hds hcloud
   refine ⟨T', hTS, hfin, fun x hx => ?_, fun x hx => ?_⟩

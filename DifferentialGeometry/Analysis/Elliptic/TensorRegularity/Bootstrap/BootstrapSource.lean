@@ -117,7 +117,7 @@ private lemma cutoff_mul_coeff_contDiff (α : M) {K : Set EuclN}
     (hc : ContDiffOn ℝ ∞ c (chartTargetEuclid (I := I) (M := M) α)) :
     ContDiff ℝ ∞ (fun y => ζ.toFun y * c y) := by
   classical
-  refine contDiff_of_contDiffOn_zero_off_closed
+  refine contDiff_of_contDiffOn_of_eq_zero_off_closed
     (U := chartTargetEuclid (I := I) (M := M) α) (K := tsupport ζ.toFun)
     (Sobolev.Chart.chartTargetEuclid_isOpen (I := I) (M := M) α) (isClosed_tsupport _)
     ζ.tsupport_subset (ζ.smooth.contDiffOn.mul hc) ?_

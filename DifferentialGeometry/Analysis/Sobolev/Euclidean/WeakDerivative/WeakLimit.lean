@@ -93,7 +93,7 @@ theorem hasWeakPartialDeriv_of_tendsto_L2_weak_gradient
   have h := tendsto_nhds_unique hleft hright
   simpa only [mul_comm] using h
 
-theorem exists_subseq_weak_gradient_of_tendsto_L2
+theorem exists_subseq_weak_gradient_of_tendsto_eLpNorm_two
     {f : ℕ → E → ℝ} {v : E → ℝ}
     (hf : ∀ n, DeGiorgi.MemW1pWitness 2 (f n) Ω)
     (hv : MemLp v 2 (volume.restrict Ω)) {C : ℝ}
@@ -135,7 +135,7 @@ theorem exists_memW1pWitness_of_tendsto_L2_norm_bounded
       ∀ z : Y, Tendsto (fun n => inner ℝ (DeGiorgi.gradLpOfWitness (hf (σ n))) z)
         atTop (𝓝 (inner ℝ (DeGiorgi.gradLpOfWitness hw) z)) := by
   obtain ⟨σ, G, hσ, hGC, hG, hw⟩ :=
-    exists_subseq_weak_gradient_of_tendsto_L2 hf hv hbound hlim
+    exists_subseq_weak_gradient_of_tendsto_eLpNorm_two hf hv hbound hlim
   let hwv : DeGiorgi.MemW1pWitness 2 v Ω :=
     { memLp := hv
       weakGrad := G
@@ -167,7 +167,7 @@ private theorem exists_subseq_weak_gradients_finset_of_tendsto_L2
   | @insert i s _ ih =>
     obtain ⟨σ, G, hσ, hG⟩ := ih
     obtain ⟨τ, A, hτ, hAC, hAlim, hAweak⟩ :=
-      exists_subseq_weak_gradient_of_tendsto_L2 (fun n => hf i (σ n)) (hv i)
+      exists_subseq_weak_gradient_of_tendsto_eLpNorm_two (fun n => hf i (σ n)) (hv i)
         (fun n => hbound i (σ n)) ((hlim i).comp hσ.tendsto_atTop)
     refine ⟨σ ∘ τ, Function.update G i A, hσ.comp hτ, ?_⟩
     intro j hj

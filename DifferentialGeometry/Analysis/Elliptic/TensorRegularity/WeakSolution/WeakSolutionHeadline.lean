@@ -410,7 +410,7 @@ theorem tensorComponent_chartBilinIdentity
     exact hbody
   have hcs_mul : ∀ h : EuclN → ℝ,
       HasCompactSupport (fun y => h y * φ y) := fun h =>
-    hasCompactSupport_coeff_mul_test (E := E) hφ_cs
+    hasCompactSupport_mul_of_hasCompactSupport (E := E) hφ_cs
   have hcs_principal : HasCompactSupport
       ((tensorPrincipalForm (I := I) (M := M) g α hK hK_target).principalIntegrand
         (tensorComponentEuclid (I := I) (M := M) g r s T α P₀) φ) := by
@@ -469,7 +469,7 @@ theorem tensorComponent_chartBilinIdentity
       (fun y => weightedGradCoeff (I := I) (M := M) g r s T α P₀ l y *
         euclidPartial (E := E) l φ y) (volume : Measure EuclN) := fun l =>
     integrable_of_contDiff_hasCompactSupport (E := E) (hP_grad l)
-      (hasCompactSupport_coeff_mul_test (E := E) (hcs_dφ l))
+      (hasCompactSupport_mul_of_hasCompactSupport (E := E) (hcs_dφ l))
   have hint_ibp : ∀ l : Fin (Module.finrank ℝ E), Integrable
       (fun y => euclidPartial (E := E) l
           (weightedGradCoeff (I := I) (M := M) g r s T α P₀ l) y * φ y)

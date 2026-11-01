@@ -8,7 +8,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphere
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ZeroModelBall
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
 import DifferentialGeometry.Geometry.Fibration.StageClouds

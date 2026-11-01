@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem tcp03_edge_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem edge_coord_c1_approximation_at_circle_centre {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -53,7 +53,7 @@ theorem tcp03_edge_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
   obtain ⟨A, hA, -, htc⟩ := hrow' P hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσc hμΔ hσL i hi
     j hj hmeet
   refine ⟨A, hA, fun x hx => ⟨(htc x hx).1.trans_lt (by linarith), ?_⟩⟩
-  refine opNorm_lt_of_pointwise_KA4 g (hρ i) _ (c := θ / 2) (by linarith) (by linarith) fun w => ?_
+  refine opNorm_lt_of_pointwise g (hρ i) _ (c := θ / 2) (by linarith) (by linarith) fun w => ?_
   have h := (htc x hx).2 w
   rw [sub_apply, smul_apply]
   convert h using 4

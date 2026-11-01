@@ -74,18 +74,18 @@ private theorem upperDini_of_increment_bound {f : ℝ → ℝ} {a b x Cup : ℝ}
     simpa only [add_sub_cancel_left] using hbound
   linarith
 
-theorem rho_int {rho : ℝ → ℝ} {a b s t : ℝ}
+theorem intervalIntegrable_of_continuousOn_Icc {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     IntervalIntegrable rho volume s t :=
   (hc.mono (uIcc_subset_Icc hs ht)).intervalIntegrable
 
-theorem primitive_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
+theorem intervalIntegral_hasDerivWithinAt {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     HasDerivWithinAt (fun v => ∫ w in s..v, rho w) (rho t) (Icc a b) t := by
   let : Fact (t ∈ Icc a b) := ⟨ht⟩
   have hm : StronglyMeasurableAtFilter rho (𝓝[Icc a b] t) volume :=
     ⟨Icc a b, self_mem_nhdsWithin, hc.aestronglyMeasurable measurableSet_Icc⟩
-  exact intervalIntegral.integral_hasDerivWithinAt_right (rho_int hc hs ht) hm (hc t ht)
+  exact intervalIntegral.integral_hasDerivWithinAt_right (intervalIntegrable_of_continuousOn_Icc hc hs ht) hm (hc t ht)
 
 theorem le_exp_integral_comparison_of_upperDini_on_good_windows
     {f rho : ℝ → ℝ} {a b A Cup M mu error : ℝ} (hab : a ≤ b)
@@ -126,15 +126,15 @@ theorem le_exp_integral_comparison_of_upperDini_on_good_windows
     intro t ht
     change ContinuousWithinAt (fun v => Real.exp (∫ w in a..v, rho w)) (Icc a b) t
     exact Real.continuous_exp.continuousAt.comp_continuousWithinAt
-      (primitive_deriv hrho ha ht).continuousWithinAt
+      (intervalIntegral_hasDerivWithinAt hrho ha ht).continuousWithinAt
   have hFp : ∀ t, 0 < F t := fun t => Real.exp_pos _
   have hFd : ∀ t ∈ Icc a b, HasDerivWithinAt F (rho t * F t) (Icc a b) t := by
     intro t ht
     change HasDerivWithinAt (fun v => Real.exp (∫ w in a..v, rho w))
       (rho t * Real.exp (∫ w in a..t, rho w)) (Icc a b) t
-    simpa only [mul_comm] using (primitive_deriv hrho ha ht).exp
+    simpa only [mul_comm] using (intervalIntegral_hasDerivWithinAt hrho ha ht).exp
   have hPd : ∀ t ∈ Icc a b, HasDerivWithinAt P (F t) (Icc a b) t :=
-    fun t ht => primitive_deriv hFc ha ht
+    fun t ht => intervalIntegral_hasDerivWithinAt hFc ha ht
   have hPc : ContinuousOn P (Icc a b) := fun t ht => (hPd t ht).continuousWithinAt
   have hJc : ContinuousOn J (Icc a b) :=
     (hFc.mul hf).add (continuousOn_const.mul hPc)

@@ -435,7 +435,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local3
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem ccTensorBilinSymm_ccTensor02Symm_app
+theorem ccTensorBilinSymm_ccTensor02Symm
     (g₀ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (x : M) (v w : TangentSpace I x) :
     ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T) x v w =
@@ -453,7 +453,7 @@ theorem gFibreOpBound_ccTensorBilinSymm_ccTensor02Symm
     metricCauchySchwarzBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) g₀ T)) δ := by
   intro x v w
-  rw [ccTensorBilinSymm_ccTensor02Symm_app (I := I) g₀ T x v w]
+  rw [ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T x v w]
   exact hδ x v w
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -480,7 +480,7 @@ theorem tensorSectionRealizeMetric_ccTensor02Symm_eq
   refine DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization.riemannianMetric_eq_of_inner
     _ _ (fun b u z => ?_)
   rw [tensorSectionRealizeMetric_inner, tensorSectionRealizeMetric_inner,
-    ccTensorBilinSymm_ccTensor02Symm_app (I := I) g₀ T b u z]
+    ccTensorBilinSymm_ccTensor02Symm (I := I) g₀ T b u z]
 
 end NormedSpaceModel
 
@@ -499,7 +499,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local4
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
+theorem norm_iteratedCovGrad_domDomCongrSection_eq
     (g₀ : SmoothRiemannianMetric I M) (σ : Equiv.Perm (Fin 2))
     (T : SmoothCcTensor g₀ 0 2) (k : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 0 2 k (domDomCongrSection (I := I) g₀ σ T)‖ =

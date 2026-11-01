@@ -443,7 +443,7 @@ theorem intrinsicLaunchJet_one_diag_zero
         (I := I) g γ 0 :=
     intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
       (show TangentSpace I p from a) 0
-  have hzero := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+  have hzero := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
     (I := I) g γ 0 hγsmooth hgeo
   change covFst (I := I) g f V 0 1 = 0
   change covDerivAlong (I := I) g (fun r : ℝ => f r 1)

@@ -79,7 +79,7 @@ private theorem seam_chart_image_ball_eq_interior
     interior_closedBall (0 : ℂ) one_ne_zero] at h
   exact h
 
-theorem seam_uniqueMDiff : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
+theorem uniqueMDiffOn_closedHalfDisk_zero_quarter : UniqueMDiffOn 𝓘(ℝ, ℂ) (closedHalfDisk 0 (1 / 4)) := by
   apply UniqueDiffOn.uniqueMDiffOn
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (0 : ℂ) (1 / 4)))
@@ -327,7 +327,7 @@ theorem exists_regular_replacement_seam_chart
     have hdψ := ψ.mdifferentiableAt (by simp) (hψsource (hHtwo hz))
     have hiComp : Function.Injective (mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E)
         (Q ∘ ψ) (closedHalfDisk 0 (1 / 4)) z) := by
-      rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdQ.comp z hdψ),
+      rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdQ.comp z hdψ),
         mfderiv_comp z hdQ hdψ]
       exact (hiQ _ (hψmaps hz)).comp
         ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hψsource (hHtwo hz))).mfderivToContinuousLinearEquiv
@@ -346,7 +346,7 @@ theorem exists_regular_replacement_seam_chart
     have hdU := (hU.contMDiffAt (Metric.isOpen_ball.mem_nhds (hNin hχrN))).mdifferentiableAt
       (by simp)
     have hdχr := χr.mdifferentiableAt (by simp) (hχrsource (hHtwo hz))
-    rw [mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) (hdU.comp z hdχr),
+    rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) (hdU.comp z hdχr),
       mfderiv_comp z hdU hdχr]
     exact (hNrank _ hχrN).comp
       ((χr.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hχrsource (hHtwo hz))).mfderivToContinuousLinearEquiv

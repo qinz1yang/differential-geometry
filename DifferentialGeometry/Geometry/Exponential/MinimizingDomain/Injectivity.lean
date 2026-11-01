@@ -450,8 +450,8 @@ theorem injOn_expMap_extendibleMinimizingDomain
     simp only [Function.comp_apply, neg_add_cancel] at hneg
     have hsnd := congrArg (fun q : TangentBundle I M => (q.snd : E)) hneg
     simpa only [DifferentialGeometry.velocityLift_snd] using! hsnd
-  have hinitw := RadialSurjectivity.geo_init_deriv (I := I) g hJwopen h0Jw hγwinit
-  have hinitv := RadialSurjectivity.geo_init_deriv (I := I) g hJvopen h0Jv hγvinit
+  have hinitw := RadialSurjectivity.mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJwopen h0Jw hγwinit
+  have hinitv := RadialSurjectivity.mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJvopen h0Jv hγvinit
   have hzu : (z : E) = (u : E) := by
     rw [hinitw, hinitv] at hvel0
     exact hvel0

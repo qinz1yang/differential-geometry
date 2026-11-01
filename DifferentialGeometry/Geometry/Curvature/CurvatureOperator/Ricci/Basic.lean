@@ -1025,7 +1025,7 @@ theorem riemannOp_section_continuous (g : SmoothRiemannianMetric I M) :
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M]
     [CompleteSpace E] in
-lemma trace_eq_chart_sum
+lemma trace_eq_sum_chartBasis_repr
     (x : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I : M → Type _) x).baseSet)
     (F : TangentSpace I b →L[ℝ] TangentSpace I b) :
@@ -1176,7 +1176,7 @@ theorem ricciTensor_pairing_contMDiff
       change F Z = riemannOp (LeviCivita (I := I) g) b Z (Y b) (W b)
       rfl
     rw [h1, ← hF_eq]
-    rw [trace_eq_chart_sum (I := I) (x := x) (b := b) hb F]
+    rw [trace_eq_sum_chartBasis_repr (I := I) (x := x) (b := b) hb F]
     refine Finset.sum_congr rfl ?_
     intro i _
     have hframe_eq : e.localFrame (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i b =

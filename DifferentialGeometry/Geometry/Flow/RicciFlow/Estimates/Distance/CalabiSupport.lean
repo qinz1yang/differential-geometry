@@ -74,7 +74,7 @@ theorem abs_deriv_arcLength_le_of_abs_ricciTensor_le
       MeasureTheory.volume a b := by
     apply MeasureTheory.IntegrableOn.intervalIntegrable
     rw [uIcc_of_le hab]
-    exact Geodesic.speedSqrt_integrableOn_Icc_of_C1 (S.base.metric t) hab hgamma.contMDiffOn
+    exact Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (S.base.metric t) hab hgamma.contMDiffOn
   have hpoint : ∀ u ∈ Set.Icc a b, ‖Q u‖ ≤ A * Real.sqrt (G u) := by
     intro u hu
     have hGpos : 0 < G u :=
@@ -157,7 +157,7 @@ private structure ScaledDistanceSupport
         (fun _ y => (0 : TangentSpace I y)) rho t x
 
 omit [IsManifold I 1 M] [IsManifold I 2 M] [SigmaCompactSpace M] in
-theorem exists_calabi_coeff
+theorem exists_calabi_coefficient_of_ricci_quadratic_bound
     (g : SmoothRiemannianMetric I M)
     {Λ : Real}
     (hΛ : 0 ≤ Λ)
@@ -851,7 +851,7 @@ private theorem exists_scaled_distance_support_of_ricci_bound
       Manifold.riemannianEDist I O x ≠ (⊤ : ENNReal) := by
     simpa only [riemannianEDistOf] using hfinite
   obtain ⟨q, hq, hRicLower, hnq⟩ :=
-    exists_calabi_coeff
+    exists_calabi_coefficient_of_ricci_quadratic_bound
       (I := I) (S.base.metric t) hΛ (hricQuad t ht)
   have hr : r = (Manifold.riemannianEDist I O x).toReal := by
     simp only [r, riemannianEDistOf]

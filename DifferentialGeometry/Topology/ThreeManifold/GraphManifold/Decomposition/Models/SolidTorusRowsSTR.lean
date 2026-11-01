@@ -57,7 +57,7 @@ theorem cover : CutCoverFacts74 (stageGeometry ballZeroDomainsL)
         ⋃ b, range (RadialBand.radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl hx)
     · refine Or.inr ?_
-      have hx' : ¬ x ∈ ({p | 4 / 5 ≤ uW_STR p} ∪
+      have hx' : ¬ x ∈ ({p | 4 / 5 ≤ sphereSecondRe p} ∪
           {p | -(1 / 4 : ℝ) ≤ RadialBand.height p}) := by
         rw [← unionZC]
         exact hx

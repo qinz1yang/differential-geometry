@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferLowCurv_S77
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.InitialScalarFromSlabBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -18,7 +18,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem slab_scalar_near_end_S77 (s : RegularSlice F.observation)
+theorem exists_slab_scalar_le_add_near_end (s : RegularSlice F.observation)
     (y : ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount)).Carrier)
     {M : ℝ} (hM : metricScalarAt ((sliceSlab F s).flow.base.metric s.time) y ≤ M) {ε : ℝ}
     (hε : 0 < ε) :
@@ -39,7 +39,7 @@ theorem slab_scalar_near_end_S77 (s : RegularSlice F.observation)
   obtain ⟨t₁, h1, h2⟩ := (hnear'.and (Ioo_mem_nhdsLT hlt)).exists
   exact ⟨t₁, h2.1.le, h2.2, h1.le⟩
 
-theorem buffer_lowcurv_micro_S77 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
+theorem initial_scalar_le_of_recent_neck_scalar_bound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0)
     (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (Λ : ℝ) (hΛ : 0 < Λ) :
     ∃ T : ℝ, 0 < T ∧ ∀ s : RegularSlice F.observation, T ≤ s.time → ∀ ρ : ℝ, 0 < ρ →
       (∃ n, ∃ i : Fin (F.tower.history n).eventCount, ∃ h,
@@ -66,6 +66,6 @@ theorem buffer_lowcurv_micro_S77 (Hp : DifferentialGeometry.RicciFlow.LongTime.A
           inv_anti₀ (by positivity) (pow_le_pow_left₀ hρ.le hρn 2)
       _ = 1 / ρ ^ 2 := one_div _ |>.symm
       _ ≤ C₀ / ρ ^ 2 := by gcongr
-  exact buffer_lowcurv_S77 Hp s Ctime hP2 (by positivity) hq hlt ht₁ first hle y A hy htime
+  exact initial_scalar_le_of_slab_scalar_bound Hp s Ctime hP2 (by positivity) hq hlt ht₁ first hle y A hy htime
 
 end DifferentialGeometry.RicciFlow.LongTime

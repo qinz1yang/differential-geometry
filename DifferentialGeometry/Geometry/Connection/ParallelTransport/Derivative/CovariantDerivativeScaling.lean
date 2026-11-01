@@ -21,14 +21,14 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem chartGram_scale
+theorem chartGramMatrix_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
       c • DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) g x₀ x := by
   ext i j
   simp [DifferentialGeometry.Tensor.Coordinates.chartGramMatrix_apply, scaleMetric_inner]
 
-theorem chartInvGram_scale
+theorem chartInvGramMatrix_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M) (x₀ x : M) :
     chartInvGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x =
       c⁻¹ • chartInvGramMatrix (I := I) g x₀ x := by
@@ -36,7 +36,7 @@ theorem chartInvGram_scale
   have hc₀ : c ≠ 0 := ne_of_gt hc
   change (DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (scaleMetric (I := I) c hc g) x₀ x)⁻¹ =
     c⁻¹ • A⁻¹
-  rw [chartGram_scale (I := I) c hc g x₀ x]
+  rw [chartGramMatrix_scaleMetric (I := I) c hc g x₀ x]
   by_cases hA : IsUnit A.det
   · let : Invertible c := invertibleOfNonzero hc₀
     simpa only [invOf_eq_inv] using Matrix.inv_smul A c hA
@@ -45,7 +45,7 @@ theorem chartInvGram_scale
     rw [Matrix.nonsing_inv_apply_not_isUnit _ hscaled,
       Matrix.nonsing_inv_apply_not_isUnit _ hA, smul_zero]
 
-theorem partialDeriv_const_mul_ne
+theorem partialDeriv_const_mul
     (c : Real) (hc : c ≠ 0) (u : E → Real)
     (i : Fin (Module.finrank Real E)) (y : E) :
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (fun z => c * u z) y =
@@ -66,7 +66,7 @@ theorem partialDeriv_const_mul_ne
       fderiv_zero_of_not_differentiableAt hcu]
     simp
 
-theorem chartGramOnE_scale
+theorem chartGramOnE_scaleMetric
     (c : Real) (hc : 0 < c) (g : SmoothRiemannianMetric I M)
     (x₀ : M) (i j : Fin (Module.finrank Real E)) :
     chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ i j =
@@ -85,13 +85,13 @@ private theorem chartChristoffel_scale
   apply congrArg ((1 / 2 : Real) * ·)
   apply Finset.sum_congr rfl
   intro l _hl
-  rw [chartInvGram_scale (I := I) c hc g]
-  rw [chartGramOnE_scale (I := I) c hc g x₀ l j,
-    chartGramOnE_scale (I := I) c hc g x₀ l i,
-    chartGramOnE_scale (I := I) c hc g x₀ i j]
-  rw [partialDeriv_const_mul_ne c hc₀,
-    partialDeriv_const_mul_ne c hc₀,
-    partialDeriv_const_mul_ne c hc₀]
+  rw [chartInvGramMatrix_scaleMetric (I := I) c hc g]
+  rw [chartGramOnE_scaleMetric (I := I) c hc g x₀ l j,
+    chartGramOnE_scaleMetric (I := I) c hc g x₀ l i,
+    chartGramOnE_scaleMetric (I := I) c hc g x₀ i j]
+  rw [partialDeriv_const_mul c hc₀,
+    partialDeriv_const_mul c hc₀,
+    partialDeriv_const_mul c hc₀]
   simp only [Matrix.smul_apply, smul_eq_mul]
   field_simp [hc₀]
 

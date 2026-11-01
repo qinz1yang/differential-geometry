@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 
 set_option autoImplicit false
 
@@ -46,7 +46,7 @@ theorem interior_actualZeroDomain (Zd : BoundaryZeroDefining C) (k : S.ZeroIdx) 
 theorem M₁_inter_open (Zd : BoundaryZeroDefining C) (k : S.ZeroIdx)
     {U : Set W.Carrier} (hU : IsOpen U) (hZ : ∀ j, j ≠ k → Disjoint U (C.actualZeroDomain j))
     (hcusp : Disjoint U C.cuspCores) :
-    C.M₁_BIFc ∩ U = {p | 0 ≤ Zd.defFn k p} ∩ U := by
+    C.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Zd.defFn k p} ∩ U := by
   have hA : ((⋃ j, C.actualZeroDomain j) ∪ C.cuspCores) ∩ U =
       C.actualZeroDomain k ∩ U := by
     ext p

@@ -63,7 +63,7 @@ private theorem flatJoin_closed
   · exact flatJoin_node x t f ht hzero hnode hi
   · exact flatJoin_eq x t f ht hi hlt hs.2
 
-theorem exists_fin_segment
+theorem exists_mem_Icc_of_monotone
     {m : Nat} (hm : 0 < m) (t : Fin (m + 1) → Real)
     (ht : Monotone t) {a b s : Real} (ht0 : t 0 = a)
     (htlast : t (Fin.last m) = b) (hs : s ∈ Icc a b) :
@@ -419,7 +419,7 @@ theorem exists_c1_of_flat_const_nhds_endpoints
         exact Filter.eventually_all.mpr fun i ↦ hinv_uniform i U hU
       filter_upwards [hall] with n hn
       intro s
-      obtain ⟨i, hs⟩ := exists_fin_segment hm t htmono ht0 htlast s.2
+      obtain ⟨i, hs⟩ := exists_mem_Icc_of_monotone hm t htmono ht0 htlast s.2
       let r : Icc (0 : Real) (partitionIntervalLength t i) :=
         ⟨s.1 - t i.castSucc, by
           constructor

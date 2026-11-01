@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrierMetric
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrierMetric
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.UniformZeroWitnessesCarrier
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroFamilyIdx
 

@@ -42,10 +42,10 @@ theorem ClosedStaticRegister.chain_scale_small {K : ℕ} {T : ClosedStaticThresh
   have hΔ := R.later.Δ_pos
   have hΛΔ : 0 ≤ R.later.scale.Λ * R.later.excl.Δ := mul_nonneg hΛ.le hΔ.le
   have h1 := mul_le_mul_of_nonneg_right hdom hΛΔ
-  have h2 : closedScaleConstantV4 (earlyDataShared K) T R.stage *
+  have h2 : closedStaticScaleConstant (earlyDataShared K) T R.stage *
       (R.later.scale.Λ * R.later.excl.Δ) < 1 / 1000000 := by
-    have e : closedScaleConstantV4 (earlyDataShared K) T R.stage *
-        (R.later.scale.Λ * R.later.excl.Δ) = closedScaleConstantV4 (earlyDataShared K) T R.stage *
+    have e : closedStaticScaleConstant (earlyDataShared K) T R.stage *
+        (R.later.scale.Λ * R.later.excl.Δ) = closedStaticScaleConstant (earlyDataShared K) T R.stage *
           R.later.excl.Δ * R.later.scale.Λ := by
       rw [← mul_assoc, mul_right_comm]
     rw [e]

@@ -28,83 +28,83 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 def zsp04ExitAt
     (X : SlimExit74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
-    ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero) :=
+    SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero) :=
   ⟨slimCutPieces_of_exit74 X⟩
 
 def exitsAt
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
     ClosedExitsOver (S.goodCut B hT hεr) where
   zero := zero
   stages := S.closedStagesAt B hT hεr A zero
   slim := slim
   edge := edge
-  final := final
+  remainder := final
   faces := faces
   rims := rims
 
 theorem exitsAt_stages
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
     (S.exitsAt B hT hεr A zero slim edge final faces rims).stages =
       S.closedStagesAt B hT hεr A zero :=
   rfl
 
-theorem remainingActualRowExitsU74_at_OCL
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+theorem remaining_row_exits_of_stage_exits
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
     RemainingRowExits S B (S.goodCut B hT hεr) :=
   ⟨fun _ => ⟨S.exitsAt B hT hεr A zero slim edge final faces rims⟩⟩
 
-theorem closed_rows_at_OCL
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+theorem closed_rows_of_stage_exits
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw :=
-  closed_rows_of_geometric_exports_atU74 S B
+  exists_rows_link_of_geometricExports S B
     (S.exitsAt B hT hεr A zero slim edge final faces rims).toExports
 
 theorem closed_rows_of_chain_outputs
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw :=
-  Exists.elim (S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims)
+    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw :=
+  Exists.elim (S.closed_rows_of_stage_exits B hT hεr A zero slim edge final faces rims)
     (fun Rw L => ⟨Rw, S.goodCut B hT hεr, L⟩)
 
-theorem closed_strongCertificate_at_OCL
-    (slim : ZSP04SmoothExitU74 (S.closedStagesAt B hT hεr A zero))
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
-    (final : FDC03ActualRemainderU74 (S.closedStagesAt B hT hεr A zero))
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero) slim edge final)
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero) slim edge final
+theorem certificate_of_stage_exits
+    (slim : SlimCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (final : CircleCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero) slim edge final
       faces) :
     Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  Exists.elim (S.closed_rows_at_OCL B hT hεr A zero slim edge final faces rims)
+  Exists.elim (S.closed_rows_of_stage_exits B hT hεr A zero slim edge final faces rims)
     (fun Rw _ => exists_strongCertificate_of_rows Rw)
 
 end At

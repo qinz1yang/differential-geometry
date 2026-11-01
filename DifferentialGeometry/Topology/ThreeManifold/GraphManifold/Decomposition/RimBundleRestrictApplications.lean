@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
 
 set_option autoImplicit false
@@ -44,11 +44,11 @@ theorem PreparedGraphManifoldRows.restrict_base_trivialization (Pr : PreparedGra
 theorem sphere_restrict_base_region
     (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
       sphereSlimPieces sphereEdgeBundle sphereCircleBundle) :
-    Subtype.val '' (((spherePreparedW J).toV2.rows.circle.restrictProj
-        (spherePreparedW J).toV2.globalFaces.base) ⁻¹'
-        (Subtype.val ⁻¹' (spherePreparedW J).toV2.rows.circle.cbase :
-          Set (spherePreparedW J).toV2.globalFaces.base)) =
-      (spherePreparedW J).toV2.rows.circle.region :=
-  ((spherePreparedW J).toV2.restrict_base_link).1
+    Subtype.val '' (((spherePreparedW J).toGraphManifoldRows.rows.circle.restrictProj
+        (spherePreparedW J).toGraphManifoldRows.globalFaces.base) ⁻¹'
+        (Subtype.val ⁻¹' (spherePreparedW J).toGraphManifoldRows.rows.circle.cbase :
+          Set (spherePreparedW J).toGraphManifoldRows.globalFaces.base)) =
+      (spherePreparedW J).toGraphManifoldRows.rows.circle.region :=
+  ((spherePreparedW J).toGraphManifoldRows.restrict_base_link).1
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

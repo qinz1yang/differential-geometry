@@ -62,7 +62,7 @@ private theorem cov_step_pullback_sections (h : SmoothRiemannianMetric J N)
         metricCov_pullbackCross h Φ (V i) x (X x)
     · simp only [Function.update_of_ne hji, pushFwdSectionCross_apply_at_image]
 
-theorem cov_step_pullback_aux (h : SmoothRiemannianMetric J N)
+theorem cov_step_pullback_metric (h : SmoothRiemannianMetric J N)
     (Φ : M ≃ₘ⟮I, J⟯ N) {r : ℕ}
     (A : Tensor0SField (I := I) (M := M) ∞ r)
     (B : Tensor0SField (I := J) (M := N) ∞ r)
@@ -91,7 +91,7 @@ theorem cov_step_pullback_aux (h : SmoothRiemannianMetric J N)
         congrArg (mfderiv I J (Φ : M → N) x) (hV j)
   simpa only [hv, hpush] using cov_step_pullback_sections h Φ A B hAB X V x
 
-theorem iter_cov_pullback_aux (h : SmoothRiemannianMetric J N)
+theorem iter_cov_pullback_metric (h : SmoothRiemannianMetric J N)
     (Φ : M ≃ₘ⟮I, J⟯ N) {r : ℕ}
     (A : Tensor0SField (I := I) (M := M) ∞ r)
     (B : Tensor0SField (I := J) (M := N) ∞ r)
@@ -103,7 +103,7 @@ theorem iter_cov_pullback_aux (h : SmoothRiemannianMetric J N)
   induction k with
   | zero => exact hAB
   | succ k ih =>
-    exact cov_step_pullback_aux h Φ (iterCov (Diffeomorph.pullbackMetricCross h Φ) r A k)
+    exact cov_step_pullback_metric h Φ (iterCov (Diffeomorph.pullbackMetricCross h Φ) r A k)
       (iterCov h r B k) ih
 
 theorem iter_cov_of_metric_isometry (g : SmoothRiemannianMetric I M)
@@ -123,7 +123,7 @@ theorem iter_cov_of_metric_isometry (g : SmoothRiemannianMetric I M)
     intro y v w
     exact hmetric y v w
   rw [hg]
-  exact iter_cov_pullback_aux h Φ A B hAB k x v
+  exact iter_cov_pullback_metric h Φ A B hAB k x v
 
 omit [CompleteSpace E] [T2Space M] in
 private theorem restrict_open_apply {r : ℕ} (U : TopologicalSpace.Opens M)

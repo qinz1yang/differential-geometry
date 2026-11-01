@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyTruncP6KT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyTruncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelTruncation
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
@@ -257,7 +257,7 @@ def BodyCT (ε C : ℝ) : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem finalBodyT_of_CT_P6FC {ε C : ℝ} (h : BodyCT.{u} ε C) :
+theorem bodyT_of_bodyCT {ε C : ℝ} (h : BodyCT.{u} ε C) :
     BodyT.{u} ε C := by
   unfold BodyCT at h
   unfold BodyT
@@ -279,9 +279,9 @@ def KernelExpCT : Prop :=
     ε ≤ crossingWindowNeckAccuracy.{u} → ε ≤ crossingNeckAccuracy.{u} → ε ≤ coneAccuracy →
     BodyCT.{u} ε (LongTime.p6CoarseC.{u} ε)
 
-theorem finalKernelExpT_of_CT_P6FC (h : KernelExpCT.{u}) : KernelExpT.{u} :=
+theorem kernelExpT_of_kernelExpCT (h : KernelExpCT.{u}) : KernelExpT.{u} :=
   fun ε hε h11 hW hX hN hc =>
-    @finalBodyT_of_CT_P6FC.{u} ε (LongTime.p6CoarseC.{u} ε) (h ε hε h11 hW hX hN hc)
+    @bodyT_of_bodyCT.{u} ε (LongTime.p6CoarseC.{u} ε) (h ε hε h11 hW hX hN hc)
 
 def KernelDecCT : Prop :=
     ∀ {η₁ : ℝ}
@@ -530,7 +530,7 @@ def KernelDecCT : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl η₁ C1₁ C2₁ Ctime₁ (σ n) (y n)) →
       False
 
-theorem finalKernelDecT_of_CT_P6FC (h : KernelDecCT.{u}) :
+theorem kernelDecT_of_kernelDecCT (h : KernelDecCT.{u}) :
     KernelDecT.{u} := by
   unfold KernelDecCT at h
   unfold KernelDecT

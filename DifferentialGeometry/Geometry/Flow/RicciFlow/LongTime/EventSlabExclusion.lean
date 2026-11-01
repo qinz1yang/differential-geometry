@@ -1,10 +1,10 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.PrefixHdist
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CloseLateKappaOnlyP6CK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HIPropagationP6HP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HctrlNoJ10P6JA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRoutePrefixFullP6JA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedShiftP6JA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedLateSelection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicCurvatureControlledBall
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabPrefixDistanceContradiction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedShift
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -179,7 +179,7 @@ theorem false_of_selection_eventSlab_lateHI_closed_rings_no :
     haP hpinL hT₀ Tn aSeed haT hsT has pT seedTrace L hL Cg hgood hwin hdistC hanchor0 hbcadC
     hclock hsmall hhalf ha₀ hDmX hT₀X hRa hsepX hfinX hsel
   have hC2' : 0 ≤ C2' := by linarith
-  obtain ⟨hwitC, hderivKC⟩ := hwitC_hderivC_of_hdistC_Cg_P6CD Kh Tn aSeed σ haT hsT has pT seedTrace
+  obtain ⟨hwitC, hderivKC⟩ := canonicalWitness_and_scalarDerivativeBound_of_tracedRegion Kh Tn aSeed σ haT hsT has pT seedTrace
     y R L hRpos hL hgood hwin (fun φ hφ D T Kc hD hT hKc htr => by
       filter_upwards [hdistC φ hφ D T Kc hD hT hKc htr,
         (hL.eventually_ge_atTop 0).filter_mono hφ.tendsto_atTop] with n hn hL0

@@ -349,21 +349,21 @@ omit [NeZero (Module.finrank ℝ E)] in
 private theorem ricciQuadraticConnectionJetCap_nonneg (g : SmoothRiemannianMetric I M) :
     0 ≤ ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
   unfold ricciQuadraticConnectionJetCap
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   linarith
 
@@ -376,21 +376,21 @@ private theorem covariantJetNormSq_permCoeff_four_le_ricciQuadraticConnectionJet
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g pm) ≤
       ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   unfold ricciQuadraticConnectionJetCap
   rcases hpm with rfl | rfl | rfl | rfl | rfl | rfl <;> linarith
@@ -403,21 +403,21 @@ private theorem covariantJetNormSq_permCoeff_three_le_ricciQuadraticConnectionJe
     covariantJetNormSq (I := I) (M := M) g 2
         (permCoeff (I := I) (M := M) g ρ) ≤
       ricciQuadraticConnectionJetCap (I := I) (M := M) g := by
-  have h1 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h1 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo)
-  have h2 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h2 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapBlocks)
-  have h3 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h3 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroThreeTwo)
-  have h4 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h4 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneThreeTwo)
-  have h5 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h5 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_cycleZeroOneTwo)
-  have h6 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h6 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroTwo)
-  have h7 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h7 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_swapZeroOne)
-  have h8 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have h8 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g ricciQuadraticConnectionPermutation_rotateInputs)
   unfold ricciQuadraticConnectionJetCap
   rcases hρ with rfl | rfl <;> linarith
@@ -450,7 +450,7 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_bound
   have hz := h₃ (connectionDifferenceContravariantInsertionField (I := I) g gm) Z
   exact (mul_le_mul_of_nonneg_left hz
     (mul_nonneg hC₄
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (permCoeff (I := I) (M := M) g pm)))).trans_eq (by ring)
 
 private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_difference_bound
@@ -518,11 +518,11 @@ private theorem exists_ricciQuadraticConnectionBlock_covariantJetNormSq_differen
               covariantJetNormSq (I := I) (M := M) g 2 ZT +
             covariantJetNormSq (I := I) (M := M) g 2 OU *
               covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU)) := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 X Y).trans ?_
     linarith
   rw [hsub]
   refine (h₄ _ _).trans ?_
-  have hp0 := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+  have hp0 := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
     (permCoeff (I := I) (M := M) g pm)
   exact (mul_le_mul_of_nonneg_left hxy (mul_nonneg hC₄ hp0)).trans_eq
     (by simp only [OT, OU]; ring)
@@ -543,22 +543,22 @@ private theorem covariantJetNormSq_ricciQuadraticConnectionKernel_sum_le
         (Y0 + Y1 + Y2 + Y3 + Y4 + Y5) ≤ 94 * Q := by
   have h01 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1) ≤ 4 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 Y0 Y1).trans (by linarith)
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 Y0 Y1).trans (by linarith)
   have h012 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1 + Y2) ≤ 10 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1) Y2).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1) Y2).trans
       (by linarith)
   have h0123 :
       covariantJetNormSq (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) ≤ 22 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2) Y3).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2) Y3).trans
       (by linarith)
   have h01234 :
       covariantJetNormSq (I := I) (M := M) g 2
           (Y0 + Y1 + Y2 + Y3 + Y4) ≤ 46 * Q :=
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) Y4).trans
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 (Y0 + Y1 + Y2 + Y3) Y4).trans
       (by linarith)
   exact
-    (covariantJetNormSq_add_le (I := I) (M := M) g 2
+    (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2
       (Y0 + Y1 + Y2 + Y3 + Y4) Y5).trans (by linarith)
 
 private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
@@ -663,7 +663,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
               (connectionDifferenceContrInsertionInnerField (I := I) g gm) ≤
           Ci * P * (Bi R ^ 2 * S) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hI
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KZ]
@@ -692,7 +692,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
             covariantJetNormSq (I := I) (M := M) g 2 Z ≤
           (Bo R ^ 2 * S) * (KZ R * S) :=
       mul_le_mul hO hZ
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z)
         (mul_nonneg (sq_nonneg _) hS)
     have hmid :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -703,8 +703,8 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_bound
           P * ((Bo R ^ 2 * S) * (KZ R * S)) :=
       mul_le_mul hp hprod
         (mul_nonneg
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z))
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g Z))
         hP
     simpa only [Q] using mul_le_mul_of_nonneg_left hmid hCb
   have hx0 := hblkQ ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo (Or.inl rfl) _
@@ -946,7 +946,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
               (connectionDifferenceContrInsertionInnerField (I := I) g gT) ≤
           Ci * P * (Bi R ^ 2 * S) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hIT
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KZ]
@@ -984,7 +984,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
                 connectionDifferenceContrInsertionInnerField (I := I) g gU) ≤
           Ci * P * (Bid R ^ 2 * D) :=
       mul_le_mul (mul_le_mul_of_nonneg_left hpρ hCi) hITU
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg hCi hP)
     refine hmul.trans ?_
     simp only [KD]
@@ -1024,7 +1024,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
             covariantJetNormSq (I := I) (M := M) g 2 ZT ≤
           (Bod R ^ 2 * D) * (KZ R * S) :=
       mul_le_mul hOTU hZT
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT)
         (mul_nonneg (sq_nonneg _) hD)
     have hprod2 :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -1032,7 +1032,7 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
             covariantJetNormSq (I := I) (M := M) g 2 (ZT - ZU) ≤
           (Bo R ^ 2 * S) * (KD R * D) :=
       mul_le_mul hOU hZD
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))
         (mul_nonneg (sq_nonneg _) hS)
     have hsum :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -1060,11 +1060,11 @@ private theorem exists_ricciQuadraticConnectionKernel_covariantJetNormSq_tame_di
       mul_le_mul hp hsum
         (add_nonneg
           (mul_nonneg
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT))
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ZT))
           (mul_nonneg
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
-            (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))))
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+            (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ZT - ZU))))
         hP
     simpa only [Q] using mul_le_mul_of_nonneg_left hmid hCb
   have hx0 := hblkQ ricciQuadraticConnectionPermutation_cycleZeroThreeOneTwo (Or.inl rfl) _ _
@@ -1289,7 +1289,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     exact hinterp U R A4 hR hA4 hU2 hU4
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hTb :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T‖ ≤ ρb :=
     hTn.trans (min_le_left _ _)
@@ -1354,7 +1354,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     refine (happ (FT - FU) KT).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFTU hCa) hKT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
       (mul_nonneg hCa (sq_nonneg _))
   have hterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -1364,7 +1364,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
     refine (happ FU (KT - KU)).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFU hCa) hKTU
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
       (mul_nonneg hCa (sq_nonneg Fb))
   rw [heq]
   have hsum :
@@ -1372,7 +1372,7 @@ private theorem exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
             ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU)) ≤
         x ^ 2 + y ^ 2 := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have hx :
         2 * (Ca * (Fd * N) ^ 2 *
           (Bk R * (1 + Ap) ^ 2) ^ 2) = x ^ 2 := by
@@ -1663,7 +1663,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   obtain ⟨Cg, hCg, happG⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Kr, hKr, hdecomposition⟩ :=
-    decomposition_sobolev_two_bound (I := I) (M := M) hDim g
+    exists_decompositionKernelContractionMonomialField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happA⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   obtain ⟨Cj, hCj, hinterp⟩ :=
@@ -1726,7 +1726,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     exact hinterp U R A4 hR hA4 hU2 hU4
   have hTU2 :
       covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hdagU0 :
       covariantJetNormSq (I := I) (M := M) g 2
           (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
@@ -1761,15 +1761,15 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   have hgradT :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
   have hgradU :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
   have hgradDiff :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
   let GT : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
       (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
@@ -1818,7 +1818,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagDiff hCg) hgradT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (covGrad (I := I) (M := M) g 0 2 T))
       (mul_nonneg hCg (sq_nonneg _))
   have hGterm2 :
@@ -1830,7 +1830,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagU hCg) hgradDiff
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (covGrad (I := I) (M := M) g 0 2 (T - U)))
       (mul_nonneg hCg (sq_nonneg _))
   have hxSq :
@@ -1844,7 +1844,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
   have hGdiff :
       covariantJetNormSq (I := I) (M := M) g 2 (GT - GU) ≤ (x + y) ^ 2 := by
     rw [← hGcomb]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
@@ -1874,7 +1874,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       _ ≤ Cg * (Sd * (1 + Ap)) ^ 2 * Ap ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hdagU hCg) hgradU
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
             (covGrad (I := I) (M := M) g 0 2 U))
           (mul_nonneg hCg (sq_nonneg _))
       _ = z ^ 2 := by
@@ -1931,7 +1931,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
               (decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, decomposition_sub_lipschitz_bound]
+      rw [hfT, hfU, decompositionKernelContractionMonomialField_sub]
       rw [operatorFieldComposition_sub_left, Analysis.Spectral.ccOperatorFieldComp_sub_right]
       exact (sub_add_sub_cancel _ _ _).symm
     have hrDiff :
@@ -1957,7 +1957,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrDiff hCa) hET
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg _)))
     have hterm2 :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -1968,7 +1968,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrU hCa) hEdiff
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg z)))
     have huSq :
         2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2) = u ^ 2 := by
@@ -1979,7 +1979,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
       simp only [v, mul_pow, hSmSq]
       ring
     rw [hsplit]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
@@ -2027,7 +2027,7 @@ private theorem exists_ricciConnectionDerivativeTerm_fourthOrder_tame_difference
             RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
-    refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
     have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
     have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
@@ -2101,7 +2101,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_tame_d
           B1 R * A4 * (D3 + N)) ^ 2 :=
 by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    inputSymm_h2 (I := I) (M := M) hDim g
+    exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA0, BA1, hρA, hBA0, hBA1, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_fourthOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD0, BD1, hBD0, hBD1, hda⟩ :=
@@ -2192,27 +2192,27 @@ by
       ring
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP4 : covariantJetNormSq (I := I) (M := M) g 4 P ≤ A4 ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
   have hQ4 : covariantJetNormSq (I := I) (M := M) g 4 Q ≤ A4 ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       rw [hcP, hcQ, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPn :
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρA := by
     rw [hcP, ccTensorToHs_smul, norm_smul]
@@ -2386,7 +2386,7 @@ by
       hsymm _
     _ ≤ Ks * (2 * (SA ^ 2 + SD ^ 2)) := by
       apply mul_le_mul_of_nonneg_left _ hKs
-      refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+      refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
       exact mul_le_mul_of_nonneg_left (add_le_add hAA hDA) (by norm_num)
     _ ≤ Ks * (2 * (SA + SD) ^ 2) := by
       exact mul_le_mul_of_nonneg_left
@@ -2527,7 +2527,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
     refine (happ (FT - FU) KT).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFTU hCa) (by simpa only [Q] using hKT)
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g KT)
       (mul_nonneg hCa (sq_nonneg _))
   have hterm2 :
       covariantJetNormSq (I := I) (M := M) g 2
@@ -2537,7 +2537,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
     refine (happ FU (KT - KU)).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hFU hCa) (by simpa only [Q] using hKTU)
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (KT - KU))
       (mul_nonneg hCa (sq_nonneg Fb))
   rw [heq]
   have hsum :
@@ -2545,7 +2545,7 @@ private theorem exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_b
           (ccOperatorFieldComp (I := I) (M := M) g 2 4 2 (FT - FU) KT +
             ccOperatorFieldComp (I := I) (M := M) g 2 4 2 FU (KT - KU)) ≤
         x ^ 2 + y ^ 2 := by
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have hx : 2 * (Ca * (Fd * N) ^ 2 * (Bk R * Q ^ 2) ^ 2) =
         x ^ 2 := by
       simp only [x, mul_pow, hCsSq]
@@ -2649,7 +2649,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   obtain ⟨Cg, hCg, happG⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 0 3 4
   obtain ⟨Kr, hKr, hdecomposition⟩ :=
-    decomposition_sobolev_two_bound (I := I) (M := M) hDim g
+    exists_decompositionKernelContractionMonomialField_covariantJetNormSq_two_bound (I := I) (M := M) hDim g
   obtain ⟨Ca, hCa, happA⟩ :=
     exists_covariantJetNormSq_two_operatorFieldComposition_le (I := I) (M := M) hDim g 2 2 2
   let Sd : ℝ := Real.sqrt Kd
@@ -2694,7 +2694,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hU3i : covariantJetNormSq (I := I) (M := M) g 3 U ≤ Ap ^ 2 := by
     simpa only [Ap] using hU3
   have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) (T - U)).trans hTU3
   have hdagU0 :
       covariantJetNormSq (I := I) (M := M) g 2
           (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gU) ≤
@@ -2729,15 +2729,15 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hgradT :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 T) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g T).trans hT3i
   have hgradU :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 U) ≤ Ap ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g U).trans hU3i
   have hgradDiff :
       covariantJetNormSq (I := I) (M := M) g 2
           (covGrad (I := I) (M := M) g 0 2 (T - U)) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_two_covGrad_le_three (I := I) (M := M) g (T - U)).trans hTU3
   let GT : SmoothCcTensor g 0 4 :=
     ccOperatorFieldComp (I := I) (M := M) g 0 3 4
       (RicciDeTurckLowOrder.ricciConnectionDerivativeCoefficient (I := I) (M := M) g gT)
@@ -2781,7 +2781,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagDiff hCg) hgradT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (covGrad (I := I) (M := M) g 0 2 T))
       (mul_nonneg hCg (sq_nonneg _))
   have hGterm2 :
@@ -2793,7 +2793,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
     refine (happG _ _).trans ?_
     exact mul_le_mul
       (mul_le_mul_of_nonneg_left hdagU hCg) hgradDiff
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
         (covGrad (I := I) (M := M) g 0 2 (T - U)))
       (mul_nonneg hCg (sq_nonneg _))
   have hxSq :
@@ -2807,7 +2807,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
   have hGdiff : covariantJetNormSq (I := I) (M := M) g 2 (GT - GU) ≤
       (x + y) ^ 2 := by
     rw [← hGcomb]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 0 3 4
@@ -2836,7 +2836,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       _ ≤ Cg * (Sd * (1 + Ap)) ^ 2 * Ap ^ 2 := by
         exact mul_le_mul
           (mul_le_mul_of_nonneg_left hdagU hCg) hgradU
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g
             (covGrad (I := I) (M := M) g 0 2 U))
           (mul_nonneg hCg (sq_nonneg _))
       _ = z ^ 2 := by
@@ -2888,7 +2888,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
             ccOperatorFieldComp (I := I) (M := M) g 2 2 2
               (decompositionKernelContractionMonomialField
                 (I := I) (M := M) g g GU σ) (ET - EU) := by
-      rw [hfT, hfU, decomposition_sub_lipschitz_bound]
+      rw [hfT, hfU, decompositionKernelContractionMonomialField_sub]
       exact operatorFieldComposition_sub (I := I) (M := M) g 2 2 2 _ _ _ _
     have hrDiff :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -2911,7 +2911,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrDiff hCa) hET
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g ET)
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg _)))
     have hterm2 :
         covariantJetNormSq (I := I) (M := M) g 2
@@ -2922,7 +2922,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       refine (happA _ _).trans ?_
       exact mul_le_mul
         (mul_le_mul_of_nonneg_left hrU hCa) hEdiff
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (ET - EU))
         (mul_nonneg hCa (mul_nonneg hKr (sq_nonneg z)))
     have huSq :
         2 * (Ca * (Kr * (x + y) ^ 2) * (Be R) ^ 2) = u ^ 2 := by
@@ -2933,7 +2933,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
       simp only [v, mul_pow, hSmSq]
       ring
     rw [hsplit]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     calc
       2 * (covariantJetNormSq (I := I) (M := M) g 2
               (ccOperatorFieldComp (I := I) (M := M) g 2 2 2
@@ -2979,7 +2979,7 @@ private theorem exists_ricciConnectionDerivativeTerm_thirdOrder_tame_difference_
             RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gU U) ≤
         (2 * (u + v)) ^ 2 := by
     rw [hsplit]
-    refine (covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_sub_le (I := I) (M := M) g 2 _ _).trans ?_
     have hpa := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeCyclicPermutation
     have hpb := hmono RicciDeTurckLowOrder.ricciConnectionDifferenceDerivativeFirstPairSwap
     calc
@@ -3111,7 +3111,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
               (metricPerturbationPath (I := I) g U 0 hδU hδZ s) (s • U)) ≤
         (B R * (1 + A ^ 2) * (D3 + D2 + N)) ^ 2 := by
   obtain ⟨Ks, hKs, hsymm⟩ :=
-    inputSymm_h2 (I := I) (M := M) hDim g
+    exists_ccInputSlotSymm_covariantJetNormSq_two_le (I := I) (M := M) hDim g
   obtain ⟨ρA, BA, hρA, hBA, haa⟩ :=
     exists_ricciQuadraticConnectionTerm_thirdOrder_tame_difference_bound (I := I) (M := M) hDim g
   obtain ⟨BD, hBD, hda⟩ :=
@@ -3194,33 +3194,33 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
       ring
     simpa only [Q, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [show P = s • T by rfl, covariantJetNormSq_smul]
+    rw [show P = s • T by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [show Q = s • U by rfl, covariantJetNormSq_smul]
+    rw [show Q = s • U by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-    rw [show P = s • T by rfl, covariantJetNormSq_smul]
+    rw [show P = s • T by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
   have hQ3 : covariantJetNormSq (I := I) (M := M) g 3 Q ≤ A ^ 2 := by
-    rw [show Q = s • U by rfl, covariantJetNormSq_smul]
+    rw [show Q = s • U by rfl, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
   have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D2 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       simp only [P, Q, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g (T - U)) hs2).trans hTU2
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       simp only [P, Q, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPn : ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρA := by
     rw [show P = s • T by rfl, ccTensorToHs_smul, norm_smul]
     exact (mul_le_mul_of_nonneg_right hsabs (norm_nonneg _)).trans
@@ -3334,7 +3334,7 @@ theorem RicciDeTurckLowOrder.exists_symmetricRicciTerm_covariantJetNormSq_differ
             RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder (I := I) (M := M) g gmU Q)) := hsymm _
     _ ≤ Ks * (2 * (SA ^ 2 + SD ^ 2)) := by
       apply mul_le_mul_of_nonneg_left _ hKs
-      exact (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans
+      exact (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans
         (mul_le_mul_of_nonneg_left (add_le_add hAA hDA) (by norm_num))
     _ ≤ Ks * (2 * (SA + SD) ^ 2) := by
       exact mul_le_mul_of_nonneg_left

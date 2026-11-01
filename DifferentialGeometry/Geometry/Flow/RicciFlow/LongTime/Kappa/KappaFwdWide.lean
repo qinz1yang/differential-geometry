@@ -113,7 +113,7 @@ theorem wideWindowFwd_of_wideFwd {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro n H t p r hTt hr hsmall hvol aSeed haT hclock seedTrace v hav hvt hv hnrv x hx ρ' hlow
     hup hball
   have hr0 : 0 < r := hsmall.1
-  have hshift := earlier_seed_on_half_depth_P6B haT p r A hr hclock hsmall hvol seedTrace v hav
+  have hshift := hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsmall hvol seedTrace v hav
     hvt hv
   obtain ⟨hseedV, hvolV, htimeV⟩ := hshift
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)

@@ -24,22 +24,22 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SlicePresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BcadSliceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedSlabVolumeCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureAnchorP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceAnchorElimination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LatePinchingClosure
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondBlowup
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVCondP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVGlobalP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosNormalizeSmallP6X3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KDataSuppliedP6D
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDiagonalAlignP6D2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LeftBadSequenceCXST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalizedPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupplyContradiction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDataAlignment
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedUniformTraceWindowCXSP
-import DifferentialGeometry.Geometry.Geodesic.P6SeedGeodesicCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTraceWindow
+import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
 import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedScaleP6A
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
@@ -48,7 +48,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferFinal_S40
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
@@ -60,8 +60,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborho
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Scaling.Parabolic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.IntervalTransport
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularEndpointBlock
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
@@ -74,7 +74,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.Carrier
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongUniformClassYoung
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTerminal
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceSliceTimeWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedGeodesicConsumerCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarHighTailGeodesic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -100,7 +100,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 
-theorem scaled_time_iff_C11SP {lam : ℝ} (hlam : 0 < lam) (tau s : ℝ) :
+theorem scaled_time_inequality_iff {lam : ℝ} (hlam : 0 < lam) (tau s : ℝ) :
     ((-tau ≤ s * lam ↔ -(tau * lam⁻¹) ≤ s) ∧ (s * lam ≤ 0 ↔ s ≤ 0)) ∧
     ((-tau < s * lam ↔ -(tau * lam⁻¹) < s) ∧ (s * lam < 0 ↔ s < 0)) := by
   have e : -(tau * lam⁻¹) * lam = -tau := by field_simp
@@ -210,14 +210,14 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
       h0mem).carrier = (RealTimeInterval.closed (-(tau * lam⁻¹)) 0 (by linarith)).carrier := by
     ext s
     change parabolicTime 0 lam⁻¹ s ∈ Icc (-tau) 0 ↔ s ∈ Icc (-(tau * lam⁻¹)) 0
-    rw [hpt, mem_Icc, mem_Icc, (scaled_time_iff_C11SP hlam tau s).1.1,
-      (scaled_time_iff_C11SP hlam tau s).1.2]
+    rw [hpt, mem_Icc, mem_Icc, (scaled_time_inequality_iff hlam tau s).1.1,
+      (scaled_time_inequality_iff hlam tau s).1.2]
   have hreg : (parabolicInterval (RealTimeInterval.closed (-tau) 0 (by linarith)) 0 lam⁻¹
       h0mem).regular = (RealTimeInterval.closed (-(tau * lam⁻¹)) 0 (by linarith)).regular := by
     ext s
     change parabolicTime 0 lam⁻¹ s ∈ Ioo (-tau) 0 ↔ s ∈ Ioo (-(tau * lam⁻¹)) 0
-    rw [hpt, mem_Ioo, mem_Ioo, (scaled_time_iff_C11SP hlam tau s).2.1,
-      (scaled_time_iff_C11SP hlam tau s).2.2]
+    rw [hpt, mem_Ioo, mem_Ioo, (scaled_time_inequality_iff hlam tau s).2.1,
+      (scaled_time_inequality_iff hlam tau s).2.2]
   have hsol' := isSolutionOn_cast (I := ThreeModel)
     (parabolicSolution_isSolutionOn (I := ThreeModel) _ hsol 0 lam⁻¹ hli h0mem) hcar hreg
   have hball : ∀ x : V, riemannianClosedBallOf (gV' 0) x (Real.sqrt lam⁻¹ * r) =
@@ -240,8 +240,8 @@ theorem secondFlow_rescale (Pl : PointedRiemannianManifold.{u, 0, 0} ThreeModel)
     rw [hgV0, hG0, restrictOpen_scaleMetric]
   · intro s hs z
     have hs' : parabolicTime 0 lam⁻¹ s ∈ Icc (-tau) 0 := by
-      rw [hpt, mem_Icc, (scaled_time_iff_C11SP hlam tau s).1.1,
-        (scaled_time_iff_C11SP hlam tau s).1.2]
+      rw [hpt, mem_Icc, (scaled_time_inequality_iff hlam tau s).1.1,
+        (scaled_time_inequality_iff hlam tau s).1.2]
       exact hs
     change metricAlgebraicCurvatureTensorAt
       (scaleMetric lam⁻¹ hli (gV (parabolicTime 0 lam⁻¹ s))) z ∈ _

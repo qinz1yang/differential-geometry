@@ -64,7 +64,7 @@ theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_abs_ricciTens
     simpa only [uIcc_of_le hab] using hL
   exact hLu.absolutelyContinuousOnInterval
 
-theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_rm04_le
+theorem absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metricRm04_le
     [PreconnectedSpace M]
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     {T a b K : ℝ} (hab : a ≤ b) (hreg : Icc (T - b) (T - a) ⊆ D.regular)

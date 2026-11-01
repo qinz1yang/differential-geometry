@@ -93,7 +93,7 @@ theorem isCompact_midSet (hθ : 0 < σ.θ₂) (Y : ℝ) : IsCompact (midSet σ Y
         by linarith [le_abs_self Y, abs_nonneg (Real.log L)]⟩
     have e2 : |p 2| ≤ 1 := abs_le.2 ⟨by linarith, h1⟩
     rw [Metric.mem_closedBall, dist_zero_right]
-    linarith [norm_modelCoordinates_le p]
+    linarith [norm_modelCoordinates_le_sum_abs_coordinates p]
   exact Metric.isCompact_of_isClosed_isBounded hclosed hbdd
 
 end Closed

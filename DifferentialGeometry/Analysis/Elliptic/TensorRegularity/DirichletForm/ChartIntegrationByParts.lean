@@ -24,7 +24,7 @@ private local instance : MeasurableSpace E := borel E
 private local instance : BorelSpace E := ⟨rfl⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma contDiff_of_contDiffOn_zero_off_closed
+lemma contDiff_of_contDiffOn_of_eq_zero_off_closed
     {P : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     {U K : Set (EuclideanSpace ℝ (Fin (Module.finrank ℝ E)))}
     (hU : IsOpen U) (hK : IsClosed K) (hKU : K ⊆ U)
@@ -61,13 +61,13 @@ lemma euclidPartial_eq_zero_of_notMem_tsupport
     fderiv_const_apply, zero_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] in
-lemma contDiff_of_contDiffOn_chartTarget
+lemma contDiff_of_contDiffOn_chartTarget_of_tsupport_subset
     (α : M)
     {g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ g :=
-  contDiff_of_contDiffOn_zero_off_closed (E := E)
+  contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub hg
     (fun _ hy => image_eq_zero_of_notMem_tsupport hy)
@@ -108,7 +108,7 @@ private lemma contDiff_coeff_mul_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => f y * g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub (hf.mul hg) ?_
   intro y hy
@@ -122,7 +122,7 @@ private lemma contDiff_coeff_mul_partial_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => f y * euclidPartial (E := E) l g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
     (hf.mul (euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α hg l)) ?_
@@ -137,7 +137,7 @@ lemma contDiff_partial_coeff_mul_test
     (hg : ContDiffOn ℝ ∞ g (chartTargetEuclid (I := I) (M := M) α))
     (hg_tsub : tsupport g ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContDiff ℝ ∞ (fun y => euclidPartial (E := E) l f y * g y) := by
-  refine contDiff_of_contDiffOn_zero_off_closed (E := E)
+  refine contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (isClosed_tsupport g) hg_tsub
     ((euclidPartial_contDiffOn_chartTarget (I := I) (M := M) α hf l).mul hg) ?_
@@ -145,7 +145,7 @@ lemma contDiff_partial_coeff_mul_test
   rw [image_eq_zero_of_notMem_tsupport hy, mul_zero]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_coeff_mul_test
+lemma hasCompactSupport_mul_of_hasCompactSupport
     {f g : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) → ℝ}
     (hg_support : HasCompactSupport g) :
     HasCompactSupport (fun y => f y * g y) :=
@@ -198,7 +198,7 @@ theorem chartTarget_integral_byParts
   rw [DifferentialGeometry.Integral.Measure.map_toEuclidean_modelHaar_eq_volume
     (E := E)]
   have hg_global : ContDiff ℝ ∞ g :=
-    contDiff_of_contDiffOn_chartTarget (I := I) (M := M) α hg hg_tsub
+    contDiff_of_contDiffOn_chartTarget_of_tsupport_subset (I := I) (M := M) α hg hg_tsub
   have hcontDiff_fg : ContDiff ℝ ∞ (fun y => f y * g y) :=
     contDiff_coeff_mul_test (I := I) (M := M) α hf hg hg_tsub
   have hcontDiff_f_dg :
@@ -208,7 +208,7 @@ theorem chartTarget_integral_byParts
       ContDiff ℝ ∞ (fun y => euclidPartial (E := E) l f y * g y) :=
     contDiff_partial_coeff_mul_test (I := I) (M := M) α l hf hg hg_tsub
   have hsupp_fg : HasCompactSupport (fun y => f y * g y) :=
-    hasCompactSupport_coeff_mul_test (E := E) hg_support
+    hasCompactSupport_mul_of_hasCompactSupport (E := E) hg_support
   have hsupp_f_dg :
       HasCompactSupport (fun y => f y * euclidPartial (E := E) l g y) :=
     hasCompactSupport_coeff_mul_partial_test (E := E) l hg_support

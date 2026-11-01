@@ -262,7 +262,7 @@ theorem exists_uniform_standard_cap_comparison_of_curvature_bound
     exact (heq ▸ hpoint).le
   exact (not_le_of_gt (half_lt_self hε)) (hbad.trans hbound)
 
-theorem exists_standard_cap_comparison_on_closed_interval_at_fixed_time
+theorem exists_standard_cap_comparison_on_closed_interval
     (T K r ε : ℝ) (hT : 0 < T) (hT1 : T < 1) (hε : 0 < ε) (p : ℕ) :
     ∃ R : ℝ, 0 < R ∧ r < R ∧ ∃ m₀ : ℕ, ∃ ε₀ : ℝ, 0 < ε₀ ∧
       ∀ {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
@@ -673,7 +673,7 @@ theorem exists_uniform_standard_cap_comparison_on_bounded_intervals_of_curvature
     have hτΘ : τ ≤ Θ := hτa.le.trans ha.2
     have hτ1 : τ < 1 := hτΘ.trans_lt hΘ1
     obtain ⟨R₀, _, _, m₀, ε₀, hε₀, hcompare⟩ :=
-      exists_standard_cap_comparison_on_closed_interval_at_fixed_time
+      exists_standard_cap_comparison_on_closed_interval
         (I := I) τ K r (ε/4) hτ hτ1 (by positivity) p
     have htimes : ∀ᶠ i in atTop, τ < T (rho i) ∧ T (rho i) < a+gap :=
       (htime.eventually (Ioi_mem_nhds hτa)).and (htime.eventually (Iio_mem_nhds (lt_add_of_pos_right a hgap)))

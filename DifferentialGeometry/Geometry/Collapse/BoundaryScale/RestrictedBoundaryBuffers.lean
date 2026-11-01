@@ -23,7 +23,7 @@ theorem boundary_scale_buffer (d ρ n C : ℝ) (hρ : 0 < ρ)
 variable {W : CompactCarrier.{u}} [connectedW : ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-private theorem height_gt_six (P : BoundaryExportPacket W g K A w₀ ε)
+private theorem height_gt_six (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) {q : CuspHalfSpace} (hq : q ∈ cuspDomain)
     (h9 : ENNReal.ofReal 9 < distanceToBoundary W g ((P.cusp.collar i).toFun q)) :
     6 < q.2.val 0 := by
@@ -41,8 +41,8 @@ private theorem height_gt_six (P : BoundaryExportPacket W g K A w₀ ε)
     (Real.sqrt_lt' (by norm_num)).mpr (by linarith [P.threshold])
   nlinarith [Real.sqrt_nonneg (1 + w₀), q.2.2]
 
-theorem BoundaryExportPacket.small_ball_height_band
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.small_ball_height_band
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) {z : W.Carrier} {R : ℝ} (hR : R < 1 / 100)
     (hz : ENNReal.ofReal 10 < distanceToBoundary W g z)
     {p : CuspHalfSpace} (hp : p.2.val 0 < 92)

@@ -30,40 +30,40 @@ theorem ClosedStaticRegister.wPrime_pos {D : ClosedEarlyData} {T : ClosedStaticT
 theorem ClosedFamilyInstanceAtRegister.volume_exit {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (p : M.X) :
-    0 < closedVStarV4 T R.later.scale ∧
-      closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
+    0 < closedStaticVStar T R.later.scale ∧
+      closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
   have h := volume_lower_at_modified_scale_of_pos M.gX p R.wPrime_pos (F.ρ_pos p)
     (F.ρ_bounds p).2.le
-  have he : closedVStarV4 T R.later.scale =
+  have he : closedStaticVStar T R.later.scale =
       closedWPrime R.later.scale / (24 * ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2) := by
-    rw [closedVStarV4, hv.I₁_eq]
+    rw [closedStaticVStar, hv.I₁_eq]
   rw [he]
   exact h
 
 theorem ClosedFamilyInstanceDensity.volume_exit {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
     {R : ClosedStaticRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (F : ClosedFamilyInstanceDensity K R M δ εr Λz) (p : M.X) :
-    0 < closedVStarV4 T R.later.scale ∧
-      closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 :=
+    0 < closedStaticVStar T R.later.scale ∧
+      closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 :=
   F.toUnorientedInstance.volume_exit hv p
 
-theorem PartialClosedThresholdValidityV4.volume_exit_on_tail {K : ℕ} {A : ℝ → ℝ}
+theorem PartialClosedStaticThresholdValidity.volume_exit_on_tail {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+    {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
     (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
     ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, ∀ p : M.X,
-        0 < closedVStarV4 T R.later.scale ∧
-          closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
+        0 < closedStaticVStar T R.later.scale ∧
+          closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := hv.family hf
   obtain ⟨-, -, -, -, -, -, δ, -, -, ht⟩ := h R
   refine ⟨δ, εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b

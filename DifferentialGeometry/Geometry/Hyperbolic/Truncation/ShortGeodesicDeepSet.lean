@@ -59,7 +59,7 @@ theorem deepSet_eq {b : ℝ} (hb : 1 ≤ b) :
   ext p
   constructor
   · intro hp
-    have hp' := (deepHeight_le_zero_iff_CPA2 T hb p).mp hp
+    have hp' := (deepHeight_le_zero_iff T hb p).mp hp
     have hex : p ∈ range T.inclusion ∪ ⋃ i, range (T.cuspMap i) := by
       rw [T.exhausts]; trivial
     rcases hex with hι | hc
@@ -73,7 +73,7 @@ theorem deepSet_eq {b : ℝ} (hb : 1 ≤ b) :
       · exact hp' i q hpos rfl
   · intro hp
     change deepHeight T b p ≤ 0
-    rw [deepHeight_le_zero_iff_CPA2 T hb]
+    rw [deepHeight_le_zero_iff T hb]
     intro j q hq hqp
     rcases hp with ⟨c, rfl⟩ | hc
     · exfalso

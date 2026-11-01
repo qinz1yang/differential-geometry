@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCGuardedP6HK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedWindowTimeControl
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Analysis.Calculus.FiniteMonotone
 
@@ -353,7 +353,7 @@ private theorem prefix_deriv_selection_guarded_A6K {ε₀ : ℝ}
             (K.toHistory.activeStage_mono has)
             (K.toHistory.activeStage_mono hsT)) y +
         ENNReal.ofReal (L / 2 / Real.sqrt R) := by
-    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
+    have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hactJ (K.toHistory.activeStage_mono hvJa)
       (K.toHistory.activeStage_mono hvJT) h1 h2
     exact (edist_stage_eq j' hactJ v _ w' _ w hs hww).trans_le hwseed2
   have hc' : 0 ≤ L / 2 / Real.sqrt R :=
@@ -743,7 +743,7 @@ theorem ObservedHistory.hUVC_of_selection_Cg_guarded {eps C1' C2' : ℝ} {Ctime'
       j' v hv1 hv2 hvσ1 hvσ hwin0.1 hvtK h1 h2 w hRw hwseed2 hrrx hdfn
       i first hf hij z hz Btr v' hv' ha hLτ hT₀v' hg hRx
 
-theorem ObservedHistory.hsliceR_lateHI_core_localG_A6K
+theorem ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) {κ C1 C2 : ℝ} (hκ : 0 < κ) {Ctime Cgrad : ℝ≥0}
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi)
     {Cg : ℝ} (hCg : 1 ≤ Cg) {η₃ Lc : ℝ}
@@ -1007,12 +1007,12 @@ theorem ObservedHistory.hsliceR_lateHI_core_localG_A6K
   have h2 : j'.castSucc ≤ (K n).toHistory.activeStage (Tn n) := by
     rw [hj']
     exact (K n).toHistory.activeStage_mono (hvt.trans (hsT n))
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq (seedTrace n) hj'.symm ((K n).toHistory.activeStage_mono hav)
     ((K n).toHistory.activeStage_mono (hvt.trans (hsT n))) h1 h2
   have hfn : (K n).toHistory.activeStage v ≤ j'.castSucc := le_of_eq hj'.symm
   have hjσ : j'.castSucc ≤ (K n).toHistory.activeStage (σ n) :=
     (le_of_eq hj').trans ((K n).toHistory.activeStage_mono hvt)
-  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
+  have hzj := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ hj'.symm le_rfl ((K n).toHistory.activeStage_mono hvt)
     (hfn.trans le_rfl) hjσ
   have hΛv : Λ ≤ R n * v := by
     have hRv : R n * ((σ n : ℝ) + σ₁ / R n) ≤ R n * v :=
@@ -1230,7 +1230,7 @@ theorem ObservedHistory.hsliceRC_lateHI_of_slice_data_localG
                     (StandardCap.metric.restrictOpen (standardCapWindow D₂)) u < η₃) := by
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_localG_A6K hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
+    Topology.ObservedHistory.slice_scalar_bound_lateHamiltonIvey_core_local hεle hκ hphi hCg hη₃ hLc htj recordsF hHI hcanK
       hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK Kh hKh σ y R hσ hRpos hRn1 hT₀ Tn aSeed haT
       hsT hTnK
       has pT

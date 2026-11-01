@@ -47,20 +47,20 @@ private theorem doubleFoldLeft_smooth (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     ContMDiff C.model N.model ∞ (fun x : C.Carrier => T.cutMap (hcut.symm ▸ Sum.inl x)) :=
-  (doubleFoldCut_smooth T hcut.symm).comp (sumInl_smooth C D hC hD)
+  (doubleFoldCut_smooth T hcut.symm).comp (contMDiff_sumInl C D hC hD)
 
 private theorem doubleFoldRight_smooth (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     ContMDiff D.model N.model ∞ (fun x : D.Carrier => T.cutMap (hcut.symm ▸ Sum.inr x)) :=
-  (doubleFoldCut_smooth T hcut.symm).comp (sumInr_smooth C D hC hD)
+  (doubleFoldCut_smooth T hcut.symm).comp (contMDiff_sumInr C D hC hD)
 
 private theorem doubleFoldLeft_positive (C D N : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary)
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     IsOrientedFold (fun x : C.Carrier => T.cutMap (hcut.symm ▸ Sum.inl x)) :=
   doubleBoundaryFold_comp_positive (doubleFoldCut_smooth T hcut.symm)
-    (sumInl_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
+    (contMDiff_sumInl C D hC hD) (doubleFoldCut_positive T hcut.symm)
     (fun x => ⟨(C.withBoundarySumInlTangentEquiv D hC hD x).toLinearEquiv,
       fun v => C.withBoundarySumInlTangentEquiv_apply D hC hD x v,
       C.withBoundarySumInl_positive D hC hD x⟩)
@@ -70,7 +70,7 @@ private theorem doubleFoldRight_positive (C D N : CompactCarrier.{u})
     (T : TorusPresentation N) (hcut : T.cutCarrier = C.withBoundarySum D hC hD) :
     IsOrientedFold (fun x : D.Carrier => T.cutMap (hcut.symm ▸ Sum.inr x)) :=
   doubleBoundaryFold_comp_positive (doubleFoldCut_smooth T hcut.symm)
-    (sumInr_smooth C D hC hD) (doubleFoldCut_positive T hcut.symm)
+    (contMDiff_sumInr C D hC hD) (doubleFoldCut_positive T hcut.symm)
     (fun x => ⟨(C.withBoundarySumInrTangentEquiv D hC hD x).toLinearEquiv,
       fun v => C.withBoundarySumInrTangentEquiv_apply D hC hD x v,
       C.withBoundarySumInr_positive D hC hD x⟩)

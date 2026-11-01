@@ -143,7 +143,7 @@ theorem segment_one (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (p : X) :
     (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.E p = C.E p := by
   rw [sub_self, zero_smul, zero_add, one_smul]
 
-theorem gaf06_slim_axis_final_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_cutoff_and_coordinate_of_axis_marker (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.slim.finite_centres.toFinset) (p : X)
     (hm : 9 / 10 * ρ j.1 < gafSlimMarker P.toLocalChartFamily P.zero j (C.E p))
     (hr : ‖(axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) (C.E p)‖ ≤
@@ -155,7 +155,7 @@ theorem gaf06_slim_axis_final_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c
   C.slim_axis hc j p 1 ⟨zero_le_one, le_rfl⟩ (by rw [C.segment_one]; exact hm)
     (by rw [C.segment_one]; exact hr)
 
-theorem gaf06_edge_axis_final_GAFD (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem edge_cutoff_and_coordinate_of_axis_marker (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.edge.finite_centres.toFinset) (p : X)
     (hm : 9 / 10 * ρ j.1 < gafEdgeMarker P.toLocalChartFamily P.zero j (C.E p))
     (hr : ‖(axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) (C.E p)‖ ≤

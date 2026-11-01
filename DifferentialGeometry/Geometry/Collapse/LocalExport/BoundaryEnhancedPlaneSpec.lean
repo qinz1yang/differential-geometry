@@ -284,7 +284,7 @@ theorem input (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {εc σ : ℝ} (hε : 
   exact markerLine_input (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     _ _ hv2 hF.2
 
-theorem zsp01_input_BAUGC (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
+theorem zeroBlock_starProjection_eq_zero_and_plane_le_orthogonal_orthogonal (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {εc σ : ℝ} (hε : 0 < εc)
     (hσε : σ ≤ εc / 10000) (x₀ : W.pieceInterior ⊤) (k : S.ZeroIdx) {p : W.pieceInterior ⊤}
     (hx : Φ.stageProj st (S.boundaryOriginalMap p.val) ∈ Φ.stageCloud st)
     (hρp : 200 * S.zeroRadius k / T < S.rho p) :
@@ -319,7 +319,7 @@ section Inhabitant
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-theorem exists_boundaryEnhancedPlaneSpec_BAUGC (st : Fin 3) {E : Type} [NormedAddCommGroup E]
+theorem exists_boundaryEnhancedPlaneSpecWithScaleKept (st : Fin 3) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
     ∃ (Φ : BoundaryInteriorSlots S) (R : BoundaryStageReferences Φ st E eta row),
@@ -367,7 +367,7 @@ theorem exists_boundaryEnhancedPlaneSpec_BAUGC (st : Fin 3) {E : Type} [NormedAd
       full_marker := fun _ _ _ _ _ _ _ _ _ _ y hy => (hE y hy).elim
       zero_block := fun _ _ _ _ _ _ _ hx => (hE _ hx).elim }
 
-theorem exists_boundaryEnhancedPlaneSpec_stored_BAUGC (Γ sg eg : Fin 3 → ℝ) :
+theorem exists_boundaryEnhancedPlaneSpec_withScaleKept_all_stages (Γ sg eg : Fin 3 → ℝ) :
     (∃ (Φ : BoundaryInteriorSlots S)
       (R : BoundaryStageReferences Φ 0 ℝ² S.circleEta S.circleRow),
         BoundaryEnhancedPlaneSpec R (Γ 0) (sg 0) (eg 0)) ∧
@@ -378,13 +378,13 @@ theorem exists_boundaryEnhancedPlaneSpec_stored_BAUGC (Γ sg eg : Fin 3 → ℝ)
       (R : BoundaryStageReferences Φ 2 ℝ S.slimEta S.slimRow),
         BoundaryEnhancedPlaneSpec R (Γ 2) (sg 2) (eg 2) := by
   refine ⟨?_, ?_, ?_⟩
-  · obtain ⟨Φc, Rc, hc, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 0 S.circleEta
+  · obtain ⟨Φc, Rc, hc, -⟩ := exists_boundaryEnhancedPlaneSpecWithScaleKept S 0 S.circleEta
       S.circleRow (Γ 0) (sg 0) (eg 0)
     exact ⟨Φc, Rc, hc⟩
-  · obtain ⟨Φe, Re, he, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 1 S.edgeEta
+  · obtain ⟨Φe, Re, he, -⟩ := exists_boundaryEnhancedPlaneSpecWithScaleKept S 1 S.edgeEta
       S.edgeRow (Γ 1) (sg 1) (eg 1)
     exact ⟨Φe, Re, he⟩
-  · obtain ⟨Φs, Rs, hs, -⟩ := exists_boundaryEnhancedPlaneSpec_BAUGC S 2 S.slimEta
+  · obtain ⟨Φs, Rs, hs, -⟩ := exists_boundaryEnhancedPlaneSpecWithScaleKept S 2 S.slimEta
       S.slimRow (Γ 2) (sg 2) (eg 2)
     exact ⟨Φs, Rs, hs⟩
 

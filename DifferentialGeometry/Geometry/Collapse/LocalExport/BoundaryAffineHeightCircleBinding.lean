@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02KL
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingKleinerLott
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightCircleDifferential
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightTransport
 
@@ -29,7 +29,7 @@ theorem circle_differential {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n Lb : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →

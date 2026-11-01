@@ -10,7 +10,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem trace_point_eq_of_endpoint_eq_S115 {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+theorem trace_point_eq_of_last_eq {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {e₁ e₂ : (H.stage last).Carrier} (h : e₁ = e₂)
     (A : BackwardPointTrace H first last hle e₁) (B : BackwardPointTrace H first last hle e₂)
     (j : Fin (H.eventCount + 1)) (hf : first ≤ j) (hl : j ≤ last) :
@@ -34,7 +34,7 @@ theorem backwardSurvivorMap_eq_range (K : ObservedHistory.{u})
   rcases le_total j c with hjc | hcj
   · let T₁ := (A₁.restrictLast hc₁ hc₁').restrictFirst hj₁ hjc
     let T₂ := (A₂.restrictLast hc₂ hc₂').restrictFirst hj₂ hjc
-    exact trace_point_eq_of_endpoint_eq_S115 hc T₁ T₂ j le_rfl hjc
+    exact trace_point_eq_of_last_eq hc T₁ T₂ j le_rfl hjc
   · let T₁ := A₁.restrictFirst hc₁ hc₁'
     let T₂ := A₂.restrictFirst hc₂ hc₂'
     exact T₁.point_eq_of_point_first_eq T₂ hc j hcj hj₁' hj₂'

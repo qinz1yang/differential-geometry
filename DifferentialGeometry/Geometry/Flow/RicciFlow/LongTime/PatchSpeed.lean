@@ -53,7 +53,7 @@ theorem trackS145_contMDiffAt (p : PersistentModelPatch F Hold start α (sourceS
     ).contMDiffAt.comp (σ, x)
     (p.smooth.contMDiffAt ((isOpen_Ioo.prod p.neighborhood.isOpen).mem_nhds ⟨hσ, hx⟩))
 
-theorem slice_inner_S145 (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
+theorem inner_mfderiv_track_eq_inner_mfderiv_mold (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mold t₀ x₀)
     (τ : Icc (0 : ℝ) (F.tower.history p.n).horizon) (hτ : (τ : ℝ) ∈ Ioo p.a p.b)
     (hT : start ≤ (τ : ℝ)) {x : Hold.Carrier} (hx : x ∈ p.neighborhood) (u : TangentSpace (𝓡 3) x) :
     ((F.tower.history p.n).toHistory.stageMetric ((F.tower.history p.n).toHistory.activeStage τ) τ).inner
@@ -95,7 +95,7 @@ theorem patch_inj (p : PersistentModelPatch F Hold start α (sourceSlice Ω) mol
     change mfderiv (𝓡 3) (𝓡 3) _ (p.map ((τ : ℝ), x)) (mfderiv (𝓡 3) (𝓡 3) (fun x' => p.map ((τ : ℝ), x')) x u) = 0
     rw [hu]
     exact map_zero _
-  have htr := slice_inner_S145 p τ hτ hT hx u
+  have htr := inner_mfderiv_track_eq_inner_mfderiv_mold p τ hτ hT hx u
   rw [h0] at htr
   simp only [map_zero, ContinuousLinearMap.zero_apply] at htr
   have hl := hlow u
@@ -176,7 +176,7 @@ theorem patch_speed (p : PersistentModelPatch F Hold start α (sourceSlice Ω) m
       (dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3))))
       (dT ((1 : ℝ), (0 : EuclideanSpace ℝ (Fin 3)))) < α τ ^ 2 / (τ : ℝ) :=
     p.speed τ hτ hT (c τ) hcN
-  have htr := slice_inner_S145 p τ hτ hT hcN e
+  have htr := inner_mfderiv_track_eq_inner_mfderiv_mold p τ hτ hT hcN e
   rw [hneg] at htr
   simp only [map_neg, neg_apply, neg_neg] at htr
   have hl := hlow e

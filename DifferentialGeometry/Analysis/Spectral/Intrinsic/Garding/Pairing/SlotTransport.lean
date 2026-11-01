@@ -539,7 +539,7 @@ private theorem slot_stage_uniform (g : SmoothRiemannianMetric I M)
               W₁).toFun) := by
     ring
   rw [hcancel]
-  refine le_trans (DeTurckCoefficients.abs_add4_le _ _ _ _) ?_
+  refine le_trans (DeTurckCoefficients.abs_add_four_le _ _ _ _) ?_
   exact le_trans (add_le_add (add_le_add (add_le_add hZ hAD) hDsum) hEsum)
     (le_of_eq (by ring))
 

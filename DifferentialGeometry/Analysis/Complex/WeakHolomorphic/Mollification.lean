@@ -68,7 +68,7 @@ theorem convolution_dbar_of_weak_dbar_equation
       (fun y => (- (1 / 2 : ℂ)) • (D 1 y + Complex.I • D Complex.I y)) := by
     funext y
     dsimp only [ψ, D]
-    rw [reflected_test_fderiv hρ, reflected_test_fderiv hρ]
+    rw [fderiv_comp_const_sub hρ, fderiv_comp_const_sub hρ]
     have hreal (r : ℝ) : (r : ℂ) • F y = r • F y :=
       IsScalarTower.algebraMap_smul ℂ r (F y)
     simp only [Complex.ofReal_neg]

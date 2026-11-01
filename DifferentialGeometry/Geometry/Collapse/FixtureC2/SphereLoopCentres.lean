@@ -85,7 +85,7 @@ theorem loopDist_pt_pt {ℓ : ℝ} (hℓ : 0 < ℓ) (z z' : S2) (t s : ℝ) :
     rw [h1, abs_mul, abs_of_pos hℓ]
     nlinarith [abs_sub_round ((t - s) / ℓ)]
   · simpa only [loopPt] using
-      loopDist_eq_cylS_of_round_FXC2 ℓ 0 hℓ ((z, t) : sphereCylinder) (z', s)
+      loopDist_eq_cylS_of_round ℓ 0 hℓ ((z, t) : sphereCylinder) (z', s)
 
 section Net
 
@@ -165,7 +165,7 @@ theorem loopCentres_cover {D0 : ℝ} (hD00 : 0 ≤ D0)
   rw [dist3_pt_pt]
   have hcast : (((k₀ % N).toNat : ℕ) : ℤ) = k₀ % N := Int.toNat_of_nonneg hmod0
   have hfib : loopPt ℓ.1 z₀ (((k₀ % N).toNat : ℕ) * sp) = loopPt ℓ.1 z₀ (k₀ * sp) := by
-    have h := (loopCoverS_eq_iff_FXC2 (ℓ := ℓ.1) 0 ℓ.2 (x := (z₀, (((k₀ % N).toNat : ℕ) : ℝ) * sp))
+    have h := (loopCoverS_eq_iff (ℓ := ℓ.1) 0 ℓ.2 (x := (z₀, (((k₀ % N).toNat : ℕ) : ℝ) * sp))
       (y := (z₀, (k₀ : ℝ) * sp))).mpr ⟨rfl, k₀ / N, ?_⟩
     · exact h
     · have h1 : ((k₀ : ℤ) : ℝ) = (((k₀ % N : ℤ)) : ℝ) + N * ((k₀ / N : ℤ) : ℝ) := by

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaBridgeP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Defs
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

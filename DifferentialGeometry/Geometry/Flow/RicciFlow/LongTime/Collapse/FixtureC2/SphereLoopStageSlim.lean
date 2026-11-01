@@ -57,15 +57,15 @@ variable (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} {D0 : ℝ}
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
 theorem loopPackets_slim_stage {j : LoopC ℓ}
-    (hj : j ∈ (loopPacketsC14_FXC2 (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s')
+    (hj : j ∈ (sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s')
       (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr)
       (e := e) (T := T) (V := V) (ζ := ζ) (Λz := Λz) ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hΔ hσs
       hσs1 hvs hK hR1 hD00 z₀ hN hΔR hβ0 hbs).slim.centres) :
-    j ∈ gafStageCore (loopPacketsC14_FXC2 (Lam := Lam) (σc := σc) (μ := μ) (b' := b')
+    j ∈ gafStageCore (sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections (Lam := Lam) (σc := σc) (μ := μ) (b' := b')
       (s' := s') (ε := ε) (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ)
       (εr := εr) (e := e) (T := T) (V := V) (ζ := ζ) (Λz := Λz) ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ
       hΔ hσs hσs1 hvs hK hR1 hD00 z₀ hN hΔR hβ0 hbs).toLocalChartFamily
-      (loopPacketsC14_FXC2 (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s') (ε := ε)
+      (sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s') (ε := ε)
       (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr) (e := e)
       (T := T) (V := V) (ζ := ζ) (Λz := Λz) ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hΔ hσs hσs1 hvs
       hK hR1 hD00 z₀ hN hΔR hβ0 hbs).zero 2 := by

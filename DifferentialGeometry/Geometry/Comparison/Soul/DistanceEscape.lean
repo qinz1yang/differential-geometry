@@ -51,7 +51,7 @@ theorem infDist_upper_support
   obtain ⟨p, hp, hd⟩ := hS.exists_infDist_eq_dist hSne q
   have hpd : dist p q = Metric.infDist q S := by simpa only [dist_comm] using hd.symm
   obtain ⟨ρ, u, hρ, hval, hupper, hu, hup, hgrad⟩ :=
-    soul_distance_upper_support g hEnorm p q (hpd.symm ▸ hq)
+    exists_smooth_distance_upper_support_of_dist_pos g hEnorm p q (hpd.symm ▸ hq)
   refine ⟨ρ, u, hρ, hval.trans hpd, ?_, hu, ?_, hgrad⟩
   · filter_upwards [hupper] with y hy
     exact (Metric.infDist_le_dist_of_mem hp).trans (by simpa only [dist_comm] using hy)

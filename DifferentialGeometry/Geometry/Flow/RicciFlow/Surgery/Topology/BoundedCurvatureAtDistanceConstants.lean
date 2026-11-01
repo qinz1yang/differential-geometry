@@ -202,7 +202,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     · exact (le_mul_of_one_le_left (hRpos n).le hK).trans hKy.le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
-  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
+  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
     ((S n).flow.base.metric (t n)) (hcontR n)
       (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)

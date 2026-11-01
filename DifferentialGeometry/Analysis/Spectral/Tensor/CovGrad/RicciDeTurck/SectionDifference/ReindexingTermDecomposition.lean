@@ -1006,7 +1006,7 @@ def lowerFlatCLM (g₁' : SmoothRiemannianMetric I M) (x : M) :
         have h : ((g₁'.inner x (v + v')).toLinearMap : Module.Dual ℝ (TangentSpace I x))
             = (g₁'.inner x v).toLinearMap + (g₁'.inner x v').toLinearMap := by
           ext w; simp [map_add]
-        rw [h, dualToCotangent_add']
+        rw [h, dualToCotangent_add]
       map_smul' := fun c v => by
         have h : ((g₁'.inner x (c • v)).toLinearMap : Module.Dual ℝ (TangentSpace I x))
             = c • (g₁'.inner x v).toLinearMap := by

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_surgery_with_decaying_accuracy_of_chain_C11RC {P : OrientedThreeStage.{u}}
+theorem exists_surgery_with_decaying_accuracy_of_cutoffRecords {P : OrientedThreeStage.{u}}
     {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters)
     (records : CutoffRecords F q) (eps C1 C2 : ℝ) (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hδ : AccuracyDecaySupply q.delta)

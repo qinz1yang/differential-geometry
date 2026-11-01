@@ -46,7 +46,7 @@ theorem zero_cutoff_scale_bound
     (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
       ((P.zero.zero c hc).radial y))) :
     ρ p ≤ 20 * (P.zero.zero c hc).radius / T := by
-  have hball := zero_tsupport_subset_ball_KA2 (P.zero.zero c hc) hεr he hp
+  have hball := zeroModelBall_tsupport_annularCutoff_subset_ball (P.zero.zero c hc) hεr he hp
   rw [P.zero.zero_center c hc, mem_ball] at hball
   have hr := (P.zero.zero c hc).radius_pos
   have hcp : dist c p ≤ 10 * (P.zero.zero c hc).radius := by

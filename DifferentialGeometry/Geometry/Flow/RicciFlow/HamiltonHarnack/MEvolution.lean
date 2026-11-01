@@ -23,7 +23,7 @@ def hamiltonCurvatureCommutatorComponent
     (R c d p i * R p j k l + R c d p j * R i p k l +
       R c d p k * R i j p l + R c d p l * R i j k p)
 
-theorem sum_cycle_four
+theorem sum_four_rotate
     (F : Idx -> Idx -> Idx -> Idx -> Real) :
     (∑ a : Idx, ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, F a b c d) =
       ∑ b : Idx, ∑ c : Idx, ∑ d : Idx, ∑ a : Idx, F a b c d := by
@@ -63,7 +63,7 @@ theorem hamiltonCurvatureCommutator_contraction
           Ric d e * (R c d p c * R p a e b)) =
           ∑ d : Idx, ∑ e : Idx, ∑ p : Idx, ∑ c : Idx,
             Ric d e * (R c d p c * R p a e b) :=
-        sum_cycle_four (fun c d e p => Ric d e * (R c d p c * R p a e b))
+        sum_four_rotate (fun c d e p => Ric d e * (R c d p c * R p a e b))
       _ = ∑ d : Idx, ∑ e : Idx, ∑ p : Idx,
           Ric d e * Ric d p * R p a e b := by
         refine Finset.sum_congr rfl fun d _ => ?_

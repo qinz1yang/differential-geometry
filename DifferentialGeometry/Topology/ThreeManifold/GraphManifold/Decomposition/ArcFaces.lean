@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcResidual
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceRows
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0FixOwnerV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndOwner
 
 set_option autoImplicit false
 
@@ -18,24 +18,24 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
   {Pr : PreparedGraphManifoldRows W E} {safe : ProducerSafeNeighbourhoods Pr.rows}
 
-def AdaptedEdgeRimDataV2.defIndex (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.defIndex (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (G : Pr.rows.slim.ResidualFace) : Fin A.circ.definingCount :=
   A.labelled.globalFaces.faceIndex.symm (Pr.globalFaces.actualFace.symm (.horizontal G))
 
-theorem AdaptedEdgeRimDataV2.faceOfDefining_defIndex (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.faceOfDefining_defIndex (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (G : Pr.rows.slim.ResidualFace) :
     A.labelled.globalFaces.faceOfDefining (A.defIndex G) = .horizontal G := by
-  unfold GlobalFaceLinkV2.faceOfDefining Decomposition.AdaptedEdgeRimDataV2.defIndex
+  unfold GlobalFaceLinkWithCorners.faceOfDefining Decomposition.AdaptedEdgeRimWithLocalCorners.defIndex
   rw [Equiv.apply_symm_apply, Equiv.apply_symm_apply]
 
-theorem AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC {A : AdaptedEdgeRimDataV2 Pr safe}
+theorem AdaptedEdgeRimWithLocalCorners.mem_traceSet_defIndex_iff {A : AdaptedEdgeRimWithLocalCorners Pr safe}
     {G : Pr.rows.slim.ResidualFace} {c : A.circ.Base} :
     c ∈ A.circ.traceSet (A.defIndex G) ↔
       c ∈ A.circ.cornerBase ∧ A.circ.fibre c ⊆ Pr.rows.slim.residualSet G := by
-  rw [A.labelled.globalFaces.mem_traceSet_iff_GARC, A.faceOfDefining_defIndex]
+  rw [A.labelled.globalFaces.mem_traceSet_iff, A.faceOfDefining_defIndex]
   rfl
 
-theorem AdaptedEdgeRimDataV2.tube_eq (A : AdaptedEdgeRimDataV2 Pr safe) (K : Set A.circ.Base) :
+theorem AdaptedEdgeRimWithLocalCorners.tube_eq (A : AdaptedEdgeRimWithLocalCorners Pr safe) (K : Set A.circ.Base) :
     Subtype.val '' (A.circ.proj ⁻¹' K) = Pr.rows.circle.tube (A.labelled.circleLink.ι '' K) := by
   set Lk := A.labelled.circleLink
   ext x
@@ -55,7 +55,7 @@ theorem AdaptedEdgeRimDataV2.tube_eq (A : AdaptedEdgeRimDataV2 Pr safe) (K : Set
     rw [mem_preimage, this]
     exact hc
 
-theorem AdaptedEdgeRimDataV2.residualSet_inter_region (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.residualSet_inter_region (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (G : Pr.rows.slim.ResidualFace) :
     Pr.rows.slim.residualSet G ∩ A.circ.region =
       Subtype.val '' (A.circ.proj ⁻¹' A.circ.traceSet (A.defIndex G)) := by
@@ -79,11 +79,11 @@ theorem AdaptedEdgeRimDataV2.residualSet_inter_region (A : AdaptedEdgeRimDataV2 
       rw [← hpx', hzy]
       exact hy
     refine ⟨A.circ.proj z, ?_, hc'eq⟩
-    rw [AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC, A.labelled.globalFaces.mem_cornerBase_iff_GARC,
+    rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_defIndex_iff, A.labelled.globalFaces.mem_cornerBase_iff,
       ← Lk.fibre_eq, hc'eq]
     exact hc'
   · rintro ⟨c, hc, rfl⟩
-    rw [AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC, A.labelled.globalFaces.mem_cornerBase_iff_GARC,
+    rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_defIndex_iff, A.labelled.globalFaces.mem_cornerBase_iff,
       ← Lk.fibre_eq] at hc
     exact hc
 
@@ -100,14 +100,14 @@ theorem SeamFacesLink.face_eq_resLabel (sf : SeamFacesLink Pr.rows V vlink O S F
     F.face f.1 = Pr.rows.slim.residualSet (sf.resLabel f) :=
   (sf.exists_residual_of_partitioned f.2).choose_spec
 
-theorem AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC {A : AdaptedEdgeRimDataV2 Pr safe}
+theorem AdaptedEdgeRimWithLocalCorners.mem_traceSet_face_iff {A : AdaptedEdgeRimWithLocalCorners Pr safe}
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     {f : {f : Fin F.faceCount // F.faceKind f = .partitioned}} {c : A.circ.Base} :
     c ∈ A.circ.traceSet (A.defIndex (sf.resLabel f)) ↔
       c ∈ A.circ.cornerBase ∧ A.circ.fibre c ⊆ F.face f.1 := by
-  rw [AdaptedEdgeRimDataV2.mem_traceSet_defIndex_iff_GARC, sf.face_eq_resLabel]
+  rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_defIndex_iff, sf.face_eq_resLabel]
 
-theorem AdaptedEdgeRimDataV2.face_inter_region (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.face_inter_region (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) :
     F.face f.1 ∩ A.circ.region =
@@ -115,38 +115,38 @@ theorem AdaptedEdgeRimDataV2.face_inter_region (A : AdaptedEdgeRimDataV2 Pr safe
   rw [sf.face_eq_resLabel]
   exact A.residualSet_inter_region _
 
-theorem AdaptedEdgeRimDataV2.traceSet_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.traceSet_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N)
     {f f' : {f : Fin F.faceCount // F.faceKind f = .partitioned}} (h : f ≠ f') :
     Disjoint (A.circ.traceSet (A.defIndex (sf.resLabel f)))
       (A.circ.traceSet (A.defIndex (sf.resLabel f'))) := by
   refine Set.disjoint_left.2 fun c hc hc' => h ?_
-  rw [AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC sf] at hc hc'
+  rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_face_iff sf] at hc hc'
   obtain ⟨x, hx⟩ := A.circ.fibre_nonempty c
   exact Subtype.ext (F.eq_of_partitioned_meet f.2 ⟨x, hc.2 hx, hc'.2 hx⟩)
 
-def AdaptedEdgeRimDataV2.cornerPt (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.cornerPt (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) : A.circ.Base :=
   A.circ.cornerChart (A.rims.handleCorner h b) (0, 0)
 
 theorem rimBox_two_zero : ((0 : ℝ), (0 : ℝ)) ∈ rimBox 2 := by
   simp [rimBox]
 
-theorem AdaptedEdgeRimDataV2.defining_first_cornerPt (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.defining_first_cornerPt (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.circ.defining (A.circ.cornerFirst (A.rims.handleCorner h b)) (A.cornerPt h b) = 0 := by
-  unfold Decomposition.AdaptedEdgeRimDataV2.cornerPt
+  unfold Decomposition.AdaptedEdgeRimWithLocalCorners.cornerPt
   rw [A.circ.chart_first _ _ rimBox_two_zero]
   simp
 
-theorem AdaptedEdgeRimDataV2.defining_second_cornerPt (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.defining_second_cornerPt (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.circ.defining (A.circ.cornerSecond (A.rims.handleCorner h b)) (A.cornerPt h b) = 0 := by
-  unfold Decomposition.AdaptedEdgeRimDataV2.cornerPt
+  unfold Decomposition.AdaptedEdgeRimWithLocalCorners.cornerPt
   rw [A.circ.chart_second _ _ rimBox_two_zero]
   simp
 
-theorem AdaptedEdgeRimDataV2.cornerPt_mem_cornerBase (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.cornerPt_mem_cornerBase (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) : A.cornerPt h b ∈ A.circ.cornerBase := by
   rw [A.circ.cornerBase_eq]
   intro l
@@ -156,7 +156,7 @@ theorem AdaptedEdgeRimDataV2.cornerPt_mem_cornerBase (A : AdaptedEdgeRimDataV2 P
   · rw [h2, A.defining_second_cornerPt]
   exact (A.circ.chart_other _ l _ h1 h2 rimBox_two_zero).le
 
-theorem AdaptedEdgeRimDataV2.cornerPt_injective (A : AdaptedEdgeRimDataV2 Pr safe) :
+theorem AdaptedEdgeRimWithLocalCorners.cornerPt_injective (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     Injective fun hb : Fin A.edges.handleCount × Bool => A.cornerPt hb.1 hb.2 := by
   intro hb hb' heq
   apply A.rims.handleCorner_bijective.injective
@@ -173,14 +173,14 @@ theorem AdaptedEdgeRimDataV2.cornerPt_injective (A : AdaptedEdgeRimDataV2 Pr saf
   rw [show A.cornerPt hb.1 hb.2 = A.cornerPt hb'.1 hb'.2 from heq]
   exact (A.circ.cornerChart _).map_source hs'
 
-theorem AdaptedEdgeRimDataV2.fibre_cornerPt_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.fibre_cornerPt_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.circ.fibre (A.cornerPt h b) ⊆ F.face (HE.handleFace h b) := by
   have hmem : A.cornerPt h b ∈ A.circ.traceSet
       (A.circ.cornerSecond (A.rims.handleCorner h b)) :=
     ⟨A.cornerPt_mem_cornerBase h b, A.defining_second_cornerPt h b⟩
-  rw [A.labelled.globalFaces.mem_traceSet_iff_GARC, A.labelled.second_label] at hmem
+  rw [A.labelled.globalFaces.mem_traceSet_iff, A.labelled.second_label] at hmem
   rw [A.face_handleFace_eq_residualSet vlink sf HE h b]
   exact hmem.2
 
@@ -188,15 +188,15 @@ def HandleEndLayer.pface {H : EdgeLayer W} (HE : HandleEndLayer W V H F)
     (h : Fin H.handleCount) (b : Bool) : {f : Fin F.faceCount // F.faceKind f = .partitioned} :=
   ⟨HE.handleFace h b, HE.handleFace_kind h b⟩
 
-theorem AdaptedEdgeRimDataV2.cornerPt_mem_traceSet (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.cornerPt_mem_traceSet (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.cornerPt h b ∈
       A.circ.traceSet (A.defIndex (sf.resLabel (HE.pface h b))) := by
-  rw [AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC sf]
+  rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_face_iff sf]
   exact ⟨A.cornerPt_mem_cornerBase h b, A.fibre_cornerPt_subset sf HE h b⟩
 
-theorem AdaptedEdgeRimDataV2.traceBd_cornerPt (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.traceBd_cornerPt (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (G : Pr.rows.slim.ResidualFace) (h : Fin A.edges.handleCount) (b : Bool) :
     A.circ.traceBd (A.defIndex G) (A.cornerPt h b) := by
   refine ⟨A.circ.cornerFirst (A.rims.handleCorner h b), fun heq => ?_,
@@ -205,7 +205,7 @@ theorem AdaptedEdgeRimDataV2.traceBd_cornerPt (A : AdaptedEdgeRimDataV2 Pr safe)
   rw [heq, A.faceOfDefining_defIndex] at h1
   cases h1
 
-theorem AdaptedEdgeRimDataV2.exists_handle_of_traceBd (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.exists_handle_of_traceBd (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) {c : A.circ.Base}
     (hc : c ∈ A.circ.traceSet (A.defIndex (sf.resLabel f)))
@@ -219,34 +219,34 @@ theorem AdaptedEdgeRimDataV2.exists_handle_of_traceBd (A : AdaptedEdgeRimDataV2 
     rw [hk, ← hhb]
     rfl
   refine ⟨hb, hck, ?_⟩
-  rw [AdaptedEdgeRimDataV2.mem_traceSet_face_iff_GARC sf] at hc
+  rw [AdaptedEdgeRimWithLocalCorners.mem_traceSet_face_iff sf] at hc
   obtain ⟨x, hx⟩ := A.circ.fibre_nonempty c
   have hx' := hx
   rw [hck] at hx'
   exact (F.eq_of_partitioned_meet f.2
     ⟨x, hc.2 hx, A.fibre_cornerPt_subset sf HE hb.1 hb.2 hx'⟩).symm
 
-theorem AdaptedEdgeRimDataV2.rimBase_eq (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.rimBase_eq (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     Pr.rows.junctions.rimBase (A.labelled.edgeLink.endOfHandle h b).1 =
       A.labelled.circleLink.ι (A.cornerPt h b) := by
-  rw [A.labelled.endpoint_label, Decomposition.AdaptedEdgeRimDataV2.cornerPt, A.labelled.corner_center]
+  rw [A.labelled.handleEnd_eq_endOfCorner, Decomposition.AdaptedEdgeRimWithLocalCorners.cornerPt, A.labelled.corner_center]
 
-theorem AdaptedEdgeRimDataV2.edgeRim_eq_fibre (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.edgeRim_eq_fibre (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     Pr.rows.edge.rim (A.labelled.edgeLink.endOfHandle h b).1 =
       A.circ.fibre (A.cornerPt h b) := by
   rw [Pr.rows.junctions.rim_fibre _ (Pr.rows.edge.mem_cbase_of_edgeEnd _), A.rimBase_eq,
     A.labelled.circleLink.fibre_eq]
 
-theorem AdaptedEdgeRimDataV2.rim_eq_fibre (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.rim_eq_fibre (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (fun x : ClosedCell 2 => (A.edges.handle h).map (x, iccEnd b)) '' diskRim =
       A.circ.fibre (A.cornerPt h b) := by
   rw [A.labelled.edgeLink.handle_rim h (iccEnd b), ← A.edgeRim_eq_fibre,
     EdgeComponentsLink.endOfHandle, Pr.rows.edgeModels.endpointEquiv_apply]
 
-theorem AdaptedEdgeRimDataV2.endDisk_inter_region (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.endDisk_inter_region (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (A.edges.handle h).endDisk b ∩ A.circ.region = A.circ.fibre (A.cornerPt h b) := by
   set e := A.labelled.edgeLink.endOfHandle h b
@@ -265,7 +265,7 @@ theorem AdaptedEdgeRimDataV2.endDisk_inter_region (A : AdaptedEdgeRimDataV2 Pr s
   · intro x hx
     exact ⟨Pr.rows.edge.rim_subset_disk _ hx, Pr.rows.rim_subset_region he hx⟩
 
-theorem AdaptedEdgeRimDataV2.face_diff_region_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.face_diff_region_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (f : {f : Fin F.faceCount // F.faceKind f = .partitioned}) :
     F.face f.1 \ A.circ.region ⊆

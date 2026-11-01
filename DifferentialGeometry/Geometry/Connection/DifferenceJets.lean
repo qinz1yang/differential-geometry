@@ -52,7 +52,7 @@ private theorem lowered_tower_norm_le
       contrTail (A y) (B y) := by
     intro y hy
     funext k
-    exact lowered_component_contraction G g frame hf e.open_baseSet hy k
+    exact frameComp0S_metricLoweredConnectionDifferenceField_swap_eq_contrTail G g frame hf e.open_baseSet hy k
   have hnorm : Real.sqrt (normSq0S G x (3 + m)
       (iterCov G 3 (metricLoweredConnectionDifferenceField G g) m x)) =
       compL2 (iterCovComp (I := I) frame chr (fun y => contrTail (A y) (B y)) m x) := by

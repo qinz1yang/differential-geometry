@@ -35,9 +35,9 @@ theorem cylinderCover_projection_mfderiv
   change mfderiv CylinderI I
     ((UniversalCover.proj : UniversalCover M → M) ∘ Psi) p v = _
   rw [mfderiv_comp_apply p
-    (UniversalCover.proj_deriv_id (I := I) (Psi p)).mdifferentiableAt
+    (UniversalCover.proj_hasMFDerivAt_id (I := I) (Psi p)).mdifferentiableAt
     (Psi.mdifferentiable (by decide) p) v,
-    (UniversalCover.proj_deriv_id (I := I) (Psi p)).mfderiv]
+    (UniversalCover.proj_hasMFDerivAt_id (I := I) (Psi p)).mfderiv]
   rfl
 
 theorem cylinderCover_projection_inner (g : SmoothRiemannianMetric I M)

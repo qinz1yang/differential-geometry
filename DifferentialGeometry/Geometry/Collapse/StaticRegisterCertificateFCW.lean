@@ -20,7 +20,7 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem pbr02_certificate_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem closed_sequence_decomposition_certificate_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -31,8 +31,8 @@ theorem pbr02_certificate_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
       (∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀) →
         Nonempty (Rows V (BoundaryTori.empty V))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
@@ -55,7 +55,7 @@ theorem pbr02_certificate_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   exact ⟨M, hM, hne, hS, D.toClosed.toClosedCertificate, D.toClosed.rimProduct,
     D.raw_or_aux_nonneg (Wseq m)⟩
 
-theorem closedSeq_of_rows_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem eventually_closed_decomposition_certificate_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
@@ -67,14 +67,14 @@ theorem closedSeq_of_rows_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hseq : ∀ m, (∀ p, curvatureRadius (g m) p ≠ ⊤) ∧
       closedCollapseHypotheses (W m) (g m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ N : ℕ, ∀ m : ℕ, N ≤ m → ∃ Dc : ClosedDecompositionCertificate (W m), Dc.cert.RimProduct := by
-  obtain ⟨T, -, -, -, -, ⟨R⟩, hR⟩ := pbr02_certificate_FCW K hK A hA W g
+  obtain ⟨T, -, -, -, -, ⟨R⟩, hR⟩ := closed_sequence_decomposition_certificate_of_rows K hK A hA W g
     (fun m => ⟨(hseq m).2.1, hW m⟩) (fun m => (hseq m).2) hrows
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
   refine ⟨R.later.tail, fun m hm => ?_⟩
   obtain ⟨-, -, -, -, Dc, hDc, -⟩ := ht m hm
   exact ⟨Dc, hDc⟩
 
-theorem pbr03_threshold_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem closed_collapse_graph_or_nonnegative_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
@@ -89,7 +89,7 @@ theorem pbr03_threshold_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (W.model.boundary W.Carrier = ∅ ∧ ∃ g' : SmoothRiemannianMetric W.model W.Carrier,
             SectionalBoundedBelow g' 0) :=
   closed_graph_threshold_of_sequence_binding_rimProduct K A
-    (closedSeq_of_rows_FCW K hK A hA hrows)
+    (eventually_closed_decomposition_certificate_of_rows K hK A hA hrows)
     exists_rawGraphPresentation_or_aux_nonneg_of_certificate_of_rimProduct
 
 end DifferentialGeometry.Geometry.Collapse

@@ -148,7 +148,7 @@ private theorem exists_smoothArmRepresentative
     refine ⟨u ∩ Ioi (-a), inter_mem hu (Ioi_mem_nhds (by linarith only [ha])), ?_⟩
     intro t ht
     exact hus ⟨ht.1.1, ⟨ht.1.2.le, ht.2.le⟩⟩
-  have hleftEndpoint : HasEndpointContinuation (I := I) g sigmaRev 0 :=
+  have hleftEndpoint : hasGeodesicExtension (I := I) g sigmaRev 0 :=
     hasEndpointContinuation_of_unitSpeed g (sigmaRev 0) (by linarith only [ha])
       hrevSmooth hrevUnit hrevGeo hrevLim
   obtain ⟨sigmaRevExt, bLeft, hbLeft, hrevExtGeo, hrevExtCont,
@@ -178,7 +178,7 @@ private theorem exists_smoothArmRepresentative
     refine ⟨u ∩ Ioi 0, inter_mem hu (Ioi_mem_nhds ha), ?_⟩
     intro t ht
     exact hus ⟨ht.1.1, ⟨ht.1.2.le, ht.2.le⟩⟩
-  have hrightEndpoint : HasEndpointContinuation (I := I) g sigma a :=
+  have hrightEndpoint : hasGeodesicExtension (I := I) g sigma a :=
     hasEndpointContinuation_of_unitSpeed g (sigma a) ha hsmooth
       (fun t ht ↦ hsigma.unitSpeed t ⟨ht.1.le, ht.2.le⟩)
       hgeo hrightLim
@@ -186,7 +186,7 @@ private theorem exists_smoothArmRepresentative
       sigmaLeft =ᶠ[nhdsWithin a (Iio a)] sigma := by
     filter_upwards [Ioo_mem_nhdsLT ha] with t ht
     exact hleftAgree ht
-  have hrightForLeft : HasEndpointContinuation (I := I) g sigmaLeft a :=
+  have hrightForLeft : hasGeodesicExtension (I := I) g sigmaLeft a :=
     hasEndpointContinuation_congr_left g hrightEndpoint hleftEventually
   obtain ⟨sigmaFinal, bRight, hbRight, hfinalGeo, hfinalCont,
       hfinalAgreeLeft⟩ :=

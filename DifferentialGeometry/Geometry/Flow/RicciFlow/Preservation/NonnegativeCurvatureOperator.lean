@@ -208,7 +208,7 @@ private theorem ricciUpperBoundReact_eval
     tensor02_realizes_ext (I := I) (M := M) hrealBundled hrealSec
   rw [hT]
 
-theorem ricciUpperBoundReactAt_eq_neg_shift
+theorem ricciUpperBoundReactAt_eq_neg_shiftNAt
     (g : SmoothRiemannianMetric I M) {x : M}
     (A : Tensor02At (I := I) (M := M) x) (v : TangentSpace I x) :
     ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) =
@@ -268,7 +268,7 @@ private theorem ricciUpperBoundReactAt_of_solution
         (vec2 (I := I) v v) =
       ricciUpperBoundCoordReact S t x v := by
   have hshift :=
-    ricciUpperBoundReactAt_eq_neg_shift (I := I) (S.base.metric t)
+    ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) (S.base.metric t)
       ((ricciUpperBoundSec S) t x) v
   rw [hshift]
   have hP : -((ricciUpperBoundSec S) t x) = pinchSec (I := I) S (1 / 2) t x := by
@@ -788,16 +788,16 @@ theorem ricci_upper_bound_reaction_null
   null_of_symm (I := I) (M := M) (ricciUpperBoundReact_symmInputOn (I := I) G U)
     (ricci_upper_bound_reaction_null_symm (I := I) G U hdim)
 
-theorem ricciUpperBoundReactAt_shift_invariant
+theorem ricciUpperBoundReactAt_add_smul_metric
     (g : SmoothRiemannianMetric I M) {x : M}
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
     (A : Tensor02At (I := I) (M := M) x) (c : Real) (v : TangentSpace I x) :
     ricciUpperBoundReactAt (I := I) g (A + c • metricTensorField (I := I) g x)
         (vec2 (I := I) v v) =
       ricciUpperBoundReactAt (I := I) g A (vec2 (I := I) v v) := by
-  have h1 := ricciUpperBoundReactAt_eq_neg_shift (I := I) g (A + c • metricTensorField
+  have h1 := ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) g (A + c • metricTensorField
     (I := I) g x) v
-  have h2 := ricciUpperBoundReactAt_eq_neg_shift (I := I) g A v
+  have h2 := ricciUpperBoundReactAt_eq_neg_shiftNAt (I := I) g A v
   have hneg :
       -(A + c • metricTensorField (I := I) g x) =
         -A + (-c) • metricTensorField (I := I) g x := by
@@ -903,12 +903,12 @@ private theorem ricciUpperBoundReact_barrier_eq
     (I := I) (M := M) (fun _t g x A => ricciUpperBoundReactAt (I := I) g A)
     t (S.base.metric t) Barr x hbilinB]
   rw [hB]
-  rw [ricciUpperBoundReactAt_shift_invariant (I := I) (S.base.metric t) hdim
+  rw [ricciUpperBoundReactAt_add_smul_metric (I := I) (S.base.metric t) hdim
     ((ricciUpperBoundSec S) t x) c v]
   rw [← ricciUpperBoundReact_eval (I := I) S t x v]
   rfl
 
-theorem ricciUpperBoundSpatialModel
+theorem ricciUpperBoundSec_tensorSpatialDerivs
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     [CompleteSpace E] [T2Space M]
     (S : SolutionOn (I := I) (M := M) D) :
@@ -1120,7 +1120,7 @@ theorem ricci_upper_bound_preserved
       connection_contMDiff_one := fun t => ricciCov1 (I := I) S t
       connection_contMDiff_infty := fun t => ricciCovInf (I := I) S t
       metricCompatible := fun t => ricciMetricComp (I := I) S t
-      spatial := ricciUpperBoundSpatialModel (I := I) S }
+      spatial := ricciUpperBoundSec_tensorSpatialDerivs (I := I) S }
 
 theorem ricci_upper_bound_of_metric_curvature_operator_nonnegative
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

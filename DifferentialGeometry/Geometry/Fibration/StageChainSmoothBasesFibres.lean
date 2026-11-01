@@ -49,7 +49,7 @@ theorem stage_map_eq_iff (A : SmoothStageBasesOn74 C) {st : Fin 3} {p p' : X}
     (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
         (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p') ↔
       C.stageMap st p = C.stageMap st p' := by
-  rw [A.later.final_factor st p, A.later.final_factor st p']
+  rw [A.later.projection_eq_laterTransport_stageMap st p, A.later.projection_eq_laterTransport_stageMap st p']
   exact ⟨fun h => A.later.later_injOn st (C.stageMap_mem_markedBase st hp)
     (C.stageMap_mem_markedBase st hp') h, fun h => by rw [h]⟩
 
@@ -61,9 +61,9 @@ theorem fibre_domain5 (A : SmoothStageBasesOn74 C) (st : Fin 3)
       {p | p ∈ gafStageDomain5 P.toLocalChartPackets st ∧ C.stageMap st p = w₀} := by
   ext p
   refine ⟨fun ⟨hp, he⟩ => ⟨hp, ?_⟩, fun ⟨hp, hf⟩ => ⟨hp, ?_⟩⟩
-  · rw [A.later.final_factor st p] at he
+  · rw [A.later.projection_eq_laterTransport_stageMap st p] at he
     exact A.later.later_injOn st (C.stageMap_mem_markedBase st hp) hw₀ he
-  · rw [A.later.final_factor st p, hf]
+  · rw [A.later.projection_eq_laterTransport_stageMap st p, hf]
 
 end SmoothStageBasesOn74
 

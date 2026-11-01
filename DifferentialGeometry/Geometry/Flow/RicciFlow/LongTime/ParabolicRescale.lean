@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaWireConsts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC11PK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -81,7 +81,7 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
   have hsm0 := K.hasSmallParabolicCurvature_of_rescale hc t p hsm
   have hvol0 : ENNReal.ofReal (A⁻¹ * (r' * Real.sqrt c) ^ 3) ≤
       ballVolume (K.toHistory.stageMetric (K.toHistory.activeStage t) t) p (r' * Real.sqrt c) := by
-    refine (le_ballVolume_castRescale_iff_CXSP hc (v := t) (p := p) (κ := A⁻¹)
+    refine (le_ballVolume_castRescale_iff hc (v := t) (p := p) (κ := A⁻¹)
       (r := r' * Real.sqrt c)).mp ?_
     rw [mul_div_cancel_right₀ _ hs.ne']
     exact hvol
@@ -124,7 +124,7 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
           ((K.rescale c hc).toHistory.activeStage_mono hav')
           ((K.rescale c hc).toHistory.activeStage_mono hvt')) := by
       rw [K.traceOfRescaleAt_point hc hat seedTrace' _ _ _ h1' h2']
-      exact DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace' (K.activeStage_rescaleTime hc v).symm _ _ _ _
+      exact DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace' (K.activeStage_rescaleTime hc v).symm _ _ _ _
     exact eq_of_heq (hh.symm.trans (K.heq_castRescale hc v _).symm)
   rw [hpt] at hx'
   have hx0 : x ∈ riemannianBallOf (K.toHistory.stageMetric (K.toHistory.activeStage v) v)
@@ -142,7 +142,7 @@ theorem kappaSeedWindowFwd_rescale {nr : ℝ → ℝ} {A κ T : ℝ}
   have hres := h t p (r' * Real.sqrt c) hT0 ht0 hsm0 hvol0 hnr0 a hat hclock0
     (K.traceOfRescaleAt hc hat seedTrace') v hav hvt hv0 x hx0 (ρ' * Real.sqrt c) hρ0' hρr'
     hctrl
-  have hfin := (le_ballVolume_castRescale_iff_CXSP hc (v := v) (p := x) (κ := κ)
+  have hfin := (le_ballVolume_castRescale_iff hc (v := v) (p := x) (κ := κ)
     (r := ρ' * Real.sqrt c)).mpr hres
   rwa [mul_div_cancel_right₀ _ hs.ne'] at hfin
 

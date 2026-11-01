@@ -36,41 +36,41 @@ instance : Nonempty CuspHalfSpace := ⟨((1 : Circle), (1 : Circle)), halfZero�
 def cuspW (i : Fin T.count) : Set H.Carrier :=
   T.cuspMap i '' {q : CuspHalfSpace | 0 < q.2.val 0}
 
-def cuspChart_CPA2 (i : Fin T.count) :
+def cuspChartOfTruncation (i : Fin T.count) :
     PartialDiffeomorph halfCollarModel (𝓡 3) CuspHalfSpace H.Carrier ∞ :=
   Classical.choose (exists_interior_partialDiffeomorph (T.cuspEmbedding i))
 
 theorem cuspChart_source (i : Fin T.count) :
-    (cuspChart_CPA2 T i).source = {q : CuspHalfSpace | 0 < q.2.val 0} :=
+    (cuspChartOfTruncation T i).source = {q : CuspHalfSpace | 0 < q.2.val 0} :=
   (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).1
 
 theorem cuspChart_target (i : Fin T.count) :
-    (cuspChart_CPA2 T i).target = cuspW T i :=
+    (cuspChartOfTruncation T i).target = cuspW T i :=
   (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.1
 
 theorem cuspChart_apply (i : Fin T.count) (q : CuspHalfSpace) :
-    (cuspChart_CPA2 T i) q = T.cuspMap i q := by
+    (cuspChartOfTruncation T i) q = T.cuspMap i q := by
   have := (Classical.choose_spec (exists_interior_partialDiffeomorph (T.cuspEmbedding i))).2.2
   exact congrFun this q
 
 theorem isOpen_cuspW (i : Fin T.count) : IsOpen (cuspW T i) := by
-  rw [← cuspChart_target]; exact (cuspChart_CPA2 T i).open_target
+  rw [← cuspChart_target]; exact (cuspChartOfTruncation T i).open_target
 
 def cuspHeight (i : Fin T.count) (p : H.Carrier) : ℝ :=
-  ((cuspChart_CPA2 T i).symm p).2.val 0
+  ((cuspChartOfTruncation T i).symm p).2.val 0
 
 theorem cuspHeight_apply (i : Fin T.count) {q : CuspHalfSpace} (hq : 0 < q.2.val 0) :
     cuspHeight T i (T.cuspMap i q) = q.2.val 0 := by
-  have hs : q ∈ (cuspChart_CPA2 T i).source := by rw [cuspChart_source]; exact hq
-  have := (cuspChart_CPA2 T i).left_inv hs
+  have hs : q ∈ (cuspChartOfTruncation T i).source := by rw [cuspChart_source]; exact hq
+  have := (cuspChartOfTruncation T i).left_inv hs
   rw [cuspChart_apply] at this
   exact congrArg (fun x : CuspHalfSpace => x.2.val 0) this
 
 theorem contMDiffOn_cuspHeight (i : Fin T.count) :
     ContMDiffOn (𝓡 3) 𝓘(ℝ, ℝ) ∞ (cuspHeight T i) (cuspW T i) := by
   rw [← cuspChart_target]
-  have h1 : ContMDiffOn (𝓡 3) halfCollarModel ∞ (cuspChart_CPA2 T i).symm
-      (cuspChart_CPA2 T i).target := (cuspChart_CPA2 T i).symm.contMDiffOn
+  have h1 : ContMDiffOn (𝓡 3) halfCollarModel ∞ (cuspChartOfTruncation T i).symm
+      (cuspChartOfTruncation T i).target := (cuspChartOfTruncation T i).symm.contMDiffOn
   exact (DifferentialGeometry.Topology.Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).comp_contMDiffOn h1
 
 def cuspBump (i : Fin T.count) (p : H.Carrier) : ℝ :=

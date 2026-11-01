@@ -368,7 +368,7 @@ theorem coefficient_difference_quotient_mixed_term_bound_nonsmooth_quantitative
   have hF (i j : Fin d) : Integrable (F i j) volume :=
     integrable_cross_2_summand_nonsmooth (d := d) B hg_l2 hη hη_support i j k hh
   have hP (j : Fin d) : Integrable (P j) volume :=
-    integrable_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support j k h
+    integrable_eta_sq_mul_sq_diffQuot (d := d) hg_l2 hη hη_support j k h
   have hQ (i : Fin d) : Integrable (Q i) volume := by
     simpa only [Q, one_mul] using
       integrable_const_eta_sq_indicator_g_sq (d := d) hg_l2 hη hη_support i 1

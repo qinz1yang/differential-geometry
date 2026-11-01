@@ -60,7 +60,7 @@ private theorem exists_descended_functional_of_linear_factorization_ORK
       = ℓ (mvfderiv I₁ (ι ∘ F) x w) :=
         (congrArg (fun L => ℓ (L w)) hchain).symm
     _ = mvfderiv I₁ (fun z : N₁ => ℓ ((ι ∘ F) z)) x w :=
-        (mvfderiv_clm_comp_apply_EDPE ℓ hcomp w).symm
+        (mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hcomp w).symm
     _ = mvfderiv I₁ G x w := congrArg (fun f => mvfderiv I₁ f x w) heq
 
 namespace ClosedChainEZRowsSource
@@ -135,9 +135,9 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
-theorem edgeHeight_at_ORK (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource) :
+theorem edge_height_eq_global (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource) :
     (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
       S.chain.toGaf02ChainE.edgeHeightGlobal (M.ψ.symm (x : W.Carrier)) := by
   change S.edgeHeightW (x : W.Carrier) = _
@@ -156,7 +156,7 @@ theorem edgeHeight_mfderiv (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSour
     (S.closedStagesAt B hT hεr A zero).cut.edgeSource
     (f := S.chain.toGaf02ChainE.edgeHeightGlobal ∘ M.ψ.symm)
     (g := (S.closedStagesAt B hT hεr A zero).cut.edgeHeight)
-    (fun z => S.edgeHeight_at_ORK B hT hεr A zero z) x
+    (fun z => S.edge_height_eq_global B hT hεr A zero z) x
     (hG.contMDiffAt.mdifferentiableAt (by simp))
   exact congrArg (fun L => L w) h
 
@@ -171,7 +171,7 @@ theorem rim_point_symm (x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource)
   have hV' : S.stageProjW 1 (x : W.Carrier) ∈ (S.goodCut B hT hεr).edgeBaseOpen := hV
   have h2 := ((S.goodCut_bases B hT hεr).1 hV').2
   refine ⟨⟨h1, h2⟩, ?_⟩
-  exact (S.edgeHeight_at_ORK B hT hεr A zero x).symm.trans hx
+  exact (S.edge_height_eq_global B hT hεr A zero x).symm.trans hx
 
 end At
 

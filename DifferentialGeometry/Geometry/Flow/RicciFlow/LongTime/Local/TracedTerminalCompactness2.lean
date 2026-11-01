@@ -300,7 +300,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
     hmetric, hslabs, hlast, hterminal, ?_⟩
   intro m t ht z
   obtain ⟨hcompactZ, hballZ⟩ :=
-    Geometry.Metric.centered_ball_in_scaled_buffer (L (phi i)).metric
+    Geometry.Metric.isCompact_riemannianClosedBallOf_and_subset_interior_scaledClosedBall_of_mem_scaledBall (L (phi i)).metric
     (zero_lt_one.trans_le (hQ (phi i))) hR hr hK (hnear z)
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z

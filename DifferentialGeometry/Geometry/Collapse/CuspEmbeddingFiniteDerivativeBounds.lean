@@ -69,7 +69,7 @@ private theorem cusp_reference_derivative_norm_le_one
         rw [hzero j]
         rfl
       simp only [curvatureDerivativeNorm, tensor0SFiberNorm,
-        iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov]
+        iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov]
       rw [hz, (normSq0S_eq_zero_iff H.metric p (4 + (j + 1)) 0).mpr rfl,
         Real.sqrt_zero]
       norm_num
@@ -214,11 +214,11 @@ theorem exists_bound_curvatureDerivativeNorm_of_cuspEmbedding (K : ℕ) :
       rw [curvatureDerivativeNorm_restrictOpen]
       exact cusp_reference_derivative_norm_le_one e.cusp s p
     simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,
-      iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov] using hc
+      iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov] using hc
   have hq : curvatureDerivativeNorm q j p ≤ B j := by
     have hb : curvatureDerivativeNorm qP j pP ≤ B j := by
       simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,
-        iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov] using
+        iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov] using
         hbound j G qP pP hsmall hreference
     dsimp only [qP] at hb
     rwa [curvatureDerivativeNorm_restrictOpen] at hb

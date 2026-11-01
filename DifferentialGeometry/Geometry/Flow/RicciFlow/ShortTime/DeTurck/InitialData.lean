@@ -88,7 +88,7 @@ theorem deTurckRicci_solution_with_jointRegularity
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 (ccTensor02Symm (I := I) (M := M) g₀ S)) x v
             w := by
       rw [rawTensorConnLapSmooth_ccTensor02Symm (I := I) (M := M) g₀ S,
-        ccTensorBilinSymm_ccTensor02Symm_app (I := I) (M := M) g₀
+        ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w]
     rw [RicciLinearization.ccTensorBilinSymm_add (I := I) g₀
         (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg

@@ -76,7 +76,7 @@ theorem TensorRSField.toRS0_rs0 {s : ℕ}
     _ = T x c := congrArg (T x) (rankZero_eq_smul_one (n := n) x c).symm
 
 omit [IsManifold I (n + 1) M] in
-theorem TensorRSField.rs0_toRS0 {s : ℕ}
+theorem TensorRSField.toTensor0SField_toTensorRSField {s : ℕ}
     (A : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M)) :
     TensorRSField.rs0 (n := n) (A.toTensorRSField n) = A := by
   apply ContMDiffSection.ext

@@ -56,7 +56,7 @@ include hL0 hL1 in
 theorem torPi_node_shift (a b k₀ k₁ : ℤ) :
     torPi Λ (torNode R (a + N * k₀) (b + N * k₁)) =
       torPi Λ (torNode R a b) := by
-  refine (torPi_eq_iff_FXC1.mpr ⟨planarShift Λ k₀ k₁, ?_⟩).symm
+  refine (torPi_eq_iff.mpr ⟨planarShift Λ k₀ k₁, ?_⟩).symm
   ext i
   fin_cases i
   · change _ = torNode R a b 0 + latticeVec Λ (planarShift Λ k₀ k₁) 0
@@ -75,16 +75,16 @@ def torCentres (R : ℝ) (N : ℕ) : Set (Tor Λ) :=
   (fun m : ℤ × ℤ => torPi Λ (torNode R m.1 m.2)) '' (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)
 
 
-theorem torNode_eq_FXC1 (R : ℝ) (a b : ℤ) :
+theorem flatTorus_torNode_eq (R : ℝ) (a b : ℤ) :
     DifferentialGeometry.FlatTorus.torNode R a b = torNode R a b := by
   ext i
   fin_cases i <;> rfl
 
-theorem planeL_eq_FXC1 : DifferentialGeometry.FlatTorus.planeL = planeL := by
+theorem flatTorus_planeL_eq : DifferentialGeometry.FlatTorus.planeL = planeL := by
   ext x i
   rfl
 
-def torusPeriods_FXC1 (Λ : TorusPeriods) :
+def toFlatTorusPeriods (Λ : TorusPeriods) :
     DifferentialGeometry.FlatTorus.TorusPeriods where
   L := Λ.L
   pos := Λ.pos
@@ -94,11 +94,11 @@ def torusPeriods_FXC1 (Λ : TorusPeriods) :
   surj := torPi_surjective Λ
   period := by
     intro x n
-    refine (torPi_eq_iff_FXC1.mpr ⟨TorusGroup.ofInts Λ n, ?_⟩).symm
+    refine (torPi_eq_iff.mpr ⟨TorusGroup.ofInts Λ n, ?_⟩).symm
     rfl
   fiber := by
     intro x y
-    rw [torPi_eq_iff_FXC1]
+    rw [torPi_eq_iff]
     constructor
     · rintro ⟨n, hn⟩
       exact ⟨n.toInts, hn⟩
@@ -106,7 +106,7 @@ def torusPeriods_FXC1 (Λ : TorusPeriods) :
       exact ⟨TorusGroup.ofInts Λ n, hn⟩
   dist_le := by
     intro x y
-    simpa only [DifferentialGeometry.FlatTorus.TorusPeriods.dist, planeL_eq_FXC1] using
+    simpa only [DifferentialGeometry.FlatTorus.TorusPeriods.dist, flatTorus_planeL_eq] using
       dist_torPi_le Λ x y
   dist_ge := by
     intro x y r _ h
@@ -114,10 +114,10 @@ def torusPeriods_FXC1 (Λ : TorusPeriods) :
     intro n
     exact h n.toInts
 
-theorem torDist_eq_FXC1 (Λ : TorusPeriods) (x y : Tor Λ) :
+theorem torMS_dist_eq (Λ : TorusPeriods) (x y : Tor Λ) :
     @Dist.dist (Tor Λ) (torMS Λ).toDist x y = dist x y := rfl
 
-theorem centres_image_FXC1 (Λ : TorusPeriods) (R : ℝ) (N : ℕ) :
+theorem torCentres_eq_image (Λ : TorusPeriods) (R : ℝ) (N : ℕ) :
     torPi Λ '' ((fun m : ℤ × ℤ => DifferentialGeometry.FlatTorus.torNode R m.1 m.2) ''
       (Ico (0 : ℤ) N ×ˢ Ico (0 : ℤ) N)) = torCentres Λ R N := by
   rw [Set.image_image]
@@ -131,12 +131,12 @@ theorem torCentres_cover (hR : 0 < R) (hN : 0 < N) (hL2 : Λ.L 2 ≤ R / 2)
     (p : Tor Λ) : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
   have hres : ∃ j ∈ torCentres Λ R N, dist p j ≤ R := by
     have h := (DifferentialGeometry.FlatTorus.TorusPeriods.exists_separated_net
-      (torusPeriods_FXC1 Λ) hR N hL0 hL1 hL2).2.1
-    dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+      (toFlatTorusPeriods Λ) hR N hL0 hL1 hL2).2.1
+    dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
       DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-    rw [centres_image_FXC1 Λ R N] at h
+    rw [torCentres_eq_image Λ R N] at h
     obtain ⟨j, hj, hd⟩ := h p
-    exact ⟨j, hj, by rwa [torDist_eq_FXC1] at hd⟩
+    exact ⟨j, hj, by rwa [torMS_dist_eq] at hd⟩
   exact (fun _ : 0 < N => hres) hN
 
 include hL0 hL1 in
@@ -144,11 +144,11 @@ theorem torCentres_sep (hR : 0 < R) {a b a' b' : ℤ} (ha : a ∈ Ico (0 : ℤ) 
     (hb : b ∈ Ico (0 : ℤ) N) (ha' : a' ∈ Ico (0 : ℤ) N) (hb' : b' ∈ Ico (0 : ℤ) N)
     (hne : ¬ (a = a' ∧ b = b')) :
     R ≤ dist (torPi Λ (torNode R a b)) (torPi Λ (torNode R a' b')) := by
-  have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (torusPeriods_FXC1 Λ)
+  have h := DifferentialGeometry.FlatTorus.TorusPeriods.exists_sep (toFlatTorusPeriods Λ)
     hR N hL0 hL1 ha hb ha' hb' hne
-  dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [torDist_eq_FXC1, torDist_eq_FXC1] at h
-  rw [← torNode_eq_FXC1 R a b, ← torNode_eq_FXC1 R a' b']
+  dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
+  rw [torMS_dist_eq, torMS_dist_eq] at h
+  rw [← flatTorus_torNode_eq R a b, ← flatTorus_torNode_eq R a' b']
   exact h
 
 end Net

@@ -140,9 +140,9 @@ theorem partialDeriv2_chartGramOnE_realizeMetricAt_sub_eq
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a
             (chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂) α l b) z) y :=
     (fderiv_sub
-      (gramD1_diffAt (I := I) (realizeMetricAt (I := I) g_bg u₁)
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₁)
         α a l b hy)
-      (gramD1_diffAt (I := I) (realizeMetricAt (I := I) g_bg u₂)
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) (realizeMetricAt (I := I) g_bg u₂)
         α a l b hy)).symm
   rw [hfd_sub]
   have hev : (fun z => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) a

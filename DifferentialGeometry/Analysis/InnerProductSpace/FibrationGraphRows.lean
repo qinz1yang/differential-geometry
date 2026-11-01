@@ -17,7 +17,7 @@ variable {V F K : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [Finit
   [NormedAddCommGroup F] [InnerProductSpace ℝ F] [FiniteDimensional ℝ F]
   [NormedAddCommGroup K] [InnerProductSpace ℝ K]
 
-theorem fc06_row (G : F →L[ℝ] K) (T : F →L[ℝ] WithLp 2 (F × K))
+theorem graph_projection_surjective_and_norm_bounds_of_approximation (G : F →L[ℝ] K) (T : F →L[ℝ] WithLp 2 (F × K))
     (hgraph : ∀ z, T z = WithLp.toLp 2 (z, G z)) {b ℓ a e : ℝ} (hT : ‖T‖ ≤ b)
     (L : V →L[ℝ] F) (hL : ‖L‖ ≤ ℓ) (ha : 0 < a) (hLadj : ∀ z, a * ‖z‖ ≤ ‖L.adjoint z‖)
     (D : V →L[ℝ] WithLp 2 (F × K)) (herror : ‖D - T.comp L‖ ≤ e) (he : e < a) :
@@ -65,7 +65,7 @@ section FC46
 
 open ParameterSelection
 
-theorem fc46_row {ι : Type*} [Finite ι] {r : ι → ι → Prop}
+theorem exists_positive_choice_of_acyclic_bounds {ι : Type*} [Finite ι] {r : ι → ι → Prop}
     (hr : ∀ i, ¬ Relation.TransGen r i i) (A : ∀ i, (∀ j, r j i → ℝ) → Set ℝ)
     (hA : ∀ i (v : ∀ j, r j i → ℝ), (∀ j hj, 0 < v j hj) →
       (∃ U : Finset ℝ, (∀ b ∈ U, 0 < b) ∧ A i v = {x | 0 < x ∧ ∀ b ∈ U, x < b}) ∨

@@ -34,68 +34,68 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_add_left
+lemma inner_add_left
     (g : SmoothRiemannianMetric I M) (x : M) (v w y : TangentSpace I x) :
     g.inner x (v + w) y = g.inner x v y + g.inner x w y := by
   rw [map_add (g.inner x), add_apply]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_add_right
+lemma inner_add_right
     (g : SmoothRiemannianMetric I M) (x : M) (v y w : TangentSpace I x) :
     g.inner x v (y + w) = g.inner x v y + g.inner x v w :=
   ContinuousLinearMap.map_add (g.inner x v) y w
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_smul_left
+lemma inner_smul_left
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v y : TangentSpace I x) :
     g.inner x (c • v) y = c * g.inner x v y := by
   rw [map_smul (g.inner x), smul_apply, smul_eq_mul]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_smul_right
+lemma inner_smul_right
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) (c : ℝ)
     (y : TangentSpace I x) :
     g.inner x v (c • y) = c * g.inner x v y := by
   rw [ContinuousLinearMap.map_smul, smul_eq_mul]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_zero_left
+lemma inner_zero_left
     (g : SmoothRiemannianMetric I M) (x : M) (y : TangentSpace I x) :
     g.inner x (0 : TangentSpace I x) y = 0 := by
   rw [map_zero, zero_apply]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_neg_left
+lemma inner_neg_left
     (g : SmoothRiemannianMetric I M) (x : M) (v y : TangentSpace I x) :
     g.inner x (-v) y = - g.inner x v y := by
   rw [map_neg, neg_apply]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_neg_right
+lemma inner_neg_right
     (g : SmoothRiemannianMetric I M) (x : M) (v y : TangentSpace I x) :
     g.inner x v (-y) = - g.inner x v y := by
   rw [ContinuousLinearMap.map_neg]
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_add_diag
+lemma inner_add_add
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) :
     g.inner x (v + w) (v + w) =
       g.inner x v v + 2 * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x v w (v + w),
-    g_inner_add_right g x v v w, g_inner_add_right g x w v w]
+  rw [inner_add_left g x v w (v + w),
+    inner_add_right g x v v w, inner_add_right g x w v w]
   have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
   rw [hsymm]; ring
 
 omit [Module.Finite ℝ E] in
-lemma g_inner_smul_add_diag
+lemma inner_smul_add_smul_add
     (g : SmoothRiemannianMetric I M) (x : M) (t : ℝ) (v w : TangentSpace I x) :
     g.inner x (t • v + w) (t • v + w) =
       t * t * g.inner x v v + 2 * t * g.inner x v w + g.inner x w w := by
-  rw [g_inner_add_left g x (t • v) w (t • v + w),
-    g_inner_add_right g x (t • v) (t • v) w,
-    g_inner_add_right g x w (t • v) w]
-  rw [g_inner_smul_left g x t v (t • v), g_inner_smul_right g x v t v,
-    g_inner_smul_left g x t v w, g_inner_smul_right g x w t v]
+  rw [inner_add_left g x (t • v) w (t • v + w),
+    inner_add_right g x (t • v) (t • v) w,
+    inner_add_right g x w (t • v) w]
+  rw [inner_smul_left g x t v (t • v), inner_smul_right g x v t v,
+    inner_smul_left g x t v w, inner_smul_right g x w t v]
   have hsymm : g.inner x w v = g.inner x v w := g.symm x w v
   rw [hsymm]; ring
 
@@ -104,16 +104,16 @@ private lemma g_norm_const_smul
     (g : SmoothRiemannianMetric I M) (x : M) (c : ℝ) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (c • v) (c • v)) =
       |c| * Real.sqrt (g.inner x v v) := by
-  rw [g_inner_smul_left g x c v (c • v), g_inner_smul_right g x v c v]
+  rw [inner_smul_left g x c v (c • v), inner_smul_right g x v c v]
   rw [show c * (c * g.inner x v v) = c ^ 2 * g.inner x v v from by ring]
   rw [Real.sqrt_mul (sq_nonneg c)]
   rw [Real.sqrt_sq_eq_abs]
 
 omit [Module.Finite ℝ E] in
-lemma g_norm_neg
+lemma sqrt_inner_neg_neg
     (g : SmoothRiemannianMetric I M) (x : M) (v : TangentSpace I x) :
     Real.sqrt (g.inner x (-v) (-v)) = Real.sqrt (g.inner x v v) := by
-  rw [g_inner_neg_left g x v (-v), g_inner_neg_right g x v v]
+  rw [inner_neg_left g x v (-v), inner_neg_right g x v v]
   simp
 
 private lemma exists_bound_continuous_compactSpace
@@ -220,7 +220,7 @@ theorem HasWeakRiemannianGradLp.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (Y x) = 0
-      exact g_inner_zero_left g x (Y x)
+      exact inner_zero_left g x (Y x)
     rw [hcongr]
     exact aestronglyMeasurable_const
   · intro X _
@@ -229,7 +229,7 @@ theorem HasWeakRiemannianGradLp.zero
         (fun _ : M => (0 : ℝ)) := by
       funext x
       change g.inner x (0 : TangentSpace I x) (X x) = 0
-      exact g_inner_zero_left g x (X x)
+      exact inner_zero_left g x (X x)
     rw [h_LHS]
     rw [show (fun x : M => (0 : ℝ) * divergenceG (I := I) g X x) =
         (fun _ : M => (0 : ℝ)) from by funext x; simp]
@@ -247,7 +247,7 @@ theorem MemW1pIntrinsicLp.zero
       (fun _ : M => (0 : ℝ)) := by
     funext x
     change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-    rw [g_inner_zero_left g x (0 : TangentSpace I x)]
+    rw [inner_zero_left g x (0 : TangentSpace I x)]
     exact Real.sqrt_zero
   rw [hcongr]
   exact MemLp.zero
@@ -276,7 +276,7 @@ theorem HasWeakRiemannianGradLp.add
         (fun x : M => g.inner x (G x) (Y x) +
           g.inner x (G' x) (Y x)) := by
       funext x
-      exact g_inner_add_left g x (G x) (G' x) (Y x)
+      exact inner_add_left g x (G x) (G' x) (Y x)
     rw [hcongr]
     exact (h₁.1 Y).add (h₂.1 Y)
   · intro X hX
@@ -284,11 +284,11 @@ theorem HasWeakRiemannianGradLp.add
         g.inner x ((fun y : M => G y + G' y) x) (X x) =
           g.inner x (G x) (X x) + g.inner x (G' x) (X x) := by
       intro x
-      exact g_inner_add_left g x (G x) (G' x) (X x)
+      exact inner_add_left g x (G x) (G' x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     have hX_norm_cont : Continuous (fun x : M =>
         Real.sqrt (g.inner x (X x) (X x))) :=
-      continuous_g_norm_smooth_section g X
+      continuous_sqrt_inner_smooth_section g X
     obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
     have h_bound_aux : ∀ (W : M → E), ∀ x : M,
         |g.inner x (W x) (X x)| ≤
@@ -436,7 +436,7 @@ theorem HasWeakRiemannianGradLp.const_smul
         g.inner x ((fun y : M => c • G y) x) (Y x)) =
         (fun x : M => c * g.inner x (G x) (Y x)) := by
       funext x
-      exact g_inner_smul_left g x c (G x) (Y x)
+      exact inner_smul_left g x c (G x) (Y x)
     rw [hcongr]
     exact (h.1 Y).const_mul c
   · intro X hX
@@ -444,7 +444,7 @@ theorem HasWeakRiemannianGradLp.const_smul
         g.inner x ((fun y : M => c • G y) x) (X x) =
           c * g.inner x (G x) (X x) := by
       intro x
-      exact g_inner_smul_left g x c (G x) (X x)
+      exact inner_smul_left g x c (G x) (X x)
     rw [integral_congr_ae (Filter.Eventually.of_forall hpt)]
     rw [integral_const_mul c]
     rw [h.pairing_eq X hX]
@@ -544,7 +544,7 @@ theorem MemW1pIntrinsicLp.sub_of_aestronglyMeasurable_norm
             ((fun y : M => -G' y) x))) =
           (fun x : M => Real.sqrt (g.inner x (G' x) (G' x))) := by
         funext x
-        exact g_norm_neg g x (G' x)
+        exact sqrt_inner_neg_neg g x (G' x)
       rw [hcongr]
       exact hG'_p
   have h_neg_v_unfold : ∃ G'' : M → E,
@@ -571,7 +571,7 @@ theorem MemW1pIntrinsicLp.sub_of_aestronglyMeasurable_norm
             Real.sqrt (g.inner x (-G' x) (-G' x))) =
             (fun x : M => Real.sqrt (g.inner x (G' x) (G' x))) := by
           funext x
-          exact g_norm_neg g x (G' x)
+          exact sqrt_inner_neg_neg g x (G' x)
         rw [hcongr]
         exact hG'_p
       exact HasWeakRiemannianGradLp.add (I := I) (M := M) hp hG_weak h_neg_G'
@@ -592,7 +592,7 @@ theorem MemW1pIntrinsicLp.sub_of_aestronglyMeasurable_norm
     · refine Filter.Eventually.of_forall (fun x => ?_)
       have htri := SmoothRiemannianMetric.gNorm_add_le g x (G x) (-G' x)
       have h_neg_norm : Real.sqrt (g.inner x (-G' x) (-G' x)) =
-          Real.sqrt (g.inner x (G' x) (G' x)) := g_norm_neg g x (G' x)
+          Real.sqrt (g.inner x (G' x) (G' x)) := sqrt_inner_neg_neg g x (G' x)
       rw [h_neg_norm] at htri
       have hLHS_nn : 0 ≤ Real.sqrt (g.inner x (G x + -G' x) (G x + -G' x)) :=
         Real.sqrt_nonneg _
@@ -650,7 +650,7 @@ theorem w1pNormIntrinsicLp_zero
           (fun _ : M => (0 : ℝ)) := by
         funext x
         change Real.sqrt (g.inner x (0 : TangentSpace I x) (0 : TangentSpace I x)) = 0
-        rw [g_inner_zero_left g x (0 : TangentSpace I x)]
+        rw [inner_zero_left g x (0 : TangentSpace I x)]
         exact Real.sqrt_zero
       rw [hcongr]
       exact eLpNorm_zero
@@ -690,7 +690,7 @@ theorem HasWeakRiemannianGradLp.pairing_inner_diff_eq_zero
       (I := I) (M := M) g
   have hX_norm_cont : Continuous (fun x : M =>
       Real.sqrt (g.inner x (X x) (X x))) :=
-    continuous_g_norm_smooth_section g X
+    continuous_sqrt_inner_smooth_section g X
   obtain ⟨C_X, hC_X⟩ := exists_bound_continuous_compactSpace hX_norm_cont
   have h_bound_G : ∀ x : M, |g.inner x (G x) (X x)| ≤
       C_X * Real.sqrt (g.inner x (G x) (G x)) := by
@@ -763,7 +763,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
     (h₁.1 σ).sub (h₂.1 σ)
   have hσ_norm_cont : Continuous (fun x : M =>
       Real.sqrt (g.inner x (σ x) (σ x))) :=
-    continuous_g_norm_smooth_section g σ
+    continuous_sqrt_inner_smooth_section g σ
   obtain ⟨C_σ, hC_σ⟩ := exists_bound_continuous_compactSpace hσ_norm_cont
   have h_bound_aux : ∀ (W : M → E), ∀ x : M,
       |g.inner x (W x) (σ x)| ≤
@@ -834,7 +834,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
         (riemannianVolumeMeasure I M g) := by
       have hφσ_norm_cont : Continuous (fun x : M =>
           Real.sqrt (g.inner x (φσ x) (φσ x))) :=
-        continuous_g_norm_smooth_section g φσ
+        continuous_sqrt_inner_smooth_section g φσ
       obtain ⟨C_φσ, hC_φσ⟩ := exists_bound_continuous_compactSpace hφσ_norm_cont
       have hG_int : Integrable (fun x : M => Real.sqrt (g.inner x (G x) (G x)))
           (riemannianVolumeMeasure I M g) := memLp_one_iff_integrable.mp hG_p
@@ -858,7 +858,7 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
         (riemannianVolumeMeasure I M g) := by
       have hφσ_norm_cont : Continuous (fun x : M =>
           Real.sqrt (g.inner x (φσ x) (φσ x))) :=
-        continuous_g_norm_smooth_section g φσ
+        continuous_sqrt_inner_smooth_section g φσ
       obtain ⟨C_φσ, hC_φσ⟩ := exists_bound_continuous_compactSpace hφσ_norm_cont
       have hG'_int : Integrable (fun x : M =>
           Real.sqrt (g.inner x (G' x) (G' x)))
@@ -887,8 +887,8 @@ theorem HasWeakRiemannianGradLp.pairing_diff_smooth_aeEq_zero
     intro x
     change g.inner x (G x) (φ x • σ x) - g.inner x (G' x) (φ x • σ x) =
         φ x * (g.inner x (G x) (σ x) - g.inner x (G' x) (σ x))
-    rw [g_inner_smul_right g x (G x) (φ x) (σ x),
-      g_inner_smul_right g x (G' x) (φ x) (σ x)]
+    rw [inner_smul_right g x (G x) (φ x) (σ x),
+      inner_smul_right g x (G' x) (φ x) (σ x)]
     ring
   rw [show (fun x : M => φ x •
       (g.inner x (G x) (σ x) - g.inner x (G' x) (σ x))) =

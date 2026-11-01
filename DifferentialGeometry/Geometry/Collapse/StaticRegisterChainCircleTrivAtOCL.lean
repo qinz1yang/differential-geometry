@@ -78,7 +78,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem circleParent_eq :
     (S.closedStagesAt B hT hεr A zero).A.circle.restrictParent
@@ -92,7 +92,7 @@ theorem circleParent_eq :
     obtain ⟨hp, -⟩ :=
       (S.closedStagesAt B hT hεr A zero).A.circle.exists_of_mem_restrictParent hx
     obtain ⟨hq, hR⟩ := (S.circleStage74 A).exists_of_mem_restrictParent hp
-    exact ⟨M.ψ.symm x, S.chain.mem_circleDomain_of_EFE (S.circleProj A ⟨x, hq⟩).2 hR,
+    exact ⟨M.ψ.symm x, S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (S.circleProj A ⟨x, hq⟩).2 hR,
       M.ψ.apply_symm_apply x⟩
   · rintro ⟨p, hp, hpx⟩
     have hU : p ∈ gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets 0 := by
@@ -125,7 +125,7 @@ theorem circleTotal_comm
         (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen x) := by
   rfl
 
-def circleCutFactsAt2_OCL (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+def circleCutFactsOfSaturation (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (hsat : (S.closedStagesAt B hT hεr A zero).cut.M₃ =
       (S.closedStagesAt B hT hεr A zero).cut.circleRegion) :
     CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A

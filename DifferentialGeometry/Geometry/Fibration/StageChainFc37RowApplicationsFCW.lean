@@ -77,7 +77,7 @@ theorem eventually_edge_disk_bundle_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
               Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}),
             type_of% (C.edge_disk_bundle_row A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
               (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt) := by
-  refine (eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀).imp fun Lc h1 => h1.imp fun η₀ h2 =>
+  refine (eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀).imp fun Lc h1 => h1.imp fun η₀ h2 =>
     ⟨h2.1, h2.2.1, h2.2.2.imp fun w₀ h3 => ⟨h3.1, ?_⟩⟩
   have htail := h3.2
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand

@@ -25,10 +25,10 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
-  {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε)
+  {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollar W g K A w₀ ε)
 
 theorem isOpen_cuspNbhd35 (b : Fin P.cusp.count) : IsOpen (P.cuspNbhd35 b) :=
   letI : EMetricSpace W.Carrier := inducedEMetricSpace g
@@ -93,7 +93,7 @@ theorem mem_cuspNbhd35_of_distanceToBoundary_lt {p : W.Carrier}
       change edist y p < ENNReal.ofReal 35
       simpa only [edist_comm] using hpy⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -129,7 +129,7 @@ theorem M₁_subset_buffer (Z : Set W.Carrier) :
       have hx' : distanceToBoundary W g x < ENNReal.ofReal 35 := by
         rw [hdist x]
         rwa [Metric.mem_thickening_iff_infEDist_lt] at hx
-      obtain ⟨i, hi⟩ := S.packet.toBoundaryCollarPacket.mem_cuspNbhd35_of_distanceToBoundary_lt
+      obtain ⟨i, hi⟩ := S.packet.toBoundaryCollar.mem_cuspNbhd35_of_distanceToBoundary_lt
         hx'
       exact mem_iUnion.mpr ⟨i, Or.inl hi⟩
     have hnot : ¬ Metric.infEDist p (W.model.boundary W.Carrier) < ENNReal.ofReal 35 := by

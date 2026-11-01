@@ -249,7 +249,7 @@ theorem tensorChartComponentScalar_eLpNorm_le
           (tensorL2Norm (I := I) (M := M) g r s S.toCcTensor.toFun) ≤
         ENNReal.ofReal C₀ * (‖S‖₊ : ℝ≥0∞) :=
     mul_le_mul_of_nonneg_left
-      (ofReal_tensorL2Norm_le_norm_ennreal (I := I) (M := M) g r s S)
+      (ofReal_tensorL2Norm_le_nnnorm (I := I) (M := M) g r s S)
       (by exact zero_le)
   exact h_smoothCc'.trans h_rhs_le
 
@@ -291,7 +291,7 @@ private lemma sqrt_g_inner_gradFun_eq_zero_of_scalar_zero
   simp
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-lemma eLpNorm_sqrt_g_inner_gradFun_eq_zero_of_inactive
+lemma eLpNorm_grad_tensorChartComponentScalar_eq_zero_of_notMem_activeFinset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
     (S : SmoothCcTensor g r s)
@@ -343,7 +343,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive
+lemma wkpNormChart_tensorChartComponentScalar_eq_zero_of_notMem_activeFinset
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     {α : M} (hα : α ∉ chartAtlasPOUActiveFinset I M)
     (S : SmoothCcTensor g r s)

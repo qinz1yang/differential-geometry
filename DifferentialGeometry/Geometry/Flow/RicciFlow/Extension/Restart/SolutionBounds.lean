@@ -284,7 +284,7 @@ theorem ric_quad_le_of_realizes
   have htrace : ∀ i j, metricRicciAt g x (vec2 (I := I) (basis i) (basis j))
       = ∑ a, Rm04sec x (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
     intro i j
-    have hcomp := ricciFromRm13_comp_eq_rm04_trace (I := I) g basis
+    have hcomp := ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace (I := I) g basis
       (identityInvMetric (Idx := Fin (Module.finrank ℝ (TangentSpace I x)))) hinv
       (Rm13 x) (Rm04sec x) hLower i j
     have hlhs : metricRicciAt g x (vec2 (I := I) (basis i) (basis j))

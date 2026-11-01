@@ -30,22 +30,22 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
   (A : SmoothStageBases74 S) (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
 
-def slimExitAt_OCL (hK : 5 ≤ K) :
+def slimExit (hK : 5 ≤ K) :
     SlimExit74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
   Classical.choice (S.nonempty_slimExit B hT hεr (S.zsp02SmoothExit74 hεr)
     (S.stagesAtZ B hT hεr A) hK)
 
-theorem closed_rows_gate5_OCL (hK : 5 ≤ K)
+theorem closed_rows_and_certificate_of_junction_data (hK : 5 ≤ K)
     (hsat : (S.stagesAtZ B hT hεr A).cut.M₃ = (S.stagesAtZ B hT hεr A).cut.circleRegion)
-    (faces : EDP05HorizontalExitU74 (S.stagesAtZ B hT hεr A)
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
-        (S.slimExitAt_OCL B hT hεr A hK))
+        (S.slimExit B hT hεr A hK))
       (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
       (S.finalExitAtZ B hT hNb hcw hεr A Htail hsat))
     (rims : JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       ((S.stagesAtZ B hT hεr A).rows
         (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
-          (S.slimExitAt_OCL B hT hεr A hK))
+          (S.slimExit B hT hεr A hK))
         (S.edgeExitAtZ B hT hNb hcw hεr A Htail)
         (S.finalExitAtZ B hT hNb hcw hεr A Htail hsat)))
     (hdesc : ∀ e, CornerDescent74 faces.facts rims e)
@@ -53,7 +53,7 @@ theorem closed_rows_gate5_OCL (hK : 5 ≤ K)
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate4 B hT hNb hcw hεr A Htail (S.slimExitAt_OCL B hT hεr A hK) hsat faces
+  S.closed_rows_gate4 B hT hNb hcw hεr A Htail (S.slimExit B hT hεr A hK) hsat faces
     rims hdesc hrank
 
 end At

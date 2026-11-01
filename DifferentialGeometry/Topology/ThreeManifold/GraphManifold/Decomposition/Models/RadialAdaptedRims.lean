@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialEdgeLink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSafeNeighbourhoods
 
@@ -23,13 +23,13 @@ def radialRims : RimChartLayer carrier radialEdgeLayer radialCircleRegion where
   rim_label h := Fin.elim0 h
   rim_disjoint h := Fin.elim0 h
 
-def radialGlobalFaceLink : GlobalFaceLinkV2 radialPrepared.globalFaces radialCircleRegion
+def radialGlobalFaceLink : GlobalFaceLinkWithCorners radialPrepared.globalFaces radialCircleRegion
     radialCircleRestriction where
   range_subset := fun _ _ => mem_univ _
   faceIndex := Equiv.refl (Fin 2)
   defining_eq _ _ := rfl
 
-def radialLabelledCompatibility : LabelledCornerCompatibilityV2 radialPrepared radialEdgeLayer
+def radialLabelledCompatibility : CornerCompatibility radialPrepared radialEdgeLayer
     radialCircleRegion radialRims where
   edgeLink := radialEdgeComponentsLink
   circleLink := radialCircleRestriction
@@ -38,7 +38,7 @@ def radialLabelledCompatibility : LabelledCornerCompatibilityV2 radialPrepared r
     change Fin 0 ≃ radialRows.edge.EdgeEnd
     exact Equiv.equivOfIsEmpty _ _
   corner_center k := Fin.elim0 k
-  endpoint_label h := Fin.elim0 h
+  handleEnd_eq_endOfCorner h := Fin.elim0 h
   first_label h := Fin.elim0 h
   second_label h := Fin.elim0 h
   height_eq h := Fin.elim0 h
@@ -50,7 +50,7 @@ theorem radial_rim_product : ∀ h b,
     RimProductAt (radialRims.rimChart h b) (radialEdgeLayer.handle h) b :=
   fun h => Fin.elim0 h
 
-def radialAdapted : AdaptedEdgeRimDataV2 radialPrepared radialSafe where
+def radialAdapted : AdaptedEdgeRimWithLocalCorners radialPrepared radialSafe where
   edges := radialEdgeLayer
   circ := radialCircleRegion
   components := radialEdgeComponentsLink

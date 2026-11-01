@@ -103,9 +103,9 @@ private theorem solitonModelCovering_lift_pullback
   have hd : mfderiv CylinderI I Lift x = mfderiv CylinderI I cover x := by
     ext v
     have hcomp := mfderiv_comp_apply x
-      (UniversalCover.proj_deriv_id (I := I) (Lift x)).mdifferentiableAt
+      (UniversalCover.proj_hasMFDerivAt_id (I := I) (Lift x)).mdifferentiableAt
       (Lift.mdifferentiable (by decide) x) v
-    rw [(UniversalCover.proj_deriv_id (I := I) (Lift x)).mfderiv, hfff] at hcomp
+    rw [(UniversalCover.proj_hasMFDerivAt_id (I := I) (Lift x)).mfderiv, hfff] at hcomp
     exact hcomp.symm
   rw [hd]
   have hm := solitonModelCovering_metric hcover x v w

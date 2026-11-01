@@ -75,47 +75,47 @@ def C14BdryStagedRequestsBSTG.inf (R₁ R₂ : C14BdryStagedRequestsBSTG) :
   εN_pos P V := lt_min (R₁.εN_pos P V) (R₂.εN_pos P V)
   rd_pos P V a e := lt_min (R₁.rd_pos P V a e) (R₂.rd_pos P V a e)
 
-def bdryβd_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
+def bdryβdOfRequests (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
   min (Rq.βd P V) (P.β 1 / 2)
 
-def bdryεN_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
+def bdryεNOfRequests (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
   Rq.εN P V
 
 def bdryH (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
-  max 1 (Rq.H P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V))
+  max 1 (Rq.H P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V))
 
-def bdryRd_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
-  min (Rq.rd P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V)) (1 / (200 * bdryH Rq P V))
+def bdryRdOfRequests (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) : ℝ :=
+  min (Rq.rd P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V)) (1 / (200 * bdryH Rq P V))
 
-theorem bdryβd_pos_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
-    0 < bdryβd_BSTG Rq P V :=
+theorem bdryβdOfRequests_pos (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
+    0 < bdryβdOfRequests Rq P V :=
   lt_min (Rq.βd_pos P V) (half_pos P.β₁_pos)
 
-theorem bdryβd_lt_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
-    bdryβd_BSTG Rq P V < P.β 1 :=
+theorem bdryβdOfRequests_lt (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
+    bdryβdOfRequests Rq P V < P.β 1 :=
   (min_le_right _ _).trans_lt (half_lt_self P.β₁_pos)
 
 theorem bdryεN_pos (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
-    0 < bdryεN_BSTG Rq P V :=
+    0 < bdryεNOfRequests Rq P V :=
   Rq.εN_pos P V
 
 theorem one_le_bdryH (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
     1 ≤ bdryH Rq P V :=
   le_max_left _ _
 
-theorem bdryRd_pos_BSTG (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
-    0 < bdryRd_BSTG Rq P V := by
+theorem bdryRdOfRequests_pos (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
+    0 < bdryRdOfRequests Rq P V := by
   have hH : 0 < bdryH Rq P V := one_pos.trans_le (one_le_bdryH Rq P V)
   exact lt_min (Rq.rd_pos _ _ _ _) (div_pos one_pos (mul_pos (by norm_num) hH))
 
 theorem bdryH_mul_bdryRd_lt (Rq : C14BdryStagedRequestsBSTG) (P : C14Pre) (V : ℝ) :
-    100 * bdryH Rq P V * bdryRd_BSTG Rq P V < 1 := by
+    100 * bdryH Rq P V * bdryRdOfRequests Rq P V < 1 := by
   have hH : 0 < bdryH Rq P V := one_pos.trans_le (one_le_bdryH Rq P V)
-  have h1 : bdryRd_BSTG Rq P V ≤ 1 / (200 * bdryH Rq P V) := min_le_right _ _
+  have h1 : bdryRdOfRequests Rq P V ≤ 1 / (200 * bdryH Rq P V) := min_le_right _ _
   have h2 : 100 * bdryH Rq P V * (1 / (200 * bdryH Rq P V)) = 1 / 2 := by
     field_simp
     ring
-  calc 100 * bdryH Rq P V * bdryRd_BSTG Rq P V
+  calc 100 * bdryH Rq P V * bdryRdOfRequests Rq P V
       ≤ 100 * bdryH Rq P V * (1 / (200 * bdryH Rq P V)) :=
         mul_le_mul_of_nonneg_left h1 (by positivity)
     _ = 1 / 2 := h2

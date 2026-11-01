@@ -80,7 +80,7 @@ theorem C14Tol.slimZeroAccuracy_lt (t : C14Tol) : t.θs ^ 2 / (2 * 10 ^ 6) < t.�
   have : 0 < t.θs ^ 2 := by have := t.θs_pos; positivity
   apply div_lt_div_of_pos_left this (by positivity) (by norm_num)
 
-theorem tcp03_ν_FAM2b :
+theorem threeSplittingExclusionThreshold_div_three_pos_and_lt_one :
     0 < threeSplittingExclusionThreshold.{0, 0} / 3 ∧
       threeSplittingExclusionThreshold.{0, 0} / 3 < 1 := by
   have h0 := threeSplittingExclusionThreshold_pos.{0, 0}
@@ -269,36 +269,36 @@ theorem C14Pre.edge_zero_comparison (P : C14Pre) (hP : egp04StagedRq.Meets P)
     hvs P.e_lt P.T_Δ P.T_Λz hζ0 (hζ.trans (min_le_left _ _)) (hζ.trans (min_le_right _ _)) hεr
 
 def tcp03σ (t : C14Tol) : ℝ :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose
 
 def tcp03η₂ (t : C14Tol) : ℝ :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose
 
 def tcp03γ₀ (t : C14Tol) : ℝ :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.2.choose
 
 def tcp03η₁ (t : C14Tol) : ℝ :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose
 
 theorem tcp03σ_pos (t : C14Tol) : 0 < tcp03σ t :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.1
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.1
 
 theorem tcp03η₂_pos (t : C14Tol) : 0 < tcp03η₂ t :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.1
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.1
 
 theorem tcp03γ₀_pos (t : C14Tol) : 0 < tcp03γ₀ t :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.1
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.2.choose_spec.1
 
 theorem tcp03η₁_pos (t : C14Tol) : 0 < tcp03η₁ t :=
-  (tcp03_zero_row t.θ2_pos t.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose_spec.1
+  (exists_coisometric_zero_comparison t.θ2_pos t.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose_spec.1
 
 def tcp03StagedRq : C14StagedRequests :=
   { C14StagedRequests.trivial with
@@ -352,8 +352,8 @@ theorem C14Pre.circle_zero_comparison (P : C14Pre) (hP : tcp03StagedRq.Meets P)
   have hη₂ : P.β 2 ≤ tcp03η₂ P.toC14Tol := by
     rw [P.β_two]; exact hβ₂.trans (min_le_left _ _)
   have hζ0 : 0 < P.ζ := P.β₁_pos.trans P.β₁_lt_ζ
-  exact (tcp03_zero_row P.θ2_pos P.θ2_lt tcp03_ν_FAM2b.1
-    tcp03_ν_FAM2b.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose_spec.2
+  exact (exists_coisometric_zero_comparison P.θ2_pos P.θ2_lt threeSplittingExclusionThreshold_div_three_pos_and_lt_one.1
+    threeSplittingExclusionThreshold_div_three_pos_and_lt_one.2).choose_spec.2.2.choose_spec.2.choose_spec.2.choose_spec.2
     F.toLocalChartPacketsZ P.Λ_pos.le (C14PreScale.one_le_Δ P.toC14PreScale)
     P.LΛ_lt P.e_lt P.T_Δ hν hβ3 hσ hη₂ hP.γ_le hP.β₁_le hζ0 hP.ζ_le
     (P.εr_lt_cap.trans_le hP.cap_le).le P.T_Λz hL

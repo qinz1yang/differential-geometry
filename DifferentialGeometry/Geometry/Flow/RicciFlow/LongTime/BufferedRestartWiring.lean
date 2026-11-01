@@ -12,7 +12,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem lateCutBallInputs_pointwise_S32 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_lateCutBallInputs_pointwise {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {B : BufferedPersistentCores F K}
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation) :
@@ -73,7 +73,7 @@ theorem lateCutBallInputs_pointwise_S32 {P : OrientedThreeStage.{u}} {g : P.Metr
     rw [ENNReal.ofReal_lt_ofReal_iff (by linarith [hAs0])]
     linarith
 
-theorem exists_restart_ball_inputs_S32 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_restart_truncation_ball_inputs {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (base : ∀ i : Fin B.count, HyperbolicTruncation (B.model i))
     (slices : ℕ → RegularSlice F.observation)
@@ -94,7 +94,7 @@ theorem exists_restart_ball_inputs_S32 {P : OrientedThreeStage.{u}} {g : P.Metri
             ((B.restart T hT).model i).basepoint
             (((B.restart T hT).accuracy (slices j).time)⁻¹ / 2) ⊆
           interior (Set.range (trunc (B.restart T hT) base level two_le j i).inclusion)) := by
-  obtain ⟨N₀, level, two_le, hpt⟩ := lateCutBallInputs_pointwise_S32 base slices
+  obtain ⟨N₀, level, two_le, hpt⟩ := exists_lateCutBallInputs_pointwise base slices
   obtain ⟨T, hT, hlarge⟩ := eventually_accuracy_inv_large B N₀
   have hlate : ∀ j : ℕ, ⌈(B.restart T hT).start⌉₊ ≤ j →
       N₀ ≤ (B.accuracy (slices j).time)⁻¹ := fun j hj =>

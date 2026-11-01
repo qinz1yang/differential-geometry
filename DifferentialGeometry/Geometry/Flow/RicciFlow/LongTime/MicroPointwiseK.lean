@@ -22,7 +22,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem pointwise_curvature_derivative_bound_of_cap_or_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (hP5 : P5Linked_O13 Hp)
+theorem pointwise_curvature_derivative_bound_of_cap_or_trace (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
     (hZ0 : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∃ C₀ T : ℝ, 0 < C₀ ∧
       ∀ s : RegularSlice F.observation, T ≤ s.time →

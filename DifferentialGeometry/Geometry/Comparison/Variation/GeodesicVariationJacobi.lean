@@ -59,7 +59,7 @@ theorem isJacobiAlong_varFst_of_isGeodesic
     intro s
     have hsliceC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun v : ℝ => f s v) t₀ :=
       (slice_contMDiff (I := I) f hf s).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t₀ hsliceC2 ((hgeo s).hasGeodesicEquationAt t₀)
   have houterL : DifferentiableAt ℝ
       (chartRepAt (I := I) (fun s : ℝ => f s t₀)

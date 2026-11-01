@@ -33,18 +33,18 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-theorem BoundaryDecomposition.no_closed_base_component_BCF
+theorem BoundaryDecomposition.no_closed_base_component
     (dec : BoundaryDecomposition C) {st : Fin 3} (hst : st ≠ 1)
     {Γ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hΓB : Γ ⊆ dec.bases.base st) (hΓc : IsCompact Γ)
     (hΓo : ∃ O, IsOpen O ∧ O ∩ dec.bases.base st = Γ) : Γ = ∅ :=
   dec.bases.no_closed_base_component dec.fibres hst hΓB hΓc hΓo
 
-theorem BoundaryDecomposition.no_slim_base_loop_BCF (dec : BoundaryDecomposition C)
+theorem BoundaryDecomposition.no_slim_base_loop (dec : BoundaryDecomposition C)
     (loop : Circle → BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (hloop : Continuous loop) (hsub : range loop ⊆ dec.bases.base 2)
     (hopen : ∃ O, IsOpen O ∧ O ∩ dec.bases.base 2 = range loop) : False :=
   (range_nonempty loop).ne_empty
-    (dec.no_closed_base_component_BCF (st := 2) (by decide) hsub (isCompact_range hloop) hopen)
+    (dec.no_closed_base_component (st := 2) (by decide) hsub (isCompact_range hloop) hopen)
 
 end DifferentialGeometry.Geometry.Collapse

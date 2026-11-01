@@ -35,7 +35,7 @@ private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem insOneICG
+theorem iteratedCovGrad_slotInsertEndoCc_one_le_three_mul_slotInsertEndoCc_zero
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -97,7 +97,7 @@ theorem insOneICG
           (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖]
 
 omit [SigmaCompactSpace M] in
-theorem idSlotPt
+theorem riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -121,13 +121,13 @@ theorem idSlotPt
     exact hb
   linarith
 
-theorem idSlotSucc
+theorem iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (m : ℕ) :
     ‖iteratedCovGrad (I := I) g 2 2 (m + 1)
         (slotInsertEndoCc (I := I) (M := M) g 1
           (metricComparisonEndomorphismField (I := I) (M := M) g g))‖ = 0 := by
-  have h := insOneICG (I := I) (M := M) hDim g (m + 1)
+  have h := iteratedCovGrad_slotInsertEndoCc_one_le_three_mul_slotInsertEndoCc_zero (I := I) (M := M) hDim g (m + 1)
     (metricComparisonEndomorphismField (I := I) (M := M) g g)
   rw [iteratedCovGrad_slotInsert_fullRaised_id_succ_eq_zero
     (I := I) (M := M) g m, norm_zero, mul_zero] at h
@@ -149,10 +149,10 @@ private theorem idSlotJet
     exact norm_le_of_pointwise_fiberNormSq_bound_rs (I := I) (M := M) g 2 2
       (slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g g)) 27
-      (idSlotPt (I := I) (M := M) hDim g)
-  have h1 := idSlotSucc (I := I) (M := M) hDim g 0
-  have h2 := idSlotSucc (I := I) (M := M) hDim g 1
-  have h3 := idSlotSucc (I := I) (M := M) hDim g 2
+      (riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le (I := I) (M := M) hDim g)
+  have h1 := iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 0
+  have h2 := iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 1
+  have h3 := iteratedCovGrad_slotInsertEndoCc_metricComparisonEndomorphismField_succ_eq_zero (I := I) (M := M) hDim g 2
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, zero_add]
   rw [h1, h2, h3]
   norm_num
@@ -160,7 +160,7 @@ private theorem idSlotJet
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem fullSlotSplit (g gm : SmoothRiemannianMetric I M) :
+theorem slotInsertEndoCc_metricComparisonEndomorphismField_eq_inverseMetricDifferenceSlotCoefficient_add_slotInsertEndoCc_self (g gm : SmoothRiemannianMetric I M) :
     slotInsertEndoCc (I := I) (M := M) g 1
         (metricComparisonEndomorphismField (I := I) (M := M) g gm) =
       inverseMetricDifferenceSlotCoefficient (I := I) g gm +
@@ -270,7 +270,7 @@ theorem fullRaised_h3_uniform
     nlinarith
   constructor
   · intro x
-    rw [fullSlotSplit (I := I) (M := M) g gm,
+    rw [slotInsertEndoCc_metricComparisonEndomorphismField_eq_inverseMetricDifferenceSlotCoefficient_add_slotInsertEndoCc_self (I := I) (M := M) g gm,
       SmoothCcTensor.toSection_add, ContMDiffSection.coe_add, Pi.add_apply]
     calc
       _ ≤ 2 * (riemannianFiberNormSq (I := I) (M := M) g 2 2 x
@@ -287,14 +287,14 @@ theorem fullRaised_h3_uniform
       _ ≤ 2 * ((Cinv * N) ^ 2 + 27) := by
         refine mul_le_mul_of_nonneg_left (add_le_add ?_ ?_) (by norm_num)
         · simpa only [N] using hinvPt x
-        · exact idSlotPt (I := I) (M := M) hDim g x
+        · exact riemannianFiberNormSq_slotInsertEndoCc_metricComparisonEndomorphismField_le (I := I) (M := M) hDim g x
       _ ≤ 2 * (Cinv ^ 2 + 27) * (1 + N) ^ 2 :=
         affineSq Cinv 27 N (by norm_num) hN
       _ ≤ K * (1 + N) ^ 2 :=
         mul_le_mul_of_nonneg_right hcoefPt (sq_nonneg _)
       _ = (Real.sqrt K * (1 + N)) ^ 2 := by
         rw [mul_pow, Real.sq_sqrt hK]
-  · rw [fullSlotSplit (I := I) (M := M) g gm]
+  · rw [slotInsertEndoCc_metricComparisonEndomorphismField_eq_inverseMetricDifferenceSlotCoefficient_add_slotInsertEndoCc_self (I := I) (M := M) g gm]
     calc
       _ ≤ 2 * ((∑ j ∈ Finset.range 4,
           ‖iteratedCovGrad (I := I) g 2 2 j

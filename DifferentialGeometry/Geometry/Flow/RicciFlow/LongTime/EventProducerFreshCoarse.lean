@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProdFinalLocCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProdLocCH2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromProducersWitnessCeiling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabGapWithDerivativeTruncation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeCoarse
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -21,7 +21,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem hgapJ8_loc_of_producers_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slab_gap_of_fresh_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (Cb Rn ζ δ₀ : ℝ≥0 → ℕ → ℝ) (m₀ : ℝ≥0 → ℕ → ℕ)
     (hCb : ∀ (C : ℝ≥0) (n : ℕ), 0 < Cb C n ∧ Cb C n ≤ 1 / ((n : ℝ) + 1) ^ 2)
@@ -293,9 +293,9 @@ theorem hgapJ8_loc_of_producers_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g :
       Ctime₀ T₀ Qt Cb Rn ζ δ₀ m₀ :=
   event_slab_gap_with_derivative_truncation_of_producers Cb Rn ζ δ₀ m₀ hCb hζ hδ₀ hanti hδq records hP5L hrcs hTD ha₀
     hHI
-    hT₀ hJ11 (ObservedHistory.hJ15_8_loc_of_fresh_P6HA_CH2 Cb Rn ζ δ₀ m₀ hanti hfresh) hOpen8J
+    hT₀ hJ11 (ObservedHistory.exists_kappa_volume_lower_bound_of_rescaled_fresh_window Cb Rn ζ δ₀ m₀ hanti hfresh) hOpen8J
 
-theorem hgapJF8_loc_of_producers_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem event_slab_gap_with_derivative_of_fresh_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -596,10 +596,10 @@ theorem hgapJF8_loc_of_producers_fresh_P6HA_CH2 {P : OrientedThreeStage.{u}} {g 
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε))
       (LongTime.p6Coarse.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt :=
   by
-    have hJ15F8 := ObservedHistory.hJ15F8_loc_of_fresh_P6HA_CH2
+    have hJ15F8 := ObservedHistory.exists_kappa_volume_lower_bound_of_rescaled_fresh_window_including_last_stage
       (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
       (a₀ := a₀) (T₀ := T₀) (Qt := Qt) hanti hfresh
-    exact hgapJF8_loc_of_producers_P6KT2c_CH2
+    exact local_canonical_cutoff_supply_of_producers_with_witness_ceiling
       (P := P) (g := g) (F := F) (q := q) (ε := ε) (C1 := C1) (C2 := C2)
       (Ctime := Ctime) (Ctime₀ := Ctime₀) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
       hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8 hJ15F8 hOpenF8J

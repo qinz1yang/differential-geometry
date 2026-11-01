@@ -82,7 +82,7 @@ private def tetrahedronFaceMap (i : Fin 4) :
       standardTetrahedronSimplex_face_ne_zero i q⟩,
     (standardTetrahedronSimplex.continuous.comp (orientedSimplexFace i).continuous).subtype_mk _⟩
 
-theorem simplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
+theorem integralSimplexChain_comp {X Y : Type u} [TopologicalSpace X] [TopologicalSpace Y]
     (n : ℕ) (f : C(X, Y)) (σ : C(coordinateSet ℝ (Fin (n + 1)), X)) :
     integralSimplexChain n σ ≫ (integralSingularChainMap f).f n =
       integralSimplexChain n (f.comp σ) :=
@@ -121,10 +121,10 @@ theorem tetrahedronFaceChain_split :
   have hpos (i : Fin 3) :
       integralSimplexChain 2 (tetrahedronPositiveFace.{u} i) ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedPositiveRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap i.succ) := integralSimplexChain_comp _ _ _
   have hneg : tetrahedronNegativeFaceChain ≫
         (integralSingularChainMap (singularSubspaceInclusion puncturedNegativeRayComplement)).f 2 =
-      integralSimplexChain 2 (tetrahedronFaceMap 0) := simplexChain_comp _ _ _
+      integralSimplexChain 2 (tetrahedronFaceMap 0) := integralSimplexChain_comp _ _ _
   rw [tetrahedronPositiveFaceChain, Preadditive.sum_comp]
   simp only [Linear.smul_comp, hpos]
   rw [hneg, euclideanStandardSimplexBoundaryChain, puncturedSimplexBoundary]
@@ -432,7 +432,7 @@ private def tetrahedronNegativeProjection :
 private theorem tetrahedronNegativeProjection_chain :
     tetrahedronNegativeFaceChain ≫ (integralSingularChainMap tetrahedronNegativeProjection).f 2 =
       integralSimplexChain 2 standardTriangleSimplex.{u} := by
-  rw [tetrahedronNegativeFaceChain, simplexChain_comp]
+  rw [tetrahedronNegativeFaceChain, integralSimplexChain_comp]
   have he : tetrahedronNegativeProjection.comp tetrahedronNegativeFace = standardTriangleSimplex.{u} :=
     tetrahedronProjection_face_zero
   rw [he]

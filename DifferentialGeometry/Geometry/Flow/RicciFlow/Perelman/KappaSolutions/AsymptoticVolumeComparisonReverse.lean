@@ -50,8 +50,8 @@ theorem asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
         simpa only [one_mul] using hmetric x v)
   have hballs (r : ℝ) : riemannianBallOf h p r ⊆ riemannianBallOf g p (r + C) := by
     intro x hx
-    apply (avr_mem_ball_iff g p x (r + C)).mpr
-    have hxreal := (avr_mem_ball_iff h p x r).mp hx
+    apply (mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt g p x (r + C)).mpr
+    have hxreal := (mem_riemannianBallOf_iff_toReal_riemannianEDistOf_lt h p x r).mp hx
     have hd := hdist x
     linarith
   have hfiniteRadius (r : ℝ) (hr : 0 < r) :
@@ -74,7 +74,7 @@ theorem asymptoticVolumeRatio_le_of_additive_distance_and_metric_le
         mul_le_mul_left hmeasure _
       _ = ENNReal.ofReal ((1 + C / r) ^ Module.finrank ℝ E) *
           normalizedBallVolumeRatio g p (r + C) := by
-        simpa only [hscale] using avr_radius_denominator_change g p r (1 + C / r) ha
+        simpa only [hscale] using riemannianVolumeMeasure_ball_div_eq_pow_mul_normalizedBallVolumeRatio g p r (1 + C / r) ha
   have hfraction : Tendsto (fun r : ℝ => C / r) atTop (𝓝 (0 : ℝ)) :=
     tendsto_id.const_div_atTop C
   have hsum : Tendsto (fun r : ℝ => 1 + C / r) atTop (𝓝 (1 : ℝ)) := by

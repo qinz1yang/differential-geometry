@@ -73,7 +73,7 @@ theorem sideTarget_param {x : ↥(cutSet F)} (hx : x ∈ sideTarget (ε := ε) F
   refine ⟨hqs, hq, ?_, h2⟩
   have hK : x.1 ∈ cutSet F := x.2
   have hnot : ¬ (-1/2 < q.2 ∧ q.2 < 1/2) := by
-    rw [← collar_mem_tubeOpen_iff_C2a i hqs, hq]
+    rw [← collar_mem_tubeOpen_iff i hqs, hq]
     intro h; exact (mem_compl_iff _ _).mp hK (mem_iUnion.mpr ⟨i, h⟩)
   rcases hε with rfl | rfl
   · simp only [one_mul] at h1 h2 ⊢
@@ -293,8 +293,8 @@ section Gluing
 
 variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.Carrier)
 
-theorem hL_C2a : ((-1 : ℝ) = 1 ∨ (-1 : ℝ) = -1) := Or.inr rfl
-theorem hR_C2a : ((1 : ℝ) = 1 ∨ (1 : ℝ) = -1) := Or.inl rfl
+theorem neg_one_eq_one_or_eq_neg_one : ((-1 : ℝ) = 1 ∨ (-1 : ℝ) = -1) := Or.inr rfl
+theorem one_eq_one_or_eq_neg_one : ((1 : ℝ) = 1 ∨ (1 : ℝ) = -1) := Or.inl rfl
 
 theorem sideSet_val (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {x : ↥(cutSet F)}
     (hx : x ∈ sideSet F i hε) : ∃ t, x.1 = F.collar i (t, ε / 2) := by
@@ -303,7 +303,7 @@ theorem sideSet_val (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε = -1) {x :
   rcases hε with rfl | rfl <;> simp [sideTorus, sideParam]; try norm_num
 
 theorem sideSet_disjoint (i : Fin F.count) :
-    Disjoint (sideSet F i (hL_C2a)) (sideSet F i (hR_C2a)) := by
+    Disjoint (sideSet F i (neg_one_eq_one_or_eq_neg_one)) (sideSet F i (one_eq_one_or_eq_neg_one)) := by
   rw [Set.disjoint_left]
   rintro x ⟨t, rfl⟩ ⟨t', h⟩
   have h1 : F.collar i (t', sideParam 1 0) = F.collar i (t, sideParam (-1) 0) :=
@@ -311,7 +311,7 @@ theorem sideSet_disjoint (i : Fin F.count) :
   have hs : ∀ (ε : ℝ) (hε : ε = 1 ∨ ε = -1) (t : Torus),
       (t, sideParam ε 0) ∈ (F.collar i).source := fun ε hε t => by
     rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one
-  have := (F.collar i).toOpenPartialHomeomorph.injOn (hs 1 hR_C2a t') (hs (-1) hL_C2a t) h1
+  have := (F.collar i).toOpenPartialHomeomorph.injOn (hs 1 one_eq_one_or_eq_neg_one t') (hs (-1) neg_one_eq_one_or_eq_neg_one t) h1
   have h2 := (Prod.ext_iff.mp this).2
   simp [sideParam] at h2
   norm_num at h2
@@ -326,40 +326,40 @@ theorem sideSet_subset_target (i : Fin F.count) {ε : ℝ} (hε : ε = 1 ∨ ε 
   exact (F.collar i).map_source (by rw [F.source_eq]; exact sideParam_mem_source hε t le_rfl zero_lt_one)
 
 theorem sideSet_blocks_disjoint {i j : Fin F.count} (hij : i ≠ j) :
-    Disjoint (sideSet F i hL_C2a ∪ sideSet F i hR_C2a)
-      (sideSet F j hL_C2a ∪ sideSet F j hR_C2a) := by
+    Disjoint (sideSet F i neg_one_eq_one_or_eq_neg_one ∪ sideSet F i one_eq_one_or_eq_neg_one)
+      (sideSet F j neg_one_eq_one_or_eq_neg_one ∪ sideSet F j one_eq_one_or_eq_neg_one) := by
   rw [Set.disjoint_left]
   intro x hx hx'
   have hi : x.1 ∈ (F.collar i).target := by
     rcases hx with h | h
-    · exact sideSet_subset_target F i hL_C2a h
-    · exact sideSet_subset_target F i hR_C2a h
+    · exact sideSet_subset_target F i neg_one_eq_one_or_eq_neg_one h
+    · exact sideSet_subset_target F i one_eq_one_or_eq_neg_one h
   have hj : x.1 ∈ (F.collar j).target := by
     rcases hx' with h | h
-    · exact sideSet_subset_target F j hL_C2a h
-    · exact sideSet_subset_target F j hR_C2a h
+    · exact sideSet_subset_target F j neg_one_eq_one_or_eq_neg_one h
+    · exact sideSet_subset_target F j one_eq_one_or_eq_neg_one h
   exact (Set.disjoint_left.mp (F.disjoint hij)) hi hj
 
 def cutGluing : TorusGluing (cutCarrier F) where
   count := F.count
   gluing :=
-    { left := fun i => sideSet F i hL_C2a
-      right := fun i => sideSet F i hR_C2a
-      attaching := fun i => (sideParamHomeo F i hL_C2a).symm.trans (sideParamHomeo F i hR_C2a)
-      isClosed_left := fun i => sideSet_closed F i hL_C2a
-      isClosed_right := fun i => sideSet_closed F i hR_C2a
+    { left := fun i => sideSet F i neg_one_eq_one_or_eq_neg_one
+      right := fun i => sideSet F i one_eq_one_or_eq_neg_one
+      attaching := fun i => (sideParamHomeo F i neg_one_eq_one_or_eq_neg_one).symm.trans (sideParamHomeo F i one_eq_one_or_eq_neg_one)
+      isClosed_left := fun i => sideSet_closed F i neg_one_eq_one_or_eq_neg_one
+      isClosed_right := fun i => sideSet_closed F i one_eq_one_or_eq_neg_one
       disjoint_left_right := fun i => sideSet_disjoint F i
       disjoint_blocks := fun i j hij => sideSet_blocks_disjoint F hij }
-  leftParam := fun i => sideParamHomeo F i hL_C2a
-  rightParam := fun i => sideParamHomeo F i hR_C2a
+  leftParam := fun i => sideParamHomeo F i neg_one_eq_one_or_eq_neg_one
+  rightParam := fun i => sideParamHomeo F i one_eq_one_or_eq_neg_one
   matching := fun _ => Diffeomorph.refl torusModel Torus ∞
   matching_eq := fun i t => by
-    change (sideParamHomeo F i hR_C2a) ((sideParamHomeo F i hL_C2a).symm
-      ((sideParamHomeo F i hL_C2a) t)) = (sideParamHomeo F i hR_C2a) t
+    change (sideParamHomeo F i one_eq_one_or_eq_neg_one) ((sideParamHomeo F i neg_one_eq_one_or_eq_neg_one).symm
+      ((sideParamHomeo F i neg_one_eq_one_or_eq_neg_one) t)) = (sideParamHomeo F i one_eq_one_or_eq_neg_one) t
     rw [Homeomorph.symm_apply_apply]
   torusOrientation := fun _ => DifferentialGeometry.Topology.ThreeManifold.Seifert.productTorusOrientation
-  leftCollar := fun i => sideCollar F i hL_C2a
-  rightCollar := fun i => sideCollar F i hR_C2a
+  leftCollar := fun i => sideCollar F i neg_one_eq_one_or_eq_neg_one
+  rightCollar := fun i => sideCollar F i one_eq_one_or_eq_neg_one
   left_source := fun i => rfl
   right_source := fun i => rfl
   left_zero := fun i t => by
@@ -368,15 +368,15 @@ def cutGluing : TorusGluing (cutCarrier F) where
     rw [sideCollar_zero]; rfl
   boundary_exhausted := by
     ext x
-    rw [cutIncl_boundary_iff_C2a F x, Set.mem_iUnion]
+    rw [cutIncl_boundary_iff_exists_collar_eq F x, Set.mem_iUnion]
     constructor
     · rintro ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩
       · exact ⟨i, Or.inr ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus, sideParam])⟩⟩
       · exact ⟨i, Or.inl ⟨t, Subtype.ext (by rw [ht]; simp [sideTorus, sideParam]; norm_num)⟩⟩
     · rintro ⟨i, h | h⟩
-      · obtain ⟨t, ht⟩ := sideSet_val F i hL_C2a h
+      · obtain ⟨t, ht⟩ := sideSet_val F i neg_one_eq_one_or_eq_neg_one h
         exact ⟨i, Or.inr ⟨t, by rw [ht]⟩⟩
-      · obtain ⟨t, ht⟩ := sideSet_val F i hR_C2a h
+      · obtain ⟨t, ht⟩ := sideSet_val F i one_eq_one_or_eq_neg_one h
         exact ⟨i, Or.inl ⟨t, by rw [ht]⟩⟩
 
 theorem cutGluing_count : (cutGluing F).count = F.count := rfl
@@ -384,14 +384,14 @@ theorem cutGluing_count : (cutGluing F).count = F.count := rfl
 theorem cutGluing_leftCollar_val (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     ((cutGluing F).leftCollar i p).1 = F.collar i (p.1, -(1/2 + p.2.val 0 / 2)) := by
-  change (sideCollar F i hL_C2a p).1 = _
-  rw [sideCollar_val F i hL_C2a hp]; simp [sideParam]
+  change (sideCollar F i neg_one_eq_one_or_eq_neg_one p).1 = _
+  rw [sideCollar_val F i neg_one_eq_one_or_eq_neg_one hp]; simp [sideParam]
 
 theorem cutGluing_rightCollar_val (i : Fin F.count) {p : Torus × EuclideanHalfSpace 1}
     (hp : p ∈ halfCollarSource) :
     ((cutGluing F).rightCollar i p).1 = F.collar i (p.1, 1/2 + p.2.val 0 / 2) := by
-  change (sideCollar F i hR_C2a p).1 = _
-  rw [sideCollar_val F i hR_C2a hp]; simp [sideParam]
+  change (sideCollar F i one_eq_one_or_eq_neg_one p).1 = _
+  rw [sideCollar_val F i one_eq_one_or_eq_neg_one hp]; simp [sideParam]
 
 end Gluing
 

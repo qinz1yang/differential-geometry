@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
 import DifferentialGeometry.Geometry.Fibration.SlimSlabs
 
@@ -40,7 +40,7 @@ local instance instMetricCC14SS_GAFS
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zsp04_slabs_C14
+theorem slim_slabs_compact_and_subset
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) :
     IsCompact (⋃ i : P.slim.finite_centres.toFinset,

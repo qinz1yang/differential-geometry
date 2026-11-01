@@ -543,7 +543,7 @@ theorem exists_ball_injectivity_radius_decay
   have hmodelShift : hyperbolicRadialVolume q d (D + s) ≤
       (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
-      (InjectivityRadius.hyperbolic_shift_le d hq hs hD)
+      (InjectivityRadius.hyperbolicRadialVolume_add_le_exp_mul d hq hs hD)
   have hshiftExpPos : 0 < shiftC * Real.exp (C * D) :=
     mul_pos hshift (Real.exp_pos _)
   have hmodelSPos : 0 < hyperbolicRadialVolume q d s :=
@@ -580,7 +580,7 @@ theorem exists_ball_injectivity_radius_decay
       (Real.exp_pos _)
   have hlowMul : (shiftC * Real.exp (C * D)) * low = lowerC * s ^ n := by
     dsimp only [low]
-    exact InjectivityRadius.shift_exp_mul_decay hshift.ne'
+    exact InjectivityRadius.shift_exp_mul_inv_eq hshift.ne'
   have hVxLow : ENNReal.ofReal low ≤ Vx := by
     apply (ENNReal.mul_le_mul_iff_right
       (ENNReal.ofReal_ne_zero_iff.mpr hshiftExpPos) ENNReal.ofReal_ne_top).mp

@@ -204,7 +204,7 @@ theorem exists_sobolev_norm_comp_le (g : SmoothRiemannianMetric I M) (p r c : �
         rw [hA2, hB2]; ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-theorem grad_inner_eq
+theorem tensorL2Inner_covGrad_self_eq_integral_tensorCovDerivPointwiseInner
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) :
     tensorL2Inner (I := I) (M := M) g r (s + 1)
@@ -234,7 +234,7 @@ theorem h1_norm_sq_jet
   rw [SmoothCcTensorH1.norm_sq_eq_inner_self (I := I) (M := M),
     tensorH1Inner_def,
     ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M) S,
-    ← grad_inner_eq (I := I) (M := M) g r s S,
+    ← tensorL2Inner_covGrad_self_eq_integral_tensorCovDerivPointwiseInner (I := I) (M := M) g r s S,
     ← SmoothCcTensor.norm_sq_eq_inner_self (I := I) (M := M)
       (covGrad (I := I) (M := M) g r s S)]
 

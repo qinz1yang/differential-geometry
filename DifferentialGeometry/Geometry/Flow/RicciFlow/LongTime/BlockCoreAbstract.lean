@@ -21,7 +21,7 @@ theorem coreImage_subset_interiorImage
   rintro _ ⟨x, hx, rfl⟩
   exact hc x hx
 
-theorem rmapK_mem_core_iff_S28
+theorem rmapK_mem_coreImage_iff
     (hd : ∀ x ∈ W.model.boundary W.Carrier, φ x ∈ zeroSet F)
     {x : (cutCarrier F).Carrier} (hx : x ∈ (cutCarrier F).interior) :
     rmapK F x ∈ coreImage W φ ↔ rmapK F x ∈ range φ := by
@@ -97,7 +97,7 @@ theorem blockCore_sets [ConnectedSpace W.Carrier] (hφ : Continuous φ)
         (hopen.preimage hcont) (hrange.isOpen_compl.preimage hcont)
         (fun y hy => by
           by_cases h : rmapK F y ∈ range φ
-          · exact Or.inl ((rmapK_mem_core_iff_S28 F W φ hd hy.2).mpr h)
+          · exact Or.inl ((rmapK_mem_coreImage_iff F W φ hd hy.2).mpr h)
           · exact Or.inr h)
         (by
           ext y

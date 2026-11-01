@@ -1516,7 +1516,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
 
-theorem centered_ball_in_scaled_buffer (g : SmoothRiemannianMetric I M)
+theorem isCompact_riemannianClosedBallOf_and_subset_interior_scaledClosedBall_of_mem_scaledBall (g : SmoothRiemannianMetric I M)
     {Q R r : ℝ} (hQ : 0 < Q) (hR : 0 < R) (hr : 0 < r) {x z : M}
     (hK : IsCompact (riemannianClosedBallOf (scaleMetric Q hQ g) x (R + r)))
     (hz : riemannianEDistOf (scaleMetric Q hQ g) x z < ENNReal.ofReal R) :
@@ -1710,7 +1710,7 @@ theorem exists_eventually_historical_solution_with_curvature_bounds_of_pointed_c
   refine ⟨first, hle, Ψ, hΨ, hFv, gflow, S, (fun z hz => hi.1 (subset_closure hz)), hK, hscalar, htrace, hstart, hinj, hmap, hS, hzero,
     hmetric, hslabs, hlast, hterminal, ?_⟩
   intro m t ht z
-  obtain ⟨hcompactZ, hballZ⟩ := Geometry.Metric.centered_ball_in_scaled_buffer (L (phi i)).metric
+  obtain ⟨hcompactZ, hballZ⟩ := Geometry.Metric.isCompact_riemannianClosedBallOf_and_subset_interior_scaledClosedBall_of_mem_scaledBall (L (phi i)).metric
     (zero_lt_one.trans_le (hQ (phi i))) hR hr hK (hnear z)
   have hpoint : (H (phi i)).backwardSurvivorIncomingFootprintMap first (last (phi i)) hle
       (G (phi i)) K (Ψ z) = Fv z := congrFun hmap z
@@ -2169,8 +2169,7 @@ private theorem endpoint_scalar_eq {P : OrientedThreeStage.{u}} {a s : ℝ}
     metricScalarAt (A.endpointTerminalLimitMetric P).metric x = A.flow.scalar s x.val :=
   metricScalarAt_restrictOpen _ _ _
 
-private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts :
-    ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
+private abbrev TestedPointedConvergenceBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       ∀ (H : ℕ → RetainedCoreHistory.{u})
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -2286,7 +2285,11 @@ private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar
               Tendsto (fun n => (riemannianEDistOf (X.obj (f n)).metric (X.obj (f n)).basepoint (z (f n))).toReal)
                 atTop (𝓝 rho) ∧
               Tendsto (fun n => metricScalarAt (L (ind (f n))).metric (z (f n)) /
-                (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val) atTop atTop := by
+                (A (ind (f n))).flow.scalar (time (ind (f n))) (x (ind (f n))).val) atTop atTop
+
+private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
+      TestedPointedConvergenceBody C eps := by
   obtain ⟨C, hC, hbase⟩ := exists_scalar_escape_radius_with_buffered_backward_traces_of_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
@@ -2304,8 +2307,7 @@ private theorem exists_tested_pointed_convergence_with_backward_traces_at_scalar
     intro i hi
     obtain ⟨first, hle, htraces, hstart⟩ := hi.2.2
     exact ⟨hi.1, hi.2.1, first, htraces, hstart⟩
-  · dsimp only
-    obtain ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact, hcapture, hmetric⟩ :=
+  · obtain ⟨f, hf, r, hr, hrlim, P, F, M, hscalarOne, hcanonicalDomain, hradial, hcompact, hcapture, hmetric⟩ :=
       RetainedCoreHistory.exists_normalized_terminal_pointed_convergence_of_tested_backward_traces
         Phi hPhi (fun i => H (ind i)) (fun i => time (ind i))
         (fun i => G (ind i)) (fun i => L (ind i)) (fun i => hinit (ind i))
@@ -2344,8 +2346,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ} (G : P.IncomingS
 attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianManifold.charted
   PointedRiemannianManifold.smooth PointedRiemannianManifold.t2 PointedRiemannianManifold.sigmaCompact
 
-theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scalar_escape_of_scalar_derivative_contact :
-    ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
+private abbrev CompatibleScalarEscapeBody (C : ℝ≥0) (eps : ℝ) : Prop :=
       ∀ (H : ℕ → RetainedCoreHistory.{u})
         (time : ℕ → ℝ)
         (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
@@ -2539,7 +2540,10 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
         ∀ n t, t ∈ Icc (-(θ n / 4)) 0 → ∀ y : V n,
           metricAlgebraicCurvatureTensorAt (g n t) y ∈
             algebraicCurvatureOperatorNonnegativeCone (I := ThreeModel)
- := by
+
+theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scalar_escape_of_scalar_derivative_contact :
+    ∃ C : ℝ≥0, 0 < C ∧ ∀ eps : ℝ, 0 < eps → eps ≤ 1 / 1000 →
+      CompatibleScalarEscapeBody C eps := by
   obtain ⟨C, hC, hbase⟩ := ObservedHistory.exists_tested_pointed_convergence_with_backward_traces_at_scalar_escape_of_contacts
   refine ⟨C, hC, ?_⟩
   intro eps heps hepssmall H time A G L hinit parameters records hcanonical hmargin hm herrorlim hcap
@@ -2552,8 +2556,8 @@ theorem RetainedCoreHistory.exists_compatible_historical_solution_limits_at_scal
   have hdomains := hpointed.2.1
   have hradial := hpointed.2.2.1
   have hcompact := hpointed.2.2.2.1
-  refine ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hpointed.1,
-    hdomains, hradial, hcompact, hpointed.2.2.2.2.1, hpointed.2.2.2.2.2.1,
+  refine ⟨rho, hrho, ind, hind, z, hbuffer, f, hf, r, hr, hrlim, P, F, M, hpointed.1, ?_⟩
+  refine ⟨hdomains, hradial, hcompact, hpointed.2.2.2.2.1, hpointed.2.2.2.2.2.1,
     hpointed.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.1, hpointed.2.2.2.2.2.2.2.2, ?_⟩
   intro V hV
   have hrows := ObservedHistory.exists_compatible_historical_solution_limits_of_pointed_convergence

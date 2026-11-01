@@ -215,7 +215,7 @@ private lemma chartPulled_contDiffAt
 omit [InnerProductSpace ℝ E] [T2Space M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem commute_ds_dt_fixed_chart_C2
+theorem commute_ds_dt_fixed_chart_of_contDiffAt_two
     (g : SmoothRiemannianMetric I M) (f : ℝ → ℝ → M)
     (s t : ℝ)
     (hF2 : ContDiffAt ℝ 2
@@ -269,7 +269,7 @@ theorem commute_ds_dt_fixed_chart
       (fun u : ℝ => fderiv ℝ (fun v : ℝ => extChartAt I (f s t) (f u v)) t (1 : ℝ)) s
     = chartCovDerivAlong (I := I) g (f s t) (fun v : ℝ => f s v)
       (fun v : ℝ => fderiv ℝ (fun u : ℝ => extChartAt I (f s t) (f u v)) s (1 : ℝ)) t :=
-  commute_ds_dt_fixed_chart_C2 (I := I) g f s t
+  commute_ds_dt_fixed_chart_of_contDiffAt_two (I := I) g f s t
     (chartPulled_contDiffAt (I := I) f hf s t)
 
 section FixedChartCurvatureHelpers

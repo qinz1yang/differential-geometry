@@ -79,7 +79,7 @@ theorem inverseMetricSharpFib_g0FlatY_contMDiff
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem cotangent_g0FlatY_mdiffAtCotangent
+theorem mdiffAtCotangent_cotangentToCLM_g0FlatCLM
     (g₀ : SmoothRiemannianMetric I M)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x : M) :
     MDiffAtCotangent (I := I)
@@ -129,7 +129,7 @@ theorem endoCov_gInvDiffRaisedField_apply
     rw [hcong]
     exact Y.mdifferentiableAt (x := x)
   have hβcot : MDiffAtCotangent (I := I) (fun b : M => cotangentToCLM (I := I) (β b)) x :=
-    cotangent_g0FlatY_mdiffAtCotangent (I := I) g₀ Y x
+    mdiffAtCotangent_cotangentToCLM_g0FlatCLM (I := I) g₀ Y x
   have hsharpY_mdiff :=
     ((inverseMetricSharpFib_g0FlatY_contMDiff (I := I) g₀ g₁ Y) x).mdifferentiableAt
       (by norm_num)

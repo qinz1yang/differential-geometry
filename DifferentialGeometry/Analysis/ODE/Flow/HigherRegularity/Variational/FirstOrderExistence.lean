@@ -19,7 +19,7 @@ section LevelOneWitness
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_isVariationalFlowProjection_one_of_C2
+theorem exists_isVariationalFlowProjection_one_of_contDiffOn_two
     [FiniteDimensional ℝ E]
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (ht₀_Ioo : t₀ ∈ Ioo tmin tmax)
@@ -31,7 +31,7 @@ theorem exists_isVariationalFlowProjection_one_of_C2
   classical
   obtain ⟨R_aug, ε_aug, hR_aug_pos, hε_aug_pos, aΦ, T_final, ρ_finalN,
       hT_final_pos, hρ_final_pos, haΦ, h_Y_smooth⟩ :=
-    exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_C2
+    exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_contDiffOn_two
       hf_C2 t₀ x₀
   have hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)) := by
     have h_le : ((1 : ℕ∞) : WithTop ℕ∞) ≤ ((2 : ℕ∞) : WithTop ℕ∞) := by

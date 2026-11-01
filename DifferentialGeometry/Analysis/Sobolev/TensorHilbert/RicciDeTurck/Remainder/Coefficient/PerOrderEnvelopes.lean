@@ -911,7 +911,7 @@ theorem grid_rs_bound
           rw [hp, hq, inv_div, inv_div, ← add_div,
             show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
           exact div_self (ne_of_gt hm_posR)
-        have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
+        have hHolder := integral_mul_le_Lp_mul_Lq_of_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
         have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
         have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
@@ -1298,7 +1298,7 @@ theorem exists_integrated_iteratedCovGrad_diagonalProductGrid_twoTerm_rs_le
           rw [hp, hq, inv_div, inv_div, ← add_div,
             show (i : ℝ) + l = (m : ℝ) by push_cast [hm]; ring]
           exact div_self (ne_of_gt hm_posR)
-        have hHolder := mixed_real_holder_two_nonneg g (Sj i) (Tj l)
+        have hHolder := integral_mul_le_Lp_mul_Lq_of_nonneg g (Sj i) (Tj l)
           (hSj_cont i) (hTj_cont l) (hSj_nn i) (hTj_nn l) hpq
         have h1p : (1 : ℝ) / p = wi := by rw [hp, one_div_div, hwi]
         have h1q : (1 : ℝ) / q = wl := by rw [hq, one_div_div, hwl]
@@ -1504,7 +1504,7 @@ private lemma raisedKoszul_norm_eq_of_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 �
   rwa [Real.sqrt_sq_eq_abs, Real.sqrt_sq_eq_abs, abs_of_nonneg ha, abs_of_nonneg hb] at hsqrt
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma raisedKoszul_norm_iteratedCovGrad_eq_koszul
+lemma norm_iteratedCovGrad_raisedKoszul_eq_norm_iteratedCovGrad_koszulCovecCc
     (g₀ g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w) (n : ℕ) :
@@ -1615,7 +1615,7 @@ theorem raisedKoszul_order0sup_jetL2_ballUniform
           ((3 / 2) * R) ^ 2 := by
       intro n hn
       have hni : n ≤ i := by have := Finset.mem_range.mp hn; omega
-      have h3a := raisedKoszul_norm_iteratedCovGrad_eq_koszul (I := I) g₀ g₁ P htie n
+      have h3a := norm_iteratedCovGrad_raisedKoszul_eq_norm_iteratedCovGrad_koszulCovecCc (I := I) g₀ g₁ P htie n
       have h3b := raisedKoszul_norm_iteratedCovGrad_koszul_le (I := I) g₀ P n
       have hPn1 : ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ ≤ R := hPball (n + 1) (by omega)
       have hle : ‖iteratedCovGrad (I := I) g₀ 1 2 n (raisedKoszul (I := I) g₀ g₁)‖ ≤

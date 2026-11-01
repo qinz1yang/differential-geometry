@@ -37,7 +37,7 @@ private theorem chartGram_jet2_smooth (g : SmoothRiemannianMetric I M) (p : M)
   have h1 := h.fderiv_of_isOpen hW (m := ∞) (by simp)
   exact h.prodMk (h1.prodMk (h1.fderiv_of_isOpen hW (m := ∞) (by simp)))
 
-theorem chartGram_jet2_det_ne (g : SmoothRiemannianMetric I M) (p : M)
+theorem chartGram_jet2_det_ne_zero (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ (extChartAt I p).target) :
     (Matrix.of (jet2 (chartGramPi (I := I) g p) y).1).det ≠ 0 := by
   have hbase : (extChartAt I p).symm y ∈
@@ -102,8 +102,8 @@ theorem mapCInfConvergence_chartJetOperator
   exact MapCInfConvergenceOnCompacts.comp hW hV hjets (mapCInfConvergence_const A)
     (fun k => chartGram_jet2_smooth (g k) p hW hWt)
     (chartGram_jet2_smooth ginf p hW hWt) (fun _ => hAc) hAc
-    (fun _ hy => chartGram_jet2_det_ne ginf p (hWt hy))
-    (fun k _ hy => chartGram_jet2_det_ne (g k) p (hWt hy))
+    (fun _ hy => chartGram_jet2_det_ne_zero ginf p (hWt hy))
+    (fun k _ hy => chartGram_jet2_det_ne_zero (g k) p (hWt hy))
 
 theorem mapCInfConvergence_chartChristoffel_of_gram
     (g : ℕ → SmoothRiemannianMetric I M) (ginf : SmoothRiemannianMetric I M)
@@ -197,7 +197,7 @@ theorem uniform_spatial_jets_chartJetOperator_of_gram
   have hsmooth (h : SmoothRiemannianMetric I M) :
       ContDiffOn ℝ ∞ (fun z => A (jet2 (chartGramPi (I := I) h p) z)) W := by
     intro y hy
-    exact (hA _ (chartGram_jet2_det_ne h p (hWt hy))).comp_contDiffWithinAt y
+    exact (hA _ (chartGram_jet2_det_ne_zero h p (hWt hy))).comp_contDiffWithinAt y
       (chartGram_jet2_smooth h p hW hWt y hy)
   apply uniform_spatial_jets_of_sequential_convergence hW hS
     (fun n t y => A (jet2 (chartGramPi (I := I) (g n t) p) y))

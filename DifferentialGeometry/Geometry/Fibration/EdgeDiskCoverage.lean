@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 
 set_option autoImplicit false
 
@@ -30,7 +30,7 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-theorem EdgeDiskPacket.slab_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskCollarModel.slab_homeomorph (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a₀ b₀ : ℝ} (ha₀ : -(4 * Δ) < a₀) (h0 : (0 : ℝ) ∈ Ioo a₀ b₀)
     (hb₀ : b₀ < 4 * Δ) :
     ∃ Φ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
@@ -124,7 +124,7 @@ theorem EdgeDiskPacket.slab_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b �
       change edgeRowHeight Δ F ρ ((Θ' (T.symm p.1, ⟨p.2.1, p.2.2⟩) : P.slabOpen) : M) = 4 * Δ
       rw [hH, hp1, h]
 
-theorem EdgeDiskPacket.fibre_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskCollarModel.fibre_homeomorph (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     ∃ φ : {y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = 0 ∧
           edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ
@@ -158,7 +158,7 @@ theorem EdgeDiskPacket.fibre_homeomorph (P : EdgeDiskPacket g hEnorm Δ σ μ b 
   change (Φ (q.1, ⟨a, haI⟩) : M) = y.1
   rw [he, hq, Homeomorph.apply_symm_apply]
 
-theorem EdgeDiskPacket.fibre_closedCell (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F)
+theorem EdgeDiskCollarModel.fibre_closedCell (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F)
     (hΔ : 0 < Δ) {a : ℝ} (ha : |a| < 4 * Δ) :
     Nonempty ({y : M // y ∈ ball P.center (100 * Δ) ∧ P.coord y = a ∧
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧

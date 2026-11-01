@@ -65,7 +65,7 @@ theorem exists_sameKappa_base_regional_of_retention
         (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
     {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply.{u} N.params)
     (hprof : ModelConstraintsSupply N.params εProf.{u})
-    (hacc₀ : N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P)
+    (hacc₀ : N.params.modelAccuracy ≤ epsilon0ScaleSeed N.epsilon N.C1 N.C2 P)
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)

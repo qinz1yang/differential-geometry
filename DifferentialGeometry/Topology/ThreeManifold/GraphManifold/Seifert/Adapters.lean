@@ -82,7 +82,7 @@ section MarkedMaps
 
 theorem torusAut_eq_mapOfEq (f : C(Torus, Torus)) (h : f torusBase = torusBase) :
     torusAut f = FundamentalGroup.mapOfEq f h := by
-  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_constant_path]
+  rw [torusAut_eq f ((Path.refl torusBase).cast rfl h), markedMap_refl_cast_eq_mapOfEq]
 
 theorem torusMapMatrix_matrixContinuousMap (A : Matrix (Fin 2) (Fin 2) ℤ) :
     torusMapMatrix (Circle.matrixContinuousMap A) = A := by

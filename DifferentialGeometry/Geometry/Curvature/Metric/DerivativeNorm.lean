@@ -41,7 +41,7 @@ def iteratedCurvatureTensor (g : SmoothRiemannianMetric I M) :
         (iteratedCurvatureTensor g k))
 
 omit [SigmaCompactSpace M] in
-theorem iteratedMetricCovariantDerivative_rm04_eq (g : SmoothRiemannianMetric I M)
+theorem iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor (g : SmoothRiemannianMetric I M)
     (k : ℕ) (x : M) :
     iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x = iteratedCurvatureTensor g k x := by
   induction k generalizing x with
@@ -62,7 +62,7 @@ theorem continuous_curvatureDerivativeNorm (g : SmoothRiemannianMetric I M) (k :
   have h := Real.continuous_sqrt.comp (normSq0S_cont g (iteratedCurvatureTensor g k))
   change Continuous (fun x => Real.sqrt (normSq0S g x (4 + k)
     (iteratedMetricCovariantDerivative g 4 (metricRm04At g) k x)))
-  simpa only [Function.comp_def, iteratedMetricCovariantDerivative_rm04_eq] using h
+  simpa only [Function.comp_def, iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor] using h
 
 omit [SigmaCompactSpace M] in
 theorem exists_bound_curvatureDerivativeNorm_of_compactSpace [CompactSpace M]

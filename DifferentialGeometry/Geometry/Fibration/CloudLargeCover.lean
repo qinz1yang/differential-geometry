@@ -113,7 +113,7 @@ theorem continuous_cgpProjMap_packets
   classical
   exact (ContinuousLinearMap.continuous _).comp hc
 
-theorem cfs11_first_cloud
+theorem exists_finite_circle_cloud_cover
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) {bb sg δc : ℝ} (hbb : 1 ≤ bb) (hsg : 0 < sg)
@@ -179,7 +179,7 @@ theorem cfs11_first_cloud
     rw [hr]
     exact mul_le_mul_of_nonneg_left (hmM p).2 hsg.le
 
-theorem cfs11_edge_cloud
+theorem exists_finite_edge_cloud_cover
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -244,7 +244,7 @@ theorem cfs11_edge_cloud
     (fun x _ => mul_le_mul_of_nonneg_left (hmM _).2 hsg.le) 1 plane hdim hbb
     (fun x hx y hy hd => hmc x (hsub hx) y (hsub hy) hd) hδ hds hcloud
 
-theorem cfs11_slim_cloud
+theorem exists_finite_slim_cloud_cover
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (he : e ≤ 1 / 8)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)

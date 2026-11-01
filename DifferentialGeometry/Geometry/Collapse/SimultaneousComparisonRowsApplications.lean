@@ -47,7 +47,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem lcp05_nearest_directions_close (g : SmoothRiemannianMetric I M)
+theorem minimizing_directions_close (g : SmoothRiemannianMetric I M)
     (hEnorm : IsMetricNorm g) {Q : M → WithLp 2 (ℝ × ℝ)} {p : M} {A : Set M} {Δ τ κ : ℝ}
     (hΔ : 0 < Δ) (hτ : 0 < τ) (hτsmall : τ < 1 / 10000) (hQp : Q p = 0)
     (hdist : ∀ x ∈ ball p (200 * Δ), ∀ y ∈ ball p (200 * Δ),
@@ -65,7 +65,7 @@ theorem lcp05_nearest_directions_close (g : SmoothRiemannianMetric I M)
     (hhi : infDist x A ≤ 12 * Δ) {v v' : TangentSpace I x}
     (hv : v ∈ minimizingDirectionsTo g hEnorm A x) (hv' : v' ∈ minimizingDirectionsTo g hEnorm A x) :
     Real.sqrt (g.inner x (v - v') (v - v')) < 30 * Real.sqrt τ := by
-  obtain ⟨-, h⟩ := lcp05_edge_nearest_directions g hEnorm hΔ hτ hτsmall hQp hdist hheight hcover
+  obtain ⟨-, h⟩ := edge_nearest_directions g hEnorm hΔ hτ hτsmall hQp hdist hheight hcover
     hpA hborder hbordercover hκ hκΔ hsec
   obtain ⟨-, hdiam, hlt⟩ := h x hx hlo hhi
   exact (hdiam v hv v' hv').trans_lt hlt
@@ -78,7 +78,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem lcp03_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
+theorem exists_radial_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
     ∃ θ : ℝ, 0 < θ ∧ θ ≤ 1 ∧
       ∀ (M : Type u) [MetricSpace M] [ChartedSpace H M]
         [IsManifold I ∞ M] [SigmaCompactSpace M] [CompleteSpace M]
@@ -96,7 +96,7 @@ theorem lcp03_prefix_scaled_le {σ : ℝ} (hσ : 0 < σ) (hσone : σ < 1) :
           lam * (dist p x - dist p q) ≤ lam * dist q x) ∧
         ∀ x : M, dist q x + dist x p = dist q p → ∀ lam : ℝ, 0 ≤ lam →
           lam * (dist p x - dist p q) ≤ 0 := by
-  obtain ⟨θ, hθ, hθone, h⟩ := lcp03_original_radial_calibration.{u, v} (E := E) (H := H)
+  obtain ⟨θ, hθ, hθone, h⟩ := exists_radial_calibration.{u, v} (E := E) (H := H)
     (I := I) hσ hσone
   refine ⟨θ, hθ, hθone, ?_⟩
   intro M _ _ _ _ _ _ _ _ g hEnorm p hsec C _ o hC δ φ hδ q hq1 hq2

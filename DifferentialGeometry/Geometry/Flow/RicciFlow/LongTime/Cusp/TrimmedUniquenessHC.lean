@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmers
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Uniqueness.TrimmedUniquenessR5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -56,7 +56,7 @@ theorem trimmed_morrey_disk_unique
   obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd
   have hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := fun z hz => ((hall Q hQ).2 z hz).1
-  have hsep := hseparate_of_HC2_MYN (fun x : U => ρ (x : (postStage F.observation t).Carrier))
+  have hsep := interior_disjoint_trace_of_negative (fun x : U => ρ (x : (postStage F.observation t).Carrier))
     hMor.trace hbd hneg
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨σ, hσ, htrace⟩ := hMor.trace

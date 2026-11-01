@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketApplications
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDisk
 
@@ -31,8 +31,8 @@ variable {M : Type*} [mM : MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(�
   {g : SmoothRiemannianMetric 𝓘(ℝ, E3) M} {hEnorm : IsMetricNorm g}
   {Δ σ μ b γ β : ℝ} {A : Set M} {ρ F : M → ℝ}
 
-theorem EdgeDiskPacket.tsupport_cutoff_subset_ball_of_eq
-    (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
+theorem EdgeDiskCollarModel.tsupport_cutoff_subset_ball_of_eq
+    (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
     (hP : P.toEdgeChart = c) (hΔ : 0 < Δ) :
     tsupport ((Subtype.val : ball c.center (100 * Δ) → M).extend
       (fun x => edgeCoordinateProfile (c.coord x.val / Δ) *
@@ -40,8 +40,8 @@ theorem EdgeDiskPacket.tsupport_cutoff_subset_ball_of_eq
   subst hP
   exact P.tsupport_cutoff_subset_ball hΔ
 
-theorem EdgeDiskPacket.fibre_closedCell_of_eq
-    (P : EdgeDiskPacket g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
+theorem EdgeDiskCollarModel.fibre_closedCell_of_eq
+    (P : EdgeDiskCollarModel g hEnorm Δ σ μ b γ β A ρ F) {c : EdgeChart g hEnorm Δ σ μ b γ β A ρ F}
     (hP : P.toEdgeChart = c) (hΔ : 0 < Δ) :
     Nonempty ({y : M // y ∈ ball c.center (100 * Δ) ∧ c.coord y = 0 ∧
         edgeRowHeight Δ F ρ y ≤ 4 * Δ} ≃ₜ ClosedCell 2) ∧

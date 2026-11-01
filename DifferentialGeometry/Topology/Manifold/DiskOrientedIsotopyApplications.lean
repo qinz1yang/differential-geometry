@@ -10,13 +10,13 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskChartsOrientedApp_D2S1C : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsOrientedApp : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothOrientedApp_D2S1C : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothOrientedApp : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance closedCellPreconnectedOrientedApp_D2S1C : PreconnectedSpace (ClosedCell 2) :=
+local instance closedCellPreconnectedOrientedApp : PreconnectedSpace (ClosedCell 2) :=
   closedCell_two_preconnectedSpace
 
 theorem preservesOrientation_iff_exists_diskIsotopy

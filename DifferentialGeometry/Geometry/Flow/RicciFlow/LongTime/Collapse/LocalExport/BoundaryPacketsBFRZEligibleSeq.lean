@@ -66,7 +66,7 @@ theorem boundary_packets_BFRZ_eligible
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -141,7 +141,7 @@ theorem boundary_packets_BFRZ_eligible
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -273,7 +273,7 @@ theorem boundary_packets_BFRZ_eligible
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) :=
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) :=
   (exists_boundaryPackets_withZeroSublevels K hK A hA).imp fun δ2 t1 =>
   ⟨t1.1, t1.2.imp fun a₂ t2 =>
     ⟨t2.1, fun γ hγ hγ1 =>
@@ -339,13 +339,13 @@ theorem boundary_packets_BFRZ_eligible
                                             (fun j hj => by
                                               have hj20 : ENNReal.ofReal 20 <
                                                   distanceToBoundary (W n) (g n) j :=
-                                                (F.edgeB_collar_eligible_BC7C hj).1
+                                                (F.edgeB_collar_centres_no_euclideanSplitting hj).1
                                               have hj10 : ENNReal.ofReal 10 <
                                                   distanceToBoundary (W n) (g n) j :=
                                                 lt_of_le_of_lt
                                                   (ENNReal.ofReal_le_ofReal (by norm_num)) hj20
                                               refine ⟨hj20, fun x hx =>
-                                                ⟨((F.edgeB_collar_eligible_BC7C hj).2 x hx).1, ?_⟩⟩
+                                                ⟨((F.edgeB_collar_centres_no_euclideanSplitting hj).2 x hx).1, ?_⟩⟩
                                               have hρj := hρpos j
                                               have hCρ : 100 * Δ * ρ j <
                                                   (2010000 + 2000000 * Δ + 400 * V +

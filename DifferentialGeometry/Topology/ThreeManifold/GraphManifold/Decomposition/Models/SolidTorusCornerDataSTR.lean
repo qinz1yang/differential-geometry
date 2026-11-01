@@ -20,18 +20,18 @@ local instance carrierSmooth_CornerDataSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carri
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def bE_STR (c : rows.edge.Base) : ℝ := 4 * coordE c * (1 - coordE c)
+def edgeBump (c : rows.edge.Base) : ℝ := 4 * coordE c * (1 - coordE c)
 
 def bAmb (w : EuclideanSpace ℝ (Fin 1)) : ℝ := 4 * w 0 * (1 - w 0)
 
-theorem bE_eq (c : rows.edge.Base) : bE_STR c = bAmb c.val := rfl
+theorem bE_eq (c : rows.edge.Base) : edgeBump c = bAmb c.val := rfl
 
 theorem contDiff_bAmb : ContDiff ℝ ∞ bAmb := by
   have hL : ContDiff ℝ ∞ (fun w : EuclideanSpace ℝ (Fin 1) => w 0) :=
     (EuclideanSpace.proj (0 : Fin 1) : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ).contDiff
   exact (contDiff_const.mul hL).mul (contDiff_const.sub hL)
 
-theorem contMDiff_bE : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ bE_STR :=
+theorem contMDiff_bE : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞ edgeBump :=
   contDiff_bAmb.contMDiff.comp contMDiff_subtype_val
 
 theorem mfderiv_edge {g : EuclideanSpace ℝ (Fin 1) → ℝ}
@@ -47,7 +47,7 @@ theorem mfderiv_edge {g : EuclideanSpace ℝ (Fin 1) → ℝ}
   exact h1.trans h2
 
 theorem mfderiv_bE_ne (e : rows.edge.EdgeEnd) :
-    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) bE_STR e.1 ≠ 0 := by
+    mfderiv (𝓡 1) 𝓘(ℝ, ℝ) edgeBump e.1 ≠ 0 := by
   have hτ := edgeEnd_val e
   let L : EuclideanSpace ℝ (Fin 1) →L[ℝ] ℝ := EuclideanSpace.proj (0 : Fin 1)
   let v : EuclideanSpace ℝ (Fin 1) := e.1.val

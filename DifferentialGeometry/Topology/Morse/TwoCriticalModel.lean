@@ -455,7 +455,7 @@ private theorem fderiv_taperedModel_eq_zero_iff (i₀ : Fin n) {κ : ℝ} (hκ :
     · exact hback t₁ ((hs' t₁).2 (Or.inl rfl))
     · exact hback t₂ ((hs' t₂).2 (Or.inr rfl))
 
-theorem exists_two_critical_model_fat {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ} (hαβ : α < β) :
+theorem exists_two_critical_model_in_slab {l : ℕ} (hl : l < n) (i₀ : Fin n) {α β : ℝ} (hαβ : α < β) :
     ∃ (F : (Fin n → ℝ) → ℝ) (K : Set (Fin n → ℝ)) (t₁ t₂ : ℝ),
       ContDiff ℝ ∞ F ∧ IsCompact K ∧ K ⊆ {y | α < y i₀ ∧ y i₀ < β} ∧
       (∀ y, y ∉ K → F y = y i₀) ∧ (∀ y ∈ K, α < F y ∧ F y < β) ∧ t₁ < t₂ ∧
@@ -829,7 +829,7 @@ theorem exists_smooth_two_critical_model {l : ℕ} (hl : l < n) (i₀ : Fin n) {
       sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt F (t₁ • Pi.single i₀ (1 : ℝ))) = l + 1 ∧
       sigNeg (DifferentialGeometry.Topology.Morse.chartHessianAt F (t₂ • Pi.single i₀ (1 : ℝ))) = l := by
   obtain ⟨F₀, K₀, t₁, t₂, hF₀, hK₀, hK₀s, hF₀off, hF₀K, ht, ht₁, ht₂, hgap, hcr, hsep₁, hsep₂,
-    hsig₁, hsig₂⟩ := exists_two_critical_model_fat hl i₀ hαβ
+    hsig₁, hsig₂⟩ := exists_two_critical_model_in_slab hl i₀ hαβ
   obtain ⟨C, hC⟩ := hK₀.exists_bound_of_continuousOn (f := fun y : Fin n → ℝ => y)
     continuousOn_id
   set μ : ℝ := (|C| + 1) / ρ with hμ

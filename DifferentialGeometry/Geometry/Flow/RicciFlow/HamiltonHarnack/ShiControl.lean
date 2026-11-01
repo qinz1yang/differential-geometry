@@ -352,7 +352,7 @@ private theorem hamilton_curvature_ricci_trace_components
   intro i j
   symm
   simpa only [SolutionOn.ricci, SolutionFamily.ricci] using
-    (ricci_diag_eq_sum_rm04_diag_of_orthonormal
+    (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (S.base.metric (t : Real)) basis
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
       (ricciTraceOfSolution (I := I) S (t : Real))

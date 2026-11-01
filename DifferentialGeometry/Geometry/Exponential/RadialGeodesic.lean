@@ -93,7 +93,7 @@ theorem exp_radial_d2_zero
     have hsmul : ContMDiffAt (M' := E) 𝓘(ℝ, ℝ) 𝓘(ℝ, E) 2 (fun s : ℝ => s • a) 0 :=
       contMDiffAt_id.smul contMDiffAt_const
     exact hzero2.comp_of_eq hsmul (zero_smul ℝ a)
-  exact CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ 0 hC2
+  exact CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ 0 hC2
     (exp_radial_geo_zero g p v)
 
 end DifferentialGeometry.Geometry.Riemannian.Exponential

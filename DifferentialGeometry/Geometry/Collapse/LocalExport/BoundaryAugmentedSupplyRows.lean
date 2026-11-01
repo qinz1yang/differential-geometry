@@ -83,9 +83,9 @@ theorem circleRow_BIF_value {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.forgetBFR.circle.centres := hj
-  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g j.val x < ENNReal.ofReal (10 * S.rho j) :=
-    BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mp hi
+    BoundaryCollar.mem_boundarySupportList_iff_edist.mp hi
   have hrow : S.circleRow j i = (EuclideanSpace.proj (0 : Fin 1)).comp
       (Classical.choose (S.ba_spec.1 j hj' i hmeet)) := by
     unfold circleRow
@@ -116,9 +116,9 @@ theorem circleRow_BIF_deriv {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.forgetBFR.circle.centres := hj
-  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g j.val x < ENNReal.ofReal (10 * S.rho j) :=
-    BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mp hi
+    BoundaryCollar.mem_boundarySupportList_iff_edist.mp hi
   have hrow : S.circleRow j i = (EuclideanSpace.proj (0 : Fin 1)).comp
       (Classical.choose (S.ba_spec.1 j hj' i hmeet)) := by
     unfold circleRow
@@ -151,14 +151,14 @@ theorem edgeRow_BIF_value_deriv {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCen
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.forgetBFR.edgeB.centres := hj
-  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * S.rho j) :=
-    BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mp hi
+    BoundaryCollar.mem_boundarySupportList_iff_edist.mp hi
   have hrow : S.edgeRow j i =
       Classical.choose (S.ba_spec.2.1 j hj' i hmeet) • ContinuousLinearMap.id ℝ ℝ := by
     unfold edgeRow
     rw [dite_eq_left ⟨hj', hmeet⟩]
-  have heta : S.edgeEta j = S.family.forgetBFR.edgeB.coord_BCG1 j hj' := by
+  have heta : S.edgeEta j = S.family.forgetBFR.edgeB.coordOfMem j hj' := by
     unfold BoundarySupplyCore.edgeEta
     rw [dite_eq_left (show j ∈ S.family.edgeB.centres from hj)]
     rfl
@@ -185,9 +185,9 @@ theorem slimRow_BIF_value_deriv {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCen
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.forgetBFR.slim.centres := hj
-  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+  have hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * S.rho j) :=
-    BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mp hi
+    BoundaryCollar.mem_boundarySupportList_iff_edist.mp hi
   have hrow : S.slimRow j i =
       Classical.choose (S.ba_spec.2.2 j hj' i hmeet) • ContinuousLinearMap.id ℝ ℝ :=
     dif_pos ⟨hj', hmeet⟩

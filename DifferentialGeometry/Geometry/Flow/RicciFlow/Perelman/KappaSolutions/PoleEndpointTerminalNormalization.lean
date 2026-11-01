@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalHamilton
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleReducedLengthTerminalHamiltonJacobi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalMass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointTerminalSoliton
 
@@ -124,7 +124,7 @@ theorem poleEndpoint_redLength_limit_exists_terminal_normalized_soliton
     ext x
     exact hext x 1 le_rfl
   rw [hbundle] at hsolTerminal
-  have hterminal := poleEndpoint_redLength_limit_terminal_hamilton
+  have hterminal := pole_redLength_limit_terminal_hamilton_jacobi
     F hcar hreg b hbmem tau q hsigma Phi R hR co kappa hancient p
       (Eventually.of_forall fun k => hbase (phi (co.φ k)))
       psi hpsi.tendsto_atTop ellExt hconvExt hsmoothExt hsolExt

@@ -197,15 +197,15 @@ structure Gaf02LaterBases
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
   native_scope : ∀ st, C.markedBase st ⊆ (C.slot st).zeroSet
-  final_factor : ∀ st p, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
+  projection_eq_laterTransport : ∀ st p, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
     C.laterTransport st (C.stageMap st p)
   later_last : C.laterTransport 2 = id
   later_injOn : ∀ st, InjOn (C.laterTransport st) (C.markedBase st)
   later_contDiffAt : ∀ st, ∀ w ∈ C.markedBase st, ContDiffAt ℝ ∞ (C.laterTransport st) w
-  final_smooth : ∀ st, ContMDiff 𝓘(ℝ, E3)
+  contMDiff_projection : ∀ st, ContMDiff 𝓘(ℝ, E3)
     𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))
-  mapsTo_final : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+  mapsTo_base : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
     (C.E p)) (gafStageDomain5 P.toLocalChartPackets st) (C.finalBase st)
   rf : ∀ st {w₀ : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)},
     w₀ ∈ C.markedBase st →
@@ -325,12 +325,12 @@ def slimBases (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
 theorem laterBases (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) : Gaf02LaterBases C where
   native_scope := C.markedBase_subset_zeroSet
-  final_factor := C.factor
+  projection_eq_laterTransport := C.factor
   later_last := C.theta_two_eq_id
   later_injOn := C.theta_injOn R
   later_contDiffAt := C.theta_contDiffAt_markedBase R
-  final_smooth := C.contMDiff
-  mapsTo_final st _ hp := C.mem_finalBase R st hp
+  contMDiff_projection := C.contMDiff
+  mapsTo_base st _ hp := C.mem_finalBase R st hp
   rf st _ hw₀ := C.restricted_fiber_eq_stage_fiber R st hw₀
 
 def gaf02Bases (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)

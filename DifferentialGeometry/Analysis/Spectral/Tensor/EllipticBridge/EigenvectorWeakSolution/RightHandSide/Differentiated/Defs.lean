@@ -151,7 +151,7 @@ theorem eigenvectorChartIteratedPartial_memLp_volume
         (l (Fin.last m)) _
 
 omit [CompleteSpace E] in
-lemma eigenvectorChartIteratedPartial_memLp_volume_compact
+lemma eigenvectorChartIteratedPartial_memLp_volume_restrict
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s)
@@ -255,7 +255,7 @@ lemma eigenvectorChartRHSDiffNumerator_memLp_volume_compact
       exact h_eval.contDiffOn.comp h_fderiv (mapsTo_univ _ _)
     exact memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
       h_coeff hK_compact hK_meas hK_in
-      (eigenvectorChartIteratedPartial_memLp_volume_compact
+      (eigenvectorChartIteratedPartial_memLp_volume_restrict
         (I := I) (M := M) g r s i α P₀ (m + 1)
         (Fin.cons a (Fin.init l)) hK_meas hK_in)
   have hB : MemLp (fun y => ∑ a : Fin (Module.finrank ℝ E),
@@ -290,7 +290,7 @@ lemma eigenvectorChartRHSDiffNumerator_memLp_volume_compact
     memLp_volume_compact_contDiffOn_mul (I := I) (M := M) α
       (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
       hK_compact hK_meas hK_in
-      (eigenvectorChartIteratedPartial_memLp_volume_compact
+      (eigenvectorChartIteratedPartial_memLp_volume_restrict
         (I := I) (M := M) g r s i α P₀ m (Fin.init l)
         hK_meas hK_in)
   have hD : MemLp (fun y =>

@@ -12,7 +12,7 @@ def loopRawPieces : Set SphereCarrier.{0} :=
   (⋃ k, Set.range (standardLoopBallHandleCycle.ball k).map) ∪
     ⋃ k, Set.range (standardLoopBallHandleCycle.handle k).map
 
-theorem rawRim_single (k : Fin standardLoopBallHandleCycle.len) :
+theorem standardLoopBallHandleCycle_fin_eq_zero (k : Fin standardLoopBallHandleCycle.len) :
     k = ⟨0, standardLoopBallHandleCycle.len_pos⟩ := by
   apply Fin.ext
   have hbound : standardLoopBallHandleCycle.len ≤ 1 := by
@@ -33,7 +33,7 @@ private theorem rawRim_image (b : Bool) : (standardLoopBallHandleCycle.rimChart
     ⟨0, standardLoopBallHandleCycle.len_pos⟩ b hs
   have hr : rimBall standardLoopBallHandleCycle.len
       ⟨0, standardLoopBallHandleCycle.len_pos⟩ b =
-      ⟨0, standardLoopBallHandleCycle.len_pos⟩ := rawRim_single _
+      ⟨0, standardLoopBallHandleCycle.len_pos⟩ := standardLoopBallHandleCycle_fin_eq_zero _
   rw [hr] at hball
   change _ ∈ loopRawPieces ↔ (θ,v) ∈
     (Set.univ ×ˢ (Set.Ioi (0 : ℝ) ×ˢ Set.Ioi (0 : ℝ))ᶜ)
@@ -44,12 +44,12 @@ private theorem rawRim_image (b : Bool) : (standardLoopBallHandleCycle.rimChart
     simp only [mem_prod,mem_univ,true_and,mem_compl_iff,mem_Ioi]
     rcases hp with hb | hhandle
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hb
-      rw [rawRim_single k] at hk
+      rw [standardLoopBallHandleCycle_fin_eq_zero k] at hk
       have hn := hball.mp hk
       rintro ⟨_,hy⟩
       linarith
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hhandle
-      rw [rawRim_single k] at hk
+      rw [standardLoopBallHandleCycle_fin_eq_zero k] at hk
       have hn := hh.mp hk
       rintro ⟨hx,_⟩
       linarith [hn.2]

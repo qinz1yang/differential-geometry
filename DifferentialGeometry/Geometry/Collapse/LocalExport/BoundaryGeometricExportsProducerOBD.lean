@@ -39,7 +39,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_boundaryGeometricExports74b_OBD (Bs : Bases C.toChain)
+theorem exists_boundaryGeometricExports_of_bases (Bs : Bases C.toChain)
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -77,7 +77,7 @@ theorem exists_boundaryGeometricExports74b_OBD (Bs : Bases C.toChain)
     ∃ dec : BoundaryDecompositionV2b C.toChain, dec.bases = Bs ∧
       BoundaryGeometricExports74b C.toChain dec := by
   obtain ⟨Z⟩ := C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ
-  obtain ⟨Kc⟩ := C.exists_boundaryCompactSlimChoiceV2_OBD WF Z hεr hrd hrd4 hrdc hprem hθ
+  obtain ⟨Kc⟩ := C.nonempty_compactSlimChoice WF Z hεr hrd hrd4 hrdc hprem hθ
   obtain ⟨er, her⟩ := hG4 Z Kc
   let dec : BoundaryDecompositionV2b C.toChain :=
     { bases := Bs, fibres := WF, zero := Z, slim := Kc, edge := er }

@@ -35,7 +35,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem BoundaryGaf02ChainE.caaMember_of_actual_decomposition74b_ZQ
+theorem BoundaryGaf02ChainE.exists_decompositionCertificate_with_rimProduct
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
@@ -64,7 +64,7 @@ theorem exists_zeroCuspExit (dec : BoundaryDecompositionV2b C.toChain)
   obtain ⟨Et, cc, hEt, hcc⟩ := C.exists_cuspExit hrd hrd4 hrdc hprem hθ
   exact ⟨⟨Et, hEt, zero, ⟨σ, fun k => ⟨(hz k).1, (hz k).2.1⟩⟩, cc, hcc⟩⟩
 
-theorem boundary_rows_of_actual_decomposition74b_ZQ
+theorem boundary_rows_of_decomposition_of_lifted_exits
     (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -80,7 +80,7 @@ theorem boundary_rows_of_actual_decomposition74b_ZQ
   obtain ⟨X, -⟩ := hlift zc
   exact boundary_rows_of_decomposition74b_of_exits C.toChain dec geom X
 
-theorem boundary_strongCertificate_of_actual_decomposition74b_ZQ
+theorem boundary_rows_with_rimProductCertificate
     (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -94,7 +94,7 @@ theorem boundary_strongCertificate_of_actual_decomposition74b_ZQ
       ∃ Rw : Rows W Et, BoundaryRowsLink74b C.toChain dec Et Rw ∧
         Nonempty (StrongCertificate W Et) := by
   obtain ⟨Et, hEt, Rw, L⟩ :=
-    C.boundary_rows_of_actual_decomposition74b_ZQ dec geom hrd hrd4 hrdc hprem hθ hlift
+    C.boundary_rows_of_decomposition_of_lifted_exits dec geom hrd hrd4 hrdc hprem hθ hlift
   exact ⟨Et, hEt, Rw, L, exists_strongCertificate_of_rows Rw⟩
 
 end BoundaryGaf02ChainE

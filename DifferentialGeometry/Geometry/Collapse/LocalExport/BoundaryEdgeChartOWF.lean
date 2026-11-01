@@ -123,11 +123,11 @@ theorem edgeParent_native_image (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^
     (hσc : σc ≤ 1 / 1000) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
-    C.toChain.nativeStageMap 1 '' C.edgeParentSet_OWF =
+    C.toChain.nativeStageMap 1 '' C.edgeParentSet_near_four_delta =
       C.toChain.nativeStageMap 1 '' C.baseSource 1 := by
   obtain ⟨-, hΔ0, -⟩ := C.std
   refine Subset.antisymm ?_ (image_mono fun p hp =>
-    (C.baseSource_one_eq_edgeParent_OWF ▸ hp : p ∈ C.edgeParentSet_OWF ∩ _).1)
+    (C.baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le ▸ hp : p ∈ C.edgeParentSet_near_four_delta ∩ _).1)
   rintro _ ⟨p, hp, rfl⟩
   by_cases hT4 : C.toChain.heightRatio p ≤ 4 * Δ
   · exact ⟨p, ⟨hp.1, fun _ => hT4⟩, rfl⟩
@@ -246,20 +246,20 @@ theorem edge_chart (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     exact hmap₀
   have himgU := C.edgeParent_native_image hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
   have hembU : Topology.IsEmbedding (fun x : C.toChain.nativeStageMap 1 ''
-      C.edgeParentSet_OWF => C.toChain.later 1 x) := by
+      C.edgeParentSet_near_four_delta => C.toChain.later 1 x) := by
     rw [himgU]
     exact C.edge_later_isEmbedding hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1
-  have hUo : IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' C.edgeParentSet_OWF) :=
-    C.isOpen_edgeParentSet_OWF.preimage continuous_subtype_val
-  have hZ : ∀ p ∈ C.edgeParentSet_OWF, C.toChain.nativeStageMap 1 p ∈ O.Z := by
+  have hUo : IsOpen ((Subtype.val : W.pieceInterior ⊤ → W.Carrier) ⁻¹' C.edgeParentSet_near_four_delta) :=
+    C.isOpen_edgeParentSet_near_four_delta.preimage continuous_subtype_val
+  have hZ : ∀ p ∈ C.edgeParentSet_near_four_delta, C.toChain.nativeStageMap 1 p ∈ O.Z := by
     intro p hp
     obtain ⟨j', hj'⟩ := Set.mem_iUnion.mp hp.1
     obtain ⟨q, rfl, ⟨hd, hη, ht⟩, -⟩ := C.edge_loc41 hc hC j' hj' hp.2
     exact C.toChain.native_scope 1 O hO q.val
       (C.edge_plateau_cutoff j' hd
         (by linarith only [hη, hΔ]) (by linarith only [ht, hΔ]))
-  have hq₀U : q₀.val ∈ C.edgeParentSet_OWF :=
-    (C.baseSource_one_eq_edgeParent_OWF ▸ hq₀X : q₀.val ∈ C.edgeParentSet_OWF ∩ _).1
+  have hq₀U : q₀.val ∈ C.edgeParentSet_near_four_delta :=
+    (C.baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le ▸ hq₀X : q₀.val ∈ C.edgeParentSet_near_four_delta ∩ _).1
   obtain ⟨σ₀, Mk, Dset, hMk, hDo, hyMk, -, hσs, hσb, hσc'⟩ :=
     exists_localRecord (N := W.pieceInterior ⊤) continuous_subtype_val hUo
       (C.continuous_native 1) (Zs := O.Z) hZ (S.edgeKappa1 j)
@@ -267,7 +267,7 @@ theorem edge_chart (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
       (fun p _ => C.toChain.later_contDiffAt 1 p) hembU hq₀U hV hmem hδ hζs
       (fun w hw => (hl w hw).2) hmap
   have hB : C.baseSet 1 = C.toChain.later 1 ''
-      (C.toChain.nativeStageMap 1 '' C.edgeParentSet_OWF) := by
+      (C.toChain.nativeStageMap 1 '' C.edgeParentSet_near_four_delta) := by
     rw [himgU]
     exact C.baseSet_eq_later_native 1
   have hy0 : C.toChain.later 1 (C.toChain.nativeStageMap 1 q₀.val) = y := by
@@ -309,12 +309,12 @@ theorem edge_chart (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (C.baseSource_eq_preimage (by decide)) 1
   exact smoothDiskChartAt_of_localRecord (by simp) Subtype.val
     Topology.IsEmbedding.subtypeVal (isSmoothEmbedding_val_comp_diskChart W)
-    (C.toChain.stageMap 1) C.toChain.heightRatio (4 * Δ) C.edgeParentSet_OWF
+    (C.toChain.stageMap 1) C.toChain.heightRatio (4 * Δ) C.edgeParentSet_near_four_delta
     (C.baseSource 1) (C.baseSet 1) (S.edgeKappa1 j) σ₀ (C.baseSet 1) Mk univ
     (ratioPiece (S.edgeKappa j) (S.edgeMarker j) (S.rho j.1) Δ)
     hDo (inter_univ _).symm isOpen_univ hMk (isOpen_ratioPiece _ _ _ _) hσs
     (fun b' hb' => hB ▸ hσb b' hb') (fun y' hy' => hσc' y' (hB ▸ hy'))
-    C.baseSource_one_eq_edgeParent_OWF hXι rfl hUo
+    C.baseSource_one_eq_edgeParentSet_near_four_delta_inter_height_le hXι rfl hUo
     ((C.continuous_stageMap 1).comp continuous_subtype_val)
     (C.edge_adjusted1_contMDiff j) C.heightRatio_interior_contMDiff
     (fun x hxX _ hxP => C.edge_submersion_interior hσ hb j x hxP (hxX.2 rfl))

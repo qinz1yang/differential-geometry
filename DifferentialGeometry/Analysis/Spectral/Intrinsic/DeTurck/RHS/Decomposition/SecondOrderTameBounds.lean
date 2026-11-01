@@ -681,7 +681,7 @@ theorem exists_linearizedRicciConnectionDifferenceOrderZeroCoefficient_secondOrd
                   norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2) +
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
-    linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSeparated_bound
+    linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le
       (I := I) (M := M) g hdelta0_lt hdelta0_half
   let Ctop : Nat -> Real := fun _ =>
     ((21 / 4 : Real) * (Module.finrank Real E : Real) *
@@ -732,7 +732,7 @@ theorem exists_decompositionKernelContractionField_secondOrder_tame_bound
                   norm (iteratedCovGrad (I := I) g 0 2 (i + 2) P) ^ 2) +
                 (B A) ^ 2 := by
   obtain ⟨C, hC, hpoint⟩ :=
-    decompositionKernelContractionField_topOrderSeparated_bound
+    riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le
       (I := I) (M := M) g hdelta0_lt hdelta0_half
   let Ctop : Nat -> Real := fun _ =>
     ((23 / 20 : Real) * (Module.finrank Real E : Real) *
@@ -889,7 +889,7 @@ theorem exists_deTurckLieConnectionDifferenceDerivativeCoefficient_covariantJetN
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_app] using htie y v w
+    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by
@@ -1057,7 +1057,7 @@ theorem exists_deTurckLieCovariantDerivativeInsertion_covariantJetNormSq_two_tam
       g1.inner y v w =
         g.inner y v w + ccTensorBilinSymm (I := I) g Ps y v w := by
     intro y v w
-    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm_app] using htie y v w
+    simpa only [Ps, ccTensorBilinSymm_ccTensor02Symm] using htie y v w
   have hboundS :
       gFibreOpBound (I := I) (M := M) g
         (ccTensorBilinSymm (I := I) g Ps) delta := by

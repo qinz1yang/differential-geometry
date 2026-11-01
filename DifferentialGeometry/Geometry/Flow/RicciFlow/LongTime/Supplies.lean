@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformP6SN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDNotKEvP6SB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSupplyP6SB3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SupplyRescaleP6HN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventualIncomingSlabScalarComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixScalarLowerBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDerivativeRescale
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CoarseJointCXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreJointCoarse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -38,7 +38,7 @@ theorem toNNReal_le_p6Ctime (Γ : ClosedBirthConstants) {x : ℝ}
 
 theorem coarseTime_le_p6Ctime (Γ : ClosedBirthConstants) :
     (p6CoarseC.{u} Γ.epsilon).toNNReal ≤ p6Ctime.{u} Γ :=
-  toNNReal_le_p6Ctime Γ (coarse_le_C1P6std_C11GT6 Γ)
+  toNNReal_le_p6Ctime Γ (coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ)
 
 theorem p6Ctime_bounds (Γ : ClosedBirthConstants) :
     Γ.Ctime ≤ p6Ctime.{u} Γ ∧
@@ -54,11 +54,11 @@ theorem p6BadC_le (Γ : ClosedBirthConstants) :
   linarith
 
 theorem one_le_p6BadC (Γ : ClosedBirthConstants) : 1 ≤ p6BadC.{u} Γ :=
-  (one_le_C1ceil_C11SC.{u} Γ).trans (C1ceil_le_p6BadC Γ)
+  (one_le_first_ceiling.{u} Γ).trans (C1ceil_le_p6BadC Γ)
 
-theorem p6BadC_le_C2P6std_C11G7B (Γ : ClosedBirthConstants) :
+theorem badPointConstant_le_two_level_C2_standard (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ := by
-  have h := (mul1200k_bad_le_p6X2std.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std.{u} Γ)
+  have h := (mul1200k_bad_le_p6X2std.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
   have h1 := one_le_p6BadC.{u} Γ
   linarith
 
@@ -74,13 +74,13 @@ theorem hdomF_twoLevel (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
       p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧
       (p6CoarseC.{u} (p6FineEta Γ.epsilon)).toNNReal ≤ p6Ctime.{u} Γ :=
-  ⟨p6BadC_le Γ, p6BadC_le_C2P6std_C11G7B Γ, coarseFineTime_le_p6Ctime Γ⟩
+  ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ, coarseFineTime_le_p6Ctime Γ⟩
 
 theorem hdomF_twoLevel_of_le (Γ : ClosedBirthConstants) {Ctime Ctime₁ : ℝ≥0}
     (hCt : p6Ctime.{u} Γ ≤ Ctime) (hCt₁ : Ctime₁ ≤ (p6BadC.{u} Γ).toNNReal) :
     p6BadC.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
       p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ ∧ Ctime₁ ≤ Ctime :=
-  ⟨p6BadC_le Γ, p6BadC_le_C2P6std_C11G7B Γ,
+  ⟨p6BadC_le Γ, badPointConstant_le_two_level_C2_standard Γ,
     hCt₁.trans ((badTime_le_p6Ctime Γ).trans hCt)⟩
 
 theorem hdomL_bad (Γ : ClosedBirthConstants) :
@@ -88,7 +88,7 @@ theorem hdomL_bad (Γ : ClosedBirthConstants) :
         C1P6.{u} p6X1std.{u} Γ ∧
       1200000 * p6BadC.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
   ⟨(two_mul_bad_le_p6X1std.{u} Γ).trans (X_le p6X1std.{u} Γ),
-    (mul1200k_bad_le_p6X2std.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2std.{u} Γ)⟩
+    (mul1200k_bad_le_p6X2std.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime
 
@@ -374,10 +374,10 @@ theorem outerTwoLevel :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
-  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
+  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hgap hrest
 
 end ObservedHistory

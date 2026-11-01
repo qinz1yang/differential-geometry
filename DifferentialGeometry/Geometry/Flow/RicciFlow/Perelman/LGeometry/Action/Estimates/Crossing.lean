@@ -46,7 +46,7 @@ theorem two_mul_sqrt_mul_arcLength_le_lLength
   let K : Real := 2 * Real.sqrt (a * c * Q)
   have hrefOn : IntegrableOn speedRef (Icc a b) := by
     simpa only [speedRef, lVelocity] using
-      Geodesic.speedSqrt_integrableOn_Icc_of_C1
+      Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
         (I := I) gRef hab hgamma
   have href : IntervalIntegrable speedRef volume a b := by
     apply IntegrableOn.intervalIntegrable

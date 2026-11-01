@@ -27,7 +27,7 @@ theorem exists_geometricStructure_of_finite_metric_of_boundary_eq_empty
       G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
   obtain ⟨h, hh⟩ :=
     W.exists_smooth_sectional_nonneg_of_finite_metric_of_boundary_eq_empty hclosed hn g hsec
-  exact DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W h hclosed hh
+  exact DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification W h hclosed hh
 
 theorem geometrizes_of_finite_metric_sectional_nonneg (P : ConnectedClosedOrientedManifold.{u} 3)
     {n : ℕ∞ω} (hn : (2 : ℕ∞ω) ≤ n)

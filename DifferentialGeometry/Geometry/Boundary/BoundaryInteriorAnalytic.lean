@@ -22,7 +22,7 @@ variable (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
   (g : SmoothRiemannianMetric W.model W.Carrier)
   (ĝ : SmoothRiemannianMetric (𝓡 3) (W.pieceInterior ⊤))
 
-theorem normalizedBall_budget_BDRY1
+theorem normalizedBall_image_eq_and_subset_of_eq_on_distance_ge_four
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
@@ -46,7 +46,7 @@ theorem normalizedBall_budget_BDRY1
   exact ⟨himg, riemannianBallOf_subset_lt_distanceToBoundary W g
     (mul_nonneg hR (hρ q).le) (by norm_num) hbud.le⟩
 
-theorem completion_normalized_data_BDRY1
+theorem normalizedBall_bounds_and_volume_eq_of_eq_on_distance_ge_four
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
     (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p) {n : ℝ}
@@ -66,7 +66,7 @@ theorem completion_normalized_data_BDRY1
       curvatureDerivativeNorm (normalizedCenterMetric ĝ (ρ q) (hρ q)) k y ≤ bound) ∧
     ballVolume (normalizedCenterMetric ĝ (ρ q) (hρ q)) q R =
       ballVolume (normalizedCenterMetric g (ρ q) (hρ q)) q.val R := by
-  obtain ⟨himg, hsub⟩ := normalizedBall_budget_BDRY1 W g ĝ heq ρ hρ hbcp q hq hR hRn
+  obtain ⟨himg, hsub⟩ := normalizedBall_image_eq_and_subset_of_eq_on_distance_ge_four W g ĝ heq ρ hρ hbcp q hq hR hRn
   have hdata := completion_cut_local_data W g ĝ (by norm_num) heq (hρ q)
   have hmem : ∀ y ∈ riemannianBallOf (normalizedCenterMetric ĝ (ρ q) (hρ q)) q R,
       y.val ∈ riemannianBallOf (normalizedCenterMetric g (ρ q) (hρ q)) q.val R ∧

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CoarseChainTruncKC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformTruncP6KT2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreKernel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBoundTruncated
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -1153,10 +1153,10 @@ theorem canonicalLateTimeCore_of_diagonalContradiction :
   obtain ⟨-, hε1, hεW, hw, hn, hc⟩ := DifferentialGeometry.RicciFlow.LongTime.joint_gates_of_closedBirth.{u} hs hW
   obtain ⟨-, hB'⟩ := hB Γ.epsilon Γ.epsilon_pos hε1 hεW hw hn hc
   obtain ⟨hanti, hcan, -, hder⟩ := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
-  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X1std.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling DifferentialGeometry.RicciFlow.LongTime.p6X2std.{u} Γ) hCt
+  exact hB' (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ) hCco hanti hcan hder Ctime₀ T₀ Qt hT₀m hQm
     hCtt hgap hrest
 
 end ObservedHistory

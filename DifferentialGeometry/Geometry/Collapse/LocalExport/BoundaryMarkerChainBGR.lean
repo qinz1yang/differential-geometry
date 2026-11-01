@@ -43,7 +43,7 @@ theorem stage_marker (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
     (hSgΞ : Sg st ≤ Ξs / 10000) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) {i : Fin S.packet.cusp.count}
-    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollarPacket.safeBand i)
+    {p : W.Carrier} (hp : p ∈ S.packet.toBoundaryCollar.safeBand i)
     (z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
     (hloc : z ∈ tsupport (Φ.cutoff st) →
       Φ.stageProj st (S.boundaryOriginalMap p) ∈ Φ.stageCloud st)
@@ -77,12 +77,12 @@ theorem stage_marker (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
       rw [← map_sub, dist_eq_norm, ← Real.norm_eq_abs]
       exact (ContinuousLinearMap.le_opNorm _ _).trans
         (mul_le_of_le_one_left (norm_nonneg _) (norm_blockMarkerCLM_le _))
-    have hne : S.packet.toBoundaryCollarPacket.block i p ≠ 0 := fun h0 => by
-      have h1 := S.packet.toBoundaryCollarPacket.block_eq_of_mem_safeBand i hp
+    have hne : S.packet.toBoundaryCollar.block i p ≠ 0 := fun h0 => by
+      have h1 := S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i hp
       rw [h0] at h1
       exact zero_ne_one (congrArg Prod.snd h1)
     have hρp : S.rho p < rd := S.toBoundarySupplyCore.rho_lt_of_mem_tsupport_block hrd hprem
-      (i := i) (subset_tsupport (S.packet.toBoundaryCollarPacket.block i)
+      (i := i) (subset_tsupport (S.packet.toBoundaryCollar.block i)
         (Function.mem_support.mpr hne))
     exact Cfs15StageOutput.stage_marker_generic
       (H := BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) O (Φ.stageQ st)
@@ -103,7 +103,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) {Γc Γe Γs ec ee es : ℝ}
 
 include C in
-theorem bcg05_kernel_BGR
+theorem stage_boundaryMarker_eq_one
     (hcore : ∀ st, ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st},
       S.markerCore7 m ⊆ Φ.stageCore st)
     (hc : BoundaryEnhancedPlaneSpec D.circle Γc (Sg 0) ec)
@@ -113,7 +113,7 @@ theorem bcg05_kernel_BGR
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.stage k p)).2 = 1 := by
   intro k i p hp
   obtain ⟨hj, -, -, -, -, hc01, -, -, -, -, hc12, -, -, -⟩ := C.numbers
@@ -139,7 +139,7 @@ theorem bcg05_kernel_BGR
   have hv0 : S.boundaryMarkerCLM i (S.boundaryOriginalMap p) = 1 := by
     change (S.boundaryOriginalMap p (Sum.inr i)).snd = 1
     rw [BoundarySupplyCore.boundaryOriginalMap_boundary_block, planeBlockEmbed_snd,
-      S.packet.toBoundaryCollarPacket.block_eq_of_mem_safeBand i hp]
+      S.packet.toBoundaryCollar.block_eq_of_mem_safeBand i hp]
   have hv1 : S.boundaryMarkerCLM i (C.g₁ p) = 1 :=
     (C.slot 0).stage_marker hc he hs hθ hSΞ0 hrd hrd4 hprem hΛ hΔ hΛΔ hp
       (S.boundaryOriginalMap p) (C.stageCloud_zero_of_tsupport hcore p) hz0 hv0
@@ -165,9 +165,9 @@ theorem BFM
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (i : Fin S.packet.cusp.count) :
-    ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+    ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
       (augmentedBoundaryCoord i (C.E p)).2 = 1 :=
-  C.bcg05_kernel_BGR hcore hc he hs hθ hrd hrd4 hprem hΛ hΔ hΛΔ 3 i
+  C.stage_boundaryMarker_eq_one hcore hc he hs hθ hrd hrd4 hprem hΛ hΔ hΛΔ 3 i
 
 include C in
 theorem block_norm

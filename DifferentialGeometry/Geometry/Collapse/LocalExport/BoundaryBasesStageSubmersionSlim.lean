@@ -50,9 +50,9 @@ theorem slim_plateau_cutoff (j : S.SlimIdx) {q' : W.pieceInterior ⊤}
   have hj : j.1 ∈ S.family.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
   have h := C.toChain.cutoff_bindings.2.2.2.2.1 q' ⟨j.1, hj, hq, hη⟩
   have e1 : C.toChain.stage (2 : Fin 3).castSucc q'.val = C.toChain.g₂ q'.val := rfl
-  have e2 := (C.toChain.g₂_apply_V2_BAUGD q'.val).trans
+  have e2 := (C.toChain.g₂_apply_of_augmentedPlane q'.val).trans
     (congrArg ((actualSlots S).adjust 1 (C.toChain.slot 1).map)
-      (C.toChain.g₁_apply_V2_BAUGD q'.val))
+      (C.toChain.g₁_apply_of_augmentedPlane q'.val))
   exact (congrArg ((actualSlots S).cutoff 2) (e1.trans e2)).trans h
 
 include C in
@@ -210,7 +210,7 @@ theorem stage_submersion_slim (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   rw [h0] at hcl
   linarith only [hcl.1, hu2]
 
-theorem stage_submersion_slim_final_BBP (j : S.SlimIdx) {q : W.pieceInterior ⊤}
+theorem stageMap_slimKappa_surjective_mfderiv (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ)) :

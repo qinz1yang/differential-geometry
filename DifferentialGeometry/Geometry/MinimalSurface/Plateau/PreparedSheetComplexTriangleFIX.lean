@@ -363,9 +363,9 @@ theorem triVerts_card : triVerts.card = 3 := by
     intro h; have := congrArg Complex.re h; norm_num [triangleVertexTwo, triangleVertexThree] at this
   exact Finset.card_eq_three.mpr ⟨_, _, _, h12, h13, h23, rfl⟩
 
-theorem triGauge_V1_FIX : triGauge tri = 1 := by norm_num [triGauge, tri]
-theorem triGauge_V2_FIX : triGauge triangleVertexTwo = 1 := by norm_num [triGauge, triangleVertexTwo]
-theorem triGauge_V3_FIX : triGauge triangleVertexThree = 1 := by norm_num [triGauge, triangleVertexThree]
+theorem triGauge_tri : triGauge tri = 1 := by norm_num [triGauge, tri]
+theorem triGauge_triangleVertexTwo : triGauge triangleVertexTwo = 1 := by norm_num [triGauge, triangleVertexTwo]
+theorem triGauge_triangleVertexThree : triGauge triangleVertexThree = 1 := by norm_num [triGauge, triangleVertexThree]
 
 theorem convex_triSet : Convex ℝ {z : ℂ | triGauge z ≤ 1} := by
   intro x hx y hy a b ha hb hab
@@ -389,7 +389,7 @@ theorem convexHull_triVerts :
       mem_singleton_iff] at hv
     rw [mem_ofPred_eq]
     rcases hv with rfl | rfl | rfl
-    exacts [triGauge_V1_FIX.le, triGauge_V2_FIX.le, triGauge_V3_FIX.le]
+    exacts [triGauge_tri.le, triGauge_triangleVertexTwo.le, triGauge_triangleVertexThree.le]
   · intro z hz
     rw [mem_ofPred_eq] at hz
     have h1 : -z.re ≤ 1 := (triGauge_ge_re z).trans hz
@@ -515,8 +515,8 @@ theorem triFace_sector {σ : Finset ℂ} (hσ : σ ∈ triBoundary.faces) :
       · obtain ⟨hne, hcases⟩ := hσv v hv
         rcases hcases with rfl | rfl | rfl
         · exact absurd rfl hne
-        · rw [triGauge_V2_FIX]; norm_num [triangleVertexTwo]
-        · rw [triGauge_V3_FIX]; norm_num [triangleVertexThree]
+        · rw [triGauge_triangleVertexTwo]; norm_num [triangleVertexTwo]
+        · rw [triGauge_triangleVertexThree]; norm_num [triangleVertexThree]
   · refine ⟨-Complex.reCLM, fun z => ?_, ?_⟩
     · simpa using triGauge_ge_re z
     · intro v hv
@@ -524,9 +524,9 @@ theorem triFace_sector {σ : Finset ℂ} (hσ : σ ∈ triBoundary.faces) :
       · simp [triGauge_zero]
       · obtain ⟨hne, hcases⟩ := hσv v hv
         rcases hcases with rfl | rfl | rfl
-        · rw [triGauge_V1_FIX]; norm_num [tri]
+        · rw [triGauge_tri]; norm_num [tri]
         · exact absurd rfl hne
-        · rw [triGauge_V3_FIX]; norm_num [triangleVertexThree]
+        · rw [triGauge_triangleVertexThree]; norm_num [triangleVertexThree]
   · refine ⟨-Complex.imCLM, fun z => ?_, ?_⟩
     · simpa using triGauge_ge_im z
     · intro v hv
@@ -534,8 +534,8 @@ theorem triFace_sector {σ : Finset ℂ} (hσ : σ ∈ triBoundary.faces) :
       · simp [triGauge_zero]
       · obtain ⟨hne, hcases⟩ := hσv v hv
         rcases hcases with rfl | rfl | rfl
-        · rw [triGauge_V1_FIX]; norm_num [tri]
-        · rw [triGauge_V2_FIX]; norm_num [triangleVertexTwo]
+        · rw [triGauge_tri]; norm_num [tri]
+        · rw [triGauge_triangleVertexTwo]; norm_num [triangleVertexTwo]
         · exact absurd rfl hne
 
 theorem triComplex_dim_le : ∀ s ∈ triComplex.faces, s.card ≤ 3 := by

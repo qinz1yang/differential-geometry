@@ -27,7 +27,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 
 theorem surfaceFlow_maximal_time_eq (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
-    (hscal : ∀ x, 0 < S.scalar 0 x) (hmax : IsMaximalAtEndpoint (I := I) hTm S) :
+    (hscal : ∀ x, 0 < S.scalar 0 x) (hmax : isMaximalAtTerminalTime (I := I) hTm S) :
     Tm = surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0) := by
   set Tst := surfaceArea (S.family.metric 0) / totalScalarCurvature (S.family.metric 0)
   have hle : Tm ≤ Tst := surfaceFlow_le_extinctionTime hTm S hS hdim hscal
@@ -46,7 +46,7 @@ theorem surfaceFlow_maximal_time_eq (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
 theorem exists_maximal_surfaceFlow (hdim : Module.finrank ℝ E = 2)
     (g0 : SmoothRiemannianMetric I M) (hscal : ∀ x, 0 < metricScalarAt g0 x) :
     ∃ Tm : ℝ, ∃ P : FlowTo (I := I) (M := M) g0 Tm,
-      IsMaximalAtEndpoint (I := I) P.time_pos P.S ∧
+      isMaximalAtTerminalTime (I := I) P.time_pos P.S ∧
         Tm = surfaceArea g0 / totalScalarCurvature g0 := by
   have : NeZero (Module.finrank ℝ E) := ⟨by rw [hdim]; norm_num⟩
   have hscalP : ∀ {T : ℝ} (P : FlowTo (I := I) (M := M) g0 T), ∀ x, 0 < P.S.scalar 0 x := by

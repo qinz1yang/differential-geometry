@@ -60,7 +60,7 @@ local instance instMetricCR_PLNg_BAUGP
   P.instMetricC a
 
 open Classical in
-theorem tcp05_centre_table_PLN_BAUGP
+theorem exists_blockModelGraph_approximation_at_centre
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
@@ -74,7 +74,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • circleCoord P.toLocalPacketsOnB j hj x -
               A (circleCoord P.toLocalPacketsOnB i hi x) -
-              (ρ j / ρ i) • circleRaw_KA3_BAUGP P.toLocalPacketsOnB j i‖ ≤ θ / 2 ∧
+              (ρ j / ρ i) • circleRawCoord P.toLocalPacketsOnB j i‖ ≤ θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB j hj) x w -
                 A (mvfderiv 𝓘(ℝ, E3) (circleCoord P.toLocalPacketsOnB i hi) x w)‖ ≤
@@ -85,7 +85,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
               A (circleCoord P.toLocalPacketsOnB i hi x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3_BAUGP P.toLocalPacketsOnB j i)‖ ≤
+              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawCoord P.toLocalPacketsOnB j i)‖ ≤
             θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • EuclideanSpace.single 0
@@ -98,7 +98,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edgeB.coord j x) -
               A (circleCoord P.toLocalPacketsOnB i hi x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P.toLocalPacketsOnB j i)‖ ≤
+              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P.toLocalPacketsOnB j i)‖ ≤
             θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x w) -
@@ -143,23 +143,23 @@ theorem tcp05_centre_table_PLN_BAUGP
       (cc : BlockTag P.toLocalPacketsOnB P.zero → ℝ²)
       (A1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ)
       (c1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
-      (∀ a, ‖fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+      (∀ a, ‖fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
             (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                 P.toLocalPacketsOnB i)
             Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
-        ‖fderiv ℝ (fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+        ‖fderiv ℝ (fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
             (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                 P.toLocalPacketsOnB i)
             Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst) ∧
       ∀ x ∈ ball i (200 * ρ i), ‖circleCoord P.toLocalPacketsOnB i hi x‖ ≤ 8 →
         ‖(ρ i)⁻¹ • globalBlockMap P.toLocalPacketsOnB P.zero x -
-            (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+            (blockModelGraph P.toLocalPacketsOnB P.zero i
             (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                 P.toLocalPacketsOnB i)
             Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)‖ < eg ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x,
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalPacketsOnB P.zero) x w -
-              fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+              fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
             (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                 P.toLocalPacketsOnB i)
             Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)
@@ -184,43 +184,43 @@ theorem tcp05_centre_table_PLN_BAUGP
   have hzero := hfc.2.2.2.2.2
   have hγ : 0 ≤ γ := circle_adaptation_error_nonneg P.toLocalPacketsOnB hi
   have htcs :=
-    tcp01_row_BAUGP P.toLocalPacketsOnB hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
+    active_support_comparison_row P.toLocalPacketsOnB hΛ hΔ hμ hτ hLΛ hLmax he hT hγ hi
   have hS1 := htcs.2.2.1
   have hE1 := htcs.2.2.2.1
   choose! Acf hAcf using hCrow
   choose! Asf hAsf using hSrow
   choose! Aef hAef using hErow
   choose! Azf hAzf using hZrow
-  obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := tcp05_height_data_KA7_BAUGP
+  obtain ⟨τf, Bτ, cτ, hBτ, hcut, hτm, hτx⟩ := exists_edgeHeight_approximation
     P.toLocalPacketsOnB hΔ hi hθ0'
     (fun j hj hm => (hedge j hj hm).2.2.1.trans (hedge j hj hm).2.2.2.1) hH
-  have hcounts := tcpListed_card_KA7_BAUGP P.toLocalPacketsOnB P.zero i hcnt
+  have hcounts := card_listedBlockTags_add_card_listedEdgeTags_le P.toLocalPacketsOnB P.zero i hcnt
   have hcount := hcounts.1
   have hcountE := hcounts.2
   let S := listedBlockTags P.toLocalPacketsOnB P.zero i
   let Se := listedEdgeTags P.toLocalPacketsOnB i
-  set Ac := tcpAcOf_BAUGP P.toLocalPacketsOnB P.zero Acf with hAcdef
-  set cc := tcpCcOf_BAUGP P.toLocalPacketsOnB i with hccdef
-  set A1 := tcpA1Of_BAUGP P.toLocalPacketsOnB P.zero i Asf Aef Azf with hA1def
-  set c1 := tcpC1Of_BAUGP P.toLocalPacketsOnB P.zero i with hc1def
+  set Ac := circleBlockLinear P.toLocalPacketsOnB P.zero Acf with hAcdef
+  set cc := circleBlockOffset P.toLocalPacketsOnB i with hccdef
+  set A1 := scalarBlockLinear P.toLocalPacketsOnB P.zero i Asf Aef Azf with hA1def
+  set c1 := scalarBlockOffset P.toLocalPacketsOnB P.zero i with hc1def
   have hown : ∀ j : P.circle.finite_centres.toFinset, j.1 = i →
       (.inl j : BlockTag P.toLocalPacketsOnB P.zero) ∈ S :=
-    fun j h => (mem_tcpListedTags_KA7_BAUGP (i := i)).mpr (Or.inl h)
+    fun j h => (mem_listedBlockTags (i := i)).mpr (Or.inl h)
   have hSe : ∀ j : P.toLocalPacketsOnB.edgeB.finite_centres.toFinset,
       (.inr (.inr (.inl j)) : BlockTag P.toLocalPacketsOnB P.zero) ∉ S :=
-    fun j h => (mem_tcpListedTags_KA7_BAUGP (i := i)).mp h
+    fun j h => (mem_listedBlockTags (i := i)).mp h
   have hClist : ∀ j : P.circle.finite_centres.toFinset, j.1 ≠ i →
       (.inl j : BlockTag P.toLocalPacketsOnB P.zero) ∈ S →
       (tsupport (P.circle.cutoff j.1) ∩ ball i (10 * ρ i)).Nonempty := by
     intro j hji hjS
-    rcases (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS with h | h
+    rcases (mem_listedBlockTags (i := i)).mp hjS with h | h
     · exact (hji h).elim
     · exact h
   have hzs : ∀ k : P.zero.finite_centres.toFinset,
       (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalPacketsOnB P.zero) ∈ S →
       1 ≤ (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i := by
     intro k hkS
-    have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
+    have hm := (mem_listedBlockTags (i := i)).mp hkS
     have hk := (Set.Finite.mem_toFinset _).mp k.2
     have hsh := ((hzero k.1 hk hm).1 i (mem_ball_self (mul_pos (by norm_num) hri))).2
     have hib : i ∈ ball k.1 (P.zero.zero k.1 hk).radius := by
@@ -234,7 +234,7 @@ theorem tcp05_centre_table_PLN_BAUGP
       linarith only [hT20]
     linarith only [h, this]
   refine ⟨Ac, cc, A1, c1, Bτ, cτ, fun a => ?_, fun x hxi h8 => ?_⟩
-  · refine tcp05_model_bounds_BAUGP P.toLocalPacketsOnB P.zero i S Se Ac cc A1 c1 Bτ cτ hΔ hown
+  · refine blockModelGraph_derivative_bounds P.toLocalPacketsOnB P.zero i S Se Ac cc A1 c1 Bτ cτ hΔ hown
       (fun j hji hjS => ?_) (fun j hjS => ?_) (fun k hkS => ⟨?_, hzs k hkS⟩) (fun j hj => ?_)
       (hBτ.trans one_le_two) hcount hcountE a
     · have hm := hClist j hji hjS
@@ -242,18 +242,18 @@ theorem tcp05_centre_table_PLN_BAUGP
       exact ⟨DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1)
           (hAcf j.1 hj hm).1,
         (hcirc j.1 hj hm).1⟩
-    · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS
+    · have hm := (mem_listedBlockTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       exact ⟨norm_proj_comp_le (Asf j.1)
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1)
           (hAsf j.1 hj hm).1),
         (hS1 j.1 hj hm).1.1.le⟩
-    · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
+    · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       exact norm_proj_comp_le (Azf k.1)
         (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Azf k.1)
           (hAzf k.1 hk hm).1)
-    · have hm := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp hj
+    · have hm := (mem_listedEdgeTags (i := i)).mp hj
       have hjc := (Set.Finite.mem_toFinset _).mp j.2
       have hr := (hedge j.1 hjc hm).1
       exact ⟨norm_edge_row_le hr.1 (Aef j.1)
@@ -264,18 +264,18 @@ theorem tcp05_centre_table_PLN_BAUGP
     have hF : MDifferentiableAt 𝓘(ℝ, E3)
         𝓘(ℝ, BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
         (globalBlockMap P.toLocalPacketsOnB P.zero) x :=
-      (cgp01_rowE_BAUGP P.toLocalPacketsOnB P.zero hΛ hΔ0 hμ hτ
+      (contMDiff_globalBlockMap P.toLocalPacketsOnB P.zero hΛ hΔ0 hμ hτ
         hΔΛs he8).mdifferentiableAt (by simp)
-    have hpt := tcp05_point_KA7_BAUGP P.toLocalPacketsOnB hi S Se Ac cc A1 c1 Bτ cτ
+    have hpt := globalBlockMap_close_blockModelGraph P.toLocalPacketsOnB hi S Se Ac cc A1 c1 Bτ cτ
       τf hθ0' hθ1 hΔ hΛ hF hx hxi h8 hown hSe (fun j hji hjS => ?_) (fun j hjS => ?_)
       (fun k hkS => ?_) (fun k => ?_) ?_ hcut
       (fun y hy k hk => image_eq_zero_of_notMem_tsupport
-        (fun hyt => hk ((mem_tcpListedEdges_KA7_BAUGP (i := i)).mpr ⟨y, hyt, hy⟩)))
+        (fun hyt => hk ((mem_listedEdgeTags (i := i)).mpr ⟨y, hyt, hy⟩)))
       hτm hcountE
-      (fun j hji hjS hxt => hjS ((mem_tcpListedTags_KA7_BAUGP (i := i)).mpr (Or.inr ⟨x, hxt, hx⟩)))
-      (fun j hjS hxt => hjS ((mem_tcpListedTags_KA7_BAUGP (i := i)).mpr ⟨x, hxt, hx⟩))
-      (fun k hkS hxt => hkS ((mem_tcpListedTags_KA7_BAUGP (i := i)).mpr ⟨x, hxt, hx⟩))
-    · have hcardA := tcpModelActive_card_le_KA6_BAUGP P.toLocalPacketsOnB P.zero S Se hcount
+      (fun j hji hjS hxt => hjS ((mem_listedBlockTags (i := i)).mpr (Or.inr ⟨x, hxt, hx⟩)))
+      (fun j hjS hxt => hjS ((mem_listedBlockTags (i := i)).mpr ⟨x, hxt, hx⟩))
+      (fun k hkS hxt => hkS ((mem_listedBlockTags (i := i)).mpr ⟨x, hxt, hx⟩))
+    · have hcardA := modelActiveTags_card_le P.toLocalPacketsOnB P.zero S Se hcount
       have hlt := budget_lt heg hθ0' hθ hΔ hΛ hΔΛ (Nat.cast_nonneg _) hcardA
       refine ⟨hpt.1.trans_lt hlt, fun w => (hpt.2 w).trans ?_⟩
       rw [← mul_assoc]
@@ -293,7 +293,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Acf j.1) hco,
         (hTC x hx).1,
         (hTC x hx).2⟩
-    · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hjS
+    · have hm := (mem_listedBlockTags (i := i)).mp hjS
       have hj := (Set.Finite.mem_toFinset _).mp j.2
       have hrow := hAsf j.1 hj hm
       have hco := hrow.1
@@ -309,7 +309,7 @@ theorem tcp05_centre_table_PLN_BAUGP
         norm_proj_comp_le (Asf j.1)
           (DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one (Asf j.1) hco),
         slim_conv _ _ (hTC x hx).1, fun w => deriv_conv _ _ ((hTC x hx).2 w)⟩
-    · have hm := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp hkS
+    · have hm := (mem_listedBlockTags (i := i)).mp hkS
       have hk := (Set.Finite.mem_toFinset _).mp k.2
       have hrow := hAzf k.1 hk hm
       have hco := hrow.1
@@ -322,7 +322,7 @@ theorem tcp05_centre_table_PLN_BAUGP
       have h := (hTC x hx).2 w
       rw [norm_single_sub] at h
       exact h
-    · have hm := (mem_tcpListedEdges_KA7_BAUGP (i := i)).mp k.2
+    · have hm := (mem_listedEdgeTags (i := i)).mp k.2
       have hjc := (Set.Finite.mem_toFinset _).mp k.1.2
       have hrow := hAef k.1.1 hjc hm
       have hco := hrow.1
@@ -375,7 +375,7 @@ local instance instMetricCC14_PLNr_BAUGP {X : Type} [MetricSpace X] [ChartedSpac
         ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
+theorem exists_blockModelGraph_approximation_parameters {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 100) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
     θ < 1 ∧ ∀ Δ : ℝ, 1200 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -398,23 +398,23 @@ theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 
           (cc : BlockTag P.toLocalPacketsOnB P.zero → ℝ²)
           (A1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ)
           (c1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ),
-          (∀ a, ‖fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+          (∀ a, ‖fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
                 (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                     P.toLocalPacketsOnB i)
                 Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
-            ‖fderiv ℝ (fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+            ‖fderiv ℝ (fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
                 (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                     P.toLocalPacketsOnB i)
                 Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst) ∧
           ∀ x ∈ ball i (200 * ρ i), ‖circleCoord P.toLocalPacketsOnB i hi x‖ ≤ 8 →
             ‖(ρ i)⁻¹ • globalBlockMap P.toLocalPacketsOnB P.zero x -
-                (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+                (blockModelGraph P.toLocalPacketsOnB P.zero i
                 (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                     P.toLocalPacketsOnB i)
                 Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalPacketsOnB P.zero) x w -
-                  fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero i
+                  fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero i
                 (listedBlockTags P.toLocalPacketsOnB P.zero i) (listedEdgeTags
                     P.toLocalPacketsOnB i)
                 Ac cc A1 c1 Bτ cτ) (circleCoord P.toLocalPacketsOnB i hi x)
@@ -429,7 +429,7 @@ theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 
   obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := exists_slim_chart_comparison hθ0 hθ1 hν hν1
   obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := edge_constant_comparison hθ0 hθ1 hν hν1
   obtain ⟨σ4, hσ4, -, η24, hη24, γ04, hγ04, η14, hη14, hzero⟩ := exists_zero_block_comparison hθ0 hθ1 hν hν1
-  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := tcp04_row_BAUGP hθ0 hθ1 hν hν1
+  obtain ⟨σ5, hσ5, -, η25, hη25, γ05, hγ05, ηc, hηc, hheight⟩ := circle_chart_height_comparison hθ0 hθ1 hν hν1
   set σ := min σ1 (min σ2 (min σ3 (min σ4 σ5))) with hσdef
   have hσ0 : 0 < σ := lt_min hσ1 (lt_min hσ2 (lt_min hσ3 (lt_min hσ4 hσ5)))
   have hσle1 : σ ≤ σ1 := min_le_left _ _
@@ -475,7 +475,7 @@ theorem tcp05_row_table_PLN_BAUGP {eg ν : ℝ} (heg : 0 < eg) (heg1 : eg < 1 / 
       ((min_le_right _ _).trans (min_le_right _ _)))))
     hγc (hγcγ.trans ((min_le_right _ _).trans ((min_le_right _ _).trans
       ((min_le_right _ _).trans (min_le_right _ _))))) hβc (hinv _ hσle5) i hi
-  exact tcp05_centre_table_PLN_BAUGP P hΛ hΔ1
+  exact exists_blockModelGraph_approximation_at_centre P hΛ hΔ1
     hμ hτ hLΛ hLmax he hT heg hθ0 hθ1.le le_rfl hΔΛ hi
     (fun j hj hm => by
       obtain ⟨A, hA, -, hTC⟩ := hCrow j hj hm

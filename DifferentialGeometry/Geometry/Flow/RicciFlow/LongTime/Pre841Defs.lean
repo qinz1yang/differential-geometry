@@ -42,7 +42,7 @@ structure Pre841NativeData (H : ℕ → ObservedHistory.{u}) where
       (params.neckRadius t ^ 2)⁻¹ < ((H n).event j).incoming.flow.scalar t y →
       |derivWithin (fun v => ((H n).event j).incoming.flow.scalar v y) (Iic t) t| ≤
         Ctime * ((H n).event j).incoming.flow.scalar t y ^ 2
-  time_derivative_final : ∀ n (h : (H n).time (Fin.last (H n).eventCount) < (H n).horizon)
+  time_derivative_horizonSlab : ∀ n (h : (H n).time (Fin.last (H n).eventCount) < (H n).horizon)
       (y : ((H n).stage (Fin.last (H n).eventCount)).Carrier) (t : ℝ),
       t ∈ Ioo ((H n).time (Fin.last (H n).eventCount)) (H n).horizon →
       (params.neckRadius t ^ 2)⁻¹ < ((H n).finalSlab h).flow.scalar t y →
@@ -104,7 +104,7 @@ def comp (N : Pre841NativeData H) (ψ : ℕ → ℕ) :
   canonical := fun n => N.canonical (ψ n)
   Ctime := N.Ctime
   time_derivative_event := fun n => N.time_derivative_event (ψ n)
-  time_derivative_final := fun n => N.time_derivative_final (ψ n)
+  time_derivative_horizonSlab := fun n => N.time_derivative_horizonSlab (ψ n)
   scalarShift := N.scalarShift
   scalarShift_pos := N.scalarShift_pos
   scalar_lower := fun n => N.scalar_lower (ψ n)

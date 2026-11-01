@@ -2,7 +2,7 @@ import Mathlib
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.ParametricComponents
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Arity
 import DifferentialGeometry.Geometry.Metric.Family.ConnectionRegularity
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EndpointChartCurvature
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Curvature.Riemann.Basic.Pointwise
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter

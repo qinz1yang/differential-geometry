@@ -107,7 +107,7 @@ theorem exists_finset_closedBall_relativeHomologyMap_eq {A : Set (EU.{u} n)} (hA
     rfl
   rw [hrestr, hγ]
 
-theorem localGood.of_isCompact_EU (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCompact A) :
+theorem localGood.of_isCompact_euclideanSpace (hn : 1 ≤ n) {A : Set (EU.{u} n)} (hA : IsCompact A) :
     localGood R (TopCat.of (EU n)) n A := by
   refine ⟨fun i hi => ?_, fun α hα => ?_⟩
   · obtain ⟨j, rfl⟩ : ∃ j, i = j + 1 := ⟨i - 1, by omega⟩

@@ -171,7 +171,7 @@ lemma slot0SliceFib_covGrad_eq (g : SmoothRiemannianMetric I M) (s : ℕ) (S : S
       (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v := by
   rw [slot0SliceFib_apply]
   rw [curry_covGrad_unit_eval (I := I) (M := M) g s S x v]
-  exact tensor0SAsRS_rs_unit (I := I) (M := M) s x
+  exact tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s x
     ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x v)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
@@ -358,7 +358,7 @@ lemma gradTermFib_covGrad_slice_eq
   rw [gradTermFib_apply (I := I) (M := M) g s B x Wx]
   rw [tensor0S_curry_covGradBundleEquiv_unit (I := I) (M := M) s x
     (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx) (B a x)]
-  rw [tensor0SAsRS_rs_unit (I := I) (M := M) s x
+  rw [tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s x
     (curvatureGradContractionDirCLM (I := I) (M := M) g s B x Wx (B a x))]
   rw [gradTermDirCLM_apply (I := I) (M := M) g s B x Wx (B a x)]
   rw [Finset.sum_sub_distrib, Finset.smul_sum]

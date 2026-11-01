@@ -456,7 +456,7 @@ private theorem coordScalarRmTrace_center
   have hTrace :
       DifferentialGeometry.Geometry.Curvature.RicciRealizesRm04FirstTraceAt (I := I)
         (S.ricci (t : Real) x₀) (S.base.rm04 (t : Real) x₀) gInv basis :=
-    DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+    DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
       (I := I) (S.family.metric (t : Real)) basis gInv hinvAt
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
       (ricciTraceOfSolution (I := I) S (t : Real))

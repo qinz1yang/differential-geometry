@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsOBD
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32OBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPartitionBCFApplications
 
 set_option autoImplicit false

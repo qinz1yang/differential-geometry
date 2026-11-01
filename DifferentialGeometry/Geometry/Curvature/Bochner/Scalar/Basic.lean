@@ -1539,7 +1539,7 @@ theorem fundamental_bochner_of_lc_terms_of_normSecond_realizes
         duSec Hess
       nablaDu hfields hHess hnabla
 
-theorem fundamental_bochner_of_lc_terms_of_rm04_skew
+theorem fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     [T2Space M]
     (g : SmoothRiemannianMetric I M)

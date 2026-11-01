@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HIPropagationResidueP6HP2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CanonicalTimeControlPointSelection
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData

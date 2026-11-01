@@ -576,7 +576,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       simp only [hΨ₀def]
-      have hadd := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+      have hadd := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
         ((-2 : ℝ) • linearizedRicciOrderZeroField (I := I) g₀ T T' hδ hδ' t)
         (deTurckLieCoeffField (I := I) (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t) g_bg
@@ -594,7 +594,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
       have hR := DifferentialGeometry.Analysis.le_sq_of_sqrt_le
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 2 2 x _)
         ((hC0r T T' hδ_le hδ hδ'_le hδ' hTball hT'ball t ht x).1)
-      have haddL := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+      have haddL := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
         (deTurckLieCoeffField (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t) g_bg)
         (lieCorrectionZeroField (I := I) (M := M) g₀
@@ -615,7 +615,7 @@ theorem deTurckRHSCovariantTermDifference_covariantJet_canonicalTop_coeffC0_jetL
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       simp only [hΨ₁def]
-      have hadd := ts_section_norm_add_le (I := I) (M := M) g₀ 3 2
+      have hadd := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 3 2
         ((-2 : ℝ) • linearizedRicciFirstOrderField (I := I) g₀ T T' hδ hδ' t)
         (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' t) g_bg) x

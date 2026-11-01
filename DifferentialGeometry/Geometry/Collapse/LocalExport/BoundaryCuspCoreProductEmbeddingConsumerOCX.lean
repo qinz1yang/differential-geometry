@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem frozen_of_concrete_OCX {X : Type*} {Cr Bd Fr : Set X} {T : Type*}
+theorem range_eq_and_iccEnd_range_eq {X : Type*} {Cr Bd Fr : Set X} {T : Type*}
     (D : T × Icc (0 : ℝ) 1 ≃ Cr) (hB : Bd ⊆ Cr) (hF : Fr ⊆ Cr)
     (h0 : ∀ p, (D p : X) ∈ Bd ↔ (p.2 : ℝ) = 0) (h1 : ∀ p, (D p : X) ∈ Fr ↔ (p.2 : ℝ) = 1) :
     range (fun p => (D p : X)) = Cr ∧
@@ -57,11 +57,11 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem bcg06_cusp_fields_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem cuspCoreSpec_and_productEmbedding_on_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+    BoundaryCollar.BoundaryCuspCoreSpec S.packet.toBoundaryCollar
       (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
       S.toBoundarySupplyCore.zeroBall ∧
     ∀ i : Fin S.packet.cusp.count, ∃ Φ : Topology.Torus × Icc (0 : ℝ) 1 → W.Carrier,
@@ -82,7 +82,7 @@ theorem bcg06_cusp_fields_on_chain_OCX {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
     exact ⟨(t, iccEnd true), rfl⟩
   obtain ⟨cs, -, -, -, D, h0, h1, hemb⟩ :=
     C.labelled_product_embedding_on_chain hrd hrd4 hrdc hprem hθ i
-  exact ⟨fun p => (D p : W.Carrier), hemb, frozen_of_concrete_OCX D.toEquiv hB hF h0 h1⟩
+  exact ⟨fun p => (D p : W.Carrier), hemb, range_eq_and_iccEnd_range_eq D.toEquiv hB hF h0 h1⟩
 
 end BoundaryGaf02ChainE
 

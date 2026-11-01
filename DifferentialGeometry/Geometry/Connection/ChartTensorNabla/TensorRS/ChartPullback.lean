@@ -21,7 +21,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M]
     [BoundarylessManifold I M] in
-lemma good_set_mem_baseSet_rs
+lemma chartLeviCivitaGoodSet_mem_tensorRS_baseSet
     (r s : ℕ) (α : M) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α) :
     b ∈ (trivializationAt (TensorRSModel r s ℝ E)
@@ -81,7 +81,7 @@ theorem chart_pulled_covApply_eq_fderiv_add_slotCorrections
     tensorRSBundleFiber r s
   have hb_baseRS : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet :=
-    good_set_mem_baseSet_rs (I := I) r s α hb
+    chartLeviCivitaGoodSet_mem_tensorRS_baseSet (I := I) r s α hb
   have hb_baseT : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
   have hAgree :=

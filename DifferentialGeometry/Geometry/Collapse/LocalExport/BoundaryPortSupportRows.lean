@@ -71,7 +71,7 @@ theorem EdgeFamilyOn.cutoff_eq_coordinateProfile_of_le
     edgeHeightProfile_eq_one_of_normalized_le_BAUGP (hρ j) (hρ x) hΔ hF
   let cutoff : X → ℝ := F.cutoff j
   let coord : X → ℝ := F.coord j
-  have hcoord : coord = F.coord_BCG1 j hj := F.coord_BAUGA_of_mem hj
+  have hcoord : coord = F.coordOfMem j hj := F.coord_BAUGA_of_mem hj
   change cutoff x = DifferentialGeometry.Analysis.edgeCoordinateProfile (coord x / Δ)
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›

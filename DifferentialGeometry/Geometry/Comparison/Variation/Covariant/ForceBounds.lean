@@ -26,7 +26,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners Real E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem sqrt_le_of_sq_le_mul {q A : Real}
+theorem le_of_sq_le_mul_of_nonneg {q A : Real}
     (hq : 0 ≤ q) (hA : 0 ≤ A) (h : q ^ 2 ≤ A * q) : q ≤ A := by
   rcases hq.eq_or_lt with hq0 | hqpos
   · rw [← hq0]
@@ -74,7 +74,7 @@ private theorem riemannOp_le_of_curvDerivNorm_zero
           positivity : 0 ≤ Real.sqrt (g.inner x X X) *
             Real.sqrt (g.inner x Y Y) * Real.sqrt (g.inner x Z Z) * q))
     simpa [A, mul_assoc] using hboundC
-  exact sqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  exact le_of_sq_le_mul_of_nonneg (Real.sqrt_nonneg _) hA hquad
 
 omit [CompleteSpace E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
@@ -119,7 +119,7 @@ private theorem nablaRiemannOp_le_of_curvDerivNorm_one
             Real.sqrt (g.inner x X X) * Real.sqrt (g.inner x Y Y) *
             Real.sqrt (g.inner x Z Z) * q))
     simpa [A, mul_assoc] using hboundC
-  exact sqrt_le_of_sq_le_mul (Real.sqrt_nonneg _) hA hquad
+  exact le_of_sq_le_mul_of_nonneg (Real.sqrt_nonneg _) hA hquad
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] in
 private theorem curvature_along_le_of_curvDerivNorm_zero

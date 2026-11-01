@@ -21,9 +21,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε)
+variable (P : BoundaryCollar W g K A w₀ ε)
 
 def originalBoundaryU (b : Fin P.cusp.count) (x : W.Carrier) : ℝ := (P.block b x).1
 
@@ -33,13 +33,13 @@ theorem contMDiff_originalBoundaryU (b : Fin P.cusp.count) :
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (P.originalBoundaryU b) :=
   contDiff_fst.contMDiff.comp (P.contMDiff_block b)
 
-theorem original_BI_BCG6K {εd : ℝ} (hεd : 0 < εd) (b : Fin P.cusp.count) (x : W.Carrier) :
+theorem originalBoundaryU_V_abs_sub_block_lt {εd : ℝ} (hεd : 0 < εd) (b : Fin P.cusp.count) (x : W.Carrier) :
     |P.originalBoundaryU b x - (P.block b x).1| < εd ∧
       |P.originalBoundaryV b x - (P.block b x).2| < εd := by
   simp only [originalBoundaryU, originalBoundaryV, sub_self, abs_zero]
   exact ⟨hεd, hεd⟩
 
-theorem original_BFM_BCG6K (b : Fin P.cusp.count) :
+theorem originalBoundaryV_eq_one_of_mem_safeBand (b : Fin P.cusp.count) :
     ∀ x ∈ P.safeBand b, P.originalBoundaryV b x = 1 :=
   fun _ hx => P.cutoff_eq_one_of_mem_safeBand b hx
 
@@ -92,7 +92,7 @@ theorem original_cuspCore_labelled_product (hε : ε ≤ 1 / 1000) (b : Fin P.cu
           (p.2 : ℝ) = 1 :=
   P.cuspCore_labelled_product hε (P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
+    (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b) (P.originalBoundaryV_eq_one_of_mem_safeBand b)
     (P.original (by norm_num) b)
 
 theorem original_frontier_cuspCore (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
@@ -100,7 +100,7 @@ theorem original_frontier_cuspCore (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count
       P.cuspFront b P.originalBoundaryU P.originalBoundaryV :=
   P.frontier_cuspCore hε (P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
+    (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b) (P.originalBoundaryV_eq_one_of_mem_safeBand b)
     (P.original (by norm_num) b)
 
 theorem exists_band_root_not_front (b : Fin P.cusp.count) :
@@ -158,12 +158,12 @@ theorem exists_band_root_not_front (b : Fin P.cusp.count) :
   obtain ⟨hbs, hcs⟩ := hband s (by linarith [hs.1]) (by linarith [hs.2])
   refine ⟨_, hbs, hs40, fun hH => ?_⟩
   obtain ⟨-, hloc⟩ := P.front_height b (εd := 1 / 10000000) (by norm_num)
-    (P.original_BI_BCG6K (by norm_num) b _).1 (P.original_BI_BCG6K (by norm_num) b _).2 hH
+    (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b _).1 (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b _).2 hH
   have h1 := abs_lt.mp hloc
   have h2 := abs_lt.mp hcs
   linarith [hs.1]
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 local instance connectedSpace_annulusCircleCarrier :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
@@ -171,20 +171,20 @@ local instance connectedSpace_annulusCircleCarrier :
 
 theorem doubleCusp_boundaryGeometricOutput (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
-      ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
+      ∃ P : BoundaryCollarWithProductOrSeparation annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
           (1 / 6408) (1 / 1000),
         P.cusp.count = 2 ∧
         (∀ b, frontier (P.cuspCore b P.originalBoundaryU
             P.originalBoundaryV) =
           P.cuspFront b P.originalBoundaryU P.originalBoundaryV) ∧
-        BoundaryCollarPacket.BoundaryGeometricOutput P.toBoundaryCollarPacket
+        BoundaryCollar.BoundaryGeometricOutput P.toBoundaryCollar
           P.originalBoundaryU P.originalBoundaryV (Empty.elim : Empty → Set _) := by
   obtain ⟨a, ha, A, hA, P, hc⟩ := exists_doubleCuspBoundaryExport.{u} K hK (1 / 6408) (1 / 1000)
     (by norm_num) le_rfl (by norm_num) le_rfl
   refine ⟨a, ha, A, hA, P, hc, fun b => P.original_frontier_cuspCore le_rfl b, ?_⟩
   refine P.boundaryGeometricOutput le_rfl (fun b => P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (fun b => P.original_BI_BCG6K (by norm_num) b) (fun b => P.original_BFM_BCG6K b)
+    (fun b => P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b) (fun b => P.originalBoundaryV_eq_one_of_mem_safeBand b)
     (fun b => P.original (by norm_num) b) _ ?_
   rcases P.alternative with hprod | hsep
   · exact Or.inl hprod

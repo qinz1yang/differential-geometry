@@ -70,7 +70,7 @@ theorem heatD3Convolution_norm_of_bounded {t : Real} (ht : 0 < t)
       rw [integral_mul_const]
     _ ≤ (‖h‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V) * ‖u‖ := by
       gcongr
-      exact integral_norm_D3 ht h v w
+      exact integral_norm_heatD3_le ht h v w
     _ = ‖h‖ * ‖v‖ * ‖w‖ * ‖u‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V := by
       ring
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DextDriverFinalQUniCgDF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgwResJFJ6R
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualTerminalSlabScalarLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthCrossingResidual
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta)
 
 namespace ObservedHistory
 
-def HgwResJF8E_DT_J6R
+def canonicalCutoffResolution
     {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (q : CutoffParameters) (ε C1 C2 : ℝ) (Ctime : ℝ≥0) (T₀ Qt : ℕ → ℝ) (a₀ : ℝ) : Prop :=
   (∀ records : DifferentialGeometry.RicciFlow.LongTime.CutoffRecords F q,
@@ -128,7 +128,7 @@ def HgwResJF8E_DT_J6R
             (1 - 1 / ((n : ℝ) + 2)) *
               ((((Ho n).recordsKRescale (hc n) (recordsK n) i hi).static b).neck.scale)⁻¹))) )
 
-theorem hgwResJF8D_J6R_of_JFE8_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalCutoffResolution_of_fineWindows {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     {T₀ Qt : ℕ → ℝ} {a₀ : ℝ}
     (hε : 0 < ε) (hεX : ε ≤ crossingWindowNeckAccuracy.{u}) (hεN : ε ≤ crossingNeckAccuracy.{u})
@@ -146,7 +146,7 @@ theorem hgwResJF8D_J6R_of_JFE8_DT {P : OrientedThreeStage.{u}} {g : P.Metric}
           GeometricCutoffRecord (F.tower.history n).toHistory i p,
         (∀ i hi b, ((records' i hi).static b).hasCanonicalWindow) ∧
         ∀ i hi b, ((records' i hi).static b).neck.scale = ((records n i).static b).neck.scale)
-    (h : HgwResJF8E_DT_J6R F q ε C1 C2 Ctime T₀ Qt a₀) :
+    (h : canonicalCutoffResolution F q ε C1 C2 Ctime T₀ Qt a₀) :
     HgwResJF8D_J6R F q ε C1 C2 Ctime T₀ Qt a₀ := by
   have hb := hDextJF_of_drvResF_DT_Cg (by norm_num : (4 : ℝ) ≤ 8) hε hεX hεN hεle hC2 hanti
     hder hfresh records hfine (h.1 records hfine)

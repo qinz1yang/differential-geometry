@@ -218,7 +218,7 @@ theorem MetricComparisonOn.riemannOp_sub_norm_le
   have hJet2 := C.metricCovDerivOrderBoundOn g₀ hg₀ p hR hs (a := 2) (by omega) horder
   have hh := riemannDiff_gJet_le (witnessModelMetric F h s) (witnessPullbackMetric F g s)
     hEq hJet1 hJet2 hy v w u
-  exact sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps heps1)
+  exact sqrt_le_mul_sqrt_of_le_sq_mul (witnessRiemannC_nonneg heps heps1)
     (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) hh
 
 theorem MetricComparisonOn.riemannOp_norm_le
@@ -273,7 +273,7 @@ theorem MetricComparisonOn.riemannOp_norm_le
   have hRhb : Real.sqrt (href.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (href.inner y v v) * Real.sqrt (href.inner y w w) *
         Real.sqrt (href.inner y u u) := by
-    apply sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb)
+    apply sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb)
       (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _) (HasCurvDerivBound.inner_self_nonneg _ _ _)
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u

@@ -126,7 +126,7 @@ theorem Gaf02Chain.edge_height
   · obtain ⟨hq, hS, hB, ht0, ht, hT, hFt⟩ := inputs p hp hη ht3.le ht5
     have hrp := hρ p
     have hsp := (C.scale_pos p).2
-    obtain ⟨hAsm, hssm, -, -, -⟩ := C.final_smooth_EDPE
+    obtain ⟨hAsm, hssm, -, -, -⟩ := C.contMDiff_height_scale_and_normalized_coordinates
     obtain ⟨Hd, hHd, -, -, hband, -⟩ := C.derivative
     have hgW : g.inner p W W = ρ j ^ 2 := by
       have hr2 : 0 < ρ j ^ 2 := by positivity
@@ -293,7 +293,7 @@ theorem Gaf02Chain.edge_homotopy_conorm
   have hrj := hρ j
   obtain ⟨-, hco⟩ := L.edge.collar_conorm_phys hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
   obtain ⟨hev, hD, -, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hp hη ht1 ht2
-  obtain ⟨-, -, -, hT, hg⟩ := C.final_smooth_EDPE
+  obtain ⟨-, -, -, hT, hg⟩ := C.contMDiff_height_scale_and_normalized_coordinates
   obtain ⟨Hd, hHd, -, -, -, hedge⟩ := C.derivative
   have hηc : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ η p :=
     (L.edge.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hp)
@@ -503,7 +503,7 @@ theorem Gaf02Chain.edge_vertical_rank
     refine ⟨W, ?_⟩
     change 0 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![gq, Tq]) p W) ξ
     linarith only [hW, hsmall]
-  obtain ⟨-, -, -, hT, hg⟩ := C.final_smooth_EDPE
+  obtain ⟨-, -, -, hT, hg⟩ := C.contMDiff_height_scale_and_normalized_coordinates
   have hGc : ∀ k, ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (![gq, Tq] k) p := fun k => by
     fin_cases k
     · exact hg jF p

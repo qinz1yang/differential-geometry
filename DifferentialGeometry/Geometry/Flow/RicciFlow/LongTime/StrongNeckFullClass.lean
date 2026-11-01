@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNeckFullLeafD
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongSpatialCrossingContinuationLeaf
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.StrongNecksOfCutoffClass
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Neck.Cutoff
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.External.StrongNeckFullLeafC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSpatialCrossingContinuationFull
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

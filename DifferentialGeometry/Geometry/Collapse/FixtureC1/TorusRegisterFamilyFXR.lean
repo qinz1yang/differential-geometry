@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusWindowRHB
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusClosedModelFXR
 
@@ -50,7 +50,7 @@ def torRegPacketsZF (Kf : ℕ) (δ εr Λz : ℝ)
   weak_edge_density := fun p hp => absurd hp
     (torNotMemStratum (torRegPeriodsR R) one_pos
       (R.torus_numbers hT hlc).1 (R.torus_numbers hT hlc).2.1
-      (by rw [R.β_two]; exact torRegPeriodsF_L2_RHB R.later.β₂_pos R.later.w_pos)
+      (by rw [R.β_two]; exact torus_window_periods_third_axis_le_beta_two R.later.β₂_pos R.later.w_pos)
       (by rw [R.β_two]; exact torRegPeriodsF_plane R.later.β₂_pos R.later.w_pos)
       (R.torus_numbers hT hlc).2.2.1 (by decide) p)
   zero_sublevel_types := fun c hc => absurd hc (notMem_empty c)

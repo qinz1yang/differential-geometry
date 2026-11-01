@@ -336,7 +336,7 @@ theorem kappaAntidiagonalTupleGridWindow (g₀ g_bg : SmoothRiemannianMetric I M
       -metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg := by
     rw [metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa (I := I) (M := M) g₀ g₁ g_bg, neg_neg]
   rw [hraise, hsign,
-    riemannianFiberNormSqNegIteratedCovGrad (I := I) (M := M) g₀ l x (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)]
+    riemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g₀ l x (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g_bg)]
   have h := hmcd g₁ P htie hδ_le hδ0 hδ hsup l x
   have hbase : (fun j => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + j) x
       ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) =
@@ -703,7 +703,7 @@ theorem lieA1AntidiagonalTupleGridWindowBackground (g₀ g_bg : SmoothRiemannian
   have hFneg : ∀ X : SmoothCcTensor g₀ 3 2, F (-X) = F X := by
     intro X
     simp only [hF_def]
-    exact riemannianFiberNormSqNegIteratedCovGrad (I := I) (M := M) g₀ n x X
+    exact riemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g₀ n x X
   have hFsub : ∀ X Y : SmoothCcTensor g₀ 3 2, F (X - Y) ≤ 2 * F X + 2 * F Y := by
     intro X Y
     have h := hFadd X (-Y)

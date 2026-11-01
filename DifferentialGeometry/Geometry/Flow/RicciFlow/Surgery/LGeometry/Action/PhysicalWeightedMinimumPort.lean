@@ -1,7 +1,7 @@
 import Mathlib.Topology.Semicontinuity.Basic
 import Mathlib.Topology.Order.WithTop
 import DifferentialGeometry.Analysis.Calculus.Cutoff.SingularBarrier
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryPoleAction
 
 set_option autoImplicit false
@@ -59,12 +59,12 @@ private theorem lowerSemicontinuous_positive_affine_map
       rw [le_sub_iff_add_le, le_div_iff₀ (hden x)]
       constructor <;> intro h <;> nlinarith only [h]
 
-theorem two_lt_cutoff_inner :
+theorem two_lt_singularBarrier_value_one_twelfth :
     (2 : ℝ) < DifferentialGeometry.Analysis.SingularBarrier.value (1 / 12) := by
   change (2 : ℝ) < ((1 - (max (20 * (1 / 12 : ℝ) - 1) 0) ^ 4) ^ 4)⁻¹
   norm_num
 
-theorem physicalWeightedCost_eq_coe
+theorem physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
     (L : ℝ)
@@ -77,7 +77,7 @@ theorem physicalWeightedCost_eq_coe
           A * (1 - 2 * v ^ 2 / r ^ 2)) * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) := by
   simp only [physicalWeightedCost, if_pos hinside, hcost, WithTop.map_coe]
 
-theorem physicalWeightedCost_eq_top_of_cost
+theorem physicalWeightedCost_eq_top_of_regularizedCost_eq_top
     (H : ObservedHistory.{u}) (first last : Fin (H.eventCount + 1)) (hle : first ≤ last)
     (T B r A v : ℝ) (p : (H.stage last).Carrier) (O q : (H.stage first).Carrier)
     (hcost : H.regularizedCost first last hle T B 0 v p q = ⊤) :
@@ -261,7 +261,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     rw [riemannianEDistOf_self, ENNReal.toReal_zero, zero_div, zero_sub]
     linarith
   have hWO : W O = ((2 * v * Lseed + 2 * r * v : ℝ) : WithTop ℝ) := by
-    have hh := H.physicalWeightedCost_eq_coe first last hle t B r A v p O O Lseed
+    have hh := H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle t B r A v p O O Lseed
       (hinsideK O hOK) hLseed.symm
     change W O = ((weight O * (2 * v * Lseed + 2 * r * v) : ℝ) : WithTop ℝ) at hh
     simpa only [hweightO, one_mul] using hh
@@ -273,10 +273,10 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   have hqWfinite : W q ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hqseed
   have hqfinite : C q ≠ ⊤ := by
     intro hh
-    exact hqWfinite (H.physicalWeightedCost_eq_top_of_cost first last hle t B r A v p O q hh)
+    exact hqWfinite (H.physicalWeightedCost_eq_top_of_regularizedCost_eq_top first last hle t B r A v p O q hh)
   obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hqfinite
   have hWq : W q = ((weight q * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) :=
-    H.physicalWeightedCost_eq_coe first last hle t B r A v p O q L (hinsideK q hqK) hL.symm
+    H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle t B r A v p O q L (hinsideK q hqK) hL.symm
   have hmseed : weight q * (2 * v * L + 2 * r * v) ≤ 2 * v * action + 2 * r * v :=
     WithTop.coe_le_coe.mp (hWq.symm.trans_le hqseed)
   have hshifted (y : (H.stage first).Carrier) (ell : ℝ) (hell : C y = (ell : WithTop ℝ)) :
@@ -299,7 +299,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
   have hbarrier (y : (H.stage first).Carrier) (hy : dist y < ENNReal.ofReal Router)
       (hyarg : 1 / 12 ≤ arg y) (ell : ℝ) (hell : C y = (ell : WithTop ℝ)) :
       2 * v * action + 2 * r * v < weight y * (2 * v * ell + 2 * r * v) := by
-    have htwo : 2 < weight y := two_lt_cutoff_inner.trans_le
+    have htwo : 2 < weight y := two_lt_singularBarrier_value_one_twelfth.trans_le
       (DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
         (by norm_num : (1 / 12 : ℝ) ∈ Iio (1 / 10)) (hargInside y hy) hyarg)
     have hz := hshifted y ell hell
@@ -331,7 +331,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
     by_cases hyinside : dist y < ENNReal.ofReal Router
     · by_cases hycost : C y = ⊤
       · rw [show W y = ⊤ from
-          H.physicalWeightedCost_eq_top_of_cost first last hle t B r A v p O y hycost]
+          H.physicalWeightedCost_eq_top_of_regularizedCost_eq_top first last hle t B r A v p O y hycost]
         exact le_top
       obtain ⟨ell, hell⟩ := WithTop.ne_top_iff_exists.mp hycost
       have hyarg : 1 / 12 ≤ arg y := by
@@ -340,7 +340,7 @@ theorem exists_seeded_physicalWeightedCost_minimum_of_cutoff_records
           (lt_of_not_ge hh)).le
       have hlarge := hbarrier y hyinside hyarg ell hell.symm
       have hWy : W y = ((weight y * (2 * v * ell + 2 * r * v) : ℝ) : WithTop ℝ) :=
-        H.physicalWeightedCost_eq_coe first last hle t B r A v p O y ell hyinside hell.symm
+        H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle t B r A v p O y ell hyinside hell.symm
       rw [hWq, hWy]
       exact WithTop.coe_le_coe.mpr (hmseed.trans hlarge.le)
     · have hWy : W y = ⊤ := by

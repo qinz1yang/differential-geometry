@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimPieceExit74
 
 set_option autoImplicit false

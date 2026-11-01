@@ -41,7 +41,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 section MainResults
 
-lemma energy_sum_const_bound {ι : Type*}
+lemma sum_le_ofReal_card_mul {ι : Type*}
     (S : Finset ι) (f : ι → ℝ≥0∞) (c : ℝ) (Rhs : ℝ≥0∞)
     (hc : 0 ≤ c) (hf : ∀ x ∈ S, f x ≤ ENNReal.ofReal c * Rhs) :
     (∑ x ∈ S, f x) ≤ ENNReal.ofReal ((S.card : ℝ) * c) * Rhs := by
@@ -254,12 +254,12 @@ theorem eigenvectorChartRHS_wkpNorm_le_energy_uniform
           (chartTargetEuclid (I := I) (M := M) α)
         ≤ ENNReal.ofReal eigenvectorConstant * Rhs := eigenvector_bound i
   have h_high (β : M) :=
-    energy_sum_const_bound (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    sum_le_ofReal_card_mul (Finset.univ : Finset (TensorCompIdx (E := E) r s))
       _ highResolventConstant Rhs highResolventConstant_nonneg
       (fun Q _ => highResolvent_bound i β Q)
   have hS2_inner (β : M) :=
     (add_le_add (h_high β)
-      (energy_sum_const_bound (transportChartCenters (I := I) (M := M) β)
+      (sum_le_ofReal_card_mul (transportChartCenters (I := I) (M := M) β)
         _ Cqtot Rhs hCqtot_nn (fun β' _ => h_high β'))).trans_eq
       (show ENNReal.ofReal Cqtot * Rhs +
           ENNReal.ofReal
@@ -277,36 +277,36 @@ theorem eigenvectorChartRHS_wkpNorm_le_energy_uniform
     (fun β _ => add_nonneg hCqtot_nn (mul_nonneg (Nat.cast_nonneg _) hCqtot_nn))
     (fun β _ => hS2_inner β)
   have h_low (β : M) :=
-    energy_sum_const_bound (Finset.univ : Finset (TensorCompIdx (E := E) r s))
+    sum_le_ofReal_card_mul (Finset.univ : Finset (TensorCompIdx (E := E) r s))
       _ lowResolventConstant Rhs lowResolventConstant_nonneg
       (fun Q _ => lowResolvent_bound i β Q)
-  have hS3 := energy_sum_const_bound
+  have hS3 := sum_le_ofReal_card_mul
     (transportChartCenters (I := I) (M := M) α) _
     ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant)
     Rhs (mul_nonneg (Nat.cast_nonneg _) lowResolventConstant_nonneg)
     (fun β _ => h_low β)
   have h_partial (P : TensorCompIdx (E := E) r s) :=
-    energy_sum_const_bound (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    sum_le_ofReal_card_mul (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
       _ partialConstant Rhs partialConstant_nonneg
       (fun k _ => partial_bound i P k)
-  have hS4 := energy_sum_const_bound
+  have hS4 := sum_le_ofReal_card_mul
     (Finset.univ : Finset (TensorCompIdx (E := E) r s)) _
     ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * partialConstant)
     Rhs (mul_nonneg (Nat.cast_nonneg _) partialConstant_nonneg)
     (fun P _ => h_partial P)
-  have hS5 := energy_sum_const_bound
+  have hS5 := sum_le_ofReal_card_mul
     (Finset.univ : Finset (TensorCompIdx (E := E) r s))
     _ componentConstant Rhs componentConstant_nonneg
     (fun p _ => component_bound i p)
-  have hS6 := energy_sum_const_bound
+  have hS6 := sum_le_ofReal_card_mul
     (Finset.univ : Finset (TensorCompIdx (E := E) r s))
     _ crossRightConstant Rhs crossRightConstant_nonneg
     (fun P _ => crossRight_bound i P)
   have h_cutoff (P : TensorCompIdx (E := E) r s) :=
-    energy_sum_const_bound (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
+    sum_le_ofReal_card_mul (Finset.univ : Finset (Fin (Module.finrank ℝ E)))
       _ cutoffConstant Rhs cutoffConstant_nonneg
       (fun l _ => cutoff_bound i P l)
-  have hS7 := energy_sum_const_bound
+  have hS7 := sum_le_ofReal_card_mul
     (Finset.univ : Finset (TensorCompIdx (E := E) r s)) _
     ((Fintype.card (Fin (Module.finrank ℝ E)) : ℝ) * cutoffConstant)
     Rhs (mul_nonneg (Nat.cast_nonneg _) cutoffConstant_nonneg)

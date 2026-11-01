@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CirclePacketTwoStratum
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleTwoStratum
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.RankExclusion
 
 set_option autoImplicit false

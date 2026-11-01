@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarEscape
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageEscapeRayCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageLimitPinchingCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageRayNecksCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageScalarEscapeRay
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageLimitPinching
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRayNecks
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

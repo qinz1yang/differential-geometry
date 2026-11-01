@@ -265,7 +265,7 @@ private theorem lPair_second_eq
   have hPZ : P s = Z s := by
     rfl
   obtain ⟨Wb, hWs, hWdiff⟩ :=
-    lRegularized_test_field (I := I) alpha s halpha.continuousAt W
+    exists_tangentField_eq_and_differentiableAt_chartRepAt_of_continuousAt (I := I) alpha s halpha.continuousAt W
   have hchart : DifferentiableAt Real
       (chartCurve (I := I) (alpha s) alpha) s := by
     change DifferentiableAt Real (extChartAt I (alpha s) ∘ alpha) s

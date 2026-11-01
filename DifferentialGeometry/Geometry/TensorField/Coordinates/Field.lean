@@ -214,7 +214,7 @@ theorem Tensor0SSpace.evalScalar_apply (x : M) (c : Tensor0SSpace 0 I x) :
   rfl
 
 omit n in
-noncomputable def Tensor0SSpace.toRS0 {s : ℕ} {x : M} (A : Tensor0SSpace s I x) :
+noncomputable def Tensor0SSpace.toTensorRSSpace {s : ℕ} {x : M} (A : Tensor0SSpace s I x) :
     TensorRSSpace 0 s I x :=
   (tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x).smulRight A
 
@@ -223,7 +223,7 @@ omit [FiniteDimensional 𝕜 E] in
 @[simp]
 theorem Tensor0SSpace.toRS0_apply {s : ℕ} {x : M}
     (A : Tensor0SSpace s I x) (c : Tensor0SSpace 0 I x) :
-    Tensor0SSpace.toRS0 A c =
+    Tensor0SBundle.Tensor0SSpace.toTensorRSSpace A c =
       tensor0SSpaceEvalScalar (𝕜 := 𝕜) (I := I) (M := M) x c • A :=
   rfl
 
@@ -297,7 +297,7 @@ omit [IsManifold I (n + 1) M] in
 theorem Tensor0SField.toRS0_eq {s : ℕ}
     (α : Tensor0SField n s (𝕜 := 𝕜) (E := E) (H := H) (I := I) (M := M))
     (x : M) :
-    α.toTensorRSField n x = Tensor0SSpace.toRS0 (α x) := by
+    α.toTensorRSField n x = Tensor0SSpace.toTensorRSSpace (α x) := by
   ext c
   rw [Tensor0SField.toRS0_apply, Tensor0SSpace.toRS0_apply]
 

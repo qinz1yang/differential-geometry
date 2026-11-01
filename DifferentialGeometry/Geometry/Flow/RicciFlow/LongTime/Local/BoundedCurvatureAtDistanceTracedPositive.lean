@@ -3,9 +3,9 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TerminalScala
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedBuffer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedCone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedLimit2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedSecondLevel_P6Lm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceTracedSecondLevelOnRegion
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.ConeEndRayScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceBoundedThreshold_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceBoundedThreshold
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -247,7 +247,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_of_lo
       simpa only [metricScalarAt_restrictOpen] using hB
     exact ⟨B, (tendsto_add_atTop_nat m₀).eventually hB'⟩
   have hux' (m : ℕ) : (xW (m + m₀) : Pl.M) = g (times (m + m₀)) := hux (m + m₀)
-  obtain ⟨θ₂, hθ₂, htr₂⟩ := RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_P6Lm
+  obtain ⟨θ₂, hθ₂, htr₂⟩ := Topology.RetainedCoreHistory.eventually_second_level_traces_of_chain_traces_on_covered_region
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i))
     Cgrad (fun i => q (ind i)) (fun i => U (ind i)) (fun i => hgradient (ind i))
     (fun i => x (ind i)) (fun i => hQ (ind i)) (fun i => hqQ (ind i)) Rad (fun i => hU (ind i))
@@ -263,7 +263,7 @@ theorem RetainedCoreHistory.exists_normalized_scalar_bound_of_chain_traces_of_lo
     (fun m => by
       rw [← hux (m + m₀)]
       exact (hm₀ (m + m₀) (Nat.le_add_left _ _)).2)
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_P6L
+  exact Topology.RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => U (ind i))
     (fun i => hderiv (ind i))

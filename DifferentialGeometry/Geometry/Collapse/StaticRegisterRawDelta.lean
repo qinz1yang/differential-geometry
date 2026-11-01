@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottApproximation
 
 set_option autoImplicit false
@@ -66,7 +66,7 @@ def ClosedStaticThresholds.withRawβ₂ {D : ClosedEarlyData} (U : ClosedStaticT
 
 theorem ClosedStaticThresholds.withRawβ₂_below {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ClosedStrategyBelow U.withRawβ₂ U where
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => min_le_left _ _
   ΔLow_ge := fun _ _ _ _ => le_rfl

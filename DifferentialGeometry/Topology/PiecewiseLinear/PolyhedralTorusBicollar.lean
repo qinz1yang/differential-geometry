@@ -83,7 +83,7 @@ private theorem continuousOn_toCircle : ContinuousOn toCircle {0}ᶜ := by
     exact coe_toCircle hw
 
 private theorem Continuous.sqPolar {X : Type*} [TopologicalSpace X] {f : X → ℝ} {g : X → Circle}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => sqPolar (f x) (g x) := by
+    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => PiecewiseLinear.sqPolar (f x) (g x) := by
   have hg' : Continuous fun x => ((g x : Circle) : ℂ) := continuous_subtype_val.comp hg
   exact (Complex.continuous_ofReal.comp (hf.div (continuous_sqN.comp hg')
     fun x => (sqN_pos (Circle.coe_ne_zero _)).ne')).mul hg'
@@ -101,7 +101,7 @@ private theorem cpx_re_im (w : ℂ) : cpx w.re w.im = w := Complex.ext (by simp)
 private theorem sqN_cpx (a b : ℝ) : sqN (cpx a b) = max |a| |b| := by simp [sqN]
 
 private theorem Continuous.cpx {X : Type*} [TopologicalSpace X] {f g : X → ℝ}
-    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => cpx (f x) (g x) := by
+    (hf : Continuous f) (hg : Continuous g) : Continuous fun x => PiecewiseLinear.cpx (f x) (g x) := by
   unfold PiecewiseLinear.cpx
   fun_prop
 

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem doubleCusp_product_alternative_INST2
+theorem doubleCuspBoundary_components_eq_torus_product
     {g : SmoothRiemannianMetric annulusCircleCarrier.{u}.model annulusCircleCarrier.{u}.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary annulusCircleCarrier.{u} g K δ)
     (hc : B.count = 2) (hcomp : ∀ i, B.component i = doubleCuspBoundary.{u} (Fin.cast hc i)) :
@@ -36,7 +36,7 @@ theorem doubleCusp_product_alternative_INST2
       Subtype.ext_iff]
     rfl
 
-theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
+theorem exists_doubleCusp_standing_sequence_product (K : ℕ) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∀ δ₀ : ℝ, 0 < δ₀ →
       ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -62,7 +62,7 @@ theorem exists_doubleCusp_standing_sequence_product_INST2 (K : ℕ) :
     fun n => doubleCuspMetric.{0} (a n) (ha n),
     fun n => doubleCuspNearlyCuspidalBoundaryAt.{0} (a n) (ha n) D hD.le hdiam K
       (boundaryCounterexampleRatio δ₀ (n + 1)) (haD n), fun _ => rfl,
-    fun n => doubleCusp_product_alternative_INST2 _ rfl (fun _ => rfl), fun n => ?_,
+    fun n => doubleCuspBoundary_components_eq_torus_product _ rfl (fun _ => rfl), fun n => ?_,
     fun n => hctrl (a n) (ha n) (ha1 n) _ (hd n)⟩
   exact boundaryVolumeCollapsed_of_floor annulusCircleCarrier.{0}
     (doubleCuspMetric.{0} (a n) (ha n)) (hd n) hR (hfloor (a n) (ha n))

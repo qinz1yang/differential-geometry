@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CCPrimeOfXC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HSpineTwoLevelTimePBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeExcludePBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeFlowRayPBC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalBirthConstant
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromBadSequenceDichotomy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithUniformConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeFlowRayExclusionWithUniformConstants
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarLocalization
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.CuspCollarVolume
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.FirstScaleGeneral
@@ -30,38 +30,38 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvat
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SlicePresentation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BcadSliceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedSlabVolumeCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureAnchorP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedSlabVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceAnchorElimination
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LatePinchingClosure
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVCondP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVGlobalP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosNormalizeSmallP6X3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KDataSuppliedP6D
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDiagonalAlignP6D2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LeftBadSequenceCXST
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBornJetsV2C11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalizedPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabCutoffSupplyContradiction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDataAlignment
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedBadSequence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BornJetsCurvatureDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedBackwardTrace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeJetsC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeJetsV2RadialPBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeJetsV2C11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomyRadialUniform
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardTraceCurvatureDichotomyNormalized
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedRecords
 import DifferentialGeometry.Geometry.Curvature.CurvatureOperator.Derivatives.LocalPullbackScaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.LocalDistanceComparison
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalEndpointHorizon
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCurvatureDerivativeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.IteratedCovariantDerivativeBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeClosedGramC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CommonFlowGramSmoothness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TracedRegionShiWholeBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SlicePinchingLimit
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedUniformTraceWindowCXSP
-import DifferentialGeometry.Geometry.Geodesic.P6SeedGeodesicCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedUniformTraceWindow
+import DifferentialGeometry.Geometry.Geodesic.ScalarHighTail
 import DifferentialGeometry.Geometry.Geodesic.Ray
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedScaleP6A
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedVolumeBaseCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageCompactnessCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TimeScalarEscapeCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScaleComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedVolumeBase
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StagePointedCompactness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeScalarEscape
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Pre841Align
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Wire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrCast
@@ -70,7 +70,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HimproveEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hreg
 import DifferentialGeometry.Geometry.Hyperbolic.IsotopyBall
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MacroWholeBallWbd01
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferFinal_S40
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchPieces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PullbackFlowOnU
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Sqrt
@@ -80,8 +80,8 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncationLevelCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialClosenessTimeJets
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.HistoryParabolicBallPrefixTransport
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularEndpointBlock
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.ReducedVolume.RegularMinimizerBallVolume
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.CrossingAncientLimitSpatialAtClosedTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.IncomingNeckBandCylNK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabGradientScalarControlC11XPort
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
@@ -90,15 +90,15 @@ import DifferentialGeometry.Topology.MetricSpace.CalibratedSignedPrefix
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HalfCollar
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.CarrierSurgeryCutSpace
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedRecordsV3C12R
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBddFalseC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckWireC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarAnchorCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowRadialPBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeNJSlotV3RadialPBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeOnlyNzeroPBC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeRayNeckChainPBC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromSegmentSlices
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedScalarAnchor
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialTraceWindow
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialNeckCurvatureDerivativeBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequenceWithModelBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayLimitWithModelBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -228,10 +228,10 @@ theorem hspineTwoLevelTime_of_X (P : OrientedThreeStage.{u}) (g : P.Metric) :
   exact two_level_time_estimate_of_bad_sequence_dichotomy_with_model_bounds P g Rmod mmod
     (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
     (no_bad_sequence_of_neck_radius_le_radius P g)
-    (native_regime_false_PB_C11SP P g Rmod mmod (no_bad_sequence_of_neck_radius_le_radius P g)
-      (native_hnreg_of_hnzero_PB_C11SP P g Rmod mmod
-        (native_hnzero_of_flowRay_PB_C11SP P g Rmod mmod
-          (hflowNRay_of_NJseg_PB_C11SP P g Rmod mmod
+    (not_exists_scalar_blowup_sequence P g Rmod mmod (no_bad_sequence_of_neck_radius_le_radius P g)
+      (no_scalar_curvature_blowup_sequence_of_neck_ratio_zero_exclusion P g Rmod mmod
+        (not_exists_punctured_cone_flow_ray P g Rmod mmod
+          (neck_ray_of_local_curvature_derivative_bound_with_model_bounds P g Rmod mmod
             (native_NJslot_of_SL1_radial P g Rmod mmod
               (native_trace_window_of_CC_radial P g Rmod mmod (hXC hX)))))))
 

@@ -12,7 +12,7 @@ variable {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace M] [ChartedSpace E M]
   [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem IMS03Embeddedness.actual_two_morrey_graph_height_difference_on
+theorem DifferentialGeometry.Geometry.exists_two_morrey_disk_graph_height_difference_linearization
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ γAlt : freeLoop M}
     {u qAlt : C(closedDisk, M)} (hu : IsMorreyDisk g γ u)
     (hqAlt : IsMorreyDisk g γAlt qAlt)

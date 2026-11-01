@@ -112,7 +112,7 @@ private theorem openRestrictionVolume_chart_source
   rfl
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] in
-theorem openRestrictionVolume_inverse_chart
+theorem extChartAt_subtype_symm_eq
     (U : Opens M) (a : U) {y : E} (hy : y ∈ (extChartAt I a).target) :
     (((extChartAt I a).symm y : U) : M) = (extChartAt I (a : M)).symm y := by
   have hxU : (extChartAt I a).symm y ∈ (chartAt H a).source := by
@@ -198,7 +198,7 @@ private theorem openRestrictionVolume_chart_apply
     have hxU : (extChartAt I a).symm y ∈ (chartAt H a).source := by
       rw [← extChartAt_source (I := I) a]
       exact (extChartAt I a).map_target hyU
-    have hsymm := openRestrictionVolume_inverse_chart (I := I) U a hyU
+    have hsymm := extChartAt_subtype_symm_eq (I := I) U a hyU
     rw [openRestrictionVolume_chart_density g U a _ hxU, ← hsymm]
     have hmem : (((extChartAt I a).symm y : U) : M) ∈
         (Subtype.val : U → M) '' A ↔ (extChartAt I a).symm y ∈ A := by

@@ -13,7 +13,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-def dp_CPG {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M) :
+def decompositionPresentation {M : ConnectedClosedOrientedManifold.{u} 3} (D : TorusDecomposition M) :
     TorusDecomposition.DecompositionPresentation D :=
   D.decompositionPresentationOfWidth
     (Classical.choose (Classical.choose_spec D.exists_width))
@@ -31,21 +31,21 @@ theorem exists_lift {X Y Z : Type*} [TopologicalSpace X] [TopologicalSpace Y] [T
 
 theorem side_data (L : LateCutFamily F K slices) (j : ℕ)
     (C : ConnectedComponents (slices j).stage.Carrier)
-    (s0 : (dp_CPG (L.decomposition j C)).presentation.Side) :
+    (s0 : (decompositionPresentation (L.decomposition j C)).presentation.Side) :
     ∃ (j' : Fin (L.decomposition j C).boundary.count) (ν : Torus ≃ₜ Torus), ∀ t,
-      (dp_CPG (L.decomposition j C)).presentation.cutMap
-        ((dp_CPG (L.decomposition j C)).presentation.sideCollar s0 (t, halfZero)) =
+      (decompositionPresentation (L.decomposition j C)).presentation.cutMap
+        ((decompositionPresentation (L.decomposition j C)).presentation.sideCollar s0 (t, halfZero)) =
       (L.decomposition j C).reconstructionAtlas.torusInPrime (L.decomposition j C).reconstruction j' (ν t) := by
   rcases s0 with k | k | k
-  · exact ⟨(dp_CPG (L.decomposition j C)).seamIndex.symm k, Homeomorph.refl _, fun t =>
-      (dp_CPG (L.decomposition j C)).cutMap_leftCollar_zero k t⟩
-  · refine ⟨(dp_CPG (L.decomposition j C)).seamIndex.symm k,
-      ((L.decomposition j C).boundary.matching ((dp_CPG (L.decomposition j C)).seamIndex.symm k)).symm.toHomeomorph, fun t => ?_⟩
-    rw [show (dp_CPG (L.decomposition j C)).presentation.sideCollar (.inr (.inl k)) (t, halfZero) =
-      (dp_CPG (L.decomposition j C)).presentation.pairing.rightCollar k (t, halfZero) from rfl,
-      (dp_CPG (L.decomposition j C)).cutMap_rightCollar_zero k t,
+  · exact ⟨(decompositionPresentation (L.decomposition j C)).seamIndex.symm k, Homeomorph.refl _, fun t =>
+      (decompositionPresentation (L.decomposition j C)).cutMap_leftCollar_zero k t⟩
+  · refine ⟨(decompositionPresentation (L.decomposition j C)).seamIndex.symm k,
+      ((L.decomposition j C).boundary.matching ((decompositionPresentation (L.decomposition j C)).seamIndex.symm k)).symm.toHomeomorph, fun t => ?_⟩
+    rw [show (decompositionPresentation (L.decomposition j C)).presentation.sideCollar (.inr (.inl k)) (t, halfZero) =
+      (decompositionPresentation (L.decomposition j C)).presentation.pairing.rightCollar k (t, halfZero) from rfl,
+      (decompositionPresentation (L.decomposition j C)).cutMap_rightCollar_zero k t,
       (L.decomposition j C).reconstructionAtlas.torusInPrime_eq_comp_matching]
     simp
-  · exact (Fin.cast (dp_CPG (L.decomposition j C)).presentation.externalCount_eq_zero k).elim0
+  · exact (Fin.cast (decompositionPresentation (L.decomposition j C)).presentation.externalCount_eq_zero k).elim0
 
 end DifferentialGeometry.RicciFlow.LongTime

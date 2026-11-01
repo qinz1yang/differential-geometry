@@ -105,7 +105,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le
-        exact (sqrt_inner_sub_lt_of_endpoint_band k hr2 hnorm hK hδ (by linarith only [hδ1]) hq0 hqnn hdist
+        exact (sqrt_inner_sub_lt_of_farPoint_band k hr2 hnorm hK hδ (by linarith only [hδ1]) hq0 hqnn hdist
           hdense hx₁ hx₂ hv hv').trans_le hsqrt) hCc hCU (e := μ) hμ
   have hFc : Continuous F := hFlip.continuous
   have hμ' : μ ≤ 1 / 100 := hμ1.le
@@ -115,7 +115,7 @@ theorem finiteSurface_edge_model_core_global (o : ManifoldOrientation (𝓡 2) Z
   have hA : ∀ x, 3 / 4 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 9 → x ∈ OF :=
     fun x h1 h2 => hCOF ⟨h1, by linarith only [h2]⟩
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -⟩ :=
-    exists_endpoint_field k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
+    exists_outward_field_of_farPoint k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
   have hdFV : ∀ x, 21 / 10 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 8 →
       1 / 2 < mvfderiv (𝓡 2) F x (V x) := by
     intro x h1 h2

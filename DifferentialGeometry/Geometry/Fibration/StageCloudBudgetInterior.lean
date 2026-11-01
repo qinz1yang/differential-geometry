@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudStageMean
 import DifferentialGeometry.Geometry.Metric.CloudCoverBudget

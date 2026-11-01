@@ -22,7 +22,7 @@ theorem standing_eventually :
       ∀ᶠ n : ℕ in atTop, ∀ p : (W n).Carrier,
         ENNReal.ofReal (2 * n * firstVolumeScale (g n) p (n : ℝ)⁻¹) <
           curvatureRadius (g n) p := by
-  obtain ⟨δS, hδS, h4⟩ := bsa04_row_counterexample_IDX.{u}
+  obtain ⟨δS, hδS, h4⟩ := standing_inequality_and_derivative_bounds_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A W g B hcoll hder
   filter_upwards [eventually_ge_atTop 3] with n hn p
@@ -40,7 +40,7 @@ theorem scaled_ball_interior_eventually :
           ∃ ρ : ∀ n, (W n).Carrier → ℝ, ∀ᶠ n : ℕ in atTop, (∀ p, 0 < ρ n p) ∧
             ∀ p : (W n).Carrier, ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) p →
               riemannianBallOf (g n) p (b * ρ n p) ⊆ (W n).model.interior (W n).Carrier := by
-  obtain ⟨δS, hδS, h6⟩ := bsa06_row_eventually_IDX.{u}
+  obtain ⟨δS, hδS, h6⟩ := eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc b
   obtain ⟨ρ, hev, -⟩ := h6 hδ₀ hδ₀S K hK A hA W g B hcoll hder hΛ hw hwc

@@ -54,7 +54,7 @@ omit [SigmaCompactSpace M] in
 theorem curvatureDerivativeNorm_sq_eq_curvDerivNormSq (g : SmoothRiemannianMetric I M) (k : ℕ)
     (x : M) :
     curvatureDerivativeNorm g k x ^ 2 = CheegerGromovCompactness.curvDerivNormSq k g x := by
-  rw [curvatureDerivativeNorm_sq_eq_normSq0S, iteratedMetricCovariantDerivative_rm04_eq,
+  rw [curvatureDerivativeNorm_sq_eq_normSq0S, iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor,
     CheegerGromovCompactness.curvDerivNormSq]
   exact normSq0S_apply_eq_of_heq g x (Nat.add_comm 4 k)
     (curvCovDeriv_heq_iteratedCurvatureTensor g k).symm

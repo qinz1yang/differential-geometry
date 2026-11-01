@@ -298,7 +298,7 @@ theorem slim_total_subset (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.E p =
       C.E p := by
     rw [sub_self, zero_smul, zero_add, one_smul]
-  exact ⟨i, C.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
+  exact ⟨i, C.slim_cutoff_and_coordinate_of_marker_ratio hc i p 1 ⟨zero_le_one, le_rfl⟩ (by rw [h1]; exact hi.1)
     (by rw [h1]; exact hi.2.le)⟩
 
 theorem circle_coordinate (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
@@ -395,7 +395,7 @@ theorem slim_interface (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
 
 end Gaf02Chain
 
-theorem gaf07_final_family_interface_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+theorem circle_and_slim_ratio_membership {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)

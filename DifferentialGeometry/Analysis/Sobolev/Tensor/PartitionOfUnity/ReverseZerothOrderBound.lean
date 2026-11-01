@@ -172,7 +172,7 @@ lemma tensorChartComponentSqrtPou_sq_le_const_mul_tensorInner
     exact h_RHS_nn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-lemma support_sqrt_pou_eq
+lemma support_sqrt_chartAtlasPOU_eq
     (α : M) :
     Function.support
         (fun b : M => Real.sqrt
@@ -206,7 +206,7 @@ lemma tsupport_tensorChartComponentSqrtPou_subset
       (g := tensorChartComponentRaw (I := I) (M := M) g r s S α Idx Jdx)
   refine h_mul.trans ?_
   unfold tsupport
-  rw [support_sqrt_pou_eq (I := I) (M := M) α]
+  rw [support_sqrt_chartAtlasPOU_eq (I := I) (M := M) α]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 lemma continuous_tensorChartComponentSqrtPou
@@ -383,7 +383,7 @@ theorem eLpNorm_tensorChartComponentSqrtPou_le_uniform
   exact h_eLpNorm_le
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-lemma hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
+lemma lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -602,7 +602,7 @@ theorem tensorPouSobolevHsNorm_zero_le_tensorL2Norm
           ((sqrtPouChartConst (I := I) (M := M) g r s α) ^ 2 * L ^ 2) := by
       simp only [A, show (2 * 0 + 1) = 1 from rfl, Finset.sum_range_one]
       rw [Fintype.sum_subsingleton _ (default : Fin 0 → Fin (Module.finrank ℝ E))]
-      rw [hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
+      rw [lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
         (I := I) (M := M) g r s S α IJ.1 IJ.2 default]
       have h_le := sqrtPouChartConst_spec (I := I) (M := M) g r s α S IJ.1 IJ.2
       calc _ ≤ (ENNReal.ofReal (sqrtPouChartConst (I := I) (M := M) g r s α) *

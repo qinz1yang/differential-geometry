@@ -9,7 +9,7 @@ namespace Metric
 
 open DifferentialGeometry.Geometry.Comparison.Toponogov
 
-theorem exists_consistent_endpoint_representatives_of_eight_buffer
+theorem exists_consistent_geodesic_representatives_of_locally_compact_ball
     {X : Type*} [MetricSpace X] [CompleteSpace X]
     (hcurves : ∀ a b : X, ∀ ε : ℝ, 0 < ε →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = a ∧ c 1 = b ∧

@@ -15,8 +15,8 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private cast_point cast_point_heq ball_mem_iff_of_metric_heq lift_restricted_time restricted_controlled_ball from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
-open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_sq_eq_of_metric_heq)
-open DifferentialGeometry.RicciFlow.Surgery.Topology (trace_point_heq_of_index_eq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (curvature_normSq_eq_of_metric_heq)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (backwardPointTrace_point_heq_of_index_eq)
 open private regularCrossing_iff_of_samePresentation from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsingPresentation.Basic
 open DifferentialGeometry.RicciFlow.Surgery.Topology (terminal_curvature_normSq_eq_of_samePresentation)
 
@@ -170,7 +170,7 @@ private def extend_restricted_trace (H : ObservedHistory.{u})
         (H.activeStage (lift_restricted_time H a t)) le_rfl =
         (H.restrict a).activeStage t :=
       Fin.ext (congrArg Fin.val (H.restrict_activeStage a t)).symm
-    exact eq_of_heq ((trace_point_heq_of_index_eq A hi _ _
+    exact eq_of_heq ((backwardPointTrace_point_heq_of_index_eq A hi _ _
       ((H.restrict a).activeStage_mono hst) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx))
   · intro i hf hl
@@ -209,9 +209,9 @@ private theorem extend_restricted_trace_controlled (H : ObservedHistory.{u})
         (A.point ((H.restrict a).activeStage vR)
           ((H.restrict a).activeStage_mono (by exact hsv))
           ((H.restrict a).activeStage_mono (by exact hvt))) := by
-      exact trace_point_heq_of_index_eq A
+      exact backwardPointTrace_point_heq_of_index_eq A
         (Fin.ext (congrArg Fin.val (H.restrict_activeStage a vR)).symm) _ _ _ _
-    have hm := curvature_sq_eq_of_metric_heq (H.restrict_stageAt a vR)
+    have hm := curvature_normSq_eq_of_metric_heq (H.restrict_stageAt a vR)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage vR) v)
       (H.stageMetric (H.activeStage v) v) (H.restrict_sliceMetric a vR) hp.symm
     change r ^ 4 * normSq0S (H.stageMetric (H.activeStage v) v)

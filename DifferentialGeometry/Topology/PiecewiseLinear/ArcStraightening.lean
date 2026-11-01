@@ -3,7 +3,7 @@ Copyright (c) 2026 DifferentialGeometry contributors. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: DifferentialGeometry contributors
 -/
-import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningFinal
+import DifferentialGeometry.Topology.PiecewiseLinear.ArcStraighteningExtension
 
 open Set Topology Metric Filter
 
@@ -143,7 +143,7 @@ theorem exists_arcStraightening {S Z D W Bd : Set A} {γ : ℝ → A}
     rw [div_le_iff₀ (by positivity)] at hn
     linarith
   rw [hmin] at hcoreimg htip
-  exact exists_arcStraightening_final hγc hγi hγD hγ1 hN hΩ hΦ hτ (hs₀.le.trans hs₀sb) hsb1
+  exact exists_arcStraightening_extension hγc hγi hγD hγ1 hN hΩ hΦ hτ (hs₀.le.trans hs₀sb) hsb1
     hcore hcoreimg htip hZ hD hW hBd hV₁ hΩ₁ hψ₁ hψ₁Z hψ₁D hψ₁W hψ₁Bd hcov₁
 
 end DifferentialGeometry.Topology.PiecewiseLinear

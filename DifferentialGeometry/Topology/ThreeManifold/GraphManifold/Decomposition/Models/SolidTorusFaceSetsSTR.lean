@@ -61,12 +61,12 @@ theorem ballFace_unique (F : ModelBoundaryFace capPiece) : F = ballFace := by
     (ballBoundary_preconnected.connectedComponentIn hx))
 
 theorem ballFace_image :
-    capPiece.map '' ballFace.1 = {p | uW_STR p = 4 / 5} := by
+    capPiece.map '' ballFace.1 = {p | sphereSecondRe p = 4 / 5} := by
   ext p
   have h1 : p ∈ pieceBoundary capPiece ↔ ratioBall p = 0 := by
     rw [pieceBoundary_capPiece]
     exact Iff.rfl
-  rw [ratioBall_eq_zero_iff_STI] at h1
+  rw [ratioBall_eq_zero_iff] at h1
   exact h1
 
 theorem cuspFace_image :
@@ -107,7 +107,7 @@ theorem neighbour_cases (F : NeighbourFace ballZeroDomainsL RadialBand.radialCus
     right
     rfl
 
-theorem neighbourSet_ball : neighbourSet ballNb = {p | uW_STR p = 4 / 5} :=
+theorem neighbourSet_ball : neighbourSet ballNb = {p | sphereSecondRe p = 4 / 5} :=
   ballFace_image
 
 theorem neighbourSet_cusp :
@@ -135,7 +135,7 @@ theorem ballRes_ne_cuspRes : ballRes ≠ cuspRes := by
   intro h
   exact Sum.inl_ne_inr (Subtype.ext_iff.mp (Sum.inl.inj h))
 
-theorem residualSet_ball : slimPieces.residualSet ballRes = {p | uW_STR p = 4 / 5} :=
+theorem residualSet_ball : slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
   neighbourSet_ball
 
 theorem residualSet_cusp : slimPieces.residualSet cuspRes =
@@ -143,7 +143,7 @@ theorem residualSet_cusp : slimPieces.residualSet cuspRes =
   neighbourSet_cusp
 
 theorem boundaryM2_eq : slimPieces.boundaryM2 =
-    {p | uW_STR p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
+    {p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
   unfold SlimPieces.boundaryM2
   ext p
   constructor

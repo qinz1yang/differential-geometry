@@ -28,30 +28,30 @@ abbrev PFace (F : FaceLayer W E V S O) : Type :=
 noncomputable instance instFintypePFace : Fintype (PFace F) :=
   Fintype.ofFinite _
 
-def AdaptedEdgeRimDataV2.traceIdx (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.traceIdx (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) : Fin A.circ.definingCount :=
   A.defIndex (sf.resLabel f)
 
-def AdaptedEdgeRimDataV2.fArcN (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.fArcN (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) : ℕ :=
   (A.circ.exists_trace_arcs_loops (A.traceIdx sf f)).choose
 
-def AdaptedEdgeRimDataV2.fLoopN (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.fLoopN (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) : ℕ :=
   (A.circ.exists_trace_arcs_loops (A.traceIdx sf f)).choose_spec.choose
 
-def AdaptedEdgeRimDataV2.fArc (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.fArc (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) :
     Fin (A.fArcN sf f) → Icc (0 : ℝ) 1 → A.circ.Base :=
   (A.circ.exists_trace_arcs_loops (A.traceIdx sf f)).choose_spec.choose_spec.choose
 
-def AdaptedEdgeRimDataV2.fLoop (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.fLoop (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) :
     Fin (A.fLoopN sf f) → Circle → A.circ.Base :=
   (A.circ.exists_trace_arcs_loops
     (A.traceIdx sf f)).choose_spec.choose_spec.choose_spec.choose
 
-theorem AdaptedEdgeRimDataV2.fArc_spec (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.fArc_spec (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) :
     (∀ a, IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (A.fArc sf f a)) ∧
       (∀ a, IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (A.fLoop sf f a)) ∧
@@ -68,28 +68,28 @@ theorem AdaptedEdgeRimDataV2.fArc_spec (A : AdaptedEdgeRimDataV2 Pr safe)
   (A.circ.exists_trace_arcs_loops
     (A.traceIdx sf f)).choose_spec.choose_spec.choose_spec.choose_spec
 
-theorem AdaptedEdgeRimDataV2.range_fArc_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.range_fArc_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) (a : Fin (A.fArcN sf f)) :
     range (A.fArc sf f a) ⊆ A.circ.traceSet (A.traceIdx sf f) := by
   rw [← (A.fArc_spec sf f).2.2.2.2.2.1]
   exact fun x hx => Or.inl (mem_iUnion.2 ⟨a, hx⟩)
 
-theorem AdaptedEdgeRimDataV2.range_fLoop_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.range_fLoop_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F)
     (a : Fin (A.fLoopN sf f)) :
     range (A.fLoop sf f a) ⊆ A.circ.traceSet (A.traceIdx sf f) := by
   rw [← (A.fArc_spec sf f).2.2.2.2.2.1]
   exact fun x hx => Or.inr (mem_iUnion.2 ⟨a, hx⟩)
 
-abbrev AdaptedEdgeRimDataV2.ArcIdx (A : AdaptedEdgeRimDataV2 Pr safe)
+abbrev AdaptedEdgeRimWithLocalCorners.ArcIdx (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) : Type :=
   Σ f : PFace F, Fin (A.fArcN sf f)
 
-abbrev AdaptedEdgeRimDataV2.LoopIdx (A : AdaptedEdgeRimDataV2 Pr safe)
+abbrev AdaptedEdgeRimWithLocalCorners.LoopIdx (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) : Type :=
   Σ f : PFace F, Fin (A.fLoopN sf f)
 
-theorem AdaptedEdgeRimDataV2.arc_range_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.arc_range_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) {p q : A.ArcIdx sf} (hpq : p ≠ q) :
     Disjoint (range (A.fArc sf p.1 p.2)) (range (A.fArc sf q.1 q.2)) := by
   obtain ⟨f, a⟩ := p
@@ -101,7 +101,7 @@ theorem AdaptedEdgeRimDataV2.arc_range_disjoint (A : AdaptedEdgeRimDataV2 Pr saf
   · exact (A.traceSet_disjoint sf hff).mono (A.range_fArc_subset sf f a)
       (A.range_fArc_subset sf f' a')
 
-theorem AdaptedEdgeRimDataV2.loop_range_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.loop_range_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) {p q : A.LoopIdx sf} (hpq : p ≠ q) :
     Disjoint (range (A.fLoop sf p.1 p.2)) (range (A.fLoop sf q.1 q.2)) := by
   obtain ⟨f, a⟩ := p
@@ -113,7 +113,7 @@ theorem AdaptedEdgeRimDataV2.loop_range_disjoint (A : AdaptedEdgeRimDataV2 Pr sa
   · exact (A.traceSet_disjoint sf hff).mono (A.range_fLoop_subset sf f a)
       (A.range_fLoop_subset sf f' a')
 
-theorem AdaptedEdgeRimDataV2.arc_loop_range_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.arc_loop_range_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (p : A.ArcIdx sf) (q : A.LoopIdx sf) :
     Disjoint (range (A.fArc sf p.1 p.2)) (range (A.fLoop sf q.1 q.2)) := by
   obtain ⟨f, a⟩ := p
@@ -124,66 +124,66 @@ theorem AdaptedEdgeRimDataV2.arc_loop_range_disjoint (A : AdaptedEdgeRimDataV2 P
   · exact (A.traceSet_disjoint sf hff).mono (A.range_fArc_subset sf f a)
       (A.range_fLoop_subset sf f' a')
 
-def AdaptedEdgeRimDataV2.gArc (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gArc (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     Icc (0 : ℝ) 1 → A.circ.Base :=
   A.fArc sf ((Fintype.equivFin _).symm j).1 ((Fintype.equivFin _).symm j).2
 
-def AdaptedEdgeRimDataV2.gLoop (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gLoop (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     Circle → A.circ.Base :=
   A.fLoop sf ((Fintype.equivFin _).symm j).1 ((Fintype.equivFin _).symm j).2
 
-def AdaptedEdgeRimDataV2.gArcOwner (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gArcOwner (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     PFace F :=
   ((Fintype.equivFin _).symm j).1
 
-def AdaptedEdgeRimDataV2.gLoopOwner (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gLoopOwner (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     PFace F :=
   ((Fintype.equivFin _).symm j).1
 
-theorem AdaptedEdgeRimDataV2.gArc_embedding (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gArc_embedding (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 2) ∞ (A.gArc sf j) :=
   (A.fArc_spec sf _).1 _
 
-theorem AdaptedEdgeRimDataV2.gLoop_embedding (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gLoop_embedding (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     IsSmoothEmbedding (𝓡 1) (𝓡 2) ∞ (A.gLoop sf j) :=
   (A.fArc_spec sf _).2.1 _
 
-theorem AdaptedEdgeRimDataV2.range_gArc_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.range_gArc_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     range (A.gArc sf j) ⊆ A.circ.traceSet (A.traceIdx sf (A.gArcOwner sf j)) :=
   A.range_fArc_subset sf _ _
 
-theorem AdaptedEdgeRimDataV2.range_gLoop_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.range_gLoop_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     range (A.gLoop sf j) ⊆
       A.circ.traceSet (A.traceIdx sf (A.gLoopOwner sf j)) :=
   A.range_fLoop_subset sf _ _
 
-theorem AdaptedEdgeRimDataV2.gArc_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gArc_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) :
     Pairwise fun j j' : Fin (Fintype.card (A.ArcIdx sf)) =>
       Disjoint (range (A.gArc sf j)) (range (A.gArc sf j')) := fun _ _ h =>
   A.arc_range_disjoint sf ((Fintype.equivFin _).symm.injective.ne h)
 
-theorem AdaptedEdgeRimDataV2.gLoop_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gLoop_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) :
     Pairwise fun j j' : Fin (Fintype.card (A.LoopIdx sf)) =>
       Disjoint (range (A.gLoop sf j)) (range (A.gLoop sf j')) := fun _ _ h =>
   A.loop_range_disjoint sf ((Fintype.equivFin _).symm.injective.ne h)
 
-theorem AdaptedEdgeRimDataV2.gArc_gLoop_disjoint (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gArc_gLoop_disjoint (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf)))
     (j' : Fin (Fintype.card (A.LoopIdx sf))) :
     Disjoint (range (A.gArc sf j)) (range (A.gLoop sf j')) :=
   A.arc_loop_range_disjoint sf _ _
 
-theorem AdaptedEdgeRimDataV2.mem_traceSet_cases (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.mem_traceSet_cases (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) {c : A.circ.Base}
     (hc : c ∈ A.circ.traceSet (A.traceIdx sf f)) :
     (∃ j, A.gArcOwner sf j = f ∧ c ∈ range (A.gArc sf j)) ∨
@@ -192,33 +192,33 @@ theorem AdaptedEdgeRimDataV2.mem_traceSet_cases (A : AdaptedEdgeRimDataV2 Pr saf
   rcases hc with hc | hc
   · obtain ⟨a, ha⟩ := mem_iUnion.1 hc
     refine Or.inl ⟨Fintype.equivFin _ ⟨f, a⟩, ?_, ?_⟩
-    · unfold Decomposition.AdaptedEdgeRimDataV2.gArcOwner
+    · unfold Decomposition.AdaptedEdgeRimWithLocalCorners.gArcOwner
       rw [Equiv.symm_apply_apply]
-    · unfold Decomposition.AdaptedEdgeRimDataV2.gArc
+    · unfold Decomposition.AdaptedEdgeRimWithLocalCorners.gArc
       rw [Equiv.symm_apply_apply]
       exact ha
   · obtain ⟨a, ha⟩ := mem_iUnion.1 hc
     refine Or.inr ⟨Fintype.equivFin _ ⟨f, a⟩, ?_, ?_⟩
-    · unfold Decomposition.AdaptedEdgeRimDataV2.gLoopOwner
+    · unfold Decomposition.AdaptedEdgeRimWithLocalCorners.gLoopOwner
       rw [Equiv.symm_apply_apply]
-    · unfold Decomposition.AdaptedEdgeRimDataV2.gLoop
+    · unfold Decomposition.AdaptedEdgeRimWithLocalCorners.gLoop
       rw [Equiv.symm_apply_apply]
       exact ha
 
-theorem AdaptedEdgeRimDataV2.traceBd_gArc_iff_GARC (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.traceBd_gArc_iff (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf)))
     {t : Icc (0 : ℝ) 1} :
     A.circ.traceBd (A.traceIdx sf (A.gArcOwner sf j)) (A.gArc sf j t) ↔
       (t = iccEnd false ∨ t = iccEnd true) :=
   (A.fArc_spec sf _).2.2.2.2.2.2.1 _ t
 
-theorem AdaptedEdgeRimDataV2.not_traceBd_gLoop (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.not_traceBd_gLoop (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf)))
     (z : Circle) :
     ¬ A.circ.traceBd (A.traceIdx sf (A.gLoopOwner sf j)) (A.gLoop sf j z) :=
   (A.fArc_spec sf _).2.2.2.2.2.2.2 _ z
 
-theorem AdaptedEdgeRimDataV2.exists_arcEnd (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.exists_arcEnd (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx sf))) (e : Bool) :
     ∃ hb : Fin A.edges.handleCount × Bool,
@@ -226,28 +226,28 @@ theorem AdaptedEdgeRimDataV2.exists_arcEnd (A : AdaptedEdgeRimDataV2 Pr safe)
         HE.handleFace hb.1 hb.2 = (A.gArcOwner sf j).1 :=
   A.exists_handle_of_traceBd sf HE (A.gArcOwner sf j)
     (A.range_gArc_subset sf j ⟨_, rfl⟩)
-    ((A.traceBd_gArc_iff_GARC sf j).2 (by cases e <;> simp))
+    ((A.traceBd_gArc_iff sf j).2 (by cases e <;> simp))
 
-def AdaptedEdgeRimDataV2.arcEnd (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.arcEnd (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx sf))) (e : Bool) : Fin A.edges.handleCount × Bool :=
   (A.exists_arcEnd sf HE j e).choose
 
-theorem AdaptedEdgeRimDataV2.gArc_end (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gArc_end (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx sf))) (e : Bool) :
     A.gArc sf j (iccEnd e) =
       A.cornerPt (A.arcEnd sf HE j e).1 (A.arcEnd sf HE j e).2 :=
   (A.exists_arcEnd sf HE j e).choose_spec.1
 
-theorem AdaptedEdgeRimDataV2.arcEnd_face (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.arcEnd_face (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx sf))) (e : Bool) :
     HE.handleFace (A.arcEnd sf HE j e).1 (A.arcEnd sf HE j e).2 =
       (A.gArcOwner sf j).1 :=
   (A.exists_arcEnd sf HE j e).choose_spec.2
 
-theorem AdaptedEdgeRimDataV2.arcEnd_bijective (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.arcEnd_bijective (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Bijective fun p : Fin (Fintype.card (A.ArcIdx sf)) × Bool =>
       A.arcEnd sf HE p.1 p.2 := by
@@ -273,7 +273,7 @@ theorem AdaptedEdgeRimDataV2.arcEnd_bijective (A : AdaptedEdgeRimDataV2 Pr safe)
         rw [hj]
         exact hbd
       obtain ⟨e, rfl⟩ : ∃ e, t = iccEnd e := by
-        rcases (A.traceBd_gArc_iff_GARC sf j).1 hbd' with h0 | h1
+        rcases (A.traceBd_gArc_iff sf j).1 hbd' with h0 | h1
         · exact ⟨false, h0⟩
         · exact ⟨true, h1⟩
       refine ⟨(j, e), ?_⟩
@@ -288,36 +288,36 @@ theorem AdaptedEdgeRimDataV2.arcEnd_bijective (A : AdaptedEdgeRimDataV2 Pr safe)
       rw [hj]
       exact hbd
 
-def AdaptedEdgeRimDataV2.arcEndEquiv (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.arcEndEquiv (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Fin (Fintype.card (A.ArcIdx sf)) × Bool ≃ Fin A.edges.handleCount × Bool :=
   Equiv.ofBijective _ (A.arcEnd_bijective sf HE)
 
-def AdaptedEdgeRimDataV2.handleArc (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.handleArc (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) : Fin (Fintype.card (A.ArcIdx sf)) :=
   ((A.arcEndEquiv sf HE).symm (h, b)).1
 
-theorem AdaptedEdgeRimDataV2.arcEnd_handleArc (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.arcEnd_handleArc (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.arcEnd sf HE (A.handleArc sf HE h b)
       ((A.arcEndEquiv sf HE).symm (h, b)).2 = (h, b) :=
   (A.arcEndEquiv sf HE).apply_symm_apply (h, b)
 
-theorem AdaptedEdgeRimDataV2.cornerPt_eq_gArc (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.cornerPt_eq_gArc (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (h : Fin A.edges.handleCount) (b : Bool) :
     A.cornerPt h b = A.gArc sf (A.handleArc sf HE h b)
       (iccEnd ((A.arcEndEquiv sf HE).symm (h, b)).2) := by
   rw [A.gArc_end, A.arcEnd_handleArc]
 
-def AdaptedEdgeRimDataV2.gArcFace (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gArcFace (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     Set W.Carrier :=
   Subtype.val '' (A.circ.proj ⁻¹' range (A.gArc sf j))
 
-def AdaptedEdgeRimDataV2.gLoopFace (A : AdaptedEdgeRimDataV2 Pr safe)
+def AdaptedEdgeRimWithLocalCorners.gLoopFace (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     Set W.Carrier :=
   Subtype.val '' (A.circ.proj ⁻¹' range (A.gLoop sf j))
@@ -338,19 +338,19 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
     (hK : K ⊆ R.cornerBase) : Subtype.val '' (R.proj ⁻¹' K) ⊆ R.region :=
   image_mono (preimage_mono hK)
 
-theorem AdaptedEdgeRimDataV2.gArcFace_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gArcFace_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.ArcIdx sf))) :
     A.gArcFace sf j ⊆ F.face (A.gArcOwner sf j).1 ∩ A.circ.region := by
   rw [A.face_inter_region sf]
   exact image_mono (preimage_mono (A.range_gArc_subset sf j))
 
-theorem AdaptedEdgeRimDataV2.gLoopFace_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.gLoopFace_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (j : Fin (Fintype.card (A.LoopIdx sf))) :
     A.gLoopFace sf j ⊆ F.face (A.gLoopOwner sf j).1 ∩ A.circ.region := by
   rw [A.face_inter_region sf]
   exact image_mono (preimage_mono (A.range_gLoop_subset sf j))
 
-theorem AdaptedEdgeRimDataV2.face_inter_region_subset (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.face_inter_region_subset (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (f : PFace F) :
     F.face f.1 ∩ A.circ.region ⊆
       (⋃ (j : Fin (Fintype.card (A.ArcIdx sf))) (_ : (A.gArcOwner sf j).1 = f.1),
@@ -363,7 +363,7 @@ theorem AdaptedEdgeRimDataV2.face_inter_region_subset (A : AdaptedEdgeRimDataV2 
   · exact Or.inl (mem_iUnion.2 ⟨j, mem_iUnion.2 ⟨congrArg Subtype.val hj, y, hjy, rfl⟩⟩)
   · exact Or.inr (mem_iUnion.2 ⟨j, mem_iUnion.2 ⟨congrArg Subtype.val hj, y, hjy, rfl⟩⟩)
 
-theorem AdaptedEdgeRimDataV2.endDisk_inter_gArcFace (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.endDisk_inter_gArcFace (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (h : Fin A.edges.handleCount) (b : Bool)
     (j : Fin (Fintype.card (A.ArcIdx sf))) :
     (A.edges.handle h).endDisk b ∩ A.gArcFace sf j ⊆
@@ -372,7 +372,7 @@ theorem AdaptedEdgeRimDataV2.endDisk_inter_gArcFace (A : AdaptedEdgeRimDataV2 Pr
   rw [← A.endDisk_inter_region]
   exact ⟨hxd, (A.gArcFace_subset sf j hxa).2⟩
 
-theorem AdaptedEdgeRimDataV2.endDisk_inter_gLoopFace (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.endDisk_inter_gLoopFace (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (h : Fin A.edges.handleCount) (b : Bool)
     (j : Fin (Fintype.card (A.LoopIdx sf))) :
     (A.edges.handle h).endDisk b ∩ A.gLoopFace sf j ⊆
@@ -391,7 +391,7 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
   rw [← show R.proj y' = c from hy]
   exact hy'
 
-theorem AdaptedEdgeRimDataV2.endDisk_arcEnd_inter (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem AdaptedEdgeRimWithLocalCorners.endDisk_arcEnd_inter (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F)
     (j : Fin (Fintype.card (A.ArcIdx sf))) (e : Bool) :
     (A.edges.handle (A.arcEnd sf HE j e).1).endDisk (A.arcEnd sf HE j e).2 ∩
@@ -405,7 +405,7 @@ theorem AdaptedEdgeRimDataV2.endDisk_arcEnd_inter (A : AdaptedEdgeRimDataV2 Pr s
     exact ⟨hx'.1, A.circ.fibre_subset_tube (K := range (A.gArc sf j)) ⟨_, rfl⟩ hx⟩
 
 theorem exists_arcLayer (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)
     (sf : SeamFacesLink Pr.rows V vlink O S F safe.shared)
@@ -558,7 +558,7 @@ theorem exists_arcLayer (Pr : PreparedGraphManifoldRows W E)
       change A.circ.proj ⟨ann j q, hq⟩ = A.gArc sf j (iccEnd e)
       rw [hpq, show q.2 = iccEnd e from hq2]
 
-theorem arcFaceCount_eq_handleCount (A : AdaptedEdgeRimDataV2 Pr safe)
+theorem arcFaceCount_eq_handleCount (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (sf : SeamFacesLink Pr.rows V vlink O S F N) (HE : HandleEndLayer W V A.edges F) :
     Fintype.card (A.ArcIdx sf) = A.edges.handleCount := by
   have h := Fintype.card_congr (A.arcEndEquiv sf HE)

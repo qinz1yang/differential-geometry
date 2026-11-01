@@ -142,9 +142,9 @@ end Cutoff
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
 def coreCorrection (u : W.Carrier → ℝ) : W.Carrier → ℝ :=
   (P.collarBand b).indicator
@@ -645,6 +645,6 @@ theorem frontier_cuspCore (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.
     change P.coreLevel b (u b) y ≤ 40 at hy
     linarith
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

@@ -265,7 +265,7 @@ theorem Gaf02Chain.stage_step {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   rw [PiLp.add_apply, PiLp.smul_apply, PiLp.sub_apply, gafStageQ_starProjection_zeroTag P st i,
     gafStageQ_starProjection_zeroTag P st i, ha, hw, sub_zero, smul_zero, add_zero]
 
-theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02Chain.zeroBlock_eq_zero {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -293,7 +293,7 @@ theorem Gaf02Chain.zsp01_ZI_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   have hT0 : 0 < T := by linarith only [hT, hΔ]
   have h0 : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
       P.toLocalChartFamily P.zero) = 0 :=
-    zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith only [he])
+    original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith only [he])
       (by linarith only [hεr.1]) i hp
   have tube := C.stage_input_mem_tube p
   have h1 : C.g₁ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
@@ -353,7 +353,7 @@ private theorem zsp01_segment_estimate_GAF8z
   have hb1 : b ≤ 1 := by linarith only [ha, hab]
   exact (mul_le_of_le_one_left (norm_nonneg _) hb1).trans_lt hv
 
-theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02Chain.zeroBlock_error_lt {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -423,7 +423,7 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     by_cases hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p
     · have h0 : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
         P.toLocalChartFamily P.zero) = 0 :=
-        zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith only [he])
+        original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith only [he])
           (by linarith only [hεr.1]) i hp
       rw [hZI hp, h0, sub_zero, norm_zero]
       exact hδ
@@ -444,7 +444,7 @@ theorem Gaf02Chain.zsp01_ZE_GAF8 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       have h4 : c 2 * (200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T) =
           200 * c 2 / T * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius := by ring
       exact (h1.trans_lt h2).trans_le (h3.trans_eq h4)
-  have hZI := fun hp => C.zsp01_ZI_GAF8 i hZB (p := p) hp
+  have hZI := fun hp => C.zeroBlock_eq_zero i hZB (p := p) hp
   have hE := hbound C.E (c 2) le_rfl k6 fun hp => (hZI hp).2.2
   refine ⟨hbound C.g₁ (c 0) (by linarith only [hc1, hc2]) k4 fun hp => (hZI hp).1,
     hbound C.g₂ (c 1) hc2.le k5 fun hp => (hZI hp).2.1, hE, fun z hz => ?_⟩

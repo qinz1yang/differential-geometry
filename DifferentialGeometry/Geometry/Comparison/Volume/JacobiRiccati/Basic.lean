@@ -26,7 +26,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem clm_sum_apply
+theorem map_sum_apply
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {κ : Type*} [Fintype κ]
   (B : F →L[ℝ] F →L[ℝ] ℝ) (v : κ → F) (w : F) :
@@ -47,7 +47,7 @@ private theorem linIndep_of_ortho
   intro c hc j
   have hpair := congrArg (fun z : TangentSpace I x => g.inner x z (e j)) hc
   change g.inner x (∑ i, c i • e i) (e j) = g.inner x 0 (e j) at hpair
-  rw [clm_sum_apply, map_zero, _root_.zero_apply] at hpair
+  rw [map_sum_apply, map_zero, _root_.zero_apply] at hpair
   rw [Finset.sum_eq_single j] at hpair
   · calc
       c j = c j * 1 := by rw [mul_one]
@@ -183,7 +183,7 @@ theorem curvTrace_eq_ricci
   have hC : curveCurvGram (I := I) g γ V t = a * G := by
     ext i j
     simp only [curveCurvGram, G, curveGram, Matrix.of_apply, Matrix.mul_apply]
-    rw [huvel, hTexp i, clm_sum_apply]
+    rw [huvel, hTexp i, map_sum_apply]
     refine Finset.sum_congr rfl fun k _ => ?_
     rw [VolumeComparison.bilin_smul_left]
   have hdet : IsUnit G.det :=
@@ -223,7 +223,7 @@ theorem curvTrace_eq_ricci
     change g.inner (γ t)
         (∑ j, bE.repr z j • (bE j : TangentSpace I (γ t))) (e i) =
       g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-    rw [clm_sum_apply] at hpair
+    rw [map_sum_apply] at hpair
     rw [Finset.sum_eq_single i] at hpair
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =
@@ -429,7 +429,7 @@ private theorem shape_trace_model
     change g.inner (γ t)
         (∑ j, bE.repr z j • (bE j : TangentSpace I (γ t))) (e i) =
       g.inner (γ t) (z : TangentSpace I (γ t)) (e i) at hpair
-    rw [clm_sum_apply] at hpair
+    rw [map_sum_apply] at hpair
     rw [Finset.sum_eq_single i] at hpair
     · rw [hbE i] at hpair
       change g.inner (γ t) (bE.repr z i • e i) (e i) =

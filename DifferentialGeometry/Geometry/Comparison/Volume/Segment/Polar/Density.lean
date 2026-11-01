@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Density
 import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.Gram
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 open DifferentialGeometry.Geometry.Curvature
 

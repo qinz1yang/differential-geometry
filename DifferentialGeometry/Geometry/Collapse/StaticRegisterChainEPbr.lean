@@ -18,14 +18,14 @@ universe u
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem pbr02_staticE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_static_register_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
@@ -34,13 +34,13 @@ theorem pbr02_staticE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           ∀ x₀ : M.X, ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ :=
     exists_closedChainERowsSource K hK A hA Wseq gseq hf hg
-  refine ⟨T, hTU, hv, hNb, hcw, exists_closedRegisterV4 _ T, fun R => ?_⟩
+  refine ⟨T, hTU, hv, hNb, hcw, exists_closedStaticRegister _ T, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
   refine ⟨εr, δ, Λz, fun m hm => ?_⟩
   obtain ⟨M, hne, hS⟩ := ht m hm
   exact ⟨M, M.metric_eq, hne, hS⟩
 
-theorem pbr03_reductionE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
+theorem uniform_volume_threshold_or_counterexample (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
     (Good : CompactCarrier.{u} → Prop) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -52,8 +52,8 @@ theorem pbr03_reductionE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : �
         closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)) ∧
         ¬ Good (Wseq m)) ∧
       ∃ T : ClosedStaticThresholds (earlyDataShared K),
-        ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-        PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+        ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+        PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
         Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
@@ -67,7 +67,7 @@ theorem pbr03_reductionE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : �
   obtain ⟨W, hW, g, hseq⟩ := exists_closed_standing_sequence_of_no_threshold K A Good h
   have hf : ∀ m, ClosedMemberFacts (W m) := fun m => ⟨(hseq m).2.1.1, hW m⟩
   obtain ⟨T, hTU, hv, -, -, hreg, hR⟩ :=
-    pbr02_staticE_RGC K hK A hA W g hf (fun m => (hseq m).2.1)
+    exists_static_register_and_rows_source K hK A hA W g hf (fun m => (hseq m).2.1)
   refine ⟨W, g, fun m => ⟨hf m, (hseq m).1, (hseq m).2.1, (hseq m).2.2.1⟩, T, hTU, hv, hreg,
     fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
@@ -75,14 +75,14 @@ theorem pbr03_reductionE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : �
   obtain ⟨M, -, hne, hS⟩ := ht m hm
   exact ⟨M, hne, hS⟩
 
-theorem fc44_closed_bindingE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_register_with_bounds_and_rows_source (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         (∀ j, R.stage.Sig j < (earlyDataShared K).Ξ j (R.stage.Γ j) / 10000 ∧
@@ -91,16 +91,16 @@ theorem fc44_closed_bindingE_RGC (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         (1 + 2 * cgpProfileBound) * (5 / 4 * R.stage.c 2) < 1 / 1000 ∧
         100 * (gafDerivativeBound + 1) *
             (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage ∧
         (∀ j, 2 * stageCwAt R.stage j / R.stage.Sig j ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage / 100) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage / 100) ∧
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         R.later.err.co.ε < 1 ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
             ∀ x₀ : M.X, ∃ S : ClosedChainERowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
-  obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := pbr02_staticE_RGC K hK A hA Wseq gseq hf hg
+  obtain ⟨T, hTU, hv, hNb, hcw, hreg, hR⟩ := exists_static_register_and_rows_source K hK A hA Wseq gseq hf hg
   have hb := hTU.below
   refine ⟨T, hTU, hv, hreg, fun R => ?_⟩
   obtain ⟨-, -, -, hsig, hcwn⟩ := R.stage.choice

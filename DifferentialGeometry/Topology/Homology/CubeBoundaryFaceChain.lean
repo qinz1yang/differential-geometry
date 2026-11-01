@@ -124,10 +124,10 @@ theorem cubeChain_boundary :
     cubeChain ≫ (IntegralChains cube3).d 3 2 =
       ∑ i : Fin 3, (cubeTopFaceChain i - cubeBottomFaceChain i) := by
   classical
-  have h₁ := signed_swap_pairing (fun e : Equiv.Perm (Fin 3) =>
+  have h₁ := sum_sign_smul_eq_zero_of_invariant_under_swap (fun e : Equiv.Perm (Fin 3) =>
     singularSimplexChain ((staircaseSimplex e).comp (cubeFace 1))) 0 1 (by decide)
     (fun e => by rw [← staircase_face_one_swap e])
-  have h₂ := signed_swap_pairing (fun e : Equiv.Perm (Fin 3) =>
+  have h₂ := sum_sign_smul_eq_zero_of_invariant_under_swap (fun e : Equiv.Perm (Fin 3) =>
     singularSimplexChain ((staircaseSimplex e).comp (cubeFace 2))) 1 2 (by decide)
     (fun e => by rw [← staircase_face_two_swap e])
   have htop : (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •

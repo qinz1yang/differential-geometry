@@ -736,7 +736,7 @@ def kInPerm120 : Equiv.Perm (Fin 3) := kernelInnerSlotCyclePerm
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-theorem slotPermCcFib_contMDiff (_g₀ : SmoothRiemannianMetric I M) {d : ℕ}
+theorem contMDiff_slotPermCLM_section (_g₀ : SmoothRiemannianMetric I M) {d : ℕ}
     (ρ : Equiv.Perm (Fin d)) :
     ContMDiff I (I.prod 𝓘(ℝ, Tensor0SBundle.TensorRSModel d d ℝ E)) ∞
       (fun x : M => TotalSpace.mk' (Tensor0SBundle.TensorRSModel d d ℝ E)
@@ -759,7 +759,7 @@ def slotPermCc (g₀ : SmoothRiemannianMetric I M) {d : ℕ} (ρ : Equiv.Perm (F
   toSection :=
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := slotPermCcFib_contMDiff (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g₀ ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [I.Boundaryless] in
@@ -903,7 +903,7 @@ private theorem termOuter_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ σ)
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
       (iteratedCovGrad (I := I) g₀ 3 4 q
@@ -928,7 +928,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
           (ccOperatorFieldComp (I := I) (M := M) g₀ 3 4 4 (slotPermCc (I := I) (M := M) g₀ σ)
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs (I := I) (M := M) g₀ 3 (4 + q)
       (iteratedCovGrad (I := I) g₀ 3 4 q
@@ -948,7 +948,7 @@ private theorem term_norm_eq (g₀ g₁ : SmoothRiemannianMetric I M)
     funext fun x => term_riemannianFiberNormSq_eq (I := I) (M := M) g₀ g₁ σ ρ q x
   rw [hpt]
 
-lemma c3_norm_five_le {V : Type*} [SeminormedAddCommGroup V] {a b c d e : V} {n : ℝ}
+lemma norm_add_five_le_of_norm_eq {V : Type*} [SeminormedAddCommGroup V] {a b c d e : V} {n : ℝ}
     (ha : ‖a‖ = n) (hb : ‖b‖ = n) (hc : ‖c‖ = n) (hd : ‖d‖ = n) (he : ‖e‖ = n) :
     ‖a + b + c + d + e‖ ≤ 5 * n := by
   have t1 := norm_add_le (a + b + c + d) e
@@ -1434,7 +1434,7 @@ theorem linearizedRicciConnectionDifferenceOrder1KernelField_order0sup_perOrder_
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
       rw [hcomb, iteratedCovGrad_neg, norm_neg, iteratedCovGrad_add, iteratedCovGrad_add,
         iteratedCovGrad_add, iteratedCovGrad_add]
-      exact c3_norm_five_le
+      exact norm_add_five_le_of_norm_eq
         (term_norm_eq (I := I) (M := M) g₀ g₁ kOutPerm0312 kernelInnerSlotSwap01Perm l)
         (term_norm_eq (I := I) (M := M) g₀ g₁ kOutPerm0213 kernelInnerSlotCyclePerm l)
         (termOuter_norm_eq (I := I) (M := M) g₀ g₁ kOutPerm2301 l)

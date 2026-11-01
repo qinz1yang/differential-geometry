@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Curvature.EmbeddingIsometry
 import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck

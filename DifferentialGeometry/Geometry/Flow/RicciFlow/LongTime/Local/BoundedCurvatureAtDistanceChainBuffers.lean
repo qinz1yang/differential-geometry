@@ -41,7 +41,7 @@ theorem OrientedThreeStage.ClosedSlab.scalar_le_six_mul_on_ball_of_gradient_boun
   have hL (w : (A.restrictIncoming le_rfl A.lt le_rfl).terminalRegularOpen) :
       metricScalarAt (A.endpointTerminalLimitMetric P).metric w = A.flow.scalar T w.val :=
     metricScalarAt_restrictOpen _ _ _
-  have h := (A.endpointTerminalLimitMetric P).scalar_le_on_small_ball_of_gradient_bound_P6L C hMb
+  have h := (A.endpointTerminalLimitMetric P).scalar_le_on_small_ball_of_gradient_bound_local C hMb
     hqMb U hgradient ⟨p, hU p⟩ hUt (by rw [hL]; exact hp) ⟨z, hU z⟩ (by
       change riemannianEDistOf _ _ _ ≤ _
       rw [A.riemannianEDistOf_endpointTerminalLimitMetric]

@@ -31,7 +31,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g
     δn n B oM}
 
-theorem BoundaryDecomposition.bcf01_interface_BCF {Φ : BoundaryInteriorSlots S}
+theorem BoundaryDecomposition.stageMap_continuousOn_and_frontier_relations {Φ : BoundaryInteriorSlots S}
     {D : BoundaryAugmentedData S Φ} {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} (dec : BoundaryDecomposition C) :
     ContinuousOn (C.stageMap 2) (dec.bases.source 2) ∧ IsCompact dec.slim.piece ∧
@@ -56,15 +56,15 @@ variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : 
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-theorem emptyDecomposition_bcf01_BCF01 :
-    (C.emptySlimChoice_BIF hc hF hz0).piece ⊆ (C.emptyInitialCores hz0).M₁ ∧
-      (C.emptySlimChoice_BIF hc hF hz0).piece ∩ (C.emptySlimChoice_BIF hc hF hz0).M₂ =
-        frontier (C.emptySlimChoice_BIF hc hF hz0).piece \
+theorem emptyDecomposition_piece_subset_and_inter_eq_frontier :
+    (C.emptyBoundarySlimChoice hc hF hz0).piece ⊆ (C.emptyInitialCores hz0).M₁ ∧
+      (C.emptyBoundarySlimChoice hc hF hz0).piece ∩ (C.emptyBoundarySlimChoice hc hF hz0).M₂ =
+        frontier (C.emptyBoundarySlimChoice hc hF hz0).piece \
           frontier (C.emptyInitialCores hz0).M₁ :=
   ⟨BoundaryCompactSlimChoice.piece_subset_M₁ (Z := C.emptyInitialCoresSat hc hF hz0)
-      (C.emptySlimChoice_BIF hc hF hz0),
+      (C.emptyBoundarySlimChoice hc hF hz0),
     BoundaryCompactSlimChoice.piece_inter_M₂_eq (Z := C.emptyInitialCoresSat hc hF hz0)
-      (C.emptySlimChoice_BIF hc hF hz0)⟩
+      (C.emptyBoundarySlimChoice hc hF hz0)⟩
 
 end BoundaryGaf02Chain
 

@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssembly_S113
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

@@ -107,9 +107,9 @@ theorem goodCut_facts (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : Closed
 theorem goodCut_bases (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hεr : εr < 1 / 2) :
-    (S.goodCut B hT hεr).edgeBaseOpen ⊆ S.chain.toGaf02ChainE.edgeBase_EDP23 ∧
+    (S.goodCut B hT hεr).edgeBaseOpen ⊆ S.chain.toGaf02ChainE.edgeMarkedBase ∧
       ((S.goodCut B hT hεr).C₂ ≠ ∅ →
-        (S.goodCut B hT hεr).edgeBaseOpen = S.chain.toGaf02ChainE.edgeBase_EDP23) ∧
+        (S.goodCut B hT hεr).edgeBaseOpen = S.chain.toGaf02ChainE.edgeMarkedBase) ∧
       (S.goodCut B hT hεr).circleBaseOpen =
         gaf07CircleRatio S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets ∩
           S.chain.toChain.finalBase 0 :=
@@ -141,7 +141,7 @@ theorem goodCut_edge_disk (S : ClosedChainEZRowsSource K R M δ εr Λz)
   have hE := R.edpE_numerics hT hNb hcw
   have hw' : w ∈ (S.chain.goodCutOn hεr hn.1 hn.2.1 hn.2.2).edgeBaseOpen := hw
   have hk := S.chain.goodCutOn_edge_disk hεr hn.1 hn.2.1 hn.2.2 R.two_le_Δ hE.2.2.1
-    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 hw'
   obtain ⟨φ, hφ, h1, h2⟩ := hk

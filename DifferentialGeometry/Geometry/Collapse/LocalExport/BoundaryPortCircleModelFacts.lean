@@ -48,14 +48,14 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
     blockMarkerCLM (.inl j : BlockTag L Z)
       (fderiv ℝ (tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ) u h) = 0 := by
   let F : ℝ² → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-    tcpModelGraph_BAUGP L Z i (listedBlockTags L Z i)
+    blockModelGraph L Z i (listedBlockTags L Z i)
       (listedEdgeTags L i) Ac cc A1 c1 Bτ cτ
   let Kp : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ]
       BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
     blockRestrict (V := fun _ : BlockTag L Z => ℝ²)
-      (firstKeepTags_GAF5_BAUGP L Z (ρ i))
+      (firstStageKeepTags L Z (ρ i))
   have hdiff : DifferentiableAt ℝ F u :=
-    (contDiff_tcpModelGraph_BAUGP L Z i (listedBlockTags L Z i)
+    (contDiff_blockModelGraph L Z i (listedBlockTags L Z i)
       (listedEdgeTags L i) Ac cc A1 c1 Bτ cτ).differentiable (by simp) u
   have hderiv : fderiv ℝ (tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ) u =
       Kp.comp (fderiv ℝ F u) :=
@@ -67,7 +67,7 @@ theorem tcpPrunedModel_marker_fderiv (j : L.circle.finite_centres.toFinset)
   swap
   · rfl
   rw [← blockMarkerCLM_apply]
-  refine tcpModelGraph_marker_fderiv_GAFS_BAUGP L Z i _ _ Ac cc A1 c1 Bτ cτ j u
+  refine tcpModelGraph_fderiv_marker_block L Z i _ _ Ac cc A1 c1 Bτ cτ j u
     (fun hlist hji => ?_) h
   have hmt : tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u (.inl j) =
       scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
@@ -135,9 +135,9 @@ theorem zero_not_listed
     (.inr (.inr (.inr (.inl k))) : BlockTag P.toLocalPacketsOnB P.zero) ∉
       listedBlockTags P.toLocalPacketsOnB P.zero i := by
   intro h
-  obtain ⟨z, hz, hza⟩ := (mem_tcpListedTags_KA7_BAUGP (i := i)).mp h
+  obtain ⟨z, hz, hza⟩ := (mem_listedBlockTags (i := i)).mp h
   have hk := (Set.Finite.mem_toFinset _).mp k.2
-  have h1 := zero_cutoff_ratio_BPS P hT he hk hz
+  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport P hT he hk hz
   have h2 := (scale_mem_of_dist_lt P.lipschitz_scale hΛ (hρ i) (mem_ball.mp hza) hΛ10).1
   have h3 : 20 * (P.zero.zero k.1 hk).radius / T = 20 * ((P.zero.zero k.1 hk).radius / T) := by
     ring

@@ -40,7 +40,7 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem mem_M₂_iff_of_mem_interior {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj}
     {Bs : Bases C.toChain} {Kc : CompactSlimChoice Bs} {p : W.Carrier}
-    (hp : p ∈ interior C.toChain.M₁_BIFc) : p ∈ Kc.M₂ ↔ p ∉ interior Kc.piece := by
+    (hp : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement) : p ∈ Kc.M₂ ↔ p ∉ interior Kc.piece := by
   constructor
   · rintro ⟨-, hrel⟩ hpi
     exact hrel (mem_relInterior_iff.mpr ⟨interior_subset hp, interior Kc.piece,
@@ -92,7 +92,7 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hFX : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.source 2 := fun q hq => (hje hq).1
   have hFa : ∀ q ∈ Bs.fibre 0 y, C.toChain.stageMap 2 q = a := fun q hq => (hje hq).2
-  have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior C.toChain.M₁_BIFc := by
+  have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
     intro q hq
     rw [← self_sdiff_frontier]
     refine ⟨(hfibM hq).1, fun hqf => ?_⟩
@@ -114,7 +114,7 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
   have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
     Bs.image_eq 2 ▸ mem_image_of_mem _ hq
-  set U : Set W.Carrier := interior C.toChain.M₁_BIFc ∩ Bs.source 2 ∩
+  set U : Set W.Carrier := interior C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∩
     C.toChain.stageMap 2 ⁻¹' N ∩ Kc.edgePieceᶜ with hUdef
   have hUo : IsOpen U := ((isOpen_interior.inter (Bs.isOpen_source 2 (by decide))).inter
     (hN.preimage hf₃)).inter hPe.isOpen_compl
@@ -151,7 +151,7 @@ theorem slimOnly_localData {Bs : Bases C.toChain}
       exact le_of_not_gt fun hpos => (hM.mp hqR.1) ((hintS q hqU).mpr hpos)
     · intro hle
       refine ⟨hM.mpr fun hqi => absurd ((hintS q hqU).mp hqi) (not_lt.mpr hle), fun hrel => ?_⟩
-      exact hqU.2 (relInterior_subset_BIF _ _ hrel)
+      exact hqU.2 (relInterior_subset_right _ _ hrel)
   have hcomp : ∀ z, χ ((actualSlots S).stageProj 2 (C.toChain.stageMap 0 z)) =
       χ (C.toChain.stageMap 2 z) := fun z => by
     rw [C.toChain.stageMap_zero_eq_E]

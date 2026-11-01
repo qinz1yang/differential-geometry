@@ -83,7 +83,7 @@ private abbrev cylinderJet (δ : ℝ) (q : ℕ) (v : ℝ) :
     Tensor0SField (I := NeckCylinderModel) (M := neckBuffer δ) ∞ 2 :=
   shrinkingCylinderTimeJet δ q v
 
-theorem background_eq_surgery_metric (δ v : ℝ) :
+theorem strongNeckBackgroundMetric_eq_shrinkingCylinderMetric (δ v : ℝ) :
     strongNeckBackgroundMetric δ v =
       (shrinkingCylinderMetric ⟨min v 0, (min_le_right v 0).trans_lt zero_lt_one⟩).restrictOpen
         (neckBuffer δ) := by
@@ -179,7 +179,7 @@ theorem TerminalLimitMetric.neckMetric_timeJets
         cylinderJet δ 0 u z w
     rw [pow_zero, mul_one, hzero, N.tensorPullback_apply, metricTensorField_apply]
     have hbg := congrArg (fun g : SmoothRiemannianMetric NeckCylinderModel (neckBuffer δ) =>
-      g.inner z (w 0) (w 1)) (background_eq_surgery_metric δ u).symm
+      g.inner z (w 0) (w 1)) (strongNeckBackgroundMetric_eq_shrinkingCylinderMetric δ u).symm
     exact congrArg (fun b : ℝ => _ - b) hbg
   exact (DifferentialGeometry.Analysis.iteratedDerivWithin_eq_of_hasDerivWithinAt
     (uniqueDiffOn_Icc (by norm_num : (-1 : ℝ) < 0)) _ E hE hstart q v.2).symm

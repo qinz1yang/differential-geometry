@@ -29,7 +29,7 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem member_separated_to_labelled_certificate_OBDg {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem exists_boundaryTori_rimProduct_decompositionCertificate {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A

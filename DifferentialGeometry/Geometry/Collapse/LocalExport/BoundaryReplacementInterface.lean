@@ -44,16 +44,16 @@ theorem M₂_subset (Kc : BoundaryCompactSlimChoice Bs ZC) :
   by_contra h35
   have hlt : distanceToBoundary W g x < ENNReal.ofReal 35 := not_le.mp h35
   obtain ⟨q, hq⟩ := iInf_lt_iff.mp hlt
-  have hqb : (q : W.Carrier) ∈ ⋃ i, S.packet.toBoundaryCollarPacket.cusp.component i := by
-    rw [S.packet.toBoundaryCollarPacket.cusp.covers]
+  have hqb : (q : W.Carrier) ∈ ⋃ i, S.packet.toBoundaryCollar.cusp.component i := by
+    rw [S.packet.toBoundaryCollar.cusp.covers]
     exact q.2
   obtain ⟨i, hi⟩ := mem_iUnion.mp hqb
-  set N : Set W.Carrier := S.packet.toBoundaryCollarPacket.cuspNbhd35 i with hN
+  set N : Set W.Carrier := S.packet.toBoundaryCollar.cuspNbhd35 i with hN
   have hNopen : IsOpen N := by
-    have hU : N = ⋃ y ∈ S.packet.toBoundaryCollarPacket.cusp.component i,
+    have hU : N = ⋃ y ∈ S.packet.toBoundaryCollar.cusp.component i,
         {z | riemannianEDistOf g y z < ENNReal.ofReal 35} := by
       ext z
-      simp only [hN, BoundaryCollarPacket.cuspNbhd35, mem_ofPred_eq, mem_iUnion,
+      simp only [hN, BoundaryCollar.cuspNbhd35, mem_ofPred_eq, mem_iUnion,
         exists_prop]
     rw [hU]
     exact isOpen_biUnion fun y _ => isOpen_lt (continuous_riemannianEDist g y) continuous_const

@@ -119,7 +119,7 @@ private theorem slit_pasted_halfdisk_identities
     exact hminus w (hball hw) hw.1
 
 omit [FiniteDimensional ℝ E] [T3Space M] in
-theorem slit_fold_conormal_congr
+theorem inwardConormalWithin_congr
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F G : ℂ → M} {H : Set ℂ}
     (heq : EqOn F G H) {z : ℂ} (hz : z ∈ H) :
     (inwardConormalWithin g F H z : E) = (inwardConormalWithin g G H z : E) := by
@@ -159,7 +159,7 @@ private theorem slit_fold_sheet_regular
   have hdU := (hU.contMDiffAt
     (Metric.isOpen_ball.mem_nhds (htarget (ψ.map_source' (hsource hz))))).mdifferentiableAt
       (by simp)
-  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz) (hdU.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz) (hdU.comp z hdψ),
     mfderiv_comp z hdU hdψ]
   exact (hiU (ψ z) (ψ.map_source' (hsource hz))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
@@ -324,8 +324,8 @@ private theorem slit_fold_contradiction
     intro hzeroFold
     apply hnonzero
     exact (congrArg₂ (fun x y : E => x + y)
-      (slit_fold_conormal_congr g hF₁ hzero)
-      (slit_fold_conormal_congr g hF₂ hzero)).symm.trans hzeroFold
+      (inwardConormalWithin_congr g hF₁ hzero)
+      (inwardConormalWithin_congr g hF₂ hzero)).symm.trans hzeroFold
   have hdcenter : diskExtension d 0 ∈ interior (Set.univ : Set M) := by
     simp only [interior_univ, mem_univ]
   have hopenClosed : (openHalfDisk 0 (1 / 4) : Set ℂ) ⊆ closedHalfDisk 0 (1 / 4) :=

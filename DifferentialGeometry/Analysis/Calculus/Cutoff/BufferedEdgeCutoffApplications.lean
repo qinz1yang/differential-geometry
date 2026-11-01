@@ -10,7 +10,7 @@ open scoped ContDiff BigOperators
 
 namespace DifferentialGeometry.MetricGeometry
 
-theorem smoothTransition_cfs23_profile :
+theorem smoothTransition_contDiff_zero_one_monotone :
     ContDiff ℝ ∞ Real.smoothTransition ∧ (∀ t ≤ 0, Real.smoothTransition t = 0) ∧
       (∀ t, 1 ≤ t → Real.smoothTransition t = 1) ∧
       (∀ t, Real.smoothTransition t ∈ Icc (0 : ℝ) 1) ∧ Monotone Real.smoothTransition :=
@@ -93,7 +93,7 @@ theorem relative_support {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ) (hχ0 : 
     notMem_tsupport_iff_eventuallyEq.mpr (hloc hnot)
   exact hns (closure_mono inter_subset_left hcl)
 
-theorem cfs23_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
+theorem norm_fderiv_bufferedEdgeCutoff_le {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hχ0 : ∀ t ≤ 0, χ t = 0) (hχ1 : ∀ t, 1 ≤ t → χ t = 1) (hχI : ∀ t, χ t ∈ Icc (0 : ℝ) 1)
     {P : ℝ} (hP1 : 1 ≤ P) (hP : ∀ t, |deriv χ t| ≤ P) (N : ℕ) (u : ∀ i, H →L[ℝ] E i)
     (v : I → H →L[ℝ] ℝ) (xρ : H →L[ℝ] ℝ) (x1 : H →L[ℝ] E') (x2 : H →L[ℝ] ℝ)
@@ -108,7 +108,7 @@ theorem cfs23_endpoint_derivative {χ : ℝ → ℝ} (hχ : ContDiff ℝ ∞ χ)
     (hx2F : ∀ i p, 0 < ζ i p → |x2 (F p)| ≤ ρ p) (p : X) :
     0 < xρ (f p) ∧ ‖fderiv ℝ (cfsBufferedEdgeCutoff χ Δ R u v xρ x1 x2) (f p)‖ ≤
       10 ^ 4 * ((N : ℝ) + 1) ^ 2 * P ^ 4 / ρ p := by
-  have h := cfs23_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ
+  have h := bufferedEdgeCutoff_fderiv_le_on_segment R u v xρ x1 x2 hχ hχ0 hχ1 hχI hP1 hP N hu hv hxρ hx1 hx2 hΔ hR ρ hρ ζ
     hζI F f hvblock hcount hscale hpert hZM hxρF hx2F p (s := 1) ⟨zero_le_one, le_rfl⟩
   simpa using h
 

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthDriver
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DriverReindexDrvW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbcadCFinalBodyTruncKFPHFT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableReindex
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedBodyTerminalSlabTimeControl
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

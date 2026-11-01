@@ -1321,7 +1321,7 @@ private lemma chartLimitSection_tensorL2ChartComponent_eq_transport_sum
   rw [Finset.mul_sum]
 
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
-lemma transportSum_u_ae_zero_of_notMem
+lemma transportSum_eq_zero_ae_of_notMem_transportChartCenters
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (u : TensorL2 r s g)
     (α β : M) (P₀ : TensorCompIdx (E := E) r s)
     (hα : α ∉ transportChartCenters (I := I) (M := M) β) :
@@ -1588,7 +1588,7 @@ theorem globalLimitSection_toL2_eq
       intro α hα
       have hα_notin : α ∉ transportChartCenters (I := I) (M := M) β :=
         (Finset.mem_sdiff.mp hα).2
-      have h_zero := transportSum_u_ae_zero_of_notMem
+      have h_zero := transportSum_eq_zero_ae_of_notMem_transportChartCenters
         (I := I) (M := M) g r s u α β P₀ hα_notin
       filter_upwards [h_zero] with y hy
       rw [hG_def]

@@ -23,18 +23,18 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem cuspCore_disjoint_of_subset_zeroBall {P : BoundaryCollarPacket W g K A w₀ ε}
+theorem cuspCore_disjoint_of_subset_zeroBall {P : BoundaryCollar W g K A w₀ ε}
     {u v : Fin P.cusp.count → W.Carrier → ℝ} {ζ : Type*} {Zb : ζ → Set W.Carrier}
     (h : P.BoundaryCuspCoreSpec u v Zb) {Z : Set W.Carrier} {j : ζ} (hZ : Z ⊆ Zb j)
     (b : Fin P.cusp.count) : Disjoint (P.cuspCore b u v) Z :=
   (h.disjoint_original_zero_balls b j).mono_right hZ
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
@@ -88,15 +88,15 @@ theorem boundaryGeometricOutput_supply
       S.packet.height i x ≤ 42 →
       ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.packet.height i z) x y| ≤
         c₃ * Real.sqrt (g.inner x y y)) :
-    BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket u v
+    BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar u v
       S.zeroBall :=
-  S.packet.toBoundaryCollarPacket.boundaryGeometricOutput
+  S.packet.toBoundaryCollar.boundaryGeometricOutput
     (cuspTolerance_le_thousandth _ _ _) hu
     hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall S.geometric_alternative
 
 theorem cuspCore_disjoint_of_subset_supplyZeroBall
     {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
-    (h : S.packet.toBoundaryCollarPacket.BoundaryCuspCoreSpec u v S.zeroBall)
+    (h : S.packet.toBoundaryCollar.BoundaryCuspCoreSpec u v S.zeroBall)
     {κ : Type*} (Z : κ → Set W.Carrier) (c : κ → W.pieceInterior ⊤)
     (hZ : ∀ k,
       letI := inducedMetricSpace S.completion.metric
@@ -109,7 +109,7 @@ theorem cuspCore_disjoint_of_subset_supplyZeroBall
     (i : Fin S.packet.cusp.count) (k : κ) :
     Disjoint (S.packet.cuspCore i u v) (Z k) := by
   obtain ⟨hk, hsub⟩ := hZ k
-  exact BoundaryCollarPacket.cuspCore_disjoint_of_subset_zeroBall h
+  exact BoundaryCollar.cuspCore_disjoint_of_subset_zeroBall h
     (j := (⟨c k, hk⟩ : S.zeroIndex)) hsub i
 
 end BoundarySupplyCore

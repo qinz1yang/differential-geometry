@@ -81,7 +81,7 @@ theorem nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero_of_ballHandleCycl
   have hbad : D.badVertexCount = 0 := by
     unfold sphereMeasure at hμ
     omega
-  exact D.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_L1 hsph hbad hnz hslim
+  exact D.nonempty_rawGraphPresentation_of_badVertexCount_eq_zero_of_ballHandleCycle hsph hbad hnz hslim
     hprodD hL1
 
 end DecompositionCertificate

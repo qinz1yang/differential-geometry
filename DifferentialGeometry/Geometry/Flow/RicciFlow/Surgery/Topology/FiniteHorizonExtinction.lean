@@ -105,7 +105,7 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
         -(3 / (2 * c)) ≤ metricScalarAt ((K.coreEvent i).incoming.flow.base.metric t) x := by
     intro K hK i t ht x
     let A' := A.ofStageZero (prefix_initial_stage (hprefix K hK))
-      (prefix_initial_metric (hprefix K hK))
+      (initialMetric_heq_of_isPrefixOf (hprefix K hK))
     have hstage := DifferentialGeometry.RicciFlow.stageInitial_scalarLowerBound_of_history
       (records K hK) hc (A'.stageZero_scalarLowerBound hscalar0)
     have hinit : ∀ y : (K.stage i.castSucc).Carrier,
@@ -129,11 +129,11 @@ theorem RetainedCoreHistory.exists_poincare_controlled_extinction_of_history_vol
     H.exists_closedSlab_extension_to_horizon_of_volume_debit S hH (by positivity : 0 ≤ 3 / (2 * c)) hv hprefix hhorizon
       hend hscalar hdebit hproduce
   · let A' := A.ofStageZero (prefix_initial_stage (hprefix J hJ))
-      (prefix_initial_metric (hprefix J hJ))
+      (initialMetric_heq_of_isPrefixOf (hprefix J hJ))
     exact J.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (records J hJ) (hbfr J hJ) (hctrl J hJ) hc hscalar0 (hJB ▸ hthr)
   · let K := J.extendHorizon B hB G hG
-    let A' := A.ofStageZero (prefix_initial_stage hp) (prefix_initial_metric hp)
+    let A' := A.ofStageZero (prefix_initial_stage hp) (initialMetric_heq_of_isPrefixOf hp)
     exact K.exists_poincare_controlled_extinction_of_initialScalarBarrier A' (parameters J hJ)
       (fun i => GeometricCutoffRecord.extendHorizon B hB G hG (records J hJ i))
       (hbfr J hJ) (hctrl J hJ) hc hscalar0 hthr

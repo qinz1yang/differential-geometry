@@ -18,7 +18,7 @@ universe u
 
 variable (H : ObservedHistory.{u}) (cut : Icc (0 : ℝ) H.horizon)
 
-theorem traceAtOfRestriction_bounded_iff_CX2
+theorem traceAtOfRestriction_bounded_iff
     {a t : Icc (0 : ℝ) (H.restrict cut).horizon} {hat : a ≤ t}
     {x : ((H.restrict cut).stageAt t).Carrier}
     (A : BackwardPointTrace (H.restrict cut) ((H.restrict cut).activeStage a)
@@ -74,7 +74,7 @@ theorem traceAtToRestriction_bounded
     (hA : A.isRmBoundedBy
       (hat := show restrictTime H cut a ≤ restrictTime H cut t from hat) K) :
     (traceAtToRestriction H cut (hat := hat) A).isRmBoundedBy (hat := hat) K := by
-  apply (traceAtOfRestriction_bounded_iff_CX2 H cut _).mp
+  apply (traceAtOfRestriction_bounded_iff H cut _).mp
   have h : traceAtOfRestriction H cut (hat := hat)
       (traceAtToRestriction H cut (hat := hat) A) = A := Subsingleton.elim _ _
   rw [h]
@@ -104,7 +104,7 @@ theorem ballVolume_heq {P Q : OrientedThreeStage.{u}} {g : P.Metric} {h : Q.Metr
   cases hpq
   rfl
 
-theorem isTracedRegion_restrict_iff_CX2
+theorem isTracedRegion_restrict_iff_of_observedHistory
     (t : Icc (0 : ℝ) (H.restrict cut).horizon) (p : ((H.restrict cut).stageAt t).Carrier)
     (ρ τ K : ℝ) :
     (H.restrict cut).isTracedRegion t p ρ τ K ↔

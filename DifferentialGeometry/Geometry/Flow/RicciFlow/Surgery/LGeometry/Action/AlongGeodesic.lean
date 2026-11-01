@@ -127,7 +127,7 @@ private theorem localGood_of_interior (hv : 0 < v)
       (H.regularizedStageEnd T v j.val) s₀ := by
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s₀ ⟨hpos, hlt⟩
   have hts := H.mem_Icc_of_mem_regularizedStage_Icc le_rfl hv.le hupper hgeo.1 j hs₀
-  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.mem_range_of_mem_Icc W hsW hts
+  have hjW : lo ≤ j.val ∧ j.val ≤ hi := LWindow.mem_range_of_mem_clock_Icc W hsW hts
   set ε := min (s₀ - W.a) (W.b - s₀) / 4 with hεdef
   have hε : 0 < ε := by
     have := lt_min (sub_pos.2 hsW.1) (sub_pos.2 hsW.2)

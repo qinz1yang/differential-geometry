@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NormalizeHICloseP6X2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreOfLateHamiltonIvey
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

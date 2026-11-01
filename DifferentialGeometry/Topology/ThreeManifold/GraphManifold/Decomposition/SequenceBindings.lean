@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholds
+import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 
 set_option autoImplicit false
 

@@ -69,7 +69,7 @@ theorem continuousOn_Δ_g_with_boundary_prod
   · have hxi := extChartAt_mem_interior_target_of_isInteriorPoint (I := I) p.2
       (mem_chart_source H p.2) (hKi hx)
     have h := (scalarOnE_chartVossWeylLaplacian_contDiffOn_prod g f hS hf p.2).continuousOn
-    have hc := h.continuousAt (x := (p.1, extChartAt I p.2 p.2)) ((hS.prod isOpen_interior).mem_nhds ⟨hp.1, hxi⟩)
+    have hc := h.continuousAt (x := (p.1, extChartAt I p.2 p.2)) ((hS.prod _root_.isOpen_interior).mem_nhds ⟨hp.1, hxi⟩)
     have hchart : ContinuousAt (fun r : P × M => (r.1, extChartAt I p.2 r.2)) p :=
       continuousAt_fst.prodMk ((continuousAt_extChartAt (I := I) p.2).comp continuousAt_snd)
     apply (hc.comp (f := fun r : P × M => (r.1, extChartAt I p.2 r.2))

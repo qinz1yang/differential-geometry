@@ -74,8 +74,8 @@ theorem remainder_saturated (WF : BoundaryWholeFiberSpecV2b C Bs)
   have hnest : ∀ {x y : W.Carrier}, C.stageMap 0 y = C.stageMap 0 x →
       (∀ st : Fin 3, C.stageMap st y = C.stageMap st x) ∧ C.heightRatio y = C.heightRatio x :=
     fun h => C.data_eq_of_circle_eq h
-  have hM₁ : ∀ x ∈ C.M₁_BIFc ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
-      C.stageMap 0 y = C.stageMap 0 x → y ∈ C.M₁_BIFc :=
+  have hM₁ : ∀ x ∈ C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
+      C.stageMap 0 y = C.stageMap 0 x → y ∈ C.zeroDomainCuspCoreInteriorComplement :=
     fun x hx y hy hxy => Z.face_saturated 0 (by decide) x hx.2 y hy hxy hx.1
   have hS : ∀ x ∈ Kc.piece ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ Kc.piece := by
@@ -90,9 +90,9 @@ theorem remainder_saturated (WF : BoundaryWholeFiberSpecV2b C Bs)
     · change C.stageMap 2 y ∈ Kc.K₃ ∩ Bs.slimBaseDomain
       rw [h3]
       exact hxK
-  have hrM₁ : ∀ x ∈ Bs.source 0, x ∈ relInterior C.M₁_BIFc Kc.piece →
+  have hrM₁ : ∀ x ∈ Bs.source 0, x ∈ relInterior C.zeroDomainCuspCoreInteriorComplement Kc.piece →
       ∀ y ∈ Bs.source 0, C.stageMap 0 y = C.stageMap 0 x →
-        y ∈ relInterior C.M₁_BIFc Kc.piece :=
+        y ∈ relInterior C.zeroDomainCuspCoreInteriorComplement Kc.piece :=
     fun x hx hxr y hy hxy => relInterior_saturated_of_openMap hU hf hopen hM₁ hS hx hxr hy hxy
   have hM₂ : ∀ x ∈ Kc.M₂ ∩ Bs.source 0, ∀ y ∈ Bs.source 0,
       C.stageMap 0 y = C.stageMap 0 x → y ∈ Kc.M₂ := by

@@ -158,7 +158,7 @@ theorem exists_subseq_forall_depthExtendable
       (hstepk k)
     exact ⟨K, hK, by filter_upwards [hev, hQev k] with n hn hq using hn hq⟩
   have hqsN : ∀ n, qs n ≤ R n * Cs := fun n => (hqs n).trans_eq (mul_comm _ _)
-  obtain ⟨ψ, hψ, C₀, -, hball⟩ := exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_P6L
+  obtain ⟨ψ, hψ, C₀, -, hball⟩ := exists_subseq_scalar_le_on_normalized_balls_of_depth_schedule_local
     Hs ts ys R hR hRlim (fun k => 1 / (4 * ((Cst : ℝ) + 1) * Q k)) hτs0 hτs1 htr hr₀ hw hseed hκ
     ρnc hkappa hPhi hpinch hε hεN hqsN hwit
   have hQ₀ : 2 ≤ max C₀ 2 := le_max_right _ _

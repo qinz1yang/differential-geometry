@@ -21,10 +21,10 @@ theorem loopRawPieces_single : loopRawPieces =
   constructor
   · rintro (hb | hh)
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hb
-      rw [rawRim_single k] at hk
+      rw [standardLoopBallHandleCycle_fin_eq_zero k] at hk
       exact Or.inl hk
     · obtain ⟨k,hk⟩ := mem_iUnion.mp hh
-      rw [rawRim_single k] at hk
+      rw [standardLoopBallHandleCycle_fin_eq_zero k] at hk
       exact Or.inr hk
   · rintro (hb | hh)
     · exact Or.inl (mem_iUnion.mpr ⟨⟨0, standardLoopBallHandleCycle.len_pos⟩,hb⟩)

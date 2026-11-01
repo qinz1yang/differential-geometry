@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Glue_O12
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BackwardParabolicSeedBall
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

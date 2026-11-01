@@ -24,7 +24,7 @@ private local instance standardWindowSpatialSigmaCompact (D : ℝ) :
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel (standardCapWindow D).isOpen)
 
-theorem nonempty_window_tangentOrientation (D : ℝ) :
+theorem nonempty_tangentOrientationSection_standardCapWindow (D : ℝ) :
     Nonempty (TangentOrientationSection (standardCapWindow D)) := by
   let e := (finCongr (by simp : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3)).symm
   let o := DifferentialGeometry.Topology.Manifold.euclideanSmoothOrientation
@@ -120,7 +120,7 @@ theorem exists_window_spatialCanonicalWitness_of_standard_close {ε : ℝ} (hε 
     have hτ : τ' ≤ T * S.scalar T z :=
       le_mul_of_half_scalar_lower hτ'.le hc₀ hT1 (hQlow Q z.val T ⟨hT0, hT1⟩) hlow
         (hΘ₃def ▸ hold)
-    obtain ⟨o⟩ := nonempty_window_tangentOrientation D
+    obtain ⟨o⟩ := nonempty_tangentOrientationSection_standardCapWindow D
     have hOW := hwit Q T hT0 hTΘ S hS
       (fun τ hτ i hi v => (hclose τ hτ i (hi.trans (le_max_left _ _)) v).trans_le
         (min_le_left _ _)) o z (by linarith only [hz, hΛL])

@@ -19,7 +19,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 variable {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
 variable {x : M}
 
-theorem ricciFromRm13_comp_eq_rm04_trace
+theorem ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -54,7 +54,7 @@ theorem ricciFromRm13_comp_eq_rm04_trace
   rw [← hLower (basis a) (basis i) (basis j) (basis k)]
   rw [rm04CompAt_apply]
 
-theorem ricciComp_eq_rm04_trace_of_rm13
+theorem ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -69,9 +69,9 @@ theorem ricciComp_eq_rm04_trace_of_rm13
       ∑ a : Idx, ∑ k : Idx,
         gInv a k * rm04CompAt (I := I) basis Rm04 a i j k := by
   rw [hRic]
-  exact ricciFromRm13_comp_eq_rm04_trace (I := I) g basis gInv hinv Rm13 Rm04 hLower i j
+  exact ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace (I := I) g basis gInv hinv Rm13 Rm04 hLower i j
 
-theorem ricciComp_eq_rm04_trace_of_rm13_section
+theorem ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor_section
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)
@@ -85,10 +85,10 @@ theorem ricciComp_eq_rm04_trace_of_rm13_section
     ricciCompAt (I := I) basis (Ric x) i j =
       ∑ a : Idx, ∑ k : Idx,
         gInv a k * rm04CompAt (I := I) basis (Rm04 x) a i j k := by
-  exact ricciComp_eq_rm04_trace_of_rm13 (I := I) g basis gInv hinv (Ric x) (Rm13 x)
+  exact ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor (I := I) g basis gInv hinv (Ric x) (Rm13 x)
     (Rm04 x) (hRic x) hLower i j
 
-theorem ricci_diag_eq_sum_rm04_diag_of_orthonormal
+theorem ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
     (g : SmoothRiemannianMetric I M) {x : M}
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (Ric : Tensor02Section (I := I) (M := M))
@@ -105,7 +105,7 @@ theorem ricci_diag_eq_sum_rm04_diag_of_orthonormal
       (fun a k => if a = k then 1 else 0) :=
     metricInverseInBasis_of_orthonormal (I := I) g basis hON
   have hcomp :=
-    ricciComp_eq_rm04_trace_of_rm13_section
+    ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor_section
       (I := I) g basis (fun a k => if a = k then 1 else 0) hinv
       Ric Rm13 Rm04 hRic hLower i j
   simpa [ricciCompAt_apply, rm04CompAt_apply] using hcomp
@@ -188,13 +188,13 @@ theorem ricciFirstTraceAt_of_rm13
     (hLower : Rm04LowersRm13At (I := I) g x Rm13 Rm04) :
     RicciRealizesRm04FirstTraceAt (I := I) Ric Rm04 gInv basis := by
   intro i j
-  have hcomp := ricciComp_eq_rm04_trace_of_rm13
+  have hcomp := ricciCompAt_eq_riemannCurvature_trace_of_curvatureTensor
     (I := I) g basis gInv hinv Ric Rm13 Rm04 hRic hLower i j
   rw [ricciCompAt_apply] at hcomp
   rw [hcomp]
   simp_rw [rm04CompAt_apply]
 
-theorem ricciFirstTraceAt_of_rm13_section
+theorem ricciFirstTraceAt_of_curvatureTensor_section
     (g : SmoothRiemannianMetric I M)
     (basis : Module.Basis Idx Real (TangentSpace I x))
     (gInv : Idx -> Idx -> Real)

@@ -33,7 +33,7 @@ theorem H_envelope_eventually_bbr03 :
           ∀ᶠ n : ℕ in atTop, ∀ p q : (W n).Carrier,
             firstVolumeScale (g n) p w - Λ / 2 * (riemannianEDistOf (g n) p q).toReal ≤
               firstVolumeScale (g n) q (w / (2 * (1 + 2 / Λ) ^ 3)) := by
-  obtain ⟨δS, hδS, hP⟩ := H_envelope_eventually_IDX.{u}
+  obtain ⟨δS, hδS, hP⟩ := eventually_exists_firstVolumeScale_envelope_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -62,7 +62,7 @@ theorem scale_row_bbr03 :
                 ENNReal.ofReal Λ * riemannianEDistOf (g n) x y) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δS, hδS, hP⟩ := H_bsa05_eventually_IDX.{u}
+  obtain ⟨δS, hδS, hP⟩ := eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -88,7 +88,7 @@ theorem row_counterexample_bbr03 :
             ∀ k ≤ K, ∀ q ∈ riemannianBallOf (g n) p (C * firstVolumeScale (g n) p w),
               curvatureDerivativeNorm (g n) k q ≤
                 boundaryDerivativeConstant A K C w * (firstVolumeScale (g n) p w ^ (k + 2))⁻¹ := by
-  obtain ⟨δS, hδS, hP⟩ := bsa04_row_counterexample_IDX.{u}
+  obtain ⟨δS, hδS, hP⟩ := standing_inequality_and_derivative_bounds_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -141,7 +141,7 @@ theorem row_eventually_bbr03 :
                       (W n).model.interior (W n).Carrier)) ∧
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δS, hδS, hP⟩ := bsa06_row_eventually_IDX.{u}
+  obtain ⟨δS, hδS, hP⟩ := eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=
@@ -172,7 +172,7 @@ theorem eventually_strict_scale_boundary_bbr03 :
                 ρ n p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (q : CuspHalfSpace),
               q.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun q) ≤ ε := by
-  obtain ⟨δS, hδS, hP⟩ := eventually_strict_scale_boundary_BDRY4_IDX.{u}
+  obtain ⟨δS, hδS, hP⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_le_on_collar_succ.{u}
   refine ⟨δS, hδS, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A Good hno
   obtain ⟨W, hW, g, B, hseq⟩ :=

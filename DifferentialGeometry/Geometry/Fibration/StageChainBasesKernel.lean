@@ -178,7 +178,7 @@ theorem ker_eq (B : Gaf02Bases C R) (st : Fin 3) {p : X}
   · have hm : C.stageMap 2 p ∈ ⋃ j, C.slimPatch j := hp.2
     exact (mem_iUnion.mp hm).elim fun j hj => B.ker_slim j hp.1 hj
 
-theorem mfderiv_final_eq_zero_iff_BAS (B : Gaf02Bases C R) {st : Fin 3} {p : X}
+theorem projection_mfderiv_eq_zero_iff (B : Gaf02Bases C R) {st : Fin 3} {p : X}
     (hp : p ∈ C.carrier st) {v : TangentSpace 𝓘(ℝ, E3) p} :
     mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
         (fun q => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E q)) p v = 0 ↔

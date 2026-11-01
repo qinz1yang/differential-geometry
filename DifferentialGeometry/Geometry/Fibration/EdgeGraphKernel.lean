@@ -74,7 +74,7 @@ theorem mvfderiv_split (Lf : G →L[ℝ] F) {B : M → F} {W W₀ : ℝ → G} {
   rw [step1, step2, DifferentialGeometry.Analysis.mvfderiv_apply, hV.mfderiv]
   rfl
 
-theorem mvfderiv_clm_comp_apply_KC4 {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
+theorem mvfderiv_continuousLinearMap_comp_apply {F' : Type*} [NormedAddCommGroup F'] [NormedSpace ℝ F']
     (Lc : F →L[ℝ] F') {f : M → F} {x : M} (hf : MDifferentiableAt I 𝓘(ℝ, F) f x)
     (w : TangentSpace I x) :
     mvfderiv I (fun y => Lc (f y)) x w = Lc (mvfderiv I f x w) := by

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem heq_retainedCoreEvent_incoming_metric
+theorem incoming_metric_heq_of_retainedCoreEvent_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : RetainedCoreEvent P Q a s} {F : RetainedCoreEvent P' Q' a' s'}
@@ -104,7 +104,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_debit_with_metric_al
     have hsrcKD : HEq
         ((K.coreEvent i).incoming.flow.base.metric (K.time i.castSucc))
         (D.incoming.flow.base.metric (K.time i.castSucc)) :=
-      heq_retainedCoreEvent_incoming_metric hP hQ ha hs hE _
+      incoming_metric_heq_of_retainedCoreEvent_heq hP hQ ha hs hE _
     have hsrcTime : HEq
         (D.incoming.flow.base.metric (K.time i.castSucc))
         (D.incoming.flow.base.metric (H.time (Fin.last H.eventCount))) :=

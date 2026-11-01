@@ -37,7 +37,7 @@ namespace Gaf02ChainE
 
 theorem edgeBase_eq_inter (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     ∃ O : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
-      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase 1 ∩ O := by
+      Ĉ.edgeMarkedBase = Ĉ.toChain.finalBase 1 ∩ O := by
   refine ⟨⋃ k : L.edge.finite_centres.toFinset,
     {w | 9 / 10 * ρ k.1 < blockMarkerCLM (V := fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)
         (.inr (.inr (.inl k))) w ∧
@@ -84,7 +84,7 @@ theorem edgeBase_patch_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ �
     obtain ⟨hmem, -, hu'⟩ := Ĉ.edgeBase_mem_patch hΔ i hW hv hu
     exact ⟨hmem, hu'⟩
   · rintro ⟨hmem, hu⟩
-    obtain ⟨hB, hm⟩ := Ĉ.edgeBase_patch_iff_EDP23 i hmem hu
+    obtain ⟨hB, hm⟩ := Ĉ.mem_edgeMarkedBase_of_mem_markedPatch i hmem hu
     obtain ⟨-, k, hv, hu'⟩ := hB
     refine ⟨hmem.1, ?_, ?_⟩
     · rw [hm]
@@ -145,7 +145,7 @@ theorem edgeTotal_fibre_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤
   have hrk := hρ k.1
   have hmark : gafEdgeMarker L.toLocalChartFamily L.zero k w = ρ k.1 :=
     Ĉ.edgeBase_marker k w hw
-  have hwB : w ∈ Ĉ.edgeBase_EDP23 := (Ĉ.edgeBase_patch_iff_EDP23 k hw hu).1
+  have hwB : w ∈ Ĉ.edgeMarkedBase := (Ĉ.mem_edgeMarkedBase_of_mem_markedPatch k hw hu).1
   set a : ℝ := ((ρ k.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector L.toLocalChartFamily
     L.zero k)) w with ha_def
   have ha_eq : a = (ρ k.1)⁻¹ * EuclideanSpace.proj (0 : Fin 2)
@@ -211,7 +211,7 @@ theorem edgeTotal_fibre_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤
   · rintro ⟨hp, hη, ht, hga, hT⟩
     have hxw := (hiff x hT).mp ⟨hp, hη, ht, hga⟩
     have hxB : (gafStageQ L.toLocalChartFamily L.zero 1).starProjection (Ĉ.toChain.E x) ∈
-        Ĉ.edgeBase_EDP23 := by
+        Ĉ.edgeMarkedBase := by
       rw [hxw]
       exact hwB
     have hxV : x ∈ {p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
@@ -222,7 +222,7 @@ theorem edgeTotal_fibre_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤
 
 theorem row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
     (∃ O : Set (BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)), IsOpen O ∧
-      Ĉ.edgeBase_EDP23 = Ĉ.toChain.finalBase 1 ∩ O) ∧
+      Ĉ.edgeMarkedBase = Ĉ.toChain.finalBase 1 ∩ O) ∧
     (∀ i : L.edge.finite_centres.toFinset, type_of% (Ĉ.edgeBase_patch_eq hΔ i)) ∧
     type_of% (Ĉ.edgeBase_ge_eq_base hΔ) ∧
     (∀ q ∈ Ĉ.edgeTotal, ∀ i : L.edge.finite_centres.toFinset,
@@ -241,7 +241,7 @@ theorem row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
       |L.edge.coord k.1 x| ≤ 35 / 10 * Δ → L.edge.smoothing x / ρ x ≤ 35 / 10 * Δ →
       x ∈ interior Ĉ.edgeTotal) ∧
     Ĉ.edgeTotal = {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
-        (Ĉ.toChain.E x) ∈ Ĉ.edgeBase_EDP23} ∩
+        (Ĉ.toChain.E x) ∈ Ĉ.edgeMarkedBase} ∩
       {x | EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
         (Ĉ.toChain.E x)) / Ĉ.toChain.scale x ≤ 4 * Δ} ∧
     type_of% (Ĉ.edgeTotal_eq_witnessed hΔ) ∧

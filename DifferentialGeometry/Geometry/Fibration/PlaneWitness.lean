@@ -48,7 +48,7 @@ local instance instMetricCC14_GAF5c {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_approximate_plane_field_projection (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ), 0 < θ 0 ∧
       ∀ Γ sg eg : ℝ, 0 < Γ → Γ < 1 → Γ < θ 0 → 0 < sg → sg < Γ / 200 →
         sg < Γ ^ 3 / (100 * tcpGraphConst) → sg ≤ Ξ 0 Γ / 640 → 0 < eg → eg < 1 / 100 →
@@ -118,7 +118,7 @@ theorem gaf02_first_stage_hnear_GAF5 (Kj : ℕ) {ν : ℝ} (hν : 0 < ν) (hν1 
       rw [← mul_div_assoc, mul_assoc, inv_mul_cancel₀ (ne_of_gt hΞ), mul_one]
       norm_num
     exact h1.trans_eq h2
-  have hfc := fc27_first_test_pp_GAF5 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
+  have hfc := exists_approximating_rank_two_plane_field_on_cloud hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hν hν1
   let σ : ℝ := Classical.choose hfc
   have hfc₁ := Classical.choose_spec hfc
   have hσ := hfc₁.1

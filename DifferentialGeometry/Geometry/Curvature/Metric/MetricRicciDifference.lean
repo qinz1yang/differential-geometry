@@ -42,10 +42,10 @@ private theorem ricci_difference_le_two_jets
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 0]
+    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 0]
     exact hjet 1 (by norm_num)
   have h2 : metricCovDerivNorm (I := I) 2 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 1]
+    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 1]
     exact hjet 2 (by norm_num)
   have hv : 0 ≤ g.inner x v v :=
     DifferentialGeometry.metric_inner_self_nonneg g x v
@@ -95,7 +95,7 @@ theorem metricRicci_difference_le_relative_two_jets
     (v : TangentSpace I x) :
     |ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v| ≤
       (Module.finrank ℝ E : ℝ) * (432 * delta) * g.inner x v v := by
-  have heq := compactScalar_equivalent_two g h x hsmall (hjet 0 (by norm_num))
+  have heq := metricUniformEquivalentOn_singleton_two_of_metricDerivNorm_le g h x hsmall (hjet 0 (by norm_num))
   have hb := ricci_difference_le_two_jets g h x heq hjet v
   have hd : delta ^ 2 ≤ delta := by nlinarith
   have hc : 48 * delta + 384 * delta ^ 2 ≤ 432 * delta := by linarith

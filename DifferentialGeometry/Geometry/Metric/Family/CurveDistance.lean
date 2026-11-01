@@ -121,7 +121,7 @@ theorem eventually_riemannianEDistOf_le_mul_abs_sub
         (mfderiv 𝓘(ℝ, ℝ) I x u 1) (mfderiv 𝓘(ℝ, ℝ) I x u 1))) volume c d := by
       apply IntegrableOn.intervalIntegrable
       rw [uIcc_of_le hcd]
-      exact Geodesic.speedSqrt_integrableOn_Icc_of_C1 (g s) hcd hcurve
+      exact Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (g s) hcd hcurve
     have hlen : Variation.arcLength (I := I) (g s) x c d ≤ C * (d - c) := by
       have hmono := intervalIntegral.integral_mono_on hcd hspeedInt
         intervalIntegrable_const (fun u hu ↦ hpoint u (hsub hu))

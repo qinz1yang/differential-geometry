@@ -82,7 +82,7 @@ theorem norm_sq_smoothScalarDirichlet_eq_integral_chart
         exact hy.2 hi
       rw [hFzero _ hnot, mul_zero]
     _ = _ := by
-      apply setIntegral_congr_fun isOpen_interior.measurableSet
+      apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
       intro y hy
       have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
       rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -142,7 +142,7 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
   have hP : ContinuousOn P K := by
     apply continuousOn_finsetSum
     intro k _
-    exact (((hs.continuousOn_fderiv_of_isOpen isOpen_interior (by simp)).clm_apply
+    exact (((hs.continuousOn_fderiv_of_isOpen _root_.isOpen_interior (by simp)).clm_apply
       continuousOn_const).pow 2).mono hKs
   have hQ : ContinuousOn Q K := (hs.continuousOn.mono hKs |>.pow 2).add hP
   have hF : ContinuousOn F K := by
@@ -158,7 +158,7 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
               partialDeriv (E := EuN) j (scalarOnE (I := I_hs) α v.toFun) y *
               partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α v.toFun) y) ∂modelHaar) =
         ∫ y in interior (extChartAt I_hs α).target, F y ∂modelHaar := by
-      apply setIntegral_congr_fun isOpen_interior.measurableSet
+      apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
       intro y hy
       have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
       rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -170,7 +170,7 @@ theorem exists_norm_sq_smoothScalarDirichlet_le_integral_chart
         (extChartAt I_hs α).right_inv (interior_subset hy)]
       rfl
     refine (norm_sq_smoothScalarDirichlet_eq_integral_chart α v hv).trans (heq.trans ?_)
-    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero isOpen_interior.measurableSet hKs
+    apply setIntegral_eq_of_subset_of_forall_sdiff_eq_zero _root_.isOpen_interior.measurableSet hKs
     intro y hy
     have hnot : (extChartAt I_hs α).symm y ∉ tsupport v.toFun := by
       intro hsupp
@@ -245,7 +245,7 @@ def smoothScalarDirichletChartPullback
     tsupport_chartPullback_subset_interior α hψc hψs⟩
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-theorem scalarOnE_chartPullback_eq
+theorem scalarOnE_chartPullback_eq_comp_toEuclidean
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ (extChartAt I_hs α).target) :
     scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) y = ψ (toEuclidean (E := EuN) y) := by
   have hsrc := (extChartAt I_hs α).map_target hy
@@ -253,7 +253,7 @@ theorem scalarOnE_chartPullback_eq
   rw [scalarOnE, chartPullback_apply_of_mem α ψ hsrc, (extChartAt I_hs α).right_inv hy]
 
 omit [T2Space M] [CompactSpace M] [IsManifold I_hs ∞ M] in
-theorem partialDeriv_scalarOnE_chartPullback
+theorem partialDeriv_scalarOnE_chartPullback_eq_fderiv
     (α : M) (ψ : EuStd → ℝ) {y : EuN} (hy : y ∈ interior (extChartAt I_hs α).target)
     (i : Fin (Module.finrank ℝ EuN)) :
     partialDeriv (E := EuN) i (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ)) y =
@@ -261,7 +261,7 @@ theorem partialDeriv_scalarOnE_chartPullback
   have heq : scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) =ᶠ[𝓝 y]
       ψ ∘ toEuclidean (E := EuN) := by
     filter_upwards [isOpen_interior.mem_nhds hy] with z hz
-    exact scalarOnE_chartPullback_eq α ψ (interior_subset hz)
+    exact scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hz)
   rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
     ContinuousLinearMap.comp_apply, chartModelBasis_apply]
   simp
@@ -320,8 +320,8 @@ theorem exists_norm_sq_smoothScalarDirichletChartPullback_le
     intro y hy
     change (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ) y) ^ 2 +
         ∑ k, (partialDeriv (E := EuN) k (scalarOnE (I := I_hs) α (chartPullback I_hs α ψ)) y) ^ 2 = _
-    rw [scalarOnE_chartPullback_eq α ψ (interior_subset (hLs hy))]
-    simp only [partialDeriv_scalarOnE_chartPullback α ψ (hLs hy)]
+    rw [scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset (hLs hy))]
+    simp only [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ (hLs hy)]
     rfl
   exact heq ▸ hi
 

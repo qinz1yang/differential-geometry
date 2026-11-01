@@ -35,13 +35,13 @@ section Marker
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem planeAxis_injective_SGP3 : Function.Injective planeAxis := by
+theorem planeAxis_injective : Function.Injective planeAxis := by
   intro a b h
   have h' : ‖planeAxis (a - b)‖ = 0 := by rw [map_sub, h, sub_self, norm_zero]
   rw [norm_planeAxis, abs_eq_zero, sub_eq_zero] at h'
   exact h'
 
-theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
+theorem slim_cutoff_and_coord_eq_of_cgpProjMap_eq (i : L.slim.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤ 8 * 10 ^ 5 * Δ)
     (hpq : cgpProjMap L Z (cgpQ3Tags L Z) q = cgpProjMap L Z (cgpQ3Tags L Z) p) :
@@ -68,7 +68,7 @@ theorem sgp05_full_marker (i : L.slim.finite_centres.toFinset) {p q : X}
     have := mul_left_cancel₀ hri.ne' (hsnd.trans (mul_one _).symm)
     exact this
   rw [hcutq, hcutp, mul_one] at hfst
-  exact ⟨hcutq, planeAxis_injective_SGP3 (smul_right_injective _ hri.ne' hfst)⟩
+  exact ⟨hcutq, planeAxis_injective (smul_right_injective _ hri.ne' hfst)⟩
 
 theorem coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset) {u : ℝ}
     (hu : |u| ≤ 8 * 10 ^ 5 * Δ) :
@@ -85,7 +85,7 @@ theorem coordinate_coverage (hΔ : 0 ≤ Δ) (i : L.slim.finite_centres.toFinset
   rw [slimFamily_cutoff_eq L hi]
   exact SlimCentre.cutoff_eq_one_of_abs_coord_le _ hq hqη
 
-theorem sgp06_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset) {p q : X}
+theorem slim_marker_localization (hΔ : 1 ≤ Δ) (i : L.slim.finite_centres.toFinset) {p q : X}
     (hp : p ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1))
     (hη : |(L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord p| ≤
       7 * (10 ^ 5 * Δ))
@@ -153,7 +153,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
 
-theorem sgp05_reference_budget_SGP3 {σ L : ℝ} (hσ : σ < 1 / 100) (hL : 1000000 ≤ L) :
+theorem reference_budget_gt_nine_tenths {σ L : ℝ} (hσ : σ < 1 / 100) (hL : 1000000 ≤ L) :
     9 / 10 < 1 - (σ + (3 * (1 / 2) + 2 * 0) / (10 * L - 2 * (1 / 2))) := by
   have hden : 1 ≤ 10 * L - 2 * (1 / 2) := by linarith
   have hq : (3 * (1 / 2) + 2 * 0) / (10 * L - 2 * (1 / 2)) ≤ 3 / 2 / (10 * L - 2 * (1 / 2)) := by
@@ -163,7 +163,7 @@ theorem sgp05_reference_budget_SGP3 {σ L : ℝ} (hσ : σ < 1 / 100) (hL : 1000
   have : (3 : ℝ) / 2 / 9999999 < 1 / 100 := by norm_num
   linarith
 
-theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (hΔ : 1 ≤ Δ)
+theorem slim_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (hΔ : 1 ≤ Δ)
     (hσs : 0 < σs) (hσs1 : σs < 1 / 100)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (1 / 2 / 100)) {i : X} (hi : i ∈ S.centres)
     {q : X} (hq : q ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) :
@@ -220,7 +220,7 @@ theorem sgp05_reference_bounds (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (
     · rw [SmoothRiemannianMetric.metric_inner_smul_self, hvv, ← hd, hdeq]
       field_simp
     · rw [map_smul, smul_eq_mul, hcr]
-      have hb := sgp05_reference_budget_SGP3 hσs1 hL6
+      have hb := reference_budget_gt_nine_tenths hσs1 hL6
       linarith
   · have hb := (S.centre i hi).abs_mvfderiv_le hσs.le hqL w
     rw [hsq]

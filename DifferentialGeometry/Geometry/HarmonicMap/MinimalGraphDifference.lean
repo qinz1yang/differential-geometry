@@ -22,7 +22,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] {M : Type*} [TopologicalSpace M]
   [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M]
 
-theorem graph_jet_gram_pos
+theorem graph_jet_gram_posDef
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {p x : M}
     (hx : x ∈ (chartAt E p).source)
     (L : ℂ →L[ℝ] E) (proj : E →L[ℝ] ℂ) (N : E)
@@ -172,7 +172,7 @@ private theorem graph_jet_residual_smooth
   have hHpos (t : ℂ × GraphJet) (ht : t ∈ D) : (H t).PosDef := by
     have hx : (extChartAt 𝓘(ℝ, E) p).symm (Y t) ∈ (chartAt E p).source := by
       simpa only [extChartAt_source] using (extChartAt 𝓘(ℝ, E) p).map_target ht.2
-    exact graph_jet_gram_pos g hx L proj N hL hN t.2.2
+    exact graph_jet_gram_posDef g hx L proj N hL hN t.2.2
   have hdet (t : ℂ × GraphJet) (ht : t ∈ D) :
       0 < H t 0 0 * H t 1 1 - H t 0 1 ^ 2 := by
     have hsym : H t 1 0 = H t 0 1 := by

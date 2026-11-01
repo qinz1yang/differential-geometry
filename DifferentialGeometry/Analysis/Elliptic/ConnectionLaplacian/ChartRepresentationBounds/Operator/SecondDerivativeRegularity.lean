@@ -49,7 +49,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
-lemma raw_reprT_contDiffOn_goodSet
+lemma contDiffOn_tensorRSChartESectionRepr_rawTensorConnLapSmooth
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T : SmoothCcTensor g r s) :
     ContDiffOn ℝ ∞
@@ -85,7 +85,7 @@ theorem rawTensorRepr_chart_pulled_contDiffAt_goodSet
     ⟨b, hb_good, rfl⟩
   have hN_le : (N : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞) :=
     WithTop.coe_le_coe.mpr (le_top : (N : ℕ∞) ≤ ⊤)
-  exact ((raw_reprT_contDiffOn_goodSet
+  exact ((contDiffOn_tensorRSChartESectionRepr_rawTensorConnLapSmooth
     (I := I) (M := M) g r s α T).contDiffAt
       (hU_open.mem_nhds hx_mem)).of_le hN_le
 

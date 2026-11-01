@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StatementP6A
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargerBallCanonicalSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ def CanonicalLateCore
               (H.stageMetric (H.activeStage t) t) ε C1 C2 y,
             W.capTubeHasNeckChart ε
 
-theorem canonicalLateCore_iff_P6X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem canonicalLateCore_iff_largerBallCanonicalLateSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} :
     CanonicalLateCore F ε C1 C2 ↔ largerBallCanonicalLateSupply F ε C1 C2 :=
   Iff.rfl

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnSpecCHN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapJF8CwwP6HN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialWitnessCeilingBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelLocalCanonicalCutoffSupplyFromWindowProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -21,7 +21,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6CoarseC_eq p6FineEta p
 namespace ObservedHistory
 open DifferentialGeometry.RicciFlow.LongTime (p6CoarseCHN one_le_p6CoarseCHN p6CoarseC_le_p6CoarseCHN)
 
-theorem hgapJF8_loc_of_producers_cww_P6HN_CHN {η₁ : ℝ} (hη : 0 < η₁) (hη' : η₁ < 1 / 11) :
+theorem localGap_of_canonicalCutoffProducers {η₁ : ℝ} (hη : 0 < η₁) (hη' : η₁ < 1 / 11) :
     0 < DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} η₁ ∧ 1 ≤ DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} η₁ ∧ ∀ Ctime₀ : ℝ≥0,
     ∃ (Cb Rn ζ δ₀ : ℕ → ℝ) (m₀ : ℕ → ℕ),
       (∀ n, 0 < Cb n ∧ Cb n ≤ 1 / ((n : ℝ) + 1) ^ 2) ∧
@@ -60,7 +60,7 @@ theorem hgapJF8_loc_of_producers_cww_P6HN_CHN {η₁ : ℝ} (hη : 0 < η₁) (h
     HnJ15F8 F q ε C1 C2 Ctime a₀ T₀ Qt η₁ C1₁ C2₁ Ctime₁ →
     HnOpenF8J F q ε C1 C2 Ctime a₀ T₀ Qt Cb η₁ C1₁ C2₁ Ctime₁ →
     hgapJF8_loc F q η₁ C1₁ C2₁ Ctime₁ ε C1 C2 Ctime T₀ Qt := by
-  obtain ⟨hCtHN, hCs, hG9⟩ := RetainedCoreHistory.hnotK_final_cww_at_CHN.{u} hη hη'
+  obtain ⟨hCtHN, hCs, hG9⟩ := RetainedCoreHistory.spatialWitnessCeiling_spec.{u} hη hη'
   generalize DifferentialGeometry.RicciFlow.LongTime.spatialWitnessTimeCeiling.{u} η₁ = CtHN at hCtHN hG9 ⊢
   generalize DifferentialGeometry.RicciFlow.LongTime.spatialWitnessCeiling.{u} η₁ = Cs at hCs hG9 ⊢
   refine ⟨hCtHN, hCs, fun Ctime₀ => ?_⟩

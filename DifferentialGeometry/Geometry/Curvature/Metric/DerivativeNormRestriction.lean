@@ -34,7 +34,7 @@ theorem curvatureDerivativeNorm_of_injective_local_isometry [SigmaCompactSpace M
     (k : ℕ) (x : M) :
     curvatureDerivativeNorm g k x = curvatureDerivativeNorm h k (f x) := by
   simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,
-    iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov] using
+    iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov] using
     curvature_jets_of_injective_local_isometry g h f hf hinj hmetric k x
 
 theorem curvatureDerivativeNorm_restrictOpen
@@ -48,7 +48,7 @@ theorem curvatureDerivativeNorm_restrictOpen
     change metricRm04 (g.restrictOpen U) y slots = metricRm04 g (y : M) slots
     simpa only [mfderiv_subtype_val_apply] using metricRm04_restrictOpen_eval g U y slots
   simp only [curvatureDerivativeNorm, tensor0SFiberNorm,
-    iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov]
+    iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov]
   rw [hRm, Geometry.Tensor.iter_cov_restrict_open]
   exact congrArg Real.sqrt (normSq0S_restrictOpen_apply g U (4 + k) x _)
 

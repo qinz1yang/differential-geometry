@@ -13,7 +13,7 @@ variable {E HM : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalS
   {I : ModelWithCorners ℝ E HM} {M : Type*} [TopologicalSpace M] [ChartedSpace HM M]
   {H : Type*} [NormedAddCommGroup H] [NormedSpace ℝ H] {ι : Type*} {Bs : Set H}
 
-theorem exists_arc_end_tube_endpoint_OBDd
+theorem exists_end_defining_function_of_smoothEmbeddedBaseArc
     (P : ProperSmoothSurfaceSubmersion I M ι Bs) (γ : SmoothEmbeddedBaseArc Bs)
     {t₀ : ℝ} (ht : t₀ = 0 ∨ t₀ = 1) :
     ∃ (U : Set M) (h : M → ℝ) (a : H → ℝ), IsOpen U ∧ P.toFun ⁻¹' {γ.toFun t₀} ⊆ U ∧

@@ -67,7 +67,7 @@ private theorem cube_trace_pair (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
       A horth hA3).trans htrA
   exact ⟨htrace, htrace2⟩
 
-theorem fixedVector_uniqueLine_of_cube (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
+theorem eq_smul_of_fixed_of_order_three (L : E3 ≃ₗᵢ[ℝ] E3) (hp : L ^ 3 = 1)
     (hne : L ≠ 1) (hpos : 0 < LinearMap.det L.toLinearMap) (q v : E3)
     (hq : q ≠ 0) (hfixq : L q = q) (hfixv : L v = v) : ∃ a : ℝ, v = a • q := by
   classical
@@ -125,7 +125,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
   have hne : L ≠ 1 := by
     intro he
     rcases ho with h | h | h | h <;> simp [he] at h
-  have hdet : LinearMap.det L.toLinearMap = 1 := EuclideanAffine.det_eq_one_of_pos L hpos
+  have hdet : LinearMap.det L.toLinearMap = 1 := EuclideanAffine.linearIsometryEquiv_det_eq_one_of_pos L hpos
   have hfin : Module.finrank ℝ E3 = 3 := by simp
   have hdet_ne : LinearMap.det L.toLinearMap ≠ (-1 : ℝ) ^ Module.finrank ℝ E3 := by
     rw [hdet, hfin]
@@ -141,7 +141,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
     · have hp : L ^ 2 = 1 := by simpa only [h2] using pow_orderOf_eq_one L
       exact FlatSurface.involution_fixedVector_uniqueLine L hp hne hpos q v hq hfixq hfixv
     · have hp : L ^ 3 = 1 := by simpa only [h3] using pow_orderOf_eq_one L
-      exact fixedVector_uniqueLine_of_cube L hp hne hpos q v hq hfixq hfixv
+      exact eq_smul_of_fixed_of_order_three L hp hne hpos q v hq hfixq hfixv
     · have hp : (L ^ 2) ^ 2 = 1 := by
         rw [← pow_mul]
         simpa only [h4] using pow_orderOf_eq_one L
@@ -180,7 +180,7 @@ theorem finrank_fixedSpace_eq_one_of_order_mem
       have hv2 : (L ^ 2) v = v := by
         change L (L v) = v
         rw [hfixv, hfixv]
-      exact fixedVector_uniqueLine_of_cube (L ^ 2) hp hne2 hpos2 q v hq hq2 hv2
+      exact eq_smul_of_fixed_of_order_three (L ^ 2) hp hne2 hpos2 q v hq hq2 hv2
   have hker : LinearMap.ker (L.toLinearMap - LinearMap.id) =
       Submodule.span ℝ {q} := by
     apply le_antisymm

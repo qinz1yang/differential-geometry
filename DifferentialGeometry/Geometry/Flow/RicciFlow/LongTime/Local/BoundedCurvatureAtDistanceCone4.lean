@@ -49,7 +49,7 @@ private theorem isCompact_riemannianClosedBallOf_endpoint_P6L {P : OrientedThree
   exact (isClosed_le (Geometry.Riemannian.continuous_riemannianEDist g p)
     continuous_const).isCompact
 
-theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_P6L
+theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
       ((H m).time (Fin.last (H m).eventCount)) (time m))

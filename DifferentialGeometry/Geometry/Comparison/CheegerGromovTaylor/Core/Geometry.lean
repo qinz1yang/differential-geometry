@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Pullback.Metric
 import DifferentialGeometry.Geometry.Comparison.HalfSquaredDistance.Basic
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.EndpointPositivity
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
 import DifferentialGeometry.Geometry.Exponential.Intrinsic.Agreement
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.PullbackDistance
 
@@ -223,7 +223,7 @@ theorem intrinsicRadial_len
       dsimp only [v]
       exact normalFrame_sqrt (I := I) g p (z : E)
     rw [Geodesic.pathELength_eq_arcLength_riemannianBundle (I := I) g zero_le_one
-      (Geodesic.speedSqrt_integrableOn_Icc_of_C1
+      (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
         (I := I) g zero_le_one hγC1)
       (fun t _ => hEnorm (γ t)
         (mfderiv 𝓘(Real, Real) I γ t (1 : Real))),

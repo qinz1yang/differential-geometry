@@ -92,7 +92,7 @@ lemma cthickening_compact_of_compact
   exact (Metric.isCompact_iff_isClosed_bounded).mpr ⟨h_closed, h_bdd⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma uChart_memLp_volume_restrict_K_0
+lemma uChart_memLp_volume_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -104,7 +104,7 @@ lemma uChart_memLp_volume_restrict_K_0
     hK_0_compact.isClosed.measurableSet hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fChart_memLp_volume_restrict_K_0
+lemma fChart_memLp_volume_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -168,7 +168,7 @@ lemma densityOnEuclid_bounded_above_on_cthickening
     (cthickening_compact_of_compact (E := E) hK_0_compact) h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma translate_weightedInvGramOnEuclid_bounded_on_K_0
+lemma translate_weightedInvGramOnEuclid_bounded_on_compact
     {g : SmoothRiemannianMetric I M} (α : M)
     (i j k : Fin (Module.finrank ℝ E))
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
@@ -413,25 +413,25 @@ lemma weakPartial_aestronglyMeasurable_restrict
     hK_compact hK_in).aestronglyMeasurable
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma uChart_aestronglyMeasurable_restrict_K_0
+lemma uChart_aestronglyMeasurable_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     AEStronglyMeasurable D.uChart ((volume : Measure EuclN).restrict K_0) :=
-  (uChart_memLp_volume_restrict_K_0 (I := I) (M := M) D
+  (uChart_memLp_volume_restrict (I := I) (M := M) D
     hK_0_compact hK_0_in).aestronglyMeasurable
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma fChart_aestronglyMeasurable_restrict_K_0
+lemma fChart_aestronglyMeasurable_restrict
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     AEStronglyMeasurable D.fChart ((volume : Measure EuclN).restrict K_0) :=
-  (fChart_memLp_volume_restrict_K_0 (I := I) (M := M) D
+  (fChart_memLp_volume_restrict (I := I) (M := M) D
     hK_0_compact hK_0_in).aestronglyMeasurable
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -443,14 +443,14 @@ lemma weightedInvGramOnEuclid_continuousOn_chartTarget
   (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j).continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma densityOnEuclid_continuousOn_K_0
+lemma densityOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     {K_0 : Set EuclN} (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     ContinuousOn (densityOnEuclid (I := I) g α) K_0 :=
-  (densityOnEuclid_continuousOn (I := I) g α).mono hK_0_in
+  (Laplacian.ChartBilinearH1Compl.densityOnEuclid_continuousOn (I := I) g α).mono hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weightedInvGramOnEuclid_continuousOn_K_0
+lemma weightedInvGramOnEuclid_continuousOn
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K_0 : Set EuclN} (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
@@ -458,24 +458,24 @@ lemma weightedInvGramOnEuclid_continuousOn_K_0
   (weightedInvGramOnEuclid_continuousOn_chartTarget (I := I) g α i j).mono hK_0_in
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma densityOnEuclid_aestronglyMeasurable_K_0
+lemma densityOnEuclid_aestronglyMeasurable_restrict
     (g : SmoothRiemannianMetric I M) (α : M)
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     AEStronglyMeasurable (densityOnEuclid (I := I) g α)
       ((volume : Measure EuclN).restrict K_0) :=
-  (densityOnEuclid_continuousOn_K_0 (I := I) g α hK_0_in).aestronglyMeasurable
+  (densityOnEuclid_continuousOn (I := I) g α hK_0_in).aestronglyMeasurable
     (K_0_measurableSet (E := E) hK_0_compact)
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weightedInvGramOnEuclid_aestronglyMeasurable_K_0
+lemma weightedInvGramOnEuclid_aestronglyMeasurable_restrict
     (g : SmoothRiemannianMetric I M) (α : M)
     (i j : Fin (Module.finrank ℝ E))
     {K_0 : Set EuclN} (hK_0_compact : IsCompact K_0)
     (hK_0_in : K_0 ⊆ chartTargetEuclid (I := I) (M := M) α) :
     AEStronglyMeasurable (weightedInvGramOnEuclid (I := I) g α i j)
       ((volume : Measure EuclN).restrict K_0) :=
-  (weightedInvGramOnEuclid_continuousOn_K_0 (I := I) g α i j hK_0_in).aestronglyMeasurable
+  (weightedInvGramOnEuclid_continuousOn (I := I) g α i j hK_0_in).aestronglyMeasurable
     (K_0_measurableSet (E := E) hK_0_compact)
 
 omit [NeZero (Module.finrank ℝ E)] in

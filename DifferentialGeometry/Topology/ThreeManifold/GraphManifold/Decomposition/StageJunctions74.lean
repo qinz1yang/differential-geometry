@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 
 set_option autoImplicit false
 
@@ -15,7 +15,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem relInt_subset_JN74 {X : Type*} [TopologicalSpace X] {A S : Set X} : relInt A S ⊆ S := by
+theorem relInt_subset_right {X : Type*} [TopologicalSpace X] {A S : Set X} : relInt A S ⊆ S := by
   rintro _ ⟨x, hx, rfl⟩
   exact interior_subset (s := Subtype.val ⁻¹' S) hx
 
@@ -134,7 +134,7 @@ theorem cover : (⋃ a, allPieces H.rows.slimPieces H.rows.edge H.rows.circle a)
     · refine mem_iUnion.2 ⟨Sum.inr true, ?_⟩
       change x ∈ H.rows.edge.edgePiece
       rw [H.rows.edgePiece_eq]
-      exact relInt_subset_JN74 hrel
+      exact relInt_subset_right hrel
     · refine mem_iUnion.2 ⟨Sum.inr false, ?_⟩
       change x ∈ H.rows.circle.region
       rw [region_eq_M₃ H]

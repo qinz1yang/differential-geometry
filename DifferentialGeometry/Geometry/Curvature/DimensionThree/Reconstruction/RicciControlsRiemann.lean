@@ -70,7 +70,7 @@ private theorem sum_fin_four_fun {α : Type*} [AddCommMonoid α]
       exact fin4SlotsEquiv.left_inv I0
     rw [hslot]
 
-theorem prod_delta3_slots4_eq_ite
+theorem prod_delta3_eq_ite
     (I0 J0 : Fin 4 -> Fin 3) :
     (∏ a : Fin 4, delta3 (I0 a) (J0 a)) =
       if I0 = J0 then 1 else 0 := by
@@ -100,7 +100,7 @@ private theorem sum_delta3_slots4_contract
   classical
   apply Finset.sum_congr rfl
   intro I0 _
-  simp [prod_delta3_slots4_eq_ite, pow_two]
+  simp [prod_delta3_eq_ite, pow_two]
 
 def RicciDiagAt
     (Ric : Tensor02At (I := I) (M := M) x)

@@ -40,7 +40,7 @@ theorem parallelTransportSection_velocity (g : SmoothRiemannianMetric I M)
     (fun t => mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) (mfderiv 𝓘(ℝ, ℝ) I γ 0 (1 : ℝ)) rfl
     (fun t _ => DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       (hvel.contMDiffAt.of_le (by decide)))
-    (fun t ht => covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
+    (fun t ht => covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t
       (hγ.contMDiffAt.of_le (by decide)) (hg t ht))
   exact fun t ht => (hh t ht).symm
 
@@ -73,7 +73,7 @@ theorem exists_smooth_parallel_unit_normal_field (g : SmoothRiemannianMetric I M
     DifferentialGeometry.Geometry.Riemannian.CovariantDerivativeAlong.differentiableAt_chartRepAt_of_contMDiffAt_two
       ((velocity_contMDiff hγ).contMDiffAt (x := t) |>.of_le (by decide))
   have hTpar := fun t (ht : t ∈ Icc (0 : ℝ) L) =>
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t
       (hγ.contMDiffAt.of_le (by decide)) (hg t ht)
   refine ⟨δ, V, hδ, hsmooth, hV0, hVpar, ?_, ?_, hVeq⟩
   · intro t ht

@@ -1393,7 +1393,7 @@ private theorem curvatureOperatorMatrixAt_compU_eq_moving
     curvatureOperatorMatrixAt (I := I) x (basisAt x)
         ⟨(A : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
-          uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t A⟩ =
+          uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule basisAt iota t A⟩ =
       curvatureOperatorMatrixAt (I := I) x
         (uhlenbeckMovingBasis hT S basisAt iota hiota0 hgram t ht x) A := by
   classical
@@ -4314,7 +4314,7 @@ private theorem regionProjMatrix_uhlenbeckPullback_eq_moving
     ContinuousMultilinearMap.compContinuousLinearMap
       (pt : Tensor04At (I := I) (M := M) x)
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t),
-    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
+    uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule basisAt iota t pt⟩
   have hproj := algebraicCurvatureTensorProjection_compUhlenbeck_commute
     (I := I) (M := M) hT S basisAt iota hiota0 hgram horth0 ht x A
   have hpu : p0 = u := by

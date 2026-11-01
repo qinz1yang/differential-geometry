@@ -54,7 +54,7 @@ theorem zeroFrontier_slim_relInt (k : S.ZeroIdx74) :
   rw [hs]
   exact key
 
-theorem zeroFace_slim_relInt_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem zero_piece_boundary_slim_relInt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (i : Fin (S.closedStagesAt B hT hεr A zero).A.zero.count) :
     pieceBoundary ((S.closedStagesAt B hT hεr A zero).A.zero.piece i) ∩
         (S.closedStagesAt B hT hεr A zero).cut.slimSet ⊆
@@ -64,7 +64,7 @@ theorem zeroFace_slim_relInt_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smo
   obtain ⟨σ, hσ⟩ := zero.link
   rintro x ⟨hxb, hxs⟩
   have hb : pieceBoundary (zero.rows.piece i) = M.ψ '' frontier (S.zeroDom74 (σ i)) := (hσ i).2.1
-  rw [slimSet_at_OCL] at hxs
+  rw [cut_slimSet_eq_image] at hxs
   change x ∈ pieceBoundary (zero.rows.piece i) at hxb
   rw [hb] at hxb
   obtain ⟨z, hz, rfl⟩ := hxb
@@ -75,7 +75,7 @@ theorem zeroFace_slim_relInt_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smo
   have hrel := S.zeroFrontier_slim_relInt B hT hεr (σ i) ⟨hz, hzs⟩
   change M.ψ z ∈ relInt (regionM1 zero.rows M.cusp)
     (S.closedStagesAt B hT hεr A zero).cut.slimSet
-  rw [S.regionM1_at_OCL zero, S.slimSet_at_OCL B hT hεr A zero, relInt_image M.ψ]
+  rw [S.regionM1_eq_image zero, S.cut_slimSet_eq_image B hT hεr A zero, relInt_image M.ψ]
   exact ⟨z, hrel, rfl⟩
 
 end At

@@ -74,7 +74,7 @@ def PrescribedCuspMeridianTop.toPrescribedCuspMeridian (M : PrescribedCuspMeridi
   prescribed := M.prescribed
   spans := fun t ht => hP2 t ht (M.fills t ht)
 
-theorem nonempty_top_iff_CPQ (hP2 : ∀ (M : PrescribedCuspMeridianTop cores) (t : ℝ)
+theorem nonempty_prescribedCuspMeridianTop_iff (hP2 : ∀ (M : PrescribedCuspMeridianTop cores) (t : ℝ)
     (ht : M.exterior.start ≤ t),
       (∃ u : C(closedDisk, (postStage F.observation t).Carrier),
         diskTrace u = M.transported t ht ∧ Set.range u ⊆ M.exterior.region t) →

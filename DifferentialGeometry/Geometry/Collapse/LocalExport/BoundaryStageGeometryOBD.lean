@@ -83,14 +83,14 @@ theorem exists_stageGeometry74b (dec : BoundaryDecompositionV2b C.toChain)
     exact image_mono geom.pieces.2.2.2.1
   have hD₃ : IsCompact (dec.slim.K₃ ∩ dec.bases.slimBaseDomain) := by
     have hKc : IsCompact dec.slim.K₃ := dec.slim.isCompact_K₃
-    have hcl : IsClosed C.toChain.M₁_BIFc := isOpen_interior.isClosed_compl
+    have hcl : IsClosed C.toChain.zeroDomainCuspCoreInteriorComplement := isOpen_interior.isClosed_compl
     have hKb : dec.slim.K₃ ⊆ dec.bases.base 2 := hrs ▸ hK₃sub
     have h1 : IsCompact (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' dec.slim.K₃) :=
       dec.bases.proper 2 _ hKb hKc
-    have h2 : IsCompact (C.toChain.M₁_BIFc ∩ (dec.bases.source 2 ∩
+    have h2 : IsCompact (C.toChain.zeroDomainCuspCoreInteriorComplement ∩ (dec.bases.source 2 ∩
         C.toChain.stageMap 2 ⁻¹' dec.slim.K₃)) := h1.inter_left hcl
     have h3 := h2.image (C.contMDiff_stageMap 2).continuous
-    have h4 : C.toChain.stageMap 2 '' (C.toChain.M₁_BIFc ∩ (dec.bases.source 2 ∩
+    have h4 : C.toChain.stageMap 2 '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩ (dec.bases.source 2 ∩
         C.toChain.stageMap 2 ⁻¹' dec.slim.K₃)) =
         dec.slim.K₃ ∩ dec.bases.slimBaseDomain := by
       rw [← inter_assoc, image_inter_preimage, inter_comm]
@@ -101,7 +101,7 @@ theorem exists_stageGeometry74b (dec : BoundaryDecompositionV2b C.toChain)
       C₃ := ιs ⁻¹' dec.bases.slimBaseDomain
       slabImage := ιs ⁻¹' (C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs))
       facePoints := ιs ⁻¹' (C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) }
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) }
   have hreq : slim.slabImage ∪ slim.facePoints ⊆ interior (ιs ⁻¹' dec.slim.K₃) :=
     union_subset
       (preimage_subset_interior_of_relInterior hs.emb hrs dec.slim.slabs_subset)

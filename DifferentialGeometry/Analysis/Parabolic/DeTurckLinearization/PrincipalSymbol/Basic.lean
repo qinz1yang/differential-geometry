@@ -42,28 +42,28 @@ def deTurckCorrectionSymbolOutput (g : SmoothRiemannianMetric I M) (x : M) (ξ :
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [centeredChartTangentBasis_repr_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [centeredChartTangentBasis_repr_smul]
       ring)
     (fun v w₁ w₂ => by
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [← Finset.sum_add_distrib]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_add]
+      rw [centeredChartTangentBasis_repr_add]
       ring)
     (fun a v w => by
       rw [smul_eq_mul, Finset.mul_sum]
       refine Finset.sum_congr rfl (fun i _ => ?_)
       rw [Finset.mul_sum]
       refine Finset.sum_congr rfl (fun j _ => ?_)
-      rw [centeredChartTangentBasis_repr_apply_smul]
+      rw [centeredChartTangentBasis_repr_smul]
       ring) :
     TangentSpace I x →ₗ[ℝ] TangentSpace I x →ₗ[ℝ] ℝ)
 

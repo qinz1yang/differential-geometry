@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRows
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterChainEReadyRNUM
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryGraphThreshold
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberLabelledCertificateOBDgA01B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.MemberLabelledCertificateSeparatedCollar
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryRim
 
 set_option autoImplicit false
@@ -66,7 +66,7 @@ theorem boundary_rawGraphPresentation
     (h3βc : 3 * βc ≤ β 2) (hγ0 : 0 ≤ γ) :
     ∃ G : RawGraphPresentation W, ∃ σ : Fin S.packet.cusp.count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (σ i)) = S.packet.cusp.component i := by
-  obtain ⟨dec, geom, Et, hEt, Rw, -⟩ := C.boundary_rows_of_actual_decomposition74_V32_RM1 hβ2 hγ hd
+  obtain ⟨dec, geom, Et, hEt, Rw, -⟩ := C.boundary_rows_of_decomposition_of_rim_estimate hβ2 hγ hd
     hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1
     hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
   exact exists_rawGraphPresentation_of_rows S Rw hEt
@@ -96,7 +96,7 @@ theorem boundary_sequence_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   refine ⟨n₀, fun n hn => ?_⟩
   obtain ⟨hm, mr, hsupp⟩ := hR n hn
   obtain ⟨oM⟩ := exists_member_orientation (Sq.W n)
-  obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_OBDg_A01B EW Sq R hm
+  obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_of_geometric_decomposition EW Sq R hm
     (hm.supply oM).some hea mr rr
     (fun hsep => by
       obtain ⟨DP, C, -⟩ := hsupp oM _ hsep

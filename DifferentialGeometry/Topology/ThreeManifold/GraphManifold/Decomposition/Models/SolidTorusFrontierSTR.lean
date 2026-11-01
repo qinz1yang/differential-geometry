@@ -25,18 +25,18 @@ theorem M1set_isClosed : IsClosed M1set :=
   (isClosed_le continuous_uW continuous_const).inter
     (isClosed_le RadialBand.height_continuous continuous_const)
 
-theorem frontier_M2_STR : frontier (cutChoice ballZeroDomainsL).M₂ =
-    {p | uW_STR p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
+theorem frontier_M2_eq_sphereSecondRe_level_union_height_level : frontier (cutChoice ballZeroDomainsL).M₂ =
+    {p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} := by
   rw [M2_eq]
-  have hf_gt : ∀ p, uW_STR p = 4 / 5 → ∃ᶠ y in nhds p, 4 / 5 < uW_STR y := by
+  have hf_gt : ∀ p, sphereSecondRe p = 4 / 5 → ∃ᶠ y in nhds p, 4 / 5 < sphereSecondRe y := by
     intro p hp
-    have hr : ratioBall p = 0 := ratioBall_eq_zero_iff_STI.2 hp
+    have hr : ratioBall p = 0 := ratioBall_eq_zero_iff.2 hp
     have hip : (𝓡∂ 3).IsInteriorPoint p :=
       isInteriorPoint_of_height (by linarith only [height_lt_of_uW hp])
     have hfreq : ∃ᶠ y in nhds p, ratioBall y < 0 := by
       simpa only [hr] using frequently_lt_of_mfderiv hip (ratioBall_regular p hr)
     exact hfreq.mono fun y hy => by
-      have hy' : ratioBall y = 4 / 5 - uW_STR y := rfl
+      have hy' : ratioBall y = 4 / 5 - sphereSecondRe y := rfl
       linarith only [hy, hy']
   have hg_gt : ∀ p, RadialBand.height p = -(1 / 4 : ℝ) →
       ∃ᶠ y in nhds p, -(1 / 4 : ℝ) < RadialBand.height y := by
@@ -51,16 +51,16 @@ theorem frontier_M2_STR : frontier (cutChoice ballZeroDomainsL).M₂ =
     (fun p hp => height_lt_of_uW hp)
     (fun p hp => uW_lt_kap_of_height hp) hf_gt hg_gt
 
-theorem t_zero_or_one_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent) :
+theorem tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths {w : Wc.Carrier} (hw : w ∈ edgeParent) :
     (tOf (sphereSecond w.val) = 0 ∨ tOf (sphereSecond w.val) = 1) ↔
-      uW_STR w = 4 / 5 := by
+      sphereSecondRe w = 4 / 5 := by
   have hk := kap_lt_norm_of_edgeParent hw
   have hre : (sphereSecond w.val).re < ‖sphereSecond w.val‖ := hw.2
   have hid := four_t hk hre
-  have hl := lam1_pos_of_STR hre hk
+  have hl := lam1_pos_of_re_lt_norm_and_kap_lt_norm hre hk
   set t := tOf (sphereSecond w.val) with ht
   have hkap : kap = 4 / 5 := rfl
-  have hu : uW_STR w = (sphereSecond w.val).re := rfl
+  have hu : sphereSecondRe w = (sphereSecond w.val).re := rfl
   rw [hu]
   constructor
   · intro h
@@ -79,9 +79,9 @@ theorem t_zero_or_one_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent) :
     · exact Or.inl h2
     · exact Or.inr (by linarith only [h2])
 
-theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : uW_STR p = 4 / 5)
+theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p = 4 / 5)
     (hh : RadialBand.height p = -(7 / 8 : ℝ)) :
-    ∃ᶠ y in nhds p, uW_STR y = 4 / 5 ∧ -(7 / 8 : ℝ) < RadialBand.height y := by
+    ∃ᶠ y in nhds p, sphereSecondRe y = 4 / 5 ∧ -(7 / 8 : ℝ) < RadialBand.height y := by
   have hs : ‖sphereFirst p.val‖ ^ 2 = 1 / 16 := by
     rw [height_eq_of_first] at hh
     linarith only [hh]
@@ -103,7 +103,7 @@ theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : uW_STR p = 4 / 5)
     norm_num
   have hsrc : rho2 x₀ < 4 := by rw [hρ]; norm_num
   have ht0 : tOf (sphereSecond p.val) = 0 ∨ tOf (sphereSecond p.val) = 1 :=
-    (t_zero_or_one_iff_STR hy).2 hpu
+    (tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths hy).2 hpu
   have hpt : edgeToW x₀ = p := Subtype.ext (edgeMap_edgeInv hy)
   have hcont : ContinuousAt (fun ε => edgeToW (radPath x₀ ε)) 0 := by
     have h1 : ContinuousAt edgeToW (radPath x₀ 0) := by
@@ -133,7 +133,7 @@ theorem frequently_sphere_above_level {p : Wc.Carrier} (hpu : uW_STR p = 4 / 5)
     rw [hseq]
     ring
   refine ⟨?_, ?_⟩
-  · refine (t_zero_or_one_iff_STR hpar).1 ?_
+  · refine (tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths hpar).1 ?_
     rw [tOf_edgeToW hlt, radPath_two]
     have : x₀ 2 = tOf (sphereSecond p.val) := by rw [hx₀, edgeInv_two]
     rw [this]

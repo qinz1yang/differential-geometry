@@ -56,7 +56,7 @@ theorem exists_isCompact_isTotallyConvexFinite_superset
     (isCompact_isTotallyConvexFinite_rayExhaustion_sublevel g hr hnorm hsec o t).2,
     fun x hx => ht (mem_image_of_mem _ hx)⟩
 
-theorem exists_isCompact_isTotallyConvexFinite_superset_of_C3
+theorem exists_isCompact_isTotallyConvexFinite_superset_of_contMDiff_three
     (g : ContMDiffRiemannianMetric I (((2 : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     (hsec : ∀ y : M, ∀ w₁ w₂ : TangentSpace I y, 0 ≤ g.sectionalCurvature y w₁ w₂)

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistCFinalP6DC2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HdistQCWireP6HQ
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionWitness
 
 set_option autoImplicit false

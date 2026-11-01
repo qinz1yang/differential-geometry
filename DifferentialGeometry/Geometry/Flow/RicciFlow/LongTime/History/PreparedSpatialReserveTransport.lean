@@ -454,7 +454,7 @@ theorem PreparedSpatialChain.native_query_transport_to_observation
   have hUN : U ≤ (N : ℝ) := (Nat.le_ceil U).trans (by
     exact_mod_cast (le_max_right j (Nat.ceil U)))
   have hpR : R.history.toHistory.IsPrefixOf D :=
-    quality_state_prefix S (j + 1) (N + 1) (Nat.succ_le_succ hjN)
+    history_isPrefixOf_of_le S (j + 1) (N + 1) (Nat.succ_le_succ hjN)
   have hUD : U ≤ D.horizon := hUN.trans (by
     change (N : ℝ) ≤ (S.state (N + 1)).history.horizon
     rw [(S.state (N + 1)).horizon_eq]

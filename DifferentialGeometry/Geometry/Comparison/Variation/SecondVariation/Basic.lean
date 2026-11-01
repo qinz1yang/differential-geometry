@@ -278,7 +278,7 @@ theorem second_variation_of_arcLength_eq_indexForm
       have hgeo0 : ∀ t ∈ Set.Icc (0 : ℝ) L, covDerivAlong (I := I) g γ γ' t = 0 := by
         intro t ht
         have hgeo : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
-        exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+        exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
           (hγ_smooth.contMDiffAt.of_le (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8))) hgeo
       have hVnabperp : ∀ t ∈ Set.Icc (0 : ℝ) L,
           g.inner (γ t) (covDerivAlong (I := I) g γ Vsec t) (γ' t) = 0 := by

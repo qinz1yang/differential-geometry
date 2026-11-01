@@ -33,24 +33,24 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem p1_O2_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : linkedWindows Hp) : LongTime.hasLinkedCanonicalWindows Hp := h
+theorem hasLinkedCanonicalWindows_of_linkedWindows (Hp : AnalyticSurgeryProfile F δ) (h : linkedWindows Hp) : LongTime.hasLinkedCanonicalWindows Hp := h
 
-theorem p2_O2_of_C11M (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (h : P2_C11E Hp Ctime) :
+theorem hasUniformScalarTimeDerivativeBound_of_supply (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0) (h : P2_C11E Hp Ctime) :
     LongTime.hasUniformScalarTimeDerivativeBound Hp Ctime := h
 
-theorem p3_O2_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : P3_C11E Hp) : LongTime.hasAllOrderCanonicalCollarWitnesses Hp := h
+theorem allOrderCanonicalCollarWitnesses_of_collarWindowSupply (Hp : AnalyticSurgeryProfile F δ) (h : P3_C11E Hp) : LongTime.hasAllOrderCanonicalCollarWitnesses Hp := h
 
-theorem p4_O2_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) : LongTime.hasExplicitConeToleranceBound Hp := h
+theorem explicitConeToleranceBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) : LongTime.hasExplicitConeToleranceBound Hp := h
 
-theorem p5_O13_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : P5Linked_C11E Hp) :
-    LongTime.P5Linked_O13 Hp := h
+theorem lateLinkedRecords_of_supply (Hp : AnalyticSurgeryProfile F δ) (h : P5Linked_C11E Hp) :
+    LongTime.hasEventuallyLinkedCanonicalWindows Hp := h
 
-theorem p6_S23_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : P6_C11E Hp) : LongTime.hasLateCanonicalNeighbourhoods Hp := h
+theorem hasLateCanonicalNeighbourhoods_of_largerBallSupply (Hp : AnalyticSurgeryProfile F δ) (h : P6_C11E Hp) : LongTime.hasLateCanonicalNeighbourhoods Hp := h
 
-theorem compat_S58_of_C11M (Hp : AnalyticSurgeryProfile F δ)
+theorem compatibleUpgradedCapRecords_of_supply (Hp : AnalyticSurgeryProfile F δ)
     (h : CompatibleUpgradedCapRecords Hp) : LongTime.compatibleUpgradedCapRecords Hp := h
 
-theorem hStrong_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : StrongCanonical Hp) :
+theorem strongCanonicalWitnesses_of_supply (Hp : AnalyticSurgeryProfile F δ) (h : StrongCanonical Hp) :
     ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
       ∀ hR : (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt s.metric x,
@@ -65,16 +65,16 @@ theorem hStrong_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : StrongCanonical 
             IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
             Nonempty (StrongNeck S Hp.epsilon ⟨x, hxU⟩ s.time) := h
 
-theorem hprof_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : hprof Hp εProf.{u}) :
+theorem modelConstraints_of_profile (Hp : AnalyticSurgeryProfile F δ) (h : hprof Hp εProf.{u}) :
     Hp.parameters.modelAccuracy ≤ (DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose ∧
       2 ≤ Hp.parameters.modelOrder ∧ StandardCap.transitionEnd + 1 ≤ Hp.parameters.modelRadius := h
 
-theorem heps_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) :
+theorem epsilonBound_of_coneEpsilonSupply (Hp : AnalyticSurgeryProfile F δ) (h : P4_C11E Hp) :
     13000 * (13000 * Hp.epsilon) ≤
       min (neckModelTolerance ((1 / 4000000 : ℝ) / 26000)) (((1 / 4000000 : ℝ) / 26000) / 64) :=
   heps_of_coneEpsilon h
 
-theorem hRFCa_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : RFCaFull Hp) :
+theorem frontierCollarClause_of_fullSupply (Hp : AnalyticSurgeryProfile F δ) (h : RFCaFull Hp) :
     ∀ (s : RegularSlice F.observation) (pp : CutoffParameters),
       pp.delta = Hp.parameters.delta → pp.neckRadius = Hp.parameters.neckRadius →
       pp.fixed = Hp.parameters.fixed → pp.recenterConstant = Hp.parameters.recenterConstant →
@@ -88,7 +88,7 @@ theorem hRFCa_of_C11M (Hp : AnalyticSurgeryProfile F δ) (h : RFCaFull Hp) :
             (c : neckRetainedCollar (R.static b).delta), c.1.2 ≤ 1 ∧
               (R.static b).inclusion ((R.static b).witness.retained c) = y := h
 
-theorem hCapWin_of_C11M (Hp : AnalyticSurgeryProfile F δ) :
+theorem capWindowClause_of_profile (Hp : AnalyticSurgeryProfile F δ) :
     ∀ (θ Dcap : ℝ), StandardCap.transitionEnd + 3 < Dcap → ∃ (Tc εc : ℝ), 0 < εc ∧
       ∀ s : RegularSlice F.observation, Tc ≤ s.time → ∀ T₀ : ℝ, Tc ≤ T₀ → T₀ ≤ s.time →
       ∀ (pp : CutoffParameters)

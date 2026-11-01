@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

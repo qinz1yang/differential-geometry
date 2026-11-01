@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HbdLateP6HB4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestJointPrefixP6HP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossingEventTimeSequenceExclusion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixStageBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Collapse.ScaleInvariance
@@ -38,7 +38,7 @@ theorem seedVol_of_orig (H : RetainedCoreHistory.{u}) {r : ℝ} (hr : 0 < r) (hc
           (H.rescaleTime hc v)) (H.castRescale hc v p) 1) := by
   have hs : r / Real.sqrt (r ^ 2) = 1 := by
     rw [Real.sqrt_sq hr.le, div_self hr.ne']
-  have h := (H.le_ballVolume_castRescale_iff_CXSP hc (v := v) (p := p) (κ := A⁻¹) (r := r)).2 hvol
+  have h := (H.le_ballVolume_castRescale_iff hc (v := v) (p := p) (κ := A⁻¹) (r := r)).2 hvol
   rw [hs] at h
   exact h
 

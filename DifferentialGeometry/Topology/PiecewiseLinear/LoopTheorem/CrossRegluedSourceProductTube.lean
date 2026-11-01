@@ -175,7 +175,7 @@ private theorem exists_model_radius_end_buffer {B : Set (EuclideanSpace ℝ (Fin
     (spliceEmbedding.continuous.continuousAt (x := ((0, 0), t))) ε hε
   exact ⟨δ, hδ, fun p hp hpBd => hεsub ⟨hδsub hp, hpBd⟩⟩
 
-theorem scale_dist_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
+theorem dist_crossingProductTubeScale_core_le {r : ℝ} (hr : 0 ≤ r) {p : ℝ × ℝ}
     (hp : p ∈ spliceSquare) (t : ℝ) :
     dist ((r * p.1, r * p.2), t) ((0, 0), t) ≤ r := by
   have hx : |p.1| ≤ 1 := abs_le.mpr (mem_spliceSquare.mp hp).1
@@ -206,10 +206,10 @@ theorem crossingProductCell_exists_tube_end_buffer {B : Set (EuclideanSpace ℝ 
   · apply hbuf₀ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 0) < δ₀
     rw [ht]
-    exact (scale_dist_core_le hr.le hp.1 0).trans_lt hr₀
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 0).trans_lt hr₀
   · apply hbuf₁ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 1) < δ₁
     rw [show p.2 = 1 from ht]
-    exact (scale_dist_core_le hr.le hp.1 1).trans_lt hr₁
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 1).trans_lt hr₁
 
 end DifferentialGeometry.Topology.PiecewiseLinear

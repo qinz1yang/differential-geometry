@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RiemannianEDistIsometry
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.S7Final_S86
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HyperbolicInverseComparison
 import DifferentialGeometry.Geometry.Metric.NoncollapseLocalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Embedding
 

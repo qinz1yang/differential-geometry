@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortCircleGram
 
 set_option autoImplicit false
@@ -301,7 +301,7 @@ theorem slim_plateau_mem_nhds (j : S.SlimIdx) {q : W.pieceInterior ⊤}
   filter_upwards [hball, hpre] with q' h1 h2
   exact ⟨h1, h2⟩
 
-theorem slim_cutoff_eq_one_BBP (j : S.SlimIdx) {q : W.pieceInterior ⊤}
+theorem slim_cutoff_eq_one (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 1000000 * Δ * S.rho j.1)
     (hη : |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ)) (hΔ : 0 ≤ Δ) :
@@ -328,7 +328,7 @@ theorem slimKappa_boundaryOriginalMap_eventuallyEq (j : S.SlimIdx)
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   filter_upwards [S.slim_plateau_mem_nhds j hq hη] with q' hq'
-  have hcut := S.slim_cutoff_eq_one_BBP j hq'.1 hq'.2 hΔ
+  have hcut := S.slim_cutoff_eq_one j hq'.1 hq'.2 hΔ
   have hblk := (S.slimBlock_boundaryOriginalMap j q'.val).1
   rw [hcut, mul_one, S.slimCoordW_val] at hblk
   have hr := S.rho_pos j.1
@@ -350,7 +350,7 @@ theorem four_le_distanceToBoundary_of_slim_plateau (hΛ : 0 ≤ Λ) (hΔ : 0 < �
     (hη : |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ)) :
     ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val := by
   have hne : (.inr (.inl j) : S.IntTag) ≠ S.scaleTag := by simp [scaleTag]
-  have hcut := S.slim_cutoff_eq_one_BBP j hq hη hΔ.le
+  have hcut := S.slim_cutoff_eq_one j hq hη hΔ.le
   have hslot : S.boundaryOriginalMap q.val (Sum.inl (.inr (.inl j))) =
       S.interiorMapOn q (.inr (.inl j)) := by
     change S.intSlotW (.inr (.inl j)) q.val = _
@@ -455,7 +455,7 @@ theorem kappa_error_gen {H F : Type*} [NormedAddCommGroup H] [InnerProductSpace 
       refine (norm_sub_le _ _).trans (add_le_add ?_ le_rfl)
       exact (norm_add_le _ _).trans (add_le_add h1 h2)
 
-theorem starProjection_adjustmentMap_of_one_BBP {H : Type*} [NormedAddCommGroup H]
+theorem starProjection_adjustmentMap_of_apply_eq_one {H : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] (a : H → H)
     (ψ : H → ℝ) (y : H) (hψ : ψ y = 1) :
     Q.starProjection (adjustmentMap Q (fun z => Q.starProjection (a z)) ψ y) =
@@ -534,7 +534,7 @@ theorem native_zero_eventuallyEq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
   have e3 : (actualSlots S).adjust 0 (C.toChain.slot 0).map
       (S.boundaryOriginalMap q'.val) = (C.toChain.slot 0).map (S.boundaryOriginalMap q'.val) :=
     adjustmentMap_of_one_of_top _ _ _ _ (stageQ_zero_starProjection S) hψ
-  exact e1.trans ((C.toChain.g₁_apply_V2_BAUGD q'.val).trans e3)
+  exact e1.trans ((C.toChain.g₁_apply_of_augmentedPlane q'.val).trans e3)
 
 theorem circle_plateau_mem_core (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
@@ -641,7 +641,7 @@ theorem circle_native_mvfderiv (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     DifferentiableAt.comp_mdifferentiableAt (g := (C.toChain.slot 0).map)
       (f := fun q' : W.pieceInterior ⊤ => S.boundaryOriginalMap q'.val) hmap hFv
   have e1 := mvfderiv_comp_val W _ q hhd u
-  have e2 := mvfderiv_congr_BDFB hev u
+  have e2 := mvfderiv_apply_congr_of_eventuallyEq hev u
   have e3 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hin u
   have e4 := mvfderiv_comp_apply_of_differentiableAt hFv hmap u
   have e5 := mvfderiv_comp_val W _ q hFd u
@@ -670,7 +670,7 @@ theorem circleKappa_mvfderiv_eq (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
   have f2 := mvfderiv_clm_comp_BDFB (S.circleKappa j) hFv u
-  have f3 := mvfderiv_congr_BDFB (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη) u
+  have f3 := mvfderiv_apply_congr_of_eventuallyEq (S.circleKappa_boundaryOriginalMap_eventuallyEq j hq hη) u
   have f4 := congrArg (fun f => mvfderiv (𝓡 3) f q u) (S.circleEta_eq_cgpCircleCoord j)
   exact (congrArg (S.circleKappa j) f1).symm.trans (f2.symm.trans (f3.trans f4))
 
@@ -701,7 +701,7 @@ theorem stage_submersion_circle (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 /
   have key : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ v, ‖mvfderiv W.model
       (fun p => S.circleKappa j (C.toChain.nativeStageMap 0 p)) q.val v - ξ‖ < 1 := by
     intro ξ hξ
-    obtain ⟨u, hu1, hu2⟩ := circleAdapted_gram_lower_KA2_BAUGP S.family.toLocalPacketsOnB hβ2 hj hq ξ hξ
+    obtain ⟨u, hu1, hu2⟩ := circleAdapted_gram_lower_local S.family.toLocalPacketsOnB hβ2 hj hq ξ hξ
     refine ⟨mfderiv (𝓡 3) W.model Subtype.val q u, ?_⟩
     have hgv := inner_mfderiv_val W g S.completion.metric heq q hD4 u u
     have hI : S.completion.metric.inner q u u = S.rho j.1 ^ 2 := by
@@ -743,7 +743,7 @@ theorem native_eventuallyEq (st : Fin 3) {q : W.pieceInterior ⊤}
       ((actualSlots S).adjust st (C.toChain.slot st).map
         (C.toChain.stage st.castSucc q'.val)) :=
     congrArg ((actualSlots S).stageProj st) (C.toChain.stage_succ_eq st q'.val)
-  have e2 := starProjection_adjustmentMap_of_one_BBP ((actualSlots S).stageQ st)
+  have e2 := starProjection_adjustmentMap_of_apply_eq_one ((actualSlots S).stageQ st)
     (C.toChain.slot st).map ((actualSlots S).cutoff st)
     (C.toChain.stage st.castSucc q'.val) (hψ q' hq')
   exact e1.trans ((hπ _).symm.trans (e2.trans ((hπ _).trans
@@ -790,7 +790,7 @@ theorem native_mvfderiv (st : Fin 3) {F : Type*} [NormedAddCommGroup F] [NormedS
     (κ.comp ((actualSlots S).stageProj st)).hasFDerivAt.comp _
       (hda.hasFDerivAt.comp _ ((actualSlots S).stageProj st).hasFDerivAt)
   have e1 := mvfderiv_comp_val W _ q hhd u
-  have e2 := mvfderiv_congr_BDFB hev u
+  have e2 := mvfderiv_apply_congr_of_eventuallyEq hev u
   have e3 := mvfderiv_comp_apply_of_differentiableAt hgv hΨ.differentiableAt u
   have e5 := mvfderiv_comp_val W _ q hgd u
   have e4 := hΨ.fderiv
@@ -905,7 +905,7 @@ theorem slimKappa_mvfderiv_eq (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
   have f2 := mvfderiv_clm_comp_BDFB (S.slimKappa j) hFv u
-  have f3 := mvfderiv_congr_BDFB
+  have f3 := mvfderiv_apply_congr_of_eventuallyEq
     (S.slimKappa_boundaryOriginalMap_eventuallyEq j hq hη hΔ.le) u
   exact (congrArg (S.slimKappa j) f1).symm.trans (f2.symm.trans f3)
 

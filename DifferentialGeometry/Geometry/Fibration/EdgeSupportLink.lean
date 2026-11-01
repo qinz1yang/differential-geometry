@@ -118,7 +118,7 @@ variable {X : Type u} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p}
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ : ℝ}
 
-theorem fc18_edge_rowE
+theorem edge_cutoff_tsupport_subset_balls
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) {j : X} (hj : j ∈ L.edge.centres) :
@@ -134,7 +134,7 @@ theorem edge_margin_rowE
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) :
     ∀ j ∈ L.edge.centres, tsupport (L.edge.cutoff j) ⊆ ball j (100 * Δ * ρ j) := fun _ hj =>
-  (fc18_edge_rowE L hΛ hΔ hμ hτ hΔΛ hj).2.2
+  (edge_cutoff_tsupport_subset_balls L hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 theorem edge_rowE
     (L : LocalChartFamilyE X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ)
@@ -147,7 +147,7 @@ theorem edge_rowE
       ball j ((14 * Δ + 4 * R) * ρ j) ⊆ ball j (100 * Δ * ρ j) ∧
       ∀ x ∈ ball p (R * ρ p), (ball j (100 * Δ * ρ j))ᶜ.Nonempty →
         (100 * Δ - 14 * Δ - 4 * R) * ρ j ≤ infDist x (ball j (100 * Δ * ρ j))ᶜ := by
-  have hS := (fc18_edge_rowE L hΛ hΔ hμ hτ hΔΛ hj).1
+  have hS := (edge_cutoff_tsupport_subset_balls L hΛ hΔ hμ hτ hΔΛ hj).1
   have hS' : tsupport (L.edge.cutoff j) ⊆ closedBall j ((14 * Δ) * ρ j) := by
     rw [show (14 * Δ) * ρ j = 14 * Δ * ρ j by ring]
     exact hS

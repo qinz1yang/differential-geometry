@@ -111,12 +111,12 @@ private lemma riemannianFiberNormSq_deTurckPrincipalCometricCoeff_sub_le
         = (g₀.inner x (e (K 0)) (Λ (e (K 1))) *
             ((if K 2 = J 0 then (1 : ℝ) else 0) * (if K 3 = J 1 then (1 : ℝ) else 0))) ^ 2 := by
     intro K J
-    rw [hcompsub K J, deTurckCoeff_component_eq (I := I) (M := M) g₀ ga x e horth K J,
-      deTurckCoeff_component_eq (I := I) (M := M) g₀ gb x e horth K J, hΛ,
+    rw [hcompsub K J, deTurckPrincipalCometricCoeff_component_eq (I := I) (M := M) g₀ ga x e horth K J,
+      deTurckPrincipalCometricCoeff_component_eq (I := I) (M := M) g₀ gb x e horth K J, hΛ,
       sub_apply, map_sub]
     ring
   rw [Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => hcompsq K J))]
-  rw [deTurckCoeff_componentSqSum_eq n (fun a b => g₀.inner x (e a) (Λ (e b)))]
+  rw [sum_sq_mul_delta_eq_card_sq_mul_sum_sq n (fun a b => g₀.inner x (e a) (Λ (e b)))]
   have h1δa : (0 : ℝ) < 1 - δa := by linarith
   have h1δb : (0 : ℝ) < 1 - δb := by linarith
   have hr_nn : (0 : ℝ) ≤ δab / ((1 - δa) * (1 - δb)) :=

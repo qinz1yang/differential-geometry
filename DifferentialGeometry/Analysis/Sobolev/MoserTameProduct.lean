@@ -538,7 +538,7 @@ theorem exists_moserTameProduct_pi_iteratedCovGrad_l2Norm_le
 
 section DiscreteLogConvex
 
-lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
+lemma le_add_mul_of_le_succ_add (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
     (hstep : ∀ i, i < N → Δ i ≤ Δ (i + 1) + d) :
     ∀ i i' : ℕ, i ≤ i' → i' ≤ N → Δ i ≤ Δ i' + (i' - i : ℕ) * d := by
   intro i i' hii' hiN
@@ -559,7 +559,7 @@ lemma slope_spread (Δ : ℕ → ℝ) (d : ℝ) (N : ℕ)
       · have hie : i = n + 1 := le_antisymm hii' hge
         subst hie; simp
 
-lemma chord_bound (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
+lemma mul_sum_range_le_mul_sum_range_add (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
     (hstep : ∀ i, i + 1 < k → Δ i ≤ Δ (i + 1) + d) (hj : 0 < j) (hjk : j < k) :
     (k : ℝ) * (∑ i ∈ Finset.range j, Δ i)
       ≤ (j : ℝ) * (∑ i ∈ Finset.range k, Δ i) + (k ^ 3 : ℕ) * d := by
@@ -597,7 +597,7 @@ lemma chord_bound (Δ : ℕ → ℝ) (d : ℝ) (hd : 0 ≤ d) (j k : ℕ)
       have hi'k : p.2 < k := (Finset.mem_Ico.mp hp2).2
       have hle : p.1 ≤ p.2 := le_trans (le_of_lt hi) hi'
       have hstep' : ∀ i, i < k - 1 → Δ i ≤ Δ (i + 1) + d := fun i hik => hstep i (by omega)
-      have hsp := slope_spread Δ d (k - 1) hstep' p.1 p.2 hle (by omega)
+      have hsp := le_add_mul_of_le_succ_add Δ d (k - 1) hstep' p.1 p.2 hle (by omega)
       have hdiff : ((p.2 - p.1 : ℕ) : ℝ) ≤ (k : ℝ) := by
         have hpp : p.2 - p.1 ≤ k := by omega
         exact_mod_cast hpp
@@ -712,7 +712,7 @@ private theorem hlp_real (a : ℕ → ℝ) (ha : ∀ i, 0 ≤ a i) (M : ℝ) (hM
       simp only [hΔdef, hLdef]
       push_cast at hlog
       nlinarith only [hlog]
-    have hchord := chord_bound Δ (Real.log M) hlogM j k hstep hj hjk
+    have hchord := mul_sum_range_le_mul_sum_range_add Δ (Real.log M) hlogM j k hstep hj hjk
     have htel : ∀ n, (∑ i ∈ Finset.range n, Δ i) = L n - L 0 := by
       intro n; simp only [hΔdef]; exact Finset.sum_range_sub L n
     rw [htel j, htel k] at hchord

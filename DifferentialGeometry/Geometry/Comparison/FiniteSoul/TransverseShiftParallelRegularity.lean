@@ -48,13 +48,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {r : ℕ∞}
 
-local instance continuousDualEquiv_CMS3SHIFTr : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseParallel : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroup_CMS3SHIFTr : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedGroupTransverseParallel : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpace_CMS3SHIFTr : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedSpaceTransverseParallel : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 omit [T2Space M] in

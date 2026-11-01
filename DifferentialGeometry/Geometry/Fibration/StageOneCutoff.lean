@@ -122,7 +122,7 @@ theorem stageOne_sourceCutoff
   intro F ψ
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
-  have hAS := (fc26_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall).1
+  have hAS := (retained_cloud_marker_radius_bounds P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall).1
   have hblock : ∀ (j : P.circle.finite_centres.toFinset) p,
       gafCircleVector P j (F p) = (ρ j.1 * P.circle.cutoff j.1 p) •
         cgpCoord P.toLocalChartFamily P.zero (.inl j) p ∧

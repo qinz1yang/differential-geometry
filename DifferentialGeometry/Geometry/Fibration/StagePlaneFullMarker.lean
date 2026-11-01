@@ -561,7 +561,7 @@ theorem SlimStagePlanes.full_marker
   rw [A.toStagePlaneData.plane_of_mem hy, A.prune_eq a, A.model_eq a, A.coord_eq a]
   rintro _ ⟨h, rfl⟩
   rw [LinearMap.mem_ker]
-  refine sgpFullGraph_marker_fderiv_GAFS P.toLocalChartFamily P.zero hΔ0 a (A.sgn a) (A.trans a)
+  refine sgpFullGraph_slim_marker_fderiv_eq_zero P.toLocalChartFamily P.zero hΔ0 a (A.sgn a) (A.trans a)
     (A.zsgn a) (A.ztrans a) i ((P.slim.centre a.1 ((Set.Finite.mem_toFinset _).mp a.2)).coord q)
     (fun hia hlist => ?_) h
   have hyt : cgpProjMap P.toLocalChartFamily P.zero (cgpQ3Tags P.toLocalChartFamily P.zero) q

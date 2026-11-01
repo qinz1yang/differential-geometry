@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDd4
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndInitial
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeSmoothingPatch
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HdistSeam_S123
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeamDistance
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -16,7 +16,7 @@ open scoped Manifold ContDiff ENNReal
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem hDd_S123 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem smoothedPhysicalMap_mem_image_ball_of_seam_distance_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (wstar a : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -157,7 +157,7 @@ theorem hDd_S123 {P : OrientedThreeStage.{u}} {g : P.Metric}
                 mold i' t hti '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i') →
               smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 mold i' r hri '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')) :=
-  hDd_v4_S101 F wstar a old Hold sold mold Rold H S Φ hold
+  smoothedPhysicalMap_mem_image_ball_of_uniform_distance_bound F wstar a old Hold sold mold Rold H S Φ hold
     (seam_distance_of_same_window F wstar a old Hold sold mold Rold H S Φ hSW)
 
 end DifferentialGeometry.RicciFlow.LongTime

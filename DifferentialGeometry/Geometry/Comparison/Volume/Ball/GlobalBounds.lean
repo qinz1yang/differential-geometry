@@ -636,7 +636,7 @@ theorem exists_vol_two_rm04
             (B * B) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
-  obtain ⟨ρ, hρ, h⟩ := exists_vol_two_rm04_at (I := I) (M := M) g hEnorm p
+  obtain ⟨ρ, hρ, h⟩ := exists_ballVolume_bounds_of_contMDiffAt (I := I) (M := M) g hEnorm p
   refine ⟨ρ, hρ, ?_⟩
   intro a K Rm Vb b A B R s bound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time domainRadius_pos domainRadius_le_chartRadius
     domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius radialSpeed_le jacobiCoefficient_le curvature_norm_le radialCurve_contMDiffAt
@@ -670,7 +670,7 @@ theorem exists_volume_bounds_of_radialComparison
             (B * B) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
-  obtain ⟨ρ, hρ, hvol⟩ := exists_vol_two_rm04_at (I := I) (M := M) g hEnorm p
+  obtain ⟨ρ, hρ, hvol⟩ := exists_ballVolume_bounds_of_contMDiffAt (I := I) (M := M) g hEnorm p
   refine ⟨ρ, hρ, ?_⟩
   intro a K Rm Vb b A B R s D H
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
@@ -713,7 +713,7 @@ theorem exists_vol_scale
   obtain ⟨ρ, hρ, hvol⟩ := exists_volume_bounds_of_radialComparison (I := I) (M := M) g hEnorm p
   refine ⟨ρ, hρ, ?_⟩
   intro K Rm Vb b A B R s D H
-  obtain ⟨a, Ha⟩ := exists_rm04_scale (I := I) g p D hρ H
+  obtain ⟨a, Ha⟩ := exists_scale_radialVolumeComparisonBounds (I := I) g p D hρ H
   exact hvol D Ha
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -774,7 +774,7 @@ theorem exists_vol_scalar
     domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius radialSpeed_le jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
   obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
   obtain ⟨D, H⟩ :=
-    exists_rm04_scalar.{_, _, _, 0} (I := I) g p bound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
+    exists_radialFrameFamily_radialVolumeComparisonBounds_scaled.{_, _, _, 0} (I := I) g p bound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
       domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius radialSpeed_le
       jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
   exact hvol D H

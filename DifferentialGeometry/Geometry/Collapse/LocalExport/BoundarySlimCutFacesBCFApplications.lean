@@ -35,12 +35,12 @@ theorem Decomposition.faces_slim {Φ : BoundaryInteriorSlots S}
     {D : BoundaryAugmentedData S Φ} {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     (dec : Decomposition C) :
     (dec.bases.slimPieceOf dec.slim.K₃ ∩ dec.bases.M₂Of dec.slim.K₃ =
-        frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc ∧
+        frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.zeroDomainCuspCoreInteriorComplement ∧
       frontier (dec.bases.M₂Of dec.slim.K₃) =
-        (frontier C.M₁_BIFc \ dec.bases.slimPieceOf dec.slim.K₃) ∪
-          (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc) ∧
-      Disjoint (frontier C.M₁_BIFc \ dec.bases.slimPieceOf dec.slim.K₃)
-        (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.M₁_BIFc)) ∧
+        (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.bases.slimPieceOf dec.slim.K₃) ∪
+          (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.zeroDomainCuspCoreInteriorComplement) ∧
+      Disjoint (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.bases.slimPieceOf dec.slim.K₃)
+        (frontier (dec.bases.slimPieceOf dec.slim.K₃) \ frontier C.zeroDomainCuspCoreInteriorComplement)) ∧
     ∀ Y ⊆ dec.bases.base 2, IsCompact Y → Y.Nonempty →
       ¬ ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
         IsOpen O ∧ O ∩ dec.bases.base 2 = Y :=
@@ -61,7 +61,7 @@ theorem emptyDecomposition_faces
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
     (C.emptyBases hc hF).slimPieceOf ∅ ∩ (C.emptyBases hc hF).M₂Of ∅ =
-      frontier ((C.emptyBases hc hF).slimPieceOf ∅) \ frontier C.M₁_BIFc :=
+      frontier ((C.emptyBases hc hF).slimPieceOf ∅) \ frontier C.zeroDomainCuspCoreInteriorComplement :=
   (slimCut_faces (C.emptyZeroDomains hc hF hz0) (C.emptySlimCut hc hF)).1
 
 end BoundaryGaf02Chain

@@ -80,7 +80,7 @@ theorem inverseMetricSharpField_covGrad_eq_zero (g : SmoothRiemannianMetric I M)
   congr 1
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
-theorem dualToCotangent_add' {x : M}
+theorem dualToCotangent_add {x : M}
     (a b : Module.Dual ℝ (TangentSpace I x)) :
     dualToCotangent (I := I) (a + b) =
       dualToCotangent (I := I) a + dualToCotangent (I := I) b := by
@@ -181,7 +181,7 @@ theorem covGrad_inverseMetricSharpFib_cross
                 (fun b : M => cotangentToCLM (I := I) (β b)) x v).toLinearMap)
           + inverseMetricSharpFib (I := I) g₁ x
               (dualToCotangent (I := I) D.toLinearMap) := by
-    rw [hbridge, dualToCotangent_add', map_add]
+    rw [hbridge, dualToCotangent_add, map_add]
   rw [hg₀, hpar, hsharp_split, hX, hD]
   abel
 

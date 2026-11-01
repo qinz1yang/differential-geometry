@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.EdgeGraphBlocks
 import DifferentialGeometry.Geometry.Fibration.EdgeWitnessSubsequence
@@ -26,7 +26,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
 
-theorem fdc02_limit_original_inputs_C14
+theorem exists_edge_centre_limit_of_bounded_coordinates
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hlam : 100 * Δ * Λ ≤ 1 / 10 ^ 8) {qs : ℕ → X} {q : X} (hq : Tendsto qs atTop (𝓝 q))

@@ -276,7 +276,7 @@ theorem scalar0Cc_scalarCcLift
       ((Tensor0SField.fromScalarField ∞ f.toFun f.smooth).toTensorRSField ∞) =
       f.toFun := by
     unfold TensorRSField.scalar0
-    rw [TensorRSField.rs0_toRS0]
+    rw [TensorRSField.toTensor0SField_toTensorRSField]
     exact Tensor0SField.toScalarField_fromScalarField ∞ f.toFun f.smooth
   exact congrFun h x
 
@@ -3418,7 +3418,7 @@ private lemma scalarCcLift_jointContMDiffOn_of_jointSmooth
           (scalarTensor0 (I := I) q.1 q.2))
   have hsec (x : M) (t : ℝ) :
       (scalarCcLift g (F t)).toSection x =
-        Tensor0SSpace.toRS0 (Tensor0SField.fromScalarField ∞ ((F t).toFun) ((F t).smooth) x) := by
+        Tensor0SSpace.toTensorRSSpace (Tensor0SField.fromScalarField ∞ ((F t).toFun) ((F t).smooth) x) := by
     unfold scalarCcLift
     rfl
   have hPhi : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) (I.prod 𝓘(ℝ, TensorRSModel 0 0 ℝ E)) ∞ Φ

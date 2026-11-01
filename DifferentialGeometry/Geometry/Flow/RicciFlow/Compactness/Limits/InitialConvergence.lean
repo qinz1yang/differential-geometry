@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.FixedDomain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Metric.Solution.TimeSliceConvergence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.InitialMetricTimeBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Solution.Congruence
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Norm.ReferenceChange
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self

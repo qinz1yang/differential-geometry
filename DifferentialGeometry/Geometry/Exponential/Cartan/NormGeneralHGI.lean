@@ -194,10 +194,10 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hγ2' : ContMDiff 𝓘(ℝ, ℝ) I' (2 : ℕ∞) γ' :=
     hγ'.of_le (by norm_num)
   obtain ⟨frame, hframe0, hframeDiff, hframePar, hframeON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
       (by norm_num : (0 : ℝ) < 1) basis hseed
   obtain ⟨frame', hframe0', hframeDiff', hframePar', hframeON'⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I') g' γ' (N := 2) (by norm_num) hγ2'
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I') g' γ' (N := 2) (by norm_num) hγ2'
       (by norm_num : (0 : ℝ) < 1) (fun a => i (basis a)) hseed'
   have hVdiff : ∀ t ∈ Icc (0 : ℝ) 1,
       DifferentiableAt ℝ (chartRepAt (I := I) γ V t) t := by
@@ -216,7 +216,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hVpar : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I) g γ V t = 0 := by
     intro t _ht
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t
       (hγ.contMDiffAt.of_le (by norm_num))
     simpa only [γ] using
@@ -225,7 +225,7 @@ theorem expMapIntrinsic_mfderiv_inner_self_eq_of_radial_curvature
   have hVpar' : ∀ t ∈ Icc (0 : ℝ) 1,
       covDerivAlong (I := I') g' γ' V' t = 0 := by
     intro t _ht
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I') g' γ' t
       (hγ'.contMDiffAt.of_le (by norm_num))
     simpa only [γ'] using

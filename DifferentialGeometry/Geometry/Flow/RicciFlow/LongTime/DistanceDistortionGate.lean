@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BCDBootstrapBallHCTD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BCDStayWinGateHCTD
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLAWireDLW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedRecordsV3C12R
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLargeWinGateHCTDCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BootstrapBallTraceReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureStayGate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistanceWithKappaSeedSupplyAndExtendedCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistLargeWinGateHCTD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeWindowDistanceWithKappaSeedSupply
 
 set_option autoImplicit false
 
@@ -246,13 +246,13 @@ theorem edist_le_add_one_of_traced_region_supply :
     pB Γ Γf hfine hs hW Cdist εReserve T hcert hS F q hF hq hacc hrad hord ε C1 C2 Ctime
     hε hC1 hC2 hCt
   obtain ⟨pF, records, hprad, hpord, hpacc, hpq, hcan, hlink, hradl, hold, hδ, hrec⟩ :=
-    DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain_v3_C12R T.toChain F hF q hq
+    DifferentialGeometry.RicciFlow.LongTime.exists_records_of_prepared_chain_with_radialCoordinates T.toChain F hF q hq
   obtain ⟨hsep, hcon⟩ := hTRs hfine hs hW Cdist εReserve T
     hcert hS F q hF hq hacc hrad hord hε hC1 hC2 hCt
     pF records hprad hpord hpacc hpq hcan hlink hradl hold hδ hrec
   have hC2' : 1 ≤ C2 := by
     rw [hC2]
-    exact DifferentialGeometry.RicciFlow.LongTime.one_le_C2P6_C11GT6.{u} LongTime.p6X2HN.{u} Γ
+    exact DifferentialGeometry.RicciFlow.LongTime.one_le_secondClosedTermCeiling.{u} LongTime.p6X2HN.{u} Γ
   have hte : StandardCap.transitionEnd + 10 < LongTime.capWindowRadius + 1 := by
     have := StandardCap.transitionEnd_pos
     unfold LongTime.capWindowRadius

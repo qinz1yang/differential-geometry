@@ -112,7 +112,7 @@ private theorem spatial_pushforward_chartCoord_contMDiffAt
     (tangentBundleCore I M).coordChange_self (achart H x) x (mem_chart_source H x) v]
 
 omit [SigmaCompactSpace M] [CompactSpace M] [NeZero (Module.finrank ℝ E)] in
-theorem flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux
+theorem hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity
     (g : SmoothRiemannianMetric I M)
     (X : ℝ → Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)
     (T : ℝ) (Φ_fam : ℝ → (M ≃ₘ⟮I, I⟯ M))
@@ -246,7 +246,7 @@ theorem flow_metric_pairing_hasDerivWithinAt
         ((1 : ℝ →L[ℝ] ℝ).smulRight (-((-X s) ((Φ_fam s : M → M) z)))) := by
     intro z s hs
     simpa using hΦode z s hs
-  have h := flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux
+  have h := hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity
     (I := I) g (fun s => -X s) T Φ_fam hneg hjoint t ht x v w
   convert h using 1
   rw [show -X t = (-1 : ℝ) • X t by simp,

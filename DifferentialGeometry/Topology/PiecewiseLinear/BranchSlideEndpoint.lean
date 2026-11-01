@@ -95,9 +95,9 @@ theorem mapsTo_chartSlideFwd_halfSpace {d R : ℝ} (hd : 0 ≤ d)
     (e : OpenPartialHomeomorph X (ℝ × ℝ × ℝ)) (hsub : slideSupportLong R ⊆ e.target)
     {N : Set X} (hN : ∀ x ∈ e.source, x ∈ N ↔ 0 ≤ (e x).1) :
     MapsTo (e.conjugateMap (slideMapFwd d R)) N N :=
-  e.mapsTo_conjugateMap (B := slideEndpointHalfSpace)
+  e.mapsTo_conjugateMap (B := slideNonnegativeHalfSpace)
     (mapsTo_slideMapFwd_of_subset hd hsub) hN
-    fun _ hp => mapsTo_slideMapFwd_slideEndpointHalfSpace (d := d) (R := R) hp.2
+    fun _ hp => mapsTo_slideMapFwd_slideNonnegativeHalfSpace (d := d) (R := R) hp.2
 
 theorem not_mapsTo_chartSlideFwd_boundaryPlane {d R : ℝ} (hd : 0 < d) (hR : 0 < R)
     (e : OpenPartialHomeomorph X (ℝ × ℝ × ℝ)) (hsub : slideSupportLong R ⊆ e.target)

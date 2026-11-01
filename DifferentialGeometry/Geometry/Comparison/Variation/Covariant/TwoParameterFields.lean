@@ -2861,7 +2861,7 @@ theorem jacobi_var_eq
       covSnd (I := I) g f
           (fun s v => varSnd (I := I) f s v) 0 t = 0 := by
     simpa only [covSnd, varSnd] using
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g (fun v : Real => f 0 v) t hcentral2
           ((hGeo 0).hasGeodesicEquationAt t)
   have hExp := cov_snd2_expand (I := I) g f hf V hV t

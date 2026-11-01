@@ -29,7 +29,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem goodCut_M₃_saturated (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) :
@@ -44,7 +44,7 @@ theorem goodCut_M₃_saturated (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     exact ⟨x, hx, rfl⟩
   · rintro ⟨x', hx', hxx'⟩
     have hx'X : x' ∈ S.chain.circleDomain :=
-      S.chain.mem_circleDomain_of_EFE (hfacts hx').1 (hfacts hx').2
+      S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (hfacts hx').1 (hfacts hx').2
     exact S.chain.cutM3_saturated A hg7.1 hg7.2 hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
       hE.2.2.2.2.1 hE.2.2.2.2.2.1 hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
       (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃
@@ -62,8 +62,8 @@ theorem cut_M₃_eq_circleRegion (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
       relInt (S.closedStagesAt B hT hεr A zero).cut.M₂
         (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
     refine (congrArg₂ (fun s t : Set W.Carrier => s \ relInt s t)
-      (S.M₂_at_OCL B hT hεr A zero)
-      (S.edgeSet_at_OCL B hT hεr A zero hE)).trans ?_
+      (S.cut_M₂_eq_image B hT hεr A zero)
+      (S.cut_edgeSet_eq_image B hT hεr A zero hE)).trans ?_
     rw [relInt_image M.ψ,
       ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
     rfl
@@ -82,7 +82,7 @@ def circleCutFactsAt2 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut :=
-  S.circleCutFactsAt2_OCL B hT hεr A zero Htail
+  S.circleCutFactsOfSaturation B hT hεr A zero Htail
     (S.cut_M₃_eq_circleRegion B hT hεr A zero hNb hcw)
 
 end At

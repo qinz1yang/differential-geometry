@@ -188,7 +188,7 @@ theorem exists_along_seam_chart {W : CompactCarrier.{u}}
         x ∈ φ.source ∧ φ.source ⊆ (T.seam k).target ∧
           ∀ y ∈ φ.source, φ y 0 = -f ((T.seam k).symm y) := by
     obtain ⟨ψ, hψ, hψf⟩ := SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub
-      signedCollarModel finrank_signedCollar hf
+      signedCollarModel finrank_signedCollarModel_eq_three hf
       (hreg ((T.seam k).symm x)) 0
     refine ⟨(T.seam k).symm.trans ψ, ⟨hx, hψ⟩, fun y hy => hy.1, fun y hy => ?_⟩
     have hh := hψf ((T.seam k).symm y) hy.2
@@ -259,7 +259,7 @@ def alongLeftAmbientHomeomorph {W : CompactCarrier.{u}}
   continuous_toFun := by
     apply Continuous.subtype_mk
     have hc := (T.seam k).contMDiffOn.continuousOn.comp
-      contMDiff_halfCollar_neg.continuous.continuousOn
+      contMDiff_halfCollar_negCoord.continuous.continuousOn
       (fun p hp => T.mem_seam_source k (TwistedCover.neg_halfCoord_mem hp))
     exact hc.domRestrict
   continuous_invFun := by
@@ -331,14 +331,14 @@ def alongInteriorAtlas {W : CompactCarrier.{u}} (T : DifferentialGeometry.Topolo
     (S : Finset (Fin T.components.count)) (K : Finset (Fin T.pairing.count))
     (hext : ∀ i, T.externalPiece i ∉ S) :
     SmoothBoundaryAtlas W.model 3 (T.alongInteriorRange S K) where
-  ambientChart x := (exists_positive_chart
+  ambientChart x := (exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose
-  mem_source x := (exists_positive_chart
+  mem_source x := (exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec.1
   mem_iff x y hy := by
-    have hc := (exists_positive_chart
+    have hc := (exists_chart_coord_pos_of_isInteriorPoint
       (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
       (T.isOpen_alongInteriorRange S K) x.property).choose_spec
     exact iff_of_true (hc.2.1 hy) (hc.2.2 y hy).le
@@ -352,7 +352,7 @@ theorem alongInteriorAtlas_isInteriorPoint {W : CompactCarrier.{u}}
   let := (T.alongInteriorAtlas S K hext).toChartedSpace
   rw [ModelWithCorners.isInteriorPoint_iff_not_isBoundaryPoint,
     (T.alongInteriorAtlas S K hext).isBoundaryPoint_iff]
-  have hc := (exists_positive_chart
+  have hc := (exists_chart_coord_pos_of_isInteriorPoint
     (T.isInteriorPoint_of_mem_range S hext x.property.1.1)
     (T.isOpen_alongInteriorRange S K) x.property).choose_spec
   exact (hc.2.2 x.val hc.1).ne'

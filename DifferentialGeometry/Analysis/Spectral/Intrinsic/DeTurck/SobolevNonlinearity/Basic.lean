@@ -1917,7 +1917,7 @@ theorem gFibreOpBound_ccTensor02Symm (g₀ : SmoothRiemannianMetric I M)
     gFibreOpBound (I := I) (M := M) g₀
       (ccTensorBilinSymm (I := I) g₀ (ccTensor02Symm (I := I) (M := M) g₀ T)) δ := by
   intro x v w
-  rw [ccTensorBilinSymm_ccTensor02Symm_app (I := I) (M := M) g₀ T x v w]
+  rw [ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀ T x v w]
   exact hδ x v w
 
 end DifferentialGeometry.Analysis.Spectral

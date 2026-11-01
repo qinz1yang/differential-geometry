@@ -14,13 +14,13 @@ open DifferentialGeometry.Analysis (coefficientRm04)
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance continuousDualEquiv_CMS3SHIFTa : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivJacobiChart : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroup_CMS3SHIFTa : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedGroupJacobiChart : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpace_CMS3SHIFTa : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedSpaceJacobiChart : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 theorem hasDerivAt_jacobi_pairing_of_geodesic_family {b : E → E →L[ℝ] E →L[ℝ] ℝ}

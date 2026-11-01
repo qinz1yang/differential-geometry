@@ -96,10 +96,10 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {δn : ℝ} {n : ℕ} {B : NearlyCuspidalBoundary W g K δn}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
-theorem zeroTag_mem_stageTags_BGR
+theorem zeroTag_mem_stageTagsWithScale
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
       W g δn n B oM) (k : S.ZeroIdx) (st : Fin 3) :
-    S.zeroTag k ∈ (actualSlots_BAUGD S).stageTags st := by
+    S.zeroTag k ∈ (markerStageSlotsWithScale S).stageTags st := by
   fin_cases st
   · exact Finset.mem_univ _
   · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
@@ -246,7 +246,7 @@ end BoundaryInitialCoresSpec
 
 def BoundaryInitialCoresSpec.toSat_of_faces_actualSlots
     {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ
-      W g δn n B oM} {D : BoundaryAugmentedData S (actualSlots_BAUGD S)} {Kj : ℕ}
+      W g δn n B oM} {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
     {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : BoundaryGaf02Bases C}
     (ZC : BoundaryInitialCoresSpec C)
@@ -257,6 +257,6 @@ def BoundaryInitialCoresSpec.toSat_of_faces_actualSlots
     (hZC : ∀ k i, Disjoint (ZC.core k) (C.cuspCore i))
     (hCC : Pairwise (Disjoint on C.cuspCore)) : BoundaryInitialCoresSpecSat C Bs :=
   ZC.toSat_of_faces WF idx hZF hCF hCcl hZC hCC fun k st =>
-    zeroTag_mem_stageTags_BGR S (idx k) st
+    zeroTag_mem_stageTagsWithScale S (idx k) st
 
 end DifferentialGeometry.Geometry.Collapse

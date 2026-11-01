@@ -26,7 +26,7 @@ theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C
   let RqB := Rq.withBdryCaps (ϑ 2) (hϑ 2)
   obtain ⟨p1, rfl, rfl, h1γ, e1, h⟩ :=
     c14_stage_circ t ha₂ (RqB.γ_pos t) h0
-  obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := c14_stage_collar_STG p1
+  obtain ⟨p2, rfl, h2βc, h2γc, e2σ, e2Δ, h⟩ := exists_collar_parameter_refinement p1
     (fun g => min (RqB.βc g.toC14PreCirc)
       (c14β₂Value RqB g / 3))
     (fun g => lt_min (RqB.βc_pos _)
@@ -36,7 +36,7 @@ theorem exists_boundaryEarlyOver_staged (Θ : BoundaryProducerThresholds) (t : C
       (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
   obtain ⟨p3, rfl, h3β₂, h3v, h⟩ :=
-    c14_stage_excl_STG p2 (RqB.β₂_pos p2.toGc) h
+    exists_exclusion_parameter_refinement p2 (RqB.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith only [h2]

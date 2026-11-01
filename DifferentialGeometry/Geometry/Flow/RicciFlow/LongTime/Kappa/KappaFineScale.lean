@@ -48,7 +48,7 @@ theorem exists_fineBarrierSpec (P₀ : OrientedThreeStage.{u}) (g₀ : P₀.Metr
       FineBarrierSpec P₀ g₀ (windowBarrierA₀ P₀ g₀) E A r₀ qcan Λ ρ Ctime c := by
   obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P₀ g₀
   obtain ⟨m₀, R₀, ε₀, δ₀, hR₀, hε₀, hδ₀, hbarrier⟩ :=
-    ObservedHistory.exists_window_regularCrossing_minimizer_C11Q5.{u}
+    ObservedHistory.exists_window_regularCrossing_minimizer_of_fineCapRealization.{u}
       A E r₀ qcan (windowBarrierA₀ P₀ g₀) Λ ρ Ctime hE hr₀ hqcan ha₀ hΛ hρ
   refine ⟨(δ₀, ε₀, R₀, m₀), hδ₀, hε₀, hR₀, ?_⟩
   intro H hid parameters hrecenter records t W hWE hδ hρp hderiv hfine p hball first hle v hvW
@@ -83,7 +83,7 @@ theorem exists_fineCapThreshold (fixed : StaticCapScaffold) (D' : ℝ) (m' : ℕ
         CanonicalInsertion S → S.delta ≤ δs →
           FineCapRealization S D' m' ε') := by
   by_cases h : StandardCap.transitionEnd ≤ D' ∧ 0 < ε'
-  · obtain ⟨δs, hδs, hS⟩ := exists_fineCapRealization_of_actual_C11Q5.{u} fixed D' h.1 m' ε' h.2
+  · obtain ⟨δs, hδs, hS⟩ := exists_fineCapRealization_of_canonicalInsertion.{u} fixed D' h.1 m' ε' h.2
     exact ⟨δs, hδs, fun _ _ => hS⟩
   · exact ⟨1, one_pos, fun hD hε => (h ⟨hD, hε⟩).elim⟩
 
@@ -146,7 +146,7 @@ theorem fineWindowBarrier_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
     (s : Icc (0 : ℝ) R.toHistory.horizon) (q : (R.toHistory.stageAt s).Carrier)
     (hvW : Real.sqrt ((t : ℝ) - s) ≤ W)
     (hcost : sliceCost R Bf t s x q < (A : WithTop ℝ)) :
-    IsRegularMinimizerEndpoint_C11Q R Bf t s x q := by
+    IsRegularMinimizerEnd R Bf t s x q := by
   have hΛ : 0 < params.recenterConstant :=
     lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four
   obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P g

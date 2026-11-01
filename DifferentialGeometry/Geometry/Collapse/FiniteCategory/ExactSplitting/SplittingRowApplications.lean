@@ -67,18 +67,18 @@ local instance nezero_finrank_real_row_F7LFR11b : NeZero (Module.finrank ℝ ℝ
 
 theorem realFrame_exactSplitting_regularity :
     letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-      realFrame_enorm realFrameSplitting.{0}
+      realFrameMetric_enorm realFrameSplitting.{0}
     letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realFrame_enorm realFrameSplitting.{0}
+      realFrameMetric_enorm realFrameSplitting.{0}
     CompleteSpace {x : ℝ // (realFrameSplitting.{0} x).fst = 0} ∧
       ∀ p : ℝ × {x : ℝ // (realFrameSplitting.{0} x).fst = 0},
-        splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrame_enorm
+        splittingProductDiffeomorph (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
             realFrameSplitting.{0} p =
           realFrameSplitting.{0}.symm (toLp 2 (p.1, (realFrameSplitting.{0} p.2.val).snd)) := by
   let _ := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl
-    realFrame_enorm realFrameSplitting.{0}
+    realFrameMetric_enorm realFrameSplitting.{0}
   let _ := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-    realFrame_enorm realFrameSplitting.{0}
+    realFrameMetric_enorm realFrameSplitting.{0}
   exact ⟨completeSpace_splittingFactor realFrameSplitting.{0}, fun p => rfl⟩
 
 end RealLine

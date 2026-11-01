@@ -223,7 +223,7 @@ theorem cyl_sq_dist (x y : sphereCylinder) :
   rw [h0] at h
   simpa only [sub_zero, pow_two, zero_mul] using h
 
-theorem coe_eq_coe_iff_FXC2 {a b : ℝ} :
+theorem addCircle_coe_eq_coe_iff {a b : ℝ} :
     ((a : ℝ) : AddCircle (1 : ℝ)) = ((b : ℝ) : AddCircle (1 : ℝ)) ↔ ∃ n : ℤ, b = a + n := by
   rw [← sub_eq_zero, ← AddCircle.coe_sub, AddCircle.coe_eq_zero_iff]
   constructor
@@ -232,13 +232,13 @@ theorem coe_eq_coe_iff_FXC2 {a b : ℝ} :
   · rintro ⟨n, hn⟩
     exact ⟨-n, by simp; linarith⟩
 
-theorem loopCover_eq_iff_FXC2 {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder} :
+theorem loopCover_eq_iff {ℓ : ℝ} (hℓ : 0 < ℓ) {x y : sphereCylinder} :
     loopCover ℓ x = loopCover ℓ y ↔ x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := by
   change (x.1, circleCover ℓ x.2) = (y.1, circleCover ℓ y.2) ↔ _
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change ((x.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) = ((y.2 / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [coe_eq_coe_iff_FXC2]
+  rw [addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -294,7 +294,7 @@ theorem sq_le_sq_sub_int (ℓ u : ℝ) (hℓ : 0 < ℓ) (hu : |u| ≤ ℓ / 2) (
 private theorem cyl_dist_le_of_loopCover_eq_FXC2 (ℓ : ℝ) (hℓ : 0 < ℓ)
     (x y x' : sphereCylinder) (hxy : |x.2 - y.2| ≤ ℓ / 2)
     (hx' : loopCover ℓ x' = loopCover ℓ y) : dist x y ≤ dist x x' := by
-  obtain ⟨h1, n, hn⟩ := (loopCover_eq_iff_FXC2 hℓ).mp hx'
+  obtain ⟨h1, n, hn⟩ := (loopCover_eq_iff hℓ).mp hx'
   have hcoord : x.2 - x'.2 = x.2 - y.2 - ((-n : ℤ) : ℝ) * ℓ := by
     push_cast
     linarith only [hn]

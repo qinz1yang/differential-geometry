@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FlatLensCollapse
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocal2FIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexLocalLine
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
 
 set_option autoImplicit false
@@ -10,8 +10,8 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem flatDisk_prepared_FIX2 :
-    IsPreparedSheetComplex_FIX2 (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
+theorem flatDisk_collaredPrepared :
+    IsCollaredPreparedSheetComplex (E := Euclidean3) flatDisk (⇑flatCLM) triComplex
       radialGrid 3 bipyramid (⇑flatAffine) bipyramidRealization where
   faces_finite := flatDisk_prepared.faces_finite
   dim_le := flatDisk_prepared.dim_le
@@ -49,7 +49,7 @@ theorem line2_tangency_consumer (T : _root_.Geometry.SimplicialComplex ℝ ℂ) 
 
 theorem line2_nodal_consumer :
     ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w →
-      line2 z = line2 w → IsCollisionNodal_FIX2 (E := E3P) line2 z w :=
+      line2 z = line2 w → IsCollisionNodalHalfOpen (E := E3P) line2 z w :=
   fun _ hz _ _ hzw hF => line2_nodal hz hzw hF
 
 theorem line2_collision_nonempty :

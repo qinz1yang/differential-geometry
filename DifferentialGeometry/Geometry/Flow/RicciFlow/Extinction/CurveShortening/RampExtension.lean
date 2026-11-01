@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampEndpoint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampClosedInterval
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Extinction.CurveShortening.RampPersistence
 
 noncomputable section

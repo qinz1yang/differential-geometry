@@ -34,7 +34,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (st : Fin 3)
+abbrev stageRankAt (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj) (st : Fin 3)
     (p : W.Carrier) : ℕ :=
   Module.finrank ℝ (LinearMap.range
     ((mvfderiv W.model (C.toChain.stageMap st) p :
@@ -43,21 +43,21 @@ abbrev stageRankAt_BBP (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
       TangentSpace W.model p →ₗ[ℝ]
         BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
 
-theorem BoundaryGaf02ChainE.stage_ranks_BBP
+theorem BoundaryGaf02ChainE.stageRankAt_eq_two_one_one
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) :
     (∀ (j : S.CircleIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1) →
-      ‖S.circleEta j.1 q‖ < 6 → stageRankAt_BBP C 0 q.val = 2) ∧
+      ‖S.circleEta j.1 q‖ < 6 → stageRankAt C 0 q.val = 2) ∧
     (∀ (j : S.EdgeIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1) →
       |S.edgeEta j.1 q| < 6 * Δ → S.edgeHeightRaw q < 6 * Δ →
-      stageRankAt_BBP C 1 q.val = 1) ∧
+      stageRankAt C 1 q.val = 1) ∧
     (∀ (j : S.SlimIdx) (q : W.pieceInterior ⊤),
       (letI := inducedMetricSpace S.completion.metric;
         dist q j.1 < 1000000 * Δ * S.rho j.1) →
-      |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ) → stageRankAt_BBP C 2 q.val = 1) :=
+      |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ) → stageRankAt C 2 q.val = 1) :=
   ⟨fun j q hq hη => C.stage_rank_eq_circle hβ2 hγ j (q := q) hq hη,
     fun j q hq hη hh => C.stage_rank_eq_edge hσ hb j (q := q) hq hη hh,
     fun j q hq hη => C.stage_rank_eq_slim j (q := q) hq hη⟩

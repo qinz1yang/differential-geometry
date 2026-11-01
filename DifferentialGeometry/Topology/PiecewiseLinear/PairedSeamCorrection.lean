@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34SeamCorrection
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalSeamCorrection
 import DifferentialGeometry.Topology.PiecewiseLinear.SeamCorrectionComposition
 
 open Set Topology

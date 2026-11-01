@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPackets
 
 set_option autoImplicit false
 
@@ -75,7 +75,7 @@ theorem boundary_collapse_packet_req
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -133,7 +133,7 @@ theorem boundary_collapse_packet_req
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   obtain ⟨δS, hδS, a₂, ha₂, hT3⟩ := boundary_collapse_packet hσs hσs1 K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hT3⟩ := hT3 γ hγ hγ1
@@ -214,7 +214,7 @@ theorem cusp_adapted_req
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ n)) →
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ (∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
           ∀ L γd : ℝ, 0 ≤ L → βd < γd → γd < 1 →

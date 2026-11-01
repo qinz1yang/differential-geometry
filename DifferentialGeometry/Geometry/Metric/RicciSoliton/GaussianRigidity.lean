@@ -110,7 +110,7 @@ theorem normalizedGradientRicciSoliton_gradFun_along_geodesic_eq_smul_velocity_o
   have hWcov (s : Real) :
       covDerivAlong (I := I) g γ W s = 0 := by
     simpa only [W] using
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g γ s
           (hγ.contMDiffAt.of_le
             (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤)))
@@ -751,7 +751,7 @@ theorem normalizedGradientRicciSoliton_isGaussian_of_curvatureOperatorRankAt_eq_
           (metricRicciAt (I := I) (M := M) g x)
           (metricRm04At (I := I) (M := M) g x) gInv basis := by
       have hTrace' :=
-        DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+        DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
           (I := I) g basis gInv hinv
           (metricRicci (I := I) (M := M) g)
           (metricRm13 (I := I) (M := M) g)

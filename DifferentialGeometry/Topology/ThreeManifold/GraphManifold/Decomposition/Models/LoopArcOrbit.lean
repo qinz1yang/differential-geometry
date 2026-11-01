@@ -31,7 +31,7 @@ private theorem arcPlaneRadius_sq (t : Set.Icc (0 : ℝ) 1) :
   have ht := loopBallArcHeight_bounds t
   nlinarith [mul_nonneg (sub_nonneg.mpr ht.1) (sub_nonneg.mpr ht.2)]
 
-theorem arcPlaneComplex (θ : Circle) :
+theorem modelPlaneComplex_planeOfCircle (θ : Circle) :
     modelPlaneComplex (planeOfCircle θ) = (θ : ℂ) := by
   change Complex.orthonormalBasisOneI.repr.symm
     (Complex.orthonormalBasisOneI.repr (θ : ℂ)) = (θ : ℂ)
@@ -128,7 +128,7 @@ theorem loopBallAnnulus_orbit_inverse (θ : Circle) (t : Set.Icc (0 : ℝ) 1) :
     rw [loopBallAnnulus_model]
     have hf := sphereFirst_modelSphere.{0} 1
       (p := (loopBallArcImageRadius t • planeOfCircle θ, -loopBallArcHeight t)) (hs θ)
-    rw [hf, modelFirst, map_smul, arcPlaneComplex, smul_smul]
+    rw [hf, modelFirst, map_smul, modelPlaneComplex_planeOfCircle, smul_smul]
     have hk : 0 < (Real.sqrt (2 : ℝ))⁻¹ := by positivity
     exact unitOf_smul (mul_pos hk (loopBallArcImageRadius_pos t)) θ
 

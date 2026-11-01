@@ -106,7 +106,7 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
   rw [he] at h
   exact h
 
-theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
+theorem isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -154,7 +154,7 @@ theorem isParabolicallyRmControlledBall_of_scalar_le_of_castSucc
   · exact absurd h (H.not_capWindowPoint_of_scalar_le records hqM one_le_two hwinScale hbig t i
       hi y hyM hslabs hcurrent)
 
-theorem isParabolicallyRmControlledBall_of_scalar_le_of_last
+theorem isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab
     {p : CutoffParameters}
     (records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p)
     (hcan : ∀ i b, ((records i).static b).hasCanonicalWindow)
@@ -232,7 +232,7 @@ private theorem ball_volume_of_spatialCanonicalWitness {κW ε C1 C2 : ℝ} (hκ
   rw [← ENNReal.ofReal_pow hr.le, ← ENNReal.ofReal_mul hκW]
   exact hv
 
-theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_eventSlab {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (i : Fin H.eventCount)
     (hi : H.toHistory.activeStage t = i.castSucc)
     (hSC : (H.toHistory.event i).incoming.SpatiallyCanonicalBefore ε C1 C2 qs t₁)
@@ -247,7 +247,7 @@ theorem exists_spatialCanonicalWitness_of_castSucc {ε C1 C2 qs t₁ : ℝ}
   rw [ObservedHistory.stageMetric_castSucc_apply] at hp ⊢
   exact hSC p t ht hp
 
-theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
+theorem exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_terminalSlab {ε C1 C2 qs t₁ : ℝ}
     (t : Icc (0 : ℝ) H.toHistory.horizon) (h : H.time (Fin.last H.eventCount) < H.horizon)
     (hlastA : H.toHistory.activeStage t = Fin.last H.eventCount)
     (hSC : ((H.finalSlab h).restrictIncoming le_rfl h le_rfl).SpatiallyCanonicalBefore ε C1 C2
@@ -263,7 +263,7 @@ theorem exists_spatialCanonicalWitness_of_last {ε C1 C2 qs t₁ : ℝ}
   rw [ObservedHistory.stageMetric_last_of_lt (h := h)] at hp ⊢
   exact hSC p t ht hp
 
-theorem exists_eventSlab_bounds_of_castSucc_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
+theorem exists_eventSlab_bounds_of_stage_lt {Ctime Cgrad : ℝ≥0} {qcan qs ε C1 C2 : ℝ}
     {k : Fin (H.eventCount + 1)} (hder : H.EventSlabsDerivative Ctime qcan k)
     (hgrad : H.EventSlabsGradient Cgrad qcan k)
     (hspat : H.EventSlabsSpatiallyCanonical ε C1 C2 qs k)
@@ -350,12 +350,12 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     have htM : c ^ 2 / M ≤ t := hcη.trans hηt.le
     rcases hsupply t ht hreg with ⟨i, hi, t₁, ht₁, hslabs, hder, hgrad, -⟩ |
       ⟨h, hlastA, hfp, t₁, ht₁, hslabs, hder, hgrad, -⟩
-    · exact H.isParabolicallyRmControlledBall_of_scalar_le_of_castSucc records hcan hscale hacc
+    · exact H.isParabolicallyRmControlledBall_of_scalar_le_on_eventSlab records hcan hscale hacc
         hphi hpinch hwinScale hbig hqM hM hc hcgrad hctime hcpinch hDstar hDmodel hθ hwin hr₀
         hr₀c t i hi y hyM htM hslabs
         ((H.toHistory.event i).incoming.derivativeBoundBefore_mono ht₁.2.le hder)
         (fun w hw v => hgrad w t ht₁ hw v)
-    · exact H.isParabolicallyRmControlledBall_of_scalar_le_of_last records hcan hscale hacc
+    · exact H.isParabolicallyRmControlledBall_of_scalar_le_on_terminalSlab records hcan hscale hacc
         hphi hpinch hwinScale hbig hqM hM hc hcgrad hctime hcpinch hDstar hDmodel hθ hwin hr₀
         hr₀c t h hlastA hfp y hyM htM hslabs
         (((H.finalSlab h).restrictIncoming le_rfl h le_rfl).derivativeBoundBefore_mono
@@ -367,12 +367,12 @@ private theorem noncollapsedAtRegularTimesBefore_of_slab_supply
     refine H.ball_volume_of_spatialCanonicalWitness hκW hW t y r (hsimply t y) ?_ hball
     rcases hsupply t ht hreg with ⟨i, hi, t₁, ht₁, -, -, -, hSC⟩ |
       ⟨h, hlastA, -, t₁, ht₁, -, -, -, hSC⟩
-    · exact H.exists_spatialCanonicalWitness_of_castSucc t i hi hSC ht₁ y hq
-    · exact H.exists_spatialCanonicalWitness_of_last t h hlastA hSC ht₁ y hq
+    · exact H.exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_eventSlab t i hi hSC ht₁ y hq
+    · exact H.exists_spatialCanonicalWitness_of_spatiallyCanonicalBefore_on_terminalSlab t h hlastA hSC ht₁ y hq
 
 end RetainedCoreHistory
 
-theorem exists_cutoff_record_bounds (Dcw K : ℝ) (hK : 0 < K)
+theorem exists_cutoff_records_with_canonical_windows_and_neck_scale_lower_bound (Dcw K : ℝ) (hK : 0 < K)
     (hDcw : StandardCap.transitionEnd < Dcw) :
     ∃ ε₀ : ℝ, 0 < ε₀ ∧ ∀ (H : RetainedCoreHistory.{u})
       {p₀ : CutoffParameters} {δbound ρbound : ℝ},
@@ -572,7 +572,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
     linarith only [hTE, this, hDcwdef]
   set K : ℝ := (2 + Ctime * (16 * c ^ 2)) * M with hKdef
   have hK : 0 < K := by positivity
-  obtain ⟨ε₀, hε₀, hrecords⟩ := exists_cutoff_record_bounds.{u} Dcw K hK hDcw
+  obtain ⟨ε₀, hε₀, hrecords⟩ := exists_cutoff_records_with_canonical_windows_and_neck_scale_lower_bound.{u} Dcw K hK hDcw
   refine ⟨r₀, 1, (Real.sqrt (4 * K))⁻¹, ε₀, Dcw + 2, 2, hr₀, one_pos, by positivity, hε₀,
     by linarith only [hDcw, hTE], ?_⟩
   intro p₀ δbound ρbound hacc₀ hD₀ hm₀ _ hρ₀ H hH hpinch
@@ -610,7 +610,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
       exact (not_lt_of_ge (htime.trans hle')) (ht.trans_le ht₀.2)
     refine ⟨i, hi.symm, ?_⟩
     rcases hij.lt_or_eq with hlt | rfl
-    · exact H.exists_eventSlab_bounds_of_castSucc_lt hder hgrad hspat t hreg i hi.symm
+    · exact H.exists_eventSlab_bounds_of_stage_lt hder hgrad hspat t hreg i hi.symm
         (Fin.castSucc_lt_castSucc_iff.mpr hlt)
     · refine ⟨t₀, ⟨lt_of_le_of_ne hle' (hreg _), ht⟩, fun j' hj' => hder j' ?_, hdb, hgb, hsb⟩
       rw [← hi] at hj'
@@ -648,7 +648,7 @@ theorem smallScaleNoncollapsingThroughSurgery_of_simplyConnectedSpace
       exact H.eventSlabsDerivative_extendHorizon hder hHT _ hG.2
     · left
       obtain ⟨i, hi⟩ := Fin.exists_castSucc_eq.mpr hlastA
-      exact ⟨i, hi.symm, RetainedCoreHistory.exists_eventSlab_bounds_of_castSucc_lt _
+      exact ⟨i, hi.symm, RetainedCoreHistory.exists_eventSlab_bounds_of_stage_lt _
         (H.eventSlabsDerivative_extendHorizon hder hHT _ hG.2)
         (H.eventSlabsGradient_extendHorizon hgrad hHT _ hG.2) hspat t hreg i hi.symm
         (Fin.castSucc_lt_last i)⟩

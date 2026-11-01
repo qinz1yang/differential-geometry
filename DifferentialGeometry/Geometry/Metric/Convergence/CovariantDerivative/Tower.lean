@@ -249,7 +249,7 @@ private theorem covStepZero (gRef : SmoothRiemannianMetric I M) (s : ℕ) :
   exact add_left_cancel hc
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem sqrtNormSq0SZero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
+theorem sqrt_normSq0S_zero (g : SmoothRiemannianMetric I M) (x : M) (s : ℕ) :
     Real.sqrt (normSq0S (I := I) g x s (0 : Tensor0SSpace s I x)) = 0 := by
   classical
   obtain ⟨basis, hON⟩ := DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g x
@@ -312,7 +312,7 @@ private theorem towerCrossOne_le
       subst hm0
       rw [show telescAccum (I := I) gBase g₀ s U 0 = 0 from rfl,
         covStepZero (I := I) g₀ (s + 0)]
-      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrtNormSq0SZero,
+      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrt_normSq0S_zero,
         zero_mul, le_refl]
     have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
@@ -445,7 +445,7 @@ private theorem towerCross_le
       subst hm0
       rw [show telescAccum (I := I) gBase g₀ s U 0 = 0 from rfl,
         covStepZero (I := I) g₀ (s + 0)]
-      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrtNormSq0SZero, zero_mul, le_refl]
+      simp only [ContMDiffSection.coe_zero, Pi.zero_apply, sqrt_normSq0S_zero, zero_mul, le_refl]
     have h1 := iterCovG1_le (I := I) gBase g₀ s U x (fun _ => (0 : ℝ))
       (fun _ => le_refl 0) hEq hjet (Set.mem_univ x) 1 hacc
     have hsubset : Finset.range 2 ⊆ Finset.range 3 := by

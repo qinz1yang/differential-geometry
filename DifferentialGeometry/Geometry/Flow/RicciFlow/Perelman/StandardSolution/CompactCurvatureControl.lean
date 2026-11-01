@@ -1,7 +1,7 @@
 import DifferentialGeometry.Analysis.ODE.ScalarODEComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Bounds.Ricci.Trace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Evolution.Curvature.Derivatives.Evolution.SolutionHeatEquation
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
 
 set_option autoImplicit false
 noncomputable section

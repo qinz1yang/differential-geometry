@@ -54,7 +54,7 @@ theorem boundaryCappingLeft_avoidsClosedCaps (x : C1.Carrier) :
   · have he : B.sphere i (z, halfZero) =
         (boundaryCappingTori C2 B ht).torusMap 0 (f t) := Sum.inr_injective h.2
     unfold boundaryCappingTori at he
-    rw [boundaryTori_cast_map] at he
+    rw [boundaryTori_torusMap_cast] at he
     have htor : B.tori.torusMap (Fin.cast ht.symm 0) (f t) ∈
         (B.tori.collar (Fin.cast ht.symm 0)).target :=
       (B.tori.collar (Fin.cast ht.symm 0)).map_source (by

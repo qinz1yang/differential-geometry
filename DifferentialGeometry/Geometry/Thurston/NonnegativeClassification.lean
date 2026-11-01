@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
 import DifferentialGeometry.Geometry.Comparison.RadialHessianLowerBound
 import DifferentialGeometry.Geometry.Metric.Basic

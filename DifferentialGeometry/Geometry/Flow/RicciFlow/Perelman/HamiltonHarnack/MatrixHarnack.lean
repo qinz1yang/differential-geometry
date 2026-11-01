@@ -2239,7 +2239,7 @@ private theorem hamiltonPerturbedHarnackQuadraticAt_ge_of_unshifted_coefficients
     simpa [metricAlgebraicCurvatureTensorAt_coe, metricRm04_apply,
       SolutionOn.family, SolutionFamily.rm04,
       SolutionOn.ricci, SolutionFamily.ricci] using
-      (ricci_diag_eq_sum_rm04_diag_of_orthonormal
+      (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
         (I := I) (S.base.metric clock.time) basis
         (S.ricci clock.time) (S.base.rm13 clock.time) (S.base.rm04 clock.time)
         (ricciTraceOfSolution (I := I) S clock.time)

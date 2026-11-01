@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem eventually_edge_centre_mem_stratum_and_not_slim {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -59,7 +59,7 @@ theorem eventually_fdc01_efree_C14Z_FDC {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ
           ∃ k ∈ P.edge.centres, k ∈ egpEdgeList P.toLocalChartFamily j ∧
             dist q k < 7 * Δ * ρY k ∧ |P.edge.coord k q| < 2 * Δ ∧ P.edge.cutoff k q = 1 := by
   obtain ⟨Lc, η₀, hLc, hη₀, w₁, hw₁, hrep⟩ :=
-    eventually_fdc01_replacement_index_FDC2 hΔ hβ₂ hβ₂1 hΛ₀
+    eventually_exists_edge_centre_replacement hΔ hβ₂ hβ₂1 hΛ₀
   obtain ⟨w₂, hw₂, hone⟩ := eventually_edge_centre_one_stratum hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, min w₁ w₂, lt_min hw₁ hw₂, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand

@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma toEucl_symm_preimage_target (α : M) :
+lemma toEuclidean_symm_preimage_extChartAt_target (α : M) :
     ((toEuclidean (E := E)).symm) ⁻¹' (extChartAt I α).target =
       chartTargetEuclid (I := I) (M := M) α := by
   ext y
@@ -50,7 +50,7 @@ lemma toEucl_symm_preimage_target (α : M) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [T2Space M]
     [SigmaCompactSpace M] in
-lemma iteratedFDeriv_chain_rule
+lemma iteratedFDeriv_tensorChartComponentRaw_comp_toEuclidean_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -75,7 +75,7 @@ lemma iteratedFDeriv_chain_rule
     (toEuclidean (E := E)).symm with hL_def
   have hpre : L ⁻¹' (extChartAt I α).target =
       chartTargetEuclid (I := I) (M := M) α :=
-    toEucl_symm_preimage_target α
+    toEuclidean_symm_preimage_extChartAt_target α
   have hLy : L y ∈ (extChartAt I α).target := by
     rw [← hpre] at hy; exact hy
   have hOpenT : IsOpen (extChartAt I α).target :=
@@ -145,7 +145,7 @@ private lemma opNorm_sq_le_basis_sum_sq
         (fun _ : Fin j => (Leq.symm
           : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) →L[ℝ] E)) := by
     rw [hB_def, hA_def]
-    exact iteratedFDeriv_chain_rule
+    exact iteratedFDeriv_tensorChartComponentRaw_comp_toEuclidean_symm
       (I := I) (M := M) g r s T α Idx Jdx j hy
   have hAeq : A =
       B.compContinuousLinearMap
@@ -211,7 +211,7 @@ private lemma opNorm_sq_le_basis_sum_sq
               (Fin (Module.finrank ℝ E)) ℝ (idx k))| ^ 2) := by ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] in
-lemma pouPull_contOn (α : M) :
+lemma continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (α : M) :
     ContinuousOn
       (fun y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E)) =>
         (chartAtlasPOU I M α : M → ℝ)
@@ -259,7 +259,7 @@ private lemma iteratedFDeriv_basisEval_contOn
   classical
   have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
     chartTargetEuclid_isOpen (I := I) (M := M) α
-  have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
+  have h_cdOn := contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm (I := I) (M := M) g r s T α Idx Jdx
   have h_iter_contOn :
       ContinuousOn (iteratedFDeriv ℝ j
           (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
@@ -302,7 +302,7 @@ private lemma hsIntegrand_real_contOn
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (basisIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) := by
-  have h_pou := pouPull_contOn (I := I) (M := M) α
+  have h_pou := continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (I := I) (M := M) α
   have h_eval := iteratedFDeriv_basisEval_contOn
     (I := I) (M := M) g r s T α Idx Jdx j basisIdx
   exact h_pou.mul (h_eval.abs.pow 2)

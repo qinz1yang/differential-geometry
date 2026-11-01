@@ -1,11 +1,11 @@
 import DifferentialGeometry.Analysis.InnerProductSpace.NearestProjectionErrorJets
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketApplications
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroLimitStructure
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeight
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspSplitting
@@ -151,7 +151,7 @@ theorem zero_radial_mdifferentiable_at
     · rw [inv_mul_le_iff₀ hR]; linarith
   exact (hsm.contMDiffAt (hO.mem_nhds hxO)).mdifferentiableAt (by simp)
 
-theorem zero_double_geodesic_KA5_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem intrinsicGeodesic_rescale_radial (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {lam : ℝ} (hlam : 0 < lam) {x y : X} (v : TangentSpace 𝓘(ℝ, E3) x)
     (h0 : let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -261,7 +261,7 @@ theorem zero_adapted_physical
     rw [scaleMetric_inner, scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     exact zero_adapted_phys_unit_scalar_KA5_BAUGP _ _ (ne_of_gt hR) (ne_of_gt hlam)
   have hT := htest x hx1 y hy hsep _ hu
-    (zero_double_geodesic_KA5_BAUGP g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)
+    (intrinsicGeodesic_rescale_radial g hmetric hR hlam ((P.zero.zero k hk).radius • w₀)
       (hgeo _ hR) hEnorm)
   rw [hκ y, hκ x] at hT
   have hψ : mvfderiv 𝓘(ℝ, E3) (fun x' => (P.zero.zero k hk).radius / r *
@@ -294,7 +294,7 @@ theorem zero_adapted_physical
   rw [he] at hT'
   exact hT'
 
-theorem zero_adapted_deriv_bound_KA5_BAUGP
+theorem abs_zeroRadial_mvfderiv_le
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) {k : X} (hk : k ∈ P.zero.centres) {x : X}
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)

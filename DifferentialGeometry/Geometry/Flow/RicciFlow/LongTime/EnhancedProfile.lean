@@ -106,7 +106,7 @@ theorem hW1_of_enhanced (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
   choose! b T A hb hbound using key
   exact ⟨b, T, A, hb, hbound⟩
 
-theorem late_derivative_tests_of_flow_of_enhanced_O2 (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
+theorem hasEventualDerivativeBounds_of_enhancedProfile (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -138,7 +138,7 @@ theorem late_derivative_tests_of_flow_of_enhanced_O2 (F : DifferentialGeometry.R
     L.hasEventualDerivativeBounds := by
   obtain ⟨b, T, A, hb, hphys⟩ :=
     hW1_of_enhanced F K δ Hp hdec hP1 Ctime hP2 hP3 hP4 hW3 hMicro
-  exact late_derivative_tests_of_flow_assembly_W1 F K hK δ hadm hdec slices htimes hnonempty L
+  exact hasEventualDerivativeBounds_of_thinEstimates F K hK δ hadm hdec slices htimes hnonempty L
     hT1 (LateCutFamily.normalized_interior_scale L hG2) hT3
     (exists_normalized_bound_of_physical F K b T A hb hphys)
 

@@ -43,7 +43,7 @@ private theorem ball_volume_eq_of_metric_heq
   cases eq_of_heq hp
   rfl
 
-theorem curvature_sq_eq_of_metric_heq
+theorem curvature_normSq_eq_of_metric_heq
     {P Q : OrientedThreeStage.{u}} (hP : P = Q) (g : P.Metric) (h : Q.Metric)
     (hg : HEq g h) {x : P.Carrier} {x' : Q.Carrier} (hx : HEq x x') :
     normSq0S g x 4 (metricRm04At g x) =
@@ -53,7 +53,7 @@ theorem curvature_sq_eq_of_metric_heq
   cases eq_of_heq hx
   rfl
 
-theorem trace_point_heq_of_index_eq
+theorem backwardPointTrace_point_heq_of_index_eq
     {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)} {hle : first ≤ last}
     {p : (H.stage last).Carrier} (A : BackwardPointTrace H first last hle p)
     {j k : Fin (H.eventCount + 1)} (hjk : j = k)
@@ -94,7 +94,7 @@ private def restrict_trace (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.horizo
     point := fun j hf hl => A.point (cast j) (hfirst j hf) (hlast j hl)
     endpoint_eq := ?_
     crossing := ?_ }
-  · exact eq_of_heq ((trace_point_heq_of_index_eq A ht
+  · exact eq_of_heq ((backwardPointTrace_point_heq_of_index_eq A ht
       (hfirst _ ((H.restrict a).activeStage_mono hst)) (hlast _ le_rfl)
       (H.activeStage_mono (by exact hst)) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx.symm))
@@ -122,11 +122,11 @@ private theorem restrict_trace_controlled (H : ObservedHistory.{u})
           ((H.restrict a).activeStage_mono hsv) ((H.restrict a).activeStage_mono hvt))
         (A.point (H.activeStage (lift_restricted_time H a v))
           (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))) :=
-      trace_point_heq_of_index_eq A (H.restrict_activeStage a v)
+      backwardPointTrace_point_heq_of_index_eq A (H.restrict_activeStage a v)
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hsv))
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hvt))
         (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))
-    have hm := curvature_sq_eq_of_metric_heq (H.restrict_stageAt a v)
+    have hm := curvature_normSq_eq_of_metric_heq (H.restrict_stageAt a v)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage v) v)
       (H.stageMetric (H.activeStage (lift_restricted_time H a v)) v)
       (H.restrict_sliceMetric a v) hp

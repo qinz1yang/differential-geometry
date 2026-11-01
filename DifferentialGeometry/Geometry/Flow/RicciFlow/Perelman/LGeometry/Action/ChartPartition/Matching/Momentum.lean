@@ -242,10 +242,10 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     rfl
   have huh0Fun : (uh 0).toFun = (u 0).toFun := by
     rw [huh0]
-    exact toFun_cast hthLen0 (u 0)
+    exact timeH1_toFun_cast hthLen0 (u 0)
   have huh1Fun : (uh 1).toFun = uHead.toFun := by
     rw [huh1]
-    exact toFun_cast hthLen1 uHead
+    exact timeH1_toFun_cast hthLen1 uHead
   have hthpos : ∀ i : Fin 2, th i.castSucc < th i.succ := by
     refine Fin.cases ?_ (Fin.cases ?_ (fun i ↦ Fin.elim0 i))
     · exact ht01
@@ -352,9 +352,9 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     let v0 : timeH1 E (t 1 - t 0) := hthLen0' ▸ v 0
     let v1 : timeH1 E (c - t 1) := hthLen1 ▸ v 1
     have hv0Fun : v0.toFun = (v 0).toFun := by
-      exact toFun_cast hthLen0'.symm (v 0)
+      exact timeH1_toFun_cast hthLen0'.symm (v 0)
     have hv1Fun : v1.toFun = (v 1).toFun := by
-      exact toFun_cast hthLen1.symm (v 1)
+      exact timeH1_toFun_cast hthLen1.symm (v 1)
     have hv0tar : MapsTo v0.toFun (Icc (0 : Real) (t 1 - t 0))
         (extChartAt I (p 0)).target := by
       rw [hv0Fun]
@@ -384,17 +384,17 @@ theorem lRegularizedAction_minimizer_momentum_pairing_eq
     have huh0Act : lChartAction S T (t 0) (p 0) (uh 0) =
         lChartAction S T (t 0) (p 0) (u 0) := by
       rw [huh0]
-      exact act_cast hthLen0 S T (t 0) (p 0) (u 0)
+      exact lChartAction_cast hthLen0 S T (t 0) (p 0) (u 0)
     have huh1Act : lChartAction S T (t 1) (p 0) (uh 1) =
         lChartAction S T (t 1) (p 0) uHead := by
       rw [huh1]
-      exact act_cast hthLen1 S T (t 1) (p 0) uHead
+      exact lChartAction_cast hthLen1 S T (t 1) (p 0) uHead
     have hv0Act : lChartAction S T (t 0) (p 0) v0 =
         lChartAction S T (t 0) (p 0) (v 0) := by
-      exact act_cast hthLen0'.symm S T (t 0) (p 0) (v 0)
+      exact lChartAction_cast hthLen0'.symm S T (t 0) (p 0) (v 0)
     have hv1Act : lChartAction S T (t 1) (p 0) v1 =
         lChartAction S T (t 1) (p 0) (v 1) := by
-      exact act_cast hthLen1.symm S T (t 1) (p 0) (v 1)
+      exact lChartAction_cast hthLen1.symm S T (t 1) (p 0) (v 1)
     simpa only [Fin.sum_univ_two, hfin0c, hfin1c, hth0, hth1, huh0Act,
       huh1Act, hv0Act, hv1Act] using hhead
   have hmom := lChartAction_momentum_eq_of_pair_minimality (I := I) S hS T th (p 0) uh hthpos hthreg

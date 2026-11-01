@@ -71,7 +71,7 @@ def edgePieceOriginal (M₂ : Set (W.pieceInterior ⊤)) : Set (W.pieceInterior 
     S.edgeBlockV i (S.boundaryOriginalMap x.val) = S.rho i ∧
       |S.edgeBlockU i (S.boundaryOriginalMap x.val)| < 4 * Δ * S.rho i}
 
-theorem edgeBlock_boundaryOriginalMap_BCF2K (x : W.pieceInterior ⊤) (j : W.pieceInterior ⊤) :
+theorem edgeBlockU_V_boundaryOriginalMap (x : W.pieceInterior ⊤) (j : W.pieceInterior ⊤) :
     letI := inducedMetricSpace S.completion.metric
     letI := S.completion.complete
     j ∈ S.family.edgeB.centres →
@@ -128,7 +128,7 @@ theorem heightEZ_original (hΔ : 1 ≤ Δ) (x i : W.pieceInterior ⊤) :
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := S.rho_pos i
   have hrx := S.rho_pos x
-  rw [(S.edgeBlock_boundaryOriginalMap_BCF2K x i hi).2] at hv
+  rw [(S.edgeBlockU_V_boundaryOriginalMap x i hi).2] at hv
   have hζ : S.family.edgeB.cutoff i x = 1 := by
     have h0 : S.rho i * (S.family.edgeB.cutoff i x - 1) = 0 := by
       rw [mul_sub, mul_one, hv, sub_self]
@@ -288,7 +288,7 @@ theorem BoundarySupplyCore.isClosed_edgePiece_original {Δ : ℝ} (hΔ : 2 ≤ �
     S.continuous_edgeBlock hΛ hΔ0 (le_trans hμ (by norm_num))
       (le_trans hτ (by norm_num)) hΔΛ hV hβ1 hb0 he
   have hVc : IsClosed S.heightSet := isClosed_le hTc continuous_const
-  have hblock := fun x j hj => S.edgeBlock_boundaryOriginalMap_BCF2K x j hj
+  have hblock := fun x j hj => S.edgeBlockU_V_boundaryOriginalMap x j hj
   have hERRu : ∀ j ∈ S.family.edgeB.centres, ∀ x,
       |S.edgeBlockU j (S.boundaryOriginalMap x.val) -
         S.rho j * (S.family.edgeB.coord j x * S.family.edgeB.cutoff j x)| <

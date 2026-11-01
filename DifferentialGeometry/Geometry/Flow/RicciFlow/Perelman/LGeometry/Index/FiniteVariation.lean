@@ -433,7 +433,7 @@ private theorem finite_piece_weighted_trace_bound
     2 * v * R (Fin.last n) v * delta ^ 2 ≤ 2 * (Module.finrank ℝ E : ℝ) * delta
   linarith only [hsum, hp]
 
-theorem lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+theorem lRegularizedLagrangian_continuousOn_and_lHamSq_intervalIntegrable_of_isLRegularizedGeodesicOn
     {E : Type uE} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E]
     {H : Type uH} [TopologicalSpace H]
@@ -579,7 +579,7 @@ theorem sum_integral_lRegularizedLagrangian_mul_add_scalar_le_of_variational_min
     have hcoeff (i : Fin (n + 1)) :
         ContinuousOn (lRegularizedLagrangian (S i) T (alpha i)) (Icc (a i) (b i)) ∧
           IntervalIntegrable (lHamSq (S i) T (alpha i)) volume (a i) (b i) :=
-      lagrangian_continuousOn_and_hamilton_intervalIntegrable_on_piece
+      lRegularizedLagrangian_continuousOn_and_lHamSq_intervalIntegrable_of_isLRegularizedGeodesicOn
         (E := E) (H := H) (I := I) (M := M i) (S i) (hS i) T (alpha i)
         ((halpha i).of_le (by decide : (8 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞)))
         (hlo i) (hab i).le (hhi i) (hreg i) (hgeo i)

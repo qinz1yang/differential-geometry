@@ -168,7 +168,7 @@ theorem ofReal_ten_lt_of_near_zero_stratum :
     · linarith [le_abs_self (β 2)⁻¹]
     · linarith [le_abs_self (β 3)⁻¹]
   have hεB0 : 0 < min (1 / 1000 : ℝ) (β 1 ^ 2 / 1000) := lt_min (by norm_num) (by positivity)
-  obtain ⟨P, hPc⟩ := exists_boundaryExportPacket_cusp_eq_BDRY3
+  obtain ⟨P, hPc⟩ := exists_adaptedBoundaryCollar_of_nearlyCuspidalBoundary
     (ε := min (1 / 1000) (β 1 ^ 2 / 1000)) B hcoll hder hK hδ6408 hεB0 (min_le_left _ _)
   have hsmall' : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
       ρ ((P.cusp.collar i).toFun q) ≤ β 1 ^ 3 / 2000 := by

@@ -21,12 +21,12 @@ private theorem prefix_initial_stage {H K : ObservedHistory.{u}} (h : H.IsPrefix
   have hh := h.presentation.stage_eq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_stage_zero] using hh
 
-theorem prefix_initial_metric {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
+theorem initialMetric_heq_of_isPrefixOf {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K) :
     HEq (K.initialMetric 0) (H.initialMetric 0) := by
   have hh := h.presentation.initialMetric_heq 0
   simpa only [Fin.cast_zero, ObservedHistory.restrict_initialMetric_zero, ObservedHistory.restrict_stage_zero] using hh
 
-theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
+theorem initial_card_add_volume_eq_of_isPrefixOf {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
     (v C B : ℝ) :
     (Nat.card (ConnectedComponents (K.stage 0).Carrier) : ℝ) +
         2 * (Real.exp (C * B) *
@@ -42,7 +42,7 @@ theorem prefix_initial_budget {H K : ObservedHistory.{u}} (h : H.IsPrefixOf K)
         (riemannianVolumeMeasure ThreeModel q.1.Carrier q.2 univ).toReal / v)
   have hpair : (⟨K.stage 0, K.initialMetric 0⟩ : Sigma fun P : OrientedThreeStage.{u} => P.Metric) =
       ⟨H.stage 0, H.initialMetric 0⟩ :=
-    Sigma.ext (prefix_initial_stage h) (prefix_initial_metric h)
+    Sigma.ext (prefix_initial_stage h) (initialMetric_heq_of_isPrefixOf h)
   change f ⟨K.stage 0, K.initialMetric 0⟩ = f ⟨H.stage 0, H.initialMetric 0⟩
   exact congrArg f hpair
 
@@ -92,7 +92,7 @@ theorem RetainedCoreHistory.exists_closedSlab_extension_to_horizon_of_volume_deb
     intro K hK
     have h := K.toHistory.eventCount_le_card_initial_add_volume_bound hv hC
       (hhorizon K hK) (hscalar K hK) (hdebit K hK)
-    rw [prefix_initial_budget (hprefix K hK) v C B] at h
+    rw [initial_card_add_volume_eq_of_isPrefixOf (hprefix K hK) v C B] at h
     exact h
   have hfinite : (RetainedCoreHistory.eventCount '' S).Finite := by
     apply (Set.finite_Iic ⌈budget⌉₊).subset
@@ -155,12 +155,12 @@ theorem RetainedCoreHistory.exists_extension_to_horizon_of_volume_debit
     H.exists_closedSlab_extension_to_horizon_of_volume_debit S hH hC hv hprefix hhorizon
       hend hscalar hdebit hproduce
   · let A' := A.ofStageZero (prefix_initial_stage (hprefix J hJ))
-      (prefix_initial_metric (hprefix J hJ))
+      (initialMetric_heq_of_isPrefixOf (hprefix J hJ))
     refine ⟨J, A', hJB, ⟨hprefix J hJ, ?_⟩,
       J, hJ, ObservedHistory.IsPrefixOf.refl _, rfl⟩
     exact (A.map_of_stageZero_heq _ _).symm
   · let K := J.extendHorizon B hB G hG
-    let A' := A.ofStageZero (prefix_initial_stage hp) (prefix_initial_metric hp)
+    let A' := A.ofStageZero (prefix_initial_stage hp) (initialMetric_heq_of_isPrefixOf hp)
     exact ⟨K, A', rfl, ⟨hp, (A.map_of_stageZero_heq _ _).symm⟩,
       J, hJ, J.extendHorizon_isPrefixOf_of_time_eq_horizon B hB G hG (hend J hJ), rfl⟩
 

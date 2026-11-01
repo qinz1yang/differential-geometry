@@ -209,7 +209,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le_late
       rw [BackwardPointTrace.endpoint_eq] at heq
       exact heq.symm.le.trans hb
     have h1 := ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp H.toHistory hlj q hb1 v
-    have h2 := initialMetric_inner_le_exp_of_normSq_le_at H.toHistory t q.val hb2 v
+    have h2 := initialMetric_inner_le_exp_of_normSq_le H.toHistory t q.val hb2 v
     rw [Real.sqrt_sq hΛ0] at h1 h2
     rw [SmoothRiemannianMetric.restrictOpen_inner]
     calc _ ≤ _ := h1
@@ -465,13 +465,13 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale_late :
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Q * R)) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R)) * ((t : ℝ) - u)) *
         (A / Real.sqrt R) < Dcap := by
-    rw [htu, sqrt_mul_exp_mul_div_sqrt_eq hQ.le hR]
+    rw [htu, sqrt_exp_metric_distortion_rescale hQ.le hR]
     exact hwin
   have h := hD H records hcan hRp hmp hζp recordsF δbound hdelta hδb qcan a₀ hqcan hHI hlow hbirth
     haq phi hphi hpinch u t hut hT₀u hlast hslabs hcurrent hfinal y (Q * R) (A / Real.sqrt R) Dcap
     θcap
     (div_pos hA (Real.sqrt_pos.mpr hR)) (by linarith) hQR (by linarith) hθΘ hDc hscal hwin'
-    (by rw [htu]; exact two_mul_mul_one_sub_le_of_le hc hT hQ hR hθ4 hθ)
+    (by rw [htu]; exact two_mul_mul_one_sub_le_of_thetaCap_bounds hc hT hQ hR hθ4 hθ)
   rwa [htu] at h
 
 end RetainedCoreHistory

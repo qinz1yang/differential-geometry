@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspRequest
 
 set_option autoImplicit false

@@ -139,7 +139,7 @@ theorem exists_twoSidedCollar_of_frontier_eq {P Q G : Set (EuclideanSpace ℝ (F
         · exact absurd hyQ (hJQ y h).2
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hupout h)
   obtain ⟨hCQ, hCout⟩ :=
-    collar_halves_of_upper_inside hQclosed hJdef.symm hρ' hρ'0 hup hlo
+    collar_halves_eq_image_Icc_of_upper_inside hQclosed hJdef.symm hρ' hρ'0 hup hlo
   exact ⟨W, ρ', hWpoly, hWU, hWnhd, hρ', hρ'0, hCQ, hCout⟩
 
 private theorem interior_union_eq_of_isClosed_of_disjoint {X : Type*} [TopologicalSpace X]

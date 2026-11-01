@@ -13,7 +13,7 @@ namespace DifferentialGeometry.MetricGeometry.Cfs15StageOutput
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [FiniteDimensional ℝ H]
   {k K : ℕ} {ε cw : ℝ} {S T : Set H} {r : H → ℝ} {P : H → Submodule ℝ H}
 
-theorem cfs14_clauses_CFSA (O : Cfs15StageOutput k K ε cw S T r P) :
+theorem smoothing_properties (O : Cfs15StageOutput k K ε cw S T r P) :
     ((∀ x ∈ S,
       hausdorffEDist (((fun y => (r x)⁻¹ • (y - x)) '' T) ∩ closedBall 0 ε⁻¹)
           (((fun y => (r x)⁻¹ • (y - x)) '' O.Z) ∩ closedBall 0 ε⁻¹) ≤ ENNReal.ofReal ε ∧
@@ -91,7 +91,7 @@ local instance instMetricCC14_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
+theorem exists_smoothing_on_cloud (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hεa10 : εa ≤ 1 / 10) :
     ∃ dstar : ℝ, 0 < dstar ∧ ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
         [CompactSpace X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -186,9 +186,9 @@ theorem cfs14_row_CFSA (st : Fin 3) (Kj : ℕ) (εa : ℝ) (hεa : 0 < εa) (hε
       h3.choose_spec.choose_spec.2.2 hδc hδcd hin.2.2.2 hcloud
   let O := Classical.choice hO
   refine ⟨O, ?_⟩
-  with_reducible exact O.cfs14_clauses_CFSA
+  with_reducible exact O.smoothing_properties
 
-theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
+theorem modulus_buffer_bound {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
     128 * Ξ⁻¹ * sg ≤ 1 / 5 := by
   have h1 : 128 * Ξ⁻¹ * sg ≤ 128 * Ξ⁻¹ * (Ξ / 640) :=
     mul_le_mul_of_nonneg_left hsg (by positivity)
@@ -197,7 +197,7 @@ theorem mo_buffer_CFSA {Ξ sg : ℝ} (hΞ : 0 < Ξ) (hsg : sg ≤ Ξ / 640) :
     norm_num
   linarith
 
-theorem cfs15_row_CFSA (st : Fin 3) (Kj : ℕ) :
+theorem exists_smoothing_modulus (st : Fin 3) (Kj : ℕ) :
     ∃ θ₁ : ℝ, 0 < θ₁ ∧ ∃ Ξ : ℝ → ℝ, Tendsto Ξ (𝓝[>] 0) (𝓝 0) ∧
       ∀ Γ, 0 < Γ → Γ < θ₁ → 0 < Ξ Γ ∧ Ξ Γ ≤ 1 / 10 ∧ ∃ cw : ℝ, 0 ≤ cw ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -252,7 +252,7 @@ theorem cfs15_row_CFSA (st : Fin 3) (Kj : ℕ) :
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hsgΞ plane hdim hcloud
   have hin := stage_inputs P.toLocalChartPackets hΛ hΔ hμ hτ he hLΛ st sel hsel hΞpos
-    hsg (mo_buffer_CFSA hΞpos hsgΞ)
+    hsg (modulus_buffer_bound hΞpos hsgΞ)
   have hrm := hin.2.2.1
   have hrmspec := hrm.choose_spec
   exact hcwspec.2 _ _ _ hin.1 hin.2.1 (fun x => sg * ρ (sel x)) plane hdim

@@ -213,7 +213,7 @@ private lemma chartLocalMeasure_open_pos_under_boundaryless [I.Boundaryless]
     exact measure_eq_zero_iff_ae_notMem.mpr hyNotW
   exact (ne_of_gt hW_pos) hW_zero
 
-lemma exists_open_neighborhood_positive
+lemma exists_open_neighborhood_gt_half
     {f : M → ℝ} {U : Set M} (hU : IsOpen U) (hfcont : ContinuousOn f U)
     {x : M} (hxU : x ∈ U) (hfx : 0 < f x) :
     ∃ V : Set M, IsOpen V ∧ x ∈ V ∧ V ⊆ U ∧ ∀ y ∈ V, f x / 2 < f y := by
@@ -264,7 +264,7 @@ private theorem localDivergence_chart_invariance_pos [I.Boundaryless]
     (localDivergence_continuousOn_baseSet (I := I) g β X).mono Set.inter_subset_right
   have hΔ_contOn : ContinuousOn Δ U := hα_contOn.sub hβ_contOn
   obtain ⟨V, hVopen, hxV, hVU, hΔ_pos⟩ :=
-    exists_open_neighborhood_positive (M := M) hUopen hΔ_contOn hxU hΔpos
+    exists_open_neighborhood_gt_half (M := M) hUopen hΔ_contOn hxU hΔpos
   obtain ⟨φ, hφ_smooth, hφ_compactSupport, hφ_support, hφ_nonneg, hφx_pos⟩ :=
     exists_smooth_bump_in_open (I := I) hVopen hxV
   have hsupp_overlap : tsupport φ ⊆ U := hφ_support.trans hVU
@@ -468,7 +468,7 @@ private theorem localDivergence_chart_invariance_pos [I.Boundaryless]
     have hφx_half_pos : 0 < φ x / 2 := by linarith
     obtain ⟨V₀, hV₀_open, hxV₀, hV₀_sub_V, hφ_pos_V₀⟩ :
         ∃ V₀ : Set M, IsOpen V₀ ∧ x ∈ V₀ ∧ V₀ ⊆ V ∧ ∀ y ∈ V₀, φ x / 2 < φ y :=
-      exists_open_neighborhood_positive (M := M) hVopen hφ_smooth.continuous.continuousOn
+      exists_open_neighborhood_gt_half (M := M) hVopen hφ_smooth.continuous.continuousOn
         hxV hφx_pos
     have hV₀_sub_α : V₀ ⊆ (chartAt H α).source := hV₀_sub_V.trans hV_sub_α
     have hμ_V₀_pos : 0 < chartLocalMeasure (I := I) g α V₀ :=

@@ -171,7 +171,7 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 private theorem lift_unit {x : M} (c : ℝ) :
     Tensor0SSpace.toModel
-        ((Tensor0SSpace.toRS0
+        ((Tensor0SSpace.toTensorRSSpace
             ((Tensor0SNabla.tensor0Iso I M x).symm c))
           (unitZeroSec (I := I) (M := M) x))
         (fun i : Fin 0 => Fin.elim0 i) = c := by

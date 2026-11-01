@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Compactness.Limits.A13bSeedVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LimitKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedKappaNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Compactness.Limits.A13bSeedVolume
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 

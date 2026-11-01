@@ -30,7 +30,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem localFaces_vertical_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem local_faces_vertical (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -53,8 +53,8 @@ theorem localFaces_vertical_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoo
         Rw.circle.cbase ∩ U = {c'' | c'' ∈ U ∧ ∀ f ∈ L, φ f c'' ≤ 0} :=
   Rw.localFaces_vertical F rimBase hrim
     (S.cut_edgeSet_inter_M₃_eq_vertical B hT hεr A zero hNb hcw Rw.edgeFacts)
-    (S.cover_at_OCL B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂
-    (fun x y hx hy hxy => S.cornerT_fibreConst_at_JN74 B hT hεr A zero Rw x y hx hy hxy) hc' hnf
+    (S.cut_cover_facts B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂
+    (fun x y hx hy hxy => S.cornerT_const_on_fibre B hT hεr A zero Rw x y hx hy hxy) hc' hnf
 
 end At
 

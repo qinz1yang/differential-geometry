@@ -87,43 +87,43 @@ theorem boundary_fibration (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
           p ∈ C.toChain.cuspFront i → C.toChain.stageMap st q = C.toChain.stageMap st p →
             q ∈ C.toChain.cuspFront i) ∧
         Nonempty (BoundaryZeroDomains C.toChain Bs) ∧
-        IsCompact C.toChain.M₁_BIFc ∧
-        C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-        frontier C.toChain.M₁_BIFc =
+        IsCompact C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+        frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
           (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
-        (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+        (∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
             Bs.source st))) ∧
         (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
           ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y)) ∧
         (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-            C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
+            C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∧
           Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-            C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ∧
+            C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ∧
           (∀ k : S.ZeroIdx, (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace k = Bs.fibre 2 y) ∧
           (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2,
               C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2) = {y}) ∧
-          (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2)).Finite ∧
-          frontier C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+          (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)).Finite ∧
+          frontier C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
           (∀ st : Fin 3, st ≠ 1 →
             IsClosed (Subtype.val ⁻¹'
-              (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩ Bs.source st)) : Set (Bs.base st)))) ∧
-        (∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.M₁_BIFc,
+              (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st)) : Set (Bs.base st)))) ∧
+        (∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.zeroDomainCuspCoreInteriorComplement,
           letI := cs
-          IsManifold (𝓡∂ 3) ∞ ↥C.toChain.M₁_BIFc ∧
-          ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥C.toChain.M₁_BIFc => x.1) ∧
-          (∀ x : ↥C.toChain.M₁_BIFc, Function.Bijective
-            (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.M₁_BIFc => y.1) x)) ∧
-          (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔
+          IsManifold (𝓡∂ 3) ∞ ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+          ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement => x.1) ∧
+          (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, Function.Bijective
+            (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.zeroDomainCuspCoreInteriorComplement => y.1) x)) ∧
+          (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, (𝓡∂ 3).IsBoundaryPoint x ↔
             x.1 ∈ (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i) ∧
-          CompactSpace ↥C.toChain.M₁_BIFc) ∧
-        (∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.M₁_BIFc,
+          CompactSpace ↥C.toChain.zeroDomainCuspCoreInteriorComplement) ∧
+        (∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.zeroDomainCuspCoreInteriorComplement,
           letI := cs
-          IsManifold (𝓡∂ 3) ∞ ↥C.toChain.M₁_BIFc ∧ CompactSpace ↥C.toChain.M₁_BIFc ∧
-          (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔
-            x.1 ∈ frontier C.toChain.M₁_BIFc)) ∧
+          IsManifold (𝓡∂ 3) ∞ ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧ CompactSpace ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+          (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, (𝓡∂ 3).IsBoundaryPoint x ↔
+            x.1 ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)) ∧
         ∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
         ∃ y₀ ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y₀ ∧
           cuspRatioBase i y₀ = 0 ∧

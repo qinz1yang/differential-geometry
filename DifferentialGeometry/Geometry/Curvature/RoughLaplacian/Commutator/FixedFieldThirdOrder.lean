@@ -114,7 +114,7 @@ private lemma tensor0S_zero_span (x : M) (τ : Tensor0SSpace 0 I x) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [BoundarylessManifold I M] [T2Space M] in
-lemma tensor0SAsRS_rs_unit (t : ℕ) (x : M) (W : TensorRSSpace 0 t I x) :
+lemma tensor0SToTensorRS_unitZeroSec (t : ℕ) (x : M) (W : TensorRSSpace 0 t I x) :
     tensor0SToTensorRS (I := I) (M := M) x
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace t I x from W)
           (unitZeroSec (I := I) (M := M) x)) = W := by
@@ -219,7 +219,7 @@ private lemma slotRead_covGrad_dir (g : SmoothRiemannianMetric I M) (k : ℕ)
             (unitZeroSec (I := I) (M := M) y))) w) =
       (tensorCov (I := I) g 0 k).toFun (fun z : M => P.toSection z) y w := by
   rw [curry_covGrad_unit_read (I := I) (M := M) g k P y w]
-  exact tensor0SAsRS_rs_unit (I := I) (M := M) k y _
+  exact tensor0SToTensorRS_unitZeroSec (I := I) (M := M) k y _
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 private lemma slotRead_covGrad_section (g : SmoothRiemannianMetric I M) (k : ℕ)
@@ -298,7 +298,7 @@ private lemma covApply_covApplyCovGradCc_slot_read
     rw [tensor0S_curry_covApply_slot0_leibniz_fib (I := I) (M := M) g s
       (covGrad (I := I) (M := M) g 0 s S) hVs hXs y]
     rw [tensor0SAsRS_sub (I := I) (M := M) s y]
-    rw [tensor0SAsRS_rs_unit (I := I) (M := M) s y]
+    rw [tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s y]
     rw [show tensor0SToTensorRS (I := I) (M := M) y
         ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s y
           ((show Tensor0SSpace 0 I y →L[ℝ] Tensor0SSpace (s + 1) I y from

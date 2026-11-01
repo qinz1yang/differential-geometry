@@ -68,7 +68,7 @@ theorem circleCbase_compact (Z : ZeroDomains Wc) :
 
 theorem circleRegion_eq (Z : ZeroDomains Wc) :
     (cutChoice Z).circleRegion =
-      {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
+      {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
         RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   ext x
   constructor

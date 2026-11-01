@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainE
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
 import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainEZComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 
 set_option autoImplicit false
 
@@ -32,8 +32,8 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       closedFamilyAtOriented K Wseq gseq T ∧ T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         (3 * R.later.circle.βc < R.later.excl.β₂ ∧
@@ -44,15 +44,15 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (0 < R.later.circle.γ ∧ R.later.circle.γ < 1 / 100 ∧ R.β 2 ≤ R.later.circle.γ / 2 ∧
             R.β 2 ≤ 1 / 10 ^ 7) ∧
           (∀ j, stageNbAt R.stage j ≤ T.Nb R.stage ∧ stageCwAt R.stage j ≤ T.cw R.stage) ∧
-          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
             R.later.scale.Λ < 1 / 10 ^ 6) ∧
         ∃ εr δ'cone Λz : ℝ, ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceOriented K R M δcone εr Λz,
               Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ ∧
               Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) ∧
-              (∀ p : M.X, 0 < closedVStarV4 T R.later.scale ∧
-                closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3) ∧
+              (∀ p : M.X, 0 < closedStaticVStar T R.later.scale ∧
+                closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3) ∧
               tcp01SupportBound + 1 ≤ (earlyDataShared K).N ∧
               (∀ i : M.X,
                 (tcp01CircleList F.family.toLocalChartFamily i).ncard +
@@ -89,10 +89,10 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
                   (1 + 2 * cgpProfileBound) * (5 / 4 * R.stage.c 2) < 1 / 1000 ∧ ∀ p : M.X,
                     MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) C.toChain.scale p ∧
                     |C.toChain.scale p - F.ρ p| ≤
-                      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+                      closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
                         F.ρ p ∧
                     (∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) C.toChain.scale p v| ≤
-                      closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+                      closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
                         Real.sqrt (M.gX.inner p v v)) ∧
                     0 < C.toChain.scale p := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
@@ -100,8 +100,8 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     exists_chainEStrategy K (closedStrategyCompleteC (earlyDataShared K))
   obtain ⟨T, hTU', hH, hlc, hfam⟩ :=
     exists_oriented_closed_realization K hK A hA Wseq gseq hf hg U'
-  have hTU : ClosedStrategyRefinesV4 T
-      (closedStrategyCompleteC (earlyDataShared K)) := hTU'.trans_RGC hU'U
+  have hTU : ClosedStaticStrategyRefines T
+      (closedStrategyCompleteC (earlyDataShared K)) := hTU'.trans hU'U
   have hbU' : ClosedStrategyBelow T U' := hTU'.below
   have hb : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)) :=
     hTU.below
@@ -109,7 +109,7 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hsc : ClosedStrategyBelow T (scaleStrategy (earlyDataShared K)) :=
     hrows.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
       (ClosedStaticThresholds.inf_below_left _ _))
-  have hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T := by
+  have hv : PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T := by
     refine ⟨?_, hC, closedScaleBudget_of_below hsc, ?_⟩
     · refine ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hlc, hTU.I₁_eq, ?_, ?_⟩
       · intro m p
@@ -141,7 +141,7 @@ theorem register_yields_chainEJAZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     let Fd := F.toDensityInstance
     have hcount := Fd.wholeSupportCounts hN hrows.below_partialRows
     refine ⟨M, F, Fd.raw_buffer hraw, (Fd.gram hgram).1,
-      fun p => Fd.volume_exit hv.toPartialClosedThresholdValidityV4 p,
+      fun p => Fd.volume_exit hv.toPartialClosedStaticThresholdValidity p,
       hcount.1, hcount.2.1, ?_, ?_⟩
     · intro j hj
       exact Fd.edge_maps hlfr j hj

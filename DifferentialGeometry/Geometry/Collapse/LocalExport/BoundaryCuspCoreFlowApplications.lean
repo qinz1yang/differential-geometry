@@ -19,9 +19,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-theorem original_cuspCore_relative_flow_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem originalBoundaryU_V_cuspCore_relative_flow (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     ∃ (K' : Set W.Carrier) (Φ : ℝ → Diffeomorph W.model W.model W.Carrier W.Carrier ∞),
       IsCompact K' ∧
@@ -37,19 +37,19 @@ theorem original_cuspCore_relative_flow_BCG6K (P : BoundaryCollarPacket W g K A 
   obtain ⟨K', Φ, hK', hK'N, hjoint, h0, hoff, -, hlev, -, -, hcore, hfront⟩ :=
     cuspCore_relative_flow hε (P.contMDiff_originalBoundaryU b)
       (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-      (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
+      (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b) (P.originalBoundaryV_eq_one_of_mem_safeBand b)
       (P.original (by norm_num) b)
   exact ⟨K', Φ, hK', hK'N, hjoint, h0, hoff, hlev, hcore, hfront⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
-local instance connectedSpace_annulusCircleCarrier_flow_BCG6K :
+local instance connectedSpace_annulusCircleCarrier_relative_flow :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-theorem doubleCusp_cuspCore_relative_flow_BCG6K (K : ℕ) (hK : 2 ≤ K) :
+theorem doubleCusp_cuspCore_relative_flow (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
-      ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
+      ∃ P : BoundaryCollarWithProductOrSeparation annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
           (1 / 6408) (1 / 1000),
         P.cusp.count = 2 ∧ ∀ b,
           ∃ (K' : Set annulusCircleCarrier.{u}.Carrier)
@@ -64,7 +64,7 @@ theorem doubleCusp_cuspCore_relative_flow_BCG6K (K : ℕ) (hK : 2 ≤ K) :
     (by norm_num) le_rfl (by norm_num) le_rfl
   refine ⟨a, ha, A, hA, P, hc, fun b => ?_⟩
   obtain ⟨K', Φ, hK', -, -, h0, hoff, -, hcore, hfront⟩ :=
-    P.toBoundaryCollarPacket.original_cuspCore_relative_flow_BCG6K le_rfl b
+    P.toBoundaryCollar.originalBoundaryU_V_cuspCore_relative_flow le_rfl b
   exact ⟨K', Φ, hK', h0, hoff, hcore, hfront⟩
 
 end DifferentialGeometry.Geometry.Collapse

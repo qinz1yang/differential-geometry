@@ -33,7 +33,7 @@ private local instance bundleReadingsBilinNormedGroup :
   ContinuousLinearMap.toNormedAddCommGroup
 
 omit [FiniteDimensional ℝ E] in
-theorem tendsto_bilin_apply₂ {X : Type*} {l : Filter X}
+theorem tendsto_bilinear_apply {X : Type*} {l : Filter X}
     {B : X → E →L[ℝ] E →L[ℝ] ℝ} {B₀ : E →L[ℝ] E →L[ℝ] ℝ} {u v : X → E} {u₀ v₀ : E}
     (hB : Tendsto B l (𝓝 B₀)) (hu : Tendsto u l (𝓝 u₀)) (hv : Tendsto v l (𝓝 v₀)) :
     Tendsto (fun i => B i (u i) (v i)) l (𝓝 (B₀ u₀ v₀)) := by
@@ -160,7 +160,7 @@ theorem tendsto_inner_of_tendsto_tangentBundle {r : ℕ∞} (hr : 1 ≤ r)
   have hc : ContinuousAt (chartCoeff G x₀) (ψ x₀) :=
     ((contDiffOn_chartCoeff G (FiniteSoul.two_le_coe_add_one hr) x₀).continuousOn).continuousAt
       ((isOpen_extChartAt_target x₀).mem_nhds (mem_extChartAt_target x₀))
-  have hlim := tendsto_bilin_apply₂ (hc.tendsto.comp hz) hra hrb
+  have hlim := tendsto_bilinear_apply (hc.tendsto.comp hz) hra hrb
   have h0 : chartCoeff G x₀ (ψ x₀) α β = G.inner x₀ α β := by
     have h := chartCoeff_mfderiv G x₀ (mem_extChartAt_source x₀) α β
     rwa [mfderiv_extChartAt_self_apply, mfderiv_extChartAt_self_apply] at h
@@ -254,7 +254,7 @@ theorem tendsto_pullback_inner_of_tendsto {r : ℕ∞} (hr : 1 ≤ r)
     rw [mapDerivNorm, norm_iteratedFDeriv_zero] at h0
     rw [Real.dist_eq, sub_zero, abs_of_nonneg dist_nonneg, dist_eq_norm, norm_sub_rev]
     exact h0.trans_lt (half_lt_self hε)
-  have hlim := tendsto_bilin_apply₂ hBlim hra hrb
+  have hlim := tendsto_bilinear_apply hBlim hra hrb
   have h0 : c z₀ α β = G.inner x₀ α β := by
     have h := chartCoeff_mfderiv G x₀ (mem_extChartAt_source x₀) α β
     rwa [mfderiv_extChartAt_self_apply, mfderiv_extChartAt_self_apply] at h

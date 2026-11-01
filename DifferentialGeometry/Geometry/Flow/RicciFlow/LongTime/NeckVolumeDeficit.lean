@@ -24,7 +24,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps : ℝ} {p : M}
 
 omit [SigmaCompactSpace M] in
-theorem spatialNeck_ball_capture_CX10 (nk : SpatialNeck g eps p)
+theorem spatialNeck_scaledBall_subset_cylinderImage (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     riemannianBallOf (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ⊆
       nk.map '' (univ ×ˢ Icc (-60 : ℝ) 60) := by
@@ -35,7 +35,7 @@ theorem spatialNeck_ball_capture_CX10 (nk : SpatialNeck g eps p)
   simpa only [show (60 : ℝ) / 2 = 30 by norm_num] using
     nk.ball_subset_closed_slab (by norm_num : (0 : ℝ) < 60) hbuffer
 
-theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
+theorem spatialNeck_scaledBallVolume_le_half_euclideanBallVolume (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30 ≤
       ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume * 30 ^ 3) := by
@@ -72,7 +72,7 @@ theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
   calc
     ballVolume (scaleMetric (metricScalarAt g p) nk.Q_pos g) p 30
       ≤ riemannianVolumeMeasure I3 M (scaleMetric (metricScalarAt g p) nk.Q_pos g)
-          (nk.map '' K) := measure_mono (spatialNeck_ball_capture_CX10 nk heps)
+          (nk.map '' K) := measure_mono (spatialNeck_scaledBall_subset_cylinderImage nk heps)
     _ ≤ ENNReal.ofReal (Real.sqrt ((1 + eps) ^ 3)) *
           riemannianVolumeMeasure IC Cylinder (nk.cylinder.metric 0) K := hvol
     _ ≤ ENNReal.ofReal 3 * ENNReal.ofReal (960 * Real.pi) :=
@@ -83,13 +83,13 @@ theorem spatialNeck_normalized_volume_deficit_CX10 (nk : SpatialNeck g eps p)
       dsimp [euclideanThreeUnitBallVolume]
       nlinarith [Real.pi_pos]
 
-theorem spatialNeck_volume_deficit_CX10 (nk : SpatialNeck g eps p)
+theorem spatialNeck_ballVolume_le_half_euclideanBallVolume (nk : SpatialNeck g eps p)
     (heps : eps ≤ 1 / 100) :
     ballVolume g p (30 / Real.sqrt (metricScalarAt g p)) ≤
       ENNReal.ofReal ((1 / 2 : ℝ) * euclideanThreeUnitBallVolume *
         (30 / Real.sqrt (metricScalarAt g p)) ^ 3) := by
   have hs : 0 < Real.sqrt (metricScalarAt g p) := Real.sqrt_pos.mpr nk.Q_pos
-  have h := spatialNeck_normalized_volume_deficit_CX10 nk heps
+  have h := spatialNeck_scaledBallVolume_le_half_euclideanBallVolume nk heps
   have hrad : Real.sqrt (metricScalarAt g p) *
       (30 / Real.sqrt (metricScalarAt g p)) = 30 := by field_simp
   change riemannianVolumeMeasure I3 M (scaleMetric (metricScalarAt g p) nk.Q_pos g)

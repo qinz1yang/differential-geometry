@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isPathLiftOn_contMDiffOn_C1_S86 {X Y : Type*}
+theorem isPathLiftOn_contMDiffOn_one {X Y : Type*}
     [TopologicalSpace X] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) X]
     [TopologicalSpace Y] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Y]
     {F : X → Y} (hF : IsLocalDiffeomorph (𝓡 3) (𝓡 3) ∞ F) {γ : ℝ → Y}

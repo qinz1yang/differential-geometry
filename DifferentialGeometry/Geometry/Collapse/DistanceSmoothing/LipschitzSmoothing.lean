@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Assembly
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.GlobalSmoothing
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.ChartMetric
 
 set_option autoImplicit false

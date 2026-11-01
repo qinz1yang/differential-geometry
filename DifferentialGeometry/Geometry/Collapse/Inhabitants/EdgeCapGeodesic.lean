@@ -307,7 +307,7 @@ theorem actualSampleEndpoint_equation :
   rw [actualSampleEndpoint_distance]
   rfl
 
-theorem actualSampleEndpoint_native_test :
+theorem realCollarPoint_derivative_secant_lt_hundredth :
     ‖mvfderiv (I := 𝓡 3) actualJ realCollarPoint actualSampleVector -
       (dist realCollarPoint actualSampleEndpoint)⁻¹ •
         (planeReferenceIsometry (planeComparisonMap physicalPlane realCollarPoint realCollarPoint

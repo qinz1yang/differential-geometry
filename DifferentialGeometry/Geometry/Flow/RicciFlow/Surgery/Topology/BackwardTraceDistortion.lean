@@ -218,7 +218,7 @@ private theorem normSq_stageMetric_le_of_backwardPointTrace
     (fun h => absurd (le_antisymm (Fin.le_last _) (h ▸ H.toHistory.activeStage_mono hvt)) hne)
     (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
       (H.toHistory.activeStage_mono hvt))
-  have hN := normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs hscal hM
+  have hN := normSq_le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs hscal hM
   calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
     _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring
 

@@ -207,7 +207,7 @@ private theorem christoffelCorrection_riem_norm_le_on_pouTsupport
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
 include manifold in
-lemma chrRiem_slotConjFactor_self_apply
+lemma chartTrivialization_chartLeviCivitaParallelCLM_apply_eq_christoffelCorrection
     (g : SmoothRiemannianMetric I M) (α : M)
     (X : Π b' : M, TangentSpace I b') {b : M}
     (hb : b ∈ (chartAt H α).source) (w : E) :
@@ -284,7 +284,7 @@ lemma christoffelChartConjugationFactor_basisVector_norm_le_on_pouTsupport
                 (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k))).comp
             (chartTrivializationLinearMapSymm (I := I) (M := M) α b)) w‖ ≤ Cχ * Cvec * ‖w‖ := by
     intro w
-    rw [chrRiem_slotConjFactor_self_apply (I := I) (M := M) g α
+    rw [chartTrivialization_chartLeviCivitaParallelCLM_apply_eq_christoffelCorrection (I := I) (M := M) g α
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) hb_source w, hX_triv]
     have hround :
         trivToE (I := I) α b (trivFromE (I := I) α b w) = w :=
@@ -336,7 +336,7 @@ lemma christoffelChartConjugation_inputSlotCLM_prodNorm_le_on_pouTsupport
     _ = (max C₀ 1) ^ r := by rw [Finset.prod_const]; simp
 
 omit [CompleteSpace E] in
-lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
+lemma slotOutputConjCLM_prod_norm_le_on_pouTsupport
     (g : SmoothRiemannianMetric I M) (s : ℕ) (α : M) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ {b : M}, b ∈ tsupport (fun x : M =>
@@ -371,7 +371,7 @@ lemma chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-lemma chrRiem_inputSlotChartKernel_apply_norm_le
+lemma inputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (i : Fin r) (b : M)
     (S : TensorRSModel r s ℝ E) :
@@ -393,7 +393,7 @@ lemma chrRiem_inputSlotChartKernel_apply_norm_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-lemma chrRiem_outputSlotChartKernel_apply_norm_le
+lemma outputSlotChartKernel_apply_norm_le
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (X : Π b' : M, TangentSpace I b') (l : Fin s) (b : M)
     (S : TensorRSModel r s ℝ E) :
@@ -413,7 +413,7 @@ lemma chrRiem_outputSlotChartKernel_apply_norm_le
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [T2Space M] [SigmaCompactSpace M] in
-lemma chrRiem_tensorRSTriv_baseSet_eq_chartSource (r s : ℕ) (α : M) :
+lemma tensorRSTriv_baseSet_eq_chartAt_source (r s : ℕ) (α : M) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun y : M => TensorRSSpace r s I y) α).baseSet =
       (chartAt H α).source := by
@@ -477,7 +477,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -509,7 +509,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport_local
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_inputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (inputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k i) (norm_nonneg _)
   have h_to :
@@ -567,7 +567,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
-    chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
+    slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
   refine ⟨Cfrom * Cprod * Cto,
     mul_nonneg (mul_nonneg (le_of_lt hCfrom_pos) hCprod_nn) (le_of_lt hCto_pos), ?_⟩
   intro T b hb k l
@@ -576,7 +576,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -608,7 +608,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport_loca
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_outputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (outputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k l) (norm_nonneg _)
   have h_to :

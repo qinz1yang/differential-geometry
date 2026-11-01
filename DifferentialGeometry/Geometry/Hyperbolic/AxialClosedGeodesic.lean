@@ -84,7 +84,7 @@ private theorem projection_projective_smul
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -99,21 +99,21 @@ private theorem projection_projective_smul
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
-      let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_negative x₀ hsec i
+      let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
         (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
       ∀ (b : σ.range) (z : H₃),
-        normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+        normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
           ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
             (b : ProjectiveOrthogonalGroup.PO 3 1) z) =
-        normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i z := by
+        normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i z := by
   let _ : Inhabited M := ⟨x₀⟩
   let _ : LocallyPathConnectedSpace H := I.toHomeomorph.isOpenEmbedding.locallyPathConnectedSpace
   let _ : LocallyPathConnectedSpace M := ChartedSpace.locallyPathConnectedSpace H M
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
@@ -129,7 +129,7 @@ private theorem projection_projective_smul
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   dsimp only
   intro i b z
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_negative x₀ hsec i
+  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let σ := (Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
     (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
   obtain ⟨δ, hδ⟩ := b.property
@@ -138,10 +138,10 @@ private theorem projection_projective_smul
     ((DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul (σ δ) z) =
       ρ δ (Hyperboloid.hUpperIsometryEquiv 3 z) at hJ
   rw [hδ] at hJ
-  let e := normalizedUniversalCoverIsometryEquiv g hg (-1 / 4) quarter_negative x₀ hsec i
+  let e := normalizedUniversalCoverIsometryEquiv g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   exact (congrArg (fun w : Hyperboloid E₃ => UniversalCover.proj (e w)) hJ).trans
     (proj_normalizedUniversalCoverDeckRepresentation
-      g hg (-1 / 4) quarter_negative x₀ hsec i δ (Hyperboloid.hUpperIsometryEquiv 3 z))
+      g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i δ (Hyperboloid.hUpperIsometryEquiv 3 z))
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
@@ -156,7 +156,7 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -171,7 +171,7 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))),
-      let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_negative x₀ hsec i
+      let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let Γ := ((Hyperboloid.projectiveOrthogonalGroupEquiv 2 :
         (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ).range
       ∀ (ξ η : B₃) (hne : ξ ≠ η) (y : H₃) (r : ℝ),
@@ -185,9 +185,9 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
           τ ≠ 0 ∧ 0 < 2 * |τ| ∧ 2 * |τ| ≤ 4 * r ∧
           (∀ t : ℝ, (DifferentialGeometry.HyperbolicAction.poMulAction (by decide)).smul
             ((a : ProjectiveOrthogonalGroup.PO 3 1) ^ 2) (rayTo y ξ t) = rayTo y ξ (t + τ)) ∧
-          (∀ t : ℝ, γ t = normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative
+          (∀ t : ℝ, γ t = normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
             x₀ hsec i (rayTo y ξ (t / 2))) ∧
-          γ 0 = normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i y ∧
+          γ 0 = normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i y ∧
           Function.Periodic γ (2 * |τ|) ∧ ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
           (∀ t : ℝ, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
             (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1) ∧
@@ -199,7 +199,7 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
@@ -215,18 +215,18 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   dsimp only
   intro i ξ η hne y r hy hthin
-  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) quarter_negative x₀ hsec i
+  let ρ := normalizedUniversalCoverDeckRepresentation g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let Φ := Hyperboloid.projectiveOrthogonalGroupEquiv 2
   let σ := (Φ : (Hyperboloid E₃ ≃ᵢ Hyperboloid E₃) →* ProjectiveOrthogonalGroup.PO 3 1).comp ρ
   let Γ := σ.range
-  let F := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let F := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let := EquivariantMap.subAction (by decide : 1 ≤ 3) Γ
   have hfree : IsCancelSMul Γ H₃ :=
     isCancelSMul_projective_range_normalizedUniversalCoverDeckRepresentation
-      g hg (-1 / 4) quarter_negative x₀ hsec i
+      g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have htorsion (a : Γ) (ha : IsOfFinOrder a) : a = 1 :=
     (projective_range_normalizedUniversalCoverDeckRepresentation_isOfFinOrder_iff_eq_one
-      g hg (-1 / 4) quarter_negative x₀ hsec i a).mp ha
+      g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i a).mp ha
   obtain ⟨a, τ, ha, ha2, hshort, hτeq, hτ, hτbound, hshift⟩ :=
     AxisGeometry.exists_short_shift_sq_of_mem_axial_thinRegion
       (by decide) Γ ξ η hne hy hthin htorsion hfree
@@ -251,7 +251,7 @@ theorem exists_periodic_geodesic_of_mem_axial_thinRegion
       _ = 4 * r := by ring
   have hball : F '' Metric.ball y (2 * r) = riemannianBallOf g (F y) (4 * r) := by
     have hb := image_ball_normalizedUniversalCoverProjection_original_metric
-      g hg (-1 / 4) quarter_negative x₀ hsec i y (4 * r)
+      g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i y (4 * r)
     have hradius : Real.sqrt (-(-1 / 4 : ℝ)) * (4 * r) = 2 * r := by
       norm_num [Real.sqrt_div, Real.sqrt_one]
       ring

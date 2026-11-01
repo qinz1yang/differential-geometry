@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Sobolev.Chart
 open DifferentialGeometry.Analysis.Sobolev.Intrinsic
 open DifferentialGeometry.Analysis.Sobolev.IntrinsicLp
 
-lemma exists_bound_continuous_compactSpace
+lemma exists_abs_le_of_continuous_of_compactSpace
     [CompactSpace M] {f : M → ℝ} (hf : Continuous f) :
     ∃ C : ℝ, 0 ≤ C ∧ ∀ x : M, |f x| ≤ C := by
   by_cases hM : Nonempty M
@@ -66,7 +66,7 @@ private lemma continuous_memLp_of_compactSpace
       (I := I) (M := M) g
   have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
     hf.aestronglyMeasurable
-  obtain ⟨C, _hC_nn, hC⟩ := exists_bound_continuous_compactSpace hf
+  obtain ⟨C, _hC_nn, hC⟩ := exists_abs_le_of_continuous_of_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
 lemma memLp_g_norm_gradFun_smooth
@@ -273,7 +273,7 @@ private lemma exists_bound_g_norm_gradFun
           (DifferentialGeometry.Geometry.Operator.gradFun
             (I := I) g u x)) ≤ C := by
   have hcont := continuous_g_norm_gradFun (I := I) (M := M) g hu
-  obtain ⟨C, hC_nn, hC_bound⟩ := exists_bound_continuous_compactSpace
+  obtain ⟨C, hC_nn, hC_bound⟩ := exists_abs_le_of_continuous_of_compactSpace
     (M := M) (f := fun x : M => Real.sqrt
         (g.inner x
           (DifferentialGeometry.Geometry.Operator.gradFun

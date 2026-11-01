@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.StageClouds
 import DifferentialGeometry.Geometry.Metric.LargeCloudSmoothingRows
 
@@ -47,7 +47,7 @@ local instance instMetricCC14L_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs1213_actual_inputs_CFSA {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem cloud_totally_bounded_and_scale_comparable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -108,11 +108,11 @@ theorem cfs12_actual_cover_CFSA (st : Fin 3) (bb : ℝ) (hbb : 1 ≤ bb) :
           I ⊆ gafCloud P.toLocalChartFamily P.zero st ∧
           (⋃ x ∈ gafCloud P.toLocalChartFamily P.zero st, ball x (8 * bb * (sg * ρ (sel x)))) ⊆
             ⋃ i ∈ I, ball i (20 * bb * (sg * ρ (sel i))) := by
-  obtain ⟨C, E, δ₀, hδ₀, hker⟩ := cfs12_row_CFSA.{0} (gafStageDim st) bb (5 / 3) hbb (by norm_num)
+  obtain ⟨C, E, δ₀, hδ₀, hker⟩ := exists_finite_cover_spectral_projection_approximation.{0} (gafStageDim st) bb (5 / 3) hbb (by norm_num)
   refine ⟨δ₀, hδ₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P
     hΛ hΔ hμ hτ he hLΛ sel hsel sg hsg hbsg plane hdim δc hδc hδcd hcloud
-  have hin := cfs1213_actual_inputs_CFSA P hΛ hΔ hμ hτ he hLΛ st sel hsel hbb hsg hbsg
+  have hin := cloud_totally_bounded_and_scale_comparable P hΛ hΔ hμ hτ he hLΛ st sel hsel hbb hsg hbsg
   have h3 := hin.2.2.1
   obtain ⟨rmin, h3'⟩ := h3
   obtain ⟨R, h3''⟩ := h3'

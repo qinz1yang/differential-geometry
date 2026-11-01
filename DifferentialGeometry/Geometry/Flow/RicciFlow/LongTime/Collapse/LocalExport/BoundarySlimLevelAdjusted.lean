@@ -56,7 +56,7 @@ theorem slim_level_standard (hc : c 2 < 1 / 1000) (hK : 5 ≤ K) (j : S.SlimIdx)
     Manifold.locallyCompact_of_finiteDimensional (𝓡 3)
   obtain ⟨-, hΔ, -, -, -, -, -, -, -, h1Δ, -⟩ := C.std
   have hj : j.1 ∈ S.family.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
-  obtain ⟨H, hH0, hH1, hder⟩ := C.slim_final_deriv_close_OWF hc
+  obtain ⟨H, hH0, hH1, hder⟩ := C.exists_slimKappa_comp_stageMap_deriv_close hc
   have hU := S.isOpen_slimY j
   have h56 : ∀ y ∈ S.slimY j, |S.slimEta j.1 y| < 6 * (10 ^ 5 * Δ) := fun y hy => by
     have := hy.2

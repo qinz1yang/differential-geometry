@@ -37,7 +37,7 @@ theorem fwd_scalar_lower (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticS
   let x' : G.terminalRegularOpen := ⟨y, hyG⟩
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
     change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
-    rw [sliceSlabR_metric_time_O3 F s]
+    rw [sliceSlab_metric_time F s]
     rfl
   have hder := sliceHistory_eventSlabsDerivative Hp s Ctime q₀ hP2 hq
   have hfin := slice_hfinal Hp s Ctime q₀ hP2 hq

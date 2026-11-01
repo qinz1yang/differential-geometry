@@ -29,7 +29,7 @@ section At
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 end At
 
@@ -45,7 +45,7 @@ theorem register_yields_closed_rows_gate2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S)
-              (zero : ZSP02SmoothExit74 S)
+              (zero : ZeroDomainExit S)
               (X : SlimExit74 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
               (facts : EdgeCutFacts74
@@ -54,7 +54,7 @@ theorem register_yields_closed_rows_gate2 (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
               (cf : CircleCutFacts74
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
-              (faces : EDP05HorizontalExitU74
+              (faces : JunctionFaceExitWithCharts
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero)
                 (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab zero X)
                 (S.edgeExitAt2 B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab zero facts)

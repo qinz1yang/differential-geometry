@@ -53,7 +53,7 @@ theorem exists_prime_geometric_decomposition_of_blockPresentation
     intro i
     rcases hpieces i with ⟨g, -⟩ | ⟨d, B, hB, hp⟩
     · exact ⟨g⟩
-    · obtain ⟨G⟩ := B.exists_openInteriorGeometry hB hp torusMappingClassLinear_holds hA
+    · obtain ⟨G⟩ := B.exists_openInteriorGeometry_of_torusMappingClassLinear hB hp torusMappingClassLinear_holds hA
       exact ⟨transportInteriorGeometry
         (componentInteriorDiffeomorph T.cutCarrier T.components i).symm G⟩
   exact exists_prime_geometric_decomposition_of_isPrime_of_geometry Q
@@ -69,7 +69,7 @@ theorem exists_prime_geometric_decomposition_of_closedTerminal
     ∃ P : PrimeDecomposition Q,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) :=
   exists_prime_geometric_decomposition_of_isPrime_of_nonempty (T.isPrime_of_nonneg hnon)
-    (geometricDecomposition_of_seifertFactor hC (goodBlockUnionGeometry_unconditional hA hC)
+    (geometricDecomposition_of_seifertFactor hC (goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock hA hC)
       T.factor)
 
 theorem exists_prime_geometric_decomposition_of_frozen_of_prot_eq_empty

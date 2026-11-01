@@ -42,9 +42,9 @@ theorem isInteriorPoint_of_height_pos {δ : ℝ} {X : Set W.Carrier}
   have h := (e.boundary_preimage hp).mp hb
   linarith
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
 theorem level_le_ninety_of_height_le_two {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : p.2.val 0 ≤ 2) : P.level b ((P.cusp.collar b).toFun p) ≤ 90 := by
@@ -257,6 +257,6 @@ theorem heightUnit_du_gt {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(�
 theorem one_sub_mul_c₃_gt {c₃ : ℝ} (h : c₃ < 1 / 100000) : 99 / 100 < 1 - 102 / 100 * c₃ := by
   linarith
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

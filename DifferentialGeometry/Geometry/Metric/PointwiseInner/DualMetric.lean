@@ -246,7 +246,7 @@ private lemma natAdd_ne_castAdd {r s : ℕ} (j : Fin s) (i : Fin r) :
     Fin.natAdd r j ≠ Fin.castAdd s i := fun h => castAdd_ne_natAdd i j h.symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-lemma update_castAdd_first
+lemma update_castAdd_eq_update
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun k : Fin r => Function.update v (Fin.castAdd s i) c (Fin.castAdd s k)) =
       Function.update (fun k : Fin r => v (Fin.castAdd s k)) i c := by
@@ -261,7 +261,7 @@ lemma update_castAdd_first
     exact hk (Fin.castAdd_injective r s h.symm).symm
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-lemma update_castAdd_first_noop_last
+lemma update_castAdd_apply_natAdd
     {r s : ℕ} (v : Fin (r + s) → E) (i : Fin r) (c : E) :
     (fun j : Fin s => Function.update v (Fin.castAdd s i) c (Fin.natAdd r j)) =
       (fun j : Fin s => v (Fin.natAdd r j)) := by
@@ -271,7 +271,7 @@ lemma update_castAdd_first_noop_last
   rw [ite_eq_right (natAdd_ne_castAdd j i)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-lemma update_natAdd_last_noop_first
+lemma update_natAdd_apply_castAdd
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin r => Function.update v (Fin.natAdd r j) c (Fin.castAdd s k)) =
       (fun k : Fin r => v (Fin.castAdd s k)) := by
@@ -281,7 +281,7 @@ lemma update_natAdd_last_noop_first
   rw [ite_eq_right (castAdd_ne_natAdd k j)]
 
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [Module.Finite ℝ E] in
-lemma update_natAdd_last
+lemma update_natAdd_eq_update
     {r s : ℕ} (v : Fin (r + s) → E) (j : Fin s) (c : E) :
     (fun k : Fin s => Function.update v (Fin.natAdd r j) c (Fin.natAdd r k)) =
       Function.update (fun k : Fin s => v (Fin.natAdd r k)) j c := by
@@ -370,40 +370,40 @@ private noncomputable def lowerAllUpperIndicesML
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
       rw [separableFormAt_update_add,
           ContinuousLinearMap.map_add,
           add_apply]
     · intro j'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
       rw [ContinuousMultilinearMap.map_update_add]
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
       rw [separableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
     · intro j'
       simp only [lowerAllUpperIndicesFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]

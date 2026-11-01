@@ -238,7 +238,7 @@ theorem sec_eq
 
 omit [IsManifold I ∞ M] [IsManifold I 2 M] in
 omit [IsManifold I ∞ M] [IsManifold I 2 M] in
-theorem quad02_sec_eq
+theorem quadraticForm_eq_twoTensorSecToFamily
     (S : TwoTensorSecFamily (I := I) (M := M))
     (t : Real) (x : M) (v : TangentSpace I x) :
     quad02 (I := I) (M := M) (S t x) v =

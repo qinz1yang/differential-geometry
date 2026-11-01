@@ -70,7 +70,7 @@ private theorem mapCPConvergenceOn_const_family
   exact (le_of_eq ContinuousMultilinearMap.opNorm_zero).trans hε.le
 
 omit [FiniteDimensional ℝ E] [ContinuousDualEquiv E] in
-theorem mapCPConvergenceOn_jet_of_C2 {U : Set E} (hU : IsOpen U)
+theorem mapCPConvergenceOn_jet_of_contDiffOn_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     {K : Set E} (hKU : K ⊆ U) (hconv : MapCPConvergenceOn K 2 b bInf) :
@@ -126,7 +126,7 @@ theorem raisedKoszulOp_contDiffOn_of_domain [FiniteDimensional ℝ E]
   change ContDiffOn ℝ n (fun x => post (Ring.inverse (gram (g x))) (riesz (D x))) U
   exact post.isBoundedBilinearMap.contDiff.comp₂_contDiffOn hinv hriesz
 
-theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
+theorem mapCPConvergenceOn_raisedKoszulOp_of_contDiffOn_two {U : Set E} (hU : IsOpen U)
     {b : ℕ → E → E →L[ℝ] E →L[ℝ] ℝ} {bInf : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ∀ i, ContDiffOn ℝ 2 (b i) U) (hbInf : ContDiffOn ℝ 2 bInf U)
     (hbco : ∀ i, ∀ x ∈ U, IsCoercive (b i x)) (hco : ∀ x ∈ U, IsCoercive (bInf x))
@@ -152,7 +152,7 @@ theorem mapCPConvergenceOn_raisedKoszulOp_of_C2 {U : Set E} (hU : IsOpen U)
     mapCPConvergenceOn_const_family S 1 (fun p => raisedKoszulOp p.1 p.2)
   have hmap : MapsTo (fun x => (bInf x, fderiv ℝ bInf x)) U V := fun x hx => hco x hx
   have hmapk : ∀ i, MapsTo (fun x => (b i x, fderiv ℝ (b i) x)) U V := fun i x hx => hbco i x hx
-  have hjetconv := mapCPConvergenceOn_jet_of_C2 hU hb hbInf hKU hconv
+  have hjetconv := mapCPConvergenceOn_jet_of_contDiffOn_two hU hb hbInf hKU hconv
   have hP : ProperSpace ((E →L[ℝ] E →L[ℝ] ℝ) × (E →L[ℝ] E →L[ℝ] E →L[ℝ] ℝ)) :=
     FiniteDimensional.proper ℝ _
   have h := MapCPConvergenceOn.comp_finite (p := 1) hU hV hK hKU hjetconv hconst
@@ -175,7 +175,7 @@ theorem exists_short_geodesics_of_contDiff_two {U : Set E} (hU : IsOpen U)
     raisedKoszulOp_contDiffOn (hc.of_le (by norm_num))
       (hc.fderiv_of_isOpen hU (by norm_num : (1 : WithTop ℕ∞) + 1 ≤ 2)) hcco
   exact exists_short_geodesics_of_isCompact hU (fun i => hΓ (hb i) (hbco i)) (hΓ hbInf hco)
-    (fun K hK hKU => mapCPConvergenceOn_raisedKoszulOp_of_C2 hU hb hbInf hbco hco hK hKU
+    (fun K hK hKU => mapCPConvergenceOn_raisedKoszulOp_of_contDiffOn_two hU hb hbInf hbco hco hK hKU
       (hconv K hK hKU)) hC hCU
 
 end DifferentialGeometry.Analysis.ODE.GeodesicLimits

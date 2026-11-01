@@ -56,10 +56,10 @@ theorem cuspFnLink {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       C.toChain.cuspCore i ∩ near = {x | x ∈ near ∧ chainBoundaryU C.toChain.E i x -
         40 * chainBoundaryV C.toChain.E i x ≤ 0} := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
+  have hBI := (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3
+  have hBFM := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3
   have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
-  let P := S.packet.toBoundaryCollarPacket
+  let P := S.packet.toBoundaryCollar
   let u := chainBoundaryU C.toChain.E
   let v := chainBoundaryV C.toChain.E
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u i) :=

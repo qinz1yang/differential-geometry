@@ -41,7 +41,7 @@ theorem covDerivAlong_velocity_norm_le_of_reference_geodesic
     hbetaC2.mdifferentiableAt (by norm_num)
   have hacc : covDerivAlong g beta
       (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g beta t hbetaC2
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g beta t hbetaC2
       (IsGeodesicAt.hasGeodesicEquationAt (I := I) g hbeta)
   have hzero : Real.sqrt (g.inner (beta t)
       (covDerivAlong g beta (fun s ↦ mfderiv 𝓘(ℝ, ℝ) I beta s (1 : ℝ)) t)

@@ -31,7 +31,7 @@ open DifferentialGeometry.Analysis.Laplacian.DiffChartChosenFirstPartial
 open DifferentialGeometry.Analysis.Laplacian.CanonicalDerivedChartBilinearH1ComplData
 open DifferentialGeometry.Analysis.Laplacian.TwiceDifferentiatedVariationalIdentity
 open DifferentialGeometry.Analysis.Laplacian.ChosenFChartDerivMemW1p
-open DifferentialGeometry.Analysis.Laplacian.BaseFChartMemW22
+open DifferentialGeometry.Analysis.Laplacian.BaseFChart
 open DifferentialGeometry.Analysis.Laplacian.DiffChartEffectiveSource
 open DifferentialGeometry.Analysis.Laplacian.DiffChartSecondOrderEffectiveSource
 open DifferentialGeometry.Analysis.Laplacian.ChosenThirdMixedPartialChartPushed
@@ -170,9 +170,9 @@ def ofBase
     set D := chartBilinearH1ComplDataOfLaplacianDomain
       (I := I) (M := M) g α hu_h_lap with hD_def
     have h_base := D.variational_identity ψ hψ_smooth hψ_cs hψ_support
-    have h_wp_ae := base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+    have h_wp_ae := weakPartial_ae_eq_chartPushedChosenFirstPartial
       (I := I) (M := M) g α hu_h
-    have h_u_ae := base_u_chart_aeEq_chartPushed
+    have h_u_ae := uChart_ae_eq_chartPushed
       (I := I) (M := M) g α hu_h_lap
     have h_principal_eq :
         ∫ y in chartTargetEuclid (I := I) (M := M) α,
@@ -196,7 +196,7 @@ def ofBase
             (volume : Measure EuclN).restrict
               (chartTargetEuclid (I := I) (M := M) α)]
           chartPushedChosenFirstPartial (I := I) (M := M) g α u_h i :=
-        fun i => base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+        fun i => weakPartial_ae_eq_chartPushedChosenFirstPartial
           (I := I) (M := M) g α hu_h i
       have h_ae_eqs : ∀ i,
           ∀ᵐ y ∂((volume : Measure EuclN).restrict
@@ -310,7 +310,7 @@ def ofDiff
       rw [chosenMthMixed_two_cons_const_eq_chosenSecond
         (I := I) (M := M) g α u_h i l]
     have h_wp_ae :=
-      base_weak_partial_ae_eq_chartPushedChosenFirstPartial
+      weakPartial_ae_eq_chartPushedChosenFirstPartial
         (I := I) (M := M) g α hu_h l
     have h_mass_eq :
         ∫ y in chartTargetEuclid (I := I) (M := M) α,

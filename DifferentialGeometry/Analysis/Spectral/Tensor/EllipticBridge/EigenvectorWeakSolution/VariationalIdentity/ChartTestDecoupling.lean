@@ -42,7 +42,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma covGradBundle_trivFibre_eq
+lemma covGradBundle_trivializationAt_snd
     (r s : ℕ) (α : M) (b : M)
     (Φ : TangentSpace I b →L[ℝ] TensorRSSpace r s I b) :
     (trivializationAt (E →L[ℝ] TensorRSModel r s ℝ E)
@@ -105,7 +105,7 @@ theorem tensorChartComponentRaw_prependCovGradSlot
   rw [covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_base Φ]
   rw [tensorChartComponentProjection_apply,
     covGradModelEquiv_apply (E := E) r s]
-  rw [covGradBundle_trivFibre_eq (I := I) (M := M) r s α b Φ]
+  rw [covGradBundle_trivializationAt_snd (I := I) (M := M) r s α b Φ]
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   have hsymmL : (trivializationAt E (TangentSpace I) α).symmL ℝ b
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =
@@ -212,7 +212,7 @@ theorem tensorChartComponentRaw_covDerivAlongGrad
   have hb_chart : b ∈ (chartAt H α).source :=
     symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
   have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-    chartBasePoint_mem_goodSet (I := I) (M := M) α hy
+    chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet := by
     rw [TangentBundle.trivializationAt_baseSet]; exact hb_chart
   have hy_pre : (toEuclidean (E := E)).symm y ∈ (extChartAt I α).target := by

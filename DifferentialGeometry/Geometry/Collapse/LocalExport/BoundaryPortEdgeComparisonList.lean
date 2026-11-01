@@ -308,7 +308,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem egp02_edge_cutoff_eq_zero_of_unlisted_BAUGP
+theorem edge_cutoff_eq_zero_of_not_mem_comparisonList
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {i j x : X}
     (hj : j ∈ L.edgeB.centres) (hjl : j ∉ edgeComparisonList L i) (hx : x ∈ ball i (20 * Δ * ρ i)) :
     L.edgeB.cutoff j x = 0 := by

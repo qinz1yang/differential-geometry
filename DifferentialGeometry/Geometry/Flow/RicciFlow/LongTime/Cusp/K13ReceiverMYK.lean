@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.RegularDisk
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isEmbedding_of_HC_clauses_of_no_transverse_MYK
+theorem isEmbedding_of_HC_clauses_of_no_transverse
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)

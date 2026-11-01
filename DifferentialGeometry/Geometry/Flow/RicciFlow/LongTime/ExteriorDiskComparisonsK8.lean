@@ -46,7 +46,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
 include htransport
 
-theorem hasExteriorDiskComparisonsAfter_of_transport_K8 :
+theorem hasExteriorDiskComparisonsAfter_of_transport :
     hasExteriorDiskComparisonsAfter O W T γ := by
   intro t₀ ht₀ ε hε
   obtain ⟨δ, hδ, hd⟩ := htransport t₀ ht₀ ε hε
@@ -55,11 +55,11 @@ theorem hasExteriorDiskComparisonsAfter_of_transport_K8 :
     t₀ ht₀ ε δ (fun t ht h => (hd t ht h).1) (fun t ht h => (hd t ht h).2) t ht hdist
   simpa only [exteriorDiskArea_eq O W T γ t₀ ht₀, exteriorDiskArea_eq O W T γ t ht] using h
 
-theorem continuousOn_exteriorDiskArea_of_transport_K8
+theorem continuousOn_exteriorDiskArea_of_transport
     (hmin : hasExteriorDiskMinimizersAfter O W T γ) :
     ContinuousOn (exteriorDiskArea O W T γ) (Ici T) :=
   continuousOn_exteriorDiskArea_of_local_comparisons O W T γ hmin
-    (hasExteriorDiskComparisonsAfter_of_transport_K8 O W T γ htransport)
+    (hasExteriorDiskComparisonsAfter_of_transport O W T γ htransport)
 
 end Transport
 

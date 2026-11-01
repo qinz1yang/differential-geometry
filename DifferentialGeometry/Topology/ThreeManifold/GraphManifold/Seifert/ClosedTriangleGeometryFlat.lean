@@ -78,7 +78,7 @@ def closedTriangleFlatDecomposition : GeometricDecomposition Q where
   carrier := NoCuts.carrier Q
   components := NoCuts.components Q
   boundary := NoCuts.boundary Q
-  assembly := NoCuts.assembly Q
+  smoothGluing := NoCuts.smoothGluing Q
   reconstruction := NoCuts.reconstruction Q
   incompressible := fun i => i.elim0
   leftPiece := fun i => i.elim0
@@ -92,7 +92,7 @@ def closedTriangleFlatDecomposition : GeometricDecomposition Q where
 theorem closedTriangleBlockGeometry_of_flat (B : SeifertBlock (NoCuts.carrier Q) d)
     (hc : d.ports = 0) (h3 : d.cones.length = 3) (h0 : d.orbChi = 0) :
     Nonempty (GeometricDecomposition Q) := by
-  obtain ⟨C⟩ := B.exists_closed_charts_unconditional hc
+  obtain ⟨C⟩ := B.nonempty_seifertBlockCharts_of_ports_eq_zero hc
   obtain ⟨D⟩ := CompactShape.exists_foldData_flat (C.closedEuclidShape hc h3 h0).toCompactShape rfl
   exact ⟨closedTriangleFlatDecomposition C hc h3 h0 D⟩
 

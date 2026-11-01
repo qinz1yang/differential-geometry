@@ -36,7 +36,7 @@ theorem tracedFamily_to_restrict
           ((H.restrict cut).activeStage_mono hau) ((H.restrict cut).activeStage_mono hut))
           ρ τ K := by
   refine ⟨traceAtToRestriction H cut (hat := hat) X', fun u hau hut => ?_⟩
-  rw [isTracedRegion_restrict_iff_CX2]
+  rw [isTracedRegion_restrict_iff_of_observedHistory]
   have hX : traceAtOfRestriction H cut (hat := hat)
       (traceAtToRestriction H cut (hat := hat) X') = X' := Subsingleton.elim _ _
   have h1 := traceAtOfRestriction_point_heq H cut (hat := hat)

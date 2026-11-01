@@ -93,7 +93,7 @@ theorem localKappaWide_of_seedReducedVolume {P : OrientedThreeStage.{u}} {g : P.
     LocalKappaWideSupply F δ α nr :=
   localKappaWide_of_reducedVolume hK5 controlledBallVolumeFromReducedVolume_holds
 
-theorem localKappa_of_K0_to_K5_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_reducedVolumeChain {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
     (hK0 : SeedPatchTransport.{u})
     (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))
@@ -105,7 +105,7 @@ theorem localKappa_of_K0_to_K5_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hK5 : SeedPatchTransport.{u} → (∀ n, AdmissibleLCalculus (F.tower.history n)) →
       BoundedReducedLengthNearSeed F δ α nr C₄ → SeedReducedVolumeLower F δ α nr v) :
     LocalKappaWideSupply F δ α nr :=
-  localKappa_of_K0_to_K6_C11Q hK0 hK1 hK2 hK3 hK4 hK5
+  localKappa_of_reducedVolumeChain_of_controlledBallVolume hK0 hK1 hK2 hK3 hK4 hK5
     controlledBallVolumeFromReducedVolume_holds
 
 end DifferentialGeometry.RicciFlow.LongTime

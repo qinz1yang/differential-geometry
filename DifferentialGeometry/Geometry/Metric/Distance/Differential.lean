@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.Derivative.Curve
-import DifferentialGeometry.Geometry.Comparison.Distance.EndpointRate
+import DifferentialGeometry.Geometry.Comparison.Distance.DistanceSpeed
 import DifferentialGeometry.Topology.Manifold.CurveExtension
 
 set_option autoImplicit false

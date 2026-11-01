@@ -181,7 +181,7 @@ theorem ricciRegularityOfSolution
     CanonicalRicciRegularOn (I := I) (M := M) S := by
   exact
     { ricci_cont := hS.ricciCont
-      rm04_cont := hS.rm04Cont
+      riemann_tensor_family_continuousOnSet := hS.rm04Cont
       ricci_norm_space := hS.ricciNormSpace
       ricci_norm_grad := hS.ricciNormGrad }
 

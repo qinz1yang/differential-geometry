@@ -290,7 +290,7 @@ private theorem exists_pointed_limit_for_complete_extensions
   · intro R hR hRrho
     exact hf.tendsto_atTop.eventually (hagree R hR hRrho)
 
-theorem exists_pointed_convergence_of_eventually_compact_inner_balls_aux
+theorem exists_canonical_pointed_convergence_of_eventually_compact_inner_balls
     (X : PointedRiemannianSeq.{u, uE, uH} I) (hconn : ∀ n, ConnectedSpace (X.obj n).M)
     {rho : ℝ} (hrho : 0 < rho)
     (hcompact : ∀ R : ℝ, 0 < R → R < rho →
@@ -370,7 +370,7 @@ theorem exists_pointed_convergence_with_uniform_metric_bounds_of_compact_inner_b
           (X.obj (f n)).metric.inner (F.map n x) (mfderiv I I (F.map n) x v) (mfderiv I I (F.map n) x v) ≤
             (1 + eps) * L.metric.inner x v v := by
   obtain ⟨f, hf, L, F, C, hcanonical, hradial, hcompactL, _⟩ :=
-    exists_pointed_convergence_of_eventually_compact_inner_balls_aux X hconn hrho hcompact hjets hvol
+    exists_canonical_pointed_convergence_of_eventually_compact_inner_balls X hconn hrho hcompact hjets hvol
   obtain ⟨phi, hphi, r, hr, hrlim, F', hmap, hinverse, hsource, hcapture, hbounds, C', hC'⟩ :=
     F.exists_restriction_with_uniform_metric_bounds C hcanonical hrho hradial hcompactL
   exact ⟨f ∘ phi, hf.comp hphi, r, hr, hrlim, L, F', C', hC', hradial, hcompactL, hcapture, hbounds⟩

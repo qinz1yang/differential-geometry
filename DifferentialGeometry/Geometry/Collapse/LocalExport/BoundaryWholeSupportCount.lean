@@ -371,7 +371,7 @@ theorem whole_count (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
   unfold bdEdgeBList bdSlimList
   linarith
 
-theorem sgp01_whole_count_BCNT (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
+theorem bdSlimList_ncard_le_wholeSupportBound (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)
     (i : X) :
     (bdSlimList F i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound := by
@@ -477,7 +477,7 @@ theorem slim_count_le
     (hT : 1600 * (1000000 * Δ) ≤ T) (i : X) :
     (bdSlimList F.toLocalPacketsOnB i (950000 * Δ * ρ i)).ncard ≤ tcp01SupportBound ∧
       (zeroMeetingListOn F.zero i (950000 * Δ)).ncard ≤ 1 :=
-  ⟨F.toLocalPacketsOnB.sgp01_whole_count_BCNT hΛ hΔ hLΛ hLmax i,
+  ⟨F.toLocalPacketsOnB.bdSlimList_ncard_le_wholeSupportBound hΛ hΔ hLΛ hLmax i,
     zero_list_le_one F hΛ hΔ hLΛ he hT i (by linarith) le_rfl⟩
 
 theorem pointwise_le

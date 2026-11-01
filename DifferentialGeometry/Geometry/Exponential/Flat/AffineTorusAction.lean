@@ -31,7 +31,7 @@ private def affineTorusAmbientDiffeomorph (g : E3 ≃ᵃⁱ[ℝ] E3) : E3 ≃ₘ
       L.contDiff.contMDiff.add contMDiff_const
     exact hs.congr (fun x => affineIsometry_apply g.symm x)
 
-theorem affineTorus_period_eq {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
+theorem periodicTriple_eq_iff_sub_mem_affineTranslationModule {G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)}
     {b : Basis (Fin 3) ℝ E3}
     {hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G} {x y : E3} :
     periodicTriple b x = periodicTriple b y ↔ y - x ∈ affineTranslationModule G := by
@@ -69,7 +69,7 @@ private theorem affineTorus_cover_exists (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   intro x y
   change periodicTriple b x = periodicTriple b y ↔
     periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) x) = periodicTriple b ((g : E3 ≃ᵃⁱ[ℝ] E3) y)
-  rw [affineTorus_period_eq (hb := hb), affineTorus_period_eq (hb := hb)]
+  rw [periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb), periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)]
   have he : (g : E3 ≃ᵃⁱ[ℝ] E3) y - (g : E3 ≃ᵃⁱ[ℝ] E3) x =
       (g : E3 ≃ᵃⁱ[ℝ] E3).linearIsometryEquiv (y - x) := by
     exact ((g : E3 ≃ᵃⁱ[ℝ] E3).map_vsub y x).symm
@@ -135,7 +135,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
   constructor
   · intro hg
     have hm (x : E3) : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x ∈ affineTranslationModule G := by
-      apply (affineTorus_period_eq (hb := hb)).mp
+      apply (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mp
       rw [← affineTorusHom_apply G b hb g x, hg]
       rfl
     let L := affineTranslationModule G
@@ -171,7 +171,7 @@ theorem affineTorusHom_ker (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin
     obtain ⟨x, rfl⟩ := periodicTriple_surjective b z
     rw [affineTorusHom_apply]
     apply Eq.symm
-    apply (affineTorus_period_eq (hb := hb)).mpr
+    apply (periodicTriple_eq_iff_sub_mem_affineTranslationModule (hb := hb)).mpr
     have hdelta : (g : E3 ≃ᵃⁱ[ℝ] E3) x - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0 := by
       rw [affineIsometry_apply (g : E3 ≃ᵃⁱ[ℝ] E3) x, hg]
       change x + (g : E3 ≃ᵃⁱ[ℝ] E3) 0 - x = (g : E3 ≃ᵃⁱ[ℝ] E3) 0

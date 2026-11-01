@@ -1,14 +1,14 @@
 import DifferentialGeometry.Analysis.Calculus.Hadamard.Within
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.InteriorImmersionHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileClosedRank
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterOwnDisk
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.SpanningDiskCompetitors
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskFlow
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.FoldCompetitorR4r
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexFlatFIX
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.TowerEngine
 import DifferentialGeometry.Geometry.MinimalSurface.Variation.CompactDiskMetricIntegral
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.ClosedRankHC_KP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ClosedRank
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

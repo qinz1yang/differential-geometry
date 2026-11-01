@@ -46,7 +46,7 @@ variable {D : RealTimeInterval}
 
 omit [FiniteDimensional Real E] [I.Boundaryless] [T2Space M]
   [CompactSpace M] in
-theorem exists_basis_eq_gON
+theorem exists_basis_eq_of_metric_orthonormal
     (g : SmoothRiemannianMetric I M) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (hON : ∀ i j, g.inner x (e i) (e j) = if i = j then 1 else 0) :
@@ -172,7 +172,7 @@ theorem redLength_lap_le
   have hyb : y = alpha b := by
     rfl
   obtain ⟨basis, hbasis⟩ :=
-    exists_basis_eq_gON (I := I) g y (fun i ↦ P i b) (by
+    exists_basis_eq_of_metric_orthonormal (I := I) g y (fun i ↦ P i b) (by
       intro i j
       rw [hgb, hyb]
       exact hONb i j)

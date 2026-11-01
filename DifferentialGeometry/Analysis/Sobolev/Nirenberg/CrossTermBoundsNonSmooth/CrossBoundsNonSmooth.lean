@@ -356,7 +356,7 @@ lemma integrable_const_indicator_diffQuot_u_sq
     refine mul_nonneg (abs_nonneg _) h_dq_sq_nn
 
 omit [NeZero d] in
-lemma integrable_eta_sq_diffQuot_g_sq
+lemma integrable_eta_sq_mul_sq_diffQuot
     {g : Fin d → E → ℝ}
     (hg_l2 : ∀ i, MemLp (g i) 2 (volume : Measure E))
     {η : E → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) (hη_support : HasCompactSupport η)
@@ -641,7 +641,7 @@ theorem cross_1_bound_nonsmooth_quantitative
     rw [← Finset.mul_sum]
     have h_first_int_per : ∀ i : Fin d, Integrable (fun x : E =>
         (η x)^2 * (diffQuot k h (g i) x)^2) volume :=
-      fun i => integrable_eta_sq_diffQuot_g_sq (d := d) hg_l2 hη hη_support i k h
+      fun i => integrable_eta_sq_mul_sq_diffQuot (d := d) hg_l2 hη hη_support i k h
     have h_swap_sum : ∑ i : Fin d, ∫ x, (η x)^2 *
             (diffQuot k h (g i) x)^2 ∂(volume : Measure E) =
         ∫ x, (η x)^2 *

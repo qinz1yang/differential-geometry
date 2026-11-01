@@ -223,7 +223,7 @@ omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
   [SigmaCompactSpace M] in
 private lemma toRS0_rs0_pointwise
     (r : ℕ) (x : M) (T : TensorRSSpace 0 r I x) :
-    Tensor0SSpace.toRS0 (I := I) (s := r)
+    Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
       (T (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)) = T := by
   ext c
   rw [Tensor0SSpace.toRS0_apply, rankZero_eq_smul_one (I := I) (M := M) x c]
@@ -274,7 +274,7 @@ private noncomputable def toRS0CLM
     (r : ℕ) (x : M) :
     Tensor0SSpace r I x →L[ℝ] TensorRSSpace 0 r I x :=
   LinearMap.toContinuousLinearMap
-    { toFun := fun v => Tensor0SSpace.toRS0 (I := I) (s := r) v
+    { toFun := fun v => Tensor0SSpace.toTensorRSSpace (I := I) (s := r) v
       map_add' := by
         intro v w
         ext c
@@ -332,17 +332,17 @@ private theorem pointwiseEndoCLM_contMDiff
     apply congrArg (fun z => TotalSpace.mk' (Tensor0SModel r ℝ E)
       (E := fun y : M => Tensor0SSpace r I y) x z)
     change (op r (tensorAtSection (I := I) (M := M) g r x
-        (Tensor0SSpace.toRS0 (I := I) (s := r) (Y x)))).toSection x
+        (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x)))).toSection x
         (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
       (op r W).toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
     have hval : (tensorAtSection (I := I) (M := M) g r x
-        (Tensor0SSpace.toRS0 (I := I) (s := r) (Y x))).toSection x = W.toSection x := by
+        (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x))).toSection x = W.toSection x := by
       rw [tensorAtSection_toSection]
-      change Tensor0SSpace.toRS0 (I := I) (s := r) (Y x) =
+      change Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x) =
         Tensor0SField.toTensorRSField (n := (∞ : WithTop ℕ∞)) Y x
       rw [Tensor0SField.toRS0_eq]
     have hop := hlocal r (tensorAtSection (I := I) (M := M) g r x
-      (Tensor0SSpace.toRS0 (I := I) (s := r) (Y x))) W x hval
+      (Tensor0SSpace.toTensorRSSpace (I := I) (s := r) (Y x))) W x hval
     rw [hop]
   rw [hEq]
   let T : TensorRSField (∞ : WithTop ℕ∞) 0 r := (op r W).toSection
@@ -389,11 +389,11 @@ theorem exists_operatorField_apply_eq_of_pointwise_linear_local
     change (op r W).toSection x
         (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x) =
       (op r (tensorAtSection (I := I) (M := M) g r x
-        (Tensor0SSpace.toRS0 (I := I) (s := r)
+        (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
           (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))))).toSection x
         (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)
     have hW : (tensorAtSection (I := I) (M := M) g r x
-        (Tensor0SSpace.toRS0 (I := I) (s := r)
+        (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
           (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))).toSection x =
         W.toSection x := by
       rw [tensorAtSection_toSection]
@@ -401,7 +401,7 @@ theorem exists_operatorField_apply_eq_of_pointwise_linear_local
     exact congrArg (fun A : Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x =>
       A (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x))
       (hlocal r (tensorAtSection (I := I) (M := M) g r x
-        (Tensor0SSpace.toRS0 (I := I) (s := r)
+        (Tensor0SSpace.toTensorRSSpace (I := I) (s := r)
           (W.toSection x (Tensor0SField.one0 (n := (∞ : WithTop ℕ∞)) (I := I) (M := M) x)))) W x hW).symm
   apply ContinuousLinearMap.ext
   intro c

@@ -301,7 +301,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
         hmin _ ⟨hspos.le, hsl⟩
       have hge : h ≤ dist (g.expMap (⟨x, min l (h * c) • u⟩ : TangentBundle I M)) z := by
         rw [dist_comm]; linarith
-      exact Topology.hinge_foot_start_aux hspos hh0 hc hge hshc hhinge
+      exact Topology.hinge_foot_start_false hspos hh0 hc hge hshc hhinge
     · exact hposi
   have ht₀l : t₀ < l := by linarith
   have hτ₀Z : τ₀ ∈ Z := by
@@ -379,7 +379,7 @@ theorem infDist_relBoundaryOfOrder_step_of_inner_pos [NeZero (Module.finrank ℝ
     have hinge1 : dist τ₀ z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
       dist_sq_le_hinge_finite g hr hnorm hsec x ht₀pos hh0 hu he hxt₀ hxz
     rw [hτ₀z] at hinge1
-    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_lower_aux ht₀pos hinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := Topology.hinge_foot_mul_le ht₀pos hinge1 hpyth
     have hfoot₀ : g.expMap (⟨τ₀, infDist τ₀ B • V⟩ : TangentBundle I M) ∈ B := by
       rw [hψt₀, hfwd (l - t₀), show t₀ + (l - t₀) = l by ring]
       exact hfoot

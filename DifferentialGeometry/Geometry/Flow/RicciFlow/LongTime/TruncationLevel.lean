@@ -45,7 +45,7 @@ theorem truncationAtLevel_core_image (T : HyperbolicTruncation H) {S : ℝ} (hS 
     have hp' : p ∈ deepSet T S := (Set.ext_iff.mp h p).mpr hp
     exact ⟨⟨p, hp'⟩, rfl⟩
 
-theorem exists_truncation_at_level_C1 (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
+theorem exists_truncation_at_level (T : HyperbolicTruncation H) {S : ℝ} (hS : 2 ≤ S) :
     ∃ T' : HyperbolicTruncation H, ∃ hc : T'.count = T.count,
       (∀ (i : Fin T.count) (q : CuspHalfSpace),
         T'.cuspMap (Fin.cast hc.symm i) q =

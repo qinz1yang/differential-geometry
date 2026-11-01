@@ -48,7 +48,7 @@ private theorem cornerPoint_eq (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v
     (zoneChartMap (1 / 16) (modelBase (0 : Fin 1))
       (neckFlip b (neckRim (1 / 16) (θ, v)))) = _
   have hb : modelBase (0 : Fin 1) = 0 := by norm_num [modelBase]
-  rw [hb, zoneChartMap_neckFlip (by norm_num) (by norm_num) 0 b (handleRim_neck_domain θ hv)]
+  rw [hb, zoneChartMap_neckFlip (by norm_num) (by norm_num) 0 b (neckRim_mem_neckDomain θ hv)]
   have hs : 0 ≤ 1 + (1 / 16 : ℝ) * v.1 := by linarith [(abs_lt.mp hv.1).1]
   have hn : ‖(neckRim (1 / 16) (θ, v)).1‖ = 1 + (1 / 16 : ℝ) * v.1 := by
     rw [neckRim, norm_smul, Real.norm_of_nonneg hs, norm_planeOfCircle_eq_one, mul_one]

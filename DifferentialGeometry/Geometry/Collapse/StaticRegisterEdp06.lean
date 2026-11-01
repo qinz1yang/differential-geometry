@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV4
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Applications
+import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
 
 set_option autoImplicit false
 
@@ -71,13 +71,13 @@ theorem ClosedFamilyInstanceAtRegister.collar_circle {K : ℕ} {D : ClosedEarlyD
   obtain ⟨h3βc, hβ2, hγ, hΔ⟩ := R.side
   exact Collapse.collar_circle F.family h3βc hβ2 hγ hΔ hh hj hx hη ht (F.no_three hex x)
 
-namespace PartialClosedThresholdValidityV4
+namespace PartialClosedStaticThresholdValidity
 
 variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
   {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
 
-theorem on_tail (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
+theorem on_tail (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
     (hf : ∀ m, ClosedMemberFacts (Wseq m)) (R : ClosedStaticRegister D T) :
     ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
       ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz,
@@ -108,7 +108,7 @@ theorem on_tail (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
   obtain ⟨M, ⟨F⟩, -, hex⟩ := ht m hm
   exact ⟨M, F, fun h hh j hj x hx hη hsm => F.collar_circle hex hh hj hx hη hsm⟩
 
-end PartialClosedThresholdValidityV4
+end PartialClosedStaticThresholdValidity
 
 theorem ClosedStaticRegister.β_ne_c14Pre {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     (hT : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}) (R : ClosedStaticRegister D T)
@@ -177,7 +177,7 @@ theorem unit_staged_caps :
       R.later.excl.β₂ < R.later.circle.γc / 1000 ∧ 3 * R.later.circle.βc ≤ R.β 2) ∧
     ∃ R : BoundaryStaticRegister unitBoundaryEarlyData unitBoundaryThresholdsStagedExtended.withVsCap,
       R.later.err.co.ve < R.ϑ 2 / 4 := by
-  obtain ⟨R⟩ := exists_closedRegisterV4 unitClosedEarlyData unitClosedThresholdsStagedExtended.withCollarβ₂
+  obtain ⟨R⟩ := exists_closedStaticRegister unitClosedEarlyData unitClosedThresholdsStagedExtended.withCollarβ₂
   obtain ⟨Rb⟩ := exists_boundary_static_register unitBoundaryEarlyData
     unitBoundaryThresholdsStagedExtended.withVsCap
   exact ⟨⟨R, R.β₂_lt_γc, R.three_mul_βc_le_β_two⟩, Rb, Rb.ve_lt_ϑ⟩

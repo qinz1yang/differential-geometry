@@ -83,7 +83,7 @@ private theorem lRegAction_dilate_eq_unit
       intro u _hu
       have hscale : (B / b) * (b * u) = B * u := by
         field_simp [hb]
-      have hvel := lVelocity_mul_of_mdifferentiableAt
+      have hvel := lVelocity_comp_mul_of_mdifferentiableAt
         (I := I) alpha (B / b) (b * u)
         (halpha.contMDiffAt.mdifferentiableAt (by simp))
       let g := S.base.metric (T - (b * u) ^ 2)

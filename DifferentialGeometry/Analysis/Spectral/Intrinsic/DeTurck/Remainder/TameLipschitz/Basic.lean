@@ -1644,7 +1644,7 @@ private theorem exists_lieDerivativeCorrectionPlusEndoTerm_order0_data
           (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀).toSection x) ≤ Λz := by
       rw [hEndoEq s]
       exact hsupz T 0 hδ_le hδ hδ_le hδZ hball hZball s hs x
-    refine le_trans (DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+    refine le_trans (DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroField (I := I) (M := M) g₀ (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g_bg)
       (deTurckLieEndoTermField (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s) g₀) x) ?_
@@ -1654,7 +1654,7 @@ open DifferentialGeometry.Analysis.Parabolic.TensorSpectral (deTurckLieEndoTermF
   deTurckLieCovariantDerivativeTermField deTurckLieCoeffField_eq_covDerivTerm_add_endoTerm
   exists_deTurckLieCovariantDerivativeTerm_curvatureDecomposition_with_bounds
   exists_deTurckLieEndoTerm_backgroundDifference_order0_bounds) in
-theorem exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data
+theorem exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) (hδ₀_half : δ₀ ≤ 1 / 2) :
@@ -1921,7 +1921,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     exists_riemannPalatini_curvatureDecomposition_with_bounds (I := I) (M := M) g₀ a ha_super hR hδ₀
       hδ₀_half
   obtain ⟨Λlc, hΛlc_nn, Klc, hKlc_nn, hLC⟩ :=
-    exists_lieDerivativeCorrection_curvatureDecomposition_termSplit_data (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
+    exists_lieDerivativeCorrection_curvatureDecomposition_coeffFields (I := I) (M := M) g₀ g_bg a ha_super hR hδ₀
       hδ₀_half
   refine ⟨Real.sqrt (3 * Λra ^ 2 + 2 * Λlc ^ 2), Real.sqrt_nonneg _,
     fun i => 2 * Kra i + 2 * Klc i,
@@ -1976,7 +1976,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     abel
   · intro s hs x
     try dsimp only
-    have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
+    have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 (C0ra s) (C0lc s) x
     have h1 := hsupC0ra s hs x
     have h2 := hsupC0lc s hs x
     have h3 := sq_nonneg Λra
@@ -1990,7 +1990,7 @@ private theorem exists_riemannLieDerivativeCorrection_curvatureDecomposition_dat
     linarith
   · intro s hs x
     try dsimp only
-    have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
+    have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 4 2 (C2ra s) (C2lc s) x
     have h8 := hsupC2ra s hs x
     have h10 := hsupC2lc s hs x
     rcases le_or_gt 0 (deTurckTermFibreConst (Module.finrank ℝ E) * (δ / (1 - δ))) with hu | hu
@@ -2393,7 +2393,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       have hΛrl_sq : (0 : ℝ) ≤ Λrl ^ 2 := sq_nonneg _
-      have hadd1 := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+      have hadd1 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
         ((-2 : ℝ) • (linearizedRicciOrderZeroCorrectionField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
             hδT hδZ t
           + (3 / 2 : ℝ) •
@@ -2499,7 +2499,7 @@ private theorem deTurckPhiZeroPathIntegral_zero_curvatureDecomposition_coeffSup_
                 (metricPerturbationPath (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
                   hδT hδZ t)).toSection x) := by
         rw [hcombo_eq]
-        exact DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 2 2 _ _ x
+        exact DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2 _ _ x
       have hsm2 : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
           (((1 / 2 : ℝ) •
             DifferentialGeometry.Analysis.Parabolic.TensorSpectral.ricciOrderZeroRiemannCoeff
@@ -2885,7 +2885,7 @@ private theorem deTurckPhiOnePathIntegral_zero_coeffSup_jetEnvelope
       intro t ht
       refine Real.sqrt_le_sqrt ?_
       simp only [hΨ₁def]
-      have hadd := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 3 2
+      have hadd := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 3 2
         ((-2 : ℝ) • linearizedRicciFirstOrderField (I := I) g₀ T₀ (0 : SmoothCcTensor g₀ 0 2)
           hδT hδZ t)
         (deTurckLieFirstOrderCoeff (I := I) (M := M) g₀

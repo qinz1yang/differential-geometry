@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3AssemblyV5_O75
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyWithStableThickness
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -297,7 +297,7 @@ theorem model_family_cover {P : OrientedThreeStage.{u}} {g : P.Metric}
   by
     refine hfam F K hHG03 ?_ ?_
     · intro hneg
-      refine exists_disjoint_family_of_steps_v5_O75 F K Kth hKth Hp hdec hneg hHG03 ?_ ?_ ?_ ?_ ?_
+      refine exists_disjoint_family_of_steps_with_stableThickness F K Kth hKth Hp hdec hneg hHG03 ?_ ?_ ?_ ?_ ?_
       · exact hone hneg
       · exact hDold
       · exact hextract hneg

@@ -64,7 +64,7 @@ theorem location (s : RegularSlice F.observation) {p q : s.stage.Carrier}
     (fun t ht x hx => htube t ⟨ht.1, ht.2.le⟩ x hx) hw
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
     change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
-    rw [sliceSlabR_metric_time_O3 F s]
+    rw [sliceSlab_metric_time F s]
     rfl
   have hle := riemannianEDistOf_le_restrictOpen s.metric G.terminalRegularOpen u' w'
   rw [← hLm] at hle

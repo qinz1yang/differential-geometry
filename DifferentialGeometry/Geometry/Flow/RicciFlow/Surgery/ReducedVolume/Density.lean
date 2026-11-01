@@ -1,6 +1,6 @@
 import Mathlib.Topology.Order.Monotone
 import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventReducedDensity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
 import DifferentialGeometry.Analysis.Integration.Measure.SetIntegralBounds

@@ -89,7 +89,7 @@ theorem EdgeFamilyOn.collar_conorm
   have h := Fe.collar_conorm_anchor hγc hγc1 hβc1 hj
   have hcoordeq := Fe.coord_BAUGA_of_mem hj
   rw [hcoordeq] at hη ⊢
-  unfold EdgeFamilyOn.coord_BCG1 at hη ⊢
+  unfold Collapse.EdgeFamilyOn.coordOfMem at hη ⊢
   set Fs := Fe.smoothing with hFsdef
   let c := Fe.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›

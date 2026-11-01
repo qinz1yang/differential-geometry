@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceV2Corollaries
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceSaturation
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryNoClosedBaseComponentBCF
 
 set_option autoImplicit false
@@ -88,7 +88,7 @@ theorem no_closed_slimBase_component (WF : WholeFiberSpec C Bs)
 end Bases
 
 theorem BoundaryGaf02Chain.isClosed_M₁ (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ) :
-    IsClosed C.M₁_BIFc :=
+    IsClosed C.zeroDomainCuspCoreInteriorComplement :=
   isOpen_interior.isClosed_compl
 
 namespace BoundarySlimCut
@@ -99,8 +99,8 @@ variable {Bs : Bases C}
 include hK
 
 theorem piece_inter_frontier_subset :
-    Bs.slimPieceOf Kset ∩ frontier C.M₁_BIFc ⊆
-      relInterior C.M₁_BIFc (Bs.slimPieceOf Kset) := by
+    Bs.slimPieceOf Kset ∩ frontier C.zeroDomainCuspCoreInteriorComplement ⊆
+      relInterior C.zeroDomainCuspCoreInteriorComplement (Bs.slimPieceOf Kset) := by
   rintro x ⟨hxS, hxf⟩
   have hxX : x ∈ Bs.source 2 := hxS.1
   have hy : C.stageMap 2 x ∈ relInterior (Bs.base 2) Kset :=
@@ -110,7 +110,7 @@ theorem piece_inter_frontier_subset :
     inter_mem ((Bs.isOpen_source 2 (by decide)).mem_nhds hxX)
       ((Bs.continuousAt_stageMap hxX).preimage_mem_nhds (hO.mem_nhds hyO))
   obtain ⟨U, hUsub, hU, hxU⟩ := mem_nhds_iff.mp hnhds
-  have hxM : x ∈ C.M₁_BIFc := C.isClosed_M₁.frontier_subset hxf
+  have hxM : x ∈ C.zeroDomainCuspCoreInteriorComplement := C.isClosed_M₁.frontier_subset hxf
   refine mem_relInterior_iff.mpr ⟨hxM, U, hU, hxU, ?_⟩
   rintro z ⟨hzU, hzM⟩
   have hzX : z ∈ Bs.source 2 := (hUsub hzU).1
@@ -123,11 +123,11 @@ theorem slimCut_faces {Bs : Bases C} (Z : BoundaryZeroDomains C Bs)
     {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hK : BoundarySlimCut Bs Kset) :
     Bs.slimPieceOf Kset ∩ Bs.M₂Of Kset =
-        frontier (Bs.slimPieceOf Kset) \ frontier C.M₁_BIFc ∧
-      frontier (Bs.M₂Of Kset) = (frontier C.M₁_BIFc \ Bs.slimPieceOf Kset) ∪
-        (frontier (Bs.slimPieceOf Kset) \ frontier C.M₁_BIFc) ∧
-      Disjoint (frontier C.M₁_BIFc \ Bs.slimPieceOf Kset)
-        (frontier (Bs.slimPieceOf Kset) \ frontier C.M₁_BIFc) := by
+        frontier (Bs.slimPieceOf Kset) \ frontier C.zeroDomainCuspCoreInteriorComplement ∧
+      frontier (Bs.M₂Of Kset) = (frontier C.zeroDomainCuspCoreInteriorComplement \ Bs.slimPieceOf Kset) ∪
+        (frontier (Bs.slimPieceOf Kset) \ frontier C.zeroDomainCuspCoreInteriorComplement) ∧
+      Disjoint (frontier C.zeroDomainCuspCoreInteriorComplement \ Bs.slimPieceOf Kset)
+        (frontier (Bs.slimPieceOf Kset) \ frontier C.zeroDomainCuspCoreInteriorComplement) := by
   obtain ⟨-, -, hfr, hdis, hfive, -⟩ := relative_interior_removal
     ((⋃ k, C.actualZeroDomain k) ∪ C.cuspCores) (Bs.slimPieceOf Kset)
     (Z.slimPieceOf_subset_M₁ Kset) hK.piece_regular hK.piece_inter_frontier_subset

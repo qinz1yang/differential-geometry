@@ -166,7 +166,7 @@ theorem frontier_M₂ (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
         refine mem_interior.2 ⟨interior (regionM1 A.zero A.cusp) ∩ (D.slimSet)ᶜ, ?_,
           isOpen_interior.inter hSc.isOpen_compl, hint1, hnS⟩
         rintro y ⟨hy1, hy2⟩
-        exact ⟨interior_subset hy1, fun hr => hy2 (relInt_subset_JN74 hr)⟩
+        exact ⟨interior_subset hy1, fun hr => hy2 (relInt_subset_right hr)⟩
       have hfrS : x ∈ frontier D.slimSet := by
         refine ⟨subset_closure hxS, fun hint => ?_⟩
         exact hxM.2 (interior_subset_relInt cov.slimSet_subset_M₁ hint)
@@ -188,7 +188,7 @@ theorem frontier_M₂ (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
         intro hS
         obtain ⟨e, he⟩ := hshare F ⟨x, hxFl, hS⟩
         exact hF e he
-      have hxM : x ∈ D.M₂ := ⟨hxM1, fun hr => hxS (relInt_subset_JN74 hr)⟩
+      have hxM : x ∈ D.M₂ := ⟨hxM1, fun hr => hxS (relInt_subset_right hr)⟩
       refine ⟨subset_closure hxM, fun hint => ?_⟩
       exact hxb.2 (interior_mono (fun y hy => hy.1) hint)
     · have hxM : x ∈ D.M₂ :=
@@ -199,7 +199,7 @@ theorem frontier_M₂ (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
       have hx' : x ∈ {x | x ∈ R.slimPieces.endNear e ∧ R.slimPieces.endFn e x = 0} :=
         hlevel ▸ hxFl
       obtain ⟨hxn, hfn0⟩ := hx'
-      obtain ⟨O, hOo, hxO, hOn, hOM, -⟩ := faceModel_newEnd_OBDe R hKR e hxFl hxM
+      obtain ⟨O, hOo, hxO, hOn, hOM, -⟩ := faceModel_slimEnd_of_neighbourFaces R hKR e hxFl hxM
       refine ⟨subset_closure hxM, fun hint => ?_⟩
       have hV : interior D.M₂ ∩ O ∈ 𝓝 x :=
         (isOpen_interior.inter hOo).mem_nhds ⟨hint, hxO⟩

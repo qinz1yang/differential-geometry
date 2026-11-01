@@ -5,7 +5,7 @@ import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeSublevelProfile
 import DifferentialGeometry.Analysis.Calculus.MapConvergence.Basic
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderSourceChart
 import DifferentialGeometry.Geometry.Collapse.EdgeCylinderVectorsApplications
-import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
+import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
 import DifferentialGeometry.Geometry.Collapse.EdgeModelDirectionTransfer
 import DifferentialGeometry.Geometry.Collapse.EdgeModelFibreDisk
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives

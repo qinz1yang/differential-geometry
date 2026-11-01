@@ -104,7 +104,7 @@ private theorem mpullback_constantModelVectorField (v : E) :
 
 variable [FiniteDimensional ℝ E]
 
-theorem bracket_spaceVectorField (x : Hyperboloid E) (v w : E) :
+theorem mlieBracket_spaceVectorField_eq_zero (x : Hyperboloid E) (v w : E) :
     VectorField.mlieBracket 𝓘(ℝ, E) (spaceVectorField v) (spaceVectorField w) x = 0 := by
   have hc (u : E) : MDifferentiableAt 𝓘(ℝ, E) (𝓘(ℝ, E).prod 𝓘(ℝ, E))
       (fun y : E => (⟨y, constantModelVectorField u y⟩ : TangentBundle 𝓘(ℝ, E) E))
@@ -141,7 +141,7 @@ private theorem leviCivita_spaceVectorField (x : Hyperboloid E) (v w : E) :
       (mdifferentiableAt_spaceVectorField x v) (mdifferentiableAt_spaceVectorField x w)
       (mdifferentiableAt_spaceVectorField x z)
     rw [Geometry.Connection.koszulScalar] at h
-    simp only [directional_spatialInner, bracket_spaceVectorField, map_zero, add_zero, sub_zero] at h
+    simp only [directional_spatialInner, mlieBracket_spaceVectorField_eq_zero, map_zero, add_zero, sub_zero] at h
     rw [spatialInner_koszul] at h
     change riemannianMetric.inner x A (spaceVectorField z x) =
       riemannianMetric.inner x

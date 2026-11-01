@@ -35,10 +35,10 @@ namespace EdgeFamilyOn
 open Classical in
 def coord (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j : X) :
     X → ℝ :=
-  if hj : j ∈ F.centres then F.coord_BCG1 j hj else 0
+  if hj : j ∈ F.centres then F.coordOfMem j hj else 0
 
 theorem coord_BAUGA_of_mem (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
-    {j : X} (hj : j ∈ F.centres) : F.coord j = F.coord_BCG1 j hj := by
+    {j : X} (hj : j ∈ F.centres) : F.coord j = F.coordOfMem j hj := by
   unfold coord
   rw [dite_eq_left hj]
 
@@ -72,7 +72,7 @@ theorem contMDiffOn_coord {j : X} (hj : j ∈ F.centres) :
     intro x hx
     exact (inv_mul_dist_lt_of_mem_ball hrj hx).le
   rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -99,7 +99,7 @@ theorem cutoff_eq_formula {j : X} (hj : j ∈ F.centres) {x : X}
   have hq : Fs x / ρ j / (Δ * (ρ x / ρ j)) = Fs x / ρ x / Δ := by
     field_simp
   rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold EdgeFamilyOn.coordOfMem
   unfold EdgeFamilyOn.cutoff
   rw [dite_eq_left hj]
   let C := F.chart j hj
@@ -136,7 +136,7 @@ theorem contMDiffAt_height_of_collar {j : X} (hj : j ∈ F.centres) {x : X}
     have := hρ y
     field_simp
   rw [F.coord_BAUGA_of_mem hj] at hcoord
-  unfold EdgeFamilyOn.coord_BCG1 at hcoord
+  unfold EdgeFamilyOn.coordOfMem at hcoord
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -182,7 +182,7 @@ theorem mem_of_cutoff_ne_zero (hΔ : 0 < Δ) {j x : X} (h : F.cutoff j x ≠ 0) 
   have hq : Fs x / ρ j / (Δ * (ρ x / ρ j)) = Fs x / ρ x / Δ := by
     field_simp
   rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold EdgeFamilyOn.coordOfMem
   unfold EdgeFamilyOn.cutoff at h
   rw [dite_eq_left hj] at h
   let C := F.chart j hj
@@ -395,7 +395,7 @@ theorem exists_edgeB_link (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ < 1 / 
   · intro x hx
     have hx' : (ρ j)⁻¹ * @dist X mX.toDist x j < 200 * Δ := by linarith only [hx, hΔ]
     rw [hQ x hx', hcoordeq]
-    unfold EdgeFamilyOn.coord_BCG1
+    unfold EdgeFamilyOn.coordOfMem
     have hxc : x ∈ @ball X mR.toPseudoMetricSpace C.center (100 * Δ) := by
       rw [hcen']
       exact hx

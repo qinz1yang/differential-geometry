@@ -20,7 +20,7 @@ variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
   {P : OrientedThreeStage.{u}} {g : P.Metric}
   (S : PreparedSpatialChain pBase C P g)
 
-theorem quality_state_prefix (m n : ℕ) (hmn : m ≤ n) :
+theorem history_isPrefixOf_of_le (m n : ℕ) (hmn : m ≤ n) :
     (S.state m).history.toHistory.IsPrefixOf (S.state n).history.toHistory := by
   induction n, hmn using Nat.le_induction with
   | base => exact ObservedHistory.IsPrefixOf.refl _
@@ -116,7 +116,7 @@ private theorem quality_observation_record_of_state
   let hn := S.quality_state_count (Nat.succ_le_succ hmn)
   let k : Fin H.eventCount := i.castLE hn
   have htimeK : (S.state (m + 1)).history.time i.succ = H.time k.succ :=
-    (quality_prefix_stage (S.quality_state_prefix (m + 1) (n + 1)
+    (quality_prefix_stage (S.history_isPrefixOf_of_le (m + 1) (n + 1)
       (Nat.succ_le_succ hmn)) hn i.succ).1
   have hreach : k.val < (H.restrict a).eventCount :=
     (H.toHistory.event_reached_iff a k).mp (htimeK.symm.trans_le htime)

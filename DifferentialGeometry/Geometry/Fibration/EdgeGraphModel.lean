@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphPacketProfiles
+import DifferentialGeometry.Analysis.Calculus.Cutoff.GraphModelProfiles
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
 import DifferentialGeometry.Geometry.Fibration.GlobalDerivative
 import DifferentialGeometry.Geometry.Fibration.ZeroMeetingClauses
@@ -132,7 +132,7 @@ theorem norm_blockLift_le : ‖blockLift‖ ≤ 1 :=
   ContinuousLinearMap.opNorm_le_bound _ zero_le_one fun m => by
     rw [norm_blockLift_apply, one_mul]
 
-theorem affine_comp_bounds_KC3 {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+theorem affine_comp_fderiv_bounds_of_abs_le_one {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     {W : ℝ → G} (hW : ContDiff ℝ 2 W) {B σ c : ℝ} (hσ : |σ| ≤ 1) (hB : 0 ≤ B)
     (h1 : ∀ y, ‖fderiv ℝ W y‖ ≤ B) (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
     ‖fderiv ℝ (fun a => W (σ * a + c)) a‖ ≤ B ∧
@@ -171,7 +171,7 @@ theorem affine_comp_bounds_KC3 {G : Type*} [NormedAddCommGroup G] [NormedSpace �
       nlinarith
     exact (mul_le_mul (h2 _) hA2 (sq_nonneg _) hB).trans (by linarith)
 
-theorem clm_comp_bounds_KC3 {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
+theorem clm_comp_fderiv_bounds_of_norm_le_one {G H : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [NormedAddCommGroup H] [NormedSpace ℝ H] (L : G →L[ℝ] H) (hL : ‖L‖ ≤ 1) {h : ℝ → G}
     (hh : ContDiff ℝ 2 h) {B : ℝ} (h1 : ∀ y, ‖fderiv ℝ h y‖ ≤ B)
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ h) y‖ ≤ B) (a : ℝ) :
@@ -199,10 +199,10 @@ theorem lifted_affine_bounds {W : ℝ → WithLp 2 (ℝ × ℝ)} (hW : ContDiff 
     (h2 : ∀ y, ‖fderiv ℝ (fderiv ℝ W) y‖ ≤ B) (a : ℝ) :
     ‖fderiv ℝ (fun a => blockLift (W (σ * a + c))) a‖ ≤ B ∧
       ‖fderiv ℝ (fderiv ℝ (fun a => blockLift (W (σ * a + c)))) a‖ ≤ B := by
-  have haff := affine_comp_bounds_KC3 hW (c := c) hσ hB h1 h2
+  have haff := affine_comp_fderiv_bounds_of_abs_le_one hW (c := c) hσ hB h1 h2
   have hWc : ContDiff ℝ 2 (fun a => W (σ * a + c)) :=
     hW.comp ((contDiff_const.mul contDiff_id).add contDiff_const)
-  exact clm_comp_bounds_KC3 blockLift norm_blockLift_le hWc (fun y => (haff y).1)
+  exact clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le hWc (fun y => (haff y).1)
     (fun y => (haff y).2) a
 
 end Lift
@@ -324,7 +324,7 @@ theorem contDiff_egpModelComponent
   · simp only [egpModelComponent]
     split_ifs
     · exact blockLift.contDiff.comp own_block_bounds.1
-    · exact blockLift.contDiff.comp ((contDiff_graphPacketModelBlock _ _).comp (haff _ _))
+    · exact blockLift.contDiff.comp ((contDiff_scaledModelBlock _ _).comp (haff _ _))
     · exact contDiff_const
   · simp only [egpModelComponent]
     split_ifs
@@ -405,14 +405,14 @@ theorem model_kernel
         (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPs])) a
     · by_cases hji : j.1 = i
       · simp only [egpModelComponent, hji, ite_true]
-        have h := clm_comp_bounds_KC3 blockLift norm_blockLift_le
+        have h := clm_comp_fderiv_bounds_of_norm_le_one blockLift norm_blockLift_le
           (own_block_bounds.1.of_le (by simp)) (fun y => (own_block_bounds.2 y).1)
           (fun y => (own_block_bounds.2 y).2) a
         exact ⟨h.1.trans hB1, h.2.trans hB1⟩
       · have hl' : j.1 ∈ egpEdgeList L i := hl.resolve_left hji
-        have hW (y : ℝ) := graphPacketModelBlock_derivative_bounds hΔ (hE j.1 hl') y
+        have hW (y : ℝ) := scaledModelBlock_derivative_bounds hΔ (hE j.1 hl') y
         simp only [egpModelComponent, hji, hl', ite_true, ite_false]
-        exact lifted_affine_bounds ((contDiff_graphPacketModelBlock _ _).of_le (by simp))
+        exact lifted_affine_bounds ((contDiff_scaledModelBlock _ _).of_le (by simp))
           (hsgn _) hB (fun y => (hW y).1.trans (by rw [hBdef]; linarith only [hPe]))
           (fun y => (hW y).2.trans (by rw [hBdef]; linarith only [hPe])) a
     · have hl' : k.1 ∈ zeroMeetingList Z i (20 * Δ) := hl
@@ -600,7 +600,7 @@ theorem edgeGraph_model
   have hE : ∀ j ∈ egpEdgeList P.toLocalChartFamily i, 99 / 100 ≤ ρ j / ρ i := by
     intro j hj
     obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
-    have h14 := (fc18_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+    have h14 := (edge_cutoff_tsupport_subset_balls P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j, hΔ]

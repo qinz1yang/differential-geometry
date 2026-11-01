@@ -720,7 +720,7 @@ theorem Gaf02ChainE.ofOutputs_data {X : Type} [MetricSpace X] [ChartedSpace E3 X
     Eq.refl (Gaf02StageSlot.active O₂),
     Eq.refl O₀.ambient, Eq.refl O₁.ambient, Eq.refl O₂.ambient⟩
 
-def Gaf02ChainEJA.ofOutputs_GAFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def Gaf02ChainEJA.ofOutputs {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -805,7 +805,7 @@ theorem Gaf02ChainEJA.ofOutputs_toGaf02ChainE {X : Type} [MetricSpace X] [Charte
     (hsig : ∀ j, S j < Ξ j / 10000) (hcw : ∀ j, 0 ≤ cw j) {cadj : ℝ}
     (hca : c 2 < cadj) (h1000 : c 2 < 1 / 1000)
     :
-    (Gaf02ChainEJA.ofOutputs_GAFC P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank
+    (Collapse.Gaf02ChainEJA.ofOutputs P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank
         hsig hcw hca h1000).toGaf02ChainE =
       Gaf02ChainE.ofOutputs P hstd hnum x₀ A₀ A₁ A₂ O₀ O₁ O₂ hT05 hE06 hS04 hos hone hrank
           hsig hcw :=

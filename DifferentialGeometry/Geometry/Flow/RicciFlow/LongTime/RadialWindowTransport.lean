@@ -8,7 +8,7 @@ import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.LinkedWindowTransport
 
 open private TerminalStaticPresentation TerminalStaticPresentation.ofPresented TerminalStaticPresentation.toPresented TerminalStaticPresentation.castOpen TerminalStaticPresentation.witness from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.CutoffRecordConcatenation
-open DifferentialGeometry.RicciFlow.Surgery (metric_event_heq_of_retained_event_heq)
+open DifferentialGeometry.RicciFlow.Surgery (metricCutCapEvent_heq_of_retainedCoreEvent_heq)
 
 set_option autoImplicit false
 
@@ -121,7 +121,7 @@ theorem joined_static_radial
     exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
       (I.stage_eq i.castSucc) (I.stage_eq i.succ)
       (I.time_eq i.castSucc) (I.time_eq i.succ)
-      (metric_event_heq_of_retained_event_heq
+      (metricCutCapEvent_heq_of_retainedCoreEvent_heq
         (I.stage_eq i.castSucc) (I.stage_eq i.succ)
         (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i))
       hqH.1 hqH.2.1 hqH.2.2.1 hqH.2.2.2 (old i).static (records (i.castLE I.count_le)).static
@@ -130,7 +130,7 @@ theorem joined_static_radial
     exact MetricCutCapEvent.PresentedStaticCap.hasRadialCoordinates_of_family_heq
       (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ)
-      (metric_event_heq_of_retained_event_heq
+      (metricCutCapEvent_heq_of_retainedCoreEvent_heq
         (A.stage_eq i.castSucc) (A.stage_eq i.succ)
         (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i))
       hqC.1 hqC.2.1 hqC.2.2.1 hqC.2.2.2

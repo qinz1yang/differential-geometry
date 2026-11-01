@@ -160,7 +160,7 @@ theorem edgeGraph_tags
   have hxD : x ∈ ball i (20 * Δ * ρ i) := by
     have hts : x ∈ tsupport (P.edge.cutoff i) :=
       subset_tsupport _ (by rw [Function.mem_support, hζ1]; exact one_ne_zero)
-    have hrow := fc18_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hi
+    have hrow := edge_cutoff_tsupport_subset_balls P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hi
     exact hrow.2.1 (hrow.1 hts)
   have hda : ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
       |mvfderiv 𝓘(ℝ, E3) (P.edge.coord i) x w| ≤ 2 := by
@@ -229,7 +229,7 @@ theorem edgeGraph_tags
         exact hδ
     have hjl : j.1 ∈ egpEdgeList P.toLocalChartFamily i := hl.resolve_left hji
     obtain ⟨-, y₀, hy1, hy2⟩ := hjl
-    have h14 := (fc18_edge_rowE P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+    have h14 := (edge_cutoff_tsupport_subset_balls P.toLocalChartFamilyE hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j.1 (15 * Δ * ρ j.1) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [hρ j.1, hΔ0]
@@ -406,7 +406,7 @@ theorem edgeGraph_point
     have hfun : cgpProjMap P.toLocalChartFamily P.zero (cgpQ2Tags P.toLocalChartFamily P.zero) =
         fun y => blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero)
           (cgpGlobalMap P.toLocalChartFamily P.zero y) := rfl
-    have hD := mvfderiv_clm_comp_apply_KC4 (I := 𝓘(ℝ, E3))
+    have hD := mvfderiv_continuousLinearMap_comp_apply (I := 𝓘(ℝ, E3))
       (blockRestrict (cgpQ2Tags P.toLocalChartFamily P.zero))
       (f := cgpGlobalMap P.toLocalChartFamily P.zero) hF w
     rw [hfun]

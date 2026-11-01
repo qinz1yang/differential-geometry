@@ -61,30 +61,30 @@ theorem boundary_row_of_bases
           p ∈ C.toChain.cuspFront i → C.toChain.stageMap st q = C.toChain.stageMap st p →
             q ∈ C.toChain.cuspFront i) ∧
         Nonempty (BoundaryZeroDomains C.toChain Bs) ∧
-        IsCompact C.toChain.M₁_BIFc ∧
-        C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-        frontier C.toChain.M₁_BIFc =
+        IsCompact C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+        frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
           (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
-        (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+        (∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
             Bs.source st))) ∧
         (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
           ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y)) ∧
         (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-            C.toChain.M₁_BIFc ∩ Bs.source 2 ∧
+            C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∧
           Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-            C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ∧
+            C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ∧
           (∀ k : S.ZeroIdx, (C.toChain.actualZeroFace k ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2, C.toChain.actualZeroFace k = Bs.fibre 2 y) ∧
           (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
             ∃ y ∈ Bs.base 2,
               C.toChain.stageMap 2 '' (C.toChain.cuspFront i ∩ Bs.source 2) = {y}) ∧
-          (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2)).Finite ∧
-          frontier C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+          (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)).Finite ∧
+          frontier C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
           (∀ st : Fin 3, st ≠ 1 →
-            IsClosed (Subtype.val ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+            IsClosed (Subtype.val ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
               Bs.source st)) : Set (Bs.base st)))) :=
-  bcg07_row_of_A4_BGR h (fun C =>
+  exists_stageChain_and_bases_with_zeroDomains h (fun C =>
     C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1
     hβc1) h3βc (by linarith) hγ0 (by linarith) hc hC hεr he hrd hrd4 hrdc hprem hθ
 
@@ -101,7 +101,7 @@ theorem stage_row_of_bases
       (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
       ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs ∧
     (
-      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st) ∧
+      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecWithComparableRadii Γ Sg eg st) ∧
       ((∀ k : Fin 4, ContMDiff W.model
           𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
           (C.toChain.stage k)) ∧
@@ -185,7 +185,7 @@ theorem stage_row_of_bases
           Subtype.val '' (ed ⁻¹' {x : ClosedCell 2 | ‖x.1‖ = 1}) =
             Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
       (∀ st : Fin 3, Bs.source st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p}) )  :=
-  bcg03_row_of_A4_BGR h fun C =>
+  exists_activeStageChain_and_bases h fun C =>
     C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hb hc hC hε0 hε hγc hγc1
     hβc1
 

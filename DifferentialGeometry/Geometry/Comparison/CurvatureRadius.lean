@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsHGI2
+import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusBoundsSectional
 
 set_option autoImplicit false
 

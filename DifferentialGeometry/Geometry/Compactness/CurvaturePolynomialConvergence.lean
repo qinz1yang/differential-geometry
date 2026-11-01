@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Calculus.TimeJet.PolynomialEvolution
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Analysis.InnerProductSpace.KernelSecondDerivative
 import DifferentialGeometry.Geometry.Metric.Family.Uhlenbeck
 import DifferentialGeometry.Geometry.Metric.Sphere.Polar.Bijection

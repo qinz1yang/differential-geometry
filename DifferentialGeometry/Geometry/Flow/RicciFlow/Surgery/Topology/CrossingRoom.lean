@@ -83,7 +83,7 @@ private theorem time_lt_succ_of_activeStage_eq (t : Icc (0 : ℝ) H.toHistory.ho
   rw [he] at h
   exact h
 
-theorem normSq_le_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
+theorem normSq_le_sq_of_sqrt_le {N C R M : ℝ} (hN : 0 ≤ N) (hC : 0 ≤ C)
     (hsqrt : Real.sqrt N ≤ C * max R 1) (hR : R ≤ 2 * M) (hM : 1 ≤ M) :
     N ≤ (2 * C * M) ^ 2 := by
   have hmax : max R 1 ≤ 2 * M := max_le hR (by linarith)
@@ -212,7 +212,7 @@ theorem isRmControlled_of_backwardPointTrace_of_derivative_bounds
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono huv)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
+    have hN := normSq_le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs (hscal v huv hvt) hM
     calc _ ≤ r ^ 4 * (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 :=
           mul_le_mul_of_nonneg_left hN (by positivity)
       _ = r ^ 4 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring

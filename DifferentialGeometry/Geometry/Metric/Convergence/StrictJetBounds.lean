@@ -42,7 +42,7 @@ theorem scaled_closedBall_eq (g : SmoothRiemannianMetric I M)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [CompleteSpace E] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem scaled_closedBall_mem_of_limit (g : SmoothRiemannianMetric I M)
+theorem mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g : SmoothRiemannianMetric I M)
     (center y : ℕ → M) {p y₀ : M}
     (hcenter : Tendsto center atTop (𝓝 p)) (hy : Tendsto y atTop (𝓝 y₀))
     (c : ℕ → ℝ) (hc : ∀ n, 0 < c n) {c₀ : ℝ} (hc₀ : 0 < c₀)
@@ -136,7 +136,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_tensor_convergen
     (continuous_fst.tendsto w).comp hwlim
   have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
     (continuous_snd.tendsto w).comp hwlim
-  have hwball := scaled_closedBall_mem_of_limit (g 0) (fun n => center (pick n))
+  have hwball := mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
     (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
     (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
   obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2

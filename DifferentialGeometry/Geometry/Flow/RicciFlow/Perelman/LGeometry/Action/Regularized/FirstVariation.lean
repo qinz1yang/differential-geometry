@@ -125,7 +125,7 @@ theorem lRegularizedScalar_contDiffOn_two
 
 omit [InnerProductSpace Real E] [NeZero (Module.finrank Real E)]
   [I.Boundaryless] [SigmaCompactSpace M] in
-theorem lRegularizedSpeed_contDiffOn_two
+theorem lRegularizedSpeedSq_contDiffOn_two
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (T : Real) (f : Real → Real → M) (hf : IsSmoothVariation (I := I) f) :
     ContDiffOn Real 2
@@ -296,7 +296,7 @@ private theorem lRegularizedLagrangian_contDiffOn_two
       (fun p : Real × Real ↦ lRegularizedLagrangian S T (f p.1) p.2)
       {p : Real × Real | T - p.2 ^ 2 ∈ D.regular} := by
   have hscalar := lRegularizedScalar_contDiffOn_two (I := I) S hS T f hf
-  have hspeed := lRegularizedSpeed_contDiffOn_two (I := I) S hS T f hf
+  have hspeed := lRegularizedSpeedSq_contDiffOn_two (I := I) S hS T f hf
   simpa only [lRegularizedLagrangian] using
     (contDiffOn_const.mul hspeed).add
       ((contDiffOn_const.mul (contDiffOn_snd.pow 2)).mul hscalar)

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstExitFinalP6M6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
 
 set_option autoImplicit false
 
@@ -258,7 +258,7 @@ theorem ObservedHistory.hclosGF_of_firstExit (Kh : ℕ → ObservedHistory.{u})
         ((Kh n).activeStage_mono (hsT n))) (y n) = ⊤
   · rw [htop, top_add]
     exact le_top
-  exact (Kh n).seed_closure_firstExit_final_P6M6 (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀
+  exact (Kh n).seed_trace_edist_le_add_drift_of_firstExit (haT n) (hsmall n) (hclock n) (seedTrace n) ha₀
     (hpin n) h1 h2 w x (ENNReal.ofReal_toReal htop).symm ENNReal.toReal_nonneg hRn hRw hC
     hrn hLn hwseed hx hτ hτv hτ1 hv2 haτ hvT hQτ
     (hn v hv1 hv2 hvσ1 hvσ2 x₁ hx₁ hjσ tr h1 h2 w hwseed hwnear hRw x hx)

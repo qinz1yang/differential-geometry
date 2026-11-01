@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornEndpointRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornNeckEssentiality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.NeckRegionAxialArms
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry

@@ -146,7 +146,7 @@ theorem rampFamilyInput_of_windowExtension
             have hrw : a + ((n : ℝ) + 1) * omega + omega =
                 a + (n : ℝ) * omega + omega + omega := by ring
             rw [hrw, hTeq]
-            exact min_add_window_min homega.le
+            exact min_add_min_eq_min_add_of_nonneg homega.le
           have hgoal : min b (a + ((n : ℝ) + 1) * omega + omega) =
               min b (a + ((n + 1 : ℕ) : ℝ) * omega + omega) := by
             congr 1

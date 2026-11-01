@@ -10,9 +10,9 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimExitAt3OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroExit74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Fibration.StageChain
 import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
 import DifferentialGeometry.Geometry.Fibration.StageChainPatches
@@ -21,7 +21,7 @@ import DifferentialGeometry.Geometry.Metric.Basic
 import DifferentialGeometry.Geometry.TensorField.Defs
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.Carrier
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Base
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39StageGeometryH74
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageCutGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.StageGeometry
 
@@ -52,8 +52,8 @@ section At
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
-  (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem slimEnd3_circleFibreConst
     (en : ((S.stagesAtZ B hT hεr A).rows

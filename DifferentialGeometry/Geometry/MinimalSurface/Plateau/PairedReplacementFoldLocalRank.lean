@@ -81,7 +81,7 @@ private theorem paired_fold_sheet_regular
   have hdU := (hU.contMDiffAt
     (Metric.isOpen_ball.mem_nhds (htarget (ψ.map_source' (hsource hz))))).mdifferentiableAt
       (by decide)
-  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz) (hdU.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz) (hdU.comp z hdψ),
     mfderiv_comp z hdU hdψ]
   exact (hiU (ψ z) (ψ.map_source' (hsource hz))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by decide)).injective
@@ -120,7 +120,7 @@ private theorem paired_fold_conormal_sum_ne_zero_congr
     (fun a b : E => a + b) (inwardConormalWithin g F₁ H z)
       (inwardConormalWithin g F₂ H z) ≠ 0 := by
   exact fun hF => hG ((congrArg₂ (fun a b : E => a + b)
-    (slit_fold_conormal_congr g heq₁ hz) (slit_fold_conormal_congr g heq₂ hz)).symm.trans hF)
+    (inwardConormalWithin_congr g heq₁ hz) (inwardConormalWithin_congr g heq₂ hz)).symm.trans hF)
 
 theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near_of_injective_at
     {g : SmoothRiemannianMetric 𝓘(ℝ, E) M} {γ : freeLoop M} {u : C(closedDisk, M)}

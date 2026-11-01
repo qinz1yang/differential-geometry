@@ -279,7 +279,7 @@ theorem immersionSecondFundamental_chartCoord
         (covDerivAlong (I := I) g (fun t : ℝ => F ((x : EuclideanSpace ℝ (Fin m)) + t • X))
           (fun t => mfderiv 𝓘(ℝ, EuclideanSpace ℝ (Fin m)) I F
             ((x : EuclideanSpace ℝ (Fin m)) + t • X) Y) 0) :=
-    (Pullback.cartan_trivToE_self_apply (I := I) (F x) _).symm
+    (Pullback.trivToE_self_apply (I := I) (F x) _).symm
   have hmap : (tangentSpaceModelContinuousLinearEquiv (I := I) (F x))
       (immersionSecondFundamental U F g h x X Y)
       = (trivToE (I := I) (F x) (F x))

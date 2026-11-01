@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.Variation.PositiveExponential
-import DifferentialGeometry.Geometry.Geodesic.EndpointTangent
+import DifferentialGeometry.Geometry.Geodesic.MinimalTwistedGeodesic
 import DifferentialGeometry.Geometry.Geodesic.NormalReturnMap
 
 noncomputable section

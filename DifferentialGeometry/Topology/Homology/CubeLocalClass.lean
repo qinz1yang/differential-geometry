@@ -98,7 +98,7 @@ theorem staircaseSimplex_refl_face_ne_cubeStaircasePoint (i : Fin 4)
   rw [hi] at hh
   norm_num at hh
 
-theorem singularSimplexChain_comp_projection_of_mem {X : Type u} [TopologicalSpace X]
+theorem integralSimplexChain_comp_relativeProjection_eq_zero_of_mem {X : Type u} [TopologicalSpace X]
     (n : ℕ) (A : Set X) (σ : C(coordinateSet ℝ (Fin (n + 1)), X))
     (hσ : ∀ t, σ t ∈ A) :
     SimplexDegree.integralSimplexChain n σ ≫ (integralRelativeProjection A).f n = 0 := by
@@ -143,7 +143,7 @@ private theorem integralChainHom_cubeTetrahedralChain_image {X : Type u} [Topolo
   congr 1
   rw [integralChainHom_hom, LinearMap.comp_apply]
   erw [LinearMap.toSpanSingleton_apply_one, moduleCat_sum_apply]
-  rw [cubeTetrahedralChain_eq_sum, map_sum]
+  rw [cubeTetrahedralChain_eq_sum_signed_staircaseSimplices, map_sum]
   apply Finset.sum_congr rfl
   intro e he
   rw [map_zsmul, singularChainImageGen_simplex]
@@ -179,7 +179,7 @@ private theorem cubeChain_image_comp_projection_eq_simplex {X : Type u} [Topolog
   · simp only [Equiv.Perm.sign_refl, Units.val_one, one_smul]
   · intro e he hne
     erw [Linear.smul_comp,
-      singularSimplexChain_comp_projection_of_mem 3 ({p}ᶜ : Set X)
+      integralSimplexChain_comp_relativeProjection_eq_zero_of_mem 3 ({p}ᶜ : Set X)
         ((f.comp (staircaseSimplex e)).comp
           ⟨(coordinateHomeomorph ℝ _).symm, (coordinateHomeomorph ℝ _).symm.continuous⟩) (fun t => hp e hne ((coordinateHomeomorph ℝ _).symm t)), smul_zero]
   · intro h

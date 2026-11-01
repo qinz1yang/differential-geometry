@@ -208,17 +208,17 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realOpen_inward_direction_limit
     (w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ))
-    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 1) :
+    (hw : w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 1) :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let q : U := ⟨1, by constructor <;> norm_num⟩
     let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓘(ℝ, ℝ)) U ⟨q⟩
     ∃ xInf : TangentBundle 𝓘(ℝ, ℝ) U, xInf.proj = q ∧
       (xInf.snd : ℝ) ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ))
-        realMetricNorm 0 (xInf.proj : ℝ) ∧
+        isMetricNorm_euclideanMetric 0 (xInf.proj : ℝ) ∧
       ∃ phi : ℕ → ℕ, StrictMono phi ∧ Tendsto
         (fun _i : ℕ => (⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j.symm : ℝ → U) 1 w⟩ :
           TangentBundle 𝓘(ℝ, ℝ) U)) atTop (𝓝 xInf) := by
@@ -232,8 +232,8 @@ theorem realOpen_inward_direction_limit
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩
   obtain ⟨xInf, hxC, hxDir, phi, hphi, hlim⟩ := exists_subseq_inward_direction_limit
-    (M := fun _i : ℕ => ℝ) g realMetricNorm U n hbuffer
-    (fun _i : ℕ => g.restrictOpen U) (fun _i : ℕ => g) (fun _i : ℕ => realMetricNorm)
+    (M := fun _i : ℕ => ℝ) g isMetricNorm_euclideanMetric U n hbuffer
+    (fun _i : ℕ => g.restrictOpen U) (fun _i : ℕ => g) (fun _i : ℕ => isMetricNorm_euclideanMetric)
     (fun _i : ℕ => j) (fun _i : ℕ => rfl) (fun _i x v u => by
       change g.inner (x : ℝ) v u = g.inner (x : ℝ)
         (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (Subtype.val : U → ℝ) x v)
@@ -247,7 +247,7 @@ theorem realOpen_inward_direction_limit
     (fun x hx => by rw [mem_singleton_iff] at hx; subst x; norm_num [n, q])
     (fun _i : ℕ => q) (fun _i : ℕ => mem_singleton q) (fun _i : ℕ => w)
     (fun _i : ℕ => by
-      change w ∈ inwardMinimizingDirections g realMetricNorm 0 1
+      change w ∈ inwardMinimizingDirections g isMetricNorm_euclideanMetric 0 1
       exact hw)
   refine ⟨xInf, mem_singleton_iff.mp hxC, hxDir, phi, hphi, ?_⟩
   change Tendsto (fun _i : ℕ => (⟨q,
@@ -257,18 +257,18 @@ theorem realOpen_inward_direction_limit
 
 theorem realOpen_exists_inward_direction_limit :
     ∃ w : TangentSpace 𝓘(ℝ, ℝ) (1 : ℝ),
-      w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) realMetricNorm 0 1 ∧
+      w ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric 0 1 ∧
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
     let q : U := ⟨1, by constructor <;> norm_num⟩
     let j := DifferentialGeometry.Topology.PartialDiffeomorph.subtypeVal (I := 𝓘(ℝ, ℝ)) U ⟨q⟩
     ∃ xInf : TangentBundle 𝓘(ℝ, ℝ) U, xInf.proj = q ∧
       (xInf.snd : ℝ) ∈ inwardMinimizingDirections (euclideanMetric (E := ℝ))
-        realMetricNorm 0 (xInf.proj : ℝ) ∧
+        isMetricNorm_euclideanMetric 0 (xInf.proj : ℝ) ∧
       ∃ phi : ℕ → ℕ, StrictMono phi ∧ Tendsto
         (fun _i : ℕ => (⟨q, mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (j.symm : ℝ → U) 1 w⟩ :
           TangentBundle 𝓘(ℝ, ℝ) U)) atTop (𝓝 xInf) := by
   obtain ⟨w, hw⟩ := inwardMinimizingDirections_nonempty (euclideanMetric (E := ℝ))
-    realMetricNorm (by norm_num : (0 : ℝ) ≠ 1)
+    isMetricNorm_euclideanMetric (by norm_num : (0 : ℝ) ≠ 1)
   exact ⟨w, hw, realOpen_inward_direction_limit w hw⟩
 
 end DifferentialGeometry.Geometry.Riemannian.Geodesic

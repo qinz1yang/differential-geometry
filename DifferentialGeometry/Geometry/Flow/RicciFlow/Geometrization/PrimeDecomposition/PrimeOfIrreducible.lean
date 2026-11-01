@@ -291,7 +291,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       (ConnectedSumQuotient.inl_injective c d a)
       G hG heq
     have := simplyConnectedSpace_of_punctured A c
-    exact diffeomorph_sphere_of_simplyConnected A
+    exact nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected A
   · right
     have hO := image_ball_eq_of_subset G hG
       ((isPreconnected_outerSet d).image _ hι₂.continuousOn)
@@ -312,7 +312,7 @@ theorem isPrime_of_isIrreducible (M : ConnectedClosedOrientedManifold.{u} 3)
       (ConnectedSumQuotient.inr_injective c d a)
       G hG heq
     have := simplyConnectedSpace_of_punctured B d
-    exact diffeomorph_sphere_of_simplyConnected B
+    exact nonempty_diffeomorph_standardThreeSphereLift_of_simplyConnected B
 
 private theorem isPrime_sphereTwoTimesCircleLift_ulift :
     IsPrime sphereTwoTimesCircleLift.ulift.{0, u} := by

@@ -36,8 +36,8 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
 omit [ConnectedSpace W.Carrier] in
-theorem BoundaryCollarPacket.disjoint_band_cuspNbhd35 {w₀ ε' : ℝ}
-    (Pk : BoundaryCollarPacket W g K A w₀ ε') (b : Fin Pk.cusp.count) :
+theorem BoundaryCollar.disjoint_band_cuspNbhd35 {w₀ ε' : ℝ}
+    (Pk : BoundaryCollar W g K A w₀ ε') (b : Fin Pk.cusp.count) :
     Disjoint (Pk.collarBand b ∩ {x | 37 < Pk.height b x}) (Pk.cuspNbhd35 b) := by
   refine Set.disjoint_left.mpr fun x ⟨hxB, hxh⟩ hxN => ?_
   obtain ⟨p, hp, rfl⟩ := hxB
@@ -85,9 +85,9 @@ theorem M₁_inter_open_cusp {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) {U : Set W.Carrier} (hU : IsOpen U)
     (hZ : ∀ k, Disjoint U (C.toChain.actualZeroDomain k))
     (hC' : ∀ j, j ≠ i → Disjoint U (C.toChain.cuspCore j))
-    (hN : Disjoint U (S.packet.toBoundaryCollarPacket.cuspNbhd35 i))
+    (hN : Disjoint U (S.packet.toBoundaryCollar.cuspNbhd35 i))
     (hv : ∀ x ∈ U, chainBoundaryV C.toChain.E i x = 1) :
-    C.toChain.M₁_BIFc ∩ U =
+    C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U =
       {p | 40 * chainBoundaryV C.toChain.E i p ≤ chainBoundaryU C.toChain.E i p} ∩
         U := by
   have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
@@ -131,17 +131,17 @@ theorem M₁_inter_open_cusp {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
           chainBoundaryU C.toChain.E i p := le_of_not_gt hge
       rcases eq_or_lt_of_le hge' with heq | hlt
       · have hpf : p ∈ C.toChain.cuspFront i := by
-          change p ∈ S.packet.toBoundaryCollarPacket.cuspFront i
+          change p ∈ S.packet.toBoundaryCollar.cuspFront i
             (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
           rw [hfront]
           exact ⟨by rw [hv1]; norm_num, heq.symm⟩
         have hpfr : p ∈ frontier (C.toChain.cuspCore i) := by
-          change p ∈ frontier (S.packet.toBoundaryCollarPacket.cuspCore i
+          change p ∈ frontier (S.packet.toBoundaryCollar.cuspCore i
             (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E))
           rw [hfr]
           exact hpf
         exact hpfr.2 hpi
-      · have hpc : p ∈ S.packet.toBoundaryCollarPacket.cuspCore i
+      · have hpc : p ∈ S.packet.toBoundaryCollar.cuspCore i
             (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) :=
           interior_subset hpi
         rw [hcore] at hpc
@@ -153,7 +153,7 @@ theorem M₁_inter_open_cusp {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
           chainBoundaryU C.toChain.E i x < 40 * chainBoundaryV C.toChain.E i x} :=
         (isOpen_lt continuous_const hvc).inter (isOpen_lt huc (continuous_const.mul hvc))
       refine interior_maximal (fun x hx => ?_) hG ⟨by rw [hv1]; norm_num, hlt⟩
-      change x ∈ S.packet.toBoundaryCollarPacket.cuspCore i
+      change x ∈ S.packet.toBoundaryCollar.cuspCore i
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
       rw [hcore]
       exact Or.inr ⟨hx.1, hx.2.le⟩
@@ -213,7 +213,7 @@ theorem cuspOnly_localData {Bs : Bases C.toChain}
     have h := (hcomp i).compact_core.isClosed.frontier_subset
     rw [(hcomp i).relative_frontier_eq] at h
     exact h
-  let Pk := S.packet.toBoundaryCollarPacket
+  let Pk := S.packet.toBoundaryCollar
   have hU₁ : IsOpen (Pk.collarBand i ∩ {x | 37 < Pk.height i x}) :=
     (Pk.isOpen_collarBand i).inter
       (isOpen_lt continuous_const (Pk.contMDiff_height i).continuous)
@@ -245,11 +245,11 @@ theorem cuspOnly_localData {Bs : Bases C.toChain}
     rw [← Kc.closure_interior_piece]
     exact isClosed_closure
   obtain ⟨hG1', -, -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hfS : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.piece := by
     intro q hq hqS
-    have hq1 : q ∈ frontier C.toChain.M₁_BIFc := hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hi hq⟩)
+    have hq1 : q ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hi hq⟩)
     exact (hG1.subset ⟨hqS, hfibM hq⟩).2 hq1
   have hfP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := by
     intro q hq hqP
@@ -264,7 +264,7 @@ theorem cuspOnly_localData {Bs : Bases C.toChain}
     Kc.pieceᶜ ∩ Kc.edgePieceᶜ with hUdef
   have hUo : IsOpen U :=
     (((hU₁.inter isOpen_interior).inter hU₃).inter hSc.isOpen_compl).inter hPe.isOpen_compl
-  have hUM : C.toChain.M₁_BIFc ∩ U = {p | 40 * chainBoundaryV C.toChain.E i p ≤
+  have hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 40 * chainBoundaryV C.toChain.E i p ≤
       chainBoundaryU C.toChain.E i p} ∩ U := by
     refine C.M₁_inter_open_cusp hrd hrd4 hrdc hprem hθ i hUo ?_ ?_ ?_ ?_
     · intro k
@@ -298,11 +298,11 @@ theorem cuspOnly_localData {Bs : Bases C.toChain}
     · intro h
       have h' : cuspRatio S i (C.toChain.stageMap 0 p) ≤ 0 := h _ hiL
       rw [hcomp'] at h'
-      have hpM1 : p ∈ C.toChain.M₁_BIFc :=
+      have hpM1 : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement :=
         (hUM.symm.subset ⟨show 40 * chainBoundaryV C.toChain.E i p ≤
           chainBoundaryU C.toChain.E i p by linarith, hpU⟩).1
-      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_BIF _ _ hrel)⟩
-      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
+      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_right _ _ hrel)⟩
+      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_right _ _ hrel)⟩
   · rintro f hf p ⟨-, hpU⟩
     rw [hL f hf]
     have hv1 : chainBoundaryV C.toChain.E i p = 1 :=

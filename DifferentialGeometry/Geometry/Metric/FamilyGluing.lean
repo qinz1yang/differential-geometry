@@ -46,8 +46,8 @@ private theorem familyInner_contMDiff
       (E₃ := fun _ : U i => ℝ) (b := fun x : U i => x) (ψ := (g i).inner)
       (v := fun x => Y (Opens.inclusion (le_iSup U i) x))
       (w := fun x => Z (Opens.inclusion (le_iSup U i) x))
-      (g i).contMDiff (contMDiff_tangent_inclusion (le_iSup U i) Y)
-        (contMDiff_tangent_inclusion (le_iSup U i) Z)
+      (g i).contMDiff (contMDiff_tangent_section_comp_inclusion (le_iSup U i) Y)
+        (contMDiff_tangent_section_comp_inclusion (le_iSup U i) Z)
     intro x
     have hat := htotal x
     rw [contMDiffAt_totalSpace] at hat
@@ -56,7 +56,7 @@ private theorem familyInner_contMDiff
   have hscalar : ContMDiff I 𝓘(ℝ) ∞ (fun x => familyInner U g x (Y x) (Z x)) := by
     intro x
     obtain ⟨i, hi⟩ := Opens.mem_iSup.mp x.property
-    exact contMDiffAt_of_inclusion (I := I) (U := U i) (V := ⨆ i, U i)
+    exact contMDiffAt_of_comp_inclusion (I := I) (U := U i) (V := ⨆ i, U i)
       (le_iSup U i) _ ⟨x.val, hi⟩ (hlocal i).contMDiffAt
   intro x
   rw [contMDiffAt_section]

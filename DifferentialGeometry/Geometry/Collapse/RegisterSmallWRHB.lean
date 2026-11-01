@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 
 set_option autoImplicit false
 
@@ -14,7 +14,7 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
     ∃ la : ClosedStaticChoices D T st, la.scale.w ≤ 3 / 10 * la.excl.β₂ := by
   have hC := D.C_pos
   have he := st.e_pos
-  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.lc18_pos
+  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.threeSplittingExclusionBound_pos
   obtain ⟨θs, hθs, hθsl⟩ := exists_pos_lt (show 0 < st.e 2 / (10 * D.C 2) by
     have := hC 2; have := he 2; positivity)
   obtain ⟨θe, hθe, hθel⟩ := exists_pos_lt
@@ -33,7 +33,7 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
     (lt_min (T.β₂Up_pos st cp β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨βc, hβc, hβcl⟩ := exists_pos_lt
     (lt_min (lt_min (show 0 < γc / 1000 by positivity) hcu) (show 0 < β₂ / 3 by positivity))
-  let ci : ClosedCircleRequestsV2 := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
+  let ci : ClosedCircleParameters := ⟨θs, θe, θ₂, γ, E, δ, γc, βc⟩
   obtain ⟨Δ, hΔ⟩ : ∃ x, max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)) < x :=
     ⟨_, lt_add_one _⟩
   have hΔpos : 0 < Δ := lt_of_lt_of_le (by norm_num) ((le_max_left _ _).trans hΔ.le)
@@ -70,8 +70,8 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
       (T.endpointUp_pos st ci ex co bd wk))
   obtain ⟨σ, hσ, hσl⟩ := exists_pos_lt
     (lt_min (T.σcolUp_pos st ci ex co bd wk s) one_pos)
-  let er : ClosedErrorsV2 := ⟨co, bd, wk, s, σ⟩
-  set Cρ := closedScaleConstantV4 D T st with hCρ
+  let er : ClosedErrorParameters := ⟨co, bd, wk, s, σ⟩
+  set Cρ := closedStaticScaleConstant D T st with hCρ
   have hCρpos : 0 < Cρ := by
     have := D.bcut_pos
     have := D.one_le_L₀
@@ -79,7 +79,7 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
     have := T.cw_nonneg st
     have := st.Sig_pos 0
     rw [hCρ]
-    unfold closedScaleConstantV4
+    unfold closedStaticScaleConstant
     positivity
   obtain ⟨Λ, hΛ, hΛl⟩ := exists_pos_lt (show 0 < min (T.scaleUp st ci ex er)
       (min (1 / 10 ^ 5 / closedLongLength ex) (min (1 / 10 ^ 8 / (100 * Δ))
@@ -120,8 +120,8 @@ theorem exists_closedLater_smallW (D : ClosedEarlyData) (T : ClosedStaticThresho
     τ_pos := hτ, τ_lt := (lt_min_iff.mp hτl).1
     τ_Δ := ?_, μ_pos := hμ, μ_lt := hμl, b'_pos := hb', b'_lt := hb'l
     s'_pos := hs', s'_lt := hs'l, s_pos := hs, s_lt := hsl, σcol_pos := hσ, σcol_lt := hσl
-    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, regScale_100 := ?_, regScale_Cρ := ?_
-    regScale_e := ?_, regScale_two := ?_, lfr29_Λ := hΛ7
+    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, hundred_mul_Δ_mul_scale_lt := ?_, regScale_Cρ := ?_
+    regScale_e := ?_, regScale_two := ?_, scale_lt_s' := hΛ7
     w_pos := hw, w_lt := hwl, b_pos := hb, b_lt := hbl, β₁_pos := hβ₁, β₁_lt := hβ₁l
     T₀_ge := le_rfl, V_eq := rfl, Lmax_gt := lt_add_one _, tail_ge := le_max_left _ _
     H_gt := ?_

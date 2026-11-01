@@ -90,7 +90,7 @@ lemma covGradPouLeibnizCrossLimit_memWkp_and_wkpNorm_le
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k
@@ -338,7 +338,7 @@ lemma covGradPouLeibnizCrossLimit_wkpNorm_le_uniform
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k

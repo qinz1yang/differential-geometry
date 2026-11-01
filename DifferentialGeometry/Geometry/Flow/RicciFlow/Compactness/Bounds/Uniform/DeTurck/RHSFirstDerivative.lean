@@ -924,7 +924,7 @@ theorem uniformConnectionDifferenceTwo
     _ = connectionDifferenceTwoC (E := E) Λ := rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-theorem connLow_self_zero
+theorem metricLoweredConnectionDifferenceCoefficient_self_eq_zero
     (g : SmoothRiemannianMetric I M) :
     metricLoweredConnectionDifferenceCoefficient (I := I) g g = 0 := by
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
@@ -949,7 +949,7 @@ private theorem wXi_base_eq
     metricLoweredConnectionDifference (I := I) (M := M) g₀ g₀ gBase =
       -metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
   unfold metricLoweredConnectionDifference
-  rw [connLow_self_zero (I := I) g₀, zero_sub]
+  rw [metricLoweredConnectionDifferenceCoefficient_self_eq_zero (I := I) g₀, zero_sub]
 
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -992,7 +992,7 @@ private theorem wOmega_trace
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem riemannianFiberNormSq_iter_neg
+theorem riemannianFiberNormSq_iteratedCovGrad_neg
     (g : SmoothRiemannianMetric I M) (r s j : ℕ)
     (W : SmoothCcTensor g r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + j) x
@@ -1064,7 +1064,7 @@ private theorem uniformOmegaTwo_of
           ((iteratedCovGrad (I := I) g₀ 0 3 2
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase)).toSection x) := by
           exact congrArg (fun z : ℝ => d ^ 5 * z)
-            (riemannianFiberNormSq_iter_neg (I := I) g₀ 0 3 2
+            (riemannianFiberNormSq_iteratedCovGrad_neg (I := I) g₀ 0 3 2
               (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase) x)
     _ = d ^ 5 *
         riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + 2) x
@@ -1113,7 +1113,7 @@ private theorem uniformAlphaOne_of
   have hK := uniformOmegaTwo_of (I := I) gBase g₀
     hΛ hcomp hjet1 hjet2 hjet3
   intro x
-  rw [riemannianFiberNormSq_iteratedCovGrad_wAlphaA_eq_succ_wOmega (I := I) g₀ g₀ gBase 1 x]
+  rw [riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovariantDerivativeLoweredBase_eq_succ_covector (I := I) g₀ g₀ gBase 1 x]
   simpa using hK x
 
 omit [SigmaCompactSpace M] in

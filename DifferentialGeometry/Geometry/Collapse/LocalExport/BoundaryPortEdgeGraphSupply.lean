@@ -57,9 +57,9 @@ theorem edge_model_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                 sgn c) a‖ ≤ egpGraphConst) ∧
             ∀ x : W.pieceInterior ⊤, dist x i < 100 * Δ * S.rho i → |S.edgeEta i x| ≤ 8 * Δ →
               S.edgeHeightRaw x ≤ 8 * Δ →
-              ‖(S.rho i)⁻¹ • cgpProjMap_BPS
+              ‖(S.rho i)⁻¹ • blockProjection
                   S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB S.family.zero
-                  (cgpQ2Tags_BPE S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
+                  (edgeModelBlockTags S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB
                     S.family.zero) x -
                 edgeModelGraph
                   S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF.toLocalPacketsOnB

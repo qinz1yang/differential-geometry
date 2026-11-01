@@ -27,7 +27,7 @@ private theorem fin_eq_of_count_one_STR {k : ℕ} (h : k = 1) (i j : Fin k) : i 
   subst k
   exact Subsingleton.elim i j
 
-theorem separated_of_count_one_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+theorem separatedCollarZero_of_count_eq_one {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
@@ -43,7 +43,7 @@ theorem separated_of_count_one_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ
     exact hij (fin_eq_of_count_one_STR hcount i j)
   · exact h
 
-theorem separated_of_count_one_supply_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
+theorem separatedCollarZero_of_count_eq_one_supply {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
     {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
     {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
@@ -52,6 +52,6 @@ theorem separated_of_count_one_supply_STR {K : ℕ} {A : ℝ → ℝ} {β : ℕ 
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz θ W g δn n B oM)
     (hc : B.count = 1) : S.SeparatedCollarZero :=
-  separated_of_count_one_STR S.toBoundarySupplyCore hc
+  separatedCollarZero_of_count_eq_one S.toBoundarySupplyCore hc
 
 end DifferentialGeometry.Geometry.Collapse

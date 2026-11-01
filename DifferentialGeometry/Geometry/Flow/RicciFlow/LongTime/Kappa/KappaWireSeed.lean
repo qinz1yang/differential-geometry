@@ -100,7 +100,7 @@ theorem seedReducedVolumeScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Me
     (weightedMinBoundEndScaled_of_nodeData N.params N.records N.Ctime hnode) hK3
     (fun _ _ => le_rfl)
   exact ⟨_, seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)⟩
+    (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)⟩
 
 theorem localKappaWideScaled_of_blocks {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}

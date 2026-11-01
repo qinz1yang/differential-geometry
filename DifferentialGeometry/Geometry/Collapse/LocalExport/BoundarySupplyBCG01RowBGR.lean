@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivativeBDFB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplyBCG01BGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySupportRows
 
 set_option autoImplicit false
 
@@ -47,17 +47,17 @@ theorem boundary_support_and_cover_rows_with_derivative (hsep : S.SeparatedColla
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     ((∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
+      (S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
-          (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
-            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollarPacket.height i y ∧
-            S.packet.toBoundaryCollarPacket.height i y < 91) ∧
+          (S.packet.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
+            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollar.height i y ∧
+            S.packet.toBoundaryCollar.height i y < 91) ∧
         ∀ z (hz : z ∈ S.family.zero.centres),
           Disjoint (riemannianBallOf g p (C * S.rho p))
             (riemannianBallOf g z.val (S.family.zero.zero z hz).radius)) ∧
-    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollarPacket.block i)) ∧
+    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollar.block i)) ∧
     (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 35 ≤ distanceToBoundary W g x →
       (∃ c, ∃ hc : c ∈ S.family.zero.centres,
           x ∈ ball c ((S.family.zero.zero c hc).radius / 10)) ∨
@@ -76,7 +76,7 @@ theorem boundary_support_and_cover_rows_with_derivative (hsep : S.SeparatedColla
         boundaryDerivBound * Real.sqrt (g.inner p v v) := by
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith
   refine ⟨S.boundary_support_and_cover_rows hsep hΛ hΔ hβ1 hΛΔ hreq, fun p v => ?_⟩
-  exact S.norm_mvfderiv_boundaryOriginalMap_le_BDFB hΛ.le (by linarith) hμ hτ hΔΛ hV hβ1 hb
+  exact S.norm_mvfderiv_boundaryOriginalMap_le hΛ.le (by linarith) hμ hτ hΔΛ hV hβ1 hb
     (by linarith) hΔ hΛΔ hLmax he40 hT hσs hσc hγc hεr hsep p v
 
 end BoundarySupplyCore
@@ -96,17 +96,17 @@ theorem BoundarySupply.whole_row
     letI := S.family.instChartedN
     letI := S.family.instMetricC
     ((∀ (p : W.Carrier) (C : ℝ), C ≤ 95 / 100 * (1000000 * Δ) →
-      (S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p)).Subsingleton ∧
-      ∀ i ∈ S.packet.toBoundaryCollarPacket.boundarySupportList p (C * S.rho p),
+      (S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p)).Subsingleton ∧
+      ∀ i ∈ S.packet.toBoundaryCollar.boundarySupportList p (C * S.rho p),
         S.rho p < β 1 ^ 3 / 500 ∧
         (∀ y ∈ riemannianBallOf g p (C * S.rho p), ∃ q ∈ cuspDomain,
-          (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
-            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollarPacket.height i y ∧
-            S.packet.toBoundaryCollarPacket.height i y < 91) ∧
+          (S.packet.toBoundaryCollar.cusp.collar i).toFun q = y ∧ 19 < q.2.val 0 ∧
+            q.2.val 0 < 91 ∧ 19 < S.packet.toBoundaryCollar.height i y ∧
+            S.packet.toBoundaryCollar.height i y < 91) ∧
         ∀ z (hz : z ∈ S.family.zero.centres),
           Disjoint (riemannianBallOf g p (C * S.rho p))
             (riemannianBallOf g z.val (S.family.zero.zero z hz).radius)) ∧
-    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollarPacket.block i)) ∧
+    (∀ i, ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollar.block i)) ∧
     (∀ x : W.pieceInterior ⊤, ENNReal.ofReal 35 ≤ distanceToBoundary W g x →
       (∃ c, ∃ hc : c ∈ S.family.zero.centres,
           x ∈ ball c ((S.family.zero.zero c hc).radius / 10)) ∨

@@ -111,7 +111,7 @@ private theorem metricTraceFirstTwo0STensor_eq_sum_orthonormal
   simp [identityInvMetric, diagonalInvMetric]
 
 omit [CompleteSpace E] [T2Space M] in
-theorem tensor0SFieldProduct_apply_local
+theorem tensor0SFieldProduct_apply
     {s q : ℕ}
     (A : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) s)
     (B : Tensor0SField (I := I) (M := M) (∞ : WithTop ℕ∞) q)
@@ -377,7 +377,7 @@ private theorem curvatureOperatorContractedSection_apply
               (twoFormTensorSection (I := I) a)))) x = _
   rw [metricTraceFirstTwoField_apply, metricTraceFirstTwoField_apply,
     Tensor0SField.domDomCongr_apply]
-  rw [tensor0SFieldProduct_apply_local, twoFormTensorSection_apply]
+  rw [tensor0SFieldProduct_apply, twoFormTensorSection_apply]
 
 private noncomputable def curvatureOperatorAppliedSection
     (g : SmoothRiemannianMetric I M)

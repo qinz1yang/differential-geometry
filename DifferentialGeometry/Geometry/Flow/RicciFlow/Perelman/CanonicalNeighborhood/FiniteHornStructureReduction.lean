@@ -258,7 +258,7 @@ theorem endChartSectionSubendCapture_of_subendRadialNesting
     rwa [heq] at hdiv
   have hdiam : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 4) :=
-    div_sqrt_lt_mul hspos hdpos hspread
+    div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hspos hdpos hspread
   have hjout' : ∀ x : W, x ∈ H.subend j →
       dist (x : UniformSpace.Completion W) H.endpoint < (1 + e / 2) * d i := hjout
   refine ⟨j, fun x hx => ?_, fun hx p => ?_⟩

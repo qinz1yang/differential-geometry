@@ -17,14 +17,14 @@ theorem isOpen_fst_image_coincidentGermPairs_of_locallyCompact
   rintro x ⟨⟨a, b⟩, hab, rfl⟩
   obtain ⟨O, P, hO, hP, haO, hbP, hOP⟩ := t2_separation hab.1
   obtain ⟨U, hU, haU, hUO, hembU⟩ :=
-    exists_embedded_open_subset_of_locallyCompact hf hloc hO haO
+    exists_isOpen_isEmbedding_of_isLocallyInjective hf hloc hO haO
   obtain ⟨V, hV, hbV, hVP, hembV⟩ :=
-    exists_embedded_open_subset_of_locallyCompact hf hloc hP hbP
+    exists_isOpen_isEmbedding_of_isLocallyInjective hf hloc hP hbP
   have hdisj : Disjoint U V := hOP.mono hUO hVP
   have hmapA : Filter.map f (𝓝 a) = 𝓝[f '' U] (f a) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hU hembU haU
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hU hembU haU
   have hmapB : Filter.map f (𝓝 b) = 𝓝[f '' V] (f b) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hV hembV hbV
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hV hembV hbV
   have hrelative : 𝓝[f '' U] (f a) = 𝓝[f '' V] (f a) := by
     have hh := hmapA.symm.trans (hab.2.2.trans hmapB)
     rwa [← hab.2.1] at hh
@@ -42,8 +42,8 @@ theorem isOpen_fst_image_coincidentGermPairs_of_locallyCompact
     subst w
     exact Set.disjoint_left.mp hdisj hzU hwV
   refine ⟨(z, w), ⟨hzw, hfw.symm, ?_⟩, rfl⟩
-  rw [map_nhds_eq_image_nhdsWithin_of_embedded_open hU hembU hzU,
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hV hembV hwV, hfw]
+  rw [map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hU hembU hzU,
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hV hembV hwV, hfw]
   apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
   apply eventuallyEqSet_iff.mpr
   exact Filter.mem_of_superset (hWopen.mem_nhds hzW) hWsub

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketAssembled
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteJointZeroCompactness
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPairData
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 

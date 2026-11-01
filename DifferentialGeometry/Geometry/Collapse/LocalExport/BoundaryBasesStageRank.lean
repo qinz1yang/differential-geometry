@@ -320,7 +320,7 @@ theorem stage_rank_eq_slim (j : S.SlimIdx) {q : W.pieceInterior ⊤}
     (slim_plateau_mem_core j hq hη C.std.2.1.le)
     (C.slim_stage_tube j hq hη) (S.slim_plateau_mem_nhds j hq hη)
     (fun q' hq' => C.slim_plateau_cutoff j hq'.1 hq'.2)) ?_
-  have h := C.stage_rank_ge 2 (S.slimKappa j) (C.stage_submersion_slim_final_BBP j hq hη)
+  have h := C.stage_rank_ge 2 (S.slimKappa j) (C.stageMap_slimKappa_surjective_mfderiv j hq hη)
   have e : Module.finrank ℝ ℝ = gafStageDim 2 := by
     simp [gafStageDim]
   exact e.ge.trans h

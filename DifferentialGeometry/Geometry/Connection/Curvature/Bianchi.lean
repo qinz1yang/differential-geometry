@@ -94,7 +94,7 @@ theorem mdifferentiableAt_tangentConstAt_mlieBracket_self
   (contMDiffAt_tangentConstAt_mlieBracket_self_one (I := I) x₀ v w).mdifferentiableAt
     (by norm_num : ((1 : ℕ∞) : WithTop ℕ∞) ≠ 0)
 
-theorem tangentConst_torsion_derivative_eq_add
+theorem tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree
     (cov : CovariantDerivative I E (TangentSpace I : M -> Type _))
     (hcov : CovariantDerivative.ContMDiffCovariantDerivativeLocally cov
       (1 : WithTop ℕ∞))
@@ -289,9 +289,9 @@ theorem first_bianchi_of_torsionFree
         (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x X)
         (DifferentialGeometry.Geometry.Connection.tangentConstAt (I := I) x Y) x = 0 := by
   unfold DifferentialGeometry.Geometry.Curvature.connectionRiemannCurvatureField
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Y Z X]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x Z X Y]
-  rw [tangentConst_torsion_derivative_eq_add (I := I) cov hcov htf x X Y Z]
+  rw [tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree (I := I) cov hcov htf x Y Z X]
+  rw [tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree (I := I) cov hcov htf x Z X Y]
+  rw [tangentConst_secondCovariantDerivative_eq_add_cov_mlieBracket_of_torsionFree (I := I) cov hcov htf x X Y Z]
   rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Y Z X]
   rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x Z X Y]
   rw [tangentConst_torsion_bracket_eq_add (I := I) cov htf x X Y Z]

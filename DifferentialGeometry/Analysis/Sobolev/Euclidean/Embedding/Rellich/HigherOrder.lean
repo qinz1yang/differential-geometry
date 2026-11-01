@@ -574,7 +574,7 @@ theorem rellich_kondrachov_W01p_seq_smooth
           eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume =
             eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2
               (volume.restrict Ω) := fun i =>
-        eLpNorm_grad_eq_restrict hΩ_meas (hu_smooth n) (hu_support_sub n) i
+        eLpNorm_fderiv_single_eq_restrict hΩ_meas (hu_smooth n) (hu_support_sub n) i
       calc
         (∑ i : Fin d,
           eLpNorm (fun x => (fderiv ℝ (u n) x) (EuclideanSpace.single i (1 : ℝ))) 2 volume)

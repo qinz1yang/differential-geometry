@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingDepthExtension2C
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AlphaSecondScaleC11AL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SecondScaleSelection
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

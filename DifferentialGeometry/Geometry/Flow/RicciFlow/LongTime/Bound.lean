@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthHtimeLeP6DP4E2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionHalfDepth
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Counterexample
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

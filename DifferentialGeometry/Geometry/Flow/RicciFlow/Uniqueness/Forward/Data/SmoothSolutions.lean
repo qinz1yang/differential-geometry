@@ -289,7 +289,7 @@ theorem forwardUniquenessSpeed_low (g : Real → SmoothRiemannianMetric I M)
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] [CompactSpace M] in
-theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+theorem forwardUniquenessBRm_lowOfComp_eq_curvatureQuadraticCombination_sub (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -313,7 +313,7 @@ theorem forwardUniquenessB_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMetric I M)
+theorem forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (g₁ g₂ : Real → SmoothRiemannianMetric I M)
     (t : Real) (x : M) :
     lowOfComp (I := I) (g₁ t) (coordBasisAt (I := I) x)
         (fun i j k l =>
@@ -336,7 +336,7 @@ theorem forwardUniquenessDrift_diff_low (g₁ g₂ : Real → SmoothRiemannianMe
 
 omit [NeZero (Module.finrank ℝ E)] in
 omit [CompactSpace M] in
-theorem lowerRm_cross
+theorem lowerTri_riemannOp_eq_riemannCurvature04At
     (g₁ g₂ : SmoothRiemannianMetric I M) (x : M) :
     lowerTri (I := I) (metricTensorField (I := I) g₁ x)
         (riemannOp (metricCov (I := I) g₂) x) =
@@ -485,8 +485,8 @@ theorem forwardUniquenessRmContAt (g : Real → SmoothRiemannianMetric I M) {a b
     rw [hlow] at hraise
     rw [← hraise, raiseAt_eq]
   rw [funext hV]
-  exact MovingPushforwardContinuity.cwa_finset_sum _ fun p _ =>
-    (MovingPushforwardContinuity.cwa_finset_sum _ fun l _ => (hBcont p l).mul (hc l)).smul continuousWithinAt_const
+  exact MovingPushforwardContinuity.continuousWithinAt_finset_sum _ fun p _ =>
+    (MovingPushforwardContinuity.continuousWithinAt_finset_sum _ fun l _ => (hBcont p l).mul (hc l)).smul continuousWithinAt_const
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 theorem forwardUniquenessGamma (g₁ g₂ : Real → SmoothRiemannianMetric I M) {a b : Real} (hab : a < b)
@@ -1261,7 +1261,7 @@ private lemma sq_le_sq_of_nonneg {x y : Real} (hx : 0 ≤ x) (hxy : x ≤ y) :
     x ^ 2 ≤ y ^ 2 :=
   pow_le_pow_left₀ hx hxy 2
 
-lemma forwardUniqueness_rem_kq_factor
+lemma forwardUniqueness_remainder_curvatureQuadratic_factorization
     (n BP BR1 BR2 Λ BH d : Real) :
     16 * (4 * n ^ 14 * ((2 + 2 * n ^ 6 * BP) * d) * (BR1 + BR2) +
         2 * (6 * n ^ 18 * Λ ^ 2 + 4 * n ^ 22 * Λ ^ 4 * BH) *
@@ -1271,38 +1271,38 @@ lemma forwardUniqueness_rem_kq_factor
           BR2 ^ 2)) * d := by
   ring
 
-lemma forwardUniqueness_rem_kd_factor (n BR1 BRic d : Real) :
+lemma forwardUniqueness_remainder_ricciDrift_factorization (n BR1 BRic d : Real) :
     32 * n ^ 6 * ((n ^ 4 * d) * BR1 + BRic * d) =
       (32 * n ^ 6 * (n ^ 4 * BR1 + BRic)) * d := by
   ring
 
-lemma forwardUniqueness_rem_kr0_factor (n B5 Λ B6 KQ KD d : Real) :
+lemma forwardUniqueness_remainder_rmDot_factorization (n B5 Λ B6 KQ KD d : Real) :
     4 * (50 * n ^ 12 * d * B5 + 2 * n ^ 10 * Λ ^ 2 * d * B6) +
         16 * (KQ * d) + 2 * (KD * d) =
       (200 * n ^ 12 * B5 + 8 * n ^ 10 * Λ ^ 2 * B6 +
         16 * KQ + 2 * KD) * d := by
   ring
 
-lemma forwardUniqueness_rem_rg_factor (n BP d : Real) :
+lemma forwardUniqueness_remainder_ricciGap_factorization (n BP d : Real) :
     n ^ 6 * ((n ^ 4 * d) * BP) = n ^ 10 * BP * d := by
   ring
 
-lemma forwardUniqueness_rem_kg_factor (n BP Ce BSpeed d : Real) :
+lemma forwardUniqueness_remainder_metricGap_factorization (n BP Ce BSpeed d : Real) :
     2 * (4 * (n ^ 10 * BP * d)) +
         2 * (Ce ^ 6 * n ^ 6 * BSpeed * d) =
       (8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed) * d := by
   ring
 
-lemma forwardUniqueness_rem_kl_factor (n BP d : Real) :
+lemma forwardUniqueness_remainder_laplacianGap_factorization (n BP d : Real) :
     n ^ 6 * ((n ^ 6 * BP) * d) = n ^ 12 * BP * d := by
   ring
 
-lemma forwardUniqueness_rem_pair_factor (n BP Background d : Real) :
+lemma forwardUniqueness_remainder_pair_factorization (n BP Background d : Real) :
     n ^ 8 * (BP * (4 * n ^ 3 * Background * d)) =
       4 * n ^ 11 * BP * Background * d := by
   ring
 
-lemma forwardUniqueness_rem_trace_factor (n BP Background d : Real) :
+lemma forwardUniqueness_remainder_trace_factorization (n BP Background d : Real) :
     n ^ 6 * (4 * n ^ 11 * BP * Background * d) =
       4 * n ^ 17 * BP * Background * d := by
   ring
@@ -1496,7 +1496,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
                     (forwardUniquenessBRm (I := I) g₁ t x i l j k -
                       forwardUniquenessBRm (I := I) g₂ t x i l j k))) ≤
           KQ * d := by
-      rw [forwardUniquenessB_diff_low (I := I) g₁ g₂ t x]
+      rw [forwardUniquenessBRm_lowOfComp_eq_curvatureQuadraticCombination_sub (I := I) g₁ g₂ t x]
       let ND := normSq0S (I := I) (g₁ t) x 4
         (forwardUniquenessTf (I := I) g₁ t x - forwardUniquenessTf (I := I) g₂ t x)
       let N1 := normSq0S (I := I) (g₁ t) x 4 (forwardUniquenessTf (I := I) g₁ t x)
@@ -1550,7 +1550,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
         _ = (16 * (4 * n ^ 14 * (2 + 2 * n ^ 6 * BP) * (BR1 + BR2) +
               2 * (6 * n ^ 18 * Λ ^ 2 + 4 * n ^ 22 * Λ ^ 4 * BH) *
                 BR2 ^ 2)) * d :=
-          forwardUniqueness_rem_kq_factor n BP BR1 BR2 Λ BH d
+          forwardUniqueness_remainder_curvatureQuadratic_factorization n BP BR1 BR2 Λ BH d
     have hD0 := ricciDriftSq_le (I := I) (g₁ t) (g₂ t) x
     have hRicDiff := ricciSlabLe (I := I) g₁ g₂ t x
     have hRicDiffUpper0 : 0 ≤ n ^ 4 * d :=
@@ -1587,7 +1587,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
                   riemann04RicciDriftInFrame (forwardUniquenessRicUp (I := I) g₂)
                     (forwardUniquenessRm04 (I := I) g₂) t x i j k l)) ≤
           KD * d := by
-      rw [forwardUniquenessDrift_diff_low (I := I) g₁ g₂ t x]
+      rw [forwardUniquenessDrift_lowOfComp_eq_ricciDrift04_sub (I := I) g₁ g₂ t x]
       refine hD0.trans ?_
       dsimp only [KD]
       calc
@@ -1596,7 +1596,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
           exact mul_le_mul_of_nonneg_left (add_le_add hDprod1 hDprod2)
             (mul_nonneg (by norm_num) (pow_nonneg hn 6))
         _ = (32 * n ^ 6 * (n ^ 4 * BR1 + BRic21)) * d :=
-          forwardUniqueness_rem_kd_factor n BR1 BRic21 d
+          forwardUniqueness_remainder_ricciDrift_factorization n BR1 BRic21 d
     have hR0raw := rmDotRemSq_le (I := I) (g₁ t) (g₂ t)
       (forwardUniquenessTf (I := I) g₂ t) (coordBasisAt (I := I))
       (forwardUniquenessRm04 (I := I) g₁) (forwardUniquenessRm04 (I := I) g₂)
@@ -1630,7 +1630,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
         exact add_le_add (add_le_add hspace (le_refl _)) (le_refl _)
       _ = (200 * n ^ 12 * B5 + 8 * n ^ 10 * Λ ^ 2 * B6 +
           16 * KQ + 2 * KD) * d :=
-        forwardUniqueness_rem_kr0_factor n B5 Λ B6 KQ KD d
+        forwardUniqueness_remainder_rmDot_factorization n B5 Λ B6 KQ KD d
   have hG : normSq0S (I := I) (g₁ t) x 4 G ≤ KG * d := by
     have hn : 0 ≤ n := by
       dsimp only [n]
@@ -1653,7 +1653,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     have hRg0 := lowerTriSq_le (I := I) (g₁ t)
       (metricRicciAt (I := I) (g₁ t) x - metricRicciAt (I := I) (g₂ t) x)
       (riemannOp (metricCov (I := I) (g₂ t)) x)
-    rw [lowerRm_cross (I := I) (g₁ t) (g₂ t) x] at hRg0
+    rw [lowerTri_riemannOp_eq_riemannCurvature04At (I := I) (g₁ t) (g₂ t) x] at hRg0
     have hRicDiff := ricciSlabLe (I := I) g₁ g₂ t x
     have hCross0 :
         0 ≤ normSq0S (I := I) (g₁ t) x 4
@@ -1676,7 +1676,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
       calc
         _ ≤ n ^ 6 * ((n ^ 4 * d) * BP) :=
           mul_le_mul_of_nonneg_left hprodR (pow_nonneg hn 6)
-        _ = n ^ 10 * BP * d := forwardUniqueness_rem_rg_factor n BP d
+        _ = n ^ 10 * BP * d := forwardUniqueness_remainder_ricciGap_factorization n BP d
     have h2Rg_eq :
         normSq0S (I := I) (g₁ t) x 4 ((2 : Real) • Rg) =
           4 * normSq0S (I := I) (g₁ t) x 4 Rg := by
@@ -1794,7 +1794,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
           (mul_le_mul_of_nonneg_left h2Rg (by norm_num))
           (mul_le_mul_of_nonneg_left hHg (by norm_num))
       _ = (8 * n ^ 10 * BP + 2 * Ce ^ 6 * n ^ 6 * BSpeed) * d :=
-        forwardUniqueness_rem_kg_factor n BP Ce BSpeed d
+        forwardUniqueness_remainder_metricGap_factorization n BP Ce BSpeed d
   have hPfield :
       P = CovariantDerivative.rm04Section (I := I) (g₁ t)
         (metricCov (I := I) (g₂ t)) (metricCov_smooth (I := I) (g₂ t)) := by
@@ -1850,7 +1850,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     calc
       _ ≤ n ^ 6 * ((n ^ 6 * BP2) * d) :=
         mul_le_mul_of_nonneg_left hprod (pow_nonneg hn 6)
-      _ = n ^ 12 * BP2 * d := forwardUniqueness_rem_kl_factor n BP2 d
+      _ = n ^ 12 * BP2 * d := forwardUniqueness_remainder_laplacianGap_factorization n BP2 d
   have hT : normSq0S (I := I) (g₁ t) x 4 T ≤ KT * d := by
     have hn : 0 ≤ n := by
       dsimp only [n]
@@ -1914,7 +1914,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
       calc
         _ ≤ n ^ 8 * (BP1 * (4 * n ^ 3 * Background * d)) :=
           mul_le_mul_of_nonneg_left hPairProd (pow_nonneg hn 8)
-        _ = 4 * n ^ 11 * BP1 * Background * d := forwardUniqueness_rem_pair_factor n BP1 Background d
+        _ = 4 * n ^ 11 * BP1 * Background * d := forwardUniqueness_remainder_pair_factorization n BP1 Background d
     have hTrace0 := traceNormSq_le (I := I) (s := 4) (g₁ t) x
       (reLowerPair (I := I) (g₁ t) (metricNabla0S (I := I) (g₁ t) P) K x)
     have hTrace :
@@ -1929,7 +1929,7 @@ theorem forwardUniquenessRemSlab (g₁ g₂ : Real → SmoothRiemannianMetric I 
     calc
       _ ≤ n ^ 6 * (4 * n ^ 11 * BP1 * Background * d) :=
         mul_le_mul_of_nonneg_left hPair (pow_nonneg hn 6)
-      _ = 4 * n ^ 17 * BP1 * Background * d := forwardUniqueness_rem_trace_factor n BP1 Background d
+      _ = 4 * n ^ 17 * BP1 * Background * d := forwardUniqueness_remainder_trace_factorization n BP1 Background d
   have hAB := normSq0S_add_le (I := I) (g₁ t) x 4 R0 G
   have hABC := normSq0S_sub_le (I := I) (g₁ t) x 4 (R0 + G) L
   have hABCD := normSq0S_sub_le (I := I) (g₁ t) x 4 ((R0 + G) - L) T

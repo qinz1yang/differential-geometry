@@ -75,7 +75,7 @@ theorem fibration_row
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
     (((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -83,16 +83,16 @@ theorem fibration_row
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤
+            S.packet.toBoundaryCollar.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v))) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall ) := by
   obtain ⟨Bs, WF⟩ := hA4
@@ -149,9 +149,9 @@ theorem bcg_rows_headline (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
             (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
             (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
               augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-                S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+                S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
             (∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-              ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+              ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
                 (augmentedBoundaryCoord i (C.toChain.stage k p)).2 = 1) ∧
             ∀ i : Fin S.packet.cusp.count,
               frontier (C.toChain.cuspCore i) = C.toChain.cuspFront i := by

@@ -307,7 +307,7 @@ theorem heatDuhamelVectorField_eq_add (hT : 0 < T)
   change heatDuhamelEvolutionField a hT (u₀ i) _ = heatEvolutionField a T (u₀ i) +
     maximalRegularityDuhamelSolutionField a hT 0 _
   rw [heatDuhamelEvolutionField, maximalRegularityDuhamelSolutionField,
-    homogeneous_solutionField_zero hT.le hc, zero_add]
+    maximalRegularityHomogeneousSolutionField_zero hT.le hc, zero_add]
 
 theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -324,7 +324,7 @@ theorem heatDuhamelVectorEvolution_eq_add (hT : 0 < T)
   change heatDuhamelEvolution a hT (u₀ i) _ = heatEvolution a T (u₀ i) +
     maximalRegularityDuhamelMap a hT 0 _
   rw [heatDuhamelEvolution, maximalRegularityDuhamelMap,
-    homogeneous_zero hT.le hc, zero_add]
+    maximalRegularityHomogeneous_zero hT.le hc, zero_add]
 
 def heatVectorTrace (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))

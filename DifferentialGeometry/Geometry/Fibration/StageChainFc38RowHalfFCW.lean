@@ -58,14 +58,14 @@ theorem row_half {cadj : ℝ}
       type_of% (C.toGaf02ChainE.circle_isotopy C.c_two_lt hβ hd w hW i hm hr)) ∧
     type_of% (C.saturation_half hεr hσc hγ hγ1) ∧
     type_of% (C.remainder_compact hεr) ∧
-    type_of% (C.edp06_rim_eq_whole_fibre_EFE hβ hd) :=
+    type_of% (C.rim_at_height_eq_whole_circle_fibre hβ hd) :=
   ⟨C.circle_remainder_partial_row hβ hd hεr hσc hγ hγ1, Gaf02ChainEJA.circle_bundle P C hβ hd,
     fun i => ⟨C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i,
       C.toChain.circle_chart_map C.c_two_lt hβ hd i,
       C.toChain.circle_local_trivial C.c_two_lt hβ hd i⟩,
     fun w hW i hm hr => C.toGaf02ChainE.circle_isotopy C.c_two_lt hβ hd w hW i hm hr,
     C.saturation_half hεr hσc hγ hγ1, C.remainder_compact hεr,
-    C.edp06_rim_eq_whole_fibre_EFE hβ hd⟩
+    C.rim_at_height_eq_whole_circle_fibre hβ hd⟩
 
 end Gaf02ChainEJA
 

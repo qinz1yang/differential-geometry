@@ -45,7 +45,7 @@ theorem PartialStandardSolution.exists_canonicalWitness_with_cap_neck_charts_of_
   have hreg : Ioo (t - (delta * S.toSolutionOn.scalar t x)⁻¹) t ⊆
       (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
     obtain ⟨W, _⟩ := hw
-    exact standard_regular_window_of_model S W.window_mem
+    exact regular_on_Ioo_of_Icc_subset_domain S W.window_mem
   obtain ⟨B, hB⟩ := htransfer _ (EuclideanSpace ℝ (Fin 3)) _ S.toSolutionOn S.isSolutionOn
     delta o x t le_rfl hreg hw
   exact ⟨B.canonicalWitnessMono B.tolerance_lt.le hsmall,

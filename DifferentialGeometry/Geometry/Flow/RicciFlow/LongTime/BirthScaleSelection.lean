@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusRecentP6SF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RecentSeparationRadius
 
 set_option autoImplicit false
 

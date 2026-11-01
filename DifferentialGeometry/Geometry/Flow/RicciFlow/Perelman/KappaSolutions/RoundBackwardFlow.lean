@@ -89,7 +89,7 @@ theorem ancient_roundScaling_of_round_backward_convergence
     change -((F.S.scalar t x / 3) * g.inner x (basis i) (basis j)) = _
     rw [horth i j]
     ring
-  have hRm := rm04_einstein3_at htrace hneg X Y
+  have hRm := riemannTensor_apply_eq_neg_scalar_div_six_of_einstein htrace hneg X Y
   rw [hprofile t ht x] at hRm
   calc
     _ = -(-(3 / (2 * (3 / (2 * F.S.scalar 0 F.basepoint) - t))) / 6) *

@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem earlyDataSharedV4_P_RGC (K : ℕ) :
+theorem earlyDataShared_P_eq_max (K : ℕ) :
     (earlyDataShared K).P = max 1 (max cgpProfileBound (max sgpProfileBound zeroProfileBound)) :=
   rfl
 
@@ -20,7 +20,7 @@ namespace ClosedStage
 
 variable {K : ℕ} (st : ClosedStage (earlyDataShared K))
 
-theorem jb_RGC (j : Fin 3) :
+theorem parameter_bounds (j : Fin 3) :
     (earlyDataShared K).Ξ j (st.Γ j) < 1 / 10 ∧
       (earlyDataShared K).Ξ j (st.Γ j) < (earlyDataShared K).α (st.c j) ∧
       (earlyDataShared K).Ξ j (st.Γ j) < 1 / (1000 * (gafGraphOmega + 1)) ∧
@@ -36,7 +36,7 @@ theorem jb_RGC (j : Fin 3) :
   exact ⟨hΞ.1, hΞ.2.1, hΞ.2.2, hS.1, hS.2.1, hS.2.2.1, hS.2.2.2, he.1, he.2.1, he.2.2.1, he.2.2.2,
     st.Γ_pos j, st.Γ_le j⟩
 
-theorem se_RGC :
+theorem c₃_bounds :
     st.c 2 < 1 / 100000 ∧ st.c 2 < 1 / (10 ^ 5 * ((earlyDataShared K).P + 1)) := by
   obtain ⟨-, h2, h3⟩ := registerCadj_le K
   have hc : st.c 2 < registerCadj K := st.c₃_lt
@@ -50,10 +50,10 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem coframe_bound_RGC (S : ClosedChainEZRowsSource K R M δ εr Λz) (j : Fin 3) :
+theorem stage_error_bounds (S : ClosedChainEZRowsSource K R M δ εr Λz) (j : Fin 3) :
     8 * R.stage.e j * (1 + gafGraphOmega) ≤ 1 ∧
       2 * R.stage.e j < 1 / (48 * gafGraphOmega) := by
-  obtain ⟨-, -, -, -, -, -, -, -, -, -, he, -, -⟩ := R.stage.jb_RGC j
+  obtain ⟨-, -, -, -, -, -, -, -, -, -, he, -, -⟩ := R.stage.parameter_bounds j
   have hΩ : 1 ≤ gafGraphOmega := one_le_gafGraphOmega
   have hep := R.stage.e_pos j
   rw [lt_div_iff₀ (by positivity)] at he

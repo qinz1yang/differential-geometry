@@ -346,7 +346,7 @@ theorem lowerTriSq_le (g : SmoothRiemannianMetric I M)
         Tensor0SSpace.eval Q (fun a : Fin 2 => if a = 0 then basis k else u 3) at hQ
     rw [hQ]
     refine Finset.sum_congr rfl fun i _ => ?_
-    rw [repr_inner (I := I) g basis hON]
+    rw [basis_repr_eq_inner_of_orthonormal (I := I) g basis hON]
     simp [lowerTri_apply]
   rw [htrace]
   have htr := traceNormSq_le (I := I) (s := 4) g x V

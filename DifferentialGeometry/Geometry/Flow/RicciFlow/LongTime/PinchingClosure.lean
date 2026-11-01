@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureFinalP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabSelectionContradiction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Pinch
@@ -159,7 +159,7 @@ theorem false_of_selection_eventSlab_main :
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False := by
   obtain ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW, hB⟩ :=
-    false_of_selection_eventSlab_final_P6M.{u}
+    false_of_eventSlab_without_canonicalTimeControl_of_slice_dichotomy.{u}
   refine ⟨η₃, Cup, Lc, hη₃, hCup, hLc, epsW, hepsW,
     fun ε hε hsmall hεW hεX hεN hεcone => ?_⟩
   obtain ⟨C, hC, hB'⟩ := hB ε hε hsmall hεW hεX hεN hεcone

@@ -224,7 +224,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     apply (div_le_iff₀ hr).mpr
     nlinarith only [hh]
   have hWY : W y = ((2 * v * Lseed + 2 * r * v : ℝ) : WithTop ℝ) := by
-    have hh := H.physicalWeightedCost_eq_coe first last hle T B r A v x O y Lseed
+    have hh := H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle T B r A v x O y Lseed
       (hinsideK y hyK) hLseed.symm
     change W y = ((weight y * (2 * v * Lseed + 2 * r * v) : ℝ) : WithTop ℝ) at hh
     simpa only [hweightY, one_mul] using hh
@@ -236,10 +236,10 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   have hqWfinite : W q ≠ ⊤ := ne_top_of_le_ne_top WithTop.coe_ne_top hqseed
   have hqfinite : C q ≠ ⊤ := by
     intro hh
-    exact hqWfinite (H.physicalWeightedCost_eq_top_of_cost first last hle T B r A v x O q hh)
+    exact hqWfinite (H.physicalWeightedCost_eq_top_of_regularizedCost_eq_top first last hle T B r A v x O q hh)
   obtain ⟨L, hL⟩ := WithTop.ne_top_iff_exists.mp hqfinite
   have hWq : W q = ((weight q * (2 * v * L + 2 * r * v) : ℝ) : WithTop ℝ) :=
-    H.physicalWeightedCost_eq_coe first last hle T B r A v x O q L (hinsideK q hqK) hL.symm
+    H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle T B r A v x O q L (hinsideK q hqK) hL.symm
   have hmseed : weight q * (2 * v * L + 2 * r * v) ≤ 2 * v * action + 2 * r * v :=
     WithTop.coe_le_coe.mp (hWq.symm.trans_le hqseed)
   have hshifted (z : (H.stage first).Carrier) (ell : ℝ) (hell : C z = (ell : WithTop ℝ)) :
@@ -259,7 +259,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
   have hbarrier (z : (H.stage first).Carrier) (hz : dist z < ENNReal.ofReal Router)
       (hzarg : 1 / 12 ≤ arg z) (ell : ℝ) (hell : C z = (ell : WithTop ℝ)) :
       2 * v * action + 2 * r * v < weight z * (2 * v * ell + 2 * r * v) := by
-    have htwo : 2 < weight z := two_lt_cutoff_inner.trans_le
+    have htwo : 2 < weight z := two_lt_singularBarrier_value_one_twelfth.trans_le
       (DifferentialGeometry.Analysis.SingularBarrier.monotoneOn
         (by norm_num : (1 / 12 : ℝ) ∈ Iio (1 / 10)) (hargInside z hz) hzarg)
     have hzr := hshifted z ell hell
@@ -290,7 +290,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
     by_cases hzinside : dist z < ENNReal.ofReal Router
     · by_cases hzcost : C z = ⊤
       · rw [show W z = ⊤ from
-          H.physicalWeightedCost_eq_top_of_cost first last hle T B r A v x O z hzcost]
+          H.physicalWeightedCost_eq_top_of_regularizedCost_eq_top first last hle T B r A v x O z hzcost]
         exact le_top
       obtain ⟨ell, hell⟩ := WithTop.ne_top_iff_exists.mp hzcost
       have hzarg : 1 / 12 ≤ arg z := by
@@ -299,7 +299,7 @@ theorem exists_physicalWeightedCost_minimum_of_plateau_competitor
           (lt_of_not_ge hh)).le
       have hlarge := hbarrier z hzinside hzarg ell hell.symm
       have hWz : W z = ((weight z * (2 * v * ell + 2 * r * v) : ℝ) : WithTop ℝ) :=
-        H.physicalWeightedCost_eq_coe first last hle T B r A v x O z ell hzinside hell.symm
+        H.physicalWeightedCost_eq_singularBarrier_mul_of_lt_and_regularizedCost_eq first last hle T B r A v x O z ell hzinside hell.symm
       rw [hWq, hWz]
       exact WithTop.coe_le_coe.mpr (hmseed.trans hlarge.le)
     · have hWz : W z = ⊤ := by

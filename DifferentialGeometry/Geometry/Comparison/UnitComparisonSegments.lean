@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
+import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
 import DifferentialGeometry.Geometry.Comparison.RankExclusionChart
 import DifferentialGeometry.Topology.MetricSpace.SegmentNeighborhood
 

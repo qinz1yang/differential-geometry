@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumers
-import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentXBABSTD2
+import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignmentJoint
 import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyWithChoice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignmentXBABSTD2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceRegister
 
 set_option autoImplicit false
 

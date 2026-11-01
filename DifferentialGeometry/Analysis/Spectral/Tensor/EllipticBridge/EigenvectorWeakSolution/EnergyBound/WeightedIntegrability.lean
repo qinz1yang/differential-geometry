@@ -79,7 +79,7 @@ theorem memLp_chartPulledWeightedMeasure_of_memLp_volume_of_ae_zero_off_compact
       y ∉ K → w y = 0 :=
     h_abs.ae_le hwK
   obtain ⟨c, hc_pos, h_le⟩ :=
-    Laplacian.DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_compact_le_volume (I := I) (M := M)
+    Laplacian.DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact (I := I) (M := M)
       (g := g) α hK_compact hK_meas hK_in
   have h_le_Ω : ((chartPulledWeightedMeasure (I := I) g α).restrict Ω).restrict K ≤
       ENNReal.ofReal c • ((volume : Measure EuclN).restrict Ω).restrict K := by

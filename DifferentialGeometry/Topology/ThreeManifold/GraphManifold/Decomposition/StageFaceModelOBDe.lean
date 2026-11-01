@@ -56,7 +56,7 @@ theorem faceModel_cusp (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     obtain ⟨⟨⟨hxsl, hxZ⟩, hxCo⟩, hxn'⟩ := hx
     have hxint : x ∈ W.interior := A.cusp.near_interior b hxn'
     have hxrel : x ∉ relInt (regionM1 A.zero A.cusp) D.slimSet := fun h =>
-      hxsl (relInt_subset_JN74 h)
+      hxsl (relInt_subset_right h)
     have hM2 : x ∈ D.M₂ ↔ x ∈ regionM1 A.zero A.cusp := by
       change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩
@@ -108,7 +108,7 @@ theorem faceModel_cusp (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     rw [hlevel]
     exact ⟨hx.2, h0⟩
 
-theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
+theorem exists_faceModel_of_neighbourSet (R : StageCutRows74 A D) (cov : CutCoverFacts74 A D)
     (F : JunctionFaceFacts74 A D R)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -121,7 +121,7 @@ theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A 
     exact mem_iUnion.2 ⟨Fl, hx₀⟩
   have hM : x₀ ∈ D.M₂ := (isClosed_M₂ D).frontier_subset hfr
   rcases Fl with ⟨F' | F', hF'⟩ | e
-  · exact faceModel_zero_OBDe R cov hKR F'.1 F'.2 hx₀ hM
+  · exact faceModel_zero_of_cutCover R cov hKR F'.1 F'.2 hx₀ hM
   · obtain ⟨b, Fm, hFm⟩ := F'
     subst hFm
     have hx₁ : x₀ ∈ neighbourSet (cuspFrontFace A.zero A.cusp b) := hx₀
@@ -131,6 +131,6 @@ theorem exists_faceModel_OBDe (R : StageCutRows74 A D) (cov : CutCoverFacts74 A 
     have hx2 := hOl x hx h0
     rw [← neighbourSet_cuspFrontFace A.zero A.cusp b] at hx2
     exact hx2
-  · exact faceModel_newEnd_OBDe R hKR e hx₀ hM
+  · exact faceModel_slimEnd_of_neighbourFaces R hKR e hx₀ hM
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

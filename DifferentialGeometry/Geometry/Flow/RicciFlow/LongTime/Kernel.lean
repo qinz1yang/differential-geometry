@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HscalCrossEventP6E
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDriverCondP6KA
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDP6SB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarCrossEventBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabScalarComparison
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Analysis.Estimates.LocalBoundRescale
 

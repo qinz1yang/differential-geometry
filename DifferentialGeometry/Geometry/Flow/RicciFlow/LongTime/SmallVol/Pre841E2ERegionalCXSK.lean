@@ -67,7 +67,7 @@ theorem exists_pre841Data_regional_of_retention_seedWindow
         (ureBlockRequest P g N.params.recenterConstant N.Ctime m (rad (m + 1))).2.2.2)
     {A : ℝ} (hA : 0 < A) (hP3 : CollarWindowSupply.{u} N.params)
     (hprof : ModelConstraintsSupply N.params εProf.{u})
-    (hacc₀ : N.params.modelAccuracy ≤ epsilon0_C11V5 N.epsilon N.C1 N.C2 P)
+    (hacc₀ : N.params.modelAccuracy ≤ epsilon0ScaleSeed N.epsilon N.C1 N.C2 P)
     (ind : ℕ → ℕ)
     (t : ∀ n, Icc (0 : ℝ) (F.tower.history (ind n)).toHistory.horizon)
     (p : ∀ n, ((F.tower.history (ind n)).toHistory.stageAt (t n)).Carrier) (r : ℕ → ℝ)
@@ -145,7 +145,7 @@ theorem exists_pre841Data_regional_of_retention_seedWindow
     (weightedMinBoundEndScaled_of_nodeData N.params N.records N.Ctime hnode) hK3
     (fun _ _ => le_rfl)
   have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)
   have hloc : LocalKappaSupply F N.params.delta (diagonalAccuracy N.params.delta)
       N.params.neckRadius :=
     localKappaP6B_of_reducedVolumeScaled hK5

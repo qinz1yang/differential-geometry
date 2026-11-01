@@ -4,10 +4,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CoresBranchPersist
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDdPatch
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDrift
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndSfamV5Slack_O75
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproximationFamilyOfScaledThickness
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HKL70DirectV2_O72
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLTF04StrongV2_S121
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmoothFlowFamilyWithEinsteinDefectFromEarlierTime
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HLowMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HWAAssemble
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HWBClosed
@@ -17,10 +17,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HnegDefect
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hone
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HvolW
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KL82R_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LTF03Wiring_S32
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresV5_S69
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedHyperbolicOnFixedBalls
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfBufferedCores
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickSeedBridge
@@ -58,7 +58,7 @@ theorem A09_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
-    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : P5Linked_O13 Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (hcompat : compatibleUpgradedCapRecords Hp)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,
@@ -153,16 +153,16 @@ theorem A09_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hextract : ∀ hneg : EventuallyNegativeScalar F, ∀ w : ℝ,
       ThickSequenceHasHyperbolicSubsequence Hp hdec hneg w :=
     fun hneg w => thickSequenceHasHyperbolicSubsequence_of_curvatureBounds Hp hdec hneg
-      (hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2) hW2 K hW1 w
+      (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 K hW1 w
   have hW1' := hW1
   obtain ⟨b1, T1, C1, h1, h2, h3⟩ := hW1'
   obtain ⟨B, ⟨base⟩⟩ := exists_bufferedCores F (K + 4) hHG03
     (fun hn => no_thick_slice_points_of_not_negative Hp K hW1 hn)
     (model_family_cover F (K + 4) Kth hKth Hp hdec hHG03
       (fun hneg => thick_limit_model F (K + 4) Kth hKth
-        (hLTF04Ico_strong Hp hdec hneg (hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
+        (hLTF04Ico_strong Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
             h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩
-          (hWA Hp hdec hneg (hLTF03_of_P6_W2_S32 Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
+          (hWA Hp hdec hneg (seedHyperbolicOnFixedBallsSeq_of_lateCanonicalNeighbourhood_and_tracedRegions Hp hdec hneg hP6 hW2) hW2 ⟨b1, T1, C1, h1, h2, fun w hw s hs p r hr hrb hnc hbd hv k hk q hq =>
             h3 w hw s hs p r hr hrb hnc hbd hv k (hk.trans (Nat.zero_le K)) q hq⟩ hprof) hWB)
         Hp hscale hdec (LongTime.hneg F)
         (hEndSfam_v5slack F Kth hHG03 hHG06 hthickW'F (fun w => hextract hneg w)))

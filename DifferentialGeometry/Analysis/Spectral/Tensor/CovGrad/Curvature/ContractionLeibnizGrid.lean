@@ -350,7 +350,7 @@ theorem exists_proportional_diffCurvOp :
     exact Finset.sum_nonneg fun q _ => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x
                                          _
 
-private lemma sum_range_shift_le (n : ℕ) (f : ℕ → ℝ)
+private lemma sum_range_shift_le' (n : ℕ) (f : ℕ → ℝ)
     (hf : ∀ i ∈ Finset.range (n + 1), 0 ≤ f i) :
     ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ' f n]
@@ -385,7 +385,7 @@ private lemma grid_step_scalar_bound_lg (kappa : ℕ → ℕ → ℝ)
   have hsB : (∑ q ∈ Finset.range (p + j + 1), f (q + 1)) ≤
       ∑ q ∈ Finset.range (p + (j + 1) + 1), f q := by
     simpa only [show p + j + 1 + 1 = p + (j + 1) + 1 by omega] using
-      sum_range_shift_le (p + j + 1) f (fun q _ => hf q)
+      sum_range_shift_le' (p + j + 1) f (fun q _ => hf q)
   have hprodA := mul_le_mul
     (gridWindowSum_shift_le hkappa_nn p r j 1 0 le_rfl (Nat.zero_le _)) hsA
     (Finset.sum_nonneg fun q _ => hf q) hK
@@ -448,7 +448,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
             riemannianFiberNormSq (I := I) (M := M) g 0 (r + (q + 1)) x
               ((iteratedCovGrad g 0 r (q + 1) W).toSection x) :=
         Finset.sum_congr rfl fun q _ =>
-          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g 0 r q W x
+          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank g 0 r q W x
       rw [hshift] at hB
       have hscalar := grid_step_scalar_bound_lg kappa hkappa_nn p r j
         (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
@@ -456,7 +456,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_diffCurvOp_grid (j : ℕ) :
         (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _)
         _ _ (ih (p + 1) r W x) hB
       refine le_trans ?_ hscalar
-      have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g 0 (r + p) j
+      have hcomm := riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank g 0 (r + p) j
         (diffCurvOp (I := I) (M := M) g hX hY p r W) x
       have hrec := congrArg
         (fun U : SmoothCcTensor g 0 ((r + p) + 1) =>

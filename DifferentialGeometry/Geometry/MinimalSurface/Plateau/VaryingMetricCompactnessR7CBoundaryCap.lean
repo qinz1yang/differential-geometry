@@ -203,7 +203,7 @@ theorem boundary_cap_energy_bound_qm
     intro s t
     simp only [Real.dist_eq, add_sub_add_left_eq_sub, ← mul_sub, abs_mul, Real.coe_nnabs]
     exact le_rfl
-  have harc := (lipschitzWith_circleMap (-1) ρ).comp hparam
+  have harc := (_root_.lipschitzWith_circleMap (-1) ρ).comp hparam
   have hαlip (s t : ℝ) : riemannianEDistOf g (α s) (α t) ≤
       ((L * (Real.nnabs ρ * Real.nnabs (2 * a)) : ℝ≥0) : ℝ≥0∞) * edist s t := by
     apply (hUlip (arc s) (arc t)).trans

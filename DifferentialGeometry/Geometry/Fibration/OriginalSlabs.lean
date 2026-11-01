@@ -22,7 +22,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem mem_ball_rescale_iff_FPRE {Z : Type*} {m : MetricSpace Z} {r : Z → ℝ} {j x : Z}
+theorem mem_ball_rescale_iff {Z : Type*} {m : MetricSpace Z} {r : Z → ℝ} {j x : Z}
     (hj : 0 < r j) {k : ℝ} :
     x ∈ @ball Z (m.rescale (r j)⁻¹ (inv_pos.mpr hj)).toPseudoMetricSpace j k ↔
       x ∈ @ball Z m.toPseudoMetricSpace j (k * r j) := by
@@ -78,13 +78,13 @@ theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 ∧
         ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} := by
     ext x
-    exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+    exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
   have hsub : {x | x ∈ ball j (200 * ρ j) ∧
       ‖cgpCircleCoord P.toLocalChartFamily j hj x‖ ≤ a} ⊆ closedBall j (102 * ρ j) := by
     intro x hx
     rw [hS] at hx
     exact mem_closedBall.mpr
-      ((mem_ball_rescale_iff_FPRE (m := mX) hr (k := 102)).mp (h2 hx)).le
+      ((mem_ball_rescale_iff (m := mX) hr (k := 102)).mp (h2 hx)).le
   have hcont : ContinuousOn (cgpCircleCoord P.toLocalChartFamily j hj)
       (closedBall j (102 * ρ j)) :=
     (cgpCircleCoord_contMDiffOn P.toLocalChartFamily hj).continuousOn.mono
@@ -110,7 +110,7 @@ theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab
     simpa using isCompact_univ.inter_right hclosed
   · intro x hx
     rw [hS] at hx
-    exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 102)).mp (h2 hx)
+    exact (mem_ball_rescale_iff (m := mX) hr (k := 102)).mp (h2 hx)
   · rw [hS]
     exact h3
 
@@ -122,7 +122,7 @@ theorem ChartPacketsWithZeroSublevelTypes.isCompact_iUnion_circle_closedSlab
   have := P.circle.finite_centres.to_subtype
   exact isCompact_iUnion fun j => (P.circle_closedSlab j.2 ha).1
 
-theorem ChartPacketsWithZeroSublevelTypes.circle_gaf07_buffer_FPRE
+theorem ChartPacketsWithZeroSublevelTypes.circle_closedSlab_cthickening
     (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {j : X} (hj : j ∈ P.circle.centres) :
     IsCompact {x | x ∈ ball j (200 * ρ j) ∧
@@ -139,7 +139,7 @@ theorem ChartPacketsWithZeroSublevelTypes.circle_gaf07_buffer_FPRE
   have hball : ball j (200 * ρ j) =
       @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j 200 := by
     ext x
-    exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+    exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
   have hcont : ContinuousOn (cgpCircleCoord P.toLocalChartFamily j hj) (ball j (200 * ρ j)) := by
     rw [hball]
     exact h4
@@ -160,7 +160,7 @@ theorem ChartPacketsWithZeroSublevelTypes.slim_coord_image_closedSlab
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
         |(P.slim.centre j hj).coord x| ≤ a} := by
     ext x
-    exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := (10 ^ 6 * Δ))).symm
+    exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := (10 ^ 6 * Δ))).symm
   rw [hS]
   let c := P.slim.centre j hj
   let Pk := c.packet
@@ -175,7 +175,7 @@ theorem ChartPacketsWithZeroSublevelTypes.slim_coord_image_closedSlab
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact Pk.coord_image_closedSlab ha
 
-theorem ChartPacketsWithZeroSublevelTypes.slim_gaf07_buffer_FPRE
+theorem ChartPacketsWithZeroSublevelTypes.slim_closedSlab_cthickening
     (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 0 < Δ) {j : X} (hj : j ∈ P.slim.centres) :
     IsCompact {x | x ∈ ball j (10 ^ 6 * Δ * ρ j) ∧
@@ -205,11 +205,11 @@ end Family
 
 section Consumer
 
-local instance metricSpacePEmpty_FPRE2 : MetricSpace PEmpty.{1} :=
+local instance instMetricSpacePEmpty : MetricSpace PEmpty.{1} :=
   (MetricSpace.induced (PEmpty.elim : PEmpty.{1} → ℝ) (fun x => x.elim)
     inferInstance).replaceTopology (by ext s; simp only [Set.eq_empty_of_isEmpty s, isOpen_empty])
 
-local instance chartedSpacePEmpty_FPRE2 : ChartedSpace E3 PEmpty.{1} :=
+local instance instChartedSpacePEmpty : ChartedSpace E3 PEmpty.{1} :=
   ChartedSpace.empty E3 PEmpty.{1}
 
 theorem original_slabs_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : ℕ)
@@ -227,7 +227,7 @@ theorem original_slabs_pempty (Λ : ℝ) (β : ℕ → ℝ) (Δ σs : ℝ) (K : 
   obtain ⟨P⟩ := nonempty_localChartPacketsC14Z_pempty Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs ζ Λz manifoldOrientationPEmpty
   exact ⟨P, P.isCompact_iUnion_circle_closedSlab (by norm_num),
-    fun j hj => (P.slim_gaf07_buffer_FPRE hΔ hj).2.2.2⟩
+    fun j hj => (P.slim_closedSlab_cthickening hΔ hj).2.2.2⟩
 
 end Consumer
 

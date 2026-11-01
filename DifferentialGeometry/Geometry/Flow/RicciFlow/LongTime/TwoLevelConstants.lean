@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCompatibility
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ReserveAccuracyCXOU2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedBirthAccuracyReserve
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialStatePort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -58,8 +58,8 @@ def coarsenTo (Γf : ClosedBirthConstants) (εc : ℝ) (h0 : 0 < εc) (h1 : εc 
   Cgrad := Γf.Cgrad
   epsilon_pos := h0
   epsilon_small := h1
-  C1_ge_one := one_le_C1ceil_C11SC.{u} Γf
-  C2_ge_one := one_le_C2ceil_C11SC.{u} Γf
+  C1_ge_one := one_le_first_ceiling.{u} Γf
+  C2_ge_one := one_le_second_ceiling.{u} Γf
   C1s_ge_one := Γf.C1s_ge_one
   C2s_ge_one := Γf.C2s_ge_one
   Cs_ge_one := Γf.Cs_ge_one
@@ -107,11 +107,11 @@ def p6X1two (Γ : ClosedBirthConstants) : ℝ :=
 def p6X2two (Γ : ClosedBirthConstants) : ℝ :=
   max (p6X2std.{u} Γ) (1200000 * p6BadC.{u} Γ)
 
-theorem C1P6std_le_C1P6two_C11G2 (Γ : ClosedBirthConstants) :
+theorem two_level_C1_standard_le_enlarged (Γ : ClosedBirthConstants) :
     C1P6.{u} p6X1std.{u} Γ ≤ C1P6.{u} p6X1two.{u} Γ :=
   max_le_max le_rfl (le_max_left _ _)
 
-theorem C2P6std_le_C2P6two_C11G2 (Γ : ClosedBirthConstants) :
+theorem two_level_C2_standard_le_enlarged (Γ : ClosedBirthConstants) :
     C2P6.{u} p6X2std.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ :=
   max_le_max le_rfl (le_max_left _ _)
 
@@ -122,7 +122,7 @@ theorem two_mul_bad_le (Γ : ClosedBirthConstants) :
 
 theorem bad_le (Γ : ClosedBirthConstants) :
     1200000 * p6BadC.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ :=
-  (le_max_right _ _ : _ ≤ p6X2two.{u} Γ).trans (X_le_C2P6_C11GT6 p6X2two.{u} Γ)
+  (le_max_right _ _ : _ ≤ p6X2two.{u} Γ).trans (additional_term_le_second_closed_term_ceiling p6X2two.{u} Γ)
 
 theorem badPointConstant_le_badPointCeilingC1 (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ C1P6.{u} p6X1two.{u} Γ := by
@@ -135,7 +135,7 @@ theorem badPointConstant_le_badPointCeilingC1 (Γ : ClosedBirthConstants) :
 theorem badPointConstant_le_badPointCeilingC2 (Γ : ClosedBirthConstants) :
     p6BadC.{u} Γ ≤ C2P6.{u} p6X2two.{u} Γ := by
   have h := bad_le Γ
-  have h1 := (one_le_C1ceil_C11SC.{u} Γ).trans (C1ceil_le_p6BadC Γ)
+  have h1 := (one_le_first_ceiling.{u} Γ).trans (C1ceil_le_p6BadC Γ)
   linarith
 
 theorem outerSupply_twoLevel {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}

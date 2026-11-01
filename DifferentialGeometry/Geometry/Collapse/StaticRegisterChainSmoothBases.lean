@@ -46,7 +46,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 theorem stageMap_ident (A : SmoothStageBases74 S) (j : Fin 3) (p : M.X) :
     S.toE.toRowsSource.stageMap j p =
       S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j p) :=
-  A.later.final_factor j p
+  A.later.projection_eq_laterTransport_stageMap j p
 
 end SmoothStageBasesOn74
 

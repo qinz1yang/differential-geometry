@@ -195,7 +195,7 @@ private lemma chosenInnerPartialChartPushedU_isWeakPartial
     h_chartPushed_memW1p i
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma locallyIntegrable_of_memLp_two_compact_open_subset
+lemma locallyIntegrable_of_memLp_two_of_subset_compact
     (K Ω' : Set EuclN) (_hK_compact : IsCompact K) (hΩ'_subset_K : Ω' ⊆ K)
     (hΩ'_meas : MeasurableSet Ω')
     {f : EuclN → ℝ}
@@ -287,12 +287,12 @@ private lemma chartPushedWeakPartialLp_ae_eq_chosenInner_on_open
         (chartPushedPartialLipschitzCanonical (I := I) (M := M) g α i) u_h
        ) : EuclN → ℝ))
       ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_compact_open_subset
+    locallyIntegrable_of_memLp_two_of_subset_compact
       K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chartPushed_memLp_K
   have h_chosenInner_localInt : LocallyIntegrable
       (chosenInnerPartialChartPushedU (I := I) (M := M) g α u_h i)
       ((volume : Measure EuclN).restrict Ω') :=
-    locallyIntegrable_of_memLp_two_compact_open_subset
+    locallyIntegrable_of_memLp_two_of_subset_compact
       K Ω' hK_compact hΩ'_subset_K hΩ'_meas h_chosenInner_memLp_K
   exact DeGiorgi.HasWeakPartialDeriv.ae_eq hΩ'_open
     h_chartPushed_restr h_chosenInner_restr
@@ -938,7 +938,7 @@ private lemma base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled
   rw [hy_add, hy_piece1]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
-lemma vol_abs_chartPulledWeighted_on_chartTarget
+lemma volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
     (g : SmoothRiemannianMetric I M) (α : M) :
     (volume : Measure EuclN).restrict
         (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
@@ -995,7 +995,7 @@ lemma base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled_on_vol
           Lp ℝ 2 ((chartPulledWeightedMeasure (I := I) g α).restrict
             (DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
               (I := I) (M := M) α))) : EuclN → ℝ) y) := by
-  exact (vol_abs_chartPulledWeighted_on_chartTarget (I := I) (M := M) g α).ae_le
+  exact (volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure (I := I) (M := M) g α).ae_le
     (base_f_chart_ae_eq_piecePreimage_add_residual_chartPulled
       (I := I) (M := M) g α hu_h)
 

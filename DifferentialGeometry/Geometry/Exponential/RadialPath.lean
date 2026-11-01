@@ -77,7 +77,7 @@ theorem riemannianELength_radialPath [(x : M) → ENorm (TangentSpace I x)]
   rw [Path.riemannianELength,
     Manifold.pathELength_congr (eqOn_extend_radialPath g p v hv),
     Geodesic.pathELength_eq_arcLength_of_enorm_eq g zero_le_one
-      ((Geodesic.speedSqrt_integrableOn_Icc_of_C1 g zero_le_one hγ).mono_set Ioo_subset_Icc_self)
+      ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hγ).mono_set Ioo_subset_Icc_self)
       (fun t _ => hEnorm _ _)]
   have hdom : (show TangentSpace I p from (1 : ℝ) • (show E from v)) ∈ expDomain g p := by
     change (1 : ℝ) • (show E from v) ∈ expDomain g p

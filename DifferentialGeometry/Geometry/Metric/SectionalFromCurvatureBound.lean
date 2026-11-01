@@ -40,7 +40,7 @@ theorem metricRm04StandardAt_sub_smul_self
     (g : SmoothRiemannianMetric I M) (x : M) (v w : TangentSpace I x) (c : Real) :
     metricRm04StandardAt (I := I) (M := M) g x v (w - c • v) (w - c • v) v =
       metricRm04StandardAt (I := I) (M := M) g x v w w v :=
-  IsAlgCurvForm.sectional_sub_smul
+  IsAlgCurvForm.sectional_sub_smul_self
     (mem_algebraicCurvatureTensorSubmodule.mp
       (metricRm04At_mem_algebraicCurvatureTensorSubmodule (I := I) (M := M) g x))
     v w c

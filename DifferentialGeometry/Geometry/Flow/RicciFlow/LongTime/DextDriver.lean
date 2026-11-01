@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaRegionalCenter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallKappaC11PK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallKappaSeed
 
 set_option autoImplicit false
 

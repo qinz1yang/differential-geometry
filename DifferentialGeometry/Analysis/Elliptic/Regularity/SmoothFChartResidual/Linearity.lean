@@ -174,7 +174,7 @@ theorem smoothFChartResidual_ae_sub
     rw [h_chartPushed_eq]
     exact h_coeFn_sub
   have h_vol_abs :=
-    vol_abs_chartPulledWeighted_on_chartTarget
+    volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
       (I := I) (M := M) g α
   unfold
     DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual.smoothFChartResidual

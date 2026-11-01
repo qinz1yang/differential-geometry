@@ -166,7 +166,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem crossModelBall_edist_le_of_pullback_inner
+theorem riemannianEDistOf_le_of_pullback_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (f : M → N) (hf : ContMDiff I J ∞ f)
     (hmetric : ∀ (x : M) (v w : TangentSpace I x),
@@ -220,10 +220,10 @@ theorem riemannianEDistOf_pullbackMetricCross
       (Phi.apply_symm_apply z)
   apply le_antisymm
   · simpa only [Phi.symm_apply_apply] using
-      crossModelBall_edist_le_of_pullback_inner g
+      riemannianEDistOf_le_of_pullback_inner g
         (Diffeomorph.pullbackMetricCross g Phi) Phi.symm Phi.symm.contMDiff
         hsymm (Phi x) (Phi y)
-  · apply crossModelBall_edist_le_of_pullback_inner
+  · apply riemannianEDistOf_le_of_pullback_inner
       (Diffeomorph.pullbackMetricCross g Phi) g Phi Phi.contMDiff _ x y
     intro z v w
     exact (Diffeomorph.pullbackMetricCross_inner g Phi z v w).symm

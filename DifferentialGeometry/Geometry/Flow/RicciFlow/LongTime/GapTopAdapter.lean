@@ -21,7 +21,7 @@ universe u
 theorem largerBallCanonicalLateSupply_of_core {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ε C1 C2 : ℝ} (h : CanonicalLateCore F ε C1 C2) :
     LargerBallCanonicalLateSupply F ε C1 C2 :=
-  largerBallCanonicalLateSupply_of_history (canonicalLateCore_iff_P6X.1 h)
+  largerBallCanonicalLateSupply_of_history (canonicalLateCore_iff_largerBallCanonicalLateSupply.1 h)
 
 def εK_threshold (εκ εsp εP6 εfull : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     ℝ :=

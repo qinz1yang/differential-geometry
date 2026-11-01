@@ -153,7 +153,7 @@ structure SmoothStageLaterSpec74
   later_injOn : ∀ st, InjOn (C.laterTransport st) (C.markedBase st)
   later_smooth : ∀ st, ∀ w ∈ C.markedBase st, ContDiffAt ℝ ∞ (C.laterTransport st) w
   later_last : C.laterTransport 2 = id
-  final_factor : ∀ st p, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
+  projection_eq_laterTransport_stageMap : ∀ st p, (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p) =
     C.laterTransport st (C.stageMap st p)
 
 structure SmoothStageProjSpec74
@@ -161,10 +161,10 @@ structure SmoothStageProjSpec74
       Lmax τ γ δ εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) : Prop where
   domain_open : ∀ st, IsOpen (gafStageDomain5 P.toLocalChartPackets st)
-  final_smooth : ∀ st, ContMDiff 𝓘(ℝ, E3)
+  contMDiff_stageProjection : ∀ st, ContMDiff 𝓘(ℝ, E3)
     𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
     (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p))
-  mapsTo_final : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
+  mapsTo_base : ∀ st, MapsTo (fun p => (gafStageQ P.toLocalChartFamily P.zero st).starProjection
     (C.E p)) (gafStageDomain5 P.toLocalChartPackets st) (C.finalBase st)
   circle_submersion : ∀ j {p : X}, p ∈ ball j.1 (200 * ρ j.1) →
     ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 5 →
@@ -247,12 +247,12 @@ theorem fibre_whole (B : Gaf02Bases C R) (st : Fin 3)
   ext p
   constructor
   · rintro ⟨hp, he⟩
-    rw [B.later.final_factor st p] at he
+    rw [B.later.projection_eq_laterTransport st p] at he
     exact B.later.later_injOn st hp hw₀ he
   · intro h
     have h' : C.stageMap st p = w₀ := h
     refine ⟨h' ▸ hw₀, ?_⟩
-    rw [B.later.final_factor st p, h']
+    rw [B.later.projection_eq_laterTransport st p, h']
 
 end Gaf02Bases
 
@@ -335,11 +335,11 @@ def toSmoothStageBases74 (B : Gaf02Bases C R) : SmoothStageBasesOn74 C where
     { later_injOn := B.later.later_injOn
       later_smooth := B.later.later_contDiffAt
       later_last := B.later.later_last
-      final_factor := B.later.final_factor }
+      projection_eq_laterTransport_stageMap := B.later.projection_eq_laterTransport }
   proj :=
     { domain_open := isOpen_gafStageDomain5 P.toLocalChartPackets
-      final_smooth := B.later.final_smooth
-      mapsTo_final := B.later.mapsTo_final
+      contMDiff_stageProjection := B.later.contMDiff_projection
+      mapsTo_base := B.later.mapsTo_base
       circle_submersion := fun j _ hp hη => B.circle.spec.submersion j hp hη
       edge_submersion := fun j _ hp hη ht => B.edge.spec.submersion j hp hη ht
       slim_submersion := fun j _ hp hη => B.slim.spec.submersion j hp hη }
@@ -374,7 +374,7 @@ def circleChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ² (C.fina
         (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
         ChartedSpace ℝ² W := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
-    exact linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+    exact continuousLinearChartedSpace W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
       (fun j => markedCondition (u j) (v j) (w j) ℓ) r
       (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
   circleChartedSpace_of_chartData_R74
@@ -387,7 +387,7 @@ def circleChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ² (C.fina
 
 @[reducible]
 def edgeChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase 1) :=
-  linearChartedSpace_R74 (C.finalBase 1)
+  continuousLinearChartedSpace (C.finalBase 1)
     (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j))
     (fun j => C.laterTransport 1 ∘ A.edgeChart j)
     (fun j => markedCondition
@@ -398,7 +398,7 @@ def edgeChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBas
 
 @[reducible]
 def slimChartedSpace (A : SmoothStageBasesOn74 C) : ChartedSpace ℝ (C.finalBase 2) :=
-  linearChartedSpace_R74 (C.finalBase 2)
+  continuousLinearChartedSpace (C.finalBase 2)
     (fun j => (ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j))
     (fun j => C.laterTransport 2 ∘ A.slimChart j)
     (fun j => markedCondition
@@ -427,20 +427,20 @@ theorem circle_isManifold (A : SmoothStageBasesOn74 C) :
           ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ²) r ∧
             Θ (chart j (((w j)⁻¹ • u j) y)) = y)
         (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
-        let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        let _ := continuousLinearChartedSpace W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
           (fun j => markedCondition (u j) (v j) (w j) ℓ) r
           (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
         IsManifold 𝓘(ℝ, ℝ²) ∞ W ∧
           ContMDiff 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
           ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ²) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
-    exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+    exact ⟨continuousLinearIsManifold W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
         (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
-      contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+      contMDiff_subtypeVal_of_continuousLinearChart W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
         (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
-      fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
+      fun y => mfderiv_subtypeVal_injective_of_continuousLinearChart W (fun j => (w j)⁻¹ • u j)
         (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := row1_surface_of_chartData_R74
@@ -472,20 +472,20 @@ theorem edge_isManifold (A : SmoothStageBasesOn74 C) :
           ((w j)⁻¹ • u j) y ∈ ball (0 : ℝ) r ∧
             Θ (chart j (((w j)⁻¹ • u j) y)) = y)
         (hcov : W ⊆ ⋃ j, markedCondition (u j) (v j) (w j) ℓ),
-        let _ := linearChartedSpace_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+        let _ := continuousLinearChartedSpace W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
           (fun j => markedCondition (u j) (v j) (w j) ℓ) r
           (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov
         IsManifold 𝓘(ℝ, ℝ) ∞ W ∧
           ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, H) ∞ (Subtype.val : W → H) ∧
           ∀ y, Injective (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, H) (Subtype.val : W → H) y) := by
     intro H _ _ ι u v w chart Θ W ℓ r hφs hφ hκ hcov
-    exact ⟨linearIsManifold_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+    exact ⟨continuousLinearIsManifold W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
         (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
-      contMDiff_linearInclusion_R74 W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
+      contMDiff_subtypeVal_of_continuousLinearChart W (fun j => (w j)⁻¹ • u j) (fun j => Θ ∘ chart j)
         (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov,
-      fun y => mfderiv_linearInclusion_injective_R74 W (fun j => (w j)⁻¹ • u j)
+      fun y => mfderiv_subtypeVal_injective_of_continuousLinearChart W (fun j => (w j)⁻¹ • u j)
         (fun j => Θ ∘ chart j) (fun j => markedCondition (u j) (v j) (w j) ℓ) r
         (fun _ => isOpen_markedCondition _ _ _ _) hφs hφ hκ hcov y⟩
   have hrow1 := edge_row1_curve_of_chartData_R74
@@ -521,9 +521,9 @@ theorem slim_isManifold (A : SmoothStageBasesOn74 C) :
   have hφ := A.charts.slim_param
   have hκ := A.charts.slim_coord
   have hcov := A.charts.slim_cover
-  ⟨linearIsManifold_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
-    contMDiff_linearInclusion_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
-    fun y => mfderiv_linearInclusion_injective_R74 (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ))
+  ⟨continuousLinearIsManifold (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
+    contMDiff_subtypeVal_of_continuousLinearChart (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ)) hO hφs hφ hκ hcov,
+    fun y => mfderiv_subtypeVal_injective_of_continuousLinearChart (C.finalBase 2) κ φ O (11 / 2 * (10 ^ 5 * Δ))
       hO hφs hφ hκ hcov y⟩
 
 theorem circle_later_embedding (A : SmoothStageBasesOn74 C)

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6WBAdaptStarP6WA2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateScalarComparison
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardKernelA2B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalStarScalarBounds
 
 set_option autoImplicit false
 

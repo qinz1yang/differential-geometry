@@ -70,28 +70,28 @@ theorem ncard_augmentedSupportList_zero_le {α γ β : Type*} {S : Set α} {Z : 
     have := le_max_right (0 : ℕ) 1
     omega
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-def boundarySupportList (P : BoundaryCollarPacket W g K A w₀ ε) (p : W.Carrier) (r : ℝ) :
+def boundarySupportList (P : BoundaryCollar W g K A w₀ ε) (p : W.Carrier) (r : ℝ) :
     Set (Fin P.cusp.count) :=
   {b | (tsupport (P.block b) ∩ riemannianBallOf g p r).Nonempty}
 
-theorem mem_boundarySupportList_BCG8b {P : BoundaryCollarPacket W g K A w₀ ε} {p : W.Carrier}
+theorem mem_boundarySupportList_iff_support {P : BoundaryCollar W g K A w₀ ε} {p : W.Carrier}
     {r : ℝ} {b : Fin P.cusp.count} :
     b ∈ P.boundarySupportList p r ↔
       (tsupport (P.block b) ∩ riemannianBallOf g p r).Nonempty :=
   Iff.rfl
 
-theorem mem_boundarySupportList_iff_edist {P : BoundaryCollarPacket W g K A w₀ ε}
+theorem mem_boundarySupportList_iff_edist {P : BoundaryCollar W g K A w₀ ε}
     {p : W.Carrier} {r : ℝ} {b : Fin P.cusp.count} :
     b ∈ P.boundarySupportList p r ↔
       ∃ x ∈ tsupport (P.block b), riemannianEDistOf g p x < ENNReal.ofReal r :=
   ⟨fun ⟨x, hx, hxD⟩ => ⟨x, hx, hxD⟩, fun ⟨x, hx, hxD⟩ => ⟨x, hx, hxD⟩⟩
 
-theorem boundarySupportList_subsingleton (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem boundarySupportList_subsingleton (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
@@ -113,7 +113,7 @@ theorem boundarySupportList_subsingleton (P : BoundaryCollarPacket W g K A w₀ 
     hr p ((mem_boundarySupportList_iff_edist (P := P)).mp hi)
     ((mem_boundarySupportList_iff_edist (P := P)).mp hj)
 
-theorem ncard_boundarySupportList_le_one (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem ncard_boundarySupportList_le_one (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
@@ -129,7 +129,7 @@ theorem ncard_boundarySupportList_le_one (P : BoundaryCollarPacket W g K A w₀ 
   (Set.ncard_le_one (Set.toFinite _)).mpr fun _ ha _ hb =>
     P.boundarySupportList_subsingleton hε hdisj hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq hC p ha hb
 
-theorem mem_boundarySupportList (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem mem_boundarySupportList (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 4) {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ Δ β₁ C : ℝ} (hΛ : 0 < Λ)
     (hΔ : 0 < Δ) (hβ₁ : 0 < β₁)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
@@ -152,7 +152,7 @@ theorem mem_boundarySupportList (P : BoundaryCollarPacket W g K A w₀ ε)
     ((mem_boundarySupportList_iff_edist (P := P)).mp hb) c R (fun k => hsep k b)
   exact ⟨by linarith only [hρp], hband, hzero⟩
 
-theorem ncard_augmented_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem ncard_augmented_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -168,7 +168,7 @@ theorem ncard_augmented_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε 
   ncard_augmentedSupportList_le_succ hJ hJN
     (P.boundarySupportList_subsingleton hε hdisj hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq hC p)
 
-theorem ncard_augmented_zero_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem ncard_augmented_zero_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -197,7 +197,7 @@ theorem ncard_augmented_zero_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε 
   exact Set.disjoint_left.mp (hzero k) hyD hyk
 
 private theorem boundarySupportList_height_zero_BCG8b
-    (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+    (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -222,7 +222,7 @@ private theorem boundarySupportList_height_zero_BCG8b
     hsep hbb
   exact ⟨hmem.1, fun y hy => (hmem.2.1 y hy).elim (fun _ hq => hq.2.2.2.2), hmem.2.2⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
@@ -235,7 +235,7 @@ attribute [local instance] interiorCharted interiorManifold
 theorem LocalPacketsOnB.boundary_support_lists (W : CompactCarrier.{0})
     [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4)
+    (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -311,9 +311,9 @@ theorem LocalPacketsOnB.boundary_support_lists (W : CompactCarrier.{0})
     fun j _ => key (20 * Δ) (by linarith only [hΔ]) j,
     fun j _ => key (950000 * Δ) (by linarith only [hΔ]) j⟩
 
-theorem bcg03_augmented_count_BFR_BCG8b (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+theorem augmentedSupportList_ncard_le_support_bound (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4)
+    (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))

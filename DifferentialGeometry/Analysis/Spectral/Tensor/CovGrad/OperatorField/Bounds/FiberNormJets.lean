@@ -81,7 +81,7 @@ alias riemannianFiberNormSq_rs_eq_sum_componentSq_of_basis :=
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-lemma fiberNormSqComponent_slotExtendFib_eq
+lemma fiberNormSqComponent_slotExtendPointwise_eq
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (x : M)
     (A : Tensor0SSpace r I x →L[ℝ] Tensor0SSpace s I x)
     {n : ℕ} (e : Fin n → TangentSpace I x)
@@ -176,7 +176,7 @@ private lemma riemannianFiberNormSq_slotExtendFib_eq_frame
           (fiberNormSqComponent (I := I) (M := M) g x r s (show TensorRSSpace r s I x from A) n e
             (fun k => K' (Fin.succ k)) (fun k => J' (Fin.succ k))) ^ 2 := by
     intro K' J'
-    rw [fiberNormSqComponent_slotExtendFib_eq (I := I) (M := M) g r s x A e horth K' J']
+    rw [fiberNormSqComponent_slotExtendPointwise_eq (I := I) (M := M) g r s x A e horth K' J']
     by_cases h : J' 0 = K' 0
     · rw [ite_eq_left h]; ring
     · rw [ite_eq_right h]; ring
@@ -1481,7 +1481,7 @@ private lemma sum_sq_component_slotExtendIterFib_le (g : SmoothRiemannianMetric 
                 slotExtendIterFib (I := I) (M := M) g b c x A (w + 1)) n e P J =
             (if J 0 = P 0 then (1 : ℝ) else 0) *
               cw (fun k => P (Fin.succ k)) (fun k => J (Fin.succ k)) := fun P J =>
-        fiberNormSqComponent_slotExtendFib_eq (I := I) (M := M) g (b + w) (c + w) x
+        fiberNormSqComponent_slotExtendPointwise_eq (I := I) (M := M) g (b + w) (c + w) x
           (slotExtendIterFib (I := I) (M := M) g b c x A w) e horth P J
       have hstep : ∀ J : Fin (c + (w + 1)) → Fin n,
           (∑ P : Fin (b + (w + 1)) → Fin n,

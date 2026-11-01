@@ -41,7 +41,7 @@ def endCompression (x : H.Carrier) : H.Carrier :=
   open Classical in
   if x ∈ E.chart.target then E.chart (compressPair E (E.chart.symm x)) else x
 
-theorem endCompression_on_CX1 {x : H.Carrier} (hx : x ∈ E.chart.target) :
+theorem endCompression_eq_chart_compressPair_of_mem_chart_target {x : H.Carrier} (hx : x ∈ E.chart.target) :
     endCompression E x = E.chart (compressPair E (E.chart.symm x)) := by
   classical
   exact ite_eq_left hx
@@ -53,12 +53,12 @@ theorem endCompression_off {x : H.Carrier} (hx : x ∉ E.chart.target) :
 
 theorem endCompression_target {x : H.Carrier} (hx : x ∈ E.chart.target) :
     endCompression E x ∈ E.chart.target := by
-  rw [endCompression_on_CX1 E hx]
+  rw [endCompression_eq_chart_compressPair_of_mem_chart_target E hx]
   exact E.chart.map_source (compressPair_source E (E.chart.map_target hx))
 
 theorem endCompression_core {x : H.Carrier} (hx : x ∈ E.chart.target) :
     endCompression E x ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) := by
-  rw [endCompression_on_CX1 E hx]
+  rw [endCompression_eq_chart_compressPair_of_mem_chart_target E hx]
   exact (E.in_core _ (compressPair_source E (E.chart.map_target hx))).mpr
     (compressHeight_lt_zero E.radius_pos _)
 
@@ -70,7 +70,7 @@ theorem endCompression_fixed {x : H.Carrier} (hx : x ∉ E.support) :
       by_contra h
       exact hx (E.large_heights ⟨E.chart.symm x, ⟨trivial, le_of_not_gt h⟩,
         E.chart.right_inv' hxt⟩)
-    rw [endCompression_on_CX1 E hxt]
+    rw [endCompression_eq_chart_compressPair_of_mem_chart_target E hxt]
     have hc : compressPair E (E.chart.symm x) = E.chart.symm x := by
       refine Prod.ext rfl ?_
       exact compressHeight_fixed E.radius_pos (by linarith [E.radius_pos])
@@ -89,7 +89,7 @@ theorem endCompression_local :
         (compressPair_source E (E.chart.map_target hx)))
     apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _ hf
     filter_upwards [E.chart.open_target.mem_nhds hx] with y hy
-    exact endCompression_on_CX1 E hy
+    exact endCompression_eq_chart_compressPair_of_mem_chart_target E hy
   · have hxK : x ∉ E.support := fun h => hx (E.support_subset h)
     apply DifferentialGeometry.IsLocalDiffeomorphAt.of_eventuallyEq _
       ((Diffeomorph.refl (𝓡 3) H.Carrier ∞).isLocalDiffeomorph x)
@@ -98,7 +98,7 @@ theorem endCompression_local :
 
 theorem endCompression_injective : InjOn (endCompression E) E.chart.target := by
   intro x hx y hy hxy
-  rw [endCompression_on_CX1 E hx, endCompression_on_CX1 E hy] at hxy
+  rw [endCompression_eq_chart_compressPair_of_mem_chart_target E hx, endCompression_eq_chart_compressPair_of_mem_chart_target E hy] at hxy
   have he := E.chart.toPartialEquiv.injOn
     (compressPair_source E (E.chart.map_target hx))
     (compressPair_source E (E.chart.map_target hy)) hxy
@@ -115,7 +115,7 @@ theorem endCompression_surjective_core {y : H.Carrier} (hy : y ∈ E.chart.targe
   obtain ⟨s, hs, hcs⟩ := compressHeight_surjective_negative E.radius_pos hqneg hqlower
   have hps : (q.1, s) ∈ E.chart.source := by rw [E.source_eq]; exact ⟨trivial, hs⟩
   refine ⟨E.chart (q.1, s), E.chart.map_source hps, ?_⟩
-  rw [endCompression_on_CX1 E (E.chart.map_source hps)]
+  rw [endCompression_eq_chart_compressPair_of_mem_chart_target E (E.chart.map_source hps)]
   have hleft : E.chart.symm (E.chart (q.1, s)) = (q.1, s) := E.chart.left_inv' hps
   rw [hleft]
   have hpq : compressPair E (q.1, s) = q := Prod.ext rfl hcs

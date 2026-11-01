@@ -44,7 +44,7 @@ private theorem real_mem_fold_halfdisk {p r s : ℝ} (hs : s ∈ Icc (p - r) (p 
   rw [Metric.mem_closedBall, Complex.isometry_ofReal.dist_eq, Real.dist_eq]
   exact abs_le.mpr ⟨by linarith [hs.1], by linarith [hs.2]⟩
 
-theorem uniqueDiffOn_fold_halfdisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
+theorem uniqueDiffOn_closedHalfDisk (p : ℝ) {r : ℝ} (hr : 0 < r) :
     UniqueDiffOn ℝ (closedHalfDisk p r) := by
   apply uniqueDiffOn_convex
     ((convex_halfSpace_im_ge 0).inter (convex_closedBall (p : ℂ) r))
@@ -141,7 +141,7 @@ private theorem fold_seam_tangent_speed
     g.inner (F₂ (s : ℂ)) (partialWithin F₂ (closedHalfDisk p r) (s : ℂ) 1)
       (partialWithin F₂ (closedHalfDisk p r) (s : ℂ) 1)
   rw [ht']
-  exact inner_cast_seam g (hseam s hs) _ _
+  exact inner_tangentSpaceCast g (hseam s hs) _ _
 
 private theorem exists_supported_field_negative_fold_flux
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F₁ F₂ : ℂ → M} {W : Set M}
@@ -183,7 +183,7 @@ private theorem exists_supported_field_negative_fold_flux
     fun _ hs => real_mem_fold_halfdisk hs
   have hpJ : p ∈ J := ⟨sub_le_self p hr.le, le_add_of_nonneg_right hr.le⟩
   have hpH : (p : ℂ) ∈ H := hreal hpJ
-  have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_fold_halfdisk p hr
+  have huniq : UniqueDiffOn ℝ H := uniqueDiffOn_closedHalfDisk p hr
   have hall := fold_seam_tangent_speed g hr hFH₁ hFH₂ hseam
   obtain ⟨Y₀, hY₀center⟩ :=
     ContMDiffSection.exists_eq_at (I := 𝓘(ℝ, E)) (F := E)
@@ -211,9 +211,9 @@ private theorem exists_supported_field_negative_fold_flux
       g.inner (F₂ (s : ℂ)) (Y₀ (F₂ (s : ℂ))) (inwardConormalWithin g F₂ H (s : ℂ))
     rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
       (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hs]
-    exact inner_section_cast_seam g (hall s hs).1 (fun x => Y₀ x) _
+    exact inner_section_tangentSpaceCast g (hall s hs).1 (fun x => Y₀ x) _
   have hspeed : ContinuousOn (fun s => g.inner (γ₀ s) (T s) (T s)) J :=
-    (continuousOn_seam_gram g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
+    (continuousOn_gramWithin g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
   have hcenter : Y₀ (γ₀ p) = νPlus p + νMinus p := by
     simpa only [γ₀, νPlus, νMinus, ite_eq_left hpJ, Complex.ofReal_zero] using hY₀center
   have hfold₀ : νPlus p + νMinus p ≠ 0 := by
@@ -364,7 +364,7 @@ private theorem exists_supported_field_negative_fold_flux
         change g.inner (F₁ (s : ℂ)) (Y (F₁ (s : ℂ))) (νMinus s) = _
         rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
           (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hsJ]
-        exact inner_section_cast_seam g (hall s hsJ).1 Y _
+        exact inner_section_tangentSpaceCast g (hall s hsJ).1 Y _
       change Real.sqrt (gramWithin g F₂ H (s : ℂ) 1 1) *
         g.inner (F₂ (s : ℂ)) (Y (F₂ (s : ℂ)))
           (-inwardConormalWithin g F₂ H (s : ℂ)) = -PMinus s
@@ -426,7 +426,7 @@ private theorem fold_partialWithin_shrink
   have hsub : closedHalfDisk p r ⊆ closedHalfDisk p R :=
     fun q hq => ⟨hq.1, (Metric.mem_closedBall.mp hq.2).trans hrR⟩
   exact mfderivWithin_subset hsub
-    ((uniqueDiffOn_fold_halfdisk p hr).uniqueMDiffOn z hz)
+    ((uniqueDiffOn_closedHalfDisk p hr).uniqueMDiffOn z hz)
     ((hF z (hsub hz)).mdifferentiableWithinAt one_ne_zero)
 
 omit [T3Space M] in

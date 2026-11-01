@@ -140,7 +140,7 @@ theorem exists_isometric_periodic_cover_of_flat (o : SmoothOrientation (𝓡 2) 
   let _ : CompleteSpace S := (RiemannianMetricComplete.of_compact g).complete
   have hEg : Riemannian.IsMetricNorm (I := 𝓡 2) (M := S) g := fun z v =>
     Riemannian.tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 2) g z v
-  have hR := ClosedSurface.riemannOp_eq_zero_of_rm04_eq_zero g hflat
+  have hR := ClosedSurface.riemannOp_eq_zero_of_flat g hflat
   obtain ⟨O, -⟩ := exists_manifoldOrientation_eq_of_smoothOrientation (𝓡 2) o
   let O2 : ManifoldOrientation (𝓡 2) S 2 :=
     Eq.rec (motive := fun m _ => ManifoldOrientation (𝓡 2) S m) O finrank_euclideanSpace_fin

@@ -45,7 +45,7 @@ theorem original_slab
     rw [edgeRowHeight_le_iff hΔ, hq]
   have hH4 : ∀ y, edgeRowHeight Δ (fun x => L.edge.smoothing x / ρ j) (fun x => ρ x / ρ j) y =
       4 * Δ ↔ L.edge.smoothing y / ρ y = 4 * Δ := fun y => by
-    rw [edgeRowHeight_eq_four_iff_EDP3 hΔ, hq]
+    rw [edgeRowHeight_eq_four_mul_iff hΔ, hq]
   set Bp : Set X := ball j (100 * Δ * ρ j) with hBp
   have hball : ∀ y, (ρ j)⁻¹ * dist y j < 100 * Δ ↔ y ∈ Bp := fun y => by
     rw [hBp, mem_ball, inv_mul_lt_iff₀ hrj]
@@ -232,7 +232,7 @@ theorem initial_fibre
     rw [he]
     linarith
   have hHle : ∀ p, H₀ p ≤ 4 * Δ ↔ t p ≤ 4 * Δ := fun p => edgeRowHeight_le_iff hΔ0
-  have hH4 : ∀ p, H₀ p = 4 * Δ ↔ t p = 4 * Δ := fun p => edgeRowHeight_eq_four_iff_EDP3 hΔ0
+  have hH4 : ∀ p, H₀ p = 4 * Δ ↔ t p = 4 * Δ := fun p => edgeRowHeight_eq_four_mul_iff hΔ0
   have hYa : ∀ p, p ∈ ball j (100 * Δ * ρ j) → η p = a → t p ≤ 4 * Δ → p ∈ Y :=
     fun p hp he ht => ⟨hp, by rw [he]; linarith, by linarith⟩
   obtain ⟨hcell, hcpt, hconn⟩ := fibre_closedCell_phys L hΔ0 hj ha
@@ -270,7 +270,7 @@ theorem initial_fibre_staged (P : C14Pre)
       {p | p ∈ ball j (100 * P.Δ * ρ j) ∧ |η p| ≤ 41 / 10 * P.Δ ∧ t p ≤ 41 / 10 * P.Δ} ⊆
         interior Q ∧ Fa ⊆ interior Q) ∧
     Nonempty (Fa ≃ₜ ClosedCell 2) ∧ IsCompact Fa ∧ IsConnected Fa := by
-  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, -, -, -⟩ := c14_edp03_params_EDP3 P.toC14PreSplit
+  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, -, -, -⟩ := preSplit_parameter_bounds P.toC14PreSplit
   exact initial_fibre L hΔ hμ hτ hlam hσc hb hj ha
 
 end DifferentialGeometry.Geometry.Collapse

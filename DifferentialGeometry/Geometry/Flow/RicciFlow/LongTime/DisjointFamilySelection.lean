@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3Assembly_O41
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamily
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -62,7 +62,7 @@ private theorem family_snoc_good_S114 {Y : Type*} {n : ℕ}
         rw [Fin.snoc_castSucc, Fin.snoc_castSucc]
         exact hPD i j (fun h => hij (congrArg Fin.castSucc h))
 
-theorem exists_disjoint_family_of_steps_S114 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_persistentModelPatch_eventuallyDisjoint_from_old {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -779,7 +779,7 @@ theorem exists_persistent_model_family {P : OrientedThreeStage.{u}} {g : P.Metri
               ballVolume (scaleMetric t⁻¹ (inv_pos.mpr ht0) (postMetric F.observation t)) p r →
             ∃ (i : Fin count) (hi : start i ≤ t),
               p ∈ map i t hi '' riemannianBallOf (model i).metric (model i).basepoint w'⁻¹) :=
-  hfam F K hHG03 (fun hneg => exists_disjoint_family_of_steps_S114 F K Hp hdec hneg hHG03 hone hDold
+  hfam F K hHG03 (fun hneg => exists_persistentModelPatch_eventuallyDisjoint_from_old F K Hp hdec hneg hHG03 hone hDold
     (hextract hneg) (hstep F K hHG03 HLOW) hvolw) (cover_event F K)
 
 end DifferentialGeometry.RicciFlow.LongTime

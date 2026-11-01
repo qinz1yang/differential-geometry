@@ -64,7 +64,7 @@ theorem slim_test_of_scaled
           isMetricNorm_of_riemannianBundle gR
         intrinsicGeodesic gR hnR x (R • w₀) (dist x x') = x') :
     |ρ j * mvfderiv 𝓘(ℝ, E3) (L.slim.centre j hj).coord x w₀ -
-      ρ j / dist x x' * (slimRaw_KA3 L j x' - slimRaw_KA3 L j x)| < σs := by
+      ρ j / dist x x' * (slimRawFirstCoord L j x' - slimRawFirstCoord L j x)| < σs := by
   have hrj := hρ j
   have hgj := hgeo (ρ j) hrj
   have hxR : (ρ j)⁻¹ * dist x j < 10 ^ 6 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
@@ -109,7 +109,7 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
     {j : X} (hj : j ∈ L.slim.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * β 1 ≤ (β 1)⁻¹) :
     ∃ y, |(ρ j)⁻¹ * dist x y - t| ≤ 3 * β 1 ∧
-      |slimRaw_KA3 L j y - slimRaw_KA3 L j x - t| < 2 * β 1 ∧
+      |slimRawFirstCoord L j y - slimRawFirstCoord L j x - t| < 2 * β 1 ∧
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * β 1 := by
   have hrj := hρ j
   let Sj := L.slim.centre j hj
@@ -124,13 +124,13 @@ theorem slim_lift (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
   have hy : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ Sj.split
-      y).fst = slimRaw_KA3 L j y := (slimRaw_KA3_eq L hj y).symm
+      y).fst = slimRawFirstCoord L j y := (slimRaw_KA3_eq L hj y).symm
   have hx' : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ Sj.split
-      x).fst = slimRaw_KA3 L j x := (slimRaw_KA3_eq L hj x).symm
+      x).fst = slimRawFirstCoord L j x := (slimRaw_KA3_eq L hj x).symm
   rw [hf' y, hf' x, hy, hx'] at h2
-  have he : EuclideanSpace.single (0 : Fin 1) (slimRaw_KA3 L j y) -
-      EuclideanSpace.single 0 (slimRaw_KA3 L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
-      EuclideanSpace.single 0 (slimRaw_KA3 L j y - slimRaw_KA3 L j x - t) := by
+  have he : EuclideanSpace.single (0 : Fin 1) (slimRawFirstCoord L j y) -
+      EuclideanSpace.single 0 (slimRawFirstCoord L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
+      EuclideanSpace.single 0 (slimRawFirstCoord L j y - slimRawFirstCoord L j x - t) := by
     ext k
     fin_cases k
     simp
@@ -141,7 +141,7 @@ theorem slim_raw_coarse
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.slim.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < (β 1)⁻¹)
     (hz : (ρ j)⁻¹ * dist z j < (β 1)⁻¹) :
-    |slimRaw_KA3 L j y - slimRaw_KA3 L j z| ≤ (ρ j)⁻¹ * dist y z + β 1 := by
+    |slimRawFirstCoord L j y - slimRawFirstCoord L j z| ≤ (ρ j)⁻¹ * dist y z + β 1 := by
   have hrj := hρ j
   let Sj := L.slim.centre j hj
   let _ := Sj.instZ
@@ -167,7 +167,7 @@ theorem slim_own_side
     (hb1 : β 1 ≤ 1 / 1000)
     (hD1 : (10 * (10 ^ 6 * Δ) - 3 * β 1) * ρ j ≤ dist x y)
     (hD2 : dist x y ≤ (10 * (10 ^ 6 * Δ) + 3 * β 1) * ρ j)
-    (hlift : |slimRaw_KA3 L j y - slimRaw_KA3 L j x - 10 * (10 ^ 6 * Δ)| < 2 * β 1)
+    (hlift : |slimRawFirstCoord L j y - slimRawFirstCoord L j x - 10 * (10 ^ 6 * Δ)| < 2 * β 1)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
     (hgy : ∀ (R : ℝ) (hR : 0 < R),
         let hMc : CompleteSpace X := complete_of_compact
@@ -201,7 +201,7 @@ theorem slim_reference_side
     (hbinv : 100 * (10 ^ 6 * Δ) ≤ (β 1)⁻¹) (hb0 : 0 ≤ β 1) (hb1 : β 1 ≤ 1 / 1000)
     (hdxy : |(ρ j)⁻¹ * dist x y - 10 * (10 ^ 6 * Δ)| ≤ 3 * β 1)
     (hyj : (ρ j)⁻¹ * dist y j < 91 / 100 * (10 ^ 6 * Δ) + 4 * 10 + 10 * (10 ^ 6 * Δ) + 4 * β 1)
-    (hlift : |slimRaw_KA3 P.toLocalChartFamily j y - slimRaw_KA3 P.toLocalChartFamily j x -
+    (hlift : |slimRawFirstCoord P.toLocalChartFamily j y - slimRawFirstCoord P.toLocalChartFamily j x -
       10 * (10 ^ 6 * Δ)| < 2 * β 1)
     (hxz : dist x z = 400 * ρ i) (hzy : dist z y = dist x y - 400 * ρ i)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
@@ -222,9 +222,9 @@ theorem slim_reference_side
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j z) -
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j z) -
         A (circleRaw P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < E₀) :
     1 - (γ + E₀ + β 1) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w₀) 0 := by
   have hri := hρ i
@@ -257,12 +257,12 @@ theorem slim_reference_side
     rw [mul_sub, h4]
     linarith [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * β 1 ≤
-      slimRaw_KA3 P.toLocalChartFamily j z - slimRaw_KA3 P.toLocalChartFamily j x := by
+      slimRawFirstCoord P.toLocalChartFamily j z - slimRawFirstCoord P.toLocalChartFamily j x := by
     linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * β 1 ≤ (ρ j / ρ i) *
-      (slimRaw_KA3 P.toLocalChartFamily j z - slimRaw_KA3 P.toLocalChartFamily j x) := by
+      (slimRawFirstCoord P.toLocalChartFamily j z - slimRawFirstCoord P.toLocalChartFamily j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
     linarith
@@ -287,9 +287,9 @@ theorem slim_component_saturation
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j z) -
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j z) -
         A (circleRaw P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < E₀) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + σs + E₀ + β 1) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w₀ ∧
       1 - (γ + σs + E₀ + β 1) ≤
@@ -347,7 +347,7 @@ theorem slim_component_saturation
     hzy w₀ hw₀ hgz A hA hTR
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
-theorem slim_derivative_comparison_KA5
+theorem slim_coord_derivative_comparison
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres)
     (hs : ρ j / ρ i ∈ Ioo (99 / 100 : ℝ) (101 / 100)) {x : X} (hx : x ∈ ball i (10 * ρ i))
@@ -356,9 +356,9 @@ theorem slim_derivative_comparison_KA5
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j z) -
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j z) -
         A (circleRaw P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ < E₀)
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0
           (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x w) -
@@ -465,37 +465,37 @@ theorem slim_derivative_comparison_KA5
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-theorem slim_value_KA5
+theorem slim_coordinate_close_to_raw
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) {j : X} (hj : j ∈ P.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
-    |(P.slim.centre j hj).coord x - slimRaw_KA3 P.toLocalChartFamily j x| < vs := by
+    |(P.slim.centre j hj).coord x - slimRawFirstCoord P.toLocalChartFamily j x| < vs := by
   rw [slimRaw_KA3_eq P.toLocalChartFamily hj]
   exact P.slim_value j hj x hx
 
-theorem slim_value_comparison_KA5
+theorem slim_coord_value_comparison
     (P : LocalChartPacketsRV X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs) (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.slim.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hxL : x ∈ ball j (10 ^ 6 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
         A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ < E₀) :
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < E₀) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
         A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
       ρ j / ρ i * vs + E₀ + γ := by
   let P' := P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]
     linarith only [mem_ball.mp hx, hρ i]
-  have hvj := slim_value_KA5 P hj hxL
+  have hvj := slim_coordinate_close_to_raw P hj hxL
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P' i x‖ < γ := by
     have h := (circleAdapted_physical P' hγ hi).1 x hxi
     rw [circleRaw_KA3_eq P' hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  set uj := slimRaw_KA3 P.toLocalChartFamily j
+  set uj := slimRawFirstCoord P.toLocalChartFamily j
   set ηj := (P.slim.centre j hj).coord
   have hdec : (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x) -
       A (cgpCircleCoord P.toLocalChartFamily i hi x) -
@@ -545,7 +545,7 @@ private theorem tcp03_slim_derivative_budget_KA5 {θ γ σs β₁ : ℝ}
       (γ + σs + θ ^ 2 / 2000 + β₁) ^ 2) ≤ θ / 2 := by
   let ε' := γ + σs + θ ^ 2 / 2000 + β₁
   have hε0 : 0 ≤ ε' := by positivity
-  have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
+  have hbud := riesz_sqrt_two_budget hθ hθ1 (ε := ε') hε0
     (by dsimp [ε']; linarith only [hγ, hσs, hβ, sq_nonneg θ])
   have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤
       2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
@@ -573,15 +573,15 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
         (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
               A (circleRaw P.toLocalChartPacketsR.toLocalChartPacketsD.toLocalChartPackets
                 i x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
                 A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ ≤
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ ≤
               θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ j / ρ i) • EuclideanSpace.single 0
@@ -620,9 +620,9 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
     hratio.2 (by rw [dist_comm]; exact hdist) hsec₁ hno Sj.Z Ai.Y Sj.instZ Ai.instY Sj.z Ai.a (β 1)
     (β 2) hbη hβ2σ f Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
         A (circleRaw P' i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+        (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
     rw [circleRaw_KA3_eq P' hi, slimRaw_KA3_eq P.toLocalChartFamily hj,
@@ -636,18 +636,18 @@ theorem slim_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
       rw [mem_ball]
       exact (mem_ball.mp hxj).trans_le
         (mul_le_mul_of_nonneg_right (tcp03_slim_radius_bound_KA5 hΔ) (hρ j).le)
-    have hv := slim_value_comparison_KA5 P hγ0 hi hj hx hxL A hA
+    have hv := slim_coord_value_comparison P hγ0 hi hj hx hxL A hA
       (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
     have hvs0 : 0 ≤ vs := by
-      have := slim_value_KA5 P hj (mem_ball_self (mul_pos (mul_pos (by norm_num) hΔ0) (hρ j)))
+      have := slim_coordinate_close_to_raw P hj (mem_ball_self (mul_pos (mul_pos (by norm_num) hΔ0) (hρ j)))
       exact (abs_nonneg _).trans this.le
     have hscaled : ρ j / ρ i * vs ≤ 101 / 100 * (θ / 100) :=
       mul_le_mul hs2.le hvs hvs0 (by norm_num)
     exact hv.le.trans (tcp03_slim_value_budget_KA5 hθ hθ2 hscaled hγ)
   · have hxj : x ∈ ball j ((91 / 100 * (10 ^ 6 * Δ) + 4 * 10) * ρ j) := hsub1 hx
-    have hd := slim_derivative_comparison_KA5 P' hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
+    have hd := slim_coord_derivative_comparison P' hi hj hs hx hxj hΔ hσs hσs12 hbΔ A hA hTR w
     have hbpos : 0 < β 1 :=
       @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ Sj.split
     exact hd.trans (mul_le_mul_of_nonneg_right

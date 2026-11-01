@@ -1,10 +1,10 @@
 import Mathlib.Analysis.Real.Pi.Bounds
 import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Haar.Unique
-import DifferentialGeometry.Geometry.Comparison.FullRankPacket
-import DifferentialGeometry.Geometry.Comparison.PairedPacketAnchors
+import DifferentialGeometry.Geometry.Comparison.RankThreeComparison
+import DifferentialGeometry.Geometry.Comparison.PairedAngleAnchors
 import DifferentialGeometry.Geometry.Comparison.UniformImageCube
-import DifferentialGeometry.Geometry.Comparison.UniformLiftedPacket
+import DifferentialGeometry.Geometry.Comparison.UniformPairedLift
 
 set_option autoImplicit false
 

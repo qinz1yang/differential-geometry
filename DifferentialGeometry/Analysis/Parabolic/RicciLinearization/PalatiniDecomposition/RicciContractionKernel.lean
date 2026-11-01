@@ -510,7 +510,7 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
             chartChristoffel (I := I) g₀ α i j c (extChartAt I α p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := fun i j c =>
     (correctionField_metricPerturbationPath_chartChristoffel_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α i j c).sub
-      (christ_const_joint (I := I) g₀ α i j c)
+      (contMDiffOn_chartChristoffel_const (I := I) g₀ α i j c)
   have hcomb : ContMDiffOn (I.prod 𝓘(ℝ, ℝ)) 𝓘(ℝ) ∞
       (fun p : M × ℝ =>
         (∑ c : Fin (Module.finrank ℝ E),
@@ -537,12 +537,12 @@ private lemma connectionDifferenceQuadraticCommKernel_metricPerturbationPath_joi
       refine (hΓd m k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd u c d).mul
-        (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (chartGramMatrix_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
     · refine contMDiffOn_finsetSum (fun c _ => ?_)
       refine (hΓd u k c).mul ?_
       refine contMDiffOn_finsetSum (fun d _ => ?_)
       exact (hΓd m c d).mul
-        (correctionField_metricPerturbationPath_chartGramMatrix_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
+        (chartGramMatrix_metricPerturbationPath_jointContMDiffOn (I := I) g₀ T T' hδ hδ' α d v)
   refine hcomb.congr (fun p hp => ?_)
   have hxgood : p.1 ∈ chartLeviCivitaGoodSet (I := I) α := by
     rw [chartLeviCivitaGoodSet_eq_extChartAt_source (I := I) α, extChartAt_source (I := I)]

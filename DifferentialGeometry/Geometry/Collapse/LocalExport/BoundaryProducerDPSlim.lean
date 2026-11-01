@@ -47,7 +47,7 @@ theorem exists_boundarySlimTable {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1)
       0 ≤ θ → 16 * bmConst * θ ≤ eg →
       S.SeparatedCollarZero →
       ∃ R : BoundaryStageReferences (actualSlots S) 2 ℝ S.slimEta
-        S.slimRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+        S.slimRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   intro β₂ hβ₂ hβ₂1 Δ hΔ
   have hport := port_slim_interior_table_transfer hΓ hsg hsgΓ heg heg1 β₂ hβ₂ hβ₂1 Δ hΔ
   obtain ⟨θs, hθs, hθs1, Lc, η₀, hLc, hη₀, h⟩ := hport

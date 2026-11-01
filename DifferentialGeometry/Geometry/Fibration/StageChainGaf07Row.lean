@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Stage
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Fibration.StageChainGaf07FibreTypes
 import DifferentialGeometry.Geometry.Collapse.FiniteBlockMap
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.BaseImages
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Geometry.Fibration.StageChain
@@ -242,7 +242,7 @@ theorem slim_row (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) (hK : 5 ≤ K)
         (by simpa only [smul_eq_mul] using hlev)
       rwa [Real.norm_eq_abs] at h
 
-theorem gaf07_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem circle_and_slim_rows (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) X 3) :
     type_of% (C.circle_row hβ hd) ∧ type_of% (C.slim_row hK oM) :=

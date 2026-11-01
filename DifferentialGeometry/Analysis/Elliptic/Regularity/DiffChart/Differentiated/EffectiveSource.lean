@@ -113,7 +113,7 @@ theorem diffChartForcing_supported_in_chartImagePOUTsupport
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma exists_bound_continuousOn_compact
+lemma exists_abs_bound_of_continuousOn_compact
     {f : EuclN → ℝ} {α : M}
     (hf_contOn :
       ContinuousOn f (chartTargetEuclid (I := I) (M := M) α))
@@ -135,7 +135,7 @@ lemma exists_bound_continuousOn_compact
   exact ⟨|f y_max|, fun y hy => h_max hy⟩
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma memLp_two_of_bounded_mul
+lemma memLp_two_mul_of_bounded
     {f h : EuclN → ℝ} {K : Set EuclN}
     (hh_meas : AEStronglyMeasurable h ((volume : Measure EuclN).restrict K))
     {C : ℝ}
@@ -184,7 +184,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   obtain ⟨C, hC_bd⟩ :=
-    exists_bound_continuousOn_compact (I := I) (M := M) (α := α)
+    exists_abs_bound_of_continuousOn_compact (I := I) (M := M) (α := α)
       hh_contOn (Kα_compact (I := I) (M := M) α)
       (Kα_subset_target (I := I) (M := M) α)
   have h_meas :
@@ -200,11 +200,11 @@ private lemma memLp_two_continuousOn_mul_on_Kα
     refine Filter.Eventually.of_forall ?_
     intro y hy
     exact hC_bd y hy
-  exact memLp_two_of_bounded_mul (h := h) h_meas h_ae_bd hf
+  exact memLp_two_mul_of_bounded (h := h) h_meas h_ae_bd hf
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartPulledWeightedMeasure_restrict_compact_le_volume
+lemma chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact
     {g : SmoothRiemannianMetric I M} (α : M)
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
@@ -241,7 +241,7 @@ lemma chartPulledWeightedMeasure_restrict_compact_le_volume
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma memLp_chartPulledWeighted_restrict_of_volume_restrict
+lemma memLp_chartPulledWeighted_of_memLp_volume
     {g : SmoothRiemannianMetric I M} {α : M} {w : EuclN → ℝ}
     {K : Set EuclN} (hK_compact : IsCompact K)
     (hK_meas : MeasurableSet K)
@@ -249,7 +249,7 @@ lemma memLp_chartPulledWeighted_restrict_of_volume_restrict
     (hw : MemLp w 2 ((volume : Measure EuclN).restrict K)) :
     MemLp w 2 ((chartPulledWeightedMeasure (I := I) g α).restrict K) := by
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    chartPulledWeightedMeasure_restrict_compact_le_volume (I := I) (M := M)
+    chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact (I := I) (M := M)
       α hK_compact hK_meas hK_in
   exact hw.of_measure_le_smul (c := ENNReal.ofReal c)
     ENNReal.ofReal_ne_top h_le
@@ -533,7 +533,7 @@ theorem diffChartForcing_memLp_two_weighted
     congr 1
     exact Set.inter_eq_self_of_subset_left hK_in
   rw [h_double_restrict]
-  refine memLp_chartPulledWeighted_restrict_of_volume_restrict
+  refine memLp_chartPulledWeighted_of_memLp_volume
     (g := g) (α := α) hK_compact hK_meas hK_in ?_
   exact diffChartForcingNumerator_div_density_memLp_vol_K
     (I := I) (M := M) g α l hu_h

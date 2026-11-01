@@ -1514,7 +1514,7 @@ end TopOrderSeparatedRungCurvCoeff
 
 section TopOrderSeparatedRungRiemannCoeff
 
-lemma ts_two_mul_add_mul_factor (a b x : ℝ) :
+lemma two_mul_add_two_mul (a b x : ℝ) :
     2 * (a * x) + 2 * (b * x) = (2 * a + 2 * b) * x := by
   ring
 
@@ -1634,7 +1634,7 @@ private lemma ts_add_sub_sub_cancel {α : Type*} [AddCommGroup α] (a b c : α) 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma ts_section_norm_add_le (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
+lemma riemannianFiberNormSq_toSection_add_le (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (U V : SmoothCcTensor g₀ r s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ r s x ((U + V).toSection x) ≤
       2 * riemannianFiberNormSq (I := I) (M := M) g₀ r s x (U.toSection x) +
@@ -1809,7 +1809,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         (2 * KtA' + 2 * KtA) * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + (i + 2)) x
           ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) := by
     intro x
-    refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i) HdA' HdA x) ?_
+    refine le_trans (riemannianFiberNormSq_toSection_add_le g₀ 0 (4 + i) HdA' HdA x) ?_
     have h1 := hHdA'_head x
     have h2 := hHdA_head x
     calc 2 * riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x (HdA'.toSection x) +
@@ -1823,7 +1823,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
       _ = (2 * KtA' + 2 * KtA) * riemannianFiberNormSq (I := I) (M := M) g₀ 0
             (2 + (i + 2)) x
             ((iteratedCovGrad (I := I) g₀ 0 2 (i + 2) T).toSection x) :=
-          ts_two_mul_add_mul_factor KtA' KtA _
+          two_mul_add_two_mul KtA' KtA _
   refine ⟨(2 : ℝ) • (HdT1 + HdT2), ?_, ?_⟩
   · intro x
     rw [show (((2 : ℝ) • (HdT1 + HdT2)).toSection x) =
@@ -1924,7 +1924,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         rw [iteratedCovGrad_add (I := I) g₀ 0 4 i (RLC11 - RLC01) (RLC01 - RLCfix)]
         exact add_sub_add_comm _ _ _ _
       rw [hVd_split]
-      refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i)
+      refine le_trans (riemannianFiberNormSq_toSection_add_le g₀ 0 (4 + i)
         (iteratedCovGrad (I := I) g₀ 0 4 i (RLC11 - RLC01) - HdA')
         (iteratedCovGrad (I := I) g₀ 0 4 i
           (riemannLoweredBackgroundDifference (I := I) (M := M) g₀ g₁) - HdA) x) ?_
@@ -1945,7 +1945,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
             add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num))
               (mul_le_mul_of_nonneg_left h2 (by norm_num))
         _ = (2 * KcA' i + 2 * KcA i) * Wfin :=
-          ts_two_mul_add_mul_factor (KcA' i) (KcA i) Wfin
+          two_mul_add_two_mul (KcA' i) (KcA i) Wfin
     have hRLC11_res : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
         ((iteratedCovGrad (I := I) g₀ 0 4 i RLC11 - (HdA' + HdA)).toSection x) ≤
         (4 * KcA' i + 4 * KcA i + 2 * cfix i) * Wfin := by
@@ -1958,7 +1958,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
         rw [iteratedCovGrad_add (I := I) g₀ 0 4 i Vd RLCfix]
         exact add_sub_right_comm _ _ _
       rw [hsplit]
-      refine le_trans (ts_section_norm_add_le g₀ 0 (4 + i)
+      refine le_trans (riemannianFiberNormSq_toSection_add_le g₀ 0 (4 + i)
         (iteratedCovGrad (I := I) g₀ 0 4 i Vd - (HdA' + HdA))
         (iteratedCovGrad (I := I) g₀ 0 4 i RLCfix) x) ?_
       have h2 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 (4 + i) x
@@ -2025,7 +2025,7 @@ theorem exists_ricciOrderZeroRiemannCoeff_sub_top_order_split
           (iteratedCovGrad (I := I) g₀ 2 6 i WBig) HW11]
         exact add_sub_right_comm _ _ _
       rw [hsplitT1]
-      refine le_trans (ts_section_norm_add_le g₀ 2 (2 + i)
+      refine le_trans (riemannianFiberNormSq_toSection_add_le g₀ 2 (2 + i)
         (ccOperatorFieldComp (I := I) (M := M) g₀ 2 (6 + i) (2 + i)
           (operatorFieldApplicationLeibnizPsi (I := I) (M := M) g₀ 6 2 Dpt i i)
           (iteratedCovGrad (I := I) g₀ 2 6 i WBig - HW11))

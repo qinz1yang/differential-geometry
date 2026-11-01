@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedConditionalP6CD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedDistanceLateSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 

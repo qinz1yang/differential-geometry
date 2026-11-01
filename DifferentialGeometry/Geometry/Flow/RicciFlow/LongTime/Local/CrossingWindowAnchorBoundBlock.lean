@@ -20,7 +20,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 :
+theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_of_depth_schedule :
     ∃ D : ℝ, 0 < D ∧ ∀ {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
       {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ c : ℕ → ℝ}
       {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
@@ -84,7 +84,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L2 
             riemannianEDistOf (h k n s) z w <
               ENNReal.ofReal (C / Real.sqrt (metricScalarAt (h k n s) z))) ∨
           IsCompact (connectedComponent z) := by
-  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L.{u}
+  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball.{u}
   refine ⟨D, hD, ?_⟩
   intro Hs ts ys R hR τ c W h hτ hcτ hWset hcur hsurv hlow qs E eps C1 C2 C qW heps hC1 hC0
     hqs hqWsq hwit hE k
@@ -158,7 +158,7 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
+theorem eventually_abs_derivWithin_scalar_le_of_survivor_map_depth_schedule
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
         ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 3 : ℕ) : ℝ))
@@ -208,7 +208,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L2
   have hst : (ts n : ℝ) + s / R n < ts n := by
     have := div_neg_of_neg_of_pos hs.2 (hR n)
     linarith
-  refine abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (Hs n) (ts n) (t₀ := ts n) (hR n)
+  refine abs_derivWithin_scalar_le_of_survivor_maps_of_lt_local (Hs n) (ts n) (t₀ := ts n) (hR n)
     hCt (hqD n) a ha fs hfs hp ?_ ⟨hs.1, hs.2.le⟩ hst
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz

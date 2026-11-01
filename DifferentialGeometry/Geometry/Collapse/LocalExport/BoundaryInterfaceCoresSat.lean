@@ -88,7 +88,7 @@ variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : 
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-def emptyInitialCoresSat : BoundaryInitialCoresSpecSat C (C.emptyBases_BIF hc hF) :=
+def emptyInitialCoresSat : BoundaryInitialCoresSpecSat C (C.emptyBoundaryBases hc hF) :=
   (C.emptyInitialCores hz0).toSat_of_source_empty fun _ _ => rfl
 
 theorem emptyInitialCoresSat_toSpec :

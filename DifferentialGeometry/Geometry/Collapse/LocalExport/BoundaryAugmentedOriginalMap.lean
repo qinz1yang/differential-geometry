@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInteriorCompletion
 import DifferentialGeometry.Geometry.Fibration.GlobalBlockMap
 import DifferentialGeometry.Topology.Manifold.InteriorZeroExtension
@@ -109,9 +109,9 @@ section Collar
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
 def collarBand : Set W.Carrier :=
   (P.cusp.collar b).toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 98}
@@ -149,16 +149,16 @@ theorem cutoff_eq_one_of_mem_safeBand {x : W.Carrier} (hx : x ∈ P.safeBand b) 
 theorem safeBand_subset_collarBand : P.safeBand b ⊆ P.collarBand b :=
   fun _ hx => hx.1
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 variable {ι : Type*}
 
-def boundaryOriginalMap (P : BoundaryCollarPacket W g K A w₀ ε)
+def boundaryOriginalMap (P : BoundaryCollar W g K A w₀ ε)
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²)) :
     W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²) :=
   boundaryAugmentedMap Fint P.block
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
+variable (P : BoundaryCollar W g K A w₀ ε) (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
 
 theorem boundaryOriginalMap_boundary_block (p : W.Carrier) (b : Fin P.cusp.count) :
     boundaryOriginalMap P Fint p (Sum.inr b) = planeBlockEmbed (P.block b p) :=

@@ -177,7 +177,7 @@ theorem exists_uniform_redLength_upper_support_second_derivative_bound_on_tails
   have hbetaC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 beta 0 :=
     (DifferentialGeometry.Geometry.contMDiffAt_of_isGeodesicAt hbeta).of_le
       (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))
-  have hacc := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+  have hacc := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
     g beta 0 hbetaC2
       (IsGeodesicAt.hasGeodesicEquationAt (I := I) g hbeta)
   have haccBound : Real.sqrt (g.inner (beta 0)

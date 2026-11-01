@@ -111,7 +111,7 @@ theorem ricci_eq_trace_rm04 (g : SmoothRiemannianMetric I M) {x : M}
     rw [rm04CompAt_apply]
     exact traceInput_domDomCongr (I := I) Rm04 (basis a) (basis k) (fun i => basis (v i))
   rw [hL, hR,
-    ricciFromRm13_comp_eq_rm04_trace (I := I) g basis gInv hinv Rm13 Rm04 hLower]
+    ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace (I := I) g basis gInv hinv Rm13 Rm04 hLower]
 
 omit [SigmaCompactSpace M] [T2Space M] in
 theorem metricRicci_eq_trace (g : SmoothRiemannianMetric I M) (x : M) :

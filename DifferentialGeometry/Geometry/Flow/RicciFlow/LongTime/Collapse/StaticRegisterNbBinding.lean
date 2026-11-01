@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -29,18 +29,18 @@ theorem exists_partialClosedThresholdValidityRows_nbmax (K : ℕ) (hK : 10 ≤ K
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
-        closedScaleConstantV4 (earlyDataShared K) T R.stage =
+        closedStaticScaleConstant (earlyDataShared K) T R.stage =
           100 * ((earlyDataShared K).L₀ + 1) * (1 + (earlyDataShared K).bcut +
             maxNb R.stage * maxCw R.stage / R.stage.Sig 0) ∧
         (∀ j, stageNbAt R.stage j ≤ T.Nb R.stage ∧ stageCwAt R.stage j ≤ T.cw R.stage) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
-    exists_closed_realization_VAL6 K hK A hA Wseq gseq hf hg
+    exists_closed_realization_with_registers K hK A hA Wseq gseq hf hg
       (rowsStrategyNbMaxC (earlyDataShared K))
   have hb : ClosedStrategyBelow T (rowsStrategy (earlyDataShared K)) :=
     hTU.below.transitive (rowsStrategyNbMaxC_below _)

@@ -30,7 +30,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem exists_rimPoint_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
+theorem exists_rim_point (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) {w : S.blockSpace} (hw : w ∈ (S.goodCut B hT hεr).C₂) :
     ∃ xs : S.chain.toGaf02ChainE.edgeSource,
       S.chain.toGaf02ChainE.cutQ 1 xs.1 = w ∧
@@ -44,7 +44,7 @@ theorem exists_rimPoint_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
   obtain ⟨⟨hW, hrat⟩, -⟩ := hx'reg
   let cc : S.chain.toGaf02ChainE.edgeBaseOpens := ⟨⟨_, hW⟩, hrat⟩
   obtain ⟨xs, hxs1, hxs2⟩ := S.chain.toGaf02ChainE.edge_rim_point R.two_le_Δ hE.2.2.1
-    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 cc
   have hq1 : S.chain.toGaf02ChainE.cutQ 1 xs.1 = S.chain.toGaf02ChainE.cutQ 1 x' :=
@@ -64,9 +64,9 @@ theorem exists_rimPoint_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
       (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ (S.goodCut B hT hεr).D₃_eq
       (S.goodCut B hT hεr).K₃_req (S.goodCut B hT hεr).K₃_faces
       (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) hxE hxT
-  exact ⟨xs, hq1.trans hx'w, hxT, S.chain.mem_circleDomain_of_EFE (hfacts hx3).1 (hfacts hx3).2⟩
+  exact ⟨xs, hq1.trans hx'w, hxT, S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (hfacts hx3).1 (hfacts hx3).2⟩
 
-theorem edge_parent_of_below (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S) :
+theorem edge_parent_of_below (A : SmoothStageBases74 S) (zero : ZeroDomainExit S) :
     ∀ y, S.chain.toGaf02ChainE.cutQ 1 y ∈
         (S.closedStagesAt B hT hεr A zero).ιedge ''
           ((S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen : Set _) →
@@ -82,7 +82,7 @@ theorem edge_parent_of_below (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit7
   rw [(S.closedStagesAt B hT hεr A zero).edge_ident.parent_eq]
   exact ⟨y, hU, rfl⟩
 
-theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem contMDiffOn_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -126,7 +126,7 @@ theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoo
     have hw : (S.closedStagesAt B hT hεr A zero).ιedge cc.1 ∈ (S.goodCut B hT hεr).C₂ := by
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂]
       exact ⟨cc.1, hcc, rfl⟩
-    obtain ⟨xs, hq, hT', hX⟩ := S.exists_rimPoint_at_JN74 B hT hεr A hNb hcw hw
+    obtain ⟨xs, hq, hT', hX⟩ := S.exists_rim_point B hT hεr A hNb hcw hw
     refine ⟨xs, ?_, hT', hX⟩
     apply Subtype.ext
     apply Subtype.ext
@@ -170,7 +170,7 @@ theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoo
     apply Subtype.ext
     exact hy'
   have hsm := S.chain.rimBase_contMDiffOn_gen A hg7.1 hg7.2 R.two_le_Δ hE.2.2.1
-    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 j hj _ rb hrb hX₁
   have h2 : ContMDiffOn (𝓡 1) (𝓡 2) ∞ (fun c => τ.symm (rb c))
@@ -179,7 +179,7 @@ theorem rimBase_contMDiffOn_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Smoo
     τ.symm.contMDiff.comp_contMDiffOn hsm
   exact h2.congr fun c _ => (τ.symm_apply_apply (rimBase c)).symm
 
-theorem exists_rimBase_smooth_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem exists_rimBase_contMDiffOn (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -198,8 +198,8 @@ theorem exists_rimBase_smooth_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02Sm
           (S.closedStagesAt B hT hεr A zero).cut F).rim c =
         (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut G).fibre (rimBase c) := by
-  obtain ⟨rimBase, hrim⟩ := S.exists_rimBase_at_JN74 B hT hεr A zero hNb hcw F G
-  exact ⟨rimBase, S.rimBase_contMDiffOn_at_JN74 B hT hεr A zero hNb hcw F G rimBase hrim, hrim⟩
+  obtain ⟨rimBase, hrim⟩ := S.exists_rimBase B hT hεr A zero hNb hcw F G
+  exact ⟨rimBase, S.contMDiffOn_rimBase B hT hεr A zero hNb hcw F G rimBase hrim, hrim⟩
 
 end At
 

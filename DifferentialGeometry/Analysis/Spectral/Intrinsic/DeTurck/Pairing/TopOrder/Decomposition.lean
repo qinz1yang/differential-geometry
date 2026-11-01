@@ -605,7 +605,7 @@ private lemma edgePairEvaluationCLM_apply (s : Nat) (x : M)
 omit [NeZero (Module.finrank Real E)] [CompactSpace M] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
-lemma edge_inner0 (g : SmoothRiemannianMetric I M) (s : Nat)
+lemma tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (g : SmoothRiemannianMetric I M) (s : Nat)
     (A B : SmoothCcTensor g 0 s) (x : M)
     (e : Fin (Module.finrank Real E) → TangentSpace I x)
     (bse : Module.Basis (Fin (Module.finrank Real E)) Real (TangentSpace I x))
@@ -669,12 +669,12 @@ private theorem edgePair_point (g gm : SmoothRiemannianMetric I M)
       (smoothOrthoFrame (I := I) gm x i x)
   let cm : Fin (Module.finrank Real E) → E := fun i =>
     tangentLinearMapToModel (metricComparisonEndomorphism (I := I) g gm x) (em i)
-  rw [edge_inner0 (I := I) (M := M) g 2 S
+  rw [tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 2 S
       (operatorFieldApply (I := I) (M := M) g 2 2
         (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) S) x e bse hbse horth,
-    edge_inner0 (I := I) (M := M) g 4
+    tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 4
       (topOrderPairingAdjointCoefficient (I := I) (M := M) g gm S σ) G x e bse hbse horth,
-    ricSum2]
+    sum_fin_two_eq_nested_sum]
   have hmove : ∀ i j : Fin (Module.finrank Real E),
       (∑ a : Fin (Module.finrank Real E),
         ∑ b : Fin (Module.finrank Real E),
@@ -797,7 +797,7 @@ private theorem edgePair_point (g gm : SmoothRiemannianMetric I M)
               ![em (K 2), em (K 3)]) *
           unitModel (I := I) (M := M) g 4 G x
             (fun k => em (K (σ k))) := by
-        rw [ricSum4]
+        rw [sum_fin_four_eq_nested_sum]
         refine Finset.sum_congr rfl fun a _ => ?_
         refine Finset.sum_congr rfl fun b _ => ?_
         refine Finset.sum_congr rfl fun i _ => ?_

@@ -71,12 +71,12 @@ private theorem nonempty_backwardPointTrace_of_chain_of_not_capWindowPoint_aux_P
   subst hk
   intro j hj z hz
   by_contra hne
-  exact hnot (H.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_P6L records
+  exact hnot (H.capWindowPoint_of_chain_point_without_trace_of_activeStage_eq_last_on_region records
     hcan hscale hacc hphi hpinch hut h hlastA hfinalPinch pc δ hδ hchain z ⟨j, hj, hz⟩
     (not_nonempty_iff.mp hne) U hchainU hslabs hfinal hM hqcan hspace htime hDstar hDmodel hθ
     hwin)
 
-theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_P6L
+theorem chain_traces_of_not_capWindowPoint_of_incomingSlab_on_region
     (H : RetainedCoreHistory.{u}) (hend : H.time (Fin.last H.eventCount) = H.horizon) {s : ℝ}
     (G : (H.stage (Fin.last H.eventCount)).IncomingSlab (H.time (Fin.last H.eventCount)) s)
     (hG : G.flow.base.metric (H.time (Fin.last H.eventCount)) =

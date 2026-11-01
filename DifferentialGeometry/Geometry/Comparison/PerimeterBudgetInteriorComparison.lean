@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.ComparisonRadius
-import DifferentialGeometry.Geometry.Comparison.EndpointEnlargementThreeFifths
+import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
 import DifferentialGeometry.Topology.MetricSpace.BudgetAlmostMinimum
 import DifferentialGeometry.Topology.MetricSpace.PerimeterBufferSegment
 

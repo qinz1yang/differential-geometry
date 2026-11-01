@@ -59,7 +59,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem sgp02_zero_supplier_ZERO_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem exists_zero_raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -97,7 +97,7 @@ theorem sgp02_zero_supplier_ZERO_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
   have hii : i ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i) :=
     mem_ball_self (by have := hρ i; positivity)
   obtain ⟨-, -, h1, h2, -⟩ :=
-    ((sgp01_zero_clauses_BAUGP P hΛ hΔ hLΛ he hT i).2 k hk hmeet).2.1 i hii
+    ((zero_centres_unique_and_shell_of_large_ball P hΛ hΔ hLΛ he hT i).2 k hk hmeet).2.1 i hii
   have hstrat := (P.slim.centres_subset hi).2.1
   have hrank := (scaledSplittingRank_eq_iff.mp hstrat).2.2 2 (by norm_num) (by norm_num)
   rw [hβ2] at hrank
@@ -153,7 +153,7 @@ theorem sgp02_zero_supplier_ZERO_BAUGP {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ�
     Real.norm_eq_abs] at hmain
   exact hmain.trans_lt hτE
 
-theorem zero_adapted_ratio_ZERO_BAUGP
+theorem zero_radius_shell_and_ratio
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (he : e < 1 / 40) (hT : 0 < T) (hΛz : 20 * Λz ≤ T) (p : X) {ℓ : ℝ}
     (hℓ : 0 < ℓ) (hsmall : 2 * (ℓ / T) + 2 * (ℓ * Λ) ≤ 1 / 40) {k : X} (hk : k ∈ P.zero.centres)
@@ -406,7 +406,7 @@ private theorem sgp03_zero_saturation_bound_BAUGP
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt (q⁻¹ ^ 2 * G w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-theorem sgp03_zero_derivative_SGP3_BAUGP
+theorem zero_radial_mvfderiv_close_slim_coord
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {θ E δr : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 ≤ E)
     (hEθ : E < θ ^ 2 / 10 ^ 6) (hδ : 0 < δr) (hδθ : δr < θ ^ 2 / 10 ^ 6) (hσs : 0 < σs)
@@ -434,7 +434,7 @@ theorem sgp03_zero_derivative_SGP3_BAUGP
   have hLpos : 0 < 1000000 * Δ := by positivity
   have hL6 : (1000000 : ℝ) ≤ 1000000 * Δ := by linarith only [hΔ]
   obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
-  obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2_BAUGP P.slim hΔ hδ1 hβ hi hxi ha₀
+  obtain ⟨y, hy21, hdxy, hay⟩ := exists_slimRawCoord_displacement P.slim hΔ hδ1 hβ hi hxi ha₀
   obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_geodesic g hmetric x y
   obtain ⟨d, hd⟩ : ∃ d, d = dist x y := ⟨_, rfl⟩
   obtain ⟨r, hr⟩ : ∃ r, r = (ρ i)⁻¹ * d := ⟨_, rfl⟩
@@ -619,7 +619,7 @@ theorem exists_zero_coordinate_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ)
               |(P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial x -
                 (a₀ * (P.slim.centre i hi).coord x +
                   (P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial i)| < θ := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := sgp02_zero_supplier_ZERO_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, hR0⟩ := exists_zero_raw_alignment hΔ hβ₂ hβ₂1 hE
   have hθ2 : θ ^ 2 < 1 := by nlinarith only [hθ, hθ1]
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hδr0 : (0 : ℝ) < θ ^ 2 / (2 * 10 ^ 6) := by positivity
@@ -637,18 +637,18 @@ theorem exists_zero_coordinate_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ)
     V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hβ2 hβη hLmax hΛ hLΛ he hT i hi k hk hmeet
   obtain ⟨hT0, hℓ, hsmall⟩ := zero_smallness hΔ hLΛ hT
   obtain ⟨-, O, hOo, hOsub, hOc⟩ :=
-    (zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i hℓ hsmall).2 k hk hmeet
+    (zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i hℓ hsmall).2 k hk hmeet
   have hri := hρ i
   refine ⟨a₀, ha₀, hal, fun x hx w => ?_, fun x hx => ?_⟩
   · obtain ⟨h1, h2, -, h4⟩ :=
-      zero_adapted_ratio_ZERO_BAUGP P hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
+      zero_radius_shell_and_ratio P hΛ he hT0 hΛzT i hℓ hsmall hk hmeet x hx
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       (hOc.contMDiffAt (hOo.mem_nhds (hOsub hx))).mdifferentiableAt (by simp)
     have hlipρ : |ρ x - ρ i| ≤ Λ * dist x i := by
       have h := P.lipschitz_scale.dist_le_mul x i
       rwa [Real.coe_toNNReal _ hΛ, Real.dist_eq] at h
     obtain ⟨hρ1, hρ2⟩ := rho_ratio hri hΛ hlipρ hx hLΛ
-    exact sgp03_zero_derivative_SGP3_BAUGP P hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
+    exact zero_radial_mvfderiv_close_slim_coord P hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs
       hσθ hζ hζθ hζL hβref hi hk ha₀ hal hx h1 h2 h4 hdiff hρ1 hρ2 w
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
       refine _root_.Metric.ball_subset_ball ?_ hx

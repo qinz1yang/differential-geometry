@@ -33,7 +33,7 @@ private local instance : MeasurableSpace EuStd :=
   WithLp.measurableSpace 2 ((i : Fin (Module.finrank ℝ EuN)) → ℝ)
 
 omit [NeZero n] [CompactSpace M] [T2Space M] [IsManifold I_hs ∞ M] in
-theorem exists_wkpNorm_cutoff_bound
+theorem exists_iteratedWeakSobolevNorm_mul_le_of_contDiff
     {Ω : Set EuStd} (hΩ : IsOpen Ω) (hΩc : IsCompact (closure Ω))
     {η : EuStd → ℝ} (hη : ContDiff ℝ (⊤ : ℕ∞) η) :
     ∃ K : ℝ, 0 < K ∧ ∀ {f : EuStd → ℝ}, MemWkp 1 2 f Ω →
@@ -75,7 +75,7 @@ theorem exists_norm_h1ComplDirichlet_chartPullback_mul_le_wkpNorm
           riemannianVolumeMeasure (I := I_hs) (M := M) q]
           chartPullback I_hs α (fun z => η z * f z) ∧
         ‖e‖ ≤ A * (iteratedWeakSobolevNorm 1 2 f Ω).toReal := by
-  obtain ⟨K, hK, hmul⟩ := exists_wkpNorm_cutoff_bound hΩ hΩc hη
+  obtain ⟨K, hK, hmul⟩ := exists_iteratedWeakSobolevNorm_mul_le_of_contDiff hΩ hΩc hη
   obtain ⟨B, hB, hpb⟩ := exists_h1ComplDirichlet_chartPullback (n := n) (M := M) q α hΩ hΩc hΩs
   refine ⟨B*K, mul_nonneg hB hK.le, ?_⟩
   intro f hf

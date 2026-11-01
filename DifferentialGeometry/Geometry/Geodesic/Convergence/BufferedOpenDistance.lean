@@ -52,7 +52,7 @@ theorem realOpen_restricted_edist_eq :
   let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
   let n : U := ⟨0, by constructor <;> norm_num⟩
   let q : U := ⟨1, by constructor <;> norm_num⟩
-  apply bufferedOpen_restricted_edist_eq (euclideanMetric (E := ℝ)) realMetricNorm U n q
+  apply bufferedOpen_restricted_edist_eq (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric U n q
   · intro x hx
     rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
     exact ⟨by linarith [hx.1], by linarith [hx.2]⟩

@@ -32,7 +32,7 @@ universe u
 open private derivative_bound_of_translated_germ from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 private theorem own_threshold_native_tail_stageMetric
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -102,7 +102,7 @@ private theorem own_threshold_native_tail_stageMetric
         ((L.history.toHistory.event (L.affine.eventIndex i)).incoming.flow.base.metric u)
         ((L.native.toHistory.event i).incoming.flow.base.metric (u - L.shift)) at hAff
       rw [hiOld] at hAff
-      have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.heq_retainedCoreEvent_incoming_metric
+      have hRaw := DifferentialGeometry.RicciFlow.Surgery.Topology.incoming_metric_heq_of_retainedCoreEvent_heq
         (W.oldNativeRawPrefix.stage_eq i.castSucc)
         (W.oldNativeRawPrefix.stage_eq i.succ)
         (W.oldNativeRawPrefix.time_eq i.castSucc)
@@ -293,7 +293,7 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
       (W.oldNative.toHistory.stageEndTime k) := by
     rw [hTime, hEnd] at hs
     constructor <;> linarith [hs.1, hs.2]
-  have hScalar := overlap_scalar_eq hStage (hMetric s hs) hPoint
+  have hScalar := metricScalarAt_eq_of_heq hStage (hMetric s hs) hPoint
   have hScalarK : L.prepared.qcan <
       metricScalarAt (W.oldNative.toHistory.stageMetric k (s - L.shift)) z := by
     rw [← hScalar]
@@ -305,7 +305,7 @@ theorem PreparedSpatialStepRetention.time_derivative_gradient_on_old_native_tail
     have hGerm : (fun v => metricScalarAt (R.history.toHistory.stageMetric j v) y) =ᶠ[𝓝 s]
         (fun v => metricScalarAt (W.oldNative.toHistory.stageMetric k (v - L.shift)) z) := by
       filter_upwards [Ioo_mem_nhds hstrict hs.2] with v hv
-      exact overlap_scalar_eq hStage (hMetric v ⟨hv.1.le, hv.2⟩) hPoint
+      exact metricScalarAt_eq_of_heq hStage (hMetric v ⟨hv.1.le, hv.2⟩) hPoint
     apply derivative_bound_of_translated_germ
       (g := fun w => metricScalarAt (W.oldNative.toHistory.stageMetric k w) z)
       (c := L.shift) hGerm

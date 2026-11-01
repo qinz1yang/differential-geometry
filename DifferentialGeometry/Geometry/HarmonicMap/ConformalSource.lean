@@ -68,7 +68,7 @@ private theorem christoffel_trace_mul (g : SmoothRiemannianMetric I M) (a : M)
     (by intros; rw [map_smul, ChartChristoffel.contraction_smul_left])
     (by intros; rw [map_add, ChartChristoffel.contraction_add_right])
     (by intros; rw [map_smul, ChartChristoffel.contraction_smul_right])
-  exact Analysis.bilin_trace_mul B d
+  exact Analysis.bilinear_trace_complex_eq_normSq_smul B d
 
 theorem planarTension_comp_holomorphic [I.Boundaryless]
     (g : SmoothRiemannianMetric I M) {U : ℂ → M} {ψ : ℂ → ℂ} {z : ℂ}
@@ -85,7 +85,7 @@ theorem planarTension_comp_holomorphic [I.Boundaryless]
       fderiv ℝ X (ψ z) (deriv ψ z * v) := by
     rw [fderiv_comp z (hX.differentiableAt (by norm_num))
       (hψ.differentiableAt.restrictScalars ℝ), ContinuousLinearMap.comp_apply,
-      Analysis.real_deriv_apply hψ.differentiableAt]
+      Analysis.fderiv_apply_eq_deriv_mul hψ.differentiableAt]
   have hT := chart_planarTension g hU hsrc
   have hTc := chart_planarTension g hc hsrc
   dsimp only at hT hTc
@@ -124,7 +124,7 @@ theorem conformal_mfderiv_comp_complex (g : SmoothRiemannianMetric I M)
       mfderiv 𝓘(ℝ, ℂ) I U (ψ z) (deriv ψ z * v) := by
     have hd : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ψ z v = deriv ψ z * v := by
       rw [mfderiv_eq_fderiv]
-      exact Analysis.real_deriv_apply hψ v
+      exact Analysis.fderiv_apply_eq_deriv_mul hψ v
     exact (mfderiv_comp_apply z hU (hψ.restrictScalars ℝ).mdifferentiableAt v).trans
       (congrArg (mfderiv 𝓘(ℝ, ℂ) I U (ψ z)) hd)
   let D : ℂ →L[ℝ] E := mfderiv 𝓘(ℝ, ℂ) I U (ψ z)

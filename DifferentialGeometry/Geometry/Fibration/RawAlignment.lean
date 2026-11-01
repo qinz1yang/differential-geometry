@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 
 set_option autoImplicit false
 
@@ -199,7 +199,7 @@ def circleRaw
   else 0
 
 open Classical in
-def slimRaw_KA3 (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+def slimRawFirstCoord (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.slim.centres then fun x =>
     letI := (L.slim.centre j hj).instZ
@@ -262,10 +262,10 @@ theorem circleRaw_KA3_eq
 
 theorem slimRaw_KA3_eq (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
-    slimRaw_KA3 L j x = letI := (L.slim.centre j hj).instZ
+    slimRawFirstCoord L j x = letI := (L.slim.centre j hj).instZ
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
         (L.slim.centre j hj).split x).fst := by
-  unfold slimRaw_KA3
+  unfold slimRawFirstCoord
   rw [dite_eq_left hj]
 
 end Raw
@@ -311,7 +311,7 @@ local instance instMetricC_TCP02_KA3
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_raw_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -333,9 +333,9 @@ theorem tcp02_row {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1)
           ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),
             A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
                 A (circleRaw P i x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
                 E₀) ∧
         ∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] EuclideanSpace ℝ (Fin 1),

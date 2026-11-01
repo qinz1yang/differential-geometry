@@ -200,7 +200,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   let vLam := tangentSpaceModelContinuousLinearEquiv (I := I) b (Λf b ei)
   let vD : Tensor0SSpace (2 + 1) I b :=
     (show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from Du.toSection b) D
-  rw [contract_toModel_apply (I := I) (M := M) 2 b ei _ D m]
+  rw [contractCovariant_toModel_apply (I := I) (M := M) 2 b ei _ D m]
   have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b vei
   rw [hderiv]
@@ -221,7 +221,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b ei) m)]
     rw [Fin.cons_zero, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply, Fin.update_cons_zero]
-    exact (termResidual_covGrad_eval (I := I) (M := M) g₀ (2 + 1) Du b D vei
+    exact (covGrad_toModel_apply_cons (I := I) (M := M) g₀ (2 + 1) Du b D vei
       (Fin.cons vLam m)).symm
 
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -259,7 +259,7 @@ private lemma termResidual_term_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I
     Tensor0SSpace.toModel
       (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b
         (slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b (Λf b) IuD)) m from rfl]
-  rw [termResidual_toModel_doubleTraceFib (I := I) (M := M) g₀ b
+  rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b
     (slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b (Λf b) IuD) m]
   refine Finset.sum_congr rfl fun i _ => ?_
   let e : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b
@@ -309,7 +309,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 2 I b from L2.toSection b) D) m =
     Tensor0SSpace.toModel
       (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b WcD) m from rfl]
-  rw [termResidual_toModel_doubleTraceFib (I := I) (M := M) g₀ b WcD m]
+  rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b WcD m]
   refine Finset.sum_congr rfl fun i _ => ?_
   let e : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b
   have hstep : Tensor0SSpace.toModel WcD

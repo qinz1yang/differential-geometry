@@ -171,7 +171,7 @@ theorem rim_local_chart
   have hX₁' : (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) ∈
       C.toChain.circleBase :=
     (Set.ext_iff.mp (C.circleDomain_eq hβ hd) x₀.1).mp hX₁
-  have hrim := C.edp06_rim_eq_whole_fibre_EFE hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
+  have hrim := C.rim_at_height_eq_whole_circle_fibre hβ hd hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1
     (q₀ := x₀.1) (C.toGaf02ChainE.edgeSource_mem x₀.2).2 hT hX₁'
   have hfibre : ∀ y : C.edgeSource, C.edgeProj y = C.edgeProj x₀ →
       C.edgeHeight y = 4 * Δ → (y : X) ∈ O₁ := by
@@ -185,7 +185,7 @@ theorem rim_local_chart
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (C.toChain.E x₀.1) :=
       (Set.ext_iff.mp hrim y.1).mp ⟨hq1, hy2⟩
     have hyX : (y : X) ∈ C.circleDomain :=
-      C.mem_circleDomain_of_EFE (hy0.symm ▸ (C.circleDomain_mem hX₁).1)
+      C.mem_circleDomain_of_projection_mem_base_and_circleRatio (hy0.symm ▸ (C.circleDomain_mem hX₁).1)
         (hy0.symm ▸ (C.circleDomain_mem hX₁).2)
     have hyproj : C.circleProj ⟨y.1, hyX⟩ = C.circleProj ⟨x₀.1, hX₁⟩ :=
       Subtype.ext (Subtype.ext hy0)

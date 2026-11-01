@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescaling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.ODE.DerivWithinScaling
 

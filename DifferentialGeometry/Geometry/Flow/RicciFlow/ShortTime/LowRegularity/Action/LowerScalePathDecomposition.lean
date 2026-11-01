@@ -91,7 +91,7 @@ theorem lowerScaleActionCoefficients_sum_eq_path_integral_decomposition
             hδ_lt hδZ) -
         rawTensorConnLapSmooth (I := I) g 0 2 T by abel]
   rw [de_turck_rhs_at_metric_perturbation_sub_eq_path_integrals (I := I) (M := M) g g_bg T 0
-    hTsymm (zero_tensor_bilinear_symm (I := I) (M := M) g)
+    hTsymm (smoothCcTensorBilinForm_zero_symm (I := I) (M := M) g)
     hδ_lt hδ hδ_lt hδZ]
   simp only [sub_zero, iteratedCovGrad_zero]
   have htop := principalCoefficientAction_decomposition (I := I) (M := M) g g T

@@ -140,7 +140,7 @@ private lemma exists_chartChristoffel_diff_bound_on_compact
       |chartChristoffel (I := I) g α a b k y -
           chartChristoffel (I := I) g_bg α a b k y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun p : ((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E)) =>
       fun y : E => chartChristoffel (I := I) g α p.1.1 p.1.2 p.2 y -
@@ -169,7 +169,7 @@ private lemma exists_partial_chartChristoffel_bound_on_compact
         isOpen_interior (by rw [ENat.coe_top_add_one])
     unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
     exact hfderiv.clm_apply contDiffOn_const
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun p : (((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E))) × (Fin (Module.finrank ℝ E)) =>
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1.1.1 (chartChristoffel (I := I) g α p.1.1.2 p.1.2 p.2))
@@ -213,7 +213,7 @@ private lemma exists_partial_chartChristoffel_diff_bound_on_compact
       unfold DifferentialGeometry.Tensor.Coordinates.partialDeriv
       exact hfderiv.clm_apply contDiffOn_const
     exact hg.sub hg'
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun p : (((Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E))) ×
         (Fin (Module.finrank ℝ E))) × (Fin (Module.finrank ℝ E)) =>
       fun y : E =>
@@ -229,7 +229,7 @@ private lemma exists_gramOnE_bound_on_compact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ a b : Fin (Module.finrank ℝ E),
       |chartGramOnE (I := I) g α a b y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun p : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) =>
       chartGramOnE (I := I) g α p.1 p.2)
     (fun p => (chartGramOnE_contDiffOn (I := I) g α p.1 p.2).mono interior_subset) hK hKsub
@@ -242,7 +242,7 @@ private lemma exists_chartDeTurckVFComp_bound_on_compact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ k : Fin (Module.finrank ℝ E),
       |chartDeTurckVFComp (I := I) g g_bg α k y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun k : Fin (Module.finrank ℝ E) => chartDeTurckVFComp (I := I) g g_bg α k)
     (fun k => chartDeTurckVFComp_contDiffOn_interior (I := I) g g_bg α k) hK hKsub
   exact ⟨C, hC_nn, fun y hy k => hC y hy k⟩
@@ -254,7 +254,7 @@ private lemma exists_partial_chartDeTurckVFComp_bound_on_compact
     ∃ C : ℝ, 0 ≤ C ∧ ∀ y ∈ K, ∀ m k : Fin (Module.finrank ℝ E),
       |DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g g_bg α k) y| ≤ C := by
   classical
-  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_family (I := I) α
+  obtain ⟨C, hC_nn, hC⟩ := exists_uniform_bound_of_finite_contDiffOn_family (I := I) α
     (fun p : (Fin (Module.finrank ℝ E)) × (Fin (Module.finrank ℝ E)) =>
       DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) p.1 (chartDeTurckVFComp (I := I) g g_bg α p.2))
     (fun p => partial_chartDeTurckVFComp_contDiffOn_int (I := I) g g_bg α p.1 p.2) hK hKsub
@@ -410,7 +410,7 @@ theorem deTurckVFD_abs_le
 omit [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [T2Space M] [I.Boundaryless] in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] in
-lemma symm_image_compact_subset_source
+lemma isCompact_extChartAt_symm_image_subset_source
     (α : M) {K : Set E} (hK : IsCompact K)
     (hKsub : K ⊆ interior (extChartAt I α).target) :
     IsCompact ((extChartAt I α).symm '' K) ∧
@@ -433,7 +433,7 @@ theorem exists_chartDeTurckVFComp_lipschitz_on_compact
           chartDeTurckVFComp (I := I) g₂ g_bg α k y| ≤
         C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet1DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
-  obtain ⟨hK'_compact, hK'_sub⟩ := symm_image_compact_subset_source (I := I) α hK hKsub
+  obtain ⟨hK'_compact, hK'_sub⟩ := isCompact_extChartAt_symm_image_subset_source (I := I) α hK hKsub
   obtain ⟨Cinv, hCinv_pos, hCinv⟩ :=
     exists_chartInvGramMatrix_lipschitz_on_compact (I := I) (M := M) g₁ g₂ α hK'_compact hK'_sub
   obtain ⟨CΓ, hCΓ_pos, hCΓ⟩ :=
@@ -616,7 +616,7 @@ theorem exists_partialDeriv_chartDeTurckVFComp_lipschitz_on_compact
           DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m (chartDeTurckVFComp (I := I) g₂ g_bg α k) y| ≤
         C * DifferentialGeometry.Tensor.Coordinates.chartMetricJet2DiffSum (I := I) (M := M) g₁ g₂ α y := by
   classical
-  obtain ⟨hK'_compact, hK'_sub⟩ := symm_image_compact_subset_source (I := I) α hK hKsub
+  obtain ⟨hK'_compact, hK'_sub⟩ := isCompact_extChartAt_symm_image_subset_source (I := I) α hK hKsub
   obtain ⟨Cinv, hCinv_pos, hCinv⟩ :=
     exists_chartInvGramMatrix_lipschitz_on_compact (I := I) (M := M) g₁ g₂ α hK'_compact hK'_sub
   obtain ⟨CΓ, hCΓ_pos, hCΓ⟩ :=

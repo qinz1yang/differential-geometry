@@ -21,8 +21,8 @@ variable {M : Type u} [mM : MetricSpace M] [cM : ChartedSpace E3 M]
   [sM : IsManifold I3 ∞ M] [compactM : CompactSpace M]
   (S : SmallManifoldModel (I := I3) M)
 
-local instance smallMetricOriginalPacket : MetricSpace S.Carrier := S.metricSpace
-local instance smallCompactOriginalPacket : CompactSpace S.Carrier :=
+local instance smallModelMetricSpace : MetricSpace S.Carrier := S.metricSpace
+local instance smallModelCompactSpace : CompactSpace S.Carrier :=
   S.diffeo.toHomeomorph.symm.compactSpace
 
 variable (g : SmoothRiemannianMetric I3 M)

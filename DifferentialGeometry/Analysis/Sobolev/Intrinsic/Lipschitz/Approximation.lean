@@ -448,7 +448,7 @@ private lemma local_grad_l2_le
   obtain ⟨Cr, hraw_lip⟩ := hraw_lip
   have hraw_compact : HasCompactSupport raw := by
     simpa only [raw, f] using
-      DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartPushedRaw_pou_mul
+      DifferentialGeometry.Analysis.Sobolev.Chart.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
         (I := I) (M := M) α (fun x => u x - v x)
   have hchart_pt (y : EuclideanSpace ℝ (Fin (Module.finrank ℝ E))) :
       DifferentialGeometry.Analysis.Sobolev.Chart.chartPushedRaw I α q y ≤

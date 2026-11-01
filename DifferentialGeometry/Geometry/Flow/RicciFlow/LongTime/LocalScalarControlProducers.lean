@@ -1,9 +1,9 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckScaleDistanceControl
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapContractsLocCP6FC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapWireFinalP6WR2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplySubsequence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyAtHorizon
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSlabDerivative
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -530,7 +530,7 @@ theorem localScalarControlContract_of_producers {P : OrientedThreeStage.{u}} {g 
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-theorem hgapJF8_locC_of_producers_P6FC {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem local_scalar_control_gap_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))

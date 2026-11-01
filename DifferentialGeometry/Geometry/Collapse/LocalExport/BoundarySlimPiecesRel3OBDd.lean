@@ -51,7 +51,7 @@ theorem slimExit_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
     (Psub : ProperSmoothSurfaceSubmersion (𝓡 3) (W.pieceInterior ⊤)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, Psub.toFun x = C.slimF x)
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace P.stageGeometry.zero P.stageGeometry.cusp,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F) :
@@ -71,7 +71,7 @@ theorem slimExit_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, Xe.exit jx = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -84,7 +84,7 @@ theorem slimExit_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) ∧
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) ∧
       ∀ jx : Fin Xe.count, ∃ i : Fin N,
         (P.comp (Xe.componentEquiv jx)).1 = (γ' i).toFun '' Icc 0 1 := by
   have harc := fun i => C.exists_slimArcExit dec Psub hP hface (γ' i)
@@ -110,7 +110,7 @@ theorem slimExit_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, x = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -123,7 +123,7 @@ theorem slimExit_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) harc
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) harc
 
 include C in
 theorem slimExit_rel3_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
@@ -150,7 +150,7 @@ theorem slimExit_rel3_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, Xe.exit jx = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -163,7 +163,7 @@ theorem slimExit_rel3_of_arcs (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) ∧
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) ∧
       ∀ jx : Fin Xe.count, ∃ i : Fin N,
         (P.comp (Xe.componentEquiv jx)).1 = (γ' i).toFun '' Icc 0 1 := by
   obtain ⟨Psub, hP⟩ := C.exists_slimSubmersion dec
@@ -183,12 +183,12 @@ theorem exists_slimExit_rel3 (dec : BoundaryDecompositionV2b C.toChain)
       (⋃ i, (γ' i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain) ∧
       (∀ (i : Fin N) (b : Bool),
         (γ' i).toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∨
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) ∨
           ∃ (k : Fin dec.slim.arcCount) (b' : Bool),
             (γ' i).toFun (iccEnd b) = dec.slim.arc k (iccEnd b')) ∧
       (∀ (k : Fin dec.slim.arcCount) (b : Bool),
         dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
       (∀ i : Fin N, ∃ jx : Fin Xe.count,
         (P.comp (Xe.componentEquiv jx)).1 = (γ' i).toFun '' Icc 0 1 ∧
         ((∃ a : SphereArcExit74 P.stageGeometry.zero P.stageGeometry.cusp,
@@ -204,7 +204,7 @@ theorem exists_slimExit_rel3 (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, Xe.exit jx = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -217,7 +217,7 @@ theorem exists_slimExit_rel3 (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) ∧
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) ∧
       ∀ jx : Fin Xe.count, ∃ i : Fin N,
         (P.comp (Xe.componentEquiv jx)).1 = (γ' i).toFun '' Icc 0 1 := by
   obtain ⟨N, γ', hdisj, hU, hend, hnotface⟩ :=

@@ -38,22 +38,22 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
   ζ Λz W g δn n B oM)
 
 theorem supply_original_boundaryGeometricOutput :
-    BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+    BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
       (chainBoundaryU S.boundaryOriginalMap) (chainBoundaryV S.boundaryOriginalMap)
       S.zeroBall := by
   obtain ⟨hU, hV⟩ :=
-    S.packet.toBoundaryCollarPacket.chainBoundary_original_eq S.interiorMapW
+    S.packet.toBoundaryCollar.chainBoundary_original_eq S.interiorMapW
   have eU : chainBoundaryU S.boundaryOriginalMap =
-      S.packet.toBoundaryCollarPacket.originalBoundaryU := hU
+      S.packet.toBoundaryCollar.originalBoundaryU := hU
   have eV : chainBoundaryV S.boundaryOriginalMap =
-      S.packet.toBoundaryCollarPacket.originalBoundaryV := hV
+      S.packet.toBoundaryCollar.originalBoundaryV := hV
   rw [eU, eV]
   exact S.boundaryGeometricOutput_supply
-    (fun i => S.packet.toBoundaryCollarPacket.contMDiff_originalBoundaryU i)
+    (fun i => S.packet.toBoundaryCollar.contMDiff_originalBoundaryU i)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (fun i => S.packet.toBoundaryCollarPacket.original_BI_BCG6K (by norm_num) i)
-    (fun i => S.packet.toBoundaryCollarPacket.original_BFM_BCG6K i)
-    (fun i => S.packet.toBoundaryCollarPacket.original (by norm_num) i)
+    (fun i => S.packet.toBoundaryCollar.originalBoundaryU_V_abs_sub_block_lt (by norm_num) i)
+    (fun i => S.packet.toBoundaryCollar.originalBoundaryV_eq_one_of_mem_safeBand i)
+    (fun i => S.packet.toBoundaryCollar.original (by norm_num) i)
 
 end BoundarySupplyCore
 

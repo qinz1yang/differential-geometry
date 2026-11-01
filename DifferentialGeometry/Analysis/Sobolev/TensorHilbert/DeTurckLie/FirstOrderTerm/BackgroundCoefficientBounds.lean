@@ -214,7 +214,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_eq_neg_kappa
   intro x
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [unitModel_sub_apply_local (I := I) (M := M) g₀ 3 _ _ x m,
+  rw [unitModel_sub_apply (I := I) (M := M) g₀ 3 _ _ x m,
     unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 3 _ _ x m]
   rw [metricConnectionDifferenceLoweredCoefficient_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m,
     lieFirstOrder_kappa_unitModel_apply (I := I) (M := M) g₀ g₁ g_bg x m]
@@ -243,7 +243,7 @@ private theorem lieFirstOrder_kappa_add_decomp (g₀ g₁ g_bg : SmoothRiemannia
   intro x
   apply ContinuousMultilinearMap.ext
   intro m
-  rw [unitModel_sub_apply_local (I := I) (M := M) g₀ 3 S (S + S) x m,
+  rw [unitModel_sub_apply (I := I) (M := M) g₀ 3 S (S + S) x m,
     unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 3 S S x m]
   have hSval : unitModel (I := I) (M := M) g₀ 3 S x m =
       g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x
@@ -564,7 +564,7 @@ private theorem lieFirstOrder_twoFactor_product_bound (g₀ : SmoothRiemannianMe
   exact ⟨C2, hC2_nn, hC2⟩
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem lieFirstOrder_WB_bounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
+theorem lieFirstOrder_cometricRaiseSlot0Field_bounds (g₀ : SmoothRiemannianMetric I M) (a : ℕ) {R : ℝ}
     {δ₀ : ℝ} (P : SmoothCcTensor g₀ 0 2) {δ : ℝ} (hδ_le : δ ≤ δ₀) (hδ0 : 0 ≤ δ)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ)
     (hPball : ∀ j : ℕ, j ≤ a + 2 → ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ≤ R) :
@@ -746,7 +746,7 @@ private lemma lieFirstOrder_fourTerm_le {u v w A B C D : ℝ}
     u ≤ 8 * A + 8 * B + 4 * C + 2 * D := by
   linarith only [h1, h2, h3]
 
-lemma lieFirstOrder_weightedFourTerm_le {A B C D A' B' C' D' : ℝ}
+lemma lieFirstOrder_weighted_four_term_le {A B C D A' B' C' D' : ℝ}
     (hA : A ≤ A') (hB : B ≤ B') (hC : C ≤ C') (hD : D ≤ D') :
     8 * A + 8 * B + 4 * C + 2 * D ≤ 8 * A' + 8 * B' + 4 * C' + 2 * D' := by
   linarith only [hA, hB, hC, hD]
@@ -819,7 +819,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
       (mul_nonneg (by norm_num) (hFD_nn i)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hWB0, hWBL2⟩ :=
-    lieFirstOrder_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
+    lieFirstOrder_cometricRaiseSlot0Field_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
   obtain ⟨hcd0, hcdL2⟩ := hcd g₁ P htie hδ_le hδ0 hδ hPball
   have hκeq := lieFirstOrder_kappa_add_decomp (I := I) (M := M) g₀ g₁ g_bg P htie
   have hΨcC : ∀ x : M, (connectionDifferenceSection (I := I) g₁ g₀).toSection x =
@@ -846,14 +846,14 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
       rw [hκeq, SmoothCcTensor.toSection_neg]
       rfl
     rw [hsec, DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_neg_fib (I := I) (M := M) g₀ 0 3 x]
-    have h1 := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h1 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg
         + lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀)
       (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₀ g_bg) x
-    have h2 := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h2 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg)
       (lieFirstOrderPbLow (I := I) (M := M) g₀ P g₁ g₀) x
-    have h3 := DifferentialGeometry.Analysis.Spectral.ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h3 := DifferentialGeometry.Analysis.Spectral.riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieFirstOrderLowFix (I := I) (M := M) g₀ g_bg) x
     have hA0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x) ≤ Λcd := by
@@ -874,7 +874,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
       exact lieFirstOrder_riemannianFiberNormSq_pbLow_le (I := I) (M := M) g₀ P g₀ g_bg
         (lieFirstOrderFixCd (I := I) (M := M) g₀ g_bg) hΨcD Λfx nQ hΛfx_nn hΛfx hWB0 x
     exact le_trans (lieFirstOrder_fourTerm_le h1 h2 h3)
-      (lieFirstOrder_weightedFourTerm_le hA0 hB0 hC0 hD0)
+      (lieFirstOrder_weighted_four_term_le hA0 hB0 hC0 hD0)
   · intro i hi
     have hstep : ∀ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 q
@@ -960,7 +960,7 @@ private theorem lieFirstOrder_loweredConnectionDifference_bounds (g₀ g_bg : Sm
         (C2b q) Λfx nQ (Ffx q) (((q : ℝ) + 1) * R ^ 2)
         (hC2b_nn q) hΛfx_nn hnQ_nn hΛfx hWB0 le_rfl (hWBsum q hq_le)
         (hC2b q hq_le)
-    exact lieFirstOrder_weightedFourTerm_le hAsum hBsum hCsum hDsum
+    exact lieFirstOrder_weighted_four_term_le hAsum hBsum hCsum hDsum
 
 theorem metricConnectionDifferenceLoweredCoefficient_jetL2_ballUniform
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)

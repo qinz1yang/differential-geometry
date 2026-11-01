@@ -78,7 +78,7 @@ private theorem shiftT_mem_of_before_after
     {s₁ : ℝ} (hs₁ : s₀ < s₁)
     (hafter : ∀ s : ℝ, s₀ ≤ s → s ≤ s₁ → intrinsicGeodesic (I := I) g hEnorm q v s ∈ C) :
     intrinsicGeodesic (I := I) g hEnorm q v s₀ ∈ maxSliceLocus I C := by
-  obtain ⟨δ, hδ, hkey⟩ := exists_locus_propagation (I := I) g hEnorm hC q v s₀
+  obtain ⟨δ, hδ, hkey⟩ := exists_maxSliceLocus_propagation (I := I) g hEnorm hC q v s₀
   set ε : ℝ := min (δ / 2) (s₀ / 2) with hεdef
   set ε' : ℝ := min (δ / 2) ((s₁ - s₀) / 2) with hε'def
   have hεpos : 0 < ε := lt_min (by linarith) (by linarith)
@@ -204,7 +204,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     intro hmem
     have hpC : intrinsicGeodesic (I := I) g hEnorm y u l ∈ C := relBoundary_subset hend
     have hyp : dist y (intrinsicGeodesic (I := I) g hEnorm y u l) ≤ l := by
-      have h := shift_dist_le_radius (I := I) g hEnorm y u hlpos.le
+      have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm y u hlpos.le
       rwa [hu, Real.sqrt_one, one_mul] at h
     have hpK : intrinsicGeodesic (I := I) g hEnorm y u l ∈ Metric.closedBall x (L + 1) := by
       rw [Metric.mem_closedBall, dist_comm]
@@ -248,7 +248,7 @@ theorem hasOrthogonalBoundaryShiftTangent_relBoundary
     have hspeed : dist (intrinsicGeodesic (I := I) g hEnorm y u t)
         (parallelShift (I := I) g hEnorm y u ξ s t) ≤ s := by
       rw [hPS s t]
-      have h := shift_dist_le_radius (I := I) g hEnorm
+      have h := dist_intrinsicGeodesic_le_speed_mul (I := I) g hEnorm
         (intrinsicGeodesic (I := I) g hEnorm y u t) (ξ t) hsIcc.1
       rwa [hξ.2.2.1 t ⟨htIcc.1, le_trans htIcc.2 hlL.le⟩, Real.sqrt_one, one_mul] at h
     have hle : Metric.infDist (intrinsicGeodesic (I := I) g hEnorm y u t) (relBoundary I C)

@@ -240,7 +240,7 @@ theorem TriangleMesh.exists_supported_triangle_push_fixing_boundaryCarrier_and_f
     exact M.exists_transportedThinKitePatch_inter_boundaryEdge_subset_baseEndpoints
       T k htrace e (M.mem_allBoundaryEdges_iff.mp heData.2) heData.1
   obtain ⟨εB, hεB, hpatchB⟩ := exists_pos_uniform_finset movingEdges P hlocal
-  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_finite
+  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_of_finite
     (fun i δ => transportedThinKitePatch E δ ∩ A i ⊆
       {M.freeTriangleOrder T k 0, M.freeTriangleOrder T k 1}) hA
   let δ := min εU (min εB εA) / 2
@@ -392,10 +392,10 @@ theorem PolygonalCircle.exists_thinKite_fixing_outside_triangle_and_family
       exists_thinKitePatch_inter_segment_subset_baseEndpoints
         (K.adjacent_ne i) hinter hleftEndpoint hrightEndpoint hnotBoth
     exact ⟨ε, hε, fun δ hδ hδε _ => havoid δ hδ hδε⟩
-  obtain ⟨εK, hεK, havoid⟩ := Compactness.exists_pos_uniform_finite P hlocal
+  obtain ⟨εK, hεK, havoid⟩ := Compactness.exists_pos_uniform_of_finite P hlocal
   obtain ⟨εW, hεW, hpatchW⟩ :=
     exists_thinKitePatch_subset_open_normalized W hW htriangleW
-  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_finite
+  obtain ⟨εA, hεA, hpatchA⟩ := Compactness.exists_pos_uniform_of_finite
     (fun i δ => thinKitePatch δ ∩ A i ⊆ endpoints) hA
   let δ := min εK (min εW εA) / 2
   have hδ : 0 < δ := by dsimp [δ]; positivity

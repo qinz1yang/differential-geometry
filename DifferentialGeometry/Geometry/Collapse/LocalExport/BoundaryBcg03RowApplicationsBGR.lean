@@ -36,7 +36,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 namespace BoundaryGaf02ChainE
 
-theorem bcg03_row_of_A4_BGR
+theorem exists_activeStageChain_and_bases
     (h : ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,
       ∀ st, ∃ O, C.toChain.slot st = .active O)
     (hA4 : ∀ C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj,
@@ -45,7 +45,7 @@ theorem bcg03_row_of_A4_BGR
       (∀ st, ∃ O, C.toChain.slot st = .active O) ∧
       ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs ∧
     (
-      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st) ∧
+      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecWithComparableRadii Γ Sg eg st) ∧
       ((∀ k : Fin 4, ContMDiff W.model
           𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
           (C.toChain.stage k)) ∧

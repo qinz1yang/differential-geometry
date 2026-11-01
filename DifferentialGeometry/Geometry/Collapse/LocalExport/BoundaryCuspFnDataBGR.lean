@@ -49,13 +49,13 @@ theorem cuspFnData {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
       C.toChain.cuspFront i = {x | x ∈ near ∧ fn x = 0} ∧
       C.toChain.cuspCore i ∩ near = {x | x ∈ near ∧ fn x ≤ 0} := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3
-  have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hBI := (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3
+  have hBFM := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3
+  have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
+  have hR := BoundaryCollar.register_R hεd hc₃
   have hu : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) := fun i =>
     contMDiff_chainBoundaryU (C.stage_smooth 3) i
-  let P := S.packet.toBoundaryCollarPacket
+  let P := S.packet.toBoundaryCollar
   let G : W.Carrier → ℝ := P.coreLevel i (chainBoundaryU C.toChain.E i)
   have hG : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ G := P.contMDiff_coreLevel i (hu i)
   have hreg : ∀ x, G x ≤ 40 → mfderiv W.model 𝓘(ℝ, ℝ) G x ≠ 0 := fun x hx =>

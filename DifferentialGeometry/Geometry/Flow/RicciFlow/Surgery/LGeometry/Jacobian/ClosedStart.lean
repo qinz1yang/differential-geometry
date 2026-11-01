@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.AlongGeodesic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.EndpointContinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Jacobian.ReducedJacobianContinuity
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityContinuity
@@ -180,7 +180,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
   have hinitc := hinit₀.truncate hcpos le_rfl hcdom
   obtain ⟨lo, hi, hlo, hhi, Wc, hcW, -, γc, hγc, heqc⟩ := hα₀.2.2.1 c ⟨hcpos, hcv⟩
   have hjc : lo ≤ first ∧ first ≤ hi :=
-    LWindow.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
   set a' : ℝ := max Wc.a c₀
   set b' : ℝ := min Wc.b ((c + v) / 2)
   have ha'c : a' < c := max_lt hcW.1 hc₀c
@@ -201,7 +201,7 @@ private theorem exists_family_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 = 
     hgeo₁, hrep₁⟩ := exists_contMDiffOn_window_family_historyLCurve hcpos hZ₀c ⟨hc₀pos, hc₀c⟩
   have ht₀ := hin c₀ ⟨hs₁c₀, hc₀c.trans hcv⟩
   have hj₁ : lo₁ ≤ first ∧ first ≤ hi₁ :=
-    LWindow.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
   let F₁ : ThreeSpace × ℝ → (H.stage first).Carrier := fun q => W₂.f ⟨first, hj₁⟩ (β₁ q)
   set O₁ : Set ℝ := K₁ ∩ Ioo (H.regularizedStageStart T W₂.a first)
     (H.regularizedStageEnd T W₂.b first) ∩ Ioo (max s₁ (v - ε)) c

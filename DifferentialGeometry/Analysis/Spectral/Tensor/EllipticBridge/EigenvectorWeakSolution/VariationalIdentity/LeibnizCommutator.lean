@@ -38,7 +38,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [I.Boundaryless] [T2Space M] [CompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma contDiff_partial
+lemma contDiff_fderiv_apply_single
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (l : Fin (Module.finrank ℝ E)) :
     ContDiff ℝ (⊤ : ℕ∞) (fun y : EuclN =>
@@ -51,7 +51,7 @@ lemma contDiff_partial
   exact h_eval.comp h_fderiv
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma hasCompactSupport_partial
+lemma hasCompactSupport_fderiv_apply_single
     {ψ : EuclN → ℝ} (hψ_cs : HasCompactSupport ψ)
     (l : Fin (Module.finrank ℝ E)) :
     HasCompactSupport (fun y : EuclN =>
@@ -59,14 +59,14 @@ lemma hasCompactSupport_partial
   hψ_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single l 1)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma tsupport_partial_subset
+lemma tsupport_fderiv_apply_single_subset
     (ψ : EuclN → ℝ) (l : Fin (Module.finrank ℝ E)) :
     tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single l 1)) ⊆
       tsupport ψ :=
   tsupport_fderiv_apply_subset ℝ (EuclideanSpace.single l 1)
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma partial_swap
+lemma fderiv_apply_single_swap
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ) (y : EuclN)
     (j l : Fin (Module.finrank ℝ E)) :
     (fderiv ℝ
@@ -320,11 +320,11 @@ theorem chartBilinear_diff_variational_identity
   let ψ_l : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single l 1)
   have hψ_l_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_l :=
-    contDiff_partial (ψ := ψ) hψ_smooth l
+    contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψ_l_cs : HasCompactSupport ψ_l :=
-    hasCompactSupport_partial (ψ := ψ) hψ_cs l
+    hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
   have hψ_l_support : tsupport ψ_l ⊆ Ω :=
-    (tsupport_partial_subset ψ l).trans hψ_support
+    (tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   let A_pair : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ :=
     fun i j =>
       ∫ y in Ω,
@@ -358,11 +358,11 @@ theorem chartBilinear_diff_variational_identity
     let ψ_j : EuclN → ℝ := fun y =>
       (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     have hψ_j_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_j :=
-      contDiff_partial (ψ := ψ) hψ_smooth j
+      contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
     have hψ_j_cs : HasCompactSupport ψ_j :=
-      hasCompactSupport_partial (ψ := ψ) hψ_cs j
+      hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
     have hψ_j_support : tsupport ψ_j ⊆ Ω :=
-      (tsupport_partial_subset ψ j).trans hψ_support
+      (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
     have h_lhs_schwarz : LHS_m_pair i j =
         ∫ y in Ω,
           weightedInvGramOnEuclid (I := I) g α i j y *
@@ -377,7 +377,7 @@ theorem chartBilinear_diff_variational_identity
       refine setIntegral_congr_fun hΩ_meas (fun y _ => ?_)
       exact congrArg (fun z : ℝ =>
         weightedInvGramOnEuclid (I := I) g α i j y * D.weakPartial i y * z)
-        (partial_swap (ψ := ψ) hψ_smooth y j l)
+        (fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l)
     have h_pp := chartTarget_integral_mul_fderiv_eq_neg_add_chosenWeakPartial (I := I) (M := M) α
       (h_wp_memW1p i)
       (weightedInvGramOnEuclid_contDiffOn (I := I) g α i j)
@@ -437,20 +437,20 @@ theorem chartBilinear_diff_variational_identity
   have hψ_partial_cs : ∀ j : Fin (Module.finrank ℝ E),
       HasCompactSupport (fun y : EuclN =>
         (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
-    fun j => hasCompactSupport_partial (ψ := ψ) hψ_cs j
+    fun j => hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
   have hψ_partial_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) ⊆ Ω :=
-    fun j => (tsupport_partial_subset ψ j).trans hψ_support
+    fun j => (tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have hψ_l_partial_cont : ∀ j : Fin (Module.finrank ℝ E),
       Continuous (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) :=
     fun j => (hψ_l_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
   have hψ_l_partial_cs : ∀ j : Fin (Module.finrank ℝ E),
       HasCompactSupport (fun y : EuclN =>
         (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) :=
-    fun j => hasCompactSupport_partial (ψ := ψ_l) hψ_l_cs j
+    fun j => hasCompactSupport_fderiv_apply_single (ψ := ψ_l) hψ_l_cs j
   have hψ_l_partial_support : ∀ j : Fin (Module.finrank ℝ E),
       tsupport (fun y : EuclN => (fderiv ℝ ψ_l y) (EuclideanSpace.single j 1)) ⊆ Ω :=
-    fun j => (tsupport_partial_subset ψ_l j).trans hψ_l_support
+    fun j => (tsupport_fderiv_apply_single_subset ψ_l j).trans hψ_l_support
   have h_u_local : ∀ K : Set EuclN, IsCompact K → K ⊆ Ω →
       MemLp D.uChart 2 ((volume : Measure EuclN).restrict K) :=
     fun K hKc hKi => memLp_restrict_of_memLp_restrict h_u_memW1p.1 hKc hKi

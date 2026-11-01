@@ -1114,7 +1114,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
               (smoothOrthoFrame (I := I) g₀ x c x) := by
       simpa only [map_sum, map_smul] using congrArg
         (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-        (ipjb_orthoFrame_expansion (I := I) (M := M) g₀ x V)
+        (eq_sum_inner_smoothOrthoFrame_smul (I := I) (M := M) g₀ x V)
     rw [show unitModel (I := I) (M := M) g₀ 2 P x
         (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) x V)
           (fun _ : Fin 1 => m 2)) =
@@ -1124,7 +1124,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
               tangentSpaceModelContinuousLinearEquiv (I := I) x
                 (smoothOrthoFrame (I := I) g₀ x c x))
             (fun _ : Fin 1 => m 2)) from by rw [← hVexp]]
-    exact (ipjb_cons_sum_smul (unitModel (I := I) (M := M) g₀ 2 P x)
+    exact (continuousMultilinearMap_cons_sum_smul (unitModel (I := I) (M := M) g₀ 2 P x)
       (Module.finrank ℝ E)
       (fun c => g₀.inner x V (smoothOrthoFrame (I := I) g₀ x c x))
       (fun c => tangentSpaceModelContinuousLinearEquiv (I := I) x
@@ -1188,7 +1188,7 @@ theorem metricConnectionDifferenceLoweredCoefficient_expansion (g₀ g₁ g_bg :
               (smoothOrthoFrame (I := I) g₀ x c x) := by
       simpa only [map_sum, map_smul] using congrArg
         (tangentSpaceModelContinuousLinearEquiv (I := I) x)
-        (ipjb_orthoFrame_expansion (I := I) (M := M) g₀ x V)
+        (eq_sum_inner_smoothOrthoFrame_smul (I := I) (M := M) g₀ x V)
     rw [show unitModel (I := I) (M := M) g₀ 2 P x
         (Fin.cons (m 2) (fun _ : Fin 1 =>
           tangentSpaceModelContinuousLinearEquiv (I := I) x V)) =
@@ -2038,7 +2038,7 @@ private lemma b4_vbPass_antidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetr
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (n + 3) := by
   classical
   obtain ⟨Kmcd, hKmcd_nn, hmcd⟩ := metricConnectionDifferenceLoweredCoefficient_antidiagonalTupleGridWindow_bound (I := I) (M := M) g₀ g₀ hδ₀
-  obtain ⟨KΩ, hKΩ_nn, hΩ⟩ := riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ g₀ hδ₀
+  obtain ⟨KΩ, hKΩ_nn, hΩ⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovector_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ g₀ hδ₀
   obtain ⟨cip, hcip_nn, hip⟩ := riemannianFiberNormSq_iteratedCovGrad_ipLow_le (I := I) (M := M) g₀
   set fr : ℝ := (Module.finrank ℝ E : ℝ) with hfr_def
   have hfr_nn : (0 : ℝ) ≤ fr := Nat.cast_nonneg _
@@ -2800,7 +2800,7 @@ theorem lieCorrectionZeroField_per_order_l2_radius_free
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w := by
     intro y v w
     rw [hP_def,
-      DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_ccTensor02Symm_app
+      DifferentialGeometry.Analysis.Spectral.ccTensorBilinSymm_ccTensor02Symm
         (I := I) (M := M) g₀ T y v w]
     exact htie y v w
   have hδ' : gFibreOpBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ P) δ := by

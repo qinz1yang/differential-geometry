@@ -913,7 +913,7 @@ theorem exists_uniform_framedMetricEquiv_radius
       (Fin 1 -> Fin (Module.finrank Real E)) : Real)) * hgeom.C 0
   have hS : 0 ≤ S := by
     exact mul_nonneg (Real.sqrt_nonneg _) (hgeom.nonneg 0)
-  obtain ⟨r₀, hr₀, hcap⟩ := Geometry.Comparison.Jacobi.local_exists_pos_mul_sq_le (S := S) hκ
+  obtain ⟨r₀, hr₀, hcap⟩ := Geometry.Comparison.Jacobi.exists_pos_mul_sq_le (S := S) hκ
   refine ⟨r₀, hr₀, ?_⟩
   intro k x
   let : TopologicalSpace (X.obj k).M := (X.obj k).topology
@@ -944,7 +944,7 @@ theorem exists_uniform_framedMetricEquiv_radius
   have hnormScale : ‖a • v‖ = a * ‖v‖ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos ha]
   obtain ⟨hmodelLe₀, hmodelGe₀⟩ :=
-    Geometry.Comparison.Jacobi.local_quarter_models (A := K) (s := ‖a • v‖) (norm_nonneg _) herr
+    Geometry.Comparison.Jacobi.gronwallBound_quarter_bounds (A := K) (s := ‖a • v‖) (norm_nonneg _) herr
   have hmodelLe :
       ‖a • v‖ + gronwallBound 0 (max K 1) (K * ‖a • v‖) 1 ≤
         a * ((5 / 4 : Real) * ‖v‖) := by

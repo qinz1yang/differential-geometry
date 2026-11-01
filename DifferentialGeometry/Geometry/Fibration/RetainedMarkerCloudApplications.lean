@@ -39,7 +39,7 @@ local instance instMetricCM_C14KA2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem cfs07_off_zero_stratum
+theorem radius_comparison_of_not_mem_stratum
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) {L' sg : ℝ} (hL' : 0 ≤ L') (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5)
@@ -50,7 +50,7 @@ theorem cfs07_off_zero_stratum
     (3 / 5 : ℝ) * ρ p ≤ ρ q ∧ ρ q ≤ (5 / 3 : ℝ) * ρ p := by
   have hΔ0 : 0 < Δ := by linarith
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
-  exact (cfs07_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall hL' hsg hLsg).1 p
+  exact (retained_cloud_radius_comparison P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall hL' hsg hLsg).1 p
     (exhaustion_cgpRetainedCloud P.toLocalChartFamily hΔ0 hp) q
     (exhaustion_cgpRetainedCloud P.toLocalChartFamily hΔ0 hq) hd
 

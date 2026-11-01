@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OppositeSumOrientation
-import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.OrientedLawsAssembly
+import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.ConnectedSumLaws
 import DifferentialGeometry.Topology.ThreeManifold.ConnectedSum.FiniteCongruence
 
 set_option autoImplicit false

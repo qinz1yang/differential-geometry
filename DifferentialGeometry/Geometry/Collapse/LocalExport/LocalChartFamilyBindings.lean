@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyApplications
-import DifferentialGeometry.Geometry.Fibration.FinitePacketSupport
+import DifferentialGeometry.Geometry.Fibration.SupportScaleEstimates
 
 set_option autoImplicit false
 

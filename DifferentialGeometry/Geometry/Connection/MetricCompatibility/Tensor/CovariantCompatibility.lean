@@ -790,7 +790,7 @@ private lemma smoothOrthoFrameSection_apply
 open DifferentialGeometry.Tensor0SNabla in
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-private lemma tensorSectionMDiffAt_curriedSection_apply
+private lemma tensorSectionMDiffAt_curriedSection_apply'
     (s : ℕ) (W : Π x : M, Tensor0SSpace (s + 1) I x) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -1083,10 +1083,10 @@ theorem tensorInnerPointwise_0s_hasMFDerivAt_metricCompatible
         curriedSection I M T y
           (smoothOrthoFrameSection (I := I) (M := M) g x a y) with hTC_def
       have hWCdiff : ∀ a, TensorSectionMDiffAt (I := I) s (WC a) x := fun a =>
-        tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) s W hW
+        tensorSectionMDiffAt_curriedSection_apply' (I := I) (M := M) s W hW
           (smoothOrthoFrameSection (I := I) (M := M) g x a)
       have hTCdiff : ∀ a, TensorSectionMDiffAt (I := I) s (TC a) x := fun a =>
-        tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) s T hT
+        tensorSectionMDiffAt_curriedSection_apply' (I := I) (M := M) s T hT
           (smoothOrthoFrameSection (I := I) (M := M) g x a)
       have hIH : ∀ a, HasMFDerivAt I 𝓘(ℝ, ℝ)
           (fun y : M => TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g y

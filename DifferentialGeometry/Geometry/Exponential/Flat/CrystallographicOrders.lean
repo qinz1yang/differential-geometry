@@ -23,7 +23,7 @@ theorem affineFree_linear_order_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   have _ := instH
   have _ := hfree
   exact DifferentialGeometry.Geometry.EuclideanAffine.orderOf_cases_of_lattice
-    γ.val.linearIsometryEquiv b (affineTranslationModule_linear_map_eq G b hb γ) hpos
+    γ.val.linearIsometryEquiv b (affineTranslationModule_map_linearIsometryEquiv_eq G b hb γ) hpos
 
 theorem affineFree_linear_power_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
     [instH : Finite (affineLinearHom.comp G.subtype).range] (b : Basis (Fin 3) ℝ E3)

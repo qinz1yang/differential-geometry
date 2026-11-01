@@ -312,22 +312,22 @@ theorem IsBlockedThickening.prepared
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F z))
     (hcollar : ∃ μ : ℝ, μ < 1 ∧ ∀ z w : closedDisk, μ < ‖(z : ℂ)‖ → f z = f w → z = w)
     (hnodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodal_FIX2 (E := E) F z w)
+      IsCollisionNodalHalfOpen (E := E) F z w)
     (htri : IsAdaptedTriangulation T α (collisionSet F) (tangencySet (E := E) F)) :
-    IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h :=
+    IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h :=
   prepared_of_lane_outputs hext hrank hcollar hnodal htri hB.thick
 
 end Blocked
 
 def flatChartHomeo : Euclidean3 ≃ₜ ℂ × ℝ where
   toFun q := (proj12 q, pzCLM q)
-  invFun p := flatCLM p.1 + p.2 • e3_R10
+  invFun p := flatCLM p.1 + p.2 • e3
   left_inv q := decomp q
   right_inv p := by
     refine Prod.ext ?_ ?_
-    · change proj12 (flatCLM p.1 + p.2 • e3_R10) = p.1
+    · change proj12 (flatCLM p.1 + p.2 • e3) = p.1
       rw [add_e3, flat]
-    · change pzCLM (flatCLM p.1 + p.2 • e3_R10) = p.2
+    · change pzCLM (flatCLM p.1 + p.2 • e3) = p.2
       rw [pz_add_e3, pz_flat, zero_add]
   continuous_toFun := continuous_proj12.prodMk pzCLM.continuous
   continuous_invFun :=
@@ -352,9 +352,9 @@ theorem flatBlock_image :
   · rintro ⟨q, hq, rfl⟩
     exact hq
   · intro hp
-    refine ⟨flatCLM p.1 + p.2 • e3_R10, ?_, ?_⟩
-    · change ‖proj12 (flatCLM p.1 + p.2 • e3_R10)‖ +
-        |pzCLM (flatCLM p.1 + p.2 • e3_R10)| ≤ 1
+    refine ⟨flatCLM p.1 + p.2 • e3, ?_, ?_⟩
+    · change ‖proj12 (flatCLM p.1 + p.2 • e3)‖ +
+        |pzCLM (flatCLM p.1 + p.2 • e3)| ≤ 1
       rw [add_e3, flat, pz_add_e3, pz_flat, zero_add]
       exact hp
     · exact flatChartHomeo.right_inv p
@@ -435,12 +435,12 @@ theorem flatDisk_blockedThickening :
   H_zero := fun x _ => by simp [lensHom]
   H_one := fun x _ => by
     have hx := decomp x
-    change x + (-((1 : ℝ) * pzCLM x)) • e3_R10 = flatCLM (proj12 x)
+    change x + (-((1 : ℝ) * pzCLM x)) • e3 = flatCLM (proj12 x)
     rw [one_mul, neg_smul, ← sub_eq_add_neg, sub_eq_iff_eq_add]
     exact hx.symm
   H_fix := by
     rintro t _ ⟨z, rfl⟩
-    change flatCLM z + (-((t : ℝ) * pzCLM (flatCLM z))) • e3_R10 = flatCLM z
+    change flatCLM z + (-((t : ℝ) * pzCLM (flatCLM z))) • e3 = flatCLM z
     rw [pz_flat, mul_zero, neg_zero, zero_smul, add_zero]
   H_maps := fun t => by
     rw [realization_image]

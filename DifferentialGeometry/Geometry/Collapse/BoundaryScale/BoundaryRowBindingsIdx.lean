@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem H_envelope_eventually_IDX :
+theorem eventually_exists_firstVolumeScale_envelope_succ :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
@@ -32,7 +32,7 @@ theorem H_envelope_eventually_IDX :
   exact hH (W n) (g n) K _ hK hδ0 ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n)
     (hcoll n) hΛ hw hwc h3 h2S hnw hδn hδa
 
-theorem H_bsa05_eventually_IDX :
+theorem eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_succ :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -86,7 +86,7 @@ theorem H_bsa05_eventually_IDX :
     exact (B n).lt_of_le_two_mul_firstVolumeScale ((hδle n).trans (min_le_right _ _)) hw' hε
       hsmall (fun p => ((hρ n hn).2.2.1 p).2) i hp
 
-theorem bsa04_row_counterexample_IDX :
+theorem standing_inequality_and_derivative_bounds_succ :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
       (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ (n + 1))) →
@@ -105,7 +105,7 @@ theorem bsa04_row_counterexample_IDX :
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans hδ₀S) (B n) (hcoll n) (hder n)
     (by exact_mod_cast hn) (boundaryCounterexampleRatio_succ_mul_le δ₀ n) p
 
-theorem bsa06_row_eventually_IDX :
+theorem eventually_exists_smooth_firstVolumeScale_between_and_normalizedCenterMetric_bounds_succ :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
@@ -144,7 +144,7 @@ theorem bsa06_row_eventually_IDX :
                       (W n).model.interior (W n).Carrier)) ∧
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually_IDX.{u}
+  obtain ⟨δH, hδH, hH⟩ := eventually_exists_smooth_firstVolumeScale_between_and_small_on_collar_succ.{u}
   obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
@@ -165,7 +165,7 @@ theorem bsa06_row_eventually_IDX :
     ((boundaryCounterexampleRatio_le δ₀ (n + 1)).trans (hδ₀S.trans (min_le_right _ _))) (B n)
     (hcoll n) (hder n) hA h3 hδn hnw hw'c (ρ n) hpos fun p => (hbd p).2⟩
 
-theorem eventually_strict_scale_boundary_BDRY4_IDX :
+theorem eventually_exists_smooth_firstVolumeScale_strict_between_and_le_on_collar_succ :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -181,7 +181,7 @@ theorem eventually_strict_scale_boundary_BDRY4_IDX :
                 ρ n p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (q : CuspHalfSpace),
               q.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun q) ≤ ε := by
-  obtain ⟨δStar, hδStar, hH⟩ := H_bsa05_eventually_strict_BDRY4_IDX.{u}
+  obtain ⟨δStar, hδStar, hH⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_small_on_collar_succ.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ hδ₀S K hK W g B hcoll hΛ hw hwc

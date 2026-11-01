@@ -14,7 +14,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem accuracy_lt_quarter_S40 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_accuracy_lt_quarter {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K) :
     ∃ T : ℝ, ∀ t (_ : B.start ≤ t), T ≤ t → B.accuracy t < 1 / 4 := by
   obtain ⟨T, hT⟩ := B.accuracy_decay (1 / 4) (by norm_num)
@@ -31,7 +31,7 @@ theorem exists_metricComparison_on_closedBall {P : OrientedThreeStage.{u}} {g : 
               (postMetric F.observation t)).inner (B.map i t ht x)
               (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) x v)
               (mfderiv (𝓡 3) (𝓡 3) (B.map i t ht) x v) := by
-  obtain ⟨T, hT⟩ := accuracy_lt_quarter_S40 B
+  obtain ⟨T, hT⟩ := eventually_accuracy_lt_quarter B
   refine ⟨T, fun t ht hTt i y hy x hx v => ?_⟩
   have hδ := hT t ht hTt
   have hn4 : 4 ≤ (B.accuracy t)⁻¹ := by
@@ -70,7 +70,7 @@ theorem exists_transfer_of_curvatureBounds {P : OrientedThreeStage.{u}} {g : P.M
           ENNReal.ofReal 2 * ballVolume (B.model i).metric y 4 := by
   obtain ⟨Tu, hTu⟩ := hUp
   obtain ⟨c₀, hc₀, Tl, hTl⟩ := hLow
-  obtain ⟨Tv, hTv⟩ := accuracy_lt_quarter_S40 B
+  obtain ⟨Tv, hTv⟩ := eventually_accuracy_lt_quarter B
   refine ⟨c₀, hc₀, max (max Tl Tu) Tv, fun t ht hT i y hy => ⟨?_, ?_, ?_⟩⟩
   · exact hTl t ht ((le_max_left _ _).trans ((le_max_left _ _).trans hT)) i y hy
   · exact hTu t ht ((le_max_right _ _).trans ((le_max_left _ _).trans hT)) i y hy

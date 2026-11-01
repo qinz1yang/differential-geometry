@@ -60,7 +60,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, Xe.exit jx = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -73,7 +73,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))))
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))))
     (hcov : ∀ jx : Fin Xe.count, ∃ i : Fin N,
       (P.comp (Xe.componentEquiv jx)).1 = (γ' i).toFun '' Icc 0 1) :
     (∀ e : (slimCutPieces_of_exit74 Xe).pieces.End, ∃ i : Fin N,
@@ -82,7 +82,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd e.1.2)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd e.1.2) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
     (∀ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd,
       ∃ (Ne : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
         (e : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),
@@ -97,7 +97,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) := by
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) := by
   have hex := exit_of_component P.comp Xe (fun i => (γ' i).toFun '' Icc 0 1)
     (fun i x => ((∃ a : SphereArcExit74 P.stageGeometry.zero P.stageGeometry.cusp,
             x = .sphereArc a ∧
@@ -112,7 +112,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 P.stageGeometry.zero P.stageGeometry.cusp, x = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = (γ' i).toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) = dec.bases.source 2 ∩
@@ -125,16 +125,16 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)))) harc hcov
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)))) harc hcov
   refine ⟨fun e => ?_, fun en => ?_, fun i b => ?_⟩
   · obtain ⟨i, hi, hQ⟩ := hex e.1.1
     have hd := slimPieceExit_endData (C.toChain.stageMap 2) (dec.bases.source 2)
-      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))
+      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))
       (Xe.exit e.1.1) hQ e.1.2 e.2
     exact ⟨i, hi, ((Xe.exit e.1.1).image_end_eq e.1.2 e.2).trans hd.1, hd.2.1⟩
   · obtain ⟨i, hi, hQ⟩ := hex en.1.1.1
     exact (slimPieceExit_endData (C.toChain.stageMap 2) (dec.bases.source 2)
-      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))
+      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))
       (Xe.exit en.1.1.1) hQ en.1.1.2 en.1.2).2.2 en.2
   · obtain ⟨jx, hjx, hQ⟩ := harc i
     have hI : slimModelIsInterval (Xe.exit jx).model := by
@@ -142,7 +142,7 @@ theorem slimEnds_of_exit (dec : BoundaryDecompositionV2b C.toChain)
       · exact slimPieceExit_isInterval _ (Or.inl ⟨a, ha⟩)
       · exact slimPieceExit_isInterval _ (Or.inr ⟨a, ha⟩)
     have hd := slimPieceExit_endData (C.toChain.stageMap 2) (dec.bases.source 2)
-      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))
+      (γ' i).toFun (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))
       (Xe.exit jx) hQ b hI
     exact ⟨⟨(jx, b), hI⟩, rfl, hjx, ((Xe.exit jx).image_end_eq b hI).trans hd.1, hd.2.1⟩
 
@@ -159,19 +159,19 @@ theorem exists_slimCutPieces_rel3 (dec : BoundaryDecompositionV2b C.toChain)
       (⋃ i, (γ' i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain) ∧
       (∀ (i : Fin N) (b : Bool),
         (γ' i).toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∨
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) ∨
           ∃ (k : Fin dec.slim.arcCount) (b' : Bool),
             (γ' i).toFun (iccEnd b) = dec.slim.arc k (iccEnd b')) ∧
       (∀ (k : Fin dec.slim.arcCount) (b : Bool),
         dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
     (∀ e : (slimCutPieces_of_exit74 Xe).pieces.End, ∃ i : Fin N,
       (P.comp ((slimCutPieces_of_exit74 Xe).componentEquiv e.1.1)).1 = (γ' i).toFun '' Icc 0 1 ∧
       (slimCutPieces_of_exit74 Xe).pieces.endSet e =
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd e.1.2)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd e.1.2) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
     (∀ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd,
       ∃ (Ne : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)))
         (e : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ),
@@ -186,10 +186,10 @@ theorem exists_slimCutPieces_rel3 (dec : BoundaryDecompositionV2b C.toChain)
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {(γ' i).toFun (iccEnd b)} ∧
       ((slimCutPieces_of_exit74 Xe).pieces.endKind e = none ↔
         (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) ∧
     (∀ (i : Fin N) (b : Bool),
       (γ' i).toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) →
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) →
       ∃ en : (slimCutPieces_of_exit74 Xe).pieces.NewEnd, en.1.1.2 = b ∧
         (P.comp ((slimCutPieces_of_exit74 Xe).componentEquiv en.1.1.1)).1 =
           (γ' i).toFun '' Icc 0 1 ∧

@@ -16,13 +16,13 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance diskCharts_ASML1eC : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsNeckCoordinates : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmooth_ASML1eC : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothNeckCoordinates : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance diskChartsSucc_ASML1eC :
+local instance diskChartsSuccNeckCoordinates :
     ChartedSpace (EuclideanHalfSpace (1 + 1)) (ClosedCell (1 + 1)) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 

@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology BigOperators Interval
 
 universe u v z uSmoothJoin uPositiveStages uStageSmooth
 
-theorem exists_directed_local_joins_of_pullback_germ
+theorem exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
     {Y : Type z} [TopologicalSpace Y] [ChartedSpace ThreeSpace Y]
@@ -158,7 +158,7 @@ theorem exists_directed_local_joins_of_pullback_germ
   exact ⟨F, hEq, hsource, htarget, hpoint, hpointInv, hcenter, hcenterInv,
     hforward, hinverse, hvel, hvelInv, hscalar, hLag⟩
 
-theorem survivor_pullback_at_strict_join_clocks
+theorem metric_eq_at_clocks_around_surgery_time
     (H : ObservedHistory.{u}) (i : Fin H.eventCount)
     {X : Type v} [TopologicalSpace X] [ChartedSpace ThreeSpace X]
     [IsManifold ThreeModel ∞ X] [T2Space X]
@@ -249,7 +249,7 @@ theorem exists_smooth_survivor_directed_joins
   have hwclock : T - (Real.sqrt (T - H.time i.succ)) ^ 2 = H.time i.succ := by
     rw [Real.sq_sqrt (sub_nonneg.mpr hiT)]
     ring
-  have hclocks := H.survivor_pullback_at_strict_join_clocks i SS
+  have hclocks := H.metric_eq_at_clocks_around_surgery_time i SS
     (fun z : W => z.val.val) (fun z : W => FC z.val) hold hnew
     C D T c (Real.sqrt (T - H.time i.succ)) d hc hcw hwd hwclock hclockc hclockd hOld hNew
   have hmN : SS.base.metric (T - c ^ 2) =
@@ -261,10 +261,10 @@ theorem exists_smooth_survivor_directed_joins
     rw [hMO]
     exact hclocks.2.2.2
   obtain ⟨Fn, hEqN, _, hTarget, _, _, _, hInv, _, hInvMetric, _, hInvVel, hScalarN, hLagN⟩ :=
-    exists_directed_local_joins_of_pullback_germ SS SN (fun z : W => FC z.val) hnew T c
+    exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ SS SN (fun z : W => FC z.val) hnew T c
       eta alphaN hmdc (hGermN.trans hOrdN.symm) hmN
   obtain ⟨Fo, hEqO, hSource, _, _, _, hForward, _, hMetric, _, hVel, _, hScalarO, hLagO⟩ :=
-    exists_directed_local_joins_of_pullback_germ SS SO (fun z : W => z.val.val) hold T d
+    exists_partialDiffeomorph_isometry_of_pullback_metric_and_germ SS SO (fun z : W => z.val.val) hold T d
       eta alphaO hmdd (hGermO.trans hOrdO.symm) hmO
   exact ⟨Fn, Fo, hEqN, hEqO,
     ⟨hTarget, hInv, hInvMetric, hInvVel, hScalarN.symm, hLagN.symm⟩,

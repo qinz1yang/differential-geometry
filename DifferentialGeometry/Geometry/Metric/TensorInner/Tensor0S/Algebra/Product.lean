@@ -521,7 +521,7 @@ private theorem sum_four_sub {Idx : Type*} [Fintype Idx]
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l)
         (fun i : Idx => ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, h i j k l))
 
-theorem sum_four_neg {Idx : Type*} [Fintype Idx]
+theorem sum_neg_eq_neg_sum {Idx : Type*} [Fintype Idx]
     (f : Idx → Idx → Idx → Idx → Real) :
     (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, -f i j k l) =
       -(∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx, f i j k l) := by
@@ -586,7 +586,7 @@ theorem inner0S_two_metricCompatible_coord_DU_first
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           (∑ a : Idx, Γ a k * U i a) * U j l * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [sum_neg_eq_neg_sum]
 
 theorem inner0S_two_metricCompatible_coord_DU_second
     {Idx : Type*} [Fintype Idx]
@@ -623,7 +623,7 @@ theorem inner0S_two_metricCompatible_coord_DU_second
         (∑ i : Idx, ∑ j : Idx, ∑ k : Idx, ∑ l : Idx,
           U i k * (∑ a : Idx, Γ a l * U j a) * A i j * B k l) := by
           rw [sum_four_sub]
-          rw [sum_four_neg]
+          rw [sum_neg_eq_neg_sum]
 
 theorem inner0S_two_metricCompatible_coord_NA_sum
     {Idx : Type*} [Fintype Idx]

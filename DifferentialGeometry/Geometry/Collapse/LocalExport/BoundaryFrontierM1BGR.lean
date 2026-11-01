@@ -155,35 +155,35 @@ theorem isPreconnected_slimFibre (WF : WholeFiberSpec C Bs) {y : _}
   · exact e.symm.surjective.denseRange.preconnectedSpace e.symm.continuous
 
 theorem fibre_subset_frontier_M₁ (WF : WholeFiberSpec C Bs)
-    (Z : BoundaryZeroDomains C Bs) {p : W.Carrier} (hp : p ∈ frontier C.M₁_BIFc)
-    (hpX : p ∈ Bs.source 2) : Bs.fibre 2 (C.stageMap 2 p) ⊆ frontier C.M₁_BIFc := by
+    (Z : BoundaryZeroDomains C Bs) {p : W.Carrier} (hp : p ∈ frontier C.zeroDomainCuspCoreInteriorComplement)
+    (hpX : p ∈ Bs.source 2) : Bs.fibre 2 (C.stageMap 2 p) ⊆ frontier C.zeroDomainCuspCoreInteriorComplement := by
   have hcl := C.isClosed_M₁
   have hsat : ∀ x ∈ Bs.source 2, ∀ z ∈ Bs.source 2, C.stageMap 2 z = C.stageMap 2 x →
-      x ∈ C.M₁_BIFc → z ∈ C.M₁_BIFc := fun x hx z hz hzx hxM =>
+      x ∈ C.zeroDomainCuspCoreInteriorComplement → z ∈ C.zeroDomainCuspCoreInteriorComplement := fun x hx z hz hzx hxM =>
     Z.face_saturated 2 (by decide) x hx z hz hzx hxM
-  have hpM : p ∈ C.M₁_BIFc := hcl.frontier_subset hp
+  have hpM : p ∈ C.zeroDomainCuspCoreInteriorComplement := hcl.frontier_subset hp
   rintro q ⟨hqX, hq⟩
   have hqp : C.stageMap 2 q = C.stageMap 2 p := hq
-  have hqM : q ∈ C.M₁_BIFc := hsat p hpX q hqX hqp hpM
+  have hqM : q ∈ C.zeroDomainCuspCoreInteriorComplement := hsat p hpX q hqX hqp hpM
   rw [hcl.frontier_eq]
   refine ⟨hqM, fun hqI => ?_⟩
-  obtain ⟨O, hO, hOB⟩ := WF.slimStage_relOpen (interior C.M₁_BIFc ∩ Bs.source 2)
+  obtain ⟨O, hO, hOB⟩ := WF.slimStage_relOpen (interior C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)
     inter_subset_right (isOpen_interior.inter (Bs.isOpen_source 2 (by decide)))
   have hqO : C.stageMap 2 q ∈ O := by
-    have h : C.stageMap 2 q ∈ C.stageMap 2 '' (interior C.M₁_BIFc ∩ Bs.source 2) :=
+    have h : C.stageMap 2 q ∈ C.stageMap 2 '' (interior C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) :=
       mem_image_of_mem _ ⟨hqI, hqX⟩
     rw [← hOB] at h
     exact h.1
   have hN : IsOpen (Bs.source 2 ∩ C.stageMap 2 ⁻¹' O) :=
     (Bs.continuousOn_stageMap 2).isOpen_inter_preimage (Bs.isOpen_source 2 (by decide)) hO
-  have hNM : Bs.source 2 ∩ C.stageMap 2 ⁻¹' O ⊆ C.M₁_BIFc := by
+  have hNM : Bs.source 2 ∩ C.stageMap 2 ⁻¹' O ⊆ C.zeroDomainCuspCoreInteriorComplement := by
     rintro z ⟨hzX, hzO⟩
     have hzB : C.stageMap 2 z ∈ O ∩ Bs.base 2 :=
       ⟨hzO, Bs.image_eq 2 ▸ mem_image_of_mem _ hzX⟩
     rw [hOB] at hzB
     obtain ⟨z', ⟨hz'I, hz'X⟩, hz'z⟩ := hzB
     exact hsat z' hz'X z hzX hz'z.symm (interior_subset hz'I)
-  have hpI : p ∈ interior C.M₁_BIFc :=
+  have hpI : p ∈ interior C.zeroDomainCuspCoreInteriorComplement :=
     mem_interior.mpr ⟨_, hNM, hN, hpX, show C.stageMap 2 p ∈ O from hqp ▸ hqO⟩
   rw [hcl.frontier_eq] at hp
   exact hp.2 hpI
@@ -234,32 +234,32 @@ theorem cuspFront_subset_closure_interior {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd <
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
     C.toChain.cuspFront i ⊆ closure (interior (C.toChain.cuspCore i)) := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3 i
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
-  have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hBI := (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i
+  have hBFM := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i
+  have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
+  have hR := BoundaryCollar.register_R hεd hc₃
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) :=
     contMDiff_chainBoundaryU (C.stage_smooth 3) i
   intro x hx
-  change x ∈ S.packet.toBoundaryCollarPacket.cuspFront i (chainBoundaryU C.toChain.E)
+  change x ∈ S.packet.toBoundaryCollar.cuspFront i (chainBoundaryU C.toChain.E)
     (chainBoundaryV C.toChain.E) at hx
-  change x ∈ closure (interior (S.packet.toBoundaryCollarPacket.cuspCore i
+  change x ∈ closure (interior (S.packet.toBoundaryCollar.cuspCore i
     (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)))
-  have hint := (S.packet.toBoundaryCollarPacket.mem_strip_of_mem_front hεd hBI hx).2
-  have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+  have hint := (S.packet.toBoundaryCollar.mem_strip_of_mem_front hεd hBI hx).2
+  have hx40 : S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x = 40 := by
-    rw [S.packet.toBoundaryCollarPacket.cuspFront_eq hεd hBI hBFM] at hx
+    rw [S.packet.toBoundaryCollar.cuspFront_eq hεd hBI hBFM] at hx
     exact hx
-  have hreg := S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero i
+  have hreg := S.packet.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
     (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
     (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)
   have hcl := mem_closure_lt_of_mfderiv_ne_zero hint hreg
   rw [hx40] at hcl
   refine closure_mono ?_ hcl
-  rw [S.packet.toBoundaryCollarPacket.cuspCore_eq hεd hBI hBFM]
-  exact interior_maximal (fun y (hy : S.packet.toBoundaryCollarPacket.coreLevel i
+  rw [S.packet.toBoundaryCollar.cuspCore_eq hεd hBI hBFM]
+  exact interior_maximal (fun y (hy : S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) y < 40) => le_of_lt hy)
-    (isOpen_lt (S.packet.toBoundaryCollarPacket.contMDiff_coreLevel i hu).continuous
+    (isOpen_lt (S.packet.toBoundaryCollar.contMDiff_coreLevel i hu).continuous
       continuous_const)
 
 theorem cuspCore_disjoint_actualZeroDomain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -276,11 +276,11 @@ theorem frontier_M₁_of_defining (Zd : BoundaryZeroDefining C.toChain) {rd : �
     (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    frontier C.toChain.M₁_BIFc =
+    frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
       (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i := by
   have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1
   have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
-  have hM : C.toChain.M₁_BIFc = (interior (⋃ t, Sum.elim C.toChain.actualZeroDomain
+  have hM : C.toChain.zeroDomainCuspCoreInteriorComplement = (interior (⋃ t, Sum.elim C.toChain.actualZeroDomain
       C.toChain.cuspCore t))ᶜ := by
     rw [iUnion_sum]
     rfl
@@ -310,7 +310,7 @@ theorem frontier_M₁ {Bs : Bases C.toChain}
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    frontier C.toChain.M₁_BIFc =
+    frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
       (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i :=
   C.frontier_M₁_of_defining Z.toBoundaryZeroDefining hrd hrd4 hrdc hprem hθ
 
@@ -336,7 +336,7 @@ theorem faceFront_closed_disjoint (Zd : BoundaryZeroDefining C.toChain) {rd : �
     · change IsClosed (C.toChain.actualZeroFace k)
       rw [Zd.face_eq k]
       exact isClosed_eq (Zd.defFn_smooth k).continuous continuous_const
-    · have h := isClosed_frontier (s := S.packet.toBoundaryCollarPacket.cuspCore i
+    · have h := isClosed_frontier (s := S.packet.toBoundaryCollar.cuspCore i
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E))
       rw [(hcomp i).relative_frontier_eq] at h
       exact h
@@ -355,7 +355,7 @@ theorem frontier_M₁_eq_iUnion_sum {Bs : Bases C.toChain}
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    frontier C.toChain.M₁_BIFc =
+    frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
       ⋃ t, Sum.elim C.toChain.actualZeroFace C.toChain.cuspFront t := by
   rw [C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ, iUnion_sum]
   rfl
@@ -368,7 +368,7 @@ theorem zeroFace_fibre_subset {Bs : Bases C.toChain}
     (hp : p ∈ C.toChain.actualZeroFace k) (hpX : p ∈ Bs.source 2) :
     Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.actualZeroFace k := by
   have hF := C.frontier_M₁_eq_iUnion_sum Z hrd hrd4 hrdc hprem hθ
-  have hpF : p ∈ frontier C.toChain.M₁_BIFc :=
+  have hpF : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement :=
     hF.symm.subset (mem_iUnion.mpr ⟨Sum.inl k, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
@@ -386,7 +386,7 @@ theorem cuspFront_fibre_subset {Bs : Bases C.toChain}
     (hp : p ∈ C.toChain.cuspFront i) (hpX : p ∈ Bs.source 2) :
     Bs.fibre 2 (C.toChain.stageMap 2 p) ⊆ C.toChain.cuspFront i := by
   have hF := C.frontier_M₁_eq_iUnion_sum Z hrd hrd4 hrdc hprem hθ
-  have hpF : p ∈ frontier C.toChain.M₁_BIFc :=
+  have hpF : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement :=
     hF.symm.subset (mem_iUnion.mpr ⟨Sum.inr i, hp⟩)
   obtain ⟨hc, hd⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ

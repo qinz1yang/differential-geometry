@@ -1,6 +1,6 @@
 import Mathlib.Topology.MetricSpace.HausdorffDimension
 import DifferentialGeometry.Geometry.Comparison.PairedCorrection
-import DifferentialGeometry.Geometry.Comparison.PairedPacket
+import DifferentialGeometry.Geometry.Comparison.PairedAngleComparison
 
 set_option autoImplicit false
 

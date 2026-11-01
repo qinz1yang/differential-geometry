@@ -31,7 +31,7 @@ theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
     (G : ClosedGeometricExports S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt S B G.choice Rw := by
   obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
-    (G.stages.geometry G.slim G.edge G.final G.faces G.rims)
+    (G.stages.geometry G.slim G.edge G.remainder G.faces G.rims)
   have hz : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDom74 S.zeroInner74 S.zeroOuter74
       S.zero := by
     exact Eq.mpr (congrArg (fun z => ZeroLink M.ψ.toEquiv z S.zeroDom74
@@ -59,7 +59,7 @@ theorem closed_rows_of_geometric_exports_atU74_of_assembler {K : ℕ}
           M.ψ '' (S.chain.toGaf02ChainE.cutQ 0 ⁻¹' G.choice.C₁) := by
         rw [← G.stages.cut_C₁]
         exact stageSet G.stages.circle_ident G.stages.cut.C₁
-      exact hD3.symm.trans (G.final.facts.saturation.trans hcr)
+      exact hD3.symm.trans (G.remainder.facts.saturation.trans hcr)
     exact M.ψ.toEquiv.injective.image_injective h1
   exact ⟨Rw, ⟨hz, hslim, hedge,
     circleLink_of_stage L.circle G.stages.circle_ident G.stages.cut_circleOpen
@@ -74,11 +74,11 @@ theorem closed_rows_of_chain_outputsU74_of_assembler {K : ℕ}
       ∃ Rw : Rows W (BoundaryTori.empty W), StageRowsLink74 A D Rw)
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (G : ClosedGeometricExports S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw := by
+    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw := by
   obtain ⟨Rw, L⟩ := closed_rows_of_geometric_exports_atU74_of_assembler hJ1 S B G
   exact ⟨Rw, G.choice, L⟩
 
-theorem closed_rows_of_geometric_exports_atU74 {K : ℕ}
+theorem exists_rows_link_of_geometricExports {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -93,7 +93,7 @@ theorem closed_rows_of_chain_outputs {K : ℕ} {T : ClosedStaticThresholds (earl
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (G : ClosedGeometricExports S B) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw :=
+    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw :=
   closed_rows_of_chain_outputsU74_of_assembler
     (fun A D H => rows_of_smooth_stage_geometry74 A D H) S B G
 
@@ -104,7 +104,7 @@ theorem closed_strongCertificate_of_exports {K : ℕ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (G : ClosedGeometricExports S B) :
     Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, -⟩ := closed_rows_of_geometric_exports_atU74 S B G
+  obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports S B G
   exact exists_strongCertificate_of_rows Rw
 
 structure ClosedExitsOver {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
@@ -112,13 +112,13 @@ structure ClosedExitsOver {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     (choice : ClosedCutChoice74 S B) where
-  zero : ZSP02SmoothExit74 S
+  zero : ZeroDomainExit S
   stages : ClosedStageGeometry choice zero
-  slim : ZSP04SmoothExitU74 stages
-  edge : EDP04WholeDiskExitU74 stages
-  final : FDC03ActualRemainderU74 stages
-  faces : EDP05HorizontalExitU74 stages slim edge final
-  rims : EDP06CircleAgreementU74 stages slim edge final faces
+  slim : SlimCutExitWithCharts stages
+  edge : EdgeCutExitWithCharts stages
+  remainder : CircleCutExitWithCharts stages
+  faces : JunctionFaceExitWithCharts stages slim edge remainder
+  rims : JunctionRimExitWithCharts stages slim edge remainder faces
 
 def ClosedExitsOver.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -126,7 +126,7 @@ def ClosedExitsOver.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataSh
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     {choice : ClosedCutChoice74 S B} (O : ClosedExitsOver choice) :
     ClosedGeometricExports S B :=
-  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.final, O.faces, O.rims⟩
+  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.remainder, O.faces, O.rims⟩
 
 structure RemainingRowExits {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -152,7 +152,7 @@ theorem closed_rows_of_rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataShar
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (D : ClosedCutChoice74 S B) (Htail : ClosedFdcFacts74 D)
     (Hrows : RemainingRowExits S B D) :
-    ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkU74 S B Rw := by
+    ∃ Rw : Rows W (BoundaryTori.empty W), closedRowsLink S B Rw := by
   obtain ⟨G, -⟩ := closed_geometric_exports_of_rows S B D Htail Hrows
   exact closed_rows_of_chain_outputs S B G
 

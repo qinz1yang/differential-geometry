@@ -49,7 +49,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma mixed_smooth_classical_partial_swap
+lemma mixed_partial_comm_of_contDiff
     {ψ : EuclN → ℝ} (hψ : ContDiff ℝ (⊤ : ℕ∞) ψ)
     (i l : Fin (Module.finrank ℝ E)) (x : EuclN) :
     (fderiv ℝ (fun y : EuclN =>
@@ -122,11 +122,11 @@ private lemma integral_chosenSecondPartial_mul_eq_integral_chartPushed_mixed
   set ψl : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψl_def
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l
+    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
   have hψl_support : tsupport ψl ⊆ Ω :=
-    (Parabolic.TensorSpectral.tsupport_partial_subset ψ l).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   set uChart : EuclN → ℝ := chartPushed (I := I) (M := M)
     (chartAtlasPOU I M) α
     ((H1ComplToLp (I := I) (M := M) g u_h) : M → ℝ) with hu_chart_def
@@ -189,7 +189,7 @@ private lemma integral_chartPushed_mixed_partial_swap
   refine setIntegral_congr_fun
     ((chartTargetEuclid_isOpen (I := I) (M := M) α).measurableSet)
     (fun y _hy => ?_)
-  rw [mixed_smooth_classical_partial_swap (ψ := ψ) hψ_smooth i l y]
+  rw [mixed_partial_comm_of_contDiff (ψ := ψ) hψ_smooth i l y]
 
 private lemma integral_chosenSecondPartial_mul_swap
     (g : SmoothRiemannianMetric I M) (α : M)

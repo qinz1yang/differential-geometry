@@ -68,8 +68,8 @@ private lemma sum_pair_sub_bnd
       (A₁ k * B₁ k - A₂ k * B₂ k) + (C₁ k * D₁ k - C₂ k * D₂ k) by ring]
     refine (abs_add_le _ _).trans ?_
     refine (add_le_add
-      (abs_prod_sub_lip hA_nn hCa_nn hJ_nn (hA₂ k) (hB₁ k) (hA k) (hB k))
-      (abs_prod_sub_lip hC_nn hCc_nn hJ_nn (hC₂ k) (hD₁ k) (hC k) (hD k))).trans_eq ?_
+      (abs_mul_sub_mul_le hA_nn hCa_nn hJ_nn (hA₂ k) (hB₁ k) (hA k) (hB k))
+      (abs_mul_sub_mul_le hC_nn hCc_nn hJ_nn (hC₂ k) (hD₁ k) (hC k) (hD k))).trans_eq ?_
     ring
   · ring
 
@@ -249,19 +249,19 @@ theorem deTurckVFD2_sub
       exact hΓD2 d m a b k
     have hA : |A₁ - A₂| ≤ (C₂ * P + T * G₀) * J := by
       dsimp only [A₁, A₂]
-      exact abs_prod_sub_lip hT_nn hC₂_nn hJ_nn (hT₂ d m a b) (hP₁ a b)
+      exact abs_mul_sub_mul_le hT_nn hC₂_nn hJ_nn (hT₂ d m a b) (hP₁ a b)
         (hInvD2 d m a b) hΓ0
     have hB : |B₁ - B₂| ≤ (C₁ * R + D * G₁) * J := by
       dsimp only [B₁, B₂]
-      exact abs_prod_sub_lip hD_nn hC₁_nn hJ_nn (hD₂ m a b) (hR₁ d a b)
+      exact abs_mul_sub_mul_le hD_nn hC₁_nn hJ_nn (hD₂ m a b) (hR₁ d a b)
         (hInvD m a b) (hΓ1 d)
     have hC : |C₁' - C₂'| ≤ (C₁ * R + D * G₁) * J := by
       dsimp only [C₁', C₂']
-      exact abs_prod_sub_lip hD_nn hC₁_nn hJ_nn (hD₂ d a b) (hR₁ m a b)
+      exact abs_mul_sub_mul_le hD_nn hC₁_nn hJ_nn (hD₂ d a b) (hR₁ m a b)
         (hInvD d a b) (hΓ1 m)
     have hL : |L₁ - L₂| ≤ (C₀ * S + M_b * G₂) * J := by
       dsimp only [L₁, L₂]
-      exact abs_prod_sub_lip hMb_nn hC₀_nn hJ_nn (hMb₂ a b) (hS₁ d m a b)
+      exact abs_mul_sub_mul_le hMb_nn hC₀_nn hJ_nn (hMb₂ a b) (hS₁ d m a b)
         (hInv a b) hΓ2
     rw [show (A₁ + B₁ + C₁' + L₁) - (A₂ + B₂ + C₂' + L₂) =
       (A₁ - A₂) + (B₁ - B₂) + (C₁' - C₂') + (L₁ - L₂) by ring]
@@ -382,7 +382,7 @@ theorem chartRiemannD_sub
       change |(U₁ + V₁ - (W₁ + Z₁)) - (U₂ + V₂ - (W₂ + Z₂))| ≤ 4 * K * J
       have hU : |U₁ - U₂| ≤ K * J := by
         dsimp only [U₁, U₂]
-        exact abs_prod_sub_lip hCdΓ_nn hG₁_nn hJ_nn (hΓD₂ d j q l) (hΓ₁ i k q)
+        exact abs_mul_sub_mul_le hCdΓ_nn hG₁_nn hJ_nn (hΓD₂ d j q l) (hΓ₁ i k q)
           (hΓD d j q l) (hΓ i k q)
       have hV : |V₁ - V₂| ≤ K * J := by
         dsimp only [V₁, V₂]
@@ -394,12 +394,12 @@ theorem chartRiemannD_sub
               chartChristoffel (I := I) g₁ α j q l y -
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₂ α i k q) y *
               chartChristoffel (I := I) g₂ α j q l y by ring]
-        refine (abs_prod_sub_lip hCdΓ_nn hG₁_nn hJ_nn
+        refine (abs_mul_sub_mul_le hCdΓ_nn hG₁_nn hJ_nn
           (hΓD₂ d i k q) (hΓ₁ j q l) (hΓD d i k q) (hΓ j q l)).trans_eq ?_
         dsimp [K]
       have hW : |W₁ - W₂| ≤ K * J := by
         dsimp only [W₁, W₂]
-        exact abs_prod_sub_lip hCdΓ_nn hG₁_nn hJ_nn (hΓD₂ d k q l) (hΓ₁ i j q)
+        exact abs_mul_sub_mul_le hCdΓ_nn hG₁_nn hJ_nn (hΓD₂ d k q l) (hΓ₁ i j q)
           (hΓD d k q l) (hΓ i j q)
       have hZ : |Z₁ - Z₂| ≤ K * J := by
         dsimp only [Z₁, Z₂]
@@ -411,7 +411,7 @@ theorem chartRiemannD_sub
               chartChristoffel (I := I) g₁ α k q l y -
             DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (chartChristoffel (I := I) g₂ α i j q) y *
               chartChristoffel (I := I) g₂ α k q l y by ring]
-        refine (abs_prod_sub_lip hCdΓ_nn hG₁_nn hJ_nn
+        refine (abs_mul_sub_mul_le hCdΓ_nn hG₁_nn hJ_nn
           (hΓD₂ d i j q) (hΓ₁ k q l) (hΓD d i j q) (hΓ k q l)).trans_eq ?_
         dsimp [K]
       rw [show (U₁ + V₁ - (W₁ + Z₁)) - (U₂ + V₂ - (W₂ + Z₂)) =

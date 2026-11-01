@@ -18,7 +18,7 @@ section LevelZeroWitness
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_isVariationalFlowProjection_zero_of_C1
+theorem exists_isVariationalFlowProjection_zero_of_contDiffOn_one
     [FiniteDimensional ℝ E]
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (ht₀_Ioo : t₀ ∈ Ioo tmin tmax)

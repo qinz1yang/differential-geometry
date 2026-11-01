@@ -134,7 +134,7 @@ private theorem flux_jet_of_bdd
           (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
             ((iteratedCovGrad (I := I) q 0 2 j (P t)).toSection x)) i ≤
         DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i := by
-    exact grid_mono
+    exact antidiagonalTupleGrid_mono
       (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + j) x _)
       (fun j => hP j t ht x) i
   exact hlocal.trans (mul_le_mul_of_nonneg_left hgrid (hC_nn i))
@@ -433,7 +433,7 @@ theorem lapCoeff_slab
     refine hraw.trans ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCA_nn j)
     refine Finset.sum_le_sum (fun k _ => ?_)
-    exact grid_mono
+    exact antidiagonalTupleGrid_mono
       (fun i => riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + i) x _)
       (fun i => hP i s hs x) k
   let Tr : ℝ → SmoothCcTensor q 2 0 := fun s => traceCast (I := I) q (gm s)

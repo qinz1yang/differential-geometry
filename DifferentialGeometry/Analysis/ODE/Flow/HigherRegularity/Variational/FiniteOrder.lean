@@ -71,7 +71,7 @@ theorem augmentedVectorField_uncurry_contDiff
   simpa using h
 
 omit [CompleteSpace E] in
-theorem augmentedVectorField_uncurry_continuousOn_of_C1
+theorem augmentedVectorField_uncurry_continuousOn_of_contDiffOn_one
     (hf_C1 : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E))) :
     ContinuousOn (uncurry (augmentedVectorField f))
       (Set.univ : Set (ℝ × (E × (E →L[ℝ] E)))) := by
@@ -131,7 +131,7 @@ theorem exists_norm_fderiv_le_along_flow_joint
   exact hp_max hmem
 
 omit [CompleteSpace E] in
-theorem exists_lipschitzOnWith_closedBall_of_C1
+theorem exists_lipschitzOnWith_closedBall_of_contDiffOn_one
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     (x₀ : E) (ρ : ℝ) (a b : ℝ) (hab : a ≤ b) :
     ∃ K : ℝ≥0, ∀ t ∈ Icc a b, LipschitzOnWith K (f t) (closedBall x₀ ρ) := by
@@ -409,7 +409,7 @@ section LevelTwo
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_isLocalFlow_augmentedVectorField_of_C2
+theorem exists_isLocalFlow_augmentedVectorField_of_contDiffOn_two
     (hf_C2 : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (t₀ : ℝ) (p₀ : E × (E →L[ℝ] E)) :
     ∃ (R : ℝ≥0) (ε : ℝ) (_ : 0 < R) (_ : 0 < ε)
@@ -1097,7 +1097,7 @@ section C1
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E} {r : ℝ≥0} {tmin tmax : ℝ} {Φ : E × ℝ → E}
 
-theorem exists_contDiffOn_flow_C1 [FiniteDimensional ℝ E]
+theorem exists_contDiffOn_flow_of_contDiffOn_one [FiniteDimensional ℝ E]
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 1 (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr_pos : 0 < (r : ℝ)) :
@@ -1329,7 +1329,7 @@ private theorem exists_contDiffOn_flow_succ_driver
   have hsubO' : Ioo (t₀ - T_mid) (t₀ + T_mid) ⊆ Icc tmin' tmax' := by
     intro s hs
     exact hsub_c1 (Icc_subset_Icc (by linarith) (by linarith) (Ioo_subset_Icc_self hs))
-  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_closedBall_of_C1 hf_C1 x₀ (r : ℝ)
+  obtain ⟨K, hK⟩ := exists_lipschitzOnWith_closedBall_of_contDiffOn_one hf_C1 x₀ (r : ℝ)
     (t₀ - T_out) (t₀ + T_out) (by linarith)
   have hLip : ∀ t ∈ Ioo (t₀ - T_mid) (t₀ + T_mid),
       LipschitzOnWith K (f t) (closedBall x₀ (r : ℝ)) := by
@@ -1390,7 +1390,7 @@ private def flowCkPred (n : ℕ) : Prop :=
 private theorem flowCkPred_base : flowCkPred.{u} 1 := by
   intro E' _ _ _ _ g t₀ x₀ r tmin tmax Ψ hΨ hg ht₀ hr
   have hg1 : ContDiffOn ℝ 1 (uncurry g) (Set.univ : Set (ℝ × E')) := by simpa using hg
-  exact exists_contDiffOn_flow_C1 hΨ hg1 ht₀ hr
+  exact exists_contDiffOn_flow_of_contDiffOn_one hΨ hg1 ht₀ hr
 
 private theorem flowCkPred_step {n : ℕ} (hn : 1 ≤ n) (IH : flowCkPred.{u} n) :
     flowCkPred.{u} (n + 1) := by
@@ -1444,7 +1444,7 @@ theorem exists_contDiffOn_flow_Cnat
     ∃ U : Set (E × ℝ), IsOpen U ∧ (x₀, t₀) ∈ U ∧ ContDiffOn ℝ (n : ℕ∞) Φ U :=
   flowCkPred_all n hn hΦ hf ht₀ hr
 
-theorem exists_contDiffOn_flow_C2
+theorem exists_contDiffOn_flow_of_contDiffOn_two
     (hΦ : IsLocalFlow f t₀ x₀ r tmin tmax Φ)
     (hf : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (ht₀ : t₀ ∈ Ioo tmin tmax) (hr : 0 < (r : ℝ)) :

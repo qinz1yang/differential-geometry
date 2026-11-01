@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.OriginalPacketScaleBindings
+import DifferentialGeometry.Geometry.Metric.RetainedMarkerScaleBounds
 import DifferentialGeometry.Geometry.Fibration.CloudPackets
 
 set_option autoImplicit false

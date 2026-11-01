@@ -24,7 +24,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3
 
 namespace Gaf02ChainEJA
 
-theorem edge_zero_face_M2_local_C14Z_EFE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+theorem edge_zero_face_local_and_fibre {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (PZ : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
     (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)

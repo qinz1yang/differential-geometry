@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem isInvertible_of_injective_S71
+theorem isInvertible_of_injective_threeSpace
     (A : EuclideanSpace ℝ (Fin 3) →L[ℝ] EuclideanSpace ℝ (Fin 3))
     (hA : Function.Injective A) : A.IsInvertible := by
   let L := (A.toLinearMap.linearEquivOfInjective hA rfl).toContinuousLinearEquiv
@@ -23,7 +23,7 @@ theorem isInvertible_of_injective_S71
 theorem mfderiv_isInvertible_of_ckErr0 (H : FiniteVolumeHyperbolicModel.{u})
     (E : H.Carrier → H.Carrier) (q : H.Carrier) (hq : metricPullbackError H H.metric 1 E 0 q < 1) :
     (mfderiv (𝓡 3) (𝓡 3) E q).IsInvertible :=
-  isInvertible_of_injective_S71 _ (ckErr0_immersion H H.metric 1 E q hq).2
+  isInvertible_of_injective_threeSpace _ (ckErr0_immersion H H.metric 1 E q hq).2
 
 theorem exists_partialDiffeomorph_of_invertible (H : FiniteVolumeHyperbolicModel.{u})
     (E : H.Carrier → H.Carrier) (hE : ContMDiff (𝓡 3) (𝓡 3) ∞ E) (U : Opens H.Carrier)

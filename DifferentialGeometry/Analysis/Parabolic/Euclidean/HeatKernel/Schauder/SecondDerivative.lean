@@ -211,7 +211,7 @@ variable {F : Type*}
 omit [InnerProductSpace Real V] [FiniteDimensional Real V]
   [MeasurableSpace V] [BorelSpace V] [Nontrivial V]
   [NormedSpace Real F] [CompleteSpace F] in
-theorem holder_bound {alpha K : NNReal} {f : V → F}
+theorem holderWith_norm_sub_le {alpha K : NNReal} {f : V → F}
     (hf : HolderWith K alpha f) (x y : V) :
     ‖f (x - y) - f x‖ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) := by
   have hxy : dist (x - y) x = ‖y‖ := by
@@ -232,7 +232,7 @@ private theorem cancel_bound_of_holder {alpha K : NNReal} {t : Real} (ht : 0 < t
         ‖heatD2 t v w y‖ * ‖f (x - y) - f x‖ := by
       rw [norm_smul, Real.norm_eq_abs]
     _ ≤ ‖heatD2 t v w y‖ * ((K : Real) * ‖y‖ ^ (alpha : Real)) :=
-      mul_le_mul_of_nonneg_left (holder_bound hf x y) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (holderWith_norm_sub_le hf x y) (norm_nonneg _)
     _ ≤ (‖v‖ * ‖w‖ * heatD2Maj t y) *
         ((K : Real) * ‖y‖ ^ (alpha : Real)) := by
       gcongr

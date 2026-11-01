@@ -41,7 +41,7 @@ theorem volume_ratio {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ) (J : Θ
   rw [div_le_div_iff₀ (hVpos b hbL) (hVpos a haL)]
   exact h'
 
-theorem bsa02_modelArea_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < modelArea (-(κ ^ 2)) 3 t :=
+theorem modelArea_neg_sq_three_pos (κ : ℝ) {t : ℝ} (ht : 0 < t) : 0 < modelArea (-(κ ^ 2)) 3 t :=
   modelArea_pos (by decide) ⟨ht, fun h => absurd h (not_lt.mpr (neg_nonpos.mpr (sq_nonneg κ)))⟩
 
 theorem lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
@@ -51,7 +51,7 @@ theorem lintegral_modelArea (κ : ℝ) {t : ℝ} (ht : 0 ≤ t) :
   rw [hdef, intervalIntegral.integral_of_le ht,
     ofReal_integral_eq_lintegral_ofReal (modelArea_continuous _ _).integrableOn_Ioc]
   filter_upwards [ae_restrict_mem measurableSet_Ioc] with s hs
-  exact (bsa02_modelArea_pos κ hs.1).le
+  exact (modelArea_neg_sq_three_pos κ hs.1).le
 
 theorem antitoneOn_div_modelArea {J : ℝ → ℝ} {S : Set ℝ} (κ : ℝ)
     (hratio : AntitoneOn (fun t => J t / modelRadius (-(κ ^ 2)) t ^ 2) S) :
@@ -81,13 +81,13 @@ theorem modelVolume_cross {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     vol b * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 a) ≤
       vol a * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 b) := by
   have h := Analysis.volume_cross_le_of_antitoneOn_density_ratio ν J A (modelArea (-(κ ^ 2)) 3) vol hJ
-    (fun t ht => bsa02_modelArea_pos κ ht.1) hdown
+    (fun t ht => modelArea_neg_sq_three_pos κ ht.1) hdown
     (fun θ => antitoneOn_div_modelArea κ (hratio θ)) hmeas
     (modelArea_continuous _ _).measurable
     (fun _ _ => (modelArea_continuous _ _).integrableOn_Ioc) hpolar ha hab hb
   rwa [lintegral_modelArea κ ha.le, lintegral_modelArea κ (ha.le.trans hab)] at h
 
-theorem bsa02_modelVolume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
+theorem modelVolume_cross_at_right_limit {Θ : Type*} [MeasurableSpace Θ] (ν : Measure Θ)
     (J : Θ → ℝ → ℝ) (A : Θ → Set ℝ) (κ : ℝ) {L : ℝ} (vol : ℝ → ℝ≥0∞)
     (hJ : ∀ θ t, 0 ≤ J θ t) (hdown : ∀ θ a b, 0 < a → a ≤ b → b ∈ A θ → a ∈ A θ)
     (hratio : ∀ θ, AntitoneOn (fun t => J θ t / modelRadius (-(κ ^ 2)) t ^ 2) (A θ ∩ Ioo 0 L))
@@ -98,7 +98,7 @@ theorem bsa02_modelVolume_cross_endpoint {Θ : Type*} [MeasurableSpace Θ] (ν :
     vol L * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 a) ≤
       vol a * ENNReal.ofReal (modelVolume (-(κ ^ 2)) 3 L) := by
   have h := Analysis.volume_cross_endpoint_le_of_antitoneOn_density_ratio ν J A (modelArea (-(κ ^ 2)) 3) vol hJ
-    (fun t ht => bsa02_modelArea_pos κ ht.1) hdown
+    (fun t ht => modelArea_neg_sq_three_pos κ ht.1) hdown
     (fun θ => antitoneOn_div_modelArea κ (hratio θ)) hmeas
     (modelArea_continuous _ _).measurable
     (fun _ _ => (modelArea_continuous _ _).integrableOn_Ioc) hpolar hcont ha haL

@@ -81,7 +81,7 @@ theorem faceModel_zero [IsEmpty (Fin n)] {A : SmoothStageGeometry74 W E}
     have hrd : MDifferentiableAt W.model 𝓘(ℝ, ℝ) (A.zero.ratio i) x :=
       ((A.zero.ratio_smooth i) x).mdifferentiableAt (by simp)
     have hxrel : x ∉ relInt (regionM1 A.zero A.cusp) D.slimSet := fun h =>
-      hxsl (relInt_subset_JN74 h)
+      hxsl (relInt_subset_right h)
     have hM2 : x ∈ D.M₂ ↔ x ∈ regionM1 A.zero A.cusp := by
       change x ∈ regionM1 A.zero A.cusp \ relInt (regionM1 A.zero A.cusp) D.slimSet ↔ _
       exact ⟨fun h => h.1, fun h => ⟨h, hxrel⟩⟩

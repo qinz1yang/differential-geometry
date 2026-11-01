@@ -69,7 +69,7 @@ theorem realOpen_native_closedBall_compact :
     IsCompact (riemannianClosedBallOf ((euclideanMetric (E := ℝ)).restrictOpen U) n 10) := by
   let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-11) 11, isOpen_Ioo⟩
   let n : U := ⟨0, by constructor <;> norm_num⟩
-  apply bufferedOpen_native_closedBall_compact (euclideanMetric (E := ℝ)) realMetricNorm U n
+  apply bufferedOpen_native_closedBall_compact (euclideanMetric (E := ℝ)) isMetricNorm_euclideanMetric U n
   intro x hx
   rw [Metric.mem_closedBall, Real.dist_eq, sub_zero, abs_le] at hx
   exact ⟨by linarith [hx.1], by linarith [hx.2]⟩

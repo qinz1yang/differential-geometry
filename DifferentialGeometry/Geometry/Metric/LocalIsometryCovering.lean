@@ -248,7 +248,7 @@ theorem forall_smooth_path_lift_of_isLocalIsometry (g : SmoothRiemannianMetric J
   have hγ1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) := hγ.of_le (by simp)
   have hfin : Manifold.pathELength I γ 0 1 ≠ ⊤ := by
     rw [Geometry.Riemannian.Geodesic.pathELength_eq_arcLength_of_enorm_eq (I := I) h
-      zero_le_one ((Geometry.Riemannian.Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) h
+      zero_le_one ((Geometry.Riemannian.Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h
         zero_le_one hγ1).mono_set Ioo_subset_Icc_self) (fun t ht => hhn (γ t) _)]
     exact ENNReal.ofReal_ne_top
   let L : ℝ := (Manifold.pathELength I γ 0 1).toReal

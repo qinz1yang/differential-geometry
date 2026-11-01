@@ -31,7 +31,7 @@ theorem region_eq_univ_of_lt (E : PersistentCuspExterior cores) {t : ℝ} (ht : 
     E.region t = univ := by
   simp only [PersistentCuspExterior.region, ht, dite_false]
 
-theorem range_inclusion_subset_domain_ST (E : PersistentCuspExterior cores) (i : Fin cores.count)
+theorem range_inclusion_subset_domain_of_start_le (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t : ℝ} (ht : E.start ≤ t) :
     range (E.truncation i).inclusion ⊆ (cores.domain i t : Set (cores.model i).Carrier) :=
   (E.in_ball i t ht).trans (cores.advertised_ball i t (E.after_cores.trans ht))
@@ -53,7 +53,7 @@ theorem isOpen_map_image (i : Fin cores.count) {t : ℝ} (ht : cores.start ≤ t
 theorem isOpen_cuspPart (E : PersistentCuspExterior cores) (i : Fin cores.count) {t : ℝ}
     (ht : E.start ≤ t) : IsOpen (E.cuspPart i t ht) :=
   isOpen_map_image i (E.after_cores.trans ht) (E.truncation i).interior_image
-    ((image_subset_range _ _).trans (range_inclusion_subset_domain_ST E i ht))
+    ((image_subset_range _ _).trans (range_inclusion_subset_domain_of_start_le E i ht))
 
 theorem isClosed_region (E : PersistentCuspExterior cores) (t : ℝ) :
     IsClosed (E.region t) := by
@@ -67,14 +67,14 @@ theorem isCompact_map_range_inclusion (E : PersistentCuspExterior cores) (i : Fi
     {t : ℝ} (ht : E.start ≤ t) :
     IsCompact (cores.map i t (E.after_cores.trans ht) '' range (E.truncation i).inclusion) :=
   (isCompact_range (E.truncation i).inclusion.continuous).image_of_continuousOn
-    ((cores.smooth i t _).continuousOn.mono (range_inclusion_subset_domain_ST E i ht))
+    ((cores.smooth i t _).continuousOn.mono (range_inclusion_subset_domain_of_start_le E i ht))
 
 theorem continuous_map_comp_inclusion (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t : ℝ} (ht : E.start ≤ t) :
     Continuous (fun c : (E.truncation i).core.Carrier =>
       cores.map i t (E.after_cores.trans ht) ((E.truncation i).inclusion c)) :=
   ((cores.smooth i t _).continuousOn).comp_continuous (E.truncation i).inclusion.continuous
-    (fun c => range_inclusion_subset_domain_ST E i ht ⟨c, rfl⟩)
+    (fun c => range_inclusion_subset_domain_of_start_le E i ht ⟨c, rfl⟩)
 
 theorem not_mem_cuspPart_of_boundary (E : PersistentCuspExterior cores) (i : Fin cores.count)
     {t : ℝ} (ht : E.start ≤ t) {c : (E.truncation i).core.Carrier}
@@ -86,13 +86,13 @@ theorem not_mem_cuspPart_of_boundary (E : PersistentCuspExterior cores) (i : Fin
   by_cases hji : j = i
   · subst hji
     have h1 := injOn_map_domain j (E.after_cores.trans ht)
-      (range_inclusion_subset_domain_ST E j ht ⟨c', rfl⟩)
-      (range_inclusion_subset_domain_ST E j ht ⟨c, rfl⟩) hy
+      (range_inclusion_subset_domain_of_start_le E j ht ⟨c', rfl⟩)
+      (range_inclusion_subset_domain_of_start_le E j ht ⟨c, rfl⟩) hy
     have h2 := (E.truncation j).embedding.isEmbedding.injective h1
     exact hc (h2 ▸ hc')
   · exact Set.disjoint_left.1 (cores.disjoint t (E.after_cores.trans ht) hji)
-      ⟨_, range_inclusion_subset_domain_ST E j ht ⟨c', rfl⟩, hy⟩
-      ⟨_, range_inclusion_subset_domain_ST E i ht ⟨c, rfl⟩, rfl⟩
+      ⟨_, range_inclusion_subset_domain_of_start_le E j ht ⟨c', rfl⟩, hy⟩
+      ⟨_, range_inclusion_subset_domain_of_start_le E i ht ⟨c, rfl⟩, rfl⟩
 
 theorem frontier_region_eq (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t) :
     frontier (E.region t) = ⋃ i, cores.map i t (E.after_cores.trans ht) ''

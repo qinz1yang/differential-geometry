@@ -28,7 +28,7 @@ private theorem coordinate_target_of_fit (a : M) (b : SmoothBumpFunction I a)
       dist z (extChartAt I a a) < b.rIn)
     {w : E} (hw : w ∈ Euclidean.closedBall z R) :
     w ∈ (extChartAt I a).target := by
-  have hnorm := norm_dist_le_euclidean w z
+  have hnorm := dist_le_toEuclidean_symm_opNorm_mul_euclidean_dist w z
   have hbound := mul_le_mul_of_nonneg_left hw
     (norm_nonneg (toEuclidean (E := E)).symm.toContinuousLinearMap)
   have hcore : dist w (extChartAt I a a) < b.rIn :=
@@ -100,7 +100,7 @@ private theorem exists_fitted_positive_center
     (mul_lt_mul_of_pos_right hdδ hdenom).trans_eq hδeq
   have hfit : ‖(toEuclidean (E := E)).symm.toContinuousLinearMap‖ * (2 * d) +
       dist z (extChartAt I q q) < b.rIn := by
-    have hnorm := norm_dist_le_euclidean z (extChartAt I q q)
+    have hnorm := dist_le_toEuclidean_symm_opNorm_mul_euclidean_dist z (extChartAt I q q)
     change dist z (extChartAt I q q) ≤ A * d at hnorm
     change A * (2 * d) + dist z (extChartAt I q q) < b.rIn
     exact annulus_fit_arithmetic A d (dist z (extChartAt I q q)) b.rIn hA hd hsmall hnorm

@@ -35,7 +35,7 @@ private local instance pointedLimitRegular (L : PointedRiemannianManifold.{u, 0,
   let _ : LocallyCompactSpace L.M := ChartedSpace.locallyCompactSpace ThreeSpace L.M
   infer_instance
 
-theorem exists_riemannianEDistOf_lt_of_mem_Icc_scalar {M : Type*} [TopologicalSpace M]
+theorem exists_riemannianEDistOf_lt_of_mem_Icc {M : Type*} [TopologicalSpace M]
     [ChartedSpace ThreeSpace M] [IsManifold ThreeModel ∞ M]
     (g : SmoothRiemannianMetric ThreeModel M) {f : M → ℝ} (hf : Continuous f) {y z : M}
     {r : ℝ} (hyz : riemannianEDistOf g y z < ENNReal.ofReal r) {c : ℝ}
@@ -889,7 +889,7 @@ theorem RetainedCoreHistory.exists_scalar_bound_at_distance_of_bounded_threshold
     · nlinarith only [hbad n, hRpos n, hn0 n, hK]
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
-  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
+  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
     ((S n).flow.base.metric (t n)) (hcontR n)
       (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)

@@ -476,9 +476,9 @@ lemma chartDeTurckCorrectionHessBlock_add
     chartDeTurckCorrectionHessBlock_def, ← mul_add, ← Finset.sum_add_distrib]
   congr 1
   refine Finset.sum_congr rfl (fun l _ => ?_)
-  rw [partialDeriv_partialDeriv_add_apply h₁ h₂ d a l b y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d b l a y,
-    partialDeriv_partialDeriv_add_apply h₁ h₂ d l a b y]
+  rw [partialDeriv_partialDeriv_add h₁ h₂ d a l b y,
+    partialDeriv_partialDeriv_add h₁ h₂ d b l a y,
+    partialDeriv_partialDeriv_add h₁ h₂ d l a b y]
   ring
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] in
@@ -501,9 +501,9 @@ lemma chartDeTurckCorrectionHessBlock_smul
            DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) l (h a b)) y) from by
     rw [Finset.mul_sum]
     refine Finset.sum_congr rfl (fun l _ => ?_)
-    rw [partialDeriv_partialDeriv_smul_apply c h d a l b y,
-      partialDeriv_partialDeriv_smul_apply c h d b l a y,
-      partialDeriv_partialDeriv_smul_apply c h d l a b y]
+    rw [partialDeriv_partialDeriv_smul c h d a l b y,
+      partialDeriv_partialDeriv_smul c h d b l a y,
+      partialDeriv_partialDeriv_smul c h d l a b y]
     ring]
   ring
 

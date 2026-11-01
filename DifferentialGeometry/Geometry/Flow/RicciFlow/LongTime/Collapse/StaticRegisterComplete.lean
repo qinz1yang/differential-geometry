@@ -1,11 +1,11 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Endpoint
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterVolumeExit
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterWholeSupportCountInstance
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -33,8 +33,8 @@ theorem exists_closed_complete (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       closedFamilyAtDensity K Wseq gseq T ∧ T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         (3 * R.later.circle.βc < R.later.excl.β₂ ∧
@@ -45,15 +45,15 @@ theorem exists_closed_complete (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (0 < R.later.circle.γ ∧ R.later.circle.γ < 1 / 100 ∧ R.β 2 ≤ R.later.circle.γ / 2 ∧
             R.β 2 ≤ 1 / 10 ^ 7) ∧
           (∀ j, stageNbAt R.stage j ≤ T.Nb R.stage ∧ stageCwAt R.stage j ≤ T.cw R.stage) ∧
-          closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
             R.later.scale.Λ < 1 / 10 ^ 6) ∧
         ∃ εr δ'cone Λz : ℝ, ∃ δcone : ℝ, 0 < δcone ∧ δcone < δ'cone ∧ ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
             ∃ F : ClosedFamilyInstanceDensity K R M δcone εr Λz,
               Tcp02RawBufferOutC F.family.toLocalChartPackets R.later.circle.δ ∧
               Tcp01GramQuadOutC F.family.toLocalChartPackets (3 * R.later.circle.γ) ∧
-              (∀ p : M.X, 0 < closedVStarV4 T R.later.scale ∧
-                closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3) ∧
+              (∀ p : M.X, 0 < closedStaticVStar T R.later.scale ∧
+                closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3) ∧
               tcp01SupportBound + 1 ≤ (earlyDataShared K).N ∧
               (∀ i : M.X,
                 (tcp01CircleList F.family.toLocalChartFamily i).ncard +
@@ -91,7 +91,7 @@ theorem exists_closed_complete (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
   have hsc : ClosedStrategyBelow T (scaleStrategy (earlyDataShared K)) :=
     hrows.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
       (ClosedStaticThresholds.inf_below_left _ _))
-  have hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T :=
+  have hv : PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T :=
     ⟨⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hlc, hTU.I₁_eq, fun m p => by
       rw [hH m]
       exact closed_standing_clauses K A Wseq gseq hg m p, fun _ => hfam.toUnorientedFamily⟩,
@@ -116,7 +116,7 @@ theorem exists_closed_complete (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     obtain ⟨M, ⟨F⟩, -, -⟩ := ht m hm
     have hcount := F.wholeSupportCounts hN hrows.below_partialRows
     exact ⟨M, F, F.raw_buffer hraw, (F.gram hgram).1,
-      fun p => F.volume_exit hv.toPartialClosedThresholdValidityV4 p, hcount.1, hcount.2.1,
+      fun p => F.volume_exit hv.toPartialClosedStaticThresholdValidity p, hcount.1, hcount.2.1,
       fun j hj => F.edge_maps hlfr j hj⟩
 
 end DifferentialGeometry.Geometry.Collapse

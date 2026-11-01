@@ -133,7 +133,7 @@ lemma chosenMthMixed_ae_zero_off_Kα
       have h_diff_subset : Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α ⊆
           Ωα (I := I) (M := M) α := fun _ hy => hy.1
       have h_step :=
-        TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+        TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
           (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
           (Ωα_isOpen (I := I) (M := M) α)
           h_diff_open h_diff_subset
@@ -668,7 +668,7 @@ private lemma layer_E_memWkp
         =ᵐ[(volume : Measure EuclN).restrict
           (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l
@@ -804,7 +804,7 @@ private lemma fChartEffectiveStepNumerator_ae_zero_off_Kα
         =ᵐ[(volume : Measure EuclN).restrict
           (Ωα (I := I) (M := M) α \ Kα (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+    TwiceDifferentiatedVariationalIdentity.chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
       (Ωα_isOpen (I := I) (M := M) α) h_diff_open h_diff_subset
       h_prev_memW1p h_prev_ae_zero l

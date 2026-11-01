@@ -108,7 +108,7 @@ theorem traceCoeff_sub_eq
   apply ContinuousLinearMap.ext
   intro D
   rw [sub_apply, reindexCoefficientInputSlotsFiber_apply,
-    deTurckCoeff_clm_eq_doubleTrace_sub,
+    deTurckPrincipalCometricCoeff_eq_cometricDoubleTrace_sub,
     sub_apply, traceHessianFib, traceHessianFib,
     ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply,
     domDomCongrFib_apply]

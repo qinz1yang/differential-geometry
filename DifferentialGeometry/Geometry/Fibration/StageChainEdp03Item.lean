@@ -125,7 +125,7 @@ theorem coordinate_uniqueness {Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw}
 theorem thirdStage_fibre_eq (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ)
     {w₀ : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
     (hw₀ : w₀ ∈ Ĉ.toChain.markedBase 1)
-    (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeBase_EDP23) :
+    (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeMarkedBase) :
     {x | x ∈ ({p | L.edge.smoothing p / ρ p ≤ 7 / 20 * Δ} ∪ {p | 0 < Ĉ.toChain.scale p ∧
         EuclideanSpace.proj (0 : Fin 2) (gafHeightVector L.toLocalChartFamily L.zero
           (Ĉ.toChain.E p)) / Ĉ.toChain.scale p ≤ 4 * Δ}) ∧
@@ -177,7 +177,7 @@ theorem itemB_row (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ : 2 ≤ Δ) :
       type_of% (coordinate_uniqueness (Ĉ := Ĉ) k hw hx hη ht)) ∧
     (∀ p : X, type_of% (Ĉ.toChain.third_stage_unchanged p)) ∧
     (∀ (w₀ : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))
-      (hw₀ : w₀ ∈ Ĉ.toChain.markedBase 1) (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeBase_EDP23),
+      (hw₀ : w₀ ∈ Ĉ.toChain.markedBase 1) (hB : Ĉ.toChain.laterTransport 1 w₀ ∈ Ĉ.edgeMarkedBase),
       type_of% (Ĉ.thirdStage_fibre_eq hΔ hw₀ hB)) :=
   ⟨fun k => Ĉ.edgeDomain_base_coordinate k,
     fun k _ hw _ hx hη ht => coordinate_uniqueness (Ĉ := Ĉ) k hw hx hη ht,

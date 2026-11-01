@@ -110,11 +110,11 @@ def edgeCoordG (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
 theorem contMDiff_edgeCoordG (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (k : L.edge.finite_centres.toFinset) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (Ĉ.edgeCoordG k) :=
-  (Ĉ.toChain.final_smooth_EDPE).2.2.2.2 k
+  (Ĉ.toChain.contMDiff_height_scale_and_normalized_coordinates).2.2.2.2 k
 
 theorem contMDiff_edgeHeightGlobal (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ Ĉ.edgeHeightGlobal :=
-  (Ĉ.toChain.final_smooth_EDPE).2.2.2.1
+  (Ĉ.toChain.contMDiff_height_scale_and_normalized_coordinates).2.2.2.1
 
 theorem edge_coord_height_surj (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     (hc : c 2 < 1 / 100000)
@@ -211,7 +211,7 @@ theorem exists_descended_functional (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       ((Ĉ.contMDiff_edgeCoordG k).contMDiffAt.mdifferentiableAt (by simp))
   have h2 : (fun z : Ĉ.edgeSource => ℓ ((valB ∘ Ĉ.edgeProj) z)) =
       fun z : Ĉ.edgeSource => Ĉ.edgeCoordG k z.1 := funext fun z => hℓ z
-  have h3 := mvfderiv_clm_comp_apply_EDPE (I := 𝓘(ℝ, E3)) ℓ hPv v
+  have h3 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (I := 𝓘(ℝ, E3)) ℓ hPv v
   calc u (mfderiv 𝓘(ℝ, E3) (𝓡 1) Ĉ.edgeProj x v)
       = ℓ (mvfderiv 𝓘(ℝ, E3) (valB ∘ Ĉ.edgeProj) x v) := by
         rw [hchain]

@@ -30,7 +30,7 @@ variable [CompleteSpace E]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] [CompleteSpace E] in
-theorem riemannianFiberNormSq_toSection_heq_congr_leibnizTower
+theorem riemannianFiberNormSq_zero_toSection_heq_congr
     (g : SmoothRiemannianMetric I M)
     {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g 0 a} {Z : SmoothCcTensor g 0 b}
     (hYZ : HEq Y Z) (x : M) :
@@ -46,7 +46,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_drop (g : SmoothRiema
         ((iteratedCovGrad g 0 (s + 1) m (covGrad g 0 s W)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g 0 (s + (m + 1)) x
         ((iteratedCovGrad g 0 s (m + 1) W).toSection x) :=
-  riemannianFiberNormSq_toSection_heq_congr_leibnizTower g (by omega : (s + 1) + m = s + (m + 1))
+  riemannianFiberNormSq_zero_toSection_heq_congr g (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq g 0 s m W) x
 
 private lemma two_mul_pow_four_add_le_drop (j : ℕ) {a b t : ℝ}
@@ -678,7 +678,7 @@ theorem dropTower_riemannianFiberNormSq_iteratedCovGrad_grid (g : SmoothRiemanni
           (fun _ _ => rfl))
       have hsB_le : sB ≤ S := by
         rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le_db (p + j + 1)
+        refine le_trans (sum_range_shift_le (p + j + 1)
           (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 ((b₀ + w) + q) x
             ((iteratedCovGrad g 0 (b₀ + w) q W).toSection x))
           (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 ((b₀ + w) + q) x _)) ?_

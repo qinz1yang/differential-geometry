@@ -154,7 +154,7 @@ private theorem mfderiv_roundThreeCylinderCentralSliceInclusion
   rw [mfderiv_id, mfderiv_const]
   rfl
 
-theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux
+theorem mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
     (Φ : RoundThreeCylinder
       ≃ₘ⟮(𝓡 2).prod 𝓘(Real, Real), (𝓡 2).prod 𝓘(Real, Real)⟯
         RoundThreeCylinder)
@@ -238,8 +238,8 @@ theorem roundThreeCylinderCentralSliceDiffeomorph_pullbackMetric
         (roundThreeCylinderHorizontal y 0 v)
         (roundThreeCylinderHorizontal y 0 w)) hmetric
   rw [Diffeomorph.pullbackMetric_inner,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux,
-    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux,
+    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply,
+    mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply,
     roundThreeCylinderCentralSliceDiffeomorph_apply,
     roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal,
     roundThreeCylinderShrinkerMetric_inner_horizontal_horizontal] at hinner
@@ -565,7 +565,7 @@ private theorem mfderiv_roundThreeCylinderDiffeomorph_vertical_unit
             (roundThreeCylinderHorizontal y 0 u) =
         roundThreeCylinderHorizontal (φ y) 0 a := by
     simpa only [p, φ, hLu] using
-      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux
+      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
         Φ hpotential y u
   have hbase : Φ p = q := by
     simpa only [p, q, φ] using
@@ -693,7 +693,7 @@ theorem roundThreeCylinderDiffeomorph_eq_prodCongr_refl_or_neg
         roundThreeCylinderHorizontal (φ y) 0
           (mfderiv (𝓡 2) (𝓡 2) φ y v) := by
     simpa only [φ] using
-      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_aux
+      mfderiv_roundThreeCylinderCentralSliceDiffeomorph_horizontal_apply
         Φ hpotential y v
   rcases hε with rfl | rfl
   · left

@@ -28,16 +28,16 @@ theorem exists_partialClosedThresholdValidityRows_volume (K : ℕ) (hK : 10 ≤ 
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         ∃ δ εr Λz : ℝ, ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
           ∃ F : ClosedFamilyInstanceAtRegister K R M δ εr Λz, ∀ p : M.X,
-            0 < closedVStarV4 T R.later.scale ∧
-              closedVStarV4 T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
+            0 < closedStaticVStar T R.later.scale ∧
+              closedStaticVStar T R.later.scale ≤ (ballVolume M.gX p (F.ρ p)).toReal / F.ρ p ^ 3 := by
   obtain ⟨T, hv, hNb, hcw, -⟩ :=
     exists_partialClosedThresholdValidityRows_nbmax K hK A hA Wseq gseq hf hg
   exact ⟨T, hv, hNb, hcw,
-    fun R => hv.toPartialClosedThresholdValidityV4.volume_exit_on_tail hf R⟩
+    fun R => hv.toPartialClosedStaticThresholdValidity.volume_exit_on_tail hf R⟩
 
 end DifferentialGeometry.Geometry.Collapse

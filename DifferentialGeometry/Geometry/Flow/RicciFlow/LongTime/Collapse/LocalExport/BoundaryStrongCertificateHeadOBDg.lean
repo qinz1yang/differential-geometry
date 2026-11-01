@@ -74,7 +74,7 @@ theorem boundary_rows_of_decomposition
     hd hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs
     hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hrim
   obtain ⟨Et, hEt, Rw, L⟩ :=
-    C.boundary_rows_of_actual_decomposition74_V32_ZQ dec geom hrd hrd4 hrdc hprem hθ
+    C.boundary_rows_of_decomposition_with_zeroSelectedCores dec geom hrd hrd4 hrdc hprem hθ
       (fun zc => C.exists_landingExits dec geom.toExports74b hint zc hεr hrd hrd4
         hrdc hprem hθ)
   exact ⟨dec, geom, Et, hEt, Rw, L⟩

@@ -718,7 +718,7 @@ private lemma eLpNorm_chartSmoothExt_ball_le_wkpNormChart
   exact eLpNorm_chartPushed_p_le_wkpNorm_one (I := I) (M := M) (p := q) u α
 
 omit [FiniteDimensional ℝ E] in
-lemma euclN_norm_le_sum_components_norms (w : EuclN) :
+lemma norm_le_sum_norm_apply (w : EuclN) :
     ‖w‖ ≤ ∑ i : Fin (Module.finrank ℝ E), ‖w i‖ := by
   classical
   have h_w_sum :
@@ -766,7 +766,7 @@ lemma norm_fderiv_le_sum_partials_local
     ‖fderiv ℝ ψ y‖ ≤
       ∑ i : Fin (Module.finrank ℝ E), ‖(fderiv ℝ ψ y) (EuclideanSpace.single i 1)‖ := by
   rw [norm_fderiv_eq_norm_partials_local (ψ := ψ) y]
-  refine (euclN_norm_le_sum_components_norms _).trans ?_
+  refine (norm_le_sum_norm_apply _).trans ?_
   apply le_of_eq
   refine Finset.sum_congr rfl ?_
   intro i _
@@ -867,7 +867,7 @@ lemma classical_partial_ae_eq_chosenWeakPartial_local
     h_classical_isWeak h_chosen_isWeak h_classical_local h_chosen_local
 
 omit [FiniteDimensional ℝ E] in
-lemma eLpNorm_norm_fderiv_le_d_mul_wkpNorm
+lemma eLpNorm_norm_fderiv_le_finrank_mul_iteratedWeakSobolevNorm
     [NeZero (Module.finrank ℝ E)]
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) {Ω : Set EuclN} (hΩ_open : IsOpen Ω)
     {f : EuclN → ℝ} (hf_smooth : ContDiff ℝ (⊤ : ℕ∞) f)
@@ -1011,7 +1011,7 @@ private lemma eLpNorm_norm_fderiv_chartSmoothExt_target_le_wkpNormChart
           : C^∞⟮I, M; ℝ⟯) x * u x)) ⊆ chartCarrier (I := I) (M := M) α :=
       tsupport_chartSmoothExt_pou_mul_subset_chartCarrier (I := I) (M := M) α u
     exact h1.trans (chartCarrier_subset_chartTargetEuclid (I := I) (M := M) α)
-  exact eLpNorm_norm_fderiv_le_d_mul_wkpNorm hq_one hΩ_open hf_smooth_top hf_compact hf_support
+  exact eLpNorm_norm_fderiv_le_finrank_mul_iteratedWeakSobolevNorm hq_one hΩ_open hf_smooth_top hf_compact hf_support
 
 private lemma wkpNorm_chartSmoothExt_target_eq_wkpNorm_chartPushed_target
     {q : ℝ≥0∞} (hq_one : 1 ≤ q) (α : M) (u : M → ℝ) :

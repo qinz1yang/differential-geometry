@@ -67,7 +67,7 @@ variable {E F H G M N : Type*}
   [TopologicalSpace N] [ChartedSpace G N]
   {n : ℕ∞ω}
 
-theorem contMDiffAt_to_open_subtype
+theorem contMDiffAt_of_contMDiffAt_comp_subtypeVal
     {U : Opens N} {f : M → U} {x : M}
     (hf : ContMDiffAt I J n (fun y => (f y : N)) x) :
     ContMDiffAt I J n f x := by
@@ -111,7 +111,7 @@ private theorem restricted_chart_inverse_contMDiffOn
   have hs : ContMDiffAt J I n (fun y =>
       ((Function.invFun (fun x : U => Φ (x : M)) y : U) : M)) y :=
     (hΦinv.contMDiffAt (Φ.open_target.mem_nhds hyt)).congr_of_eventuallyEq heq
-  exact (contMDiffAt_to_open_subtype hs).contMDiffWithinAt
+  exact (contMDiffAt_of_contMDiffAt_comp_subtypeVal hs).contMDiffWithinAt
 
 end
 

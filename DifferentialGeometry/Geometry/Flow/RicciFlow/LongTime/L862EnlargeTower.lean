@@ -44,7 +44,7 @@ theorem pinching_prefix
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
       (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, curvatureOperatorLowerBoundAt m x
       (metricAlgebraicCurvatureTensorAt m x) (Phi (metricScalarAt m x)))
     (hpin s v' v'.2.2)

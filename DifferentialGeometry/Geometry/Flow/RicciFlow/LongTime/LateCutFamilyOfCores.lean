@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AmbientSliceThin
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterTransferFinal_S40
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbientTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThinAlternativesFinite
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -19,7 +19,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_late_cut_family_of_cores_v3_S47 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_lateCutFamily_of_bufferedPersistentCores_and_noncore_points {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -106,7 +106,7 @@ theorem exists_late_cut_family_of_cores_v3_S47 {P : OrientedThreeStage.{u}} {g :
               (B.restart T hT).map c (slices j).time (ceil_le_time (B.restart T hT) slices htimes j hj) ''
                 Set.range (trunc (B.restart T hT) base level two_le j c).inclusion) :
     Nonempty (LateCutFamily F K slices) :=
-  exists_late_cut_family_of_cores_v2_O17 F K hK δ hadm hdec slices htimes hnonempty B base
+  exists_late_cut_family_of_buffered_cores_with_thin_ambient F K hK δ hadm hdec slices htimes hnonempty B base
     (collarNegativePlane K) (fun _ _ N => exists_negative_plane_of_nearlyCuspidal N)
     hNCB (hTrans B) hNC
 

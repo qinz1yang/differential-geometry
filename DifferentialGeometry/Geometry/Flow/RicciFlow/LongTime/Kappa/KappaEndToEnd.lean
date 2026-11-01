@@ -41,7 +41,7 @@ theorem stageScalarDeriv_of_native {H : ℕ → ObservedHistory.{u}}
       simp only [ObservedHistory.stageMetric, Fin.lastCases_last, dite_eq_left hlt]
     rw [hmetric] at hq ⊢
     rw [(H n).stageEndTime_last] at hs
-    exact N.time_derivative_final n hlt y s hs hq
+    exact N.time_derivative_horizonSlab n hlt y s hs hq
 
 theorem surgeryActionBarrier_of_native {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {Λ : ℝ → ℝ}

@@ -40,7 +40,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 variable [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-theorem MemWkp_two_extend_via_cutoff
+theorem memWkp_of_memWkp_of_ae_eq_zero_off_compact
     (k : ℕ)
     {Ω Ω' K : Set EuclN}
     (hΩ_open : IsOpen Ω) (hΩ'_open : IsOpen Ω')
@@ -184,7 +184,7 @@ theorem chartPushed_chosenFirstPartial_memWkp_two_two
       DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp
         (d := Module.finrank ℝ E) 2 2 D.uChart
         (chartTargetEuclid (I := I) (M := M) α) :=
-    MemWkp_two_extend_via_cutoff (E := E) 2
+    memWkp_of_memWkp_of_ae_eq_zero_off_compact (E := E) 2
       h_chart_open hΩ''_open hΩ''_in_chart' hK_α_compact hK_in_Ω''
       h_D_uChart_memWkp22_Ω'' h_D_uChart_ae_zero_off_K_α
   have h_D_uChart_ae_eq_chosen :

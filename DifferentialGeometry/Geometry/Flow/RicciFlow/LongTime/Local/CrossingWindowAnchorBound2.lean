@@ -135,7 +135,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
           M * R (σ (ψ i)) := by
   have hRσ : Tendsto (fun m => R (σ m)) atTop atTop := hRlim.comp hσ.tendsto_atTop
   have hRpos : ∀ m, 0 < R (σ m) := fun m => hR (σ m)
-  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts hT
+  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_pos_monotone_cofinal hT
   have hcT' : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
@@ -213,7 +213,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
       change R (σ m) * ((Hs (σ m)).time i - ts (σ m)) = s
       rw [← this, mul_div_assoc']
       exact mul_div_cancel_left₀ s hRm.ne'
-  obtain ⟨D, hD, hL1⟩ := exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L.{u}
+  obtain ⟨D, hD, hL1⟩ := exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks.{u}
   obtain ⟨C, hC⟩ : ∃ C : ℝ, C = max 1 (max (2 * |C1s|) C2s) := ⟨_, rfl⟩
   have hC1 : 1 ≤ C := hC ▸ le_max_left _ _
   have hC0 : max (2 * |C1s|) C2s ≤ C := hC ▸ le_max_right _ _
@@ -232,7 +232,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1) hlow (qs := fun m => qs (σ m)) (E := E')
     hε hC1 hC0 hqs' hqWsq
     (fun Dw Tw hDw hTw => hσ.tendsto_atTop.eventually (hwit Dw Tw hDw hTw)) hEs
-  have hderivB := eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L
+  have hderivB := eventually_abs_derivWithin_scalar_le_of_survivor_map_blocks
     (Hs := fun m => Hs (σ m)) (ts := fun m => ts (σ m)) (ys := fun m => ys (σ m))
     (hR := hRpos) (W := W) (h := h) (τ := (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)))
     hτs0
@@ -241,7 +241,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
     (qst := fun m => qcan (σ m)) (fun m => (hqcan (σ m)).trans_eq (mul_comm _ _))
     (fun Dw Tw hDw hTw => hσ.tendsto_atTop.eventually (hderiv Dw Tw hDw hTw))
     (fun m s hs hsE => (hEs m s hs hsE).2)
-  have happrox := survivor_blocks_scalar_le_at_distance_P6L
+  have happrox := survivor_blocks_scalar_le_at_distance_of_survivor_maps
     (Hs := fun m => Hs (σ m)) (ts := fun m => ts (σ m)) (ys := fun m => ys (σ m))
     (hR := hRpos) (W := W) (h := h) (τ := (fun k => Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)))
     (fun k => (hblock k).mono fun _ hn => hn.1) (fun k => (hblock k).mono fun _ hn => hn.2.2.2.1)

@@ -224,7 +224,7 @@ theorem hasMFDerivAt_collarRay
     HasMFDerivAt 𝓘(ℝ) I (fun s => e (p, Manifold.halfSpaceOneLift s)) t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (collarNormalField e (e (p, Manifold.halfSpaceOneLift t)))) := by
   have hg := (hasMFDerivAt_const (I := 𝓘(ℝ)) (I' := torusModel) p t).prodMk
-    (Geometry.Collapse.collarLevels_hasMFDerivAt_lift ht)
+    (Geometry.Collapse.hasMFDerivAt_halfSpaceOneLift ht)
   have he := (e.mdifferentiableAt (by simp) hsrc).hasMFDerivAt
   have hcomp := he.comp t hg
   rw [collarNormalField_apply e hsrc]
@@ -1637,7 +1637,7 @@ theorem injective_mfderiv_portFlowMap (q : Torus × ℝ) :
     (hheq.mfderivToContinuousLinearEquiv (by simp)).injective
   have h0 : HasFDerivAt (fun t' : ℝ => 2 * a + t') (ContinuousLinearMap.id ℝ ℝ) 0 :=
     (hasFDerivAt_id 0).const_add (2 * a)
-  have hl := (Geometry.Collapse.collarLevels_hasMFDerivAt_lift (by linarith : 0 < 2 * a + 0)).comp 0
+  have hl := (Geometry.Collapse.hasMFDerivAt_halfSpaceOneLift (by linarith : 0 < 2 * a + 0)).comp 0
     (hasMFDerivAt_iff_hasFDerivAt.mpr h0)
   have hin := (hasMFDerivAt_fst (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))).prodMk
     (hl.comp (p, (0 : ℝ)) (hasMFDerivAt_snd (I := torusModel) (I' := 𝓘(ℝ, ℝ)) (p, (0 : ℝ))))

@@ -36,25 +36,25 @@ namespace BoundarySupplyCore
 variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
   ζ Λz W g δn n B oM)
 
-def inQ2_BAUGD : S.IntTag → Bool
+def isStageOneTag : S.IntTag → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => true
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr t))) => !t
 
-def inQ3_BAUGD : S.IntTag → Bool
+def isStageTwoTag : S.IntTag → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => false
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr t))) => !t
 
-def stageTags_BAUGD : Fin 3 → Finset S.IntTag :=
-  ![Finset.univ, Finset.univ.filter fun t => S.inQ2_BAUGD t = true,
-    Finset.univ.filter fun t => S.inQ3_BAUGD t = true]
+def stageTagsWithScale : Fin 3 → Finset S.IntTag :=
+  ![Finset.univ, Finset.univ.filter fun t => S.isStageOneTag t = true,
+    Finset.univ.filter fun t => S.isStageTwoTag t = true]
 
-theorem scaleTag_mem_stageTags (st : Fin 3) : S.scaleTag ∈ S.stageTags_BAUGD st := by
+theorem scaleTag_mem_stageTags (st : Fin 3) : S.scaleTag ∈ S.stageTagsWithScale st := by
   fin_cases st
   · exact Finset.mem_univ _
   · exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
@@ -149,9 +149,9 @@ def cutoffTwo : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → ℝ :=
 
 end BoundarySupplyCore
 
-def actualSlots_BAUGD (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
+def markerStageSlotsWithScale (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
     T V vs ζ Λz θ W g δn n B oM) : BoundaryInteriorSlots S where
-  stageTags := S.stageTags_BAUGD
+  stageTags := S.stageTagsWithScale
   stageCore := fun st =>
     ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st}, S.markerCore7 m
   stageEnlargement := fun st =>
@@ -163,63 +163,63 @@ section Slot
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
   θ W g δn n B oM)
 
-theorem actualSlots_stageCore_BAUGD (st : Fin 3) :
-    (actualSlots_BAUGD S).stageCore st =
+theorem markerStageSlotsWithScale_stageCore (st : Fin 3) :
+    (markerStageSlotsWithScale S).stageCore st =
       ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st}, S.markerCore7 m :=
   rfl
 
-theorem actualSlots_stageEnlargement_BAUGD (st : Fin 3) :
-    (actualSlots_BAUGD S).stageEnlargement st =
+theorem markerStageSlotsWithScale_stageEnlargement (st : Fin 3) :
+    (markerStageSlotsWithScale S).stageEnlargement st =
       ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = st}, S.markerCore8 m :=
   rfl
 
-theorem actualSlots_stageTags_BAUGD : (actualSlots_BAUGD S).stageTags = S.stageTags_BAUGD :=
+theorem markerStageSlotsWithScale_stageTags : (markerStageSlotsWithScale S).stageTags = S.stageTagsWithScale :=
   rfl
 
-theorem actualSlots_cutoff_BAUGD :
-    (actualSlots_BAUGD S).cutoff 0 = S.cutoffZero ∧
-      (actualSlots_BAUGD S).cutoff 1 = S.cutoffOne ∧
-      (actualSlots_BAUGD S).cutoff 2 = S.cutoffTwo :=
+theorem markerStageSlotsWithScale_cutoff :
+    (markerStageSlotsWithScale S).cutoff 0 = S.cutoffZero ∧
+      (markerStageSlotsWithScale S).cutoff 1 = S.cutoffOne ∧
+      (markerStageSlotsWithScale S).cutoff 2 = S.cutoffTwo :=
   ⟨rfl, rfl, rfl⟩
 
-theorem actualSlots_cloud_subset_BAUGD (hΔ : 0 ≤ Δ) (st : Fin 3) :
-    (actualSlots_BAUGD S).stageCore st ⊆ (actualSlots_BAUGD S).stageEnlargement st :=
+theorem markerStageSlotsWithScale_stageCore_subset_stageEnlargement (hΔ : 0 ≤ Δ) (st : Fin 3) :
+    (markerStageSlotsWithScale S).stageCore st ⊆ (markerStageSlotsWithScale S).stageEnlargement st :=
   biUnion_mono subset_rfl fun m _ => S.markerCore7_subset_markerCore8 hΔ m
 
-theorem actualSlots_scale_kept_BAUGD (st : Fin 3) :
-    S.scaleTag ∈ (actualSlots_BAUGD S).stageTags st :=
+theorem scaleTag_mem_markerStageSlotsWithScale_stageTags (st : Fin 3) :
+    S.scaleTag ∈ (markerStageSlotsWithScale S).stageTags st :=
   S.scaleTag_mem_stageTags st
 
 theorem markerCore7_subset_actualSlots_stageCore (m : S.MarkerIdx) :
-    S.markerCore7 m ⊆ (actualSlots_BAUGD S).stageCore (S.markerStage m) :=
+    S.markerCore7 m ⊆ (markerStageSlotsWithScale S).stageCore (S.markerStage m) :=
   subset_biUnion_of_mem (u := S.markerCore7) (show m ∈ {m' : S.MarkerIdx |
     S.markerStage m' = S.markerStage m} from rfl)
 
-theorem mem_actualSlots_stageCore_circle_BAUGD {j q : W.pieceInterior ⊤}
+theorem mem_markerStageSlotsWithScale_stageCore_circle {j q : W.pieceInterior ⊤}
     (hj : j ∈ S.stageCentres 0)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j < 200 * S.rho j)
-    (hη : ‖S.circleEta j q‖ ≤ 7) : q ∈ (actualSlots_BAUGD S).stageCore 0 := by
+    (hη : ‖S.circleEta j q‖ ≤ 7) : q ∈ (markerStageSlotsWithScale S).stageCore 0 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.circle.centres := hj
   exact markerCore7_subset_actualSlots_stageCore S
     (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩) ⟨hd, hη⟩
 
-theorem mem_actualSlots_stageCore_edge_BAUGD {j q : W.pieceInterior ⊤}
+theorem mem_markerStageSlotsWithScale_stageCore_edge {j q : W.pieceInterior ⊤}
     (hj : j ∈ S.stageCentres 1)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j < 100 * Δ * S.rho j)
     (hη : |S.edgeEta j q| ≤ 7 * Δ) (ht : S.edgeHeightRaw q ≤ 7 * Δ) :
-    q ∈ (actualSlots_BAUGD S).stageCore 1 := by
+    q ∈ (markerStageSlotsWithScale S).stageCore 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.edgeB.centres := hj
   exact markerCore7_subset_actualSlots_stageCore S
     (.inr (.inr ⟨j, (Set.Finite.mem_toFinset _).mpr hj'⟩)) ⟨hd, hη, ht⟩
 
-theorem mem_actualSlots_stageCore_slim_BAUGD {j q : W.pieceInterior ⊤}
+theorem mem_markerStageSlotsWithScale_stageCore_slim {j q : W.pieceInterior ⊤}
     (hj : j ∈ S.stageCentres 2)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j < 1000000 * Δ * S.rho j)
-    (hη : |S.slimEta j q| ≤ 7 * (100000 * Δ)) : q ∈ (actualSlots_BAUGD S).stageCore 2 := by
+    (hη : |S.slimEta j q| ≤ 7 * (100000 * Δ)) : q ∈ (markerStageSlotsWithScale S).stageCore 2 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hj' : j ∈ S.family.slim.centres := hj
@@ -230,9 +230,9 @@ theorem stageProj_mem_actualSlots_stageCloud_circle {j q : W.pieceInterior ⊤}
     (hj : j ∈ S.stageCentres 0)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j < 200 * S.rho j)
     (hη : ‖S.circleEta j q‖ ≤ 7) :
-    (actualSlots_BAUGD S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
-      (actualSlots_BAUGD S).stageCloud 0 :=
-  ⟨q, mem_actualSlots_stageCore_circle_BAUGD S hj hd hη, rfl⟩
+    (markerStageSlotsWithScale S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
+      (markerStageSlotsWithScale S).stageCloud 0 :=
+  ⟨q, mem_markerStageSlotsWithScale_stageCore_circle S hj hd hη, rfl⟩
 
 theorem markerCentre_mem_stageCentres (m : S.MarkerIdx) :
     S.markerCentre m ∈ S.stageCentres (S.markerStage m) := by
@@ -243,8 +243,8 @@ theorem markerCentre_mem_stageCentres (m : S.MarkerIdx) :
   · exact (Set.Finite.mem_toFinset _).mp j.2
   · exact (Set.Finite.mem_toFinset _).mp j.2
 
-theorem actualSlots_eq_empty_of_stageCentres_BAUGD {st : Fin 3} (h : S.stageCentres st = ∅) :
-    (actualSlots_BAUGD S).stageCore st = ∅ ∧ (actualSlots_BAUGD S).stageEnlargement st = ∅ := by
+theorem markerStageSlotsWithScale_eq_empty_of_stageCentres {st : Fin 3} (h : S.stageCentres st = ∅) :
+    (markerStageSlotsWithScale S).stageCore st = ∅ ∧ (markerStageSlotsWithScale S).stageEnlargement st = ∅ := by
   have hm : ∀ m : S.MarkerIdx, S.markerStage m ≠ st := by
     intro m hm
     have := markerCentre_mem_stageCentres S m
@@ -257,14 +257,14 @@ theorem actualSlots_eq_empty_of_stageCentres_BAUGD {st : Fin 3} (h : S.stageCent
   · obtain ⟨m, hmst, -⟩ := Set.mem_iUnion₂.mp hp
     exact hm m hmst
 
-def actualSlots_inactiveSlot_BAUGD {D : BoundaryAugmentedData S (actualSlots_BAUGD S)} {st : Fin 3}
+def markerStageSlotsWithScale_inactiveSlot {D : BoundaryAugmentedData S (markerStageSlotsWithScale S)} {st : Fin 3}
     (h : S.stageCentres st = ∅) (Kj : ℕ) (Ξ sg cw : ℝ) : BoundaryStageSlot D st Kj Ξ sg cw :=
-  .inactive (actualSlots_eq_empty_of_stageCentres_BAUGD S h).1
-    (actualSlots_eq_empty_of_stageCentres_BAUGD S h).2
+  .inactive (markerStageSlotsWithScale_eq_empty_of_stageCentres S h).1
+    (markerStageSlotsWithScale_eq_empty_of_stageCentres S h).2
 
-theorem actualSlots_stageCloud_subset_BAUGD (hΔ : 0 ≤ Δ) (st : Fin 3) :
-    (actualSlots_BAUGD S).stageCloud st ⊆ (actualSlots_BAUGD S).stageCloudEnlarged st :=
-  Set.image_mono (actualSlots_cloud_subset_BAUGD S hΔ st)
+theorem markerStageSlotsWithScale_stageCloud_subset (hΔ : 0 ≤ Δ) (st : Fin 3) :
+    (markerStageSlotsWithScale S).stageCloud st ⊆ (markerStageSlotsWithScale S).stageCloudEnlarged st :=
+  Set.image_mono (markerStageSlotsWithScale_stageCore_subset_stageEnlargement S hΔ st)
 
 end Slot
 

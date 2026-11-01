@@ -48,7 +48,7 @@ theorem incomingSlabOfFlowTo_initial (F : FlowTo (I := ThreeModel) (M := P.Carri
     (incomingSlabOfFlowTo F).flow.base.metric 0 = g := F.start
 
 theorem IncomingSlab.singularEndpoint_of_maximal {a s : ℝ}
-    (G : P.IncomingSlab a s) (hmax : IsMaximalAtEndpoint G.lt G.flow) :
+    (G : P.IncomingSlab a s) (hmax : isMaximalAtTerminalTime G.lt G.flow) :
     G.SingularEndpoint := by
   intro L hL d hd
   obtain ⟨b, hdb, hbs⟩ := exists_between hd.2
@@ -76,7 +76,7 @@ theorem exists_closedSlab_or_maximal_incomingSlab
     (P : OrientedThreeStage.{u}) (g : P.Metric) {B : ℝ} (hB : 0 < B) :
     (∃ G : P.ClosedSlab 0 B, G.flow.base.metric 0 = g) ∨
       ∃ (s : ℝ) (G : P.IncomingSlab 0 s), s ≤ B ∧
-        G.flow.base.metric 0 = g ∧ IsMaximalAtEndpoint G.lt G.flow := by
+        G.flow.base.metric 0 = g ∧ isMaximalAtTerminalTime G.lt G.flow := by
   rcases exists_flowTo_beyond_or_maximal_before g B with ⟨T, hBT, F⟩ | ⟨s, F, hsB, hmax⟩
   · let Q := F.some
     have hj := metricCLMSection_jointContMDiffOn_of_chartGram_on

@@ -50,20 +50,20 @@ theorem edgeFaceSet_disjoint_inter_M₂ {Bs : Bases C.toChain}
   obtain ⟨-, hdo⟩ := C.faceFront_closed_disjoint Z.toBoundaryZeroDefining hrd hrd4 hrdc
     hprem hθ
   obtain ⟨hG1', -, -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hend : ∀ e : Bool, CompactSlimChoice.arcEnd e ∈ Icc (0 : ℝ) 1 := by
     intro e
     cases e <;> simp [CompactSlimChoice.arcEnd]
   have hOld : ∀ {p : W.Carrier}, p ∈ Kc.M₂ → ∀ ℓ₁ : Kc.EdgeFaceLabel,
       (∀ j e, ℓ₁ ≠ Sum.inr (Sum.inr (j, e))) → p ∈ Kc.edgeFaceSet ℓ₁ →
-        p ∈ frontier C.toChain.M₁_BIFc := by
+        p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := by
     intro p _ ℓ₁ hℓ₁ hpℓ
     rcases ℓ₁ with k | i | ⟨j, e⟩
     · exact hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hpℓ⟩)
     · exact hF4c ▸ Or.inr (mem_iUnion.mpr ⟨i, hpℓ⟩)
     · exact absurd rfl (hℓ₁ j e)
   have hNew : ∀ {p : W.Carrier}, p ∈ Kc.M₂ → ∀ (j : Fin Kc.arcCount) (e : Bool),
-      p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))) → p ∉ frontier C.toChain.M₁_BIFc := by
+      p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))) → p ∉ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := by
     intro p hpM j e hpℓ
     have hpX : p ∈ Bs.source 2 := hpℓ.1
     have hpy : C.toChain.stageMap 2 p = Kc.arc j (CompactSlimChoice.arcEnd e) :=

@@ -99,9 +99,9 @@ theorem remainder_saturated {cadj : ℝ}
     hKs hKF hDreg hdD Z M₁ M₂ A M₃ hZ hM₁ hM₂ hA hM₃ ?_
   intro p hp hpX p' hp'
   subst hM₂c
-  have hpd : p ∈ Ĉ.circleDomain := Ĉ.mem_circleDomain_of_EFE hpX.1 hpX.2
+  have hpd : p ∈ Ĉ.circleDomain := Ĉ.mem_circleDomain_of_projection_mem_base_and_circleRatio hpX.1 hpX.2
   have hp'd : p' ∈ Ĉ.circleDomain :=
-    Ĉ.mem_circleDomain_of_EFE (by rw [hp']; exact hpX.1) (by rw [hp']; exact hpX.2)
+    Ĉ.mem_circleDomain_of_projection_mem_base_and_circleRatio (by rw [hp']; exact hpX.1) (by rw [hp']; exact hpX.2)
   exact Ĉ.circle_fibre_saturation hβ hd hεr K₃ D₃ hD hKs hKF hDreg hdD ⟨p, hpd⟩ ⟨p', hp'd⟩
     (Subtype.ext (Subtype.ext hp')) hp
 

@@ -36,7 +36,7 @@ private theorem wbN_metric_bounds (r h p η : ℝ) (hr : 0 < r) (hh : 0 ≤ h)
       _ ≤ r * ((1 + η) * h) := mul_le_mul_of_nonneg_left hupper hr.le
       _ = (1 + η) * (r * h) := by ring
 
-theorem wbN_S98 (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0 < R) (hε : 0 < ε)
+theorem metricPullbackError_lt_of_bounded_normalizedCurvatureDerivatives (H : FiniteVolumeHyperbolicModel.{u}) {R ε : ℝ} (k : ℕ) (hR : 0 < R) (hε : 0 < ε)
     {KShi : ℝ} (hKShi : 0 ≤ KShi) :
     ∃ δ' η₀ : ℝ, 0 < δ' ∧ 0 < η₀ ∧
       ∀ {N : Type u} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]

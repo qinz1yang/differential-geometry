@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThreeStage.{u}}
+theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_on_region {P : OrientedThreeStage.{u}}
     {a T : ℝ} (A : P.ClosedSlab a T) (Cgrad : ℝ≥0) {q : ℝ} (hq : 0 < q)
     (U : Set P.Carrier)
     (hgradient : ∀ y ∈ U, ∀ t ∈ Ioo a T, q < A.flow.scalar t y →
@@ -100,7 +100,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThree
         push_cast
         ring
       rw [heq, abs_neg, abs_of_nonneg (by positivity)]
-      exact (ENNReal.ofReal_lt_ofReal_iff hr₀).mpr (Geometry.Metric.div_ceil_lt hr₀)
+      exact (ENNReal.ofReal_lt_ofReal_iff hr₀).mpr (Geometry.Metric.div_lt_of_ceil_div_add_one hr₀)
     · have hpk : A.flow.scalar T (pc k) ≤ m := by
         rw [hmq]
         exact hbelow _ (hmem k)
@@ -111,7 +111,7 @@ theorem OrientedThreeStage.ClosedSlab.exists_rebase_chain_P6L {P : OrientedThree
         exact (ENNReal.ofReal_lt_ofReal_iff hr).mpr ((hmem k).2.trans_lt hxz')
       exact A.scalar_le_six_mul_on_ball_of_gradient_bound_static Cgrad hm
         (le_max_left _ _) U hgradient (pc k) (hU (pc k) hdk) hpk w hw
-    · have h := Geometry.Metric.ceil_mul_le hℓ hr₀
+    · have h := Geometry.Metric.ceil_div_add_one_mul_le hℓ hr₀
       rw [← hNcdef] at h
       linarith
 

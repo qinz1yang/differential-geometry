@@ -42,7 +42,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem eq_metricDifferenceCcTensor_of_inner_eq_add_symm (g₀ g₁ : SmoothRiemannianMetric I M)
     (P : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w = g₀.inner y v w + ccTensorBilinSymm (I := I) g₀ P y v w)
@@ -78,7 +78,7 @@ theorem residualPerturbation_eq_metricDifference (g₀ g₁ : SmoothRiemannianMe
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-theorem ccTensor22_ext_of_operatorFieldApply (g₀ : SmoothRiemannianMetric I M)
+theorem eq_of_operatorFieldApply_eq (g₀ : SmoothRiemannianMetric I M)
     (C D : SmoothCcTensor g₀ 2 2)
     (h : ∀ W : SmoothCcTensor g₀ 0 2,
       operatorFieldApply (I := I) (M := M) g₀ 2 2 C W = operatorFieldApply (I := I) (M := M) g₀ 2 2
@@ -101,9 +101,9 @@ theorem halfRiemannBackgroundDifference_eq_residualFieldSum_add_kernelContractio
             (Equiv.swap (0 : Fin 4) 2) (Equiv.swap (1 : Fin 4) 3)
             (Equiv.swap (0 : Fin 4) 2 * Equiv.swap (1 : Fin 4) 3) 1 := by
   classical
-  have hP := residualPerturbation_eq_metricDifference (I := I) (M := M) g₀ g₁ P htie hPsymm
+  have hP := eq_metricDifferenceCcTensor_of_inner_eq_add_symm (I := I) (M := M) g₀ g₁ P htie hPsymm
   rw [hP]
-  refine ccTensor22_ext_of_operatorFieldApply (I := I) (M := M) g₀ _ _ (fun W => ?_)
+  refine eq_of_operatorFieldApply_eq (I := I) (M := M) g₀ _ _ (fun W => ?_)
   have hprim :=
     DifferentialGeometry.Geometry.Curvature.riemannCoefficientDifference_eq_algebraic_add_curvatureAction_hessian
       (I := I) (M := M) g₀ g₁ P htie hPsymm W

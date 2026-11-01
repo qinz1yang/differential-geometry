@@ -96,7 +96,7 @@ theorem circleCoord_contMDiffOn
   rw [hc']
   exact hd
 
-theorem circle_cutoff_eventuallyEq_KA2_BAUGP
+theorem circleFamilyOn_cutoff_eventuallyEq
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j)) :
     L.circle.cutoff j =ᶠ[𝓝 x]
@@ -107,7 +107,7 @@ theorem circle_cutoff_eventuallyEq_KA2_BAUGP
     L.circle_cutoff_apply hj y
   simp only [h, mem_ball.mp hy, ↓reduceIte]
 
-theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
+theorem slimCentreOn_coord_lipschitz {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) (hσs : 0 ≤ 1 + σs) (y z : X) :
     |c.coord y - c.coord z| ≤ (1 + σs) / ρ j * dist y z := by
   have hrj := hρ j
@@ -131,7 +131,7 @@ theorem slimCentre_coord_lipschitz_KA2_BAUGP {β₁ : ℝ} {j : X}
   change |P.coord y - P.coord z| ≤ (1 + σs) / ρ j * @dist X mX.toDist y z
   linarith
 
-theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X}
+theorem slimCentreOn_abs_coord_lt_of_cutoff_ne_zero {β₁ : ℝ} {j : X}
     (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {y : X} (hy : c.cutoff y ≠ 0) :
     |c.coord y| < 89 * 10 ^ 4 * Δ := by
   let P := c.packet
@@ -146,22 +146,22 @@ theorem slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP {β₁ : ℝ} {j : X
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact (P.cutoff_ne_zero y hy).2
 
-theorem slimFamily_cutoff_eq_KA2_BAUGP
+theorem slimFamilyOn_cutoff_eq
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) : L.slim.cutoff j = (L.slim.centre j hj).cutoff := by
   unfold SlimFamilyOn.cutoff
   rw [dite_eq_left hj]
 
-theorem slim_cutoff_eventuallyEq_KA2_BAUGP
+theorem slimFamilyOn_cutoff_eventuallyEq
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.slim.centres) {x : X} (hx : x ∈ ball j (10 ^ 6 * Δ * ρ j)) :
     L.slim.cutoff j =ᶠ[𝓝 x]
       fun y => slimCutoffProfile ((L.slim.centre j hj).coord y / (10 ^ 5 * Δ)) := by
   filter_upwards [isOpen_ball.mem_nhds hx] with y hy
-  rw [slimFamily_cutoff_eq_KA2_BAUGP L hj, L.slim_cutoff_apply hj y]
+  rw [slimFamilyOn_cutoff_eq L hj, L.slim_cutoff_apply hj y]
   simp only [mem_ball.mp hy, ↓reduceIte]
 
-theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
+theorem EdgeFamilyOn.coord_lipschitz_of_nonneg {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hσc : 0 ≤ 1 + σc) {j : X}
     (hj : j ∈ F.centres) (y z : X) :
     |F.coord j y - F.coord j z| ≤ (1 + σc) / ρ j * dist y z := by
@@ -171,7 +171,7 @@ theorem EdgeFamilyOn.coord_lipschitz_KA2_BAUGP {β : ℕ → ℝ}
     rw [Real.coe_toNNReal _ hσc]
     field_simp
   rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold Collapse.EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -211,7 +211,7 @@ theorem EdgeFamilyOn.height_lipschitz_of_collar {β : ℕ → ℝ}
       (1 + γc) / ρ x * dist y z := fun y z => by
     field_simp
   rw [F.coord_BAUGA_of_mem hj] at hcoord
-  unfold EdgeFamilyOn.coord_BCG1 at hcoord
+  unfold Collapse.EdgeFamilyOn.coordOfMem at hcoord
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

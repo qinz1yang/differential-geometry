@@ -15,7 +15,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-def P5Linked_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
+def hasEventuallyLinkedCanonicalWindows (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ) : Prop :=
   ∀ (D ζ : ℝ) (m : ℕ), 0 < ζ → ∃ T : ℝ, ∀ n, ∃ p : CutoffParameters,
     p.delta = Hp.parameters.delta ∧ p.neckRadius = Hp.parameters.neckRadius ∧
     p.fixed = Hp.parameters.fixed ∧ p.recenterConstant = Hp.parameters.recenterConstant ∧
@@ -25,8 +25,8 @@ def P5Linked_O13 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
         GeometricCutoffRecord (F.tower.history n).toHistory i p,
       ∀ i hi b, linkedCanonicalWindow_O2 ((records i hi).static b)
 
-theorem P5Linked_O13.toP5_O3 {Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ}
-    (h : P5Linked_O13 Hp) : hasLateLargeCapWindows Hp := by
+theorem hasEventuallyLinkedCanonicalWindows.to_hasLateLargeCapWindows {Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ}
+    (h : hasEventuallyLinkedCanonicalWindows Hp) : hasLateLargeCapWindows Hp := by
   intro D ζ m hζ
   obtain ⟨T, hT⟩ := h D ζ m hζ
   refine ⟨T, fun n => ?_⟩

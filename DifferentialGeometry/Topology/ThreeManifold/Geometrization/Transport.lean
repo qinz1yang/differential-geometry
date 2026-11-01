@@ -25,15 +25,15 @@ def GeometricDecomposition.transport
   carrier := D.carrier
   components := D.components
   boundary := D.boundary
-  assembly := D.assembly
+  smoothGluing := D.smoothGluing
   reconstruction := D.reconstruction.trans e
   incompressible := by
     intro i x
     let f : C(M.Carrier, N.Carrier) := ⟨e.val, e.val.continuous⟩
     let b : C(N.Carrier, M.Carrier) := ⟨e.val.symm, e.val.symm.continuous⟩
-    have hf : Function.Injective (FundamentalGroup.map f (D.assembly.torusInPrime D.reconstruction i x)) := by
+    have hf : Function.Injective (FundamentalGroup.map f (D.smoothGluing.torusInPrime D.reconstruction i x)) := by
       exact injective_fundamentalGroup_map_of_leftInverse f b e.val.symm_apply_apply _
-    change Function.Injective (FundamentalGroup.map (f.comp (D.assembly.torusInPrime D.reconstruction i)) x)
+    change Function.Injective (FundamentalGroup.map (f.comp (D.smoothGluing.torusInPrime D.reconstruction i)) x)
     rw [fundamentalGroup_map_comp]
     exact hf.comp (D.incompressible i x)
   leftPiece := D.leftPiece

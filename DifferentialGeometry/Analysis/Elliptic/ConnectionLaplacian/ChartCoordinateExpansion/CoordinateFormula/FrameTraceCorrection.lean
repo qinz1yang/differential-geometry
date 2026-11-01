@@ -272,7 +272,7 @@ private lemma chart_α_proj_lcFrameSelfTraceSummand_eq_coord_sum
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+lemma tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (m : Fin (Module.finrank ℝ E))
@@ -466,7 +466,7 @@ theorem chartFrameTraceΓCorrection_eq_T₀_linear
         (I := I) (M := M) g r s α T₀ Idx Jdx i hb]
       refine Finset.sum_congr rfl (fun m _ => ?_)
       rw [hcoord_eq i m,
-        chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+        tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
           (I := I) (M := M) g r s α T₀ m Idx Jdx hb]
     have hLowerEq : ∀ m, L m = ∑ I', ∑ J', B m I' J' * U I' J' := by
       intro m

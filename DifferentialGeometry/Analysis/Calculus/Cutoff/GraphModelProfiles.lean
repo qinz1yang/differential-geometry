@@ -1,0 +1,201 @@
+import Mathlib.Analysis.InnerProductSpace.Calculus
+import DifferentialGeometry.Analysis.Calculus.Cutoff.EdgeNetworkProfiles
+import DifferentialGeometry.Analysis.Calculus.ScaledCutoffBlock
+
+set_option autoImplicit false
+open Set
+open scoped ContDiff
+
+namespace DifferentialGeometry.Analysis
+
+section Radial
+
+variable {E : Type*} [NormedAddCommGroup E]
+
+theorem contDiff_comp_norm_of_eq_const_near_zero [InnerProductSpace ℝ E] {φ : ℝ → ℝ} (hφ : ContDiff ℝ ∞ φ) {c : ℝ}
+    (hc : 0 < c) (hconst : ∀ t ≤ c, φ t = φ 0) : ContDiff ℝ ∞ (fun x : E => φ ‖x‖) := by
+  rw [contDiff_iff_contDiffAt]
+  intro x
+  by_cases hx : x = 0
+  · subst hx
+    refine (contDiffAt_const (c := φ 0)).congr_of_eventuallyEq ?_
+    filter_upwards [Metric.ball_mem_nhds (0 : E) hc] with y hy
+    rw [Metric.mem_ball, dist_zero_right] at hy
+    exact hconst _ hy.le
+  · exact hφ.contDiffAt.comp x (contDiffAt_norm ℝ hx)
+
+noncomputable def circleCutoffProfile (x : E) : ℝ := edgeHeightProfile ‖x‖
+
+theorem contDiff_circleCutoffProfile [InnerProductSpace ℝ E] : ContDiff ℝ ∞ (circleCutoffProfile (E := E)) := by
+  have hconst : ∀ t ≤ (8 : ℝ), edgeHeightProfile t = edgeHeightProfile 0 := by
+    intro t ht
+    rw [edgeHeightProfile, descendingIntervalProfile_one (by norm_num) ht,
+      descendingIntervalProfile_one (by norm_num) (by norm_num)]
+  exact contDiff_comp_norm_of_eq_const_near_zero edgeProfiles_contDiff.2.1 (by norm_num) hconst
+
+theorem circleCutoffProfile_mem_Icc (x : E) : circleCutoffProfile x ∈ Icc 0 1 :=
+  (edgeProfiles_mem_Icc ‖x‖).2.1
+
+theorem circleCutoffProfile_one {x : E} (hx : ‖x‖ ≤ 8) : circleCutoffProfile x = 1 :=
+  descendingIntervalProfile_one (by norm_num) hx
+
+theorem circleCutoffProfile_zero {x : E} (hx : 9 ≤ ‖x‖) : circleCutoffProfile x = 0 :=
+  descendingIntervalProfile_zero (by norm_num) hx
+
+theorem tsupport_circleCutoffProfile_subset :
+    tsupport (circleCutoffProfile (E := E)) ⊆ Metric.closedBall 0 9 := by
+  apply closure_minimal _ Metric.isClosed_closedBall
+  intro x hx
+  rw [Metric.mem_closedBall, dist_zero_right]
+  by_contra h
+  exact hx (circleCutoffProfile_zero (le_of_lt (lt_of_not_ge h)))
+
+end Radial
+
+section Identities
+
+theorem edgeCutoff_eq_height_of_lt {Δ η t : ℝ} (hΔ : 0 < Δ) (hη : |η| < 8 * Δ) :
+    edgeCoordinateProfile (η / Δ) * edgeHeightProfile (t / Δ) = edgeHeightProfile (t / Δ) := by
+  have h : η / Δ ∈ Icc (-8) 8 := by
+    rw [abs_lt] at hη
+    constructor
+    · rw [le_div_iff₀ hΔ]; linarith
+    · rw [div_le_iff₀ hΔ]; linarith
+  rw [edgeProfiles_plateaus.1 h, one_mul]
+
+theorem jointBlock_support {Δ t Z : ℝ} (hΔ : 0 < Δ)
+    (h : jointHeightProfile (t / Δ) * edgeSumProfile Z ≠ 0) :
+    Δ / 5 < t ∧ t < 9 * Δ ∧ 1 / 2 < Z := by
+  have hh : jointHeightProfile (t / Δ) ≠ 0 := left_ne_zero_of_mul h
+  have hz : edgeSumProfile Z ≠ 0 := right_ne_zero_of_mul h
+  refine ⟨?_, ?_, ?_⟩
+  · by_contra hc
+    exact hh (intervalPlateauProfile_zero_left (by norm_num)
+      ((div_le_iff₀ hΔ).mpr (by linarith [le_of_not_gt hc])))
+  · by_contra hc
+    exact hh (intervalPlateauProfile_zero_right (by norm_num)
+      ((le_div_iff₀ hΔ).mpr (by linarith [le_of_not_gt hc])))
+  · by_contra hc
+    exact hz (edgeSumProfile_zero (le_of_not_gt hc))
+
+end Identities
+
+section ModelBlock
+
+noncomputable def scaledEdgeCoordinateProfile (ℓ : ℝ) (z : ℝ) : ℝ := edgeCoordinateProfile (z / ℓ)
+
+noncomputable def scaledModelBlock (ℓ s : ℝ) : ℝ → WithLp 2 (ℝ × ℝ) :=
+  scaledCutoffBlock s (scaledEdgeCoordinateProfile ℓ)
+
+theorem scaledModelBlock_apply (ℓ s x : ℝ) :
+    scaledModelBlock ℓ s x =
+      WithLp.toLp 2 (edgeCoordinateProfile (x / (s * ℓ)) * x,
+        s * edgeCoordinateProfile (x / (s * ℓ))) := by
+  have h : x / (s * ℓ) = s⁻¹ * x / ℓ := by ring
+  rw [h]
+  rfl
+
+theorem scaledEdgeCoordinateProfile_eq_comp (ℓ : ℝ) :
+    scaledEdgeCoordinateProfile ℓ =
+      edgeCoordinateProfile ∘ (ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ) := by
+  funext z
+  simp [scaledEdgeCoordinateProfile, div_eq_inv_mul]
+
+theorem contDiff_scaledEdgeCoordinateProfile (ℓ : ℝ) :
+    ContDiff ℝ ∞ (scaledEdgeCoordinateProfile ℓ) := by
+  rw [scaledEdgeCoordinateProfile_eq_comp]
+  exact edgeProfiles_contDiff.1.comp (ContinuousLinearMap.contDiff _)
+
+theorem scaledEdgeCoordinateProfile_bounds {ℓ : ℝ} (hℓ : 0 < ℓ) :
+    (∀ x, scaledEdgeCoordinateProfile ℓ x ∈ Icc 0 1) ∧
+    tsupport (scaledEdgeCoordinateProfile ℓ) ⊆ Metric.closedBall 0 (9 * ℓ) ∧
+    (∀ x, ‖fderiv ℝ (scaledEdgeCoordinateProfile ℓ) x‖ ≤ edgeProfileDerivativeBound * ℓ⁻¹) ∧
+    ∀ x, ‖fderiv ℝ (fderiv ℝ (scaledEdgeCoordinateProfile ℓ)) x‖ ≤
+      edgeProfileDerivativeBound * ℓ⁻¹ ^ 2 := by
+  have hP := edgeProfileDerivativeBound_ge_one
+  have hf := edgeProfiles_derivative_le (f := edgeCoordinateProfile) (by simp)
+  have hL : ‖(ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ : ℝ →L[ℝ] ℝ)‖ ≤ ℓ⁻¹ := by
+    rw [norm_smul, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hℓ)]
+    exact (mul_le_mul_of_nonneg_left ContinuousLinearMap.norm_id_le
+      (inv_nonneg.mpr hℓ.le)).trans_eq (mul_one _)
+  have hd (x : ℝ) := linear_precomp_derivative_bounds (ℓ⁻¹ • ContinuousLinearMap.id ℝ ℝ)
+    (edgeProfiles_contDiff.1.of_le (by simp)) (inv_nonneg.mpr hℓ.le) (by linarith)
+    (by linarith) hL hf.1 hf.2 x
+  refine ⟨fun x => (edgeProfiles_mem_Icc _).1, ?_, ?_, ?_⟩
+  · apply closure_minimal _ Metric.isClosed_closedBall
+    intro x hx
+    rw [Metric.mem_closedBall, dist_zero_right, Real.norm_eq_abs]
+    by_contra h
+    apply hx
+    have hx' : 9 < |x / ℓ| := by
+      rw [abs_div, abs_of_pos hℓ, lt_div_iff₀ hℓ]
+      exact lt_of_not_ge h
+    rcases lt_abs.mp hx' with h1 | h1
+    · exact intervalPlateauProfile_zero_right (by norm_num) h1.le
+    · exact intervalPlateauProfile_zero_left (by norm_num) (by linarith)
+  · intro x
+    rw [scaledEdgeCoordinateProfile_eq_comp]
+    exact (hd x).1
+  · intro x
+    rw [scaledEdgeCoordinateProfile_eq_comp]
+    exact (hd x).2
+
+theorem contDiff_scaledModelBlock (ℓ s : ℝ) : ContDiff ℝ ∞ (scaledModelBlock ℓ s) :=
+  contDiff_scaledCutoffBlock (contDiff_scaledEdgeCoordinateProfile ℓ) s
+
+theorem scaledModelBlock_derivative_bounds {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s)
+    (x : ℝ) :
+    ‖fderiv ℝ (scaledModelBlock ℓ s) x‖ ≤ 50 * (edgeProfileDerivativeBound + 1) ∧
+      ‖fderiv ℝ (fderiv ℝ (scaledModelBlock ℓ s)) x‖ ≤
+        50 * (edgeProfileDerivativeBound + 1) := by
+  have hℓ0 : 0 < ℓ := by linarith
+  have hs0 : 0 < s := by linarith
+  have hP := edgeProfileDerivativeBound_ge_one
+  set P := edgeProfileDerivativeBound
+  obtain ⟨hval, hsupp, hfirst, hsecond⟩ := scaledEdgeCoordinateProfile_bounds hℓ0
+  have hinv : ℓ⁻¹ ≤ 1 := inv_le_one_of_one_le₀ hℓ
+  have hinv0 : 0 ≤ ℓ⁻¹ := inv_nonneg.mpr hℓ0.le
+  have h := scaledCutoffBlock_derivative_bounds
+    ((contDiff_scaledEdgeCoordinateProfile ℓ).of_le (by simp)) hs0 (by positivity)
+    (by positivity) (by positivity) hval hsupp hfirst hsecond x
+  have hmul : ℓ * ℓ⁻¹ = 1 := mul_inv_cancel₀ hℓ0.ne'
+  constructor
+  · refine h.1.trans ?_
+    have : (9 * ℓ + 1) * (P * ℓ⁻¹) = 9 * P + P * ℓ⁻¹ := by
+      rw [add_mul, mul_comm P, ← mul_assoc, mul_assoc 9, hmul]; ring
+    rw [this]
+    nlinarith [mul_le_mul_of_nonneg_left hinv (by linarith : (0 : ℝ) ≤ P)]
+  · refine h.2.trans ?_
+    rw [div_le_iff₀ hs0]
+    have : 2 * (P * ℓ⁻¹) + (9 * ℓ + 1) * (P * ℓ⁻¹ ^ 2) = 11 * P * ℓ⁻¹ + P * ℓ⁻¹ ^ 2 := by
+      have : ℓ * ℓ⁻¹ ^ 2 = ℓ⁻¹ := by rw [sq, ← mul_assoc, hmul, one_mul]
+      calc 2 * (P * ℓ⁻¹) + (9 * ℓ + 1) * (P * ℓ⁻¹ ^ 2)
+          = 2 * (P * ℓ⁻¹) + 9 * P * (ℓ * ℓ⁻¹ ^ 2) + P * ℓ⁻¹ ^ 2 := by ring
+        _ = 11 * P * ℓ⁻¹ + P * ℓ⁻¹ ^ 2 := by rw [this]; ring
+    rw [this]
+    have h1 : P * ℓ⁻¹ ≤ P := by nlinarith
+    have h2 : P * ℓ⁻¹ ^ 2 ≤ P := by nlinarith [mul_le_mul hinv hinv hinv0 (by norm_num : (0:ℝ) ≤ 1)]
+    nlinarith
+
+theorem scaledModelBlock_c1_comp_sub_le {X : Type*} [NormedAddCommGroup X] [NormedSpace ℝ X]
+    {ℓ s : ℝ} (hℓ : 1 ≤ ℓ) (hs : 99 / 100 ≤ s) {U V : X → ℝ} {x : X}
+    (hU : DifferentiableAt ℝ U x) (hV : DifferentiableAt ℝ V x) {θ : ℝ} (hθ : 0 ≤ θ)
+    (hclose : ‖U x - V x‖ ≤ θ) (hDclose : ‖fderiv ℝ U x - fderiv ℝ V x‖ ≤ θ)
+    (hDV : ‖fderiv ℝ V x‖ ≤ 2) :
+    max ‖scaledModelBlock ℓ s (U x) - scaledModelBlock ℓ s (V x)‖
+      ‖fderiv ℝ (scaledModelBlock ℓ s ∘ U) x - fderiv ℝ (scaledModelBlock ℓ s ∘ V) x‖ ≤
+      200 * (edgeProfileDerivativeBound + 1) * θ := by
+  have hP := edgeProfileDerivativeBound_ge_one
+  have hW := contDiff_scaledModelBlock ℓ s
+  have hDW : Differentiable ℝ (fderiv ℝ (scaledModelBlock ℓ s)) :=
+    ((contDiff_succ_iff_fderiv (n := 1)).mp (hW.of_le (by simp))).2.2.differentiable
+      (by norm_num)
+  have hb (y : ℝ) := scaledModelBlock_derivative_bounds hℓ hs y
+  refine (c1_comp_sub_le_of_derivative_bounds (hW.differentiable (by simp))
+    hDW hU hV (by linarith) (by linarith) (by norm_num) hθ
+    (fun y => (hb y).1) (fun y => (hb y).2) hclose hDclose hDV).trans ?_
+  nlinarith
+
+end ModelBlock
+
+end DifferentialGeometry.Analysis

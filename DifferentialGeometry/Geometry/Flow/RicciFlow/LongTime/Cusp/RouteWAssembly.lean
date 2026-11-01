@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspCurvatureCV.HbarWFinal
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.HtLeftPacketLeavesWA2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.RouteWAssemblyWA6
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.LocalCollarMapOfScalarBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ExteriorAreaObstructionOfConformalBarrier
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10
+theorem hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -56,10 +56,10 @@ theorem hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10
               C(U, (postStage F.observation s).Carrier)).comp q) w)) →
             r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ))) :
     hasAttainedExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  hasAttainedExteriorAreaObstructionAfter_of_routeW_WA6 K hK δ H hdec L j hj C
+  hasAttainedExteriorAreaObstructionAfter_of_conformal_barrier_and_compact_confinement K hK δ H hdec L j hj C
     (fun M => M.hbarW) (fun M => hpkt_of_leaves H hdec M (h6E M))
 
-theorem hasExteriorAreaObstructionAfter_of_routeW_WA10
+theorem hasExteriorAreaObstructionAfter_of_scalar_radius_bound
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ) (H : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -99,7 +99,7 @@ theorem hasExteriorAreaObstructionAfter_of_routeW_WA10
               C(U, (postStage F.observation s).Carrier)).comp q) w)) →
             r ≤ 2 * Real.pi * Real.sqrt (2 / (3 * σ))) :
     hasExteriorAreaObstructionAfter F (L.decomposition j C) :=
-  (hasAttainedExteriorAreaObstructionAfter_of_routeW_WA10 K hK δ H hdec L j hj C
+  (hasAttainedExteriorAreaObstructionAfter_of_scalar_radius_bound K hK δ H hdec L j hj C
     h6E).toObstruction
 
 end DifferentialGeometry.RicciFlow.LongTime

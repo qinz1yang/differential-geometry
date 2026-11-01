@@ -45,7 +45,7 @@ variable {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {R : Gaf02Rou
 theorem point (B : Gaf02Bases C R) (st : Fin 3) {p : X}
     (hp : p ∈ gafStageDomain5 P.toLocalChartPackets st) :
     C.laterTransport st (C.stageMap st p) ∈ C.finalBase st :=
-  B.later.final_factor st p ▸ B.later.mapsTo_final st hp
+  B.later.projection_eq_laterTransport st p ▸ B.later.mapsTo_base st hp
 
 theorem circle_open_piece (B : Gaf02Bases C R)
     (j : P.toLocalChartFamily.circle.finite_centres.toFinset)
@@ -124,6 +124,6 @@ theorem gaf02Bases_dihedralTiny (Kj : ℕ) :
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, -, -, -, -, -⟩ :=
     exists_gaf02ChainE_row_dihedralTiny Kj
   exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, ⟨C.bases⟩,
-    C.bases.later.mapsTo_final⟩
+    C.bases.later.mapsTo_base⟩
 
 end DifferentialGeometry.Geometry.Collapse

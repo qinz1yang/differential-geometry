@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 
 open private eq_of_mem_Ioo_of_mem_Icc exists_mem_Ioo_not_mem_range exists_stage_nhds exists_transfer_family IsHistoryLGeodesicPrefix HasPrefixFamily isHistoryLGeodesicPrefix_congr hasPrefixFamily_step lo_le_of_lt_b from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private exists_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -47,9 +47,9 @@ theorem IsHistoryLGeodesicOn.truncate (hfk : first ≤ k) (hkl : k ≤ last) (hv
     have hH : T - b' ^ 2 ≤ H.horizon := hba.trans
       ((H.le_stageEndTime_of_mem_stageDomain W.upper).trans (H.stageEndTime_le_horizon _))
     obtain ⟨lo', hlo'⟩ := exists_mem_stageDomain (H := H) h0 hH
-    have h1 : lo ≤ lo' := le_of_mem_stageDomain W.lower hlo' hlowb
-    have h2 : k ≤ lo' := le_of_mem_stageDomain hk hlo' hbv
-    have h3 : lo' ≤ hi := le_of_mem_stageDomain hlo' W.upper hba
+    have h1 : lo ≤ lo' := stageIndex_le_of_mem_stageDomain_of_le W.lower hlo' hlowb
+    have h2 : k ≤ lo' := stageIndex_le_of_mem_stageDomain_of_le hk hlo' hbv
+    have h3 : lo' ≤ hi := stageIndex_le_of_mem_stageDomain_of_le hlo' W.upper hba
     refine ⟨lo', hi, h2, hhi, W.restrict h1 le_rfl h3 le_rfl hab hb'b W.upper hlo',
       show W.a < s ∧ s < b' from ⟨hsW.1, lt_min hsW.2 hs.2⟩, min_le_right _ _, γ,
       fun r (hr : r ∈ Ioo W.a b') => hγ r ⟨hr.1, hr.2.trans_le hb'b⟩, fun j r hr => ?_⟩
@@ -57,13 +57,13 @@ theorem IsHistoryLGeodesicOn.truncate (hfk : first ≤ k) (hkl : k ≤ last) (hv
       ⟨hr.1, hr.2.trans (regularizedStageEnd_le_of_le hb'0 hb'b j.val)⟩
   · rcases eq_or_lt_of_le h12 with h | h
     · subst h
-      obtain rfl : k = first := le_antisymm (le_of_mem_stageDomain hk hlower le_rfl)
-        (le_of_mem_stageDomain hlower hk le_rfl)
+      obtain rfl : k = first := le_antisymm (stageIndex_le_of_mem_stageDomain_of_le hk hlower le_rfl)
+        (stageIndex_le_of_mem_stageDomain_of_le hlower hk le_rfl)
       exact hcont
     · obtain ⟨lo, hi, hlo, hhi, W, hvW, -, γ, hγ, heq⟩ := hwin v₁ ⟨hv₁, h⟩
       have hkI : T - v₁ ^ 2 ∈ Icc (H.time k) (H.stageEndTime k) :=
         ⟨H.time_le_of_mem_stageDomain hk, H.le_stageEndTime_of_mem_stageDomain hk⟩
-      have hkW := LWindow.mem_range_of_mem_Icc W hvW hkI
+      have hkW := LWindow.mem_range_of_mem_clock_Icc W hvW hkI
       have hlt : T - v₁ ^ 2 < H.stageEndTime k := by
         cases k using Fin.lastCases with
         | last =>
@@ -149,7 +149,7 @@ private theorem exists_hasPrefixFamily_base_lt {Z₀ : ThreeSpace} {m : ℝ} (hv
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hc₁a : W₀.a < c₁ := by rw [ha₀]; exact hc₁.1
   have hk₀ : lo₀ ≤ k₀ ∧ k₀ ≤ last :=
-    LWindow.mem_range_of_mem_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
   set η₀ := min η (W₀.b - c₁) with hη₀def
   have hη₀ : 0 < η₀ := lt_min hη (by linarith)
   have hη₀η : η₀ ≤ η := min_le_left _ _
@@ -298,7 +298,7 @@ private theorem isHistoryLGeodesicOn_of_prefix
   obtain ⟨hcross, hwin, lo₀, hlo₀, W₀, x, Zx, ha₀, hb₀, hx, hZx, hdom, hbase⟩ := hP
   have hkd : T - c ^ 2 ∈ H.stageDomain k := H.mem_stageDomain_of_mem_Ioo hk
   have key : ∀ {lo hi : Fin (H.eventCount + 1)} (W : H.LWindow lo hi T), W.b ≤ c → k ≤ lo :=
-    fun W hb => le_of_mem_stageDomain hkd W.lower
+    fun W hb => stageIndex_le_of_mem_stageDomain_of_le hkd W.lower
       (sub_le_sub_left (pow_le_pow_left₀ (W.nonneg.trans W.lt.le) hb 2) T)
   refine ⟨⟨hkd, fun i hf hl => hcross i (hfk.trans hf) hl ?_, fun s hs => ?_, hcont⟩,
     lo₀, key W₀ hb₀, W₀, x, Zx, ha₀, hx, hZx, hdom, fun j r hr => hbase j hr⟩
@@ -341,7 +341,7 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
   have hcpos : 0 < c := W'.nonneg.trans_lt hc
   have hkc := hηk c ⟨by linarith only [hη], by linarith only [hη]⟩
   have hk' : lo' ≤ k ∧ k ≤ hi' :=
-    LWindow.mem_range_of_mem_Icc W' ⟨hc, hcc'.trans hc'b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W' ⟨hc, hcc'.trans hc'b⟩ ⟨hkc.1.le, hkc.2.le⟩
   set η₀ := min η (min (c - W'.a) (min (W'.b - c) (v - c))) with hη₀
   have hη₀pos : 0 < η₀ := lt_min hη (lt_min (by linarith only [hc])
     (lt_min (by linarith only [hcc', hc'b]) (by linarith only [hcc', hc'v])))
@@ -389,7 +389,7 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
   obtain ⟨k', η₂, hη₂, -, hη₂k'⟩ := exists_stage_nhds hc'pos hc'0 hc'h hne
   have hkc' := hη₂k' c' ⟨by linarith only [hη₂], by linarith only [hη₂]⟩
   have hk'' : lo' ≤ k' ∧ k' ≤ hi' :=
-    LWindow.mem_range_of_mem_Icc W' ⟨hc.trans hcc', hc'b⟩ ⟨hkc'.1.le, hkc'.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W' ⟨hc.trans hcc', hc'b⟩ ⟨hkc'.1.le, hkc'.2.le⟩
   have hk'k : k' ≤ k := by
     by_contra h
     have h1 := stageEndTime_le_time_of_lt (not_le.1 h)
@@ -431,10 +431,10 @@ private theorem exists_window_family_step {Z₀ : ThreeSpace} {c c' : ℝ}
         rw [Real.sq_sqrt (Real.sqrt_pos.1 hwpos).le]
         ring
       have hwW : Real.sqrt (T - H.time i.succ) ∈ Ioo W'.a W'.b := ⟨hc.trans h, h2.trans hc'b⟩
-      have hold := LWindow.mem_range_of_mem_Icc W' hwW (j := i.castSucc) (by
+      have hold := LWindow.mem_range_of_mem_clock_Icc W' hwW (j := i.castSucc) (by
         rw [hT, stageEndTime_castSucc]
         exact ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩)
-      have hnew := LWindow.mem_range_of_mem_Icc W' hwW (j := i.succ) (by
+      have hnew := LWindow.mem_range_of_mem_clock_Icc W' hwW (j := i.succ) (by
         rw [hT]
         exact ⟨le_rfl, H.time_le_stageEndTime _⟩)
       rw [hA'gt Z _ _ hold h, hA'gt Z _ _ hnew h]
@@ -523,7 +523,7 @@ theorem exists_contMDiffOn_window_family_historyLCurve (hv : 0 < v)
     linarith
   obtain ⟨k', η₂, hη₂, -, hη₂k'⟩ := exists_stage_nhds hc'pos hc'0 hc'h hne'
   have hk'I := hη₂k' c' ⟨by linarith, by linarith⟩
-  have hk'W : lo ≤ k' ∧ k' ≤ hi := LWindow.mem_range_of_mem_Icc W ⟨hsW.1.trans hc'.1, hc'.2⟩
+  have hk'W : lo ≤ k' ∧ k' ≤ hi := LWindow.mem_range_of_mem_clock_Icc W ⟨hsW.1.trans hc'.1, hc'.2⟩
     ⟨hk'I.1.le, hk'I.2.le⟩
   have hfk' : first ≤ k' := hlo.trans hk'W.1
   have hk'l : k' ≤ last := hk'W.2.trans hhi
@@ -600,10 +600,10 @@ theorem exists_contMDiffOn_seam_window_family_historyLCurve (hv : 0 < v)
   have hT : T - w ^ 2 = H.time i.succ := by
     rw [hwdef, Real.sq_sqrt (Real.sqrt_pos.1 hw.1).le]
     ring
-  have hold := LWindow.mem_range_of_mem_Icc W hwW (j := i.castSucc) (by
+  have hold := LWindow.mem_range_of_mem_clock_Icc W hwW (j := i.castSucc) (by
     rw [hT, stageEndTime_castSucc]
     exact ⟨(H.time_strictMono i.castSucc_lt_succ).le, le_rfl⟩)
-  have hnew := LWindow.mem_range_of_mem_Icc W hwW (j := i.succ) (by
+  have hnew := LWindow.mem_range_of_mem_clock_Icc W hwW (j := i.succ) (by
     rw [hT]
     exact ⟨le_rfl, H.time_le_stageEndTime _⟩)
   have hend : H.time i.succ < H.stageEndTime i.succ := by

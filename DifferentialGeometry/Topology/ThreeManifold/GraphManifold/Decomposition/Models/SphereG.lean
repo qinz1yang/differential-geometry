@@ -20,7 +20,7 @@ theorem spherePrepared_rows : spherePrepared.rows = sphereRowsW sphereJunctions 
 def sphereSafe : ProducerSafeNeighbourhoods spherePrepared.rows :=
   (exists_safeNeighbourhoods spherePrepared.rows).some
 
-def sphereAdapted : AdaptedEdgeRimDataV2 spherePrepared sphereSafe :=
+def sphereAdapted : AdaptedEdgeRimWithLocalCorners spherePrepared sphereSafe :=
   (exists_adaptedEdgeRimData spherePrepared sphereSafe).some
 
 def sphereVertices : VertexLayer sphereW :=
@@ -65,7 +65,7 @@ def sphereArcs : ArcLayer sphereW sphereAdapted.edges sphereAdapted.circ
 def sphereCertificate : StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
   strongCertificateOfAdapted spherePrepared sphereSafe sphereAdapted
 
-theorem sphereCertificate_assembly_X143 : sphereCertificate =
+theorem sphereCertificate_eq_strongCertificateOfRemainingLabelled : sphereCertificate =
     strongCertificateOfRemainingLabelled spherePrepared.rows
       spherePrepared.globalFaces sphereSafe sphereVertices sphereVertexLink
       spherePorts sphereAdapted sphereSeams sphereFaces sphereSeamFacesLink
@@ -132,12 +132,12 @@ theorem sphereCertificate_endDisk (h : Fin sphereAdapted.edges.handleCount) (b :
       (sphereAdapted.components.endOfHandle h b).1 :=
   sphereAdapted.components.endDisk_eq h b
 
-theorem sphereCertificate_endpoint_label_X143 (h : Fin sphereAdapted.edges.handleCount) (b :
+theorem sphereCertificate_endOfHandle_eq_labelled_endOfCorner (h : Fin sphereAdapted.edges.handleCount) (b :
   Bool) :
     sphereAdapted.components.endOfHandle h b = sphereAdapted.labelled.endOfCorner
       (sphereCertificate.1.handleCorner h b) := by
   rw [← sphereAdapted.components_eq]
-  exact sphereAdapted.labelled.endpoint_label h b
+  exact sphereAdapted.labelled.handleEnd_eq_endOfCorner h b
 
 theorem sphereCertificate_owner (h : Fin sphereAdapted.edges.handleCount) (b : Bool) :
     sphereVertexLink.index (sphereCertificate.1.handleEnd h b) =

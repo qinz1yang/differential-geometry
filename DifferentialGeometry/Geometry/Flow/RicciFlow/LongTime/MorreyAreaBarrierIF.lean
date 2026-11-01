@@ -69,7 +69,7 @@ theorem exists_C1_barrier_of_window {t₀ : ℝ} (ht₀ : T ≤ t₀)
       ((⟨ι, ι.contMDiff.continuous⟩ : C((postStage O t₀).Carrier, (postStage O s).Carrier)).comp
         ((⟨Φ s, (Φ s).contMDiff.continuous⟩ :
           C((postStage O t₀).Carrier, (postStage O t₀).Carrier)).comp u)) :=
-    DiskWeakJordanTrace.map_K8 (φ := fun p => ι (Φ s p)) hγι (fun _ => rfl) hut
+    DiskWeakJordanTrace.map (φ := fun p => ι (Φ s p)) hγι (fun _ => rfl) hut
   have hrg : range
       ((⟨ι, ι.contMDiff.continuous⟩ : C((postStage O t₀).Carrier, (postStage O s).Carrier)).comp
         ((⟨Φ s, (Φ s).contMDiff.continuous⟩ :

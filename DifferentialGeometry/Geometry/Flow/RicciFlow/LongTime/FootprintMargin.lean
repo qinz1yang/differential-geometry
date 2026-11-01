@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalConstants
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenProducerP6HE
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScaleSepP6SS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

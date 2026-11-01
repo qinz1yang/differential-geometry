@@ -136,7 +136,7 @@ private theorem projected_affine_geodesic_properties
     rw [hspeed]
     nlinarith only [ha]
 
-theorem quarter_negative : (-1 / 4 : ℝ) < 0 := by norm_num
+theorem neg_one_div_four_lt_zero : (-1 / 4 : ℝ) < 0 := by norm_num
 
 private theorem contMDiff_geodFromTo (x y : H₃) (hxy : x ≠ y) :
     ContMDiff 𝓘(ℝ, ℝ) I₃ ∞ (HyperbolicConvexity.geodFromTo x y hxy) := by
@@ -165,7 +165,7 @@ theorem normalizedUniversalCoverProjection_rayTo_half_unit_geodesic
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -180,22 +180,22 @@ theorem normalizedUniversalCoverProjection_rayTo_half_unit_geodesic
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))) (y : H₃) (ξ : B₃),
-      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative
+      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
         x₀ hsec i (rayTo y ξ (t / 2))
       ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
         ∀ t : ℝ, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1 := by
   dsimp only
   intro i y ξ
-  let F := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let F := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hF : IsLocalDiffeomorph I₃ I ∞ F :=
-    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) quarter_negative x₀ hsec i
+    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hpres (p : H₃) (v w : TangentSpace I₃ p) :
       g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) =
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p w) := by
-    have h := normalizedUniversalCoverProjection_inner g hg (-1 / 4) quarter_negative x₀ hsec i p v w
+    have h := normalizedUniversalCoverProjection_inner g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i p v w
     have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
     rw [hfactor] at h
     exact h
@@ -223,7 +223,7 @@ theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -238,14 +238,14 @@ theorem normalizedUniversalCoverProjection_rayTo_neg_half_unit_geodesic
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))) (y : H₃) (ξ : B₃),
-      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative
+      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
         x₀ hsec i (rayTo y ξ (-t / 2))
       ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
         ∀ t : ℝ, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1 := by
   dsimp only
   intro i y ξ
-  let F := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let F := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let γh : ℝ → M := fun t => F (rayTo y ξ (t / 2))
   let γn : ℝ → M := fun t => γh (-t)
   have hh : ContMDiff 𝓘(ℝ, ℝ) I ∞ γh ∧ IsGeodesic g γh ∧
@@ -299,7 +299,7 @@ theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -314,22 +314,22 @@ theorem normalizedUniversalCoverProjection_geodFromTo_half_unit_geodesic
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))) (x y : H₃) (hxy : x ≠ y) (a : ℝ),
-      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative
+      let γ := fun t : ℝ => normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero
         x₀ hsec i (HyperbolicConvexity.geodFromTo x y hxy (a + t / 2))
       ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
         ∀ t : ℝ, g.inner (γ t) (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ))
           (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)) = 1 := by
   dsimp only
   intro i x y hxy a
-  let F := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let F := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hF : IsLocalDiffeomorph I₃ I ∞ F :=
-    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) quarter_negative x₀ hsec i
+    normalizedUniversalCoverProjection_isLocalDiffeomorph g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hpres (p : H₃) (v w : TangentSpace I₃ p) :
       g.inner (F p) (mfderiv I₃ I F p v) (mfderiv I₃ I F p w) =
       4 * Hyperboloid.riemannianMetric.inner ((Hyperboloid.hUpperDiffeomorph 3) p)
         (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p v)
         (mfderiv I₃ I₃ (Hyperboloid.hUpperDiffeomorph 3) p w) := by
-    have h := normalizedUniversalCoverProjection_inner g hg (-1 / 4) quarter_negative x₀ hsec i p v w
+    have h := normalizedUniversalCoverProjection_inner g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i p v w
     have hfactor : (-(-1 / 4 : ℝ))⁻¹ = 4 := by norm_num
     rw [hfactor] at h
     exact h

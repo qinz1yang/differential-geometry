@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AssemblyFC42Final
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold.Closure.RowSFR
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TorusBundleRawApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
@@ -16,14 +16,14 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem nonempty_rawGraphPresentation_of_fc41_row_SFR
+theorem nonempty_rawGraphPresentation_of_rimProduct_of_noClosedZeroVertex
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : BoundaryTori W n}
     (D : DecompositionCertificate W E) (hnz : ∀ k C, D.vertex k ≠ .closedZero C)
     (hprod : D.RimProduct) : Nonempty (RawGraphPresentation W) := by
   obtain ⟨-, -, -, -, -, -, -, -, -, -, -, hS5, hN2, hN3, hA4, hA3, hL1, -⟩ := row.{u}
   exact nonempty_rawGraphPresentation_of_rimProduct_of_steps hL1 hS5 hN2 hN3 hA4 hA3 W D hnz hprod
 
-theorem exists_rawGraphPresentation_or_closedGeometric_of_fc41_row_SFR
+theorem exists_rawGraphPresentation_or_closedGeometric_of_rimProduct
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier] {n : ℕ} {E : BoundaryTori W n}
     (D : DecompositionCertificate W E) (hprod : D.RimProduct) :
     Nonempty (RawGraphPresentation W) ∨

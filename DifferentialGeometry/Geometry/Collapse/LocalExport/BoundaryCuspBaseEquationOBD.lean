@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightSlim
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedCloudKernel
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreChainEApplicationsBGR

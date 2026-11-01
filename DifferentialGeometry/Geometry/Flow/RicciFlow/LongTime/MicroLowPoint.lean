@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalNbhdLarge
-import DifferentialGeometry.Geometry.Comparison.KL83Core_CX7
+import DifferentialGeometry.Geometry.Comparison.NoncollapsedAlmostEuclideanSubball
 import DifferentialGeometry.Geometry.Comparison.Volume.LargeTriggerSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84Sub86Spatial
 import DifferentialGeometry.Topology.ThreeManifold.EventData

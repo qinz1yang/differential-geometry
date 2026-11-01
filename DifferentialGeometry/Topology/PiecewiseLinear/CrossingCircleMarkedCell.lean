@@ -19,7 +19,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.ParametricTriangleHeightCut
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleCells
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleLinks
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingCircleMarkedCellHits
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Endpoint
+import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.SeparatingPolygonDisk
 import DifferentialGeometry.Topology.PiecewiseLinear.SimplexSlabDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
@@ -180,9 +180,9 @@ theorem exists_marked_derived_crossing_cell
     · have hh := hb1 i
       rw [← hleaf1 i] at hh
       simpa using hh
-  · rw [image_union, hGr 0, hGr 2, ← cone_union]
+  · rw [image_union, hGr 0, hGr 2, ← coneSet_union]
     exact hwhole.1.symm
-  · rw [image_union, hGr 1, hGr 3, ← cone_union]
+  · rw [image_union, hGr 1, hGr 3, ← coneSet_union]
     exact hwhole.2.symm
 
 end DifferentialGeometry.Topology.PiecewiseLinear

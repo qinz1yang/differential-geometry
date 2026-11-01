@@ -46,13 +46,13 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
 theorem stageMap_ident (B : ClosedBases74 S) (j : Fin 3) (p : M.X) :
     S.toE.toRowsSource.stageMap j p =
       S.chain.toChain.laterTransport j (S.chain.toChain.stageMap j p) :=
-  B.later.final_factor j p
+  B.later.projection_eq_laterTransport j p
 
 theorem mapsTo (B : ClosedBases74 S) (j : Fin 3) :
     MapsTo (S.toE.toRowsSource.stageMap j)
       (gafStageDomain5 S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartPackets j)
       (S.chain.toChain.finalBase j) :=
-  B.later.mapsTo_final j
+  B.later.mapsTo_base j
 
 theorem fibre_eq (B : ClosedBases74 S) {j : Fin 3}
     {w₀ : BlockSpace (fun _ : CGPTag S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily

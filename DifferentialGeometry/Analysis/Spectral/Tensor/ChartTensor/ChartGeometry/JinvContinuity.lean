@@ -56,7 +56,7 @@ theorem chartJinv_wrapped_centre_eq
       (trivializationAt E (TangentSpace I) α).symmL ℝ b₀
         : E →L[ℝ] E) =
     chartTrivializationLinearMapSymm (I := I) (M := M) α b₀ := by
-  rw [tangent_clmAt_self_eq_one (I := I) (M := M) b₀]
+  rw [tangent_continuousLinearMapAt_self_eq_one (I := I) (M := M) b₀]
   ext v
   rfl
 

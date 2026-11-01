@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hpi03_discrete_of_step_v4_O24 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_dyadic_approximation_sequence_of_two_step_extension {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (hstep : ∃ β : ℝ → ℝ, (∀ t, 0 < β t) ∧
       (∀ T' : ℝ, ∃ t : ℝ, T' ≤ t ∧ 0 < t ∧

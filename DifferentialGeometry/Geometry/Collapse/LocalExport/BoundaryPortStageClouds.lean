@@ -74,16 +74,16 @@ theorem stage_cloud_metric_comparability
       sg * ρ (sel x) / (5 / 3) ≤ sg * ρ (sel y) ∧ sg * ρ (sel y) ≤ (5 / 3) * (sg * ρ (sel x)) := by
   fin_cases st
   · intro x hx y hy hd
-    have huniv := cgpProjMap_univ_GAF_BAUGP L Z
+    have huniv := projectedGlobalMap_univ L Z
     have hx' : globalBlockMap L Z (sel x) = x :=
       (congrFun huniv (sel x)).symm.trans (hsel x hx)
     have hy' : globalBlockMap L Z (sel y) = y :=
       (congrFun huniv (sel y)).symm.trans (hsel y hy)
     obtain ⟨hr, -, hmc⟩ := first_cloud_scale_control L Z hsg hLsg
-    have hrx : scaleRadius (cgpScaleTag_BAUGP L Z) sg x = sg * ρ (sel x) :=
-      (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hx').symm.trans (hr (sel x))
-    have hry : scaleRadius (cgpScaleTag_BAUGP L Z) sg y = sg * ρ (sel y) :=
-      (congrArg (scaleRadius (cgpScaleTag_BAUGP L Z) sg) hy').symm.trans (hr (sel y))
+    have hrx : scaleRadius (scaleBlockTag L Z) sg x = sg * ρ (sel x) :=
+      (congrArg (scaleRadius (scaleBlockTag L Z) sg) hx').symm.trans (hr (sel x))
+    have hry : scaleRadius (scaleBlockTag L Z) sg y = sg * ρ (sel y) :=
+      (congrArg (scaleRadius (scaleBlockTag L Z) sg) hy').symm.trans (hr (sel y))
     have h := hmc x ⟨sel x, hx'⟩ y ⟨sel y, hy'⟩ (by rw [hrx, hry]; exact hd)
     rwa [hrx, hry] at h
   · exact edge_cloud_selected_radius_control L Z hΔ hΛ hsmall sel hsel hsg hL' hLsg

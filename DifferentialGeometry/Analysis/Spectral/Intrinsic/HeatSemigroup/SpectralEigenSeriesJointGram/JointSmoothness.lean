@@ -245,7 +245,7 @@ theorem spectralChartComponent_tendsto
 
 open DifferentialGeometry.Analysis.Parabolic.TensorSpectral in
 open DifferentialGeometry.Analysis.Sobolev.Chart in
-theorem spectralPartialSum_ccTensorBilinSymm_tendsto
+theorem tendsto_ccTensorBilinSymm_spectralPartialSum
     (g : SmoothRiemannianMetric I M) (u : TensorL2 0 2 g)
     (hu : ∀ σ : ℝ, ∀ hσ : 0 ≤ σ,
       ∃ v : TensorHs (I := I) (M := M) g 0 2 σ,
@@ -380,7 +380,7 @@ private theorem realizedChartGramIncrement_eigenSeries_eq
           eigenChartIncrementMode (I := I) (M := M) g φ α i' j' i q)
       Filter.atTop
       (𝓝 (ccTensorBilinSymm (I := I) g (T_rep t) x vv ww)) := by
-    have h := spectralPartialSum_ccTensorBilinSymm_tendsto
+    have h := tendsto_ccTensorBilinSymm_spectralPartialSum
       (I := I) (M := M) g u hu (T_rep t) hTrep_u x vv ww
     refine h.congr (fun n => (hpartial n))
   set Ω : Set E := interior (extChartAt I α).target with hΩ_def

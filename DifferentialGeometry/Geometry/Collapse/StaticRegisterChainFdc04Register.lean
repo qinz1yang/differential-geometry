@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem register_yields_fdc04_FD4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_register_with_stage_row (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -31,14 +31,14 @@ theorem register_yields_fdc04_FD4 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∃ Hm : ∀ B : ClosedBases74 S,
               ClosedFdcMemberFacts74 S B, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S),
-              type_of% (S.fdc04_row_at_OCL_FD4 B N.strategy_below N.nb_eq N.cw_eq N.eps_lt
+              type_of% (S.stage_row_facts B N.strategy_below N.nb_eq N.cw_eq N.eps_lt
                 (le_trans (by norm_num) hK) Ab ((Hm B).facts _)) :=
   (register_yields_fdcFacts K hK A hA Wseq gseq hf hg).imp fun T hT R =>
     (hT.2.2.2 R).imp fun εr h1 => h1.imp fun δ h2 => h2.imp fun Λz h3 =>
       ⟨h3.1, h3.2.1, h3.2.2.imp fun n hn m hm => (hn m hm).imp fun M h4 =>
         ⟨h4.1, fun x₀ => (h4.2 x₀).imp fun S h5 =>
           ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun B Ab =>
-            S.fdc04_row_at_OCL_FD4 B N.strategy_below N.nb_eq N.cw_eq N.eps_lt
+            S.stage_row_facts B N.strategy_below N.nb_eq N.cw_eq N.eps_lt
               (le_trans (by norm_num) hK) Ab ((h5.2.2 B).facts _)⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

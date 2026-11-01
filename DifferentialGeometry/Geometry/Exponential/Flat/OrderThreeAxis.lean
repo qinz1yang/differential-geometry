@@ -32,7 +32,7 @@ theorem orderThree_normalizer_preserves_axis (L K : E3 ≃ₗᵢ[ℝ] E3)
       change L (L.symm (K q)) = L (K q) at he
       rw [L.apply_symm_apply] at he
       exact he.symm
-  obtain ⟨a, ha⟩ := Affine.fixedVector_uniqueLine_of_cube L hp hne hpos q (K q) hq hfixq hf
+  obtain ⟨a, ha⟩ := Affine.eq_smul_of_fixed_of_order_three L hp hne hpos q (K q) hq hfixq hf
   have hm : |a| * ‖q‖ = 1 * ‖q‖ := by
     have hn := K.norm_map q
     rw [ha, norm_smul, Real.norm_eq_abs] at hn

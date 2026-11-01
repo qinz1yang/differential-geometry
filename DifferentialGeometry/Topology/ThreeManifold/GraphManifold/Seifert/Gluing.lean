@@ -280,21 +280,21 @@ private theorem snd_eq_zero_of_mem_seamSurface {p : Torus × ℝ} (hp : p ∈ si
   rw [← (G.seam j).toPartialEquiv.injOn
     (G.mem_seam_source j (zero_mem_signedCollarSource t)) (G.mem_seam_source j hp) ht]
 
-theorem prod_Ioo_subset {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
+theorem prod_univ_Ioo_subset_signedCollarSource {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1) :
     (Set.univ : Set Torus) ×ˢ Set.Ioo a b ⊆ signedCollarSource :=
   fun _ hp => ⟨lt_of_le_of_lt ha hp.2.1, lt_of_lt_of_le hp.2.2 hb⟩
 
 private theorem isPathConnected_seam_image {a b : ℝ} (ha : -1 ≤ a) (hab : a < b)
     (hb : b ≤ 1) : IsPathConnected (G.seam j '' ((Set.univ : Set Torus) ×ˢ Set.Ioo a b)) :=
   (isPathConnected_univ.prod ((convex_Ioo a b).isPathConnected (Set.nonempty_Ioo.mpr hab))).image'
-    ((G.continuousOn_seam j).mono fun _ hp => G.mem_seam_source j (prod_Ioo_subset ha hb hp))
+    ((G.continuousOn_seam j).mono fun _ hp => G.mem_seam_source j (prod_univ_Ioo_subset_signedCollarSource ha hb hp))
 
 private theorem seam_image_subset_compl {a b : ℝ} (ha : -1 ≤ a) (hb : b ≤ 1)
     (h0 : (0 : ℝ) ∉ Set.Ioo a b) :
     G.seam j '' ((Set.univ : Set Torus) ×ˢ Set.Ioo a b) ⊆ (G.seamSurface j)ᶜ := by
   rintro _ ⟨p, hp, rfl⟩ hs
   apply h0
-  rw [← G.snd_eq_zero_of_mem_seamSurface j (prod_Ioo_subset ha hb hp) hs]
+  rw [← G.snd_eq_zero_of_mem_seamSurface j (prod_univ_Ioo_subset_signedCollarSource ha hb hp) hs]
   exact hp.2
 
 theorem isPathConnected_seamCollar : IsPathConnected (G.seamCollar j) := by

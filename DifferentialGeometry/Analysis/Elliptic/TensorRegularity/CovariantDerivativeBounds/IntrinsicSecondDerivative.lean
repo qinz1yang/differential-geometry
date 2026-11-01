@@ -149,7 +149,7 @@ private lemma iteratedFDeriv_u_continuousOn
   have hU_open : IsOpen U := chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm) U :=
-    u_contDiffOn_goodSet (I := I) α B
+    contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B
   have hk_le : ((k : ℕ) : WithTop ℕ∞) ≤ ∞ := by
     show ((k : ℕ) : WithTop ℕ∞) ≤ ((⊤ : ℕ∞) : WithTop ℕ∞)
     have h1 : ((k : ℕ) : ℕ∞) ≤ (⊤ : ℕ∞) := le_top
@@ -302,7 +302,7 @@ theorem intrinsic_piece_iteratedFDeriv_two_bound
     obtain ⟨hu0_le, hu1_le, hu2_le⟩ := hC_bound b hb.1
     exact (iteratedFDeriv_two_fderiv_apply_norm_le F u U x
       (R_contDiffOn_goodSet (I := I) (M := M) g r s α T)
-      (u_contDiffOn_goodSet (I := I) α B)
+      (contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B)
       (chartLeviCivitaGoodSet_image_isOpen (I := I) α) ⟨b, hb.2, rfl⟩).trans
       (three_product_sum_le hC_nn (norm_nonneg _) (norm_nonneg _) (norm_nonneg _)
         hu0_le hu1_le hu2_le)

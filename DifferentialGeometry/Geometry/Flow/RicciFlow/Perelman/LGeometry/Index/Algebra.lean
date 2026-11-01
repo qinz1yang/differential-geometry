@@ -562,7 +562,7 @@ theorem exists_lRegularizedIndex_split_lt_zero_of_cross_pos
         lRegularizedIndex S T alpha (fun s ↦ k • W s)
           (fun s ↦ k • W s) c b < 0 := by
   let Q := lRegularizedIndex S T alpha W W a b
-  obtain ⟨k, hk⟩ := Analysis.ODE.exists_quad_neg hYW (Q := Q)
+  obtain ⟨k, hk⟩ := Analysis.ODE.exists_quadratic_neg_of_pos_linear_term hYW (Q := Q)
   refine ⟨k, ?_⟩
   have hprefix := lRegularizedIndex_add_smul_self (I := I) S T k alpha Y W a c hY hW
     hYYint hYWint hWWac

@@ -57,7 +57,7 @@ def metricLoweredConnectionDifferenceCoefficient (g₀ g₁ : SmoothRiemannianMe
 omit [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma connectionDifferenceLoweredCc_unitModel (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+lemma unitModel_metricLoweredConnectionDifferenceCoefficient (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     unitModel (I := I) (M := M) g₀ 3 (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x =
       Tensor0SSpace.toModel (DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector (I := I) g₀ g₁ x) := by
   rw [unitModel]
@@ -80,7 +80,7 @@ private lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothR
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [connectionDifferenceLoweredCc_unitModel]
+  rw [unitModel_metricLoweredConnectionDifferenceCoefficient]
   rw [Tensor0SSpace.toModel_apply_model_vector]
   rfl
 

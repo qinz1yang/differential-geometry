@@ -146,9 +146,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) {b : Fin P.cusp.count}
+variable (P : BoundaryCollar W g K A w₀ ε) {b : Fin P.cusp.count}
 
 theorem mfderiv_coreLevelT_ne_zero_of_mem_closedStrip (hε : ε ≤ 1 / 1000)
     {u : W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
@@ -235,15 +235,15 @@ theorem mfderiv_coreLevelT_ne_zero_of_mem_closedStrip (hε : ε ≤ 1 / 1000)
   apply ne_of_gt
   linarith only [e3, hR, hc₃]
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 section Interior
 
 attribute [local instance] interiorCharted interiorManifold
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+variable {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem exists_coreLevel_flow_interior (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
@@ -362,7 +362,7 @@ theorem exists_coreLevel_flow_interior (hε : ε ≤ 1 / 1000) {u : W.Carrier �
     simp only [Ψ, Real.smoothTransition.zero, coreLevelT_zero] at h
     exact h
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end Interior
 

@@ -654,7 +654,7 @@ theorem derivWithin_nonneg_at_Icc_max_of_pos
   exact nonneg_of_mul_nonpos_right hnonpos htneg
 
 omit [TopologicalSpace M] in
-private theorem derivWithin_add_eps_mul_time
+private theorem derivWithin_add_eps_mul_time'
     {w : Real -> M -> Real} {T t ε : Real} {x : M}
     (huniq : UniqueDiffWithinAt Real (Set.Icc 0 T) t)
     (hw : DifferentiableWithinAt Real (fun s : Real => w s x) (Set.Icc 0 T) t) :
@@ -742,7 +742,7 @@ theorem strict_barrier_nonnegative_of_positive_time
     have hderiv_eq :
       derivWithin (fun s : Real => w s x0 + ε * s) (Set.Icc 0 T) t0 =
         derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 + ε :=
-      derivWithin_add_eps_mul_time (M := M) huniq (hw_time t0 hp0_time ht0_pos x0)
+      derivWithin_add_eps_mul_time' (M := M) huniq (hw_time t0 hp0_time ht0_pos x0)
     have hw_deriv_le : derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 <= -ε := by
       linarith
     have hw_t0_neg : w t0 x0 < 0 := by
@@ -961,7 +961,7 @@ theorem strict_barrier_compact
     have hderiv_eq :
         derivWithin (fun s : Real => w s x0 + ε * s) (Set.Icc 0 T) t0 =
           derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 + ε :=
-      derivWithin_add_eps_mul_time (M := M) huniq (hw_time t0 hp0_time ht0_pos x0)
+      derivWithin_add_eps_mul_time' (M := M) huniq (hw_time t0 hp0_time ht0_pos x0)
     have hw_deriv_le : derivWithin (fun s : Real => w s x0) (Set.Icc 0 T) t0 <= -ε := by
       linarith
     have hw_t0_neg : w t0 x0 < 0 := by
@@ -1116,7 +1116,7 @@ theorem strict_barrier_compact_of_upperSupport
             (Set.Icc 0 T) t0 =
           derivWithin (fun s : Real => support.upperSupport s x0)
             (Set.Icc 0 T) t0 + ε :=
-      derivWithin_add_eps_mul_time (M := M) huniq support.time_diff
+      derivWithin_add_eps_mul_time' (M := M) huniq support.time_diff
     have hv_deriv_le :
         derivWithin (fun s : Real => support.upperSupport s x0)
           (Set.Icc 0 T) t0 <= -ε := by

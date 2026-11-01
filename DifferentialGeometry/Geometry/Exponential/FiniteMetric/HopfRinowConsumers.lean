@@ -28,7 +28,7 @@ theorem exists_expMap_eq_of_segment_of_smooth
       c t = g.expMap (⟨c 0, t • u⟩ : TangentBundle I M) :=
   exists_expMap_eq_of_segment (r := ⊤) g (by exact_mod_cast le_top) hnorm hseg
 
-theorem hopfRinow_finite_of_C3 [CompleteSpace M]
+theorem hopfRinow_finite_of_contMDiff_three [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w))) :
     ProperSpace M ∧ g.geodesicFlowDomain = univ ∧

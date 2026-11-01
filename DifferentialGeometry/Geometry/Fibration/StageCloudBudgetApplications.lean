@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.StageCloudBudget
 import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudTests
+import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
 
 set_option autoImplicit false
 
@@ -151,7 +151,7 @@ theorem row_nb_cw {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 < β₂)
                   cw st / (sg st * ρ (sel st x))) := by
   obtain ⟨cwf, hcwf⟩ := nb_cw_stage_cloud
   obtain ⟨σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, hrow⟩ :=
-    fc27_row_GAF2 hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
+    exists_cloud_plane_approximation hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
   refine ⟨fun st => cwf st (bb st), fun st => (hcwf st (bb st) (hbb st)).1,
     σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P

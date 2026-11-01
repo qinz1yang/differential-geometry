@@ -44,7 +44,7 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
 include C in
-theorem corner_descent_family_nonNew_OBDe (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
+theorem corner_descent_family_nonempty (F : JunctionFaceFacts74 P.stageGeometry P.cut R)
     (G : JunctionRimFacts74 P.stageGeometry P.cut R)
     (hlab : ∀ (e : R.edge.EdgeEnd) (en : R.slimPieces.NewEnd), F.horizontal e ≠ .inr en) :
     ∀ e : R.edge.EdgeEnd, Nonempty (CornerDescent74 F G e) := fun e =>

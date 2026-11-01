@@ -94,7 +94,7 @@ theorem derivAlongWithin_velocity_eq_zero_of_hasGeodesicEquationAt
     (by rw [mfderivWithin_of_mem_nhds hJ])]
   rw [derivAlongWithin_leviCivita_eq_covDerivAlong g γ _ hJ
     (hγ.mdifferentiableAt (by norm_num)) hint]
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t hγ hgeo
+  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t hγ hgeo
 
 end DifferentialGeometry.Geometry.Connection
 

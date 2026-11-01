@@ -12,7 +12,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hfam_S135 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_disjoint_model_family_cover_of_eventuallyNegativeScalar {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
@@ -280,7 +280,7 @@ theorem hfam_S135 {P : OrientedThreeStage.{u}} {g : P.Metric}
   by
     apply hfam F K hHG03
     · intro hneg
-      exact exists_disjoint_family_of_steps_S114 F K Hp hdec hneg hHG03 (hone hneg) hDold
+      exact exists_persistentModelPatch_eventuallyDisjoint_from_old F K Hp hdec hneg hHG03 (hone hneg) hDold
         (hextract hneg) (hstep F K hHG03 HLOW) hvolw
     · exact cover_event F K
 

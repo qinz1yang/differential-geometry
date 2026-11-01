@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapContractsLocP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapWireJP6WR
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HgapAdaptJ14P6HA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromDiagonalProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtendableScalarCurvatureBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedSlabDerivative
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKTSupplyP6KT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaTruncatedSlabDerivativeSupply
 
 set_option autoImplicit false
 

@@ -63,7 +63,7 @@ variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {Bs : Bases C}
   (WF : BoundaryWholeFiberSpecV2b C Bs)
 include WF
 
-theorem toV2_OWF
+theorem toWholeFiberSpec
     (h10 : ∀ st, Bs.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p}) :
     WholeFiberSpec C Bs where
   circle_chart := WF.circle_chart

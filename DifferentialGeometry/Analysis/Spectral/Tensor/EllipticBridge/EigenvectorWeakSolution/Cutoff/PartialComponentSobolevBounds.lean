@@ -89,7 +89,7 @@ theorem eigenvector_componentLpLimit_perK_from_uniform_β
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have h_smul : (fun y => ((componentLpLimit (I := I) (M := M)
         g r s i α P :
         Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y)
@@ -115,7 +115,7 @@ theorem eigenvector_componentLpLimit_perK_from_uniform_β
   have h_eig_mem : MemWkp (d := Module.finrank ℝ E) K' 2
       (eigenvectorChartComponentFun (I := I) (M := M)
         g r s i α P) Ω :=
-    eigenvectorVec_pou_memWkp_local (I := I) (M := M) g r s i K'
+    eigenvector_chartComponent_memWkp_of_resolvent_memWkp (I := I) (M := M) g r s i K'
       (fun β Q => resolventComponentRegularity i K' β Q hK') α P
   have h_norm_eq : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
       (fun y => ((componentLpLimit (I := I) (M := M) g r s i α P :
@@ -192,7 +192,7 @@ theorem eigenvector_componentLpLimit_perK_from_uniform_β
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
     exact mul_le_mul_of_nonneg_left
-      (mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN) hCN_nn
+      (mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN) hCN_nn
   calc
     ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
@@ -266,11 +266,11 @@ theorem eigenvector_partialLpLimit_perK_from_uniform_β
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have h_comp_succ : MemWkp (d := Module.finrank ℝ E) (K' + 1) 2
       (eigenvectorChartComponentFun (I := I) (M := M)
         g r s i α P) Ω :=
-    eigenvectorVec_pou_memWkp_local (I := I) (M := M) g r s i (K' + 1)
+    eigenvector_chartComponent_memWkp_of_resolvent_memWkp (I := I) (M := M) g r s i (K' + 1)
       (fun β Q => resolventComponentRegularity i (K' + 1) β Q hK') α P
   have h_comp_w1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2
       (eigenvectorChartComponentFun (I := I) (M := M)
@@ -429,7 +429,7 @@ theorem eigenvector_partialLpLimit_perK_from_uniform_β
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
     exact mul_le_mul_of_nonneg_left
-      (mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN) hCN_nn
+      (mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN) hCN_nn
   calc
     ENNReal.ofReal i.fst.val *
         iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K' 2
@@ -545,7 +545,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have h_pou_eigen : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
       MemWkp (d := d) (K' + 1) 2
         (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
@@ -554,7 +554,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
                 g r s) i) β Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β) :=
-    fun β Q => eigenvectorVec_pou_memWkp_local
+    fun β Q => eigenvector_chartComponent_memWkp_of_resolvent_memWkp
       (I := I) (M := M) g r s i (K' + 1)
       (fun β' Q' => resolventComponentRegularity i (K' + 1) β' Q' hK') β Q
   have h_cutoff_succ : MemWkp (d := d) (K' + 1) 2
@@ -846,7 +846,7 @@ theorem eigenvector_cutoffPartialLpLimit_perK_from_uniform_β
       have h1 : 0 ≤ Cu (K' + 1) * (CT : ℝ) := mul_nonneg hCu_nn_K1 hCT_real_nn
       exact mul_nonneg h1 hCN_nn
     exact mul_le_mul_of_nonneg_left
-      (mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN) hCC_nn
+      (mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN) hCC_nn
   have h_packed_le :
       ENNReal.ofReal (i.fst.val * Cu (K' + 1) * (CT : ℝ) *
           (CN * (i.fst.val)⁻¹ ^ eN)) *

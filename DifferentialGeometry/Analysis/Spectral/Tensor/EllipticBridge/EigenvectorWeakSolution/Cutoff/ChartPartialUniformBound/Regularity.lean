@@ -83,7 +83,7 @@ lemma cutoffComponentEuclid_hasCompactSupport
       (cutoffComponentEuclid (I := I) (M := M) g r s S α Idx Jdx) := by
   rw [cutoffComponentEuclid_eq_chartPushedRaw]
   exact
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
     (I := I) (M := M)
     (cutoffComponentScalar_tsupport_subset_source
       (I := I) (M := M) g r s S α Idx Jdx)

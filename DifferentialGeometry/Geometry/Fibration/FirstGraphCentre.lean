@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphAssembly
+import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
 import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAffineHeightWitness
 
@@ -224,7 +224,7 @@ theorem firstGraph_centre
         ∀ x ∈ ball i (10 * ρ i),
           ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
               A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ ≤
+              (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ ≤
             θ / 2 ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) x,
             ‖(ρ j / ρ i) • EuclideanSpace.single 0

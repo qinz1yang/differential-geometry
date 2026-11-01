@@ -79,27 +79,27 @@ theorem port_edge_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
       (∀ x, (actualSlots S).stageProj 1 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres 1 ∧ (dist (pre x) (ref x) < 100 * Δ * S.rho (ref x) ∧
         |S.edgeEta (ref x) (pre x)| ≤ 7 * Δ ∧ S.edgeHeightRaw (pre x) ≤ 7 * Δ) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 1 * S.rho (ref x) ∧
+        dist (pre x) (ref x) < boundaryStageDomain Δ 1 * S.rho (ref x) ∧
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1),
         ∀ y ∈ (actualSlots S).stageCloudEnlarged 1,
           ‖augIntProjCLM (y - x)‖ ≤ (5 / 4 * sg) * S.rho (ref ⟨x, hx⟩) / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧
             |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = y) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1), ∀ u : ℝ,
         ‖u - S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧
           |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = u ∧
           (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
             (actualSlots S).stageCloudEnlarged 1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1), ∀ q : W.pieceInterior ⊤,
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = x →
         (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤
-          8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho
+          8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho
           (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
       (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,

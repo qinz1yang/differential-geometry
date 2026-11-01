@@ -11,7 +11,7 @@ open scoped ContDiff Topology Manifold InnerProductSpace
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-local instance fact_finrank_three_ASML1d :
+local instance fact_finrank_three_ball :
     Fact (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 2 + 1) := ⟨by simp⟩
 
 abbrev northVec : EuclideanSpace ℝ (Fin 3) := (northPole : EuclideanSpace ℝ (Fin 3))

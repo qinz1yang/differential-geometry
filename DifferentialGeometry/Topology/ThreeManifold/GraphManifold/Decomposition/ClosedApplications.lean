@@ -13,7 +13,7 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
 theorem extport_exists_adaptedEdgeRimData :
-    Nonempty (AdaptedEdgeRimDataV2 extportPrepared extportSafe) :=
+    Nonempty (AdaptedEdgeRimWithLocalCorners extportPrepared extportSafe) :=
   exists_adaptedEdgeRimData extportPrepared extportSafe
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

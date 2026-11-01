@@ -127,7 +127,7 @@ theorem exact_coordinate (j : L.edge.finite_centres.toFinset) {p q : X}
   have hcutq : L.edge.cutoff j.1 q = 1 :=
     mul_left_cancel₀ hrj.ne' (hsnd.trans (mul_one _).symm)
   rw [hcutq, hcut, mul_one] at hfst
-  exact ⟨hcutq, planeAxis_injective_SGP3 (smul_right_injective _ hrj.ne' hfst)⟩
+  exact ⟨hcutq, planeAxis_injective (smul_right_injective _ hrj.ne' hfst)⟩
 
 end Marker
 
@@ -158,7 +158,7 @@ theorem reference_bounds_wide
   have hΔ0 : 0 < Δ := by linarith
   have hri := hρ i
   refine ⟨?_, fun w => ?_⟩
-  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 F hi
+  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw F hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
     have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by

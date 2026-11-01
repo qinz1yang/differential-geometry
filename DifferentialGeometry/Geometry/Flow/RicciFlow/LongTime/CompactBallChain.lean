@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Geodesic.P6SeedComponentCXSP
+import DifferentialGeometry.Geometry.Geodesic.SeedSegment
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.EventData
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Metric.BallChain

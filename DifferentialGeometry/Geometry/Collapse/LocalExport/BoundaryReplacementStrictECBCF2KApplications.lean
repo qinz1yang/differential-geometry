@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictBCF2KApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictECBCF2K
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementStrictEdgeComparison
 
 set_option autoImplicit false
 
@@ -21,7 +21,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem LocalPacketsOnBFRZ.bcf02_strict_replacement_trivial_EC_BCF2K {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
+theorem LocalPacketsOnBFRZ.strict_replacement_of_trivial_chain {β₂ Δ : ℝ} (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 100) (hΔβ : 100 / β₂ < Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]

@@ -112,7 +112,7 @@ theorem convexOn_of_approx_lower_support {D : Set ℝ} {f : ℝ → ℝ}
   rw [hphi_second] at hnonpos
   linarith
 
-theorem second_deriv_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
+theorem second_deriv_id_sq_sub_sq {f : ℝ → ℝ} {x : ℝ}
     (hf : ContDiffAt ℝ 2 f x) :
     deriv (deriv (fun t => t ^ 2 - f t ^ 2)) x =
       2 - 2 * (deriv f x) ^ 2 - 2 * f x * deriv (deriv f) x := by
@@ -272,7 +272,7 @@ theorem convexOn_sq_sub_sq_riemannianEDist_intrinsicGeodesic
             linear_combination -(deriv (deriv w) x) * hden
           _ ≤ _ := mul_le_mul_of_nonneg_right
             ((le_div_iff₀ hden_pos).1 hbound) hdelta_two.le
-      rw [second_deriv_sq_sub_sq hw, hvalue]
+      rw [second_deriv_id_sq_sub_sq hw, hvalue]
       nlinarith [mul_nonneg hdelta.le (sq_nonneg (deriv w x))]
 
 end DifferentialGeometry.Geometry.Comparison.Toponogov

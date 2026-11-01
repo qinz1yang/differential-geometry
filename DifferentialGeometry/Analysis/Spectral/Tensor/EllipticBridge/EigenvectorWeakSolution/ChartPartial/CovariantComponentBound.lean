@@ -39,7 +39,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartBasePoint_mem_goodSet
+lemma chartBasePoint_mem_chartLeviCivitaGoodSet
     (α : M) {y : EuclN}
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α) :
     (extChartAt I α).symm ((toEuclidean (E := E)).symm y) ∈
@@ -78,7 +78,7 @@ lemma chartRSTwistInv_tensorCovDeriv_contMDiffOn
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b)))]
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [rs_baseSet_eq_chart_source' (I := I) (M := M) α r s]
+    rw [tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
     exact hb
   change (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).linearMapAt ℝ b
@@ -239,7 +239,7 @@ private lemma pou_covDerivComponent_le_chartPushedRaw
   · set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
       with hb_def
     have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-      chartBasePoint_mem_goodSet (I := I) (M := M) α hy
+      chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
     have hb_source : b ∈ (chartAt H α).source := by
       have := symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
       rwa [← hb_def] at this
@@ -464,7 +464,7 @@ private lemma exists_const_eLpNorm_pou_covDerivComponent_le_uniform
     congr 1
     rw [← tensorCovDerivAt_eq_chartTensorRSCovariantDerivative
       (I := I) (M := M) g r s S.toCcTensor α m
-      (chartBasePoint_mem_goodSet (I := I) (M := M) α hy)]
+      (chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy)]
     rw [triv_continuousLinearMapAt_eq_chartRSTwistInv_toModel
       (I := I) (M := M) r s α
       (symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy)]

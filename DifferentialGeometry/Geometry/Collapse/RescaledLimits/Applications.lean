@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
 import DifferentialGeometry.Geometry.Collapse.RescaledLimits.ModifiedScale
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
 import Mathlib.Analysis.Calculus.BumpFunction.Convolution

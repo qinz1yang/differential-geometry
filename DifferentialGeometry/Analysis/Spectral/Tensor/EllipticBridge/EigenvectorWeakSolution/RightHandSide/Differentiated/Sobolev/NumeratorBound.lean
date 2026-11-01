@@ -281,7 +281,7 @@ variable (g : SmoothRiemannianMetric I M) (r s : ℕ)
 
 omit [CompleteSpace E] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma layerA_coeff_contDiffOn
+lemma weightedInvGramDerivOnEuclid_fderiv_contDiffOn
     (a b : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ (⊤ : ℕ∞)
       (fun y => (fderiv ℝ (weightedInvGramDerivOnEuclid (I := I) g α a b
@@ -637,7 +637,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_wkpNorm_le
       eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l))
     obtain ⟨h_mem, C₀, hC₀_nn, hC₀⟩ := wkpNorm_coef_mul_factor_le
-      (I := I) (M := M) α K (layerA_coeff_contDiffOn (I := I) (M := M)
+      (I := I) (M := M) α K (weightedInvGramDerivOnEuclid_fderiv_contDiffOn (I := I) (M := M)
         g α m l a b) h_factor_memWkp h_factor_ae_zero
     refine ⟨h_mem, C₀, hC₀_nn, le_trans hC₀ ?_⟩
     gcongr
@@ -1182,7 +1182,7 @@ private lemma eigenvectorChartRHSDiffNumerator_layerA_wkpNorm_le_uniform
     intro a b
     obtain ⟨C₀, hC₀_nn, hC₀⟩ := wkpNorm_coef_mul_factor_le_uniform
       (I := I) (M := M) α K
-      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
+      (weightedInvGramDerivOnEuclid_fderiv_contDiffOn (I := I) (M := M) g α m l a b)
     refine ⟨fun i => ?_, C₀, hC₀_nn, fun i => ?_⟩
     · exact (hC₀ _
         ((h_iter i a).le_of_le (by omega))

@@ -290,7 +290,7 @@ private def alignedPrincipalEndo (g₀ g₁ : SmoothRiemannianMetric I M)
               Module.Dual ℝ (TangentSpace I x)) +
             ((A (e.symm v') : TangentSpace I x →L[ℝ] ℝ) :
               Module.Dual ℝ (TangentSpace I x))))) = _
-    rw [dualToCotangent_add', map_add, map_add]
+    rw [dualToCotangent_add, map_add, map_add]
   map_smul' := fun c v => by
     let e := tangentSpaceModelContinuousLinearEquiv (I := I) x
     let A := (cotangentCov (LeviCivita (I := I) g₀)).toFun
@@ -375,7 +375,7 @@ private lemma g1Principal_splitC
   rw [g1PrincipalVec, alignedPrincipalCorrectionVec]
   rw [← map_add]
   congr 1
-  rw [← dualToCotangent_add']
+  rw [← dualToCotangent_add]
   congr 1
   ext w
   rw [LinearMap.add_apply]
@@ -1126,7 +1126,7 @@ def alignedPrincipalEndoZSlot (g₀ g₁ : SmoothRiemannianMetric I M) (S : Smoo
       exact congrArg (fun A : TangentSpace I x →L[ℝ] ℝ =>
         (A : Module.Dual ℝ (TangentSpace I x)))
           (zPrincipalCovec_add (I := I) (M := M) g₀ S V W x (m.symm e) (m.symm e')),
-      dualToCotangent_add', map_add, map_add]
+      dualToCotangent_add, map_add, map_add]
   map_smul' := fun c e => by
     let m := tangentSpaceModelContinuousLinearEquiv (I := I) x
     change m (inverseMetricSharpFib (I := I) g₁ x

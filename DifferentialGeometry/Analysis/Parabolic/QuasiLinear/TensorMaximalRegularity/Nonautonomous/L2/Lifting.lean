@@ -79,8 +79,8 @@ private theorem ha1_down
       (h_compact := hcompact) (a := a) hT hT1,
     maximalRegularitySolutionField_timeModeCoeff (I := I) (M := M)
       (h_compact := hcompact) (a := a - 1) hT.le,
-    homMode_zero (I := I) (M := M) (a := a) hT i,
-    homMode_zero (I := I) (M := M) (a := a - 1) hT i,
+    homModeCoeff_zero (I := I) (M := M) (a := a) hT i,
+    homModeCoeff_zero (I := I) (M := M) (a := a - 1) hT i,
     zero_add]
   unfold solutionModeCoeff
   rw [timeModeCoeff_timeL2Inclusion (I := I) (M := M)]
@@ -159,8 +159,8 @@ private theorem duhamel_mid_down
       (h_compact := hcompact) (a := a) hT hT1,
     maximalRegularitySolutionFieldHa1_timeModeCoeff (I := I) (M := M)
       (h_compact := hcompact) (a := a - 1) hT hT1,
-    homMode_zero (I := I) (M := M) (a := a) hT i,
-    homMode_zero (I := I) (M := M) (a := a - 1) hT i,
+    homModeCoeff_zero (I := I) (M := M) (a := a) hT i,
+    homModeCoeff_zero (I := I) (M := M) (a := a - 1) hT i,
     zero_add]
   unfold solutionModeCoeff
   rw [timeModeCoeff_timeL2Inclusion (I := I) (M := M)]

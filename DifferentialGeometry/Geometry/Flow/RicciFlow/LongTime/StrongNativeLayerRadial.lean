@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongNativeLayerDeep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceFinalC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSpliceUniform
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

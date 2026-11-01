@@ -297,7 +297,7 @@ theorem linearizedRicciConnectionDifferenceOrderOneCoefficient_fiberNormSq_le (g
         exact congrArg (fun z : Real => Ca ^ 2 * z) hn.symm
   have hAi : Ai ≤ d ^ 2 * Ac := by
     simpa only [Ai, Ac, d] using
-      aa_outer_le (I := I) (M := M) g gm x
+      riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le (I := I) (M := M) g gm x
   have hKr : Kr ≤ 46 * Ai := by
     simpa only [Kr, Ai] using linearizedRicciConnectionDifferenceOrderOneKernel_fiberNormSq_le (I := I) (M := M) g gm x
   have hTr : Tr ≤ Ct 0 := by
@@ -490,7 +490,7 @@ theorem linearizedRicciConnectionDifferenceOrderOne_path_pairing_le (g : SmoothR
       mul_le_mul_of_nonneg_right hsabs hdelta0'
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    aa_bound_mono (I := I) (M := M) g P hrad
+    metricCauchySchwarzBound_ccTensorBilinSymm_mono (I := I) (M := M) g P hrad
       hPraw
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y

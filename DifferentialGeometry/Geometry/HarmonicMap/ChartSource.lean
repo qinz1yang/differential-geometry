@@ -52,7 +52,7 @@ private lemma chartSource_eq (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M)
   ext k
   simp only [WithLp.ofLp_neg, WithLp.ofLp_sum, WithLp.ofLp_smul,
     Finset.sum_apply, Pi.smul_apply, Pi.neg_apply]
-  simp_rw [toEuclidean_christoffelContraction]
+  simp_rw [toEuclidean_chartChristoffelContraction]
   have hsingle : ∀ i : Fin (Module.finrank ℝ E),
       toEuclidean (E := E) (chartModelBasis E i) = EuclideanSpace.single i 1 := by
     intro i
@@ -103,7 +103,7 @@ theorem contDiffOn_chart_harmonic_map_source
       refine ⟨?_, Set.mem_univ _⟩
       have htarget := toEuclidean_symm_mem_target (I := 𝓘(ℝ, E)) hq.2.1
       simpa [φ, (chartAt E p).open_target.interior_eq] using htarget
-    have hcomp := (uniqChartChristoffelContraction_contDiffOn (I := 𝓘(ℝ, E)) g p).comp hφ hφmaps
+    have hcomp := (contDiffOn_chartChristoffelContraction (I := 𝓘(ℝ, E)) g p).comp hφ hφmaps
     simpa [φ, Function.comp_def] using hcomp
   have hsum : ContDiffOn ℝ ∞
       (fun q : V × H × (V →L[ℝ] H) => ∑ j : Fin 2,

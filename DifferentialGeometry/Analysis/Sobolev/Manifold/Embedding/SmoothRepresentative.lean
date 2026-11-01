@@ -107,7 +107,7 @@ theorem exists_contMDiff_representative_of_supercritical_chart_sobolev
     hp.trans_le (le_mul_of_one_le_left hp_pos.le h_m1_real)
   have h_side : 2 ≤ Module.finrank ℝ E ∨ 1 < p := Or.inr hp_one_strict
   obtain ⟨ũ, _C, hũ_cont, _hC_nn, hũ_ae, _hũ_bound⟩ :=
-    iterated_sobolev_embedding_chart_C0
+    iterated_sobolev_embedding_chart_continuous
       (I := I) (M := M) g h_m1_pos hp_one h_kp_gt_n h_side hu_meas hu
   have hũ_meas : Measurable ũ := hũ_cont.measurable
   refine ⟨ũ, ?_, ?_⟩

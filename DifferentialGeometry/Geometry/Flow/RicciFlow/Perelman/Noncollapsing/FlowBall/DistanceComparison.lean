@@ -277,7 +277,7 @@ private theorem dist0_le_core
         apply Variation.arcLength_mono_interval (S.base.metric s) gamma le_rfl hu.1 hu.2
         apply MeasureTheory.IntegrableOn.intervalIntegrable
         rw [uIcc_of_le zero_le_one]
-        exact Geodesic.speedSqrt_integrableOn_Icc_of_C1
+        exact Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
           (S.base.metric s) zero_le_one hgamma.contMDiffOn
       have hgamma_u : ContMDiffOn 𝓘(Real, Real) I 1 gamma
           (Set.Icc 0 u) := hgamma.contMDiffOn
@@ -529,7 +529,7 @@ private theorem dist0_fwd_core
         apply Variation.arcLength_mono_interval (S.base.metric s) gamma le_rfl hu.1 hu.2
         apply MeasureTheory.IntegrableOn.intervalIntegrable
         rw [uIcc_of_le zero_le_one]
-        exact Geodesic.speedSqrt_integrableOn_Icc_of_C1
+        exact Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
           (S.base.metric s) zero_le_one hgamma.contMDiffOn
       have hedist := edistOf_le_arcLength
         (I := I) (S.base.metric s) hu.1 hgamma.contMDiffOn

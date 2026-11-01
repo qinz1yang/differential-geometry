@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
 import DifferentialGeometry.Geometry.Fibration.StageChainEGaf07Circle
 

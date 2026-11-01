@@ -55,7 +55,7 @@ private theorem tensor02_expand_eval {Idx : Type*} [Fintype Idx] {x : M}
   exact h
 
 omit [SigmaCompactSpace M] [T2Space M] in
-theorem repr_inner {Idx : Type*} [Finite Idx] [DecidableEq Idx]
+theorem basis_repr_eq_inner_of_orthonormal {Idx : Type*} [Finite Idx] [DecidableEq Idx]
     (g : SmoothRiemannianMetric I M) {x : M}
     (b : Module.Basis Idx Real (TangentSpace I x))
     (hON : ∀ i j, g.inner x (b i) (b j) = if i = j then (1 : Real) else 0)
@@ -191,7 +191,7 @@ theorem lowerBilin_normSq_le (g : SmoothRiemannianMetric I M) (x : M)
       Finset.sum_congr rfl fun l _ => ?_
     congr 1
     rw [comp_lowerBilin (I := I) b _ A i j l, metricTensorField_eval,
-      repr_inner (I := I) g b hON]
+      basis_repr_eq_inner_of_orthonormal (I := I) g b hON]
     simp
   have hlow : normSq0S (I := I) g x 3 (lowerBilin (I := I) q A) =
       ∑ i : Fin (Module.finrank Real (TangentSpace I x)),
@@ -840,7 +840,7 @@ private theorem inner_le_sum_sq {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
     ∑ k : Idx, (g₁.inner x v (b k)) ^ 2 ≤ Λ ^ 2 * ∑ k : Idx, (g₂.inner x v (b k)) ^ 2 := by
   classical
   have hrepr : ∀ k : Idx, b.repr v k = g₁.inner x v (b k) :=
-    fun k => repr_inner (I := I) g₁ b hON v k
+    fun k => basis_repr_eq_inner_of_orthonormal (I := I) g₁ b hON v k
   have hpar : ∀ g : SmoothRiemannianMetric I M,
       g.inner x v v = ∑ k : Idx, g₁.inner x v (b k) * g.inner x v (b k) := by
     intro g

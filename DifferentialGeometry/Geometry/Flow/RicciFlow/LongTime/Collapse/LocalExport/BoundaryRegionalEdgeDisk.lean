@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySelections
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRegionalEdgeDisk
 
 set_option autoImplicit false
@@ -116,7 +116,7 @@ theorem exists_regional_edgeDiskFamily {βc γc : ℝ} (hβc : 0 < βc) (hβγ :
           let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
             scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
           have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-          ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+          ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
             (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
         ∀ j (hj : j ∈ F.centres),
           let c := F.chart j hj

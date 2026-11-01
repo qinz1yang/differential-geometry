@@ -107,7 +107,7 @@ theorem contDiffOn_infty_jacobi_system
   ⟨contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).1,
     contDiffOn_infty.mpr fun n => (contDiffOn_jacobi_system hJ hR hy hv n).2⟩
 
-theorem exists_quad_neg {κ Q : ℝ} (hκ : 0 < κ) :
+theorem exists_quadratic_neg_of_pos_linear_term {κ Q : ℝ} (hκ : 0 < κ) :
     ∃ s : ℝ, 2 * s * κ + s ^ 2 * Q < 0 := by
   have hden : 0 < |Q| + 1 := by positivity
   let s : ℝ := -κ / (|Q| + 1)
@@ -360,7 +360,7 @@ theorem exists_split_neg_on
         (indexTestFieldTo L (v c)) (indexTestDerivTo L (v c))
         (indexTestFieldTo L (v c)) (indexTestDerivTo L (v c))
   have hκ : 0 < κ := by simpa only [κ] using hcross
-  obtain ⟨s, hs⟩ := exists_quad_neg hκ (Q := Q)
+  obtain ⟨s, hs⟩ := exists_quadratic_neg_of_pos_linear_term hκ (Q := Q)
   refine ⟨s, ?_⟩
   calc
     indexForm R 0 c

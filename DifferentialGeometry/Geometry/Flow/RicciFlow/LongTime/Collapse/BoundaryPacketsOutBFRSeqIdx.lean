@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem lc88_boundary_packets_BFR_out_BQ_IDX4
+theorem eventually_boundaryPacketsOutBFR
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -69,7 +69,7 @@ theorem lc88_boundary_packets_BFR_out_BQ_IDX4
         BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
           ((n + 1 : ℕ) : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ'
           βd εN := by
-  obtain ⟨δ3, hδ3, a₂, ha₂, hT3⟩ := lc88_boundary_packets_BFR_BCG5_IDX2 K hK A hA
+  obtain ⟨δ3, hδ3, a₂, ha₂, hT3⟩ := exists_boundary_packets_rank_le_two_successor K hK A hA
   obtain ⟨δP, hδP, hpair⟩ := volume_and_curvature_data_at_scale.{0}
   refine ⟨min δ3 δP, lt_min hδ3 hδP, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   specialize hT3 γ hγ hγ1

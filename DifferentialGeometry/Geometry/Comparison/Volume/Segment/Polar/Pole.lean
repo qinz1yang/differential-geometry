@@ -552,7 +552,7 @@ theorem linIndep_of_ortho
   intro c hc j
   have hpair := congrArg (fun z : TangentSpace I x => g.inner x z (e j)) hc
   change g.inner x (∑ i, c i • e i) (e j) = g.inner x 0 (e j) at hpair
-  rw [Volume.clm_sum_apply, map_zero, _root_.zero_apply] at hpair
+  rw [Volume.map_sum_apply, map_zero, _root_.zero_apply] at hpair
   rw [Finset.sum_eq_single j] at hpair
   · calc
       c j = c j * 1 := by rw [mul_one]

@@ -48,7 +48,7 @@ theorem latticeVec_norm_ge (n : TorusGroup Λ) (hn : n ≠ 1) :
 include hf0 hf in
 theorem torPi_inj_of_close {y y' : E3} (h : ‖y - y'‖ < f)
     (he : torPi Λ y = torPi Λ y') : y = y' := by
-  obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp he
+  obtain ⟨n, hn⟩ := torPi_eq_iff.mp he
   by_cases h1 : n = 1
   · subst h1
     rw [latticeVec_one, add_zero] at hn
@@ -100,7 +100,7 @@ theorem torPi_injOn_ball (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     _ < f := by linarith
 
 include hf0 hf in
-def torChart_FXT (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
+def torusChart (pt : E3) {R : ℝ} (hRf : R ≤ f / 2) :
     PartialDiffeomorph I3 I3 E3 (Tor Λ) ∞ where
   toPartialEquiv := (torPi_injOn_ball Λ hf0 hf pt hRf).toPartialEquiv (torPi Λ) (ball pt R)
   open_source := isOpen_ball
@@ -155,20 +155,20 @@ include hf0 hf in
 theorem exists_ballDiffeo (pt : E3) {R : ℝ} (hR : 0 < R) (hRf : R ≤ f / 2) :
     ∃ Ψ : PartialDiffeomorph I3 I3 (Tor Λ) E3 ∞,
       Ψ.source = ball (torPi Λ pt) R ∧ Ψ.target = univ := by
-  refine ⟨(torChart_FXT Λ hf0 hf pt hRf).symm.trans (euclidBallChart pt hR), ?_, ?_⟩
-  · have himg : (torChart_FXT Λ hf0 hf pt hRf).target = ball (torPi Λ pt) R :=
+  refine ⟨(torusChart Λ hf0 hf pt hRf).symm.trans (euclidBallChart pt hR), ?_, ?_⟩
+  · have himg : (torusChart Λ hf0 hf pt hRf).target = ball (torPi Λ pt) R :=
       torPi_image_ball Λ hf0 hf pt hRf
-    change ((torChart_FXT Λ hf0 hf pt hRf).toPartialEquiv.symm.trans
+    change ((torusChart Λ hf0 hf pt hRf).toPartialEquiv.symm.trans
       (euclidBallChart pt hR).toPartialEquiv).source = _
     rw [PartialEquiv.trans_source]
     ext x
     simp only [mem_inter_iff, PartialEquiv.symm_source, mem_preimage]
     refine ⟨fun h => himg ▸ h.1, fun h => ⟨himg ▸ h, ?_⟩⟩
-    have hx : x ∈ (torChart_FXT Λ hf0 hf pt hRf).target := himg ▸ h
-    have := (torChart_FXT Λ hf0 hf pt hRf).map_target hx
+    have hx : x ∈ (torusChart Λ hf0 hf pt hRf).target := himg ▸ h
+    have := (torusChart Λ hf0 hf pt hRf).map_target hx
     rw [euclidBallChart_source pt hR]
     exact this
-  · change ((torChart_FXT Λ hf0 hf pt hRf).toPartialEquiv.symm.trans
+  · change ((torusChart Λ hf0 hf pt hRf).toPartialEquiv.symm.trans
       (euclidBallChart pt hR).toPartialEquiv).target = _
     rw [PartialEquiv.trans_target]
     ext z

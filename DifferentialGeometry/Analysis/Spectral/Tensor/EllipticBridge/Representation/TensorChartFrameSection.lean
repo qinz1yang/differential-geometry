@@ -41,7 +41,7 @@ private lemma componentBump_contMDiffOn
     ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (chartTestPullback (I := I) α f)
       (chartAt H α).source :=
   chartTestPullback_contMDiffOn (I := I) (M := M) α
-    (contDiff_of_contDiffOn_chartTarget (I := I) (M := M) α hf hf_support)
+    (contDiff_of_contDiffOn_chartTarget_of_tsupport_subset (I := I) (M := M) α hf hf_support)
 
 noncomputable def tensorBundleSectionOfChartComponents
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)

@@ -38,7 +38,7 @@ theorem comp_eq_comp_of_rightInverse_of_range_le
   change L₁ (R₁ v) = L₂ (R₂ v)
   rw [heq, hw]
 
-theorem invertible_comp_of_range_le
+theorem isInvertible_comp_of_range_le
     (P : E →L[ℝ] V) (L₁ L₂ : V →L[ℝ] E)
     (h₁ : (P.comp L₁).IsInvertible) (h₂ : Function.Injective L₂)
     (hrange : LinearMap.range L₂.toLinearMap ≤ LinearMap.range L₁.toLinearMap) :
@@ -79,7 +79,7 @@ theorem exists_disjoint_common_projection_inverse_germs
       ContDiffOn ℝ ∞ e₁.symm e₁.target ∧
       ContDiffOn ℝ ∞ e₂.symm e₂.target ∧
       P (X a) ∈ e₁.target ∩ e₂.target := by
-  have hPb := invertible_comp_of_range_le P _ _ hPa hDb hrange
+  have hPb := isInvertible_comp_of_range_le P _ _ hPa hDb hrange
   obtain ⟨A, B, hAo, hBo, haA, hbB, hAB⟩ := t2_separation hab
   let F : V → V := P ∘ X
   have hF : ContDiffOn ℝ ∞ F s := P.contDiff.comp_contDiffOn hX

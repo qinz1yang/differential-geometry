@@ -36,7 +36,7 @@ theorem inner_eq_sum_repr_of_orthonormal (g : SmoothRiemannianMetric I M) {x : M
 theorem mem_curvatureOperatorNonnegativeCone_of_finrank_two (hdim : Module.finrank ℝ E = 2)
     (g : SmoothRiemannianMetric I M) (x : M) (hR : 0 ≤ metricScalarAt g x) :
     metricAlgebraicCurvatureTensorAt g x ∈ algebraicCurvatureOperatorNonnegativeCone (I := I) := by
-  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
   apply mem_algebraicCurvatureOperatorNonnegativeCone.mpr
   intro n c v w
   let d : Fin n → ℝ := fun i => basis.repr (v i) 0 * basis.repr (w i) 1 -
@@ -97,7 +97,7 @@ theorem normSq0S_metricRm04At_eq_sq_of_finrank_two (hdim : Module.finrank ℝ E 
     (g : SmoothRiemannianMetric I M) (x : M) :
     normSq0S g x 4 (metricRm04At g x) = metricScalarAt g x ^ 2 := by
   classical
-  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two g x hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two g x hdim
   let δ : Fin 2 → Fin 2 → ℝ := fun i j => if i = j then 1 else 0
   have hinv : MetricInverseInBasis (I := I) g x basis δ := by
     intro i j

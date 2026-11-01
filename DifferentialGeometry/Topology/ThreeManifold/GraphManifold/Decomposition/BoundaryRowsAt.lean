@@ -26,10 +26,10 @@ structure BoundaryRowsAt (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData} {T 
   εr_pos : 0 < εr
   εr_lt : εr < 1 / 4
   packet : letI := model.connected₀
-    BoundaryExportPacket model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB
+    BoundaryCollarWithProductOrSeparation model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB
   packet_cusp : packet.cusp = model.B₀
   rest : letI := model.connected₀
-    BoundaryPacketRest model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB packet
+    BoundaryCollarLocalModel model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar m) R.famεB packet
       R.later.scale.Λ R.later.scale.w R.toClosedRegister.famβ R.later.excl.Δ
       R.toClosedRegister.famσs R.toClosedRegister.famσc R.later.err.μ R.later.split.b
       R.toClosedRegister.fams R.toClosedRegister.famb' R.toClosedRegister.fams'

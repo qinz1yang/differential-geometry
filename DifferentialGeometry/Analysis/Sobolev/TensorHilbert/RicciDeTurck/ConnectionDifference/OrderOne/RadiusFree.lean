@@ -100,7 +100,7 @@ lemma riemannianFiberNormSqSmul (g : SmoothRiemannianMetric I M) (r s : ℕ) (x 
 
 omit [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-lemma riemannianFiberNormSqNegIteratedCovGrad (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
+lemma riemannianFiberNormSq_iteratedCovGrad_neg (g : SmoothRiemannianMetric I M) {r s : ℕ} (l : ℕ) (x : M)
     (X : SmoothCcTensor g r s) :
     riemannianFiberNormSq (I := I) (M := M) g r (s + l) x
         ((iteratedCovGrad (I := I) g r s l (-X)).toSection x) =
@@ -248,7 +248,7 @@ theorem ricciKerAntidiagonalTupleGridWindow (g₀ : SmoothRiemannianMetric I M) 
       F (A0 + A1 + A2 + A3 + A4) := by
     rw [linearizedRicciConnectionDifferenceOrderOneKernel_expansion (I := I) (M := M) g₀ g₁]
     simp only [hF_def, ← hO_def, ← hA0_def, ← hA1_def, ← hA2_def, ← hA3_def, ← hA4_def]
-    exact riemannianFiberNormSqNegIteratedCovGrad (I := I) (M := M) g₀ l x (A0 + A1 + A2 + A3 + A4)
+    exact riemannianFiberNormSq_iteratedCovGrad_neg (I := I) (M := M) g₀ l x (A0 + A1 + A2 + A3 + A4)
   change F (linearizedRicciConnectionDifferenceOrder1KernelField (I := I) g₀ g₁) ≤ _
   rw [hker]
   refine hsum.trans ?_

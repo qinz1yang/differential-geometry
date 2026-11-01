@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralAxis
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DihedralCurvature
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 import DifferentialGeometry.Geometry.Metric.RicciSoliton.CylinderQuotientTautological
 
 set_option autoImplicit false

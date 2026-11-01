@@ -49,7 +49,7 @@ theorem finite_actualComponent_boundary {M : Type*} [TopologicalSpace M]
   have h' := ConnectedComponents.coe_eq_coe.1 h
   rw [h']
 
-theorem finite_modelBoundaryFace_GTR (P : PieceEmbedding W) : Finite (ModelBoundaryFace P) :=
+theorem finite_modelBoundaryFace_of_piece (P : PieceEmbedding W) : Finite (ModelBoundaryFace P) :=
   finite_actualComponent_boundary
 
 theorem isCompact_modelBoundaryFace {P : PieceEmbedding W} (F : ModelBoundaryFace P) :
@@ -174,7 +174,7 @@ variable (Rw : Rows W E)
 theorem finite_residualFace : Finite Rw.slim.ResidualFace := by
   have := Rw.finite_slimEnd
   have : ∀ i, Finite (ModelBoundaryFace (Rw.zero.piece i)) := fun i =>
-    finite_modelBoundaryFace_GTR _
+    finite_modelBoundaryFace_of_piece _
   have : Finite Rw.cusp.InternalModelFace := by
     unfold CuspCores.InternalModelFace
     infer_instance

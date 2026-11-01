@@ -2,7 +2,7 @@ import Mathlib.Basic.Finite.Sigma
 import DifferentialGeometry.Topology.PiecewiseLinear.CenteredDiskSimplexMap
 import DifferentialGeometry.Topology.PiecewiseLinear.CylinderEndExtension
 import DifferentialGeometry.Topology.PiecewiseLinear.ExistsCombinatorialTriangulation
-import DifferentialGeometry.Topology.PiecewiseLinear.ExtendedLoopTheoremOrientableCh5Port
+import DifferentialGeometry.Topology.PiecewiseLinear.CompressingDiskOfTwoSidedSurface
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.SmoothTorusReconstruction
 
 set_option autoImplicit false

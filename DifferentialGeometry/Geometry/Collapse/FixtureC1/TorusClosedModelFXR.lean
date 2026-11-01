@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusOrientation
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
 
 set_option autoImplicit false
 
@@ -74,9 +74,9 @@ variable {D : ClosedEarlyData} {T : ClosedStaticThresholds D} (R : ClosedStaticR
   (hlc : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0})
 
 abbrev torRegModel : ClosedModel
-    (torCarrier (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos))
-    (torMetric (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)) :=
-  torClosedModel (torRegPeriods_OFC R.later.excl.β₂ R.later.β₂_pos)
+    (torCarrier (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos))
+    (torMetric (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)) :=
+  torClosedModel (torusRegularPeriods R.later.excl.β₂ R.later.β₂_pos)
 
 def torRegClosedFamily (Kf : ℕ) (δ εr Λz : ℝ) :
     ChartPacketsWithZeroSublevelTypes (torRegModel R).X (torRegModel R).gX

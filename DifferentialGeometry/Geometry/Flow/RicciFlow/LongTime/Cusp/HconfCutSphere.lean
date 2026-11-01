@@ -19,7 +19,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem hconfT_of_cut_sphere_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
+theorem exists_confinement_time_of_cut_sphere {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (M : PrescribedCuspMeridianTop cores)
     (hcut : ∃ T₂ : ℝ, ∀ (N : ℕ) (i : Fin (F.observation.history N).eventCount) (s : ℝ)

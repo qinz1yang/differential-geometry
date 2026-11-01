@@ -518,7 +518,7 @@ theorem lieCorrectionZeroKappa_eq_self_sub_connectionDifferenceLowered_add_pbLow
   apply ContinuousMultilinearMap.ext
   intro m
   rw [unitModel_add_deTurckLieConnectionDifferenceDerivative (I := I) (M := M) g₀ 3 _ _ x m,
-    unitModel_sub_apply_local (I := I) (M := M) g₀ 3 _ _ x m]
+    unitModel_sub_apply (I := I) (M := M) g₀ 3 _ _ x m]
   rw [lieCorrectionZeroKappa_unitModel_apply (I := I) (M := M) g₀ g₁ gB x m,
     lieCorrectionZeroKappa_unitModel_apply (I := I) (M := M) g₀ g₁ g₀ x m,
     lieCorrectionZeroPbLow_unitModel_apply (I := I) (M := M) g₀ P g₀ gB x m]
@@ -909,7 +909,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
       (mul_nonneg (by norm_num) (hFD_nn i)), ?_⟩
   intro g₁ P htie δ hδ_le hδ0 hδ hPball
   obtain ⟨hWB0, hWBL2⟩ :=
-    lieFirstOrder_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
+    lieFirstOrder_cometricRaiseSlot0Field_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδ hPball
   obtain ⟨hcd0, hcdL2⟩ := hcd g₁ P htie hδ_le hδ0 hδ hPball
   have hκeq := lieCorrectionZero_kappa_decomp (I := I) (M := M) g₀ g₁ gB P htie
   have hΨcC : ∀ x : M, (connectionDifferenceSection (I := I) g₁ g₀).toSection x =
@@ -930,14 +930,14 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
   refine ⟨?_, ?_⟩
   · intro x
     rw [hκeq]
-    have h1 := ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h1 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB
         + lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₀ gB) x
-    have h2 := ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h2 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁ + lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB)
       (lieCorrectionZeroPbLow (I := I) (M := M) g₀ P g₁ g₀) x
-    have h3 := ts_section_norm_add_le (I := I) (M := M) g₀ 0 3
+    have h3 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 0 3
       (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) (lieCorrectionZeroLowFix (I := I) (M := M) g₀ gB) x
     have hA0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 3 x
         ((metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁).toSection x) ≤ Λcd := by
@@ -977,7 +977,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
       exact mul_le_mul (hΛfx x) (hWB0 x)
         (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 1 1 x _) hΛfx_nn
     exact le_trans (lieCorrectionZero_kappa_four_sum_le h1 h2 h3)
-      (lieFirstOrder_weightedFourTerm_le hA0 hB0 hC0 hD0)
+      (lieFirstOrder_weighted_four_term_le hA0 hB0 hC0 hD0)
   · intro i hi
     have hstep : ∀ q ∈ Finset.range (i + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 3 q
@@ -1057,7 +1057,7 @@ theorem lieCorrectionZero_kappa_bounds (g₀ gB : SmoothRiemannianMetric I M) (a
         (C2b q) Λfx nQ (Ffx q) (((q : ℝ) + 1) * R ^ 2)
         (hC2b_nn q) hΛfx_nn hnQ_nn hΛfx hWB0 le_rfl (hWBsum q hq_le)
         (hC2b q)
-    exact lieFirstOrder_weightedFourTerm_le hAsum hBsum hCsum hDsum
+    exact lieFirstOrder_weighted_four_term_le hAsum hBsum hCsum hDsum
 
 end LieCorrectionZeroBoundsC
 
@@ -4113,7 +4113,7 @@ lemma lieCorrectionZero_add_bounds (g₀ : SmoothRiemannianMetric I M) (r s : �
       2 * FA i + 2 * FB i) := by
   constructor
   · intro x
-    refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ r s A B x) ?_
+    refine le_trans (riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ r s A B x) ?_
     have h1 := hA0 x
     have h2 := hB0 x
     linarith
@@ -4819,20 +4819,20 @@ theorem lieCorrectionZeroField_metricPerturbationPath_riemannianFiberNormSq_orde
       2 * riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
         ((lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁).toSection x) := by
     rw [hdecomp]
-    have k1 := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+    have k1 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁
         + lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg)
       (lieCorrectionZeroRiemannField (I := I) (M := M) g₀ g₁) x
-    have k2 := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+    have k2 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg + lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁)
       (lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ g_bg) x
-    have k3 := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+    have k3 := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg) (lieCorrectionZeroVectorBundleField (I := I) (M := M) g₀ g₁) x
     linarith [k1, k2, k3]
   have hIns : riemannianFiberNormSq (I := I) (M := M) g₀ 2 2 x
       ((lieCorrectionZeroInsertionField (I := I) (M := M) g₀ g₁ g_bg).toSection x) ≤
       4 * (fr * (4 * Λc0 + 4 * Λcb + 2 * ΛW)) := by
-    have hsplitI := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+    have hsplitI := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
       (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g_bg))
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2
         (rsDomDomCongrSection (I := I) (M := M) g₀ 2 2 (Equiv.swap (0 : Fin 2) 1)

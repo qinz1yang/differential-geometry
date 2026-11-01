@@ -101,7 +101,7 @@ private lemma smoothApprox_coe_tendsto
   exact h_l2
 
 open DifferentialGeometry.Analysis.Spectral in
-lemma smoothApprox_smul_coe_tendsto
+lemma eigenvectorSmoothApprox_inv_smul_tendsto
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     letI : CompleteSpace E := FiniteDimensional.complete ℝ E
@@ -188,7 +188,7 @@ theorem eigenvectorChartComponentL2_tendsto
   have h_clm :=
     ((tensorL2ChartComponentCLM (I := I) (M := M) g r s α P₀).continuous.tendsto
       _).comp
-      (smoothApprox_smul_coe_tendsto (I := I) (M := M) g r s i)
+      (eigenvectorSmoothApprox_inv_smul_tendsto (I := I) (M := M) g r s i)
   simp only [Function.comp_def, tensorL2ChartComponentCLM_apply] at h_clm
   exact h_clm
 

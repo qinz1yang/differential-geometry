@@ -17,7 +17,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem exists_rimProductCertificate (Pr : Prepared W E) : Nonempty (StrongCertificate W E) :=
-  strongCertificate_of_adapted_V1_GFIN Pr exists_adaptedEdgeRimData
+  strongCertificate_of_adapted_prepared Pr exists_adaptedEdgeRimData
 
 theorem exists_strongCertificate (Pr : PreparedGraphManifoldRows W E) : Nonempty (StrongCertificate W E) :=
   strongCertificate_of_prepared_adapted Pr exists_adaptedEdgeRimData

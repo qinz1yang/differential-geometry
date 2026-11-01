@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.EdgeEndpointModel
+import DifferentialGeometry.Geometry.Collapse.EdgeSectionHeight
 import DifferentialGeometry.Geometry.Collapse.EdgeQuotientModelDerivatives
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelChart
 import DifferentialGeometry.Geometry.Collapse.EdgeRowModelSurface

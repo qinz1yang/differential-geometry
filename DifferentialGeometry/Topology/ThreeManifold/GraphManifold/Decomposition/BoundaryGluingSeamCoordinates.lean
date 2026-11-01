@@ -39,7 +39,7 @@ private theorem boundaryPairing_physicalCollars (A : CompactCarrier.{u}) (P : To
   · intro p
     exact boundaryPortRightCollar_apply C D hC hD E2 0 (p.1, halfSpaceScale hδ p.2)
 
-theorem physicalDepth_halfPoint {s : ℝ} (hs : 0 ≤ s) :
+theorem halfSpaceScale_halfSpacePoint_div {s : ℝ} (hs : 0 ≤ s) :
     halfSpaceScale hδ (halfSpacePoint (s / δ) (div_nonneg hs hδ.le)) = halfSpacePoint s hs := by
   apply Subtype.ext
   ext i
@@ -66,7 +66,7 @@ theorem exists_boundaryGluingSeamCoordinates :
     have hs1 : s / δ < 1 := (div_lt_one hδ).mpr hsδ
     have he : halfSpaceScale hδ
         (halfSpacePoint (- -(s / δ)) (neg_nonneg.mpr (neg_nonpos.mpr hs0))) = halfSpacePoint s hs := by
-      simpa only [neg_neg] using physicalDepth_halfPoint hδ hs
+      simpa only [neg_neg] using halfSpaceScale_halfSpacePoint_div hδ hs
     rw [T.seam_negative j t (-(s / δ)) (neg_nonpos.mpr hs0) (neg_lt_neg_iff.mpr hs1)]
     change T.cutMap (T.pairing.leftCollar j _) = _
     rw [hL, he]
@@ -75,6 +75,6 @@ theorem exists_boundaryGluingSeamCoordinates :
     have hs1 : s / δ < 1 := (div_lt_one hδ).mpr hsδ
     rw [T.seam_positive j t (s / δ) hs0 hs1]
     change T.cutMap (T.pairing.rightCollar j (T.pairing.matching j t, _)) = _
-    rw [hR, hj, physicalDepth_halfPoint hδ hs]
+    rw [hR, hj, halfSpaceScale_halfSpacePoint_div hδ hs]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

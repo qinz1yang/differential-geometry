@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEndC11Q4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlockSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -57,7 +57,7 @@ def BoundedReducedLengthScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s₁) s₁)
           (seedTrace.point (H.activeStage s₁) (H.activeStage_mono hbs₁)
             (H.activeStage_mono hs₁t)) (r / 10),
-        IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q
+        IsLowActionRegularMinimizerEnd R Bf t s₁ x (C₄ A) q
 
 def SeedReducedVolumeScaled {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
@@ -120,7 +120,7 @@ theorem boundedReducedLengthScaled_of_end {P : OrientedThreeStage.{u}}
     unfold sliceCost
     rw [dite_eq_left (H.activeStage_mono hslice.2), hsq]
     exact hL
-  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v₁) x q :=
+  have hregq : IsRegularMinimizerEnd R Bf t (clockSlice R t v₁) x q :=
     hK3'.1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr (by nlinarith))
   have hs₁eq : clockSlice R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
   subst hs₁eq
@@ -395,7 +395,7 @@ theorem nonempty_pre841Data_of_native_nodesScaled {P : OrientedThreeStage.{u}} {
     (weightedMinBoundEndScaled_of_nodeData N.params N.records Cderiv hnode) hK3
     (fun _ _ => le_rfl)
   have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records Cderiv hure)
   have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
     localKappaP6B_of_reducedVolumeScaled hK5
   obtain ⟨κ₁, hκ₁, hW₁⟩ :=

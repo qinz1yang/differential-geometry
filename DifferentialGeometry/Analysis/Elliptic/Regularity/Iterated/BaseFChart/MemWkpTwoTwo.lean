@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.IdentificationW22
+import DifferentialGeometry.Analysis.Elliptic.Regularity.SmoothApproxSeq.IdentificationSecondOrder
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -11,7 +11,7 @@ open scoped Manifold Topology ContDiff Matrix InnerProductSpace BigOperators
 namespace DifferentialGeometry
 namespace Analysis
 namespace Laplacian
-namespace BaseFChartMemW22
+namespace BaseFChart
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
@@ -28,9 +28,9 @@ open DifferentialGeometry.Analysis.Laplacian.LaplacianDomainSmoothMul
 open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl
 open DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1ComplResidual
 open DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBound
-open DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBoundW22
-open DifferentialGeometry.Analysis.Laplacian.SmoothApproxSeqCauchyW22
-open DifferentialGeometry.Analysis.Laplacian.SmoothApproxSeqIdentificationW22
+open DifferentialGeometry.Analysis.Laplacian.SmoothFChartResidualBilinearBoundSecondOrder
+open DifferentialGeometry.Analysis.Laplacian.SmoothApproxSeqCauchySecondOrder
+open DifferentialGeometry.Analysis.Laplacian.SmoothApproxSeqIdentificationSecondOrder
 open DifferentialGeometry.Analysis.Sobolev.Chart
 
 private local instance : MeasurableSpace E := borel E
@@ -75,7 +75,7 @@ lemma smoothFChartResidual_memWkp_two_two
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) :=
-      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (gradInnerPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=
@@ -99,7 +99,7 @@ lemma smoothFChartResidual_memWkp_two_two
     have hCP_compact : HasCompactSupport
         (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) :=
-      DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) h_support
+      DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source (I := I) (M := M) h_support
     have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
           (lapPiece (I := I) (M := M) g α v.toFun)) ⊆
         chartTargetEuclid (I := I) (M := M) α :=
@@ -246,7 +246,7 @@ theorem base_f_chart_memWkp_two_two
   exact (DifferentialGeometry.Analysis.Sobolev.Euclidean.MemWkp_congr_ae
     hp_one hΩ_open h_decomp.symm).mp h_sum_memWkp
 
-end BaseFChartMemW22
+end BaseFChart
 end Laplacian
 end Analysis
 end DifferentialGeometry

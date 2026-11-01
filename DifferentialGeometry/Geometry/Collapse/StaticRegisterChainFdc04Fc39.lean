@@ -26,19 +26,19 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{0}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
-theorem fdc04_fc39_final_at_OCL_JN74 (S : ClosedChainEZRowsSource K R M δ εr Λz)
+theorem stage_row_closed_rows_and_certificate (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (B : ClosedBases74 S) (N : ClosedRowsNumericsAt74 S) (hK : 5 ≤ K) (A : SmoothStageBases74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut B N.strategy_below N.eps_lt)) :
-    type_of% (S.fdc04_row_complete_at_OCL_FD4 B N hK A Htail) ∧
+    type_of% (S.stage_row_and_cut_cover B N hK A Htail) ∧
       ∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
         Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  ⟨S.fdc04_row_complete_at_OCL_FD4 B N hK A Htail,
-    S.closed_rows_gate_final_OCL B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
+  ⟨S.stage_row_and_cut_cover B N hK A Htail,
+    S.closed_rows_and_certificate B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
 
 end ClosedChainEZRowsSource
 
-theorem register_yields_fdc04_fc39_final_JN74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_register_with_closed_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -49,7 +49,7 @@ theorem register_yields_fdc04_fc39_final_JN74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∃ Hm : ∀ B : ClosedBases74 S,
               ClosedFdcMemberFacts74 S B, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S),
-              type_of% (S.fdc04_row_complete_at_OCL_FD4 B N (le_trans (by norm_num) hK) Ab
+              type_of% (S.stage_row_and_cut_cover B N (le_trans (by norm_num) hK) Ab
                 ((Hm B).facts _)) ∧
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                 ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
@@ -59,7 +59,7 @@ theorem register_yields_fdc04_fc39_final_JN74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ
       ⟨h3.1, h3.2.1, h3.2.2.imp fun n hn m hm => (hn m hm).imp fun M h4 =>
         ⟨h4.1, fun x₀ => (h4.2 x₀).imp fun S h5 =>
           ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun B Ab =>
-            S.fdc04_fc39_final_at_OCL_JN74 B N (le_trans (by norm_num) hK) Ab
+            S.stage_row_closed_rows_and_certificate B N (le_trans (by norm_num) hK) Ab
               ((h5.2.2 B).facts _)⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

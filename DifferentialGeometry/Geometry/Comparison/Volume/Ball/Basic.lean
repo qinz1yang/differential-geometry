@@ -575,7 +575,7 @@ theorem exists_metricBall_vol_ge_sc_local
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space M] [SigmaCompactSpace M] [T2Space (TangentBundle I M)] in
-lemma sqrt_inner_le_opNorm_const
+lemma sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm
     (g : SmoothRiemannianMetric I M) (p : M) (x : E) :
     Real.sqrt (g.inner p x x) ≤
       (Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1) * ‖x‖ := by
@@ -644,7 +644,7 @@ private lemma exists_basis_upper_const
   have hsqrt_nonneg :
       0 ≤ Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ :=
     Real.sqrt_nonneg _
-  exact (sqrt_inner_le_opNorm_const (I := I) g p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)).trans
+  exact (sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k)).trans
     (mul_le_mul_of_nonneg_left (norm_basis_le_supBV (E := E) k)
       (by nlinarith))
 
@@ -663,7 +663,7 @@ private lemma exists_metric_upper_launch_const
   have hsqrt_nonneg :
       0 ≤ Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ :=
     Real.sqrt_nonneg _
-  exact (sqrt_inner_le_opNorm_const (I := I) g p w).trans
+  exact (sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p w).trans
     (mul_le_mul_of_nonneg_left hw_norm_le (by nlinarith))
 
 private lemma exists_pos_lt_mul_sq_le {S κ ρ : ℝ}
@@ -771,7 +771,7 @@ theorem metricBall_chartCtrl
           Real.sqrt (g.inner p w w) / Real.sqrt (metricCoerciveConst (I := I) g p) < R := by
         rw [hw_def]
         exact (div_lt_div_of_pos_right hv_sqrt_lt_s hsc_pos).trans hs_div_R
-      exact lt_of_le_of_lt (norm_le_sqrt_inner_div_sqrt_coercive (I := I) g p w) hw_sqrt_div_lt
+      exact lt_of_le_of_lt (norm_le_sqrt_inner_div_sqrt_metricCoerciveConst (I := I) g p w) hw_sqrt_div_lt
     have hv_sqrt_lt_ρ₀ :
         Real.sqrt (g.inner p (v : E) (v : E)) < ρ₀ := by
       exact lt_trans hv_sqrt_lt_s (lt_of_lt_of_le geodesicRadius_lt_chartRadius (min_le_left _ _))
@@ -1160,7 +1160,7 @@ lemma exists_extendedRadialFrame_with_properties
         DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
           (I := I) g (D.gamma w 0)
       obtain ⟨F, _hF0, frameRepresentation_differentiable, hFpar, hFON⟩ :=
-        DifferentialGeometry.Geometry.Riemannian.exists_parallel_frame_of_contMDiff
+        DifferentialGeometry.Geometry.Riemannian.exists_parallel_orthonormal_frame_of_contMDiff
           (I := I) g (D.gamma w) (N := 2) (by norm_num) (D.smooth w hw) hb basis hON0
       refine ⟨F, fun _ => ?_⟩
       exact ⟨fun t => by
@@ -1577,7 +1577,7 @@ lemma radialC1AtBall
     (by norm_num)
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_hyperbolic
+lemma exists_radialFrameFamily_radialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ a K Rm Vb A B s : ℝ}
@@ -1715,7 +1715,7 @@ lemma scalarModel_pair_smul
   exact ⟨initialFrame_norm_le, hle, dirModel_ge_smul (I := I) g p scale_pos lowerComparison⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_scalar
+lemma exists_radialFrameFamily_radialVolumeComparisonBounds_scaled
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ a K Rm Vb A B s : ℝ}
@@ -1756,12 +1756,12 @@ lemma exists_rm04_scalar
       RadialVolumeComparisonBounds (I := I) g p D ρ a K Rm Vb (a * A) B s := by
   obtain ⟨initialFrame_norm_le, upperComparison', lowerComparison'⟩ :=
     scalarModel_smul (I := I) g p scale_pos hbasis upperComparison lowerComparison
-  exact exists_rm04_hyperbolic (I := I) g p bound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
+  exact exists_radialFrameFamily_radialVolumeComparisonBounds (I := I) g p bound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
     domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius radialSpeed_le
     jacobiCoefficient_le curvature_norm_le initialFrame_norm_le upperComparison' lowerComparison'
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_pair_hyperbolic
+lemma exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ a K Rm Vb A Blo Bhi s : ℝ}
@@ -1836,7 +1836,7 @@ lemma exists_rm04_pair_hyperbolic
     lowerComparison := lowerComparison }⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_pair_scalar
+lemma exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds_scaled
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ a K Rm Vb A Blo Bhi s : ℝ}
@@ -1877,12 +1877,12 @@ lemma exists_rm04_pair_scalar
       TwoSidedRadialVolumeComparisonBounds (I := I) g p D ρ a K Rm Vb (a * A) Blo Bhi s := by
   obtain ⟨initialFrame_norm_le, upperComparison', lowerComparison'⟩ :=
     scalarModel_pair_smul (I := I) g p scale_pos hbasis upperComparison lowerComparison
-  exact exists_rm04_pair_hyperbolic (I := I) g p lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
+  exact exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds (I := I) g p lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg time_nonneg time_le_one one_le_time
     domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius radialSpeed_le
     jacobiCoefficient_le curvature_norm_le initialFrame_norm_le upperComparison' lowerComparison'
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_scale
+lemma exists_scale_radialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ K Rm Vb A B s : ℝ}
@@ -1897,7 +1897,7 @@ lemma exists_rm04_scale
   exact ⟨a, H a scale_pos scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius⟩
 
 omit [T2Space M] [SigmaCompactSpace M] in
-lemma exists_rm04_pair_scale
+lemma exists_scale_twoSidedRadialVolumeComparisonBounds
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     (g : SmoothRiemannianMetric I M) (p : M)
     {R b ρ K Rm Vb A Blo Bhi s : ℝ}
@@ -1913,7 +1913,7 @@ lemma exists_rm04_pair_scale
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_vol_two_rm04_at
+theorem exists_ballVolume_bounds_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
@@ -2028,7 +2028,7 @@ theorem exists_vol_two_rm04_at
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_vol_pair_rm04_at
+theorem exists_ballVolume_bounds_pairConstants_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
@@ -2143,7 +2143,7 @@ theorem exists_vol_pair_rm04_at
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem exists_pairR_rm04_at
+theorem exists_ballVolume_bounds_pairRadii_of_contMDiffAt
     [RiemannianBundle (fun x : M => TangentSpace I x)]
     [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
     [T3Space M] [ConnectedSpace M]
@@ -2328,7 +2328,7 @@ theorem exists_pairR_rglobal
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (Rup ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
-  obtain ⟨ρ, hρ, hvol⟩ := exists_pairR_rm04_at (I := I) (M := M) g hEnorm p
+  obtain ⟨ρ, hρ, hvol⟩ := exists_ballVolume_bounds_pairRadii_of_contMDiffAt (I := I) (M := M) g hEnorm p
   obtain ⟨C, hC, hlaunchC⟩ := exists_metric_upper_launch_const (I := I) g p
   refine ⟨ρ, C, hρ, hC, ?_⟩
   intro Rm b A Blo Bhi Rlo Rup s lowerBound_nonneg upperBound_nonneg curvatureBound_nonneg time_nonneg time_le_one one_le_time hRlo_pos
@@ -2890,7 +2890,7 @@ theorem exists_twoSided_volume_bounds_of_radialComparison
             (Bhi * Bhi) ^ Module.finrank ℝ E)) *
           (ENNReal.ofReal (R ^ Module.finrank ℝ E) *
             (modelHaar (E := E)) (Metric.ball (0 : E) 1)) := by
-  obtain ⟨ρ, hρ, hvol⟩ := exists_vol_pair_rm04_at (I := I) (M := M) g hEnorm p
+  obtain ⟨ρ, hρ, hvol⟩ := exists_ballVolume_bounds_pairConstants_of_contMDiffAt (I := I) (M := M) g hEnorm p
   refine ⟨ρ, hρ, ?_⟩
   intro a K Rm Vb b A Blo Bhi R s D H
   let : MetricSpace M := HopfRinow.riemMetricSpace (I := I) (M := M)
@@ -2933,7 +2933,7 @@ theorem exists_vol_pair_scale
   obtain ⟨ρ, hρ, hvol⟩ := exists_twoSided_volume_bounds_of_radialComparison (I := I) (M := M) g hEnorm p
   refine ⟨ρ, hρ, ?_⟩
   intro K Rm Vb b A Blo Bhi R s D H
-  obtain ⟨a, Ha⟩ := exists_rm04_pair_scale (I := I) g p D hρ H
+  obtain ⟨a, Ha⟩ := exists_scale_twoSidedRadialVolumeComparisonBounds (I := I) g p D hρ H
   exact hvol D Ha
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
@@ -2994,7 +2994,7 @@ theorem exists_vol_pair_scalar
     domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius radialSpeed_le jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
   obtain ⟨a, scale_pos, scaledBasis_mem_chartRadius, scaledUnitDirection_mem_chartRadius⟩ := basisUnitScaleSmall (E := E) hρ
   obtain ⟨D, H⟩ :=
-    exists_rm04_pair_scalar.{_, _, _, 0} (I := I) g p lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg
+    exists_radialFrameFamily_twoSidedRadialVolumeComparisonBounds_scaled.{_, _, _, 0} (I := I) g p lowerBound_nonneg upperBound_nonneg scale_pos growthBound_nonneg curvatureBound_nonneg speedBound_nonneg
       time_nonneg time_le_one one_le_time domainRadius_pos domainRadius_le_chartRadius domainRadius_le_expMapC2Radius tangentBall_metricRadius_lt tangentBall_geodesicRadius_lt geodesicRadius_lt_domainRadius geodesicRadius_lt_chartRadius normalizedGeodesicRadius_lt_domainRadius scaledBasis_mem_chartRadius scaledUnitDirection_mem_chartRadius
       radialSpeed_le jacobiCoefficient_le curvature_norm_le hbasis upperComparison lowerComparison
   exact hvol D H

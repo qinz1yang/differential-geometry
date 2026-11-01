@@ -29,7 +29,7 @@ variable
       [IsManifold I ∞ M] [CompactSpace M] [I.Boundaryless]
       [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M]
 
-theorem subtype_norm_lip
+theorem lipschitzWith_of_norm_sub_le
     {X Y : Type*} [SeminormedAddCommGroup X] [SeminormedAddCommGroup Y]
     {D : Set X} {C : ℝ} (hC : 0 ≤ C) (F : D → Y)
     (hF : ∀ x y : D, ‖F x - F y‖ ≤ C * ‖(x : X) - (y : X)‖) :
@@ -143,7 +143,7 @@ private theorem secondOrderActionFourthToSecondOrder_extension_lipschitz
       (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
       (LowerScaleTime.secondOrderActionFourthToSecondOrderOnDenseCore (I := I) (M := M)
         g hρ hδ0 hδ_le hreal) ?_
-  exact subtype_norm_lip
+  exact lipschitzWith_of_norm_sub_le
     (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
     (Y := TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
@@ -177,7 +177,7 @@ private theorem secondOrderActionThirdToFirstOrder_extension_lipschitz
       (ccToHsLin_dense (I := I) (M := M) g 2 (by positivity))
       (LowerScaleTime.secondOrderActionThirdToFirstOrderOnDenseCore (I := I) (M := M)
         g hρ hδ0 hδ_le hreal) ?_
-  exact subtype_norm_lip
+  exact lipschitzWith_of_norm_sub_le
     (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
     (Y := TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
       TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))
@@ -212,7 +212,7 @@ private theorem secondOrderActionFourthToSecondOrder_extension_core
     LowerScaleTime.secondOrderActionFourthToSecondOrderOnDenseCore (I := I) (M := M)
       g hρ hδ0 hδ_le hreal
   have hF : LipschitzWith ⟨C, hC⟩ F :=
-    subtype_norm_lip
+    lipschitzWith_of_norm_sub_le
       (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
       (Y := TensorHs (I := I) (M := M) g 0 2 (4 : ℝ) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
@@ -263,7 +263,7 @@ private theorem secondOrderActionThirdToFirstOrder_extension_core
     LowerScaleTime.secondOrderActionThirdToFirstOrderOnDenseCore (I := I) (M := M)
       g hρ hδ0 hδ_le hreal
   have hF : LipschitzWith ⟨C, hC⟩ F :=
-    subtype_norm_lip
+    lipschitzWith_of_norm_sub_le
       (X := TensorHs (I := I) (M := M) g 0 2 (2 : ℝ))
       (Y := TensorHs (I := I) (M := M) g 0 2 (3 : ℝ) →L[ℝ]
         TensorHs (I := I) (M := M) g 0 2 (1 : ℝ))

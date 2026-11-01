@@ -62,7 +62,7 @@ theorem exists_sphereRecursionStep [ConnectedSpace W.Carrier]
         D.vertex (D.sphereSide c b) = .zero P (.puncturedRP3 c' f hf hrange)
   · obtain ⟨b, hb, P, c', f, hf, hr, hv⟩ := hrp
     subst hb
-    exact Or.inr (Or.inl (D.componentCarrier_projective_of_puncturedRP3 c X b hv DQ))
+    exact Or.inr (Or.inl (D.componentCarrier_projective_of_puncturedProjectiveThreeSpace c X b hv DQ))
   · refine Or.inr (Or.inr (D.exists_cappedComponentCertificate hnz c X DQ i fun b hb => ?_))
     rcases D.sphereSide_model c b with h | h | h
     · exact (hball ⟨b, hb, h⟩).elim

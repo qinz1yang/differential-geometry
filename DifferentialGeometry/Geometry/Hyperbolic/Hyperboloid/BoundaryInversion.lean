@@ -58,7 +58,7 @@ private theorem northInversion_boundary_zero :
     boundaryHomeomorph northInversion (stereographicComplex.symm 0).val = sphereNorthPole := by
   rw [← northInversion_boundary_north, northInversion_boundary_involutive]
 
-theorem inversion_zero_two (z : ℂ) :
+theorem euclidean_inversion_zero_radius_two (z : ℂ) :
     EuclideanGeometry.inversion (0 : ℂ) 2 z = (4 / ‖z‖ ^ 2 : ℝ) • z := by
   simp only [EuclideanGeometry.inversion, dist_zero_right, vsub_eq_sub, sub_zero,
     vadd_eq_add, add_zero]
@@ -79,7 +79,7 @@ private theorem northInversion_boundary_stereographic (z : ℂ) (hz : z ≠ 0) :
   have hn : ‖z‖ ^ 2 ≠ 0 := pow_ne_zero 2 (norm_ne_zero_iff.mpr hz)
   have hd : ‖z‖ ^ 2 + 4 ≠ 0 := by positivity
   have hchart : stereographicComplex ξ = EuclideanGeometry.inversion (0 : ℂ) 2 z := by
-    rw [stereographicComplex_apply, inversion_zero_two]
+    rw [stereographicComplex_apply, euclidean_inversion_zero_radius_two]
     change ((2 / (1 - ((boundaryHomeomorph northInversion
         (stereographicComplex.symm z).val : E3) 0)) : ℝ) : ℂ) *
       ((((boundaryHomeomorph northInversion (stereographicComplex.symm z).val : E3) 1) : ℂ) +
@@ -104,7 +104,7 @@ private theorem northInversion_boundary_stereographic (z : ℂ) (hz : z ≠ 0) :
     stereographicComplex.injective (hchart.trans (stereographicComplex.apply_symm_apply _).symm)
   exact congrArg Subtype.val heq
 
-theorem inverse_north_ne (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
+theorem boundaryHomeomorph_symm_northPole_ne (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
     (he : boundaryHomeomorph e sphereNorthPole ≠ sphereNorthPole) :
     (boundaryHomeomorph e).symm sphereNorthPole ≠ sphereNorthPole := by
   intro h
@@ -119,14 +119,14 @@ theorem exists_stereographicComplex_inversion_similarity
     (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
     (he : boundaryHomeomorph e sphereNorthPole ≠ sphereNorthPole) :
     let a := stereographicComplex
-      ⟨(boundaryHomeomorph e).symm sphereNorthPole, inverse_north_ne e he⟩
+      ⟨(boundaryHomeomorph e).symm sphereNorthPole, boundaryHomeomorph_symm_northPole_ne e he⟩
     let b := stereographicComplex ⟨boundaryHomeomorph e sphereNorthPole, he⟩
     ∃ s : ℝ, 0 < s ∧ ∃ Q : ℂ ≃ₗᵢ[ℝ] ℂ, ∀ z : ℂ, z ≠ a →
       boundaryHomeomorph e (stereographicComplex.symm z).val =
         (stereographicComplex.symm
           (b + s • Q (EuclideanGeometry.inversion (0 : ℂ) 2 (z - a)))).val := by
   let a := stereographicComplex
-    ⟨(boundaryHomeomorph e).symm sphereNorthPole, inverse_north_ne e he⟩
+    ⟨(boundaryHomeomorph e).symm sphereNorthPole, boundaryHomeomorph_symm_northPole_ne e he⟩
   let b := stereographicComplex ⟨boundaryHomeomorph e sphereNorthPole, he⟩
   have ha : (stereographicComplex.symm a).val =
       (boundaryHomeomorph e).symm sphereNorthPole :=

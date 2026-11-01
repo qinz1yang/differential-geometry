@@ -771,7 +771,7 @@ theorem deTurckPrincipalCometricTerm_realize_Hs_norm_succ_le [Nonempty M]
         have hih := ih (oneMinusConnLapSmooth (I := I) g₀ 0 2 S)
           (by obtain ⟨p, hp⟩ := hSfam;
               exact ⟨p + 1, by rw [hp, oneMinusConnLapSmoothIter_succ]⟩)
-        have hcommΔ := rawConnLap_oneMinusConnLap_comm (I := I) (M := M) g₀ S
+        have hcommΔ := rawTensorConnLapSmooth_oneMinusConnLapSmooth_comm (I := I) (M := M) g₀ S
         have hA3Δ := smoothCcToTensorHs_add_two_norm_eq_oneMinusConnLap (I := I) (M := M) g₀ i
           (rawTensorConnLapSmooth (I := I) g₀ 0 2 S)
         have hprinc : ‖smoothCcToTensorHs (I := I) (M := M) g₀ ((i : ℕ) : ℝ)

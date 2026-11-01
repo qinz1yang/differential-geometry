@@ -106,6 +106,6 @@ theorem eventually_nonempty_localPacketsOnBF_closed (K : ℕ) (hK : 10 ≤ K)
   refine ⟨V, hTV, δ, hδ0, hδδ', fun Lmax hLmax => ?_⟩
   filter_upwards [h Lmax hLmax] with i hi
   obtain ⟨ρ, hρpos, hρb, ⟨P⟩⟩ := hi
-  exact ⟨ρ, hρpos, hρb, ⟨LocalPacketsOnBF.ofClosedC14 P⟩⟩
+  exact ⟨ρ, hρpos, hρb, ⟨LocalPacketsOnBF.ofClosed P⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

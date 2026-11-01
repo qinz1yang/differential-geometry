@@ -165,7 +165,7 @@ private theorem chart_tail_lim
         rw [← htLen]
         exact hr
       change (vt n).toFun r = extChartAt I p (beta n (t 0 + r))
-      rw [toFun_cast htLen (v n), ht0]
+      rw [timeH1_toFun_cast htLen (v n), ht0]
       exact hrep n hr')
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -180,7 +180,7 @@ private theorem chart_tail_lim
         rw [← htLen]
         exact hr
       change u0t.toFun r = extChartAt I p (beta0 (t 0 + r))
-      rw [toFun_cast htLen u0, ht0]
+      rw [timeH1_toFun_cast htLen u0, ht0]
       exact hrepLim hr')
     (fun _ ↦ K) (fun _ ↦ hKc) (fun _ ↦ hKchart)
     (fun i n r ↦ by
@@ -191,7 +191,7 @@ private theorem chart_tail_lim
         exact r.property
       let r' : Icc (0 : Real) (b - c) := ⟨r.val, hrmem⟩
       change (vt n).toFun r.1 ∈ K
-      rw [toFun_cast htLen (v n)]
+      rw [timeH1_toFun_cast htLen (v n)]
       have hk := hK n r'
       change (v n).toFun r'.1 ∈ K at hk
       have hrval : (r' : Real) = (r : Real) := by
@@ -206,7 +206,7 @@ private theorem chart_tail_lim
         exact r.property
       let r' : Icc (0 : Real) (b - c) := ⟨r.val, hrmem⟩
       change u0t.toFun r.1 ∈ K
-      rw [toFun_cast htLen u0]
+      rw [timeH1_toFun_cast htLen u0]
       have hk := hK0 r'
       have hrval : (r' : Real) = (r : Real) := by
         rfl
@@ -216,7 +216,7 @@ private theorem chart_tail_lim
       have hi : i = 0 := Fin.eq_zero i
       subst i
       change Tendsto vt atTop (nhds u0t)
-      exact tendsto_cast htLen v u0 hv)
+      exact timeH1_tendsto_cast htLen v u0 hv)
     hcont huniform hreg
   have heq : EqOn beta0 gamma (Icc c b) := by
     intro s hs
@@ -333,7 +333,7 @@ theorem lCost_lt_event
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) (b - c),
       (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
+    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) (b - c) ↦ u0.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K
       hu0Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord

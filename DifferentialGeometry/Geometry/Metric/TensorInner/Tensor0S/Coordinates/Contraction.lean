@@ -83,7 +83,7 @@ private theorem sumFin4Slot {Idx α : Type*} [Fintype Idx] [AddCommMonoid α]
     congr 1
     exact ((fin4ikjl (Idx := Idx)).left_inv u).symm
 
-theorem sumPairProd {Idx : Type*} [Fintype Idx]
+theorem sum_mul_sum_eq_sum {Idx : Type*} [Fintype Idx]
     (A B : Idx -> Idx -> Real) :
     (∑ a : Idx, ∑ c : Idx, A a c) *
         (∑ b : Idx, ∑ d : Idx, B b d) =
@@ -127,7 +127,7 @@ theorem sum_tensorPair04_weight
     refine Finset.sum_congr rfl fun d _ => ?_
     simp [slot4ikjl, tensorPair04_apply, Fin.prod_univ_four]
     ring_nf
-  · exact (sumPairProd
+  · exact (sum_mul_sum_eq_sum
       (fun a c : Idx =>
         gInv i a * gInv j c *
           A (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis a) (basis c)))
@@ -136,7 +136,7 @@ theorem sum_tensorPair04_weight
           B (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (basis b) (basis d)))).symm
 
 omit [FiniteDimensional Real E] in
-theorem coordInner_pair04_eq_sum
+theorem coordInner0S_tensorPair04_eq_sum
     {Idx : Type*} [Fintype Idx] {x : M}
     (gInv : Idx -> Idx -> Real)
     (A B : DifferentialGeometry.Geometry.Curvature.Tensor02At (I := I) (M := M) x)

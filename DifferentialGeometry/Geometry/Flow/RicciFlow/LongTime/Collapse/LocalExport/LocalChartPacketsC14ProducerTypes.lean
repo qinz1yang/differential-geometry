@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedTypes
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyCappedTypes
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14Producer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14ProducerTypes
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.LPA05LocalComparisonCappedTypes
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.LocalComparisonCappedTypes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsC14Producer
 
 set_option autoImplicit false

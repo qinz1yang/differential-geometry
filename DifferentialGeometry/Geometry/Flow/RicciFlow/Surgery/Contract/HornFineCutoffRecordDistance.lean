@@ -1,7 +1,7 @@
 import Batteries.Tactic.OpenPrivate
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordC11X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteMetricEventDebitRecentering
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.FiniteOutputDistanceScalarPort
 import DifferentialGeometry.Topology.Manifold.WorldBridges
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -20,7 +20,7 @@ open private PreparedCutoffEventGeometry PreparedCutoffEventGeometry.neck
 
 open private finitePresentedStaticCapsOfStage_C11X
   exists_record_from_original_backward_with_static_and_radial_coordinates from
-  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordC11X
+  DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornCutoffRecordWithRadialCoordinates
 
 open private exists_finite_first_hit_oriented_horn_neck_data_of_fineCutNecks from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornFineCutNecks
@@ -184,7 +184,7 @@ private theorem exists_prepared_horn_cutoff_event_with_original_neck_bounds_of_f
     exists_uniform_finite_output_distance_scalar.{u}
   obtain ⟨c, δrec, hc, hδrec, hrecAll⟩ := exists_fixed_offset_recentering.{0, 0, u}
   obtain ⟨C, hC, A, hA, hsmall, hfactory⟩ :=
-    exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data_C12X.{u} c δrec hc hδrec
+    exists_uniform_metricCutCapEvent_volume_debit_with_recenter_data_of_recentering.{u} c δrec hc hδrec
       hrecAll
   obtain ⟨eta, heta, hchoose⟩ := exists_finite_first_hit_oriented_horn_neck_data_of_fineCutNecks.{u}
   choose δcap hδcap hcapHalf hcapScalar using

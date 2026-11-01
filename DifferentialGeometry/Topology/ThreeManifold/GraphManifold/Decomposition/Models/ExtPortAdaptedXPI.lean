@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimBundleRestrict
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.ExtPortRegressionXPI
 
 set_option autoImplicit false
@@ -26,7 +26,7 @@ theorem roundBase_eq (c : circleBaseOpens) :
   change (-(9 / 4) + 1 * ‖c.val‖ ^ 2) * (-4 + 1 * ‖c.val‖ ^ 2) = _
   ring
 
-theorem roundBase_nonpos_iff_XPI {c : circleBaseOpens} :
+theorem roundBase_nonpos_iff_mem_cbase {c : circleBaseOpens} :
     roundBase c ≤ 0 ↔ c ∈ circleCbase := by
   rw [roundBase_eq]
   change _ ↔ 3 / 2 ≤ ‖c.val‖ ∧ ‖c.val‖ ≤ 2
@@ -82,7 +82,7 @@ theorem roundBase_regular (c : circleBaseOpens) (h : roundBase c = 0) :
     rw [h3] at h1
     norm_num at h1
 
-variable (GF : GlobalFaceFunctionsV2 extportRowsW)
+variable (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW)
 
 abbrev preparedOf : PreparedGraphManifoldRows carrierW portsE :=
   ⟨extportRowsW, GF⟩
@@ -94,7 +94,7 @@ theorem actualFace_faceIdx (l : Fin 2) :
     GF.actualFace (faceIdx GF l) = circleFaceEquiv l :=
   GF.actualFace.apply_symm_apply _
 
-theorem forall_fn_nonpos_iff_XPI {c : extportRowsW.circle.Base} (hc : c ∈ GF.base) :
+theorem forall_fn_nonpos_iff_mem_cbase {c : extportRowsW.circle.Base} (hc : c ∈ GF.base) :
     (∀ l, GF.fn (faceIdx GF l) c ≤ 0) ↔ c ∈ extportRowsW.circle.cbase := by
   rw [GF.base_eq]
   constructor
@@ -110,13 +110,13 @@ def cornerSet : Set GF.base :=
 theorem cornerSet_eq :
     cornerSet GF = (Subtype.val ⁻¹' extportRowsW.circle.cbase : Set GF.base) := by
   ext b
-  exact forall_fn_nonpos_iff_XPI GF b.2
+  exact forall_fn_nonpos_iff_mem_cbase GF b.2
 
 theorem roundingSet_eq :
     {b : GF.base | roundBase b.val ≤ 0} = cornerSet GF := by
   rw [cornerSet_eq]
   ext b
-  exact roundBase_nonpos_iff_XPI (c := b.val)
+  exact roundBase_nonpos_iff_mem_cbase (c := b.val)
 
 theorem isCompact_cornerSet : IsCompact (cornerSet GF) := by
   rw [cornerSet_eq, Subtype.isCompact_iff]
@@ -207,7 +207,7 @@ def extportCircLink : CircleRestrictionLink extportRowsW.circle (extportCirc GF)
   proj_eq := extportRowsW.circle.restrictProj_eq GF.base
 
 def extportFaceLink :
-    GlobalFaceLinkV2 GF (extportCirc GF) (extportCircLink GF) where
+    GlobalFaceLinkWithCorners GF (extportCirc GF) (extportCircLink GF) where
   range_subset := by
     rintro _ ⟨c, rfl⟩
     exact c.2
@@ -249,14 +249,14 @@ def endOfCorner : Fin (extportCirc GF).cornerCount ≃ extportRowsW.edge.EdgeEnd
   right_inv e := isEmptyElim e
 
 def extportLabelled :
-    LabelledCornerCompatibilityV2 (preparedOf GF) emptyEdges (extportCirc GF)
+    CornerCompatibility (preparedOf GF) emptyEdges (extportCirc GF)
       (emptyRims GF) where
   edgeLink := emptyEdgeLink
   circleLink := extportCircLink GF
   globalFaces := extportFaceLink GF
   endOfCorner := endOfCorner GF
   corner_center k := k.elim0
-  endpoint_label h := h.elim0
+  handleEnd_eq_endOfCorner h := h.elim0
   first_label h := h.elim0
   second_label h := h.elim0
   height_eq h := h.elim0
@@ -265,7 +265,7 @@ def extportLabelled :
   target_in_raw_tube h := h.elim0
 
 def extportAdapted (safe : ProducerSafeNeighbourhoods extportRowsW) :
-    AdaptedEdgeRimDataV2 (preparedOf GF) safe where
+    AdaptedEdgeRimWithLocalCorners (preparedOf GF) safe where
   edges := emptyEdges
   circ := extportCirc GF
   components := emptyEdgeLink
@@ -285,7 +285,7 @@ def extportAdapted (safe : ProducerSafeNeighbourhoods extportRowsW) :
     exact empty_subset _
 
 theorem nonempty_adapted (safe : ProducerSafeNeighbourhoods extportRowsW) :
-    Nonempty (AdaptedEdgeRimDataV2 (preparedOf GF) safe) :=
+    Nonempty (AdaptedEdgeRimWithLocalCorners (preparedOf GF) safe) :=
   ⟨extportAdapted GF safe⟩
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI

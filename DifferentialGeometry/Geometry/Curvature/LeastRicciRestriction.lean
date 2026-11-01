@@ -40,7 +40,7 @@ theorem least_ricci_eigenpair_restrictOpen
         (g.inner (x : M)).toBilinForm v w := by
     intro v w
     simp only [ContinuousLinearMap.toBilinForm_apply]
-    rw [restrict_inner, ← he0 (e v), ← he0 (e w)]
+    rw [inner_restrictOpen, ← he0 (e v), ← he0 (e w)]
     rw [e0.apply_symm_apply, e0.apply_symm_apply]
   have hB : ∀ v : TangentSpace I (x : M),
       ((ricciSharp (g.restrictOpen U) x).toLinearMap) (e v) =

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -29,11 +29,11 @@ theorem exists_partialClosedThresholdValidityRows_nbcw (K : ℕ) (hK : 10 ≤ K)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
         T.Nb = sharedNb ∧ T.cw = sharedCw := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
-    exists_closed_realization_VAL6 K hK A hA Wseq gseq hf hg
+    exists_closed_realization_with_registers K hK A hA Wseq gseq hf hg
       (rowsStrategyNb (earlyDataShared K))
   have hb : ClosedStrategyBelow T
       (rowsStrategy (earlyDataShared K)) :=

@@ -67,7 +67,7 @@ noncomputable def firstOrderActionSecondToFirstOrder
     (ccToHsLin (I := I) (M := M) g 2 (2 : ℝ))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-theorem grad_jet_two_le_three
+theorem covariantJetNormSq_two_iteratedCovGrad_le_three
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 2
@@ -83,7 +83,7 @@ theorem grad_jet_two_le_three
   nlinarith only [sq_nonneg ‖W‖]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] in
-theorem grad_jet_one_le_two
+theorem covariantJetNormSq_one_iteratedCovGrad_le_two
     (g : SmoothRiemannianMetric I M) {s : ℕ}
     (W : SmoothCcTensor g 0 s) :
     covariantJetNormSq (I := I) (M := M) g 1
@@ -150,7 +150,7 @@ private theorem exists_firstOrderActionThirdToSecondOrderCore_bound
     (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 2 ≤ 3) W).trans hW3
   have hGW : covariantJetNormSq (I := I) (M := M) g 2
       (iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
-    (grad_jet_two_le_three (I := I) (M := M) g W).trans hW3
+    (covariantJetNormSq_two_iteratedCovGrad_le_three (I := I) (M := M) g W).trans hW3
   have hY0 : covariantJetNormSq (I := I) (M := M) g 2
       (operatorFieldApply (I := I) (M := M) g 2 2 C₀ W) ≤
         (A0 * B * D) ^ 2 := by
@@ -255,7 +255,7 @@ private theorem exists_firstOrderActionSecondToFirstOrderCore_bound
     (covariantJetNormSq_mono (I := I) (M := M) g (by omega : 1 ≤ 2) W).trans hW
   have hGW : covariantJetNormSq (I := I) (M := M) g 1
       (iteratedCovGrad (I := I) g 0 2 1 W) ≤ D ^ 2 :=
-    (grad_jet_one_le_two (I := I) (M := M) g W).trans hW
+    (covariantJetNormSq_one_iteratedCovGrad_le_two (I := I) (M := M) g W).trans hW
   let Y0 : SmoothCcTensor g 0 2 :=
     operatorFieldApply (I := I) (M := M) g 2 2 C₀ W
   let Y1 : SmoothCcTensor g 0 2 :=

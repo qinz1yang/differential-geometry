@@ -239,7 +239,7 @@ private lemma chartLowerAllUpperIndices_model_basis_eval_contMDiffOn
       (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r v_first)
       (trivializationAt E (TangentSpace I) α).baseSet := by
     refine
-      contMDiffOn_into_tensor0SModel_of_eval_basis_local (I := I) (M := M) _ ?_
+      contMDiffOn_into_tensor0SModel_of_eval_basisTuple (I := I) (M := M) _ ?_
     intro ψ
     have h_unfold :
         (fun b : M =>

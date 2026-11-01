@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.EndpointRicci
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalRicci
 
 set_option autoImplicit false
 

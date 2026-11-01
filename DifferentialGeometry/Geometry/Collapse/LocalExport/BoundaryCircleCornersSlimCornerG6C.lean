@@ -144,7 +144,7 @@ theorem slimCorner_localData {Bs : Bases C.toChain}
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hFX : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.source 2 := fun q hq => (hje hq).1
   have hFa : ∀ q ∈ Bs.fibre 0 y, C.toChain.stageMap 2 q = a := fun q hq => (hje hq).2
-  have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior C.toChain.M₁_BIFc := by
+  have hFint : ∀ q ∈ Bs.fibre 0 y, q ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
     intro q hq
     rw [← self_sdiff_frontier]
     refine ⟨(hfibM hq).1, fun hqf => ?_⟩
@@ -169,7 +169,7 @@ theorem slimCorner_localData {Bs : Bases C.toChain}
   have hf₃ : Continuous (C.toChain.stageMap 2) := hf₃s.continuous
   have hBX : ∀ q ∈ Bs.source 2, C.toChain.stageMap 2 q ∈ Bs.base 2 := fun q hq =>
     Bs.image_eq 2 ▸ mem_image_of_mem _ hq
-  set U : Set W.Carrier := interior C.toChain.M₁_BIFc ∩ Bs.source 2 ∩
+  set U : Set W.Carrier := interior C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 ∩
     C.toChain.stageMap 2 ⁻¹' N ∩ Bs.edgeParent with hUdef
   have hUo : IsOpen U := ((isOpen_interior.inter (Bs.isOpen_source 2 (by decide))).inter
     (hN.preimage hf₃)).inter Bs.parent.isOpen_edgeParent

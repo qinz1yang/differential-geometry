@@ -228,7 +228,7 @@ private theorem exists_global_ext
       rw [hs, one_smul]
     exact hWgW.deriv_eq
 
-theorem exists_norm_bound
+theorem exists_norm_bound_of_continuousOn_Icc
     {G : Type*} [NormedAddCommGroup G]
     {f : ℝ → G}
     (hf : ContinuousOn f (Icc (0 : ℝ) 1)) :
@@ -320,7 +320,7 @@ private theorem integrand_abs_le
     _ ≤ KV * KV + (KR * KW) * KW := add_le_add hVV hRWW
     _ = KV ^ 2 + KR * KW ^ 2 := by ring
 
-theorem index_abs_le
+theorem abs_indexForm_le
     {R : ℝ → F →L[ℝ] F} {W V : ℝ → F}
     {a b KR KW KV : ℝ}
     (hKR : 0 ≤ KR) (hKW : 0 ≤ KW) (hKV : 0 ≤ KV)
@@ -430,9 +430,9 @@ private theorem exists_deriv_bound
   obtain ⟨Cη, hCη, hη, -⟩ :=
     DifferentialGeometry.Analysis.CutoffProfile.exists_deriv_bounds
   obtain ⟨M₀, hM₀, hM₀bound⟩ :=
-    exists_norm_bound (deriv_continuous hW₀).continuousOn
+    exists_norm_bound_of_continuousOn_Icc (deriv_continuous hW₀).continuousOn
   obtain ⟨M₁, hM₁, hM₁bound⟩ :=
-    exists_norm_bound (deriv_continuous hW₁).continuousOn
+    exists_norm_bound_of_continuousOn_Icc (deriv_continuous hW₁).continuousOn
   let M : ℝ := M₀ + M₁
   let C : ℝ := (Cη + 1) * M
   have hM : 0 ≤ M := add_nonneg hM₀ hM₁
@@ -507,15 +507,15 @@ private theorem exists_splice_error
               (smoothSplice c δ W₀ W₁) (deriv (smoothSplice c δ W₀ W₁)) -
             (indexForm R 0 c W₀ (deriv W₀) W₀ (deriv W₀) +
               indexForm R c 1 W₁ (deriv W₁) W₁ (deriv W₁))| ≤ C * δ := by
-  obtain ⟨KR, hKR, hRbound⟩ := exists_norm_bound hR
+  obtain ⟨KR, hKR, hRbound⟩ := exists_norm_bound_of_continuousOn_Icc hR
   obtain ⟨N₀, hN₀, hN₀bound⟩ :=
-    exists_norm_bound hW₀.continuous.continuousOn
+    exists_norm_bound_of_continuousOn_Icc hW₀.continuous.continuousOn
   obtain ⟨N₁, hN₁, hN₁bound⟩ :=
-    exists_norm_bound hW₁.continuous.continuousOn
+    exists_norm_bound_of_continuousOn_Icc hW₁.continuous.continuousOn
   obtain ⟨M₀, hM₀, hM₀bound⟩ :=
-    exists_norm_bound (deriv_continuous hW₀).continuousOn
+    exists_norm_bound_of_continuousOn_Icc (deriv_continuous hW₀).continuousOn
   obtain ⟨M₁, hM₁, hM₁bound⟩ :=
-    exists_norm_bound (deriv_continuous hW₁).continuousOn
+    exists_norm_bound_of_continuousOn_Icc (deriv_continuous hW₁).continuousOn
   obtain ⟨D, hD, hDbound⟩ :=
     exists_deriv_bound hc hW₀ hW₁ hmatch
   let Csp : ℝ := D ^ 2 + KR * (N₀ + N₁) ^ 2
@@ -554,7 +554,7 @@ private theorem exists_splice_error
           (smoothSplice c δ W₀ W₁) (deriv (smoothSplice c δ W₀ W₁))
           (smoothSplice c δ W₀ W₁) (deriv (smoothSplice c δ W₀ W₁))| ≤
         Csp * (2 * δ) := by
-    have hraw := index_abs_le
+    have hraw := abs_indexForm_le
       (R := R)
       (W := smoothSplice c δ W₀ W₁)
       (V := deriv (smoothSplice c δ W₀ W₁))
@@ -579,7 +579,7 @@ private theorem exists_splice_error
   have hleft :
       |indexForm R (c - δ) c W₀ (deriv W₀) W₀ (deriv W₀)| ≤
         C₀ * δ := by
-    have hraw := index_abs_le
+    have hraw := abs_indexForm_le
       (R := R) (W := W₀) (V := deriv W₀)
       (a := c - δ) (b := c)
       hKR hN₀ hM₀
@@ -596,7 +596,7 @@ private theorem exists_splice_error
   have hright :
       |indexForm R c (c + δ) W₁ (deriv W₁) W₁ (deriv W₁)| ≤
         C₁ * δ := by
-    have hraw := index_abs_le
+    have hraw := abs_indexForm_le
       (R := R) (W := W₁) (V := deriv W₁)
       (a := c) (b := c + δ)
       hKR hN₁ hM₁

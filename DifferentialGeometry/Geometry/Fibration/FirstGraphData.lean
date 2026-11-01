@@ -242,7 +242,7 @@ def tcpC1Of (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
     (i : X) : CGPTag L Z → ℝ
   | .inl _ => 0
-  | .inr (.inl j) => ρ j.1 / ρ i * slimRaw_KA3 L j.1 i
+  | .inr (.inl j) => ρ j.1 / ρ i * slimRawFirstCoord L j.1 i
   | .inr (.inr (.inl j)) => edgeRaw L j.1 i
   | .inr (.inr (.inr (.inl k))) =>
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i *

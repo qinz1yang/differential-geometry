@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTrigger
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeTriggerVolumeZero_R2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeVolumeTriggerVanishes
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -41,7 +41,7 @@ theorem late_derivative_tests_of_flow_allBranches {P : OrientedThreeStage.{u}} {
     L.hasEventualDerivativeBounds := by
   classical
   by_cases hn : EventuallyNegativeScalar F
-  · exact late_derivative_tests_of_flow_S21 F K hK δ hadm hdec slices htimes hnonempty L
+  · exact hasEventualDerivativeBounds_of_normalized_curvature_derivative_bound F K hK δ hadm hdec slices htimes hnonempty L
       hn (fun H => hLTF03 H hn) hW1
   · obtain ⟨H⟩ := hadm
     have hvol := normalizedVolumeVanishes_of_not_eventuallyNegative H hn

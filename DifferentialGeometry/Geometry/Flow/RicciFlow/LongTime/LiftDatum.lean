@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hlift0_of_Ico_S84 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_backwardSurvivor_lift_on_open_interval_of_closed_interval {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) {T : ℝ} (ρ : ℕ → ℝ)
     (f : (j : ℕ) → (t : ℝ) → t ∈ Icc (dyadicTime T j) (dyadicTime T (j + 1)) →
       H.Carrier → (postStage F.observation t).Carrier)

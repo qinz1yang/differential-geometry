@@ -204,7 +204,7 @@ theorem slim_total_subset_base (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   have h2 := hi.2
   rw [hm] at h1
   rw [hm, hv] at h2
-  exact ⟨i, C.toChain.gaf06_slim_axis_final_GAFD hc i p h1 h2.le⟩
+  exact ⟨i, C.toChain.slim_cutoff_and_coordinate_of_axis_marker hc i p h1 h2.le⟩
 
 theorem slim_fibre_mem_Y_axis (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))
@@ -217,7 +217,7 @@ theorem slim_fibre_mem_Y_axis (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 <
   obtain ⟨-, hΔ1, -⟩ := C.toChain.std
   obtain ⟨hmk, hvk⟩ := slim_stageQ (P := P) i (C.toChain.E p)
   rw [hp] at hmk hvk
-  obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_slim_axis_final_GAFD hc i p (by rw [← hmk]; exact hm)
+  obtain ⟨hpi, hη, -⟩ := C.toChain.slim_cutoff_and_coordinate_of_axis_marker hc i p (by rw [← hmk]; exact hm)
     (by rw [← hmk, ← hvk]; exact hr.le)
   exact ⟨hpi, by nlinarith⟩
 

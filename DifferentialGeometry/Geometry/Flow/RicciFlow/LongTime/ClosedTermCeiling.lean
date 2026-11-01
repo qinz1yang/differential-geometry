@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongCeilingStar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AncientWitnessDecoupledP6P
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenCollarP6HE
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DecoupledAncientWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapCollarWitness
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -116,11 +116,11 @@ theorem mul1200k_fine_le_p6X2std (Γ : ClosedBirthConstants) :
   have hX := mul1200k_bad_le_p6X2std.{u} Γ
   linarith
 
-theorem C1ceil_le_C1P6_C11GT6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
+theorem first_ceiling_le_first_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     C1ceil.{u} Γ ≤ C1P6.{u} X Γ :=
   le_max_left _ _
 
-theorem C2ceil_le_C2P6_C11GT6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
+theorem second_ceiling_le_second_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     C2ceil.{u} Γ ≤ C2P6.{u} X Γ :=
   le_max_left _ _
 
@@ -128,33 +128,33 @@ theorem X_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     X Γ ≤ C1P6.{u} X Γ :=
   le_max_right _ _
 
-theorem X_le_C2P6_C11GT6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
+theorem additional_term_le_second_closed_term_ceiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     X Γ ≤ C2P6.{u} X Γ :=
   le_max_right _ _
 
 theorem oldC1_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     max Γ.C1s Γ.Cbirth ≤ C1P6.{u} X Γ :=
-  (Surgery.oldC1_le.{u} Γ).trans (C1ceil_le_C1P6_C11GT6 X Γ)
+  (Surgery.oldC1_le.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
 theorem oldC2_le (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     max Γ.C2s (max Γ.Cbirth (Γ.Cgrad : ℝ)) ≤ C2P6.{u} X Γ :=
-  (Surgery.oldC2_le.{u} Γ).trans (C2ceil_le_C2P6_C11GT6 X Γ)
+  (Surgery.oldC2_le.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
-theorem one_le_C1P6_C11GT6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
+theorem one_le_firstClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     1 ≤ C1P6.{u} X Γ :=
-  (one_le_C1ceil_C11SC.{u} Γ).trans (C1ceil_le_C1P6_C11GT6 X Γ)
+  (one_le_first_ceiling.{u} Γ).trans (first_ceiling_le_first_closed_term_ceiling X Γ)
 
-theorem one_le_C2P6_C11GT6 (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
+theorem one_le_secondClosedTermCeiling (X : ClosedBirthConstants → ℝ) (Γ : ClosedBirthConstants) :
     1 ≤ C2P6.{u} X Γ :=
-  (one_le_C2ceil_C11SC.{u} Γ).trans (C2ceil_le_C2P6_C11GT6 X Γ)
+  (one_le_second_ceiling.{u} Γ).trans (second_ceiling_le_second_closed_term_ceiling X Γ)
 
-theorem coarse_le_C1P6std_C11GT6 (Γ : ClosedBirthConstants) :
+theorem coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ :=
   le_trans (le_max_left _ _ : _ ≤ p6X1std.{u} Γ) (X_le p6X1std.{u} Γ)
 
-theorem coarse_le_C2P6std_C11GT6 (Γ : ClosedBirthConstants) :
+theorem coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
     p6CoarseC.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  le_trans (le_max_left _ _ : _ ≤ p6X2std.{u} Γ) (X_le_C2P6_C11GT6 p6X2std.{u} Γ)
+  le_trans (le_max_left _ _ : _ ≤ p6X2std.{u} Γ) (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
 
 theorem two_mul_fine_le (Γ : ClosedBirthConstants) :
     2 * max (p6CoarseC.{u} (p6FineEta Γ.epsilon)) 9 ≤
@@ -175,18 +175,18 @@ theorem thousand_mul_fine_le (Γ : ClosedBirthConstants) :
   have hc : p6CoarseC.{u} (p6FineEta Γ.epsilon) ≤
       p6FineC.{u} Γ.epsilon := le_max_left _ _
   have hX := mul1200k_fine_le_p6X2std.{u} Γ
-  have hC := X_le_C2P6_C11GT6 p6X2std.{u} Γ
+  have hC := additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ
   linarith
 
-theorem capCs_le_C1P6std_C11GT6 (Γ : ClosedBirthConstants) :
+theorem capWitnessConstant_le_firstClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
     p6CapCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ :=
   le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ p6X1std.{u} Γ)
     (X_le p6X1std.{u} Γ)
 
-theorem capCs_le_C2P6std_C11GT6 (Γ : ClosedBirthConstants) :
+theorem capWitnessConstant_le_secondClosedTermCeiling_at_standard (Γ : ClosedBirthConstants) :
     p6CapCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
   le_trans (((le_max_right _ _).trans (le_max_right _ _)) : _ ≤ p6X2std.{u} Γ)
-    (X_le_C2P6_C11GT6 p6X2std.{u} Γ)
+    (additional_term_le_second_closed_term_ceiling p6X2std.{u} Γ)
 
 theorem epsilon_mem (Γ : ClosedBirthConstants) : 0 < Γ.epsilon ∧ Γ.epsilon < 1 / 11 :=
   ⟨Γ.epsilon_pos, Γ.epsilon_small.trans (by norm_num)⟩
@@ -204,6 +204,6 @@ theorem exists_cap_witness_at_canonical_ceiling (Γ : ClosedBirthConstants) :
   obtain ⟨Rcap, mcap, εcap, -, hεcap, hW⟩ :=
     p6CapCs_spec.{u} (epsilon_mem Γ).1 (epsilon_mem Γ).2
   exact ⟨Rcap, mcap, εcap, hεcap, fun S hS h1 h2 h3 x =>
-    hW S hS h1 h2 h3 _ _ (capCs_le_C1P6std_C11GT6 Γ) (capCs_le_C2P6std_C11GT6 Γ) x⟩
+    hW S hS h1 h2 h3 _ _ (capWitnessConstant_le_firstClosedTermCeiling_at_standard Γ) (capWitnessConstant_le_secondClosedTermCeiling_at_standard Γ) x⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

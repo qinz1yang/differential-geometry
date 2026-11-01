@@ -131,7 +131,7 @@ theorem ballVolume_torMetric_ge_box (Λ : TorusPeriods) (x : E3) (s : Fin 3 → 
     ENNReal.ofReal (s 0 * s 1 * s 2) ≤ ballVolume (torMetric Λ) (torPi Λ x) r := by
   have hinj : InjOn (torPi Λ) (torBox x s) := by
     intro y hy y' hy' hyy
-    obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp hyy
+    obtain ⟨n, hn⟩ := torPi_eq_iff.mp hyy
     have hcoord : ∀ i, ((n.toInts i : ℤ) : ℝ) * Λ.L i = y' i - y i := by
       intro i
       rw [hn]
@@ -208,7 +208,7 @@ theorem ballVolume_torMetric_toReal_le_total (Λ : TorusPeriods) (p : Tor Λ)
     obtain ⟨x, rfl⟩ := torPi_surjective Λ q
     let m : Fin 3 → ℤ := fun i => -⌊x i / Λ.L i⌋
     let n : TorusGroup Λ := TorusGroup.ofInts Λ m
-    refine ⟨x + latticeVec Λ n, ?_, (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm⟩
+    refine ⟨x + latticeVec Λ n, ?_, (torPi_eq_iff.mpr ⟨n, rfl⟩).symm⟩
     intro i
     have hL := Λ.pos i
     have h1 := Int.floor_le (x i / Λ.L i)
@@ -253,7 +253,7 @@ theorem ballVolume_torMetric_toReal_le_slab (Λ : TorusPeriods) (p : Tor Λ)
     obtain ⟨y, rfl, hy⟩ := exists_lift_of_dist_lt Λ x q hd
     let k : ℤ := ⌊(y 2 - x 2) / Λ.L 2 + 1 / 2⌋
     let n : TorusGroup Λ := TorusGroup.ofInts Λ ![0, 0, -k]
-    refine ⟨y + latticeVec Λ n, ?_, (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm⟩
+    refine ⟨y + latticeVec Λ n, ?_, (torPi_eq_iff.mpr ⟨n, rfl⟩).symm⟩
     have hcoord : ∀ i, |y i - x i| ≤ ‖x - y‖ := fun i => by
       have h := PiLp.norm_apply_le (x - y) i
       rw [Real.norm_eq_abs, PiLp.sub_apply, abs_sub_comm] at h

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05SelectedZeroPackets
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamily
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWitnesses
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDisk
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDiskProducer
@@ -95,7 +95,7 @@ theorem eventually_nonempty_localChartFamilyEAD
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X i) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c := by
   classical
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin
@@ -169,7 +169,7 @@ theorem eventually_nonempty_localChartFamilyEAD
     linarith only [h2]
   have hE := hE b hb (hbc'.trans_le (min_le_right _ _)) (hbb₁'.trans_le (min_le_right _ _)) hbd
     hb100 hsource hbs
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv
+  obtain ⟨βf, hβf, hfib⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv
     (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))
   obtain ⟨βm, hβm, hmod⟩ := slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos
     hv (fun R => 2 ^ (K + 2) * A (2 * R + 2) (w / (2 * (1 + 2 * Λ⁻¹) ^ 3)))

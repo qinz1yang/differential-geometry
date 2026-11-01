@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCentreRecords
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
 import DifferentialGeometry.Geometry.Fibration.StageChainEJARealization
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
@@ -51,7 +51,7 @@ theorem torRegChain_records :
   C.circle_centre_records (R.stage.Sig_pos 0) (torRegPackets_origin_mem R hT hlc)
     (torRegPackets_origin_coord R hT hlc)
 
-theorem torRegChain_gaf07_circle_OFC :
+theorem torus_regular_chain_circle_rows :
     type_of% (C.circle_row (R.torus_row_numbers hT).1
       (R.torus_row_numbers hT).2) ∧
     type_of% (C.toGaf02ChainE.circle_piece C.c_two_lt (R.torus_row_numbers hT).1
@@ -68,7 +68,7 @@ theorem torRegChain_gaf07_circle_OFC :
         (torRegPackets_origin_mem R hT hlc)⟩) ∧
     type_of% (C.circleFiberBundle (R.torus_row_numbers hT).1
       (R.torus_row_numbers hT).2) ∧
-    type_of% C.gaf06_row_GAFD := by
+    type_of% C.marker_cutoff_and_coordinate_bounds := by
   exact ⟨C.circle_row (R.torus_row_numbers hT).1
       (R.torus_row_numbers hT).2,
     C.toGaf02ChainE.circle_piece C.c_two_lt (R.torus_row_numbers hT).1
@@ -85,12 +85,12 @@ theorem torRegChain_gaf07_circle_OFC :
         (torRegPackets_origin_mem R hT hlc)⟩,
     C.circleFiberBundle (R.torus_row_numbers hT).1
       (R.torus_row_numbers hT).2,
-    C.gaf06_row_GAFD⟩
+    C.marker_cutoff_and_coordinate_bounds⟩
 
 theorem torRegChain_edp01 : type_of% C.toGaf02ChainE.edp01 :=
   C.toGaf02ChainE.edp01
 
-theorem torRegChain_zsp02_strong_OFC (hεr : εr < 1 / 2)
+theorem torus_regular_chain_zero_centres_and_zero_face_rows (hεr : εr < 1 / 2)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
     (torRegPacketsZ R hT hlc Kf δ εr Λz oM).zero.centres = ∅ ∧
     type_of% (Gaf02ChainE.row_strong

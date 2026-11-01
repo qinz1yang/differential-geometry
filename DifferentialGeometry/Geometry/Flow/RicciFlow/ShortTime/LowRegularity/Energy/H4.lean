@@ -29,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-theorem mul4Le {a b c d A B C D : ℝ}
+theorem mul_mul_mul_mul_le_mul_mul_mul_mul {a b c d A B C D : ℝ}
     (hb0 : 0 ≤ b) (hc0 : 0 ≤ c) (hd0 : 0 ≤ d)
     (hA0 : 0 ≤ A) (hB0 : 0 ≤ B) (hC0 : 0 ≤ C)
     (ha : a ≤ A) (hb : b ≤ B) (hc : c ≤ C) (hd : d ≤ D) :
@@ -103,27 +103,27 @@ private theorem lowerScaleActions_three_tame_scalar_bound
     dsimp only [Q]
     calc
       (1 + J4) * J5 = 1 * (1 + J4) * 1 * J5 := by ring
-      _ ≤ A * B * C * D := mul4Le (by linarith only [hJ4nn]) zero_le_one hJ5nn
+      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul (by linarith only [hJ4nn]) zero_le_one hJ5nn
         hAnn hBnn hCnn hA1 h1J4B hC1 hJ5D
   have eJ54 : (1 + J5) * J4 ≤ Q := by
     dsimp only [Q]
     calc
       (1 + J5) * J4 = 1 * J4 * 1 * (1 + J5) := by ring
-      _ ≤ A * B * C * D := mul4Le hJ4nn zero_le_one
+      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul hJ4nn zero_le_one
         (by linarith only [hJ5nn])
         hAnn hBnn hCnn hA1 hJ4B hC1 h1J5D
   have eJ3 : J3 ≤ Q := by
     dsimp only [Q]
     calc
       J3 = 1 * 1 * J3 * 1 := by ring
-      _ ≤ A * B * C * D := mul4Le zero_le_one hJ3nn zero_le_one
+      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul zero_le_one hJ3nn zero_le_one
         hAnn hBnn hCnn hA1 hB1 (le_trans hJ3Z hZC)
           (by dsimp only [D]; linarith only [hW])
   have eJ444 : (1 + J4) ^ 2 * J4 ≤ Q := by
     dsimp only [Q]
     calc
       (1 + J4) ^ 2 * J4 = 1 * ((1 + J4) ^ 2 * J4) * 1 * 1 := by ring
-      _ ≤ A * B * C * D := mul4Le
+      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul
         (mul_nonneg (sq_nonneg _) hJ4nn) zero_le_one zero_le_one
         hAnn hBnn hCnn hA1 hJ4cube hC1
           (by dsimp only [D]; linarith only [hW])
@@ -131,7 +131,7 @@ private theorem lowerScaleActions_three_tame_scalar_bound
     dsimp only [Q]
     calc
       (1 + J4) * (1 + J5) * J3 = 1 * (1 + J4) * J3 * (1 + J5) := by ring
-      _ ≤ A * B * C * D := mul4Le (by linarith only [hJ4nn]) hJ3nn
+      _ ≤ A * B * C * D := mul_mul_mul_mul_le_mul_mul_mul_mul (by linarith only [hJ4nn]) hJ3nn
         (by linarith only [hJ5nn])
         hAnn hBnn hCnn hA1 h1J4B (le_trans hJ3Z hZC) h1J5D
   have eTop : (1 + J6) * J3 ≤ Z * X + Q := by

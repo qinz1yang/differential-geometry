@@ -75,7 +75,7 @@ private def ricciQuadraticPermutationRotateInputs : Equiv.Perm (Fin 3) :=
 
 omit [NormedAddCommGroup E] [NormedSpace Real E] [FiniteDimensional Real E]
   [NeZero (Module.finrank Real E)] in
-lemma ricUpdate2Zero (a b c : E) :
+lemma update_fin_two_zero (a b c : E) :
     Function.update ![a, b] (0 : Fin 2) c = ![c, b] := by
   funext i
   fin_cases i <;> simp [Function.update]
@@ -86,7 +86,7 @@ def permCoeff (g : SmoothRiemannianMetric I M) {d : Nat}
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from
           slotPermCLM (I := I) rho x)
-      contMDiff_toFun := slotPermCcFib_contMDiff (I := I) (M := M) g rho }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g rho }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank Real E)] [SigmaCompactSpace M] [I.Boundaryless]
@@ -435,7 +435,7 @@ theorem ricciCovariantDerivativeConnectionDifferenceFlux_unitModel (g gm : Smoot
     fin_cases i <;> rfl
   rw [hv]
   simp only [P, pairProd4_eval, WR, pairSlot2_eval]
-  simp_rw [ricUpdate2Zero]
+  simp_rw [update_fin_two_zero]
   simp
 
 def ricciConnectionDifferenceCovariantDerivativeTensor (g gm : SmoothRiemannianMetric I M) :
@@ -597,7 +597,7 @@ theorem ricciConnectionDifferenceCovariantDerivativeTensor_pairing (g gm : Smoot
         tangentSpaceModelContinuousLinearEquiv (I := I) x p,
         tangentSpaceModelContinuousLinearEquiv (I := I) x u,
         tangentSpaceModelContinuousLinearEquiv (I := I) x v]
-  have hp := rs13ContrVec_pairing (I := I) (M := M) x B
+  have hp := toModel_rs13ContrVec_pairing (I := I) (M := M) x B
     (g0FlatCLM (I := I) g x r) q
   have hleft :
       Tensor0SSpace.toModel
@@ -796,7 +796,7 @@ private lemma ricW_expand (g : SmoothRiemannianMetric I M)
   rw [ContinuousLinearMap.map_smul, smul_apply, smul_eq_mul,
     ← hunit]
 
-lemma ricSum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
+lemma sum_fin_succ_eq_sum_cons {A R : Type*} [Fintype A] [AddCommMonoid R]
     (s : Nat) (F : (Fin (s + 1) → A) → R) :
     (∑ J : Fin (s + 1) → A, F J) =
       ∑ a : A, ∑ J : Fin s → A, F (Fin.cons a J) := by
@@ -810,7 +810,7 @@ lemma ricSum_succ {A R : Type*} [Fintype A] [AddCommMonoid R]
       rw [Fintype.sum_prod_type]
       rfl
 
-lemma ricSum2 {A : Type*} [Fintype A]
+lemma sum_fin_two_eq_nested_sum {A : Type*} [Fintype A]
     (F : (Fin 2 → A) → Real) :
     (∑ J : Fin 2 → A, F J) = ∑ a : A, ∑ b : A, F ![a, b] := by
   classical
@@ -824,19 +824,19 @@ lemma ricSum2 {A : Type*} [Fintype A]
       refine Finset.sum_congr rfl fun b _ => ?_
       congr 1
 
-lemma ricSum4 {A : Type*} [Fintype A]
+lemma sum_fin_four_eq_nested_sum {A : Type*} [Fintype A]
     (F : (Fin 4 → A) → Real) :
     (∑ J : Fin 4 → A, F J) =
       ∑ a : A, ∑ b : A, ∑ c : A, ∑ d : A,
         F ![a, b, c, d] := by
   classical
-  rw [ricSum_succ (s := 3)]
+  rw [sum_fin_succ_eq_sum_cons (s := 3)]
   refine Finset.sum_congr rfl fun a _ => ?_
-  rw [ricSum_succ (s := 2)]
+  rw [sum_fin_succ_eq_sum_cons (s := 2)]
   refine Finset.sum_congr rfl fun b _ => ?_
-  rw [ricSum_succ (s := 1)]
+  rw [sum_fin_succ_eq_sum_cons (s := 1)]
   refine Finset.sum_congr rfl fun c _ => ?_
-  rw [ricSum_succ (s := 0)]
+  rw [sum_fin_succ_eq_sum_cons (s := 0)]
   refine Finset.sum_congr rfl fun d _ => ?_
   rw [Finset.sum_eq_single (fun i : Fin 0 => i.elim0)]
   · congr 1
@@ -845,7 +845,7 @@ lemma ricSum4 {A : Type*} [Fintype A]
   · intro h
     exact absurd (Finset.mem_univ _) h
 
-lemma ricSum3_cycle {A : Type*} [Fintype A]
+lemma sum_cycle_three {A : Type*} [Fintype A]
     (F : A → A → A → Real) :
     (∑ a, ∑ b, ∑ c, F a b c) =
       ∑ a, ∑ b, ∑ c, F b c a := by
@@ -913,7 +913,7 @@ private lemma ricPair_alg {A : Type*} [Fintype A]
   have hFP : F = P := by
     dsimp only [F, P]
     refine Finset.sum_congr rfl fun r _ => ?_
-    exact ricSum3_cycle
+    exact sum_cycle_three
       (fun p u v => w p u * h v r * d r p u v)
   rw [hL, hR, hFP]
 
@@ -971,7 +971,7 @@ private lemma ricInner0 (g : SmoothRiemannianMetric I M) (s : Nat)
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
-lemma ricSmooth_basis (g : SmoothRiemannianMetric I M) (x : M) :
+lemma exists_basis_eq_smoothOrthoFrame (g : SmoothRiemannianMetric I M) (x : M) :
     ∃ bse : Module.Basis (Fin (Module.finrank Real E)) Real
         (TangentSpace I x),
       ∀ i, bse i = smoothOrthoFrame (I := I) g x i x := by
@@ -1617,7 +1617,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pointwise_pairing (
   classical
   let e : Fin (Module.finrank Real E) → TangentSpace I x :=
     fun i => smoothOrthoFrame (I := I) g x i x
-  obtain ⟨bse, hbse⟩ := ricSmooth_basis (I := I) (M := M) g x
+  obtain ⟨bse, hbse⟩ := exists_basis_eq_smoothOrthoFrame (I := I) (M := M) g x
   have horth : ∀ i j, g.inner x (e i) (e j) =
       if i = j then (1 : Real) else 0 :=
     fun i j => smoothOrthoFrame_orthonormal_at_center (I := I) g x i j
@@ -1629,7 +1629,7 @@ private theorem ricciCovariantDerivativeConnectionDifference_pointwise_pairing (
       (ricciCovariantDerivativeConnectionDifferenceFluxReindex (I := I) (M := M) g gm W)
       (ricciConnectionDifferenceCovariantDerivativeTensor (I := I) (M := M) g gm)
       x e bse hbse horth,
-    ricSum2, ricSum4]
+    sum_fin_two_eq_nested_sum, sum_fin_four_eq_nested_sum]
   simp_rw [ricciCovariantDerivativeConnectionDifference_finiteSum_expansion (I := I) (M := M) g gm W hWsymm,
     ricciCovariantDerivativeConnectionDifferenceFluxReindex_unitModel (I := I) (M := M) g gm W]
   let L : TangentSpace I x →L[Real] TangentSpace I x :=

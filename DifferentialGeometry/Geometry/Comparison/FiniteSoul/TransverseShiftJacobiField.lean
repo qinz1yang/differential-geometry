@@ -20,13 +20,13 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {r : ℕ∞}
 
-local instance continuousDualEquiv_CMS3SHIFTj : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseJacobiField : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroup_CMS3SHIFTj : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedGroupTransverseJacobiField : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpace_CMS3SHIFTj : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedSpaceTransverseJacobiField : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 def transverseJacobi {n : ℕ∞ω} (g : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _))

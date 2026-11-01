@@ -68,14 +68,14 @@ theorem boundary_rows_of_decomposition74_of_assembler {S : BoundarySupply K A β
   have hcircle := circleLinkSrc_of_stage L.circle X.stages.circle_ident
     X.stages.circle_range (remB := dec.slim.remainder) X.stages.cut_C₁
     (by rw [X.stages.cut_C₁]; exact hsat)
-  have hM1 : regionM1 X.zc.zero X.zc.cusp = C.M₁_BIFc := by
+  have hM1 : regionM1 X.zc.zero X.zc.cusp = C.zeroDomainCuspCoreInteriorComplement := by
     obtain ⟨σ, hσ⟩ := X.zc.zero_link
     have h1 : (⋃ i, range (X.zc.zero.piece i).map) = ⋃ k, C.actualZeroDomain k := by
       rw [← σ.surjective.iUnion_comp (fun k => C.actualZeroDomain k)]
       exact iUnion_congr fun i => (hσ i).1
     have h2 : (⋃ b, range (X.zc.cusp.piece b).map) = C.cuspCores :=
       iUnion_congr fun b => (X.zc.cusp_link b).1
-    unfold regionM1 BoundaryGaf02Chain.M₁_BIFc
+    unfold regionM1 BoundaryGaf02Chain.zeroDomainCuspCoreInteriorComplement
     rw [h1, h2]
   have hS : X.stages.cut.slimSet = dec.slim.piece :=
     (stageSetSrc X.stages.slim_ident X.stages.cut.D₃).trans (by rw [X.stages.cut_D₃]; rfl)

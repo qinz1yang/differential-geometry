@@ -65,7 +65,7 @@ def loopFamilyE :
   edge_coarse := fun j hj => absurd hj (notMem_empty j)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-def loopPacketsC14_FXC2 :
+def sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
       Λz where
@@ -96,7 +96,7 @@ def loopPackets :
     LocalChartFamilyWithWeakEdgeDensity (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
       Λz where
-  toLocalChartFamilyWithZeroCurvatureAndEdgeSections := loopPacketsC14_FXC2 ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hΔ hσs hσs1
+  toLocalChartFamilyWithZeroCurvatureAndEdgeSections := sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections ℓ hR hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hΔ hσs hσs1
     hvs hK hR1 hD00 z₀ hN hΔR hβ0 hbs
   weak_edge_density := fun p _ hns =>
     absurd (loopSlimFactor ℓ hR hD0 hβ1 hβ1' hthin hℓ hΔ p) hns
@@ -104,7 +104,7 @@ def loopPackets :
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (LoopC ℓ) 3)
 
 include hR1 hD00 hD0 hβ1 hβ1' hβ2 hβ3 hthin hℓ hN hΔR hβ0 hσs hσs1 hvs hK hbs in
-def loopPacketsC14Z_FXC2 :
+def sphereLoopPacketsWithZeroSublevelTypes :
     ChartPacketsWithZeroSublevelTypes (LoopC ℓ) (loopMetric3 ℓ) (loopMS3_hmetric ℓ)
       (fun _ => R) (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
       Λz oM where

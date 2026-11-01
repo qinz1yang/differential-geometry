@@ -51,7 +51,7 @@ theorem slimParent_interior : (S.slimParent : Set W.Carrier) ⊆ W.interior := b
 def slimProj (A : SmoothStageBases74 S) :
     C(S.slimParent, ↥(S.chain.toChain.finalBase 2)) where
   toFun x := ⟨S.stageProjW 2 x.1,
-    A.proj.mapsTo_final 2 ((mem_slimParent (S := S)).1 x.2)⟩
+    A.proj.mapsTo_base 2 ((mem_slimParent (S := S)).1 x.2)⟩
   continuous_toFun :=
     ((S.stageProjW_smooth 2).continuous.comp continuous_subtype_val).subtype_mk _
 

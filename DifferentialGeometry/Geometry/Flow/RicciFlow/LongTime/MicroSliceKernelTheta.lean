@@ -73,7 +73,7 @@ theorem micro_slice_scalar_bound_theta (Hp : DifferentialGeometry.RicciFlow.Long
         rw [this] at hi; exact hi))
   refine ⟨p, records, fun i hi b => hcan _ _ b, ?_⟩
   intro p₀ y r hr hsec hvol hy hqy hΛy hΛt hρ hnot z hz
-  have hm := sliceSlabR_metric_time_O3 F s
+  have hm := sliceSlab_metric_time F s
   have hrad := Hp.parameters.neckRadius_pos s.time s.positive.le
   have hq : 0 < (Hp.parameters.neckRadius s.time ^ 2)⁻¹ := by positivity
   have hloc := hvolκ s.stage.Carrier s.metric p₀ r hr hsec hvol y hy

@@ -26,7 +26,7 @@ theorem closed_rows_gate3 (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (B : ClosedBases74 S)
     (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) (hεr : εr < 1 / 2)
-    (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+    (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (X : SlimExit74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -39,7 +39,7 @@ theorem closed_rows_gate3 (S : ClosedChainEZRowsSource K R M δ εr Λz)
           mfderiv W.model 𝓘(ℝ, ℝ) (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x v))
     (cf : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X)
       (S.edgeExitAt2 B hT hNb hcw hεr A zero
         (S.edgeCutFactsAt2 B hT hεr A zero hNb hcw Htail rank_two))

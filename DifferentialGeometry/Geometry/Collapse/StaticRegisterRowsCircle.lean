@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ValidityRows
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
 
 set_option autoImplicit false
 
@@ -21,87 +21,87 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 def circleRowThreeSigma (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (tcp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
+    Classical.choose (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
 def circleRowThreeEtaTwo (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (tcp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
+    Classical.choose (Classical.choose_spec (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
   else 1
 
 def circleRowThreeGammaZero (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
-      (tcp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2
+      (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2
   else 1
 
 def circleRowThreeEtaOne (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (tcp03_zero_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
+      (circle_zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
   else 1
 
 def tcp04σ (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (tcp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
+    Classical.choose (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
 def tcp04η₂ (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (tcp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
+    Classical.choose (Classical.choose_spec (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
   else 1
 
 def tcp04γ₀ (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
-      (tcp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2
+      (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2
   else 1
 
 def tcp04ηc (θ ν : ℝ) : ℝ :=
   if h : 0 < θ ∧ θ < 1 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (tcp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
+      (circle_height_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2).2).2
   else 1
 
 def tcp05σ (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
+    Classical.choose (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
 def tcp05η₂ (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
+    Classical.choose (Classical.choose_spec (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2
   else 1
 
 def tcp05γ₀ (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
-      (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)
+      (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)
   else 1
 
 def tcp05ηc (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2))
+      (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2))
   else 1
 
 def tcp05θ (eg ν : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (Classical.choose_spec (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)))
+      (Classical.choose_spec (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2)).2.2)))
   else 1
 
 def tcp05η₁ (eg ν Δ : ℝ) : ℝ :=
   if h : 0 < eg ∧ eg < 1 / 100 ∧ 0 < ν ∧ ν < 1 ∧ 1200 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (Classical.choose_spec (Classical.choose_spec
-        (tcp05_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1)).2.2)))).2.2.2.2.2 Δ h.2.2.2.2)
+        (exists_circle_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1)).2.2)))).2.2.2.2.2 Δ h.2.2.2.2)
   else 1
 
 def tcp06σ (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (tcp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1
+    Classical.choose (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1
       h.2.2.2.2.2.2.1
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)
   else 1
@@ -109,7 +109,7 @@ def tcp06σ (Γ sg eg ν : ℝ) : ℝ :=
 def tcp06η₂ (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (tcp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1
+    Classical.choose (Classical.choose_spec (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1
       h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2
   else 1
@@ -117,7 +117,7 @@ def tcp06η₂ (Γ sg eg ν : ℝ) : ℝ :=
 def tcp06γ₀ (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (Classical.choose_spec (tcp06_row_out_VAL3 h.1 h.2.1
+    Classical.choose (Classical.choose_spec (Classical.choose_spec (exists_circle_plane_approximation h.1 h.2.1
       h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2)
   else 1
@@ -126,7 +126,7 @@ def tcp06ηc (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (tcp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
+      (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2))
   else 1
 
@@ -134,7 +134,7 @@ def tcp06θ (Γ sg eg ν : ℝ) : ℝ :=
   if h : 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧ sg < Γ ^ 3 / (100 * tcpGraphConst) ∧
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
-      (Classical.choose_spec (tcp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
+      (Classical.choose_spec (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
         h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
         h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2)).2.2)))
   else 1
@@ -144,7 +144,7 @@ def tcp06η₁ (Γ sg eg ν Δ : ℝ) : ℝ :=
       0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 ∧ 0 < ν ∧ ν < 1 ∧ 1200 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec (Classical.choose_spec
       (Classical.choose_spec (Classical.choose_spec
-      (tcp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
+      (exists_circle_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1
           h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.1)).2.2)))).2.2.2.2.2 Δ
             h.2.2.2.2.2.2.2.2.2.2)
   else 1
@@ -155,7 +155,7 @@ def circleRowsStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   cw := fun _ => 0
   cw_nonneg := fun _ => le_rfl
   lc18 := 1 / 2
-  lc18_pos := by norm_num
+  threeSplittingExclusionBound_pos := by norm_num
   circleUp := fun st β₃ _ _ θ₂ => min (posOr (circleRowThreeGammaZero θ₂ (β₃ / 3)))
     (min (posOr (tcp04γ₀ θ₂ (β₃ / 3)))
     (min (posOr (tcp04ηc θ₂ (β₃ / 3)))
@@ -232,7 +232,7 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ).le
   have hβ₃0 := R.later.β₃_pos
-  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threshold_le_threeSplittingExclusionThreshold
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -242,9 +242,9 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith only [h]
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
   have hζ0 := R.later.ζ_pos
-  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hrange0 := R.stage.stage_zero_range hC
   have hθ₂0 := R.later.θ₂_pos
   have hθ₂1 : R.later.circle.θ₂ < 1 := by
     have h := R.later.θ₂_lt
@@ -267,7 +267,7 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   simp only [circleRowsStrategy, lt_min_iff] at hγU
   obtain ⟨hγ3, -, -, -, -, -, -⟩ := hγU
   have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
-  simp only [circleRowsStrategy, ClosedCircleRequestsV2.toPrefix, lt_min_iff] at hβ₂U
+  simp only [circleRowsStrategy, ClosedCircleParameters.toPrefix, lt_min_iff] at hβ₂U
   obtain ⟨hσ3, hη3, -, -, -, -, -, -⟩ := hβ₂U
   have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
   have hε₀U := (R.later.ε₀_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
@@ -285,12 +285,12 @@ private theorem circle_row03_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
       R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
   obtain ⟨sσ, -, s2⟩ :=
-    Classical.choose_spec (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+    Classical.choose_spec (circle_zero_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
   have s3 := Classical.choose_spec s2
   have s4 := Classical.choose_spec s3.2
   have s5 := Classical.choose_spec s4.2
   have hσ : 3 * R.later.excl.β₂ <
-      Classical.choose (tcp03_zero_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+      Classical.choose (circle_zero_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
     lt_of_lt_posOr_dite hc sσ ((lt_div_iff₀' three_pos).mp hσ3)
   have hθ2 : 0 < R.later.circle.θ₂ ^ 2 / 1000 :=
     div_pos (sq_pos_of_pos hθ₂0) (by norm_num)
@@ -316,7 +316,7 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     Tcp04Out P.toLocalChartPackets R.later.circle.θ₂ := by
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
-  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threshold_le_threeSplittingExclusionThreshold
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -326,13 +326,13 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith only [h]
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_hundred_millionth.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_hundred_millionth.trans (by norm_num)).le
   have hqe0 := R.later.qe_pos
   have hε0 := R.later.ε_pos
   have hγc0 := R.later.γc_pos
-  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hrange0 := R.stage.stage_zero_range hC
   have hθ₂0 := R.later.θ₂_pos
   have hθ₂1 : R.later.circle.θ₂ < 1 := by
     have h := R.later.θ₂_lt
@@ -359,7 +359,7 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   obtain ⟨-, hγc4, -, -, -, -, -⟩ := hγcU
   obtain ⟨-, -, hβc4, -, -, -, -⟩ := hβcU
   have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
-  simp only [circleRowsStrategy, ClosedCircleRequestsV2.toPrefix, lt_min_iff] at hβ₂U
+  simp only [circleRowsStrategy, ClosedCircleParameters.toPrefix, lt_min_iff] at hβ₂U
   obtain ⟨-, -, hσ4, hη4, -, -, -, -⟩ := hβ₂U
   have hεU := R.later.ε_lt.trans_le (hTU.errorsUp_le _ _ _)
   simp only [circleRowsStrategy, lt_min_iff] at hεU
@@ -369,12 +369,12 @@ private theorem circle_row04_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   obtain ⟨hL4, -, hLσ4, -, -⟩ := hLU
   have hc : 0 < R.later.circle.θ₂ ∧ R.later.circle.θ₂ < 1 ∧ 0 < R.later.excl.β₃ / 3 ∧
       R.later.excl.β₃ / 3 < 1 := ⟨hθ₂0, hθ₂1, hν0, hν1⟩
-  obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+  obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (circle_height_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
   have s3 := Classical.choose_spec s2
   have s4 := Classical.choose_spec s3.2
   have s5 := Classical.choose_spec s4.2
   have hσ : 3 * R.later.excl.β₂ <
-      Classical.choose (tcp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+      Classical.choose (circle_height_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
     lt_of_lt_posOr_dite hc sσ ((lt_div_iff₀' three_pos).mp hσ4)
   exact s5.2 P.toLocalChartPackets hΛ0 hΔ12 hμ hτ hLΛ hL4.le he40 hT1600 hε0.le hε1.le hqe0.le
     R.later.qe_lt_one.le hν3 hβ3 (R.β_two ▸ hσ.le)
@@ -398,7 +398,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
-  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threshold_le_threeSplittingExclusionThreshold
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -408,15 +408,15 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith only [h]
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_hundred_millionth.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_hundred_millionth.trans (by norm_num)).le
   have hσs0 := R.later.qs_pos
   have hζ0 := R.later.ζ_pos
   have hqe0 := R.later.qe_pos
   have hε0 := R.later.ε_pos
   have hγc0 := R.later.γc_pos
-  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hrange0 := R.stage.stage_zero_range hC
   have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
   have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
   have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
@@ -434,7 +434,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   obtain ⟨-, -, -, hγc5, -, -, -⟩ := hγcU
   obtain ⟨-, -, -, -, hβc5, -, -⟩ := hβcU
   have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
-  simp only [circleRowsStrategy, ClosedCircleRequestsV2.toPrefix, lt_min_iff] at hβ₂U
+  simp only [circleRowsStrategy, ClosedCircleParameters.toPrefix, lt_min_iff] at hβ₂U
   obtain ⟨-, -, -, -, hσ5, hη5, -, -⟩ := hβ₂U
   have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
   have hqsU := (R.later.qs_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
@@ -465,7 +465,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     h.trans_eq (posOr_eq hy)
   have hc : 0 < R.stage.e 0 ∧ R.stage.e 0 < 1 / 100 ∧ 0 < R.later.excl.β₃ / 3 ∧
       R.later.excl.β₃ / 3 < 1 := ⟨hrange0.2.2.2.2.2.1, hrange0.2.2.2.2.2.2.1, hν0, hν1⟩
-  have A := Classical.choose_spec (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+  have A := Classical.choose_spec (exists_circle_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
   have B := Classical.choose_spec A.2.2
   have C := Classical.choose_spec B
   have E4 := Classical.choose_spec C
@@ -477,7 +477,7 @@ private theorem circle_row05_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     dite_eq_left hc
   rw [e] at hζ5 hqs5 hqe5 hve5 hε₀5 hμ5
   have hσ : 3 * R.later.excl.β₂ <
-      Classical.choose (tcp05_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
+      Classical.choose (exists_circle_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2) :=
     lt_of_lt_posOr_dite hc A.1 ((lt_div_iff₀' three_pos).mp hσ5)
   have hθ2 : 0 < Classical.choose E4 ^ 2 / 1000 :=
     div_pos (sq_pos_of_pos sθ) (by norm_num)
@@ -507,7 +507,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   have hΔ0 : 0 < R.later.excl.Δ := R.later.Δ_pos
   have hΔ12 : 1200 ≤ R.later.excl.Δ := R.later.twelve_hundred_le_Δ
   have hβ₃0 := R.later.β₃_pos
-  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threshold_le_threeSplittingExclusionThreshold
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -517,15 +517,15 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith only [h]
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL6.trans (by norm_num)).le
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL6.trans (by norm_num)).le
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_hundred_millionth.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_hundred_millionth.trans (by norm_num)).le
   have hσs0 := R.later.qs_pos
   have hζ0 := R.later.ζ_pos
   have hqe0 := R.later.qe_pos
   have hε0 := R.later.ε_pos
   have hγc0 := R.later.γc_pos
-  have hrange0 := R.stage.tcp06_range_VAL3 hC
+  have hrange0 := R.stage.stage_zero_range hC
   have hν0 : 0 < R.later.excl.β₃ / 3 := div_pos hβ₃0 three_pos
   have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃]
   have hν3 : 3 * (R.later.excl.β₃ / 3) ≤ R.β 3 := by
@@ -543,7 +543,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
   obtain ⟨-, -, -, -, -, hγc6, -⟩ := hγcU
   obtain ⟨-, -, -, -, -, -, hβc6⟩ := hβcU
   have hβ₂U := (R.later.β₂_lt.trans_le (min_le_left _ _)).trans_le (hTU.β₂Up_le _ _ _)
-  simp only [circleRowsStrategy, ClosedCircleRequestsV2.toPrefix, lt_min_iff] at hβ₂U
+  simp only [circleRowsStrategy, ClosedCircleParameters.toPrefix, lt_min_iff] at hβ₂U
   obtain ⟨-, -, -, -, -, -, hσ6, hη6⟩ := hβ₂U
   have hζU := R.later.ζ_lt.trans_le (hTU.errorsUp_le _ _ _)
   have hqsU := (R.later.qs_lt.trans_le (min_le_right _ _)).trans_le (hTU.errorsUp_le _ _ _)
@@ -579,7 +579,7 @@ private theorem circle_row06_of_below_VAL6 {D : ClosedEarlyData} (hC : ∀ j, ga
       R.stage.e 0 < 1 / 100 ∧ R.stage.e 0 < R.stage.Γ 0 * R.stage.Sig 0 / 100 ∧
       0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
     ⟨r1, r2, r3, r4, r5, r6, r7, r8, hν0, hν1⟩
-  have hrow := tcp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+  have hrow := exists_circle_plane_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
     hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1
     hc.2.2.2.2.2.2.2.2.2
   have A := Classical.choose_spec hrow

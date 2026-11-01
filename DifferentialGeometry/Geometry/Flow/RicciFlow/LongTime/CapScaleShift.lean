@@ -18,7 +18,7 @@ universe u
 
 variable {δ : ℝ → ℝ}
 
-theorem hshift_of_hbirth_v4_S137 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem capBirthScaleBound_rescaled {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hbirth : ∀ w : ℝ, 0 < w → ∀ Λ : ℝ, 1 ≤ Λ → ∀ (θ Dcap C0 : ℝ), 0 < θ → 0 < C0 →
       StandardCap.transitionEnd + 3 < Dcap → ∀ K : ℝ, 0 < K →

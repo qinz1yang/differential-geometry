@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.AnnularAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.CircleFiberCircle
-import DifferentialGeometry.Geometry.Collapse.CirclePacket
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundle
 import DifferentialGeometry.Geometry.Collapse.RankTwoAdaptedCoordinates
 import DifferentialGeometry.Geometry.Collapse.SimultaneousComparisonData
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottRescaling

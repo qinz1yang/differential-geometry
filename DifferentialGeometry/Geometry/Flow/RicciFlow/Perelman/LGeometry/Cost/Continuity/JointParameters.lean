@@ -676,7 +676,7 @@ private theorem chart_rampDown_c1_param
     intro r hr
     rw [timeH1.toFun_add _ _ hr, timeH1.rampDown_apply hc.le z hr]
   let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
-  have hwfun : w.toFun = w₀.toFun := toFun_cast (sub_zero c) w₀
+  have hwfun : w.toFun = w₀.toFun := timeH1_toFun_cast (sub_zero c) w₀
   apply curve_c1_local I p _ w
   · intro s hs
     rw [← extChartAt_source (I := I) p]
@@ -766,7 +766,7 @@ theorem lCost_lt_param
       (u₀.continuousOn_toFun.comp continuous_subtype_val.continuousOn
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) c, (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
+    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K hu₀Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
   let J₀ : Set Real := (fun s : Real ↦ R - s ^ 2) '' Icc (0 : Real) b

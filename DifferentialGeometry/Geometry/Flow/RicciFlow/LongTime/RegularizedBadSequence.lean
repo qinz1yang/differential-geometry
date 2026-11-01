@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarRegimeCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedForwardRegularCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadRegime
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardRegularSeed
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

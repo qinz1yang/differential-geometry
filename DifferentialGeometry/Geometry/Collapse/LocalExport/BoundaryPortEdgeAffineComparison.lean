@@ -43,7 +43,7 @@ theorem EdgeFamilyOn.abs_deriv_le
   have hud : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.coord j) x :=
     ((F.contMDiffOn_coord hj).contMDiffAt (isOpen_ball.mem_nhds hx)).mdifferentiableAt (by simp)
   have h := abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-    (fun y _ z _ => F.coord_lipschitz_KA2_BAUGP hσ hj y z) w
+    (fun y _ z _ => F.coord_lipschitz_of_nonneg hσ hj y z) w
   rw [sqrt_inv_sq_mul_KC2 hri, abs_mul, abs_of_pos (div_pos hrj hri)]
   have hq := Real.sqrt_nonneg (g.inner x w w)
   calc ρ j / ρ i * |mvfderiv 𝓘(ℝ, E3) (F.coord j) x w|
@@ -60,10 +60,10 @@ theorem edge_affine_comparison_pair
     (hE : E ≤ θ ^ 2 / 10 ^ 8) (hσc : σc ≤ θ ^ 2 / 10 ^ 8) (hμ : μ * Δ < θ / 100)
     {i j : X} (hi : i ∈ L.edgeB.centres) (hj : j ∈ edgeComparisonList L i)
     (ha : a = 1 ∨ a = -1)
-    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * egpRaw_BAUGP L.edgeB j x - a * egpRaw_BAUGP L.edgeB i x -
-      ρ j / ρ i * egpRaw_BAUGP L.edgeB j i| < E) :
+    (hER : ∀ x ∈ ball i (600 * Δ * ρ i), |ρ j / ρ i * edgeGraphCoordinate L.edgeB j x - a * edgeGraphCoordinate L.edgeB i x -
+      ρ j / ρ i * edgeGraphCoordinate L.edgeB j i| < E) :
     ∀ x ∈ ball i (20 * Δ * ρ i),
-      |ρ j / ρ i * L.edgeB.coord j x - (a * L.edgeB.coord i x + ρ j / ρ i * egpRaw_BAUGP L.edgeB j i)| <
+      |ρ j / ρ i * L.edgeB.coord j x - (a * L.edgeB.coord i x + ρ j / ρ i * edgeGraphCoordinate L.edgeB j i)| <
           θ ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
           |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w -
@@ -103,7 +103,7 @@ theorem edge_affine_comparison_pair
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hμ, hθ, hE, hθ2]
-  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
+  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_edgeGraphCoordinate L.edgeB hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
     have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by
@@ -159,13 +159,13 @@ theorem edge_affine_comparison_pair
     have hsepj : 100 * Δ * ρ j < dist x y := by
       have h' := mul_lt_mul_of_pos_left hρji hΔ0
       linarith only [h', hdxy, hΔρi]
-    obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hri hxy
+    obtain ⟨v, hv, hgeo⟩ := exists_unitTangent_geodesic_scaledMetric g hmetric hri hxy
     have hti := L.edgeB.test_at_scale hi hri hx100i hy1000i hsepi v hv hgeo
     have htj := L.edgeB.test_at_scale hjc hri hx100j hy1000j hsepj v hv hgeo
     rw [div_self hri.ne', one_mul, one_mul] at hti
     have hσc0 : 0 < σc := lt_of_le_of_lt (abs_nonneg _) hti
-    set Gi := a * (egpRaw_BAUGP L.edgeB i y - egpRaw_BAUGP L.edgeB i x) with hGi
-    set Gj := ρ j / ρ i * (egpRaw_BAUGP L.edgeB j y - egpRaw_BAUGP L.edgeB j x) with hGj
+    set Gi := a * (edgeGraphCoordinate L.edgeB i y - edgeGraphCoordinate L.edgeB i x) with hGi
+    set Gj := ρ j / ρ i * (edgeGraphCoordinate L.edgeB j y - edgeGraphCoordinate L.edgeB j x) with hGj
     have hGi1 : 400 * Δ - 2 * b ≤ Gi := by
       have h := (abs_lt.mp hyu)
       rcases ha with rfl | rfl
@@ -174,10 +174,10 @@ theorem edge_affine_comparison_pair
     have hinc : |Gj - Gi| < 2 * E := by
       have h1 := hER x hx600
       have h2 := hER y hy600
-      have hsplit : Gj - Gi = (ρ j / ρ i * egpRaw_BAUGP L.edgeB j y - a * egpRaw_BAUGP L.edgeB i y -
-          ρ j / ρ i * egpRaw_BAUGP L.edgeB j i) -
-          (ρ j / ρ i * egpRaw_BAUGP L.edgeB j x - a * egpRaw_BAUGP L.edgeB i x -
-            ρ j / ρ i * egpRaw_BAUGP L.edgeB j i) := by
+      have hsplit : Gj - Gi = (ρ j / ρ i * edgeGraphCoordinate L.edgeB j y - a * edgeGraphCoordinate L.edgeB i y -
+          ρ j / ρ i * edgeGraphCoordinate L.edgeB j i) -
+          (ρ j / ρ i * edgeGraphCoordinate L.edgeB j x - a * edgeGraphCoordinate L.edgeB i x -
+            ρ j / ρ i * edgeGraphCoordinate L.edgeB j i) := by
         rw [hGi, hGj]; ring
       rw [hsplit]
       calc _ ≤ _ := abs_sub _ _
@@ -189,7 +189,7 @@ theorem edge_affine_comparison_pair
     have htesti : |a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v - Gi / ℓ| ≤ σc := by
       have he : a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v - Gi / ℓ =
           a * (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x v -
-            (egpRaw_BAUGP L.edgeB i y - egpRaw_BAUGP L.edgeB i x) / ℓ) := by
+            (edgeGraphCoordinate L.edgeB i y - edgeGraphCoordinate L.edgeB i x) / ℓ) := by
         rw [hGi]; ring
       rw [he, abs_mul, habs, one_mul]
       exact hti.le
@@ -254,7 +254,7 @@ theorem edge {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 
         μ * Δ < θ / 100 → ∀ i ∈ L.edgeB.centres, ∀ j ∈ edgeComparisonList L i,
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
             |ρ j / ρ i * L.edgeB.coord j x -
-                (a * L.edgeB.coord i x + ρ j / ρ i * egpRaw_BAUGP L.edgeB j i)| < θ ∧
+                (a * L.edgeB.coord i x + ρ j / ρ i * edgeGraphCoordinate L.edgeB j i)| < θ ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                 |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x w| < θ := by
@@ -288,7 +288,7 @@ theorem edge_affine_comparison_at_centre {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (h
         μ * Δ < θ / 100 → ∀ i ∈ L.edgeB.centres, ∀ j ∈ edgeComparisonList L i,
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             |ρ j / ρ i * L.edgeB.coord j i -
-                (a * L.edgeB.coord i i + ρ j / ρ i * egpRaw_BAUGP L.edgeB j i)| < θ ∧
+                (a * L.edgeB.coord i i + ρ j / ρ i * edgeGraphCoordinate L.edgeB j i)| < θ ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) i, (ρ i)⁻¹ ^ 2 * g.inner i w w = 1 →
                 |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) i w -
                   a * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) i w| < θ := by

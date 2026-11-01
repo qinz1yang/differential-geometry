@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HScaleExact
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HbsPack_O57
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformTracedRegions
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_traced_regions_of_model_profile {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     {Ctime : ℝ≥0} (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime)
@@ -111,6 +111,6 @@ theorem hG2c_v4_O69 {P : OrientedThreeStage.{u}} {g : P.Metric}
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
-  hG2c_O57 Hp hdec hP2 ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof) hSTEP
+  exists_traced_regions_of_uniform_step Hp hdec hP2 ((DifferentialGeometry.RicciFlow.LongTime.hscale_of_prof.{u}).choose_spec.2 Hp hprof) hSTEP
 
 end DifferentialGeometry.RicciFlow.LongTime

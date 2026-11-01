@@ -171,7 +171,7 @@ private lemma memWkp_coef_mul_factor
 
 open DifferentialGeometry.Analysis.Spectral in
 omit [CompleteSpace E] in
-lemma eigenvectorVec_pou_memWkp
+lemma tensorResolventEigenbasisVec_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) (N : ℕ)
     (h_pou_phi : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
@@ -273,7 +273,7 @@ private lemma eigenvectorChartWeakPartial_memWkp
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) β P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω :=
-    eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou_phi β P
   have hg_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       (eigenvectorChartWeakPartial (I := I) (M := M) g r s i β P k)
@@ -325,7 +325,7 @@ private lemma covGradPouLeibnizCrossLimit_memWkp
       (chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯).contMDiff hpou_support
   have hpou_pushed_cs : HasCompactSupport
       (chartPushedRaw I β ((chartAtlasPOU I M β : C^∞⟮I, M; ℝ⟯) : M → ℝ)) :=
-    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport
+    Laplacian.DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) hpou_support
   have hmult_smooth : ContDiff ℝ ∞
       (euclidPartial (E := E) k
@@ -367,7 +367,7 @@ private lemma covGradPouLeibnizCrossLimit_memWkp
       (tensorResolventEigenbasisVec (I := I) (M := M)
         (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s) i)
       β P K
-      (fun β' Q' => eigenvectorVec_pou_memWkp (I := I) (M := M)
+      (fun β' Q' => tensorResolventEigenbasisVec_memWkp (I := I) (M := M)
         g r s i K
         (fun β'' Q'' => (h_pou_phi β'' Q'').le_of_le (Nat.le_succ K)) β' Q')
   have h_prod : MemWkp (d := Module.finrank ℝ E) K 2
@@ -433,7 +433,7 @@ private lemma covGradChristoffelLimit_memWkp
               (tensorResolventL2_isCompactOperator (I := I) (M := M)
                 g r s) i) β p :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y) Ω :=
-      eigenvectorVec_pou_memWkp (I := I) (M := M)
+      tensorResolventEigenbasisVec_memWkp (I := I) (M := M)
         g r s i K
         (fun β' Q' => (h_pou_phi β' Q').le_of_le (Nat.le_succ K)) β p
     have hfactor_ae_zero : ∀ᵐ y ∂(chartLebesgueMeasure (I := I) (M := M) β),

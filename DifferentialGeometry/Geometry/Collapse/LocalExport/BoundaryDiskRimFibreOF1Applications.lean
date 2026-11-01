@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryDiskRimFibre
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRimSourceZero
 
 set_option autoImplicit false
@@ -50,7 +50,7 @@ theorem wholeDiskBoundary_eq_wholeCircleFiber (h3βc : 3 * βc ≤ β 2) (hβ2 :
   WF.diskRim_of_rim_subset_source fun _ _ _ hp hT =>
     C.rim_mem_source_zero h3βc hβ2 hγ hγ34 hc hC Bs hp.1 hT
 
-theorem wholeDiskBoundary_eq_wholeCircleFiber_v2_OF1 (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1)
+theorem wholeDiskBoundary_eq_wholeCircleFiber_of_wholeFiberSpec (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1)
     (hγ : 0 ≤ γ) (hγ34 : γ ≤ 3 / 4) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     {Bs : Bases C.toChain} (WF : WholeFiberSpec C.toChain Bs) :
@@ -67,7 +67,7 @@ theorem diskRim (h3βc : 3 * βc ≤ β 2) (hβ2 : β 2 < 1) (hγ : 0 ≤ γ) (h
     ∀ y ∈ dec.bases.base 1, ∀ p ∈ dec.bases.fibre 1 y, C.toChain.heightRatio p = 4 * Δ →
       p ∈ dec.bases.source 0 ∧ dec.bases.fibre 1 y ∩ {q | C.toChain.heightRatio q = 4 * Δ} =
         dec.bases.fibre 0 (C.toChain.stageMap 0 p) :=
-  C.wholeDiskBoundary_eq_wholeCircleFiber_v2_OF1 h3βc hβ2 hγ hγ34 hc hC dec.fibres
+  C.wholeDiskBoundary_eq_wholeCircleFiber_of_wholeFiberSpec h3βc hβ2 hγ hγ34 hc hC dec.fibres
 
 end BoundaryGaf02ChainE
 

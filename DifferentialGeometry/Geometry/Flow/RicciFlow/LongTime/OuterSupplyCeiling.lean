@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScaleSepP6SS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScaleSeparationFromRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyExtendedCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem hceil_of_outerSupply_P6HC2_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem metricScalarAt_le_inv_neckRadius_sq_of_outerSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -80,8 +80,8 @@ theorem hceil_of_outerSupply_P6HC2_CH2 {P : OrientedThreeStage.{u}} {g : P.Metri
     hε hC1 hC2 hCt
   subst hε hC1 hC2 hCt
   have hO := DifferentialGeometry.RicciFlow.LongTime.outerSupply_twoLevel hS hfine F q hF hq
-    (DifferentialGeometry.RicciFlow.LongTime.C1ceil_le_C1P6_C11GT6 LongTime.p6X1HN.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.C2ceil_le_C2P6_C11GT6 LongTime.p6X2HN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.first_ceiling_le_first_closed_term_ceiling LongTime.p6X1HN.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.second_ceiling_le_second_closed_term_ceiling LongTime.p6X2HN.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.Ctime_le_p6CtimeHN.{u} Γ)
   obtain ⟨-, hcan, -, hder⟩ := hO
   intro ind c hc Kh Tn pT hTc aSeed haT hclock h1 hsm seedTrace σ y R hsT has L hRdef hRpos

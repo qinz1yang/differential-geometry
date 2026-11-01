@@ -63,7 +63,7 @@ theorem stageProjW_apply (j : Fin 3) (q : M.X) :
 def edgeProj (A : SmoothStageBases74 S) :
     C(S.edgeParent, ↥(S.chain.toChain.finalBase 1)) where
   toFun x := ⟨S.stageProjW 1 x.1,
-    A.proj.mapsTo_final 1 ((mem_edgeParent (S := S)).1 x.2)⟩
+    A.proj.mapsTo_base 1 ((mem_edgeParent (S := S)).1 x.2)⟩
   continuous_toFun :=
     ((S.stageProjW_smooth 1).continuous.comp continuous_subtype_val).subtype_mk _
 

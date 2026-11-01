@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HTSBarrierEvent
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedTrace
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TubeThread
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedFamily
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.HTSAssemblyT_S137
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceRegionBarrierTower
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -327,7 +327,7 @@ theorem hFEcore_of_trace_T
   have hHs' := hHs s hsTH T₀ hTH₀ hT₀b pp records h1 h2 h3 h4 hmr hacc₄ hord hlink p ρ hρ hρbH
     hev hnn hsec hvol hRb (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q')
     hq hnc θ' hθ' hθ'H τB hτBpos hτB9
-  have hbarP := hbarP_S137 s (Dc := Dcap - 1) (K := K') (c₀ := c₀) records
+  have hbarP := preconnected_subset_interior_oldOutput_of_scalar_bound s (Dc := Dcap - 1) (K := K') (c₀ := c₀) records
     (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) (sliceTop s) q')
     hT₀b hτr_S147 hr hτBpos hc₀ hτK hDc hacc₁ hFr'
     (fun j hj b x hx => hscaleR hacc₂ hord (records j hj) b x

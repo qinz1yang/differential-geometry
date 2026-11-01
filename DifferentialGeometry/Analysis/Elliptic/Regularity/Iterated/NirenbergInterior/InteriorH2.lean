@@ -263,10 +263,10 @@ lemma chosenMthMixedPartialChartPushedU_ae_zero_off_chartImagePOUTsupport
           (dirs (Fin.last m))
       have h_chosen_memLp :=
         chosenWeakPartialOrZero_memLp_of_mem h_inner_memW1p (dirs (Fin.last m))
-      have hw_li := locallyIntegrableOn_of_memLp_two_chartTarget_inline
+      have hw_li := locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
         (I := I) (M := M) (α := α) (f := _) h_chosen_memLp
       rw [chosenMthMixedPartialChartPushedU_succ]
-      exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open hΩ_open hU_open hU_sub
+      exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_of_ae_eq_zero_on_open hΩ_open hU_open hU_sub
         (i := dirs (Fin.last m)) h_isWeak hw_li h_ih_zero
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -341,7 +341,7 @@ lemma chosenMthMixedPartialChartPushedU_memLp_weighted
     rw [h_eq] at h_restrict
     exact h_restrict
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_compact_le_volume
+    DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact
       (I := I) (M := M) (g := g) α hK_compact hK_meas hK_in
   have h_u_weighted_K : MemLp uChart 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict K) :=

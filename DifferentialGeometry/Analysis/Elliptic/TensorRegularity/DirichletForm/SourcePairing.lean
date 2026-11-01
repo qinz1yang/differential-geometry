@@ -242,7 +242,7 @@ private lemma sourcePairingIntegrand_continuous
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+lemma wrappedComponentProj_section_eq_tensorChartComponentRaw
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (F : SmoothCcTensor g r s) (α : M) (b : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -360,7 +360,7 @@ private lemma tensorInnerPointwise_F_rotatedSummand_chart
           (tensorChartBasisElement (E := E) r s Q'.1 Q'.2) =
         covChartMetricGram (I := I) (M := M) g r s α P Q' y from by
       rw [covChartMetricGram_def, ← hb_def]]
-    rw [wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+    rw [wrappedComponentProj_section_eq_tensorChartComponentRaw
       (I := I) (M := M) g r s F α b P.1 P.2]
     rw [show tensorChartComponentRaw (I := I) (M := M) g r s F α P.1 P.2 b =
         tensorComponentEuclid (I := I) (M := M) g r s F α P y from by

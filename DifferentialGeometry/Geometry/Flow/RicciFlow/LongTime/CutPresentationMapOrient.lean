@@ -17,7 +17,7 @@ theorem isPreconnected_collarImage (i : Fin F.count) :
   refine (isPreconnected_univ.prod isPreconnected_Ioo).image _ ?_
   exact (F.collar i).toOpenPartialHomeomorph.continuousOn.mono
     (by change _ ⊆ (F.collar i).source; rw [F.source_eq]
-        exact Seifert.TorusPresentation.prod_Ioo_subset le_rfl le_rfl)
+        exact Seifert.TorusPresentation.prod_univ_Ioo_subset_signedCollarSource le_rfl le_rfl)
 
 theorem gPlus_target (i : Fin F.count) :
     (gPlus F i).target = F.collar i '' (univ ×ˢ Ioo (-1 : ℝ) 1) := by

@@ -96,7 +96,7 @@ theorem rellich_kondrachov_H01_sub_seq_euclidean_closed_image
     rellich_kondrachov_W01p_sub_seq_euclidean_closed_image hΩ_open hΩ_bdd
       (by norm_num) (by norm_num) u b hb hu_mem R hu_bdd_fun hu_bdd_grad hK huK
   refine ⟨φ, v, hφ, hv, ?_, hlim, hae, hvK⟩
-  exact Euclidean.memW01p_sub_of_tendsto_L2 hΩ_open hb hv
+  exact Euclidean.memW01p_sub_of_tendsto_eLpNorm hΩ_open hb hv
     (fun i n => hu_mem i (φ n)) (fun i => ENNReal.ofReal (R i))
     (fun _ => ENNReal.ofReal_ne_top) (fun i n => hu_bdd_grad i (φ n)) hlim
 

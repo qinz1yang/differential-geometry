@@ -47,7 +47,7 @@ theorem PrescribedCuspMeridianTop.curvature_bound_of_metric_error
     (fun r => (M.sliceBall_acceleration t ht r).le) s).trans ?_
   exact curvature_constant_le_one hpos h12
 
-theorem PrescribedCuspMeridianTop.boundary_integral_lt_pi_unconditional_CV
+theorem PrescribedCuspMeridianTop.boundary_integral_lt_pi_of_accuracy_decay
     (M : PrescribedCuspMeridianTop cores) :
     ∃ T : ℝ, ∀ (t : ℝ) (ht : M.exterior.start ≤ t), T ≤ t →
       ∀ (U : ℂ → (postStage F.observation t).Carrier) {s : Set ℂ}, IsOpen s →

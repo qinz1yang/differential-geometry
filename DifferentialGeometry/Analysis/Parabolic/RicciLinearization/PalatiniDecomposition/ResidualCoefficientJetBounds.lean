@@ -111,7 +111,7 @@ theorem exists_ricciOrderZeroAACommCoeffField_metricPerturbationPath_fiberNormSq
     have hT1 := hcap1 T hR hball x
     nlinarith only [riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + 1) x
       ((iteratedCovGrad (I := I) g₀ 0 2 1 T).toSection x), hT1, hss, hs2, sq_nonneg s]
-  have hwin := lrWindowOneThree_le
+  have hwin := boundedFactorGridWindow_one_three_le
     (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + l) x
       ((iteratedCovGrad (I := I) g₀ 0 2 l
         (convexPerturbation (I := I) g₀ T 0 s)).toSection x))
@@ -309,7 +309,7 @@ theorem ricci_background_curvature_difference_l2_jet_bound_on_metric_path
       have h1 := hpt (metricPerturbationPath (I := I) g₀ T 0 hδ hδZ s)
         (convexPerturbation (I := I) g₀ T 0 s) htie hδ_le' hδ0 hδP i x
       refine le_trans h1 (mul_le_mul_of_nonneg_left ?_ (hC_nn i))
-      exact lrBFGW_mono_of_le _ _
+      exact boundedFactorGridWindow_mono_of_coefficient_le _ _
         (fun j => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + j) x _)
         (fun j => hPT j x) (i + 1) (i + 3)
     obtain ⟨hWint, hWbound⟩ := hKflat T hball i

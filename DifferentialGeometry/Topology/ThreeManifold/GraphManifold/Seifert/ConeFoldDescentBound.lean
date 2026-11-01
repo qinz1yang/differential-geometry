@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 private abbrev coord (i : Fin 3) : ModelCoordinates →L[ℝ] ℝ :=
   PiLp.proj 2 (fun _ : Fin 3 => ℝ) i
 
-theorem norm_modelCoordinates_le (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
+theorem norm_modelCoordinates_le_sum_abs_coordinates (p : ModelCoordinates) : ‖p‖ ≤ |p 0| + |p 1| + |p 2| := by
   rw [EuclideanSpace.norm_eq, Fin.sum_univ_three]
   simp only [Real.norm_eq_abs, sq_abs]
   rw [← Real.sqrt_sq (by positivity : (0 : ℝ) ≤ |p 0| + |p 1| + |p 2|)]
@@ -102,7 +102,7 @@ theorem exists_bound_fderiv_exhaustFn (hσ : σ.θ₂ = 0) :
       abs_le.2 ⟨by linarith [neg_abs_le (Real.log yL), abs_nonneg (Real.log Yt)],
         by linarith [le_abs_self (Real.log Yt), abs_nonneg (Real.log yL)]⟩
     have e2 : |p 2| ≤ 1 := abs_le.2 ⟨by linarith, h7⟩
-    linarith [norm_modelCoordinates_le p]
+    linarith [norm_modelCoordinates_le_sum_abs_coordinates p]
   have hKc : IsCompact Kmid := Metric.isCompact_of_isClosed_isBounded hKclosed hKbdd
   have hKsub : Kmid ⊆ N := by
     intro p hp

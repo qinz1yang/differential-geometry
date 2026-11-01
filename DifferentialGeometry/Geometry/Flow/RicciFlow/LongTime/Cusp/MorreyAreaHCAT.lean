@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MorreyAreaFlowAT
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -79,7 +79,7 @@ theorem morreyAreaS_eq_area (O : ObservationTower P g)
   rw [hW] at hx
   exact canonicalPositiveDomainMetric_inner_eq_of_nonpos (postMetric O t) ha hρ x hx
 
-theorem area_le_competitor_of_HC_AT (O : ObservationTower P g)
+theorem riemannianDiskArea_le_competitor_of_isMorreyDisk (O : ObservationTower P g)
     (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) (t : ℝ) (ht : T ≤ t)
     (a : ℝ) (ha : 0 < a) (ρ : (postStage O t).Carrier → ℝ)

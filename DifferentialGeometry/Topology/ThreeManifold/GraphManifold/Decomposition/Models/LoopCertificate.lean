@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopArcLayer
 
 set_option autoImplicit false

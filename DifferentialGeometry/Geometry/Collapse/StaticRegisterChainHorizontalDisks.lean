@@ -43,7 +43,7 @@ theorem edgeBaseOpen_le :
   fun _ hb => ((S.goodCut_bases B hT hεr).1 hb).2
 
 variable {S B hT hεr} in
-theorem mem_edgeC2_iff_JN74 {cc : S.chain.toGaf02ChainE.edgeBaseOpens} :
+theorem mem_edgeC2_iff {cc : S.chain.toGaf02ChainE.edgeBaseOpens} :
     cc ∈ S.chain.edgeC2 (S.goodCut B hT hεr).K₃ ↔
       ((cc : S.chain.toChain.finalBase 1) : S.blockSpace) ∈
         (S.goodCut B hT hεr).C₂ := by
@@ -58,7 +58,7 @@ theorem mem_edgeC2_iff_JN74 {cc : S.chain.toGaf02ChainE.edgeBaseOpens} :
     apply Subtype.ext
     exact hxq
 
-theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem horizontal_disks_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -81,11 +81,11 @@ theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
     ext cc
     constructor
     · rintro ⟨c, hc, rfl⟩
-      refine (mem_edgeC2_iff_JN74 (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := j c)).2 ?_
+      refine (mem_edgeC2_iff (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := j c)).2 ?_
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂]
       exact ⟨c.1, hc, rfl⟩
     · intro hcc
-      have h := (mem_edgeC2_iff_JN74 (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := cc)).1 hcc
+      have h := (mem_edgeC2_iff (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := cc)).1 hcc
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂] at h
       obtain ⟨b, hb, hbq⟩ := h
       exact ⟨⟨b, (S.closedStagesAt B hT hεr A zero).cut.C₂_sub hb⟩, hb,
@@ -121,7 +121,7 @@ theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
   have hDreg := S.goodCut_D₃_reg B hT hεr
   have hdD := S.goodCut_D₃_bdry B hT hεr
   have hH := S.chain.edge_frontier_H A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
-    hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le R.qe_le_thousandth
+    hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le R.qe_le_thousandth
     (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.2
     (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg hdD hcpt
   rw [edgeBundle74_horizontalDisks_eq (S.closedStagesAt B hT hεr A zero).cut
@@ -175,7 +175,7 @@ theorem horizontalDisks_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
         ClosedStaticRegister.edgeLevel]
       exact hxT
 
-theorem region_boundary_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem region_boundary_eq_frontier_diff_relInt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -186,8 +186,8 @@ theorem region_boundary_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
         (S.closedStagesAt B hT hεr A zero).cut F).horizontalDisks := by
   have hE := R.edpE_numerics hT hNb hcw
   have hg7 := R.numerics hT
-  rw [← hBd, S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw,
-    S.horizontalDisks_at_JN74 B hT hεr A zero Htail F hNb hcw, S.M₂_at_OCL B hT hεr A zero,
+  rw [← hBd, S.cut_M₃_eq_image B hT hεr A zero hNb hcw,
+    S.horizontal_disks_eq_image B hT hεr A zero Htail F hNb hcw, S.cut_M₂_eq_image B hT hεr A zero,
     ← image_frontier M.ψ, relInt_image M.ψ,
     ← image_inter (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective,
     ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
@@ -202,7 +202,7 @@ theorem region_boundary_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothEx
     (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg hdD
   exact (inter_comm _ _).trans h
 
-def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
@@ -228,7 +228,7 @@ def junctionFaceFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZSP02Smoot
   edge_faces := edge_faces
   frontier_M2 := frontier_M2
   region_boundary :=
-    S.region_boundary_at_JN74 B hT hεr A zero Htail Rw.edgeFacts hNb hcw _ frontier_M2
+    S.region_boundary_eq_frontier_diff_relInt B hT hεr A zero Htail Rw.edgeFacts hNb hcw _ frontier_M2
   slim_M2 := slim_M2
   shared_removed := shared_removed
 

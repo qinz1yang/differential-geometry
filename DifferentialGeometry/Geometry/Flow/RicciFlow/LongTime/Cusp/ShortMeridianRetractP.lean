@@ -160,11 +160,11 @@ theorem region_inter_image (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 
   constructor
   · rintro ⟨hp, y, hy, rfl⟩
     refine ⟨⟨y, hy⟩, ?_, rfl⟩
-    have := (mem_region_image_iff_CPA3 E hEt i hy).mp hp
+    have := (mem_region_image_iff E hEt i hy).mp hp
     exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y).mp this
   · rintro ⟨y, hy, rfl⟩
     refine ⟨?_, y.1, y.2, rfl⟩
-    exact (mem_region_image_iff_CPA3 E hEt i y.2).mpr
+    exact (mem_region_image_iff E hEt i y.2).mpr
       ((not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) y.1).mpr hy)
 
 theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b) {t : ℝ}
@@ -198,7 +198,7 @@ theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 �
       intro y hy
       exact rho_mem_domain E hb ht i y.2 hy
     have hxe : x ∈ extSet (E.truncation i) := by
-      have := (mem_region_image_iff_CPA3 E (start_le_of_deep E hb ht) i hxD).mp hp
+      have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hxD).mp hp
       exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
     exact hco _ ⟨⟨x, hxD⟩, hxe, rfl⟩
   · have hopen : IsOpen (collarSet E b t hc)ᶜ :=
@@ -213,7 +213,7 @@ theorem continuousOn_retr (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 �
     exact (continuousWithinAt_id (s := E.region t) (x := p)).congr_of_eventuallyEq
       (hev.filter_mono nhdsWithin_le_nhds) hpp
 
-theorem not_mem_intImg_deep_iff_CPA3 (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)
+theorem not_mem_intImg_deep_iff (E : PersistentCuspExterior cores) {b : ℝ} (hb : 2 ≤ b)
     (i : Fin cores.count) (x : (cores.model i).Carrier) :
     x ∉ intImg ((deepExteriorOf E hb).truncation i) ↔
       0 ≤ deepHeight (E.truncation i) b x := by
@@ -237,11 +237,11 @@ theorem retr_mem_region_deep (E : PersistentCuspExterior cores) {b : ℝ} (hb : 
     obtain ⟨i, x, hx, rfl⟩ := hout
     rw [retr_apply E b hc i hx]
     have hxe : x ∈ extSet (E.truncation i) := by
-      have := (mem_region_image_iff_CPA3 E (start_le_of_deep E hb ht) i hx).mp hp
+      have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hx).mp hp
       exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
     have hρD := rho_mem_domain E hb ht i hx hxe
-    refine (mem_region_image_iff_CPA3 (deepExteriorOf E hb) ht i hρD).mpr ?_
-    rw [not_mem_intImg_deep_iff_CPA3]
+    refine (mem_region_image_iff (deepExteriorOf E hb) ht i hρD).mpr ?_
+    rw [not_mem_intImg_deep_iff]
     obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxe
     exact deepHeight_rho_nonneg (E.truncation i) hb q c
 
@@ -258,11 +258,11 @@ theorem retr_eq_of_mem_region_deep (E : PersistentCuspExterior cores) {b : ℝ} 
     obtain ⟨i, x, hx, rfl⟩ := hout
     rw [retr_apply E b hc i hx]
     have hxE : x ∈ extSet (E.truncation i) := by
-      have := (mem_region_image_iff_CPA3 E (start_le_of_deep E hb ht) i hx).mp
+      have := (mem_region_image_iff E (start_le_of_deep E hb ht) i hx).mp
         (region_deep_subset E hb ht hp)
       exact (not_mem_interior_core_iff_mem_cuspExterior (E.truncation i) x).mp this
-    have h0 := (not_mem_intImg_deep_iff_CPA3 E hb i x).mp
-      ((mem_region_image_iff_CPA3 (deepExteriorOf E hb) ht i hx).mp hp)
+    have h0 := (not_mem_intImg_deep_iff E hb i x).mp
+      ((mem_region_image_iff (deepExteriorOf E hb) ht i hx).mp hp)
     obtain ⟨q, c, rfl⟩ := mem_iUnion.mp hxE
     rw [rho_eq_self_of_deepHeight_nonneg (E.truncation i) hb q c h0]
 

@@ -475,7 +475,7 @@ noncomputable def flowInjOfVol
       (intrinsicInjRadius_ge_cheeger_gromov_taylor (I := I) (K := K) (R := 5 * s)
         (r₀ := s) (s := s) (Y.obj i).metric hEnorm
         (Y.obj i).basepoint hK (by positivity) hfivePi hRm hlocalFive
-        hs (InjectivityRadius.cheeger_gromov_taylor_fit hs) (InjectivityRadius.cheeger_gromov_taylor_quarter hs))
+        hs (InjectivityRadius.add_two_mul_lt_five_mul_of_pos hs) (InjectivityRadius.lt_five_mul_div_four_of_pos hs))
   have hratio :
       ENNReal.ofReal ρ ≤
         ENNReal.ofReal (s / 2) * Vx / (Vx + P) := by

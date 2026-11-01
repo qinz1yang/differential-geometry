@@ -60,7 +60,7 @@ theorem exists_uniform_closed_initial_metric_time_bounds {D : RealTimeInterval}
     by_cases hN : N = 0
     · subst N
       simp only [L, ite_eq_left rfl]
-      have hh := reference_ricci_zero_bound S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
+      have hh := sqrt_normSq_nablaRicReal_le_of_metricUniformEquivalentOn S (S.base.metric 0) r Λ (κ 0) hΛ (hequiv r hrc) y
         (hShi 0 0 le_rfl 0 r hrc y (mem_univ y))
       nlinarith
     · have hc := ricCoeffs_nonneg (Module.finrank ℝ E) N Λ C (κ N) hΛ (hκ N)

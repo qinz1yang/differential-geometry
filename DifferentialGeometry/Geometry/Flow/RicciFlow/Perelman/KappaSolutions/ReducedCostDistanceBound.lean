@@ -196,7 +196,7 @@ def ReducedCostAdditiveBound
           lCost F.S 0 x b tau / (2 * Real.sqrt tau)
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] in
-theorem intervalIntegrable_growthIntegrand {Lm LM : ℝ} :
+theorem intervalIntegrable_reducedCostDistanceGrowthIntegrand {Lm LM : ℝ} :
     IntervalIntegrable (fun s : ℝ =>
       ((4 + 2 * ((Module.finrank ℝ E : ℝ) - 1) + Real.sqrt 3) * s ^ (-(3 / 4) : ℝ) +
         4 * Real.sqrt 3 * s ^ (-(1 / 4) : ℝ) + 3 * s ^ ((1 / 4) : ℝ)) *
@@ -251,7 +251,7 @@ theorem reducedCostDistanceEikonal_of_distanceGrowth
         Real.sqrt 3 * s ^ (-(3 / 4) : ℝ) *
           Real.sqrt (redLength F.S 0 x a tau + 1) :=
     intervalIntegral.integral_mono_on_of_le_Ioo (μ := volume) (a := 0) (b := 1)
-      (by norm_num) hint.abs intervalIntegrable_growthIntegrand
+      (by norm_num) hint.abs intervalIntegrable_reducedCostDistanceGrowthIntegrand
       (fun s hs => hbound s ⟨hs.1, hs.2.le⟩)
   simpa only [hU1] using hnormsq.trans hmono
 

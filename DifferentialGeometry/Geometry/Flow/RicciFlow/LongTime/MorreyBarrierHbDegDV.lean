@@ -7,7 +7,7 @@ import DifferentialGeometry.Topology.FundamentalGroup.MeridianTopBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
 import DifferentialGeometry.Analysis.ODE.AreaUpperBarrier
 import DifferentialGeometry.Geometry.Curvature.MorreyOpenTarget
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 import DifferentialGeometry.Topology.Quotient.ShortGeodesicPrimitiveBasic
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ExteriorDiskComparisons
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutGeometry
@@ -19,7 +19,7 @@ import DifferentialGeometry.Geometry.MinimalSurface.Plateau.ConformalDiskNoncons
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.DiskMetricLocality
 import DifferentialGeometry.Geometry.MinimalSurface.WeakDiskTransportK8
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -289,7 +289,7 @@ theorem morreyAreaS_barrier_of_confined_morrey_HC_deg
     IsMorreyDisk.exists_ambient_window_bound_deg (E := EuclideanSpace ℝ (Fin 3)) hdim U G Gw
       (t := t₀) (c := H.scalarShift) hsm hMor hloc' hderiv hR
   have hut : DiskWeakJordanTrace (γ t₀ ht₀) (ι.comp v) :=
-    DiskWeakJordanTrace.map_K8 (φ := Subtype.val)
+    DiskWeakJordanTrace.map (φ := Subtype.val)
       (fun θ => congrArg (fun f : freeLoop (postStage F.observation t₀).Carrier => f θ) hγγ)
       (fun _ => rfl) hweak
   have huW : range (ι.comp v) ⊆ W t₀ := by

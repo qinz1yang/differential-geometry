@@ -42,7 +42,7 @@ local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 section MainResults
 
 omit [CompleteSpace E] in
-lemma eigenvectorVec_pou_memWkp_local
+lemma eigenvector_chartComponent_memWkp_of_resolvent_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) (N : ℕ)
     (h_pou : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
@@ -258,7 +258,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have h_pou_eigen : ∀ (β : M) (Q : TensorCompIdx (E := E) r s),
       MemWkp (d := d) K' 2
         (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
@@ -267,7 +267,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
                 g r s) i) β Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β) :=
-    fun β Q => eigenvectorVec_pou_memWkp_local
+    fun β Q => eigenvector_chartComponent_memWkp_of_resolvent_memWkp
       (I := I) (M := M) g r s i K'
       (fun β' Q' => resolventComponentRegularity i K' β' Q' hK') β Q
   have h_cutoff_mem : MemWkp (d := d) K' 2
@@ -529,7 +529,7 @@ theorem eigenvector_crossRightLimit_perK_from_uniform_β
       have h1 : 0 ≤ Cu_max K' * (CT : ℝ) := mul_nonneg hCu_max_nn_K' hCT_real_nn
       exact mul_nonneg h1 hCN_nn
     exact mul_le_mul_of_nonneg_left
-      (mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN) hCC_nn
+      (mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN) hCC_nn
   have h_packed_le :
       ENNReal.ofReal (i.fst.val * Cu_max K' * (CT : ℝ) *
           (CN * (i.fst.val)⁻¹ ^ eN)) *

@@ -43,10 +43,10 @@ theorem range_iccEnd_eq {T X : Type*} {Φ : T × Icc (0 : ℝ) 1 → X} {C Bd : 
     change Φ (p.1, iccEnd s) = Φ p
     rw [← hp]
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
-  {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+  {A : ℝ → ℝ} {w₀ ε : ℝ} {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem cuspCore_product_embedding (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
@@ -159,7 +159,7 @@ theorem cuspCore_labelled_product_embedding (hε : ε ≤ 1 / 1000)
   · exact hemb.comp_diffeomorph ((Diffeomorph.refl torusModel Topology.Torus ∞).prodCongr
       (affineIntervalDiffeomorph (P.levelBase b) 40))
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -186,14 +186,14 @@ theorem product_embedding_on_chain {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10
         (range fun t => Φ (t, iccEnd true)) = C.toChain.cuspFront i := by
   intro i
   obtain ⟨Φ, hΦ, hrange, h0, h1, hB, hF⟩ :=
-    S.packet.toBoundaryCollarPacket.cuspCore_product_embedding (b := i)
+    S.packet.toBoundaryCollar.cuspCore_product_embedding (b := i)
       (u := chainBoundaryU C.toChain.E) (v := chainBoundaryV C.toChain.E)
       (cuspTolerance_le_thousandth _ _ _)
       (contMDiff_chainBoundaryU (C.stage_smooth 3) i)
       (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le
-      (BoundaryCollarPacket.register_R (epsBoundary_lt hrd hrdc)
-        C.validity.c_two_lt_E4)
-      ((C.bcg04_row_BGR hrd hprem).2.1 3 i) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i)
+      (BoundaryCollar.register_R (epsBoundary_lt hrd hrdc)
+        C.validity.c_two_lt_one_hundred_thousandth)
+      ((C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i) ((C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i)
       (C.derivative_on_boundary_chain i)
   refine ⟨Φ, hΦ, hrange, range_iccEnd_eq hrange hB false (fun p => ?_),
     range_iccEnd_eq hrange hF true (fun p => ?_)⟩
@@ -220,14 +220,14 @@ theorem labelled_product_embedding_on_chain {rd : ℝ} (hrd : 0 < rd)
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)) :=
   fun i =>
-    S.packet.toBoundaryCollarPacket.cuspCore_labelled_product_embedding (b := i)
+    S.packet.toBoundaryCollar.cuspCore_labelled_product_embedding (b := i)
       (u := chainBoundaryU C.toChain.E) (v := chainBoundaryV C.toChain.E)
       (cuspTolerance_le_thousandth _ _ _)
       (contMDiff_chainBoundaryU (C.stage_smooth 3) i)
       (epsBoundary_lt hrd hrdc) C.toChain.c_two_pos.le
-      (BoundaryCollarPacket.register_R (epsBoundary_lt hrd hrdc)
-        C.validity.c_two_lt_E4)
-      ((C.bcg04_row_BGR hrd hprem).2.1 3 i) ((C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i)
+      (BoundaryCollar.register_R (epsBoundary_lt hrd hrdc)
+        C.validity.c_two_lt_one_hundred_thousandth)
+      ((C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i) ((C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i)
       (C.derivative_on_boundary_chain i)
 
 end BoundaryGaf02ChainE

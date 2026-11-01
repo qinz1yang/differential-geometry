@@ -100,7 +100,7 @@ theorem intrinsic_gauss
         (intrinsicGeodesic_isGeodesic (I := I) g hEnorm p
           (show TangentSpace I p from u) t)
     have hVcov : covDerivAlong (I := I) g γ V t = 0 := by
-      exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+      exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
         (I := I) g γ t hγC2 hgeo
     have hcomm := commute_ds_dt_intrinsic (I := I) g F hF t
     have hspeed :
@@ -118,7 +118,7 @@ theorem intrinsic_gauss
         (show TangentSpace I p from u + s • w) t
     have hS1 := speedSq_hasDerivAt (I := I) g F t hF
     rw [hspeed] at hS1
-    have hlaunch := launchSpeedSq_s_hasDerivAt (I := I) g p u w
+    have hlaunch := hasDerivAt_inner_add_smul_zero (I := I) g p u w
     have hcov_pair :
         g.inner (F 0 t)
           (covDerivAlong (I := I) g (fun s : Real => F s t)

@@ -29,7 +29,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem frontier_classification_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem frontier_classification (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -45,7 +45,7 @@ theorem frontier_classification_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02
         ∀ x ∈ Rw.circle.fibre c, x ∉ (S.closedStagesAt B hT hεr A zero).cut.edgeSet :=
   Rw.frontier_classification F rimBase hrim
     (S.cut_edgeSet_inter_M₃_eq_vertical B hT hεr A zero hNb hcw Rw.edgeFacts)
-    (S.cover_at_OCL B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂
+    (S.cut_cover_facts B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂
     hc
 
 end At

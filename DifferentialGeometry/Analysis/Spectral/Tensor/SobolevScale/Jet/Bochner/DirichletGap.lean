@@ -84,7 +84,7 @@ private theorem rawConnLapIter_l2NormSq_eq_tsum
   rw [← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s t S))]
   refine tsum_congr (fun m => ?_)
-  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m t]
+  rw [tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m t]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
   set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
   rw [mul_pow, ← pow_mul, mul_comm t 2, (even_two_mul t).neg_pow L]
@@ -119,8 +119,8 @@ private theorem covGrad_rawConnLapIter_l2NormSq_eq_tsum
     s (rawTensorConnLapIter (I := I) g₀ 0 s (i + 1) S) U, hU_def]
   rw [← tsum_neg]
   refine tsum_congr (fun m => ?_)
-  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m (i + 1),
-    rawIter_coeff (I := I) (M := M) g₀ s h_compact S m i]
+  rw [tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m (i + 1),
+    tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m i]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
   set L := TensorEigenIdx.lambda (I := I) (M := M) m with hL_def
   have hpow : ((-L) ^ (i + 1) * c) * ((-L) ^ i * c) = (-L) ^ (2 * i + 1) * c ^ 2 := by
@@ -287,7 +287,7 @@ private theorem cc_mass_le
       exact mul_le_mul_of_nonneg_right
         (pow_le_pow_left₀ hlam (by linarith) (n + 1)) (sq_nonneg _)
 
-theorem covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local
+theorem covGrad_rawTensorConnLapIter_l2Norm_le_ccSpectralEmbed_odd
     (g₀ : SmoothRiemannianMetric I M) (i : ℕ) (S : SmoothCcTensor g₀ 0 2) :
     ‖covGrad (I := I) (M := M) g₀ 0 2
         (rawTensorConnLapIter (I := I) g₀ 0 2 i S)‖ ≤
@@ -494,7 +494,7 @@ lemma covDivergence_l2Norm_le_covGrad_local
     rw [covDivergence_toSection_apply (I := I) (M := M) g₀ s V x]
     exact riemannianFiberNormSq_covDivergence_le_local (I := I) (M := M) g₀ s V x
 
-theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
+theorem iteratedCovGrad_rawTensorConnLap_commutator_l2Norm_le
     (g₀ : SmoothRiemannianMetric I M) (m : ℕ) :
     ∀ s : ℕ, ∃ Cfun : ℕ → ℝ, (∀ p, 0 ≤ Cfun p) ∧
       ∀ (p : ℕ) (S : SmoothCcTensor g₀ 0 s),
@@ -637,7 +637,7 @@ theorem iteratedRoughLapGrad_commutator_l2Norm_le_local
         ≤ K p * fullSum + Cm (p + 1) * fullSum := add_le_add harm1 harm2
       _ = (K p + Cm (p + 1)) * fullSum := hfinal
 
-theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le_local
+theorem exists_iteratedCovGrad_rawTensorConnLap_l2Norm_le
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ) :
     ∀ s : ℕ, ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 s,
@@ -647,7 +647,7 @@ theorem exists_iteratedCovGrad_rawConnLap_l2Norm_le_local
   obtain ⟨K, hK_one, hK⟩ :=
     exists_rawConnLap_l2Norm_le_secondCovGrad_l2Norm_covariantTensor (I := I) (M := M) g₀
   obtain ⟨Cfun, hCfun_nn, hCfun⟩ :=
-    iteratedRoughLapGrad_commutator_l2Norm_le_local (I := I) (M := M) g₀ a s
+    iteratedCovGrad_rawTensorConnLap_commutator_l2Norm_le (I := I) (M := M) g₀ a s
   have hK_nn : 0 ≤ K := le_trans (by norm_num) hK_one
   refine ⟨K + Cfun 0, add_nonneg hK_nn (hCfun_nn 0), fun S => ?_⟩
   set FULL : ℝ := ∑ b ∈ Finset.range (a + 3), ‖iteratedCovGrad (I := I) g₀ 0 s b S‖ with hFULL
@@ -788,7 +788,7 @@ private theorem sum_one_add_mul_mul_odd_local
   rw [← Finset.sum_mul, Finset.sum_add_distrib, Finset.sum_const,
     Finset.card_range, nsmul_eq_mul, mul_one, ← Finset.sum_mul]
 
-theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
+theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd
     (g₀ : SmoothRiemannianMetric I M) (k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ S : SmoothCcTensor g₀ 0 2,
@@ -852,7 +852,7 @@ theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
     intro i hi
     have hik : i ≤ k := Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)
     have hmain : ‖main i‖ ≤ Nspec :=
-      (covGrad_rawConnLapIter_l2_le_ccSpectralEmbed_odd_local (I := I) (M := M) g₀ i S).trans
+      (covGrad_rawTensorConnLapIter_l2Norm_le_ccSpectralEmbed_odd (I := I) (M := M) g₀ i S).trans
         (hccmono (2 * i + 1) (Nat.add_le_add_right (Nat.mul_le_mul_left 2 hik) 1))
     have hsub_le : 2 * i ≤ 2 * k + 1 :=
       (Nat.mul_le_mul_left 2 hik).trans (Nat.le_succ _)
@@ -869,7 +869,7 @@ theorem exists_iteratedCovGrad_sum_le_smoothCcToTensorHs_odd_local
       _ ≤ Nspec + Ccomm i * Ceven * Nspec := add_le_add hmain hcommterm
       _ = (1 + Ccomm i * Ceven) * Nspec := by rw [add_mul, one_mul]
   have hbridge : jet (2 * k + 1) = ‖iteratedCovGrad (I := I) g₀ 0 3 (2 * k) U‖ :=
-    (norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ 2
+    (norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ 2
       (Nat.add_comm (2 * k) 1) S).trans
         (iteratedCovGrad_comp_norm (I := I) (M := M) g₀ 2 1 (2 * k) S).symm
   have hgard := hCgard (2 * k) (le_refl _) U
@@ -934,9 +934,9 @@ private theorem rawConnLap_iteratedCovGrad_l2NormSq_le_iteratedCovGrad_rawConnLa
     rw [hD0]
     simp
   · obtain ⟨Cfun, hCfun_nn, hCfun⟩ :=
-      iteratedRoughLapGrad_commutator_l2Norm_le_local (I := I) (M := M) g₀ (j + 1) s
+      iteratedCovGrad_rawTensorConnLap_commutator_l2Norm_le (I := I) (M := M) g₀ (j + 1) s
     obtain ⟨Crc, hCrc_nn, hCrc⟩ :=
-      exists_iteratedCovGrad_rawConnLap_l2Norm_le_local (I := I) (M := M) g₀ j s
+      exists_iteratedCovGrad_rawTensorConnLap_l2Norm_le (I := I) (M := M) g₀ j s
     set dimR : ℝ := Real.sqrt (Module.finrank ℝ E) with hdimR
     have hdimR_nn : 0 ≤ dimR := Real.sqrt_nonneg _
     refine ⟨(Cfun 0) ^ 2 + 2 * (Crc * (dimR * Cfun 1)),

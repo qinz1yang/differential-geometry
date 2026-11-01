@@ -125,7 +125,7 @@ theorem deriv_comp_eq_mvfderiv {E H M : Type*} [NormedAddCommGroup E] [NormedSpa
 
 variable {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem abs_mvfderiv_height_completion_le (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem abs_mvfderiv_height_completion_le (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -141,7 +141,7 @@ theorem abs_mvfderiv_height_completion_le (P : BoundaryCollarPacket W g K A w₀
   rw [mvfderiv_comp_val W (P.height i) x hη u, ← inner_mfderiv_val W g ĝ heq x hD]
   exact h _
 
-theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -159,7 +159,7 @@ theorem abs_mvfderiv_affineHeight_completion_le (P : BoundaryCollarPacket W g K 
   exact abs_mvfderiv_affineHeight_le ĝ hηv a hR
     (abs_mvfderiv_height_completion_le W g ĝ P hK hε heq i hp h2 h98 x hx hD) u
 
-theorem cusp_taylor_completion (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_taylor_completion (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)
@@ -326,7 +326,7 @@ theorem radialScaled_geodesic_facts (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
 
 end Rescaled
 
-theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem taylor_test [ConnectedSpace W.Carrier] (P : BoundaryCollar W g K A w₀ ε)
     (hK : 1 ≤ K) (hε : ε ≤ 1 / 1000)
     (heq : ∀ x : W.pieceInterior ⊤, ENNReal.ofReal 4 ≤ distanceToBoundary W g x →
       ĝ.inner x = (pieceInteriorMetric W g ⊤).inner x)

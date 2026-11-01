@@ -129,7 +129,7 @@ instance rp3Set_charted : ChartedSpace (EuclideanHalfSpace 3) rp3Set :=
 
 instance rp3Set_manifold : IsManifold (𝓡∂ 3) ∞ rp3Set := rp3Atlas.isManifold
 
-theorem rp3Set_isBoundaryPoint_iff_FXR {x : rp3Set} :
+theorem rp3Set_isBoundaryPoint_iff {x : rp3Set} :
     (𝓡∂ 3).IsBoundaryPoint x ↔ rp3Defining x.val = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2) (by simp)
     contMDiff_rp3Defining 0 rp3Defining_regular x
@@ -194,7 +194,7 @@ theorem isConnected_rp3Annulus : IsConnected rp3Annulus := by
   rw [himg]
   exact (hS.prod hI).image _ (by fun_prop : Continuous fun p : E3 × ℝ => p.2 • p.1).continuousOn
 
-theorem abs_stereo_le_iff_FXR {r : ℝ} (hr : 0 ≤ r) :
+theorem abs_stereo_le_iff_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     |(r ^ 2 - 4) / (r ^ 2 + 4)| ≤ 4 / 5 ↔ 2 / 3 ≤ r ∧ r ≤ 6 := by
   have hpos : 0 < r ^ 2 + 4 := by positivity
   have hlow : (2 / 3 : ℝ) ^ 2 ≤ r ^ 2 ↔ 2 / 3 ≤ r := by
@@ -224,11 +224,11 @@ theorem rp3Band_eq_image : rp3Band = cycleBallAmbient false '' rp3Annulus := by
     obtain ⟨y, rfl⟩ := exists_ambient_false hne
     refine ⟨y, ?_, rfl⟩
     rw [sphereHeight_ambient_false] at hx'
-    exact (abs_stereo_le_iff_FXR (norm_nonneg y)).1 hx'
+    exact (abs_stereo_le_iff_of_nonneg (norm_nonneg y)).1 hx'
   · rintro ⟨y, hy, rfl⟩
     change |sphereHeight (cycleBallAmbient false y)| ≤ 4 / 5
     rw [sphereHeight_ambient_false]
-    exact (abs_stereo_le_iff_FXR (norm_nonneg y)).2 hy
+    exact (abs_stereo_le_iff_of_nonneg (norm_nonneg y)).2 hy
 
 theorem isConnected_rp3Set : IsConnected rp3Set := by
   have hc : Continuous (cycleBallAmbient false) := by
@@ -254,8 +254,8 @@ theorem rp3_frontier :
   ext x
   constructor
   · intro hx
-    exact ⟨⟨x, le_of_eq hx⟩, rp3Set_isBoundaryPoint_iff_FXR.mpr hx, rfl⟩
+    exact ⟨⟨x, le_of_eq hx⟩, rp3Set_isBoundaryPoint_iff.mpr hx, rfl⟩
   · rintro ⟨p, hp, rfl⟩
-    exact rp3Set_isBoundaryPoint_iff_FXR.mp hp
+    exact rp3Set_isBoundaryPoint_iff.mp hp
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

@@ -83,7 +83,7 @@ theorem scalar0_fiber_sq
     riemannianFiberNormSq (I := I) (M := M) g 0 0 x (T.toSection x) =
       TensorRSField.scalar0 T.toSection x ^ 2 := by
   let A := TensorRSField.rs0 (n := (∞ : WithTop ℕ∞)) T.toSection
-  have hTx : Tensor0SSpace.toRS0 (A x) = T.toSection x := by
+  have hTx : Tensor0SSpace.toTensorRSSpace (A x) = T.toSection x := by
     rw [← Tensor0SField.toRS0_eq (n := (∞ : WithTop ℕ∞)) A x]
     have hfield : A.toTensorRSField (∞ : WithTop ℕ∞) = T.toSection := by
       dsimp only [A]

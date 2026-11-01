@@ -1317,7 +1317,7 @@ private theorem palatiniFixLoweredCovec_section_contMDiff (g₀ gA gB : SmoothRi
       (fun x : M => g₀.inner x
         (connectionDifferenceCovDerivOp (I := I) gA gB x (Y (σ 1) x) (Y (σ 2) x) (Y (σ 3) x))
         (Y (σ 0) x)) x₀ :=
-    deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (I := I) (M := M) g₀ gA gB
+    contMDiffAt_deTurckLieConnectionDifferenceDerivativeLoweredScalar (I := I) (M := M) g₀ gA gB
       (Y (σ 0)) (Y (σ 1)) (Y (σ 2)) (Y (σ 3)) x₀
   refine hscalar.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in 𝓝 x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁

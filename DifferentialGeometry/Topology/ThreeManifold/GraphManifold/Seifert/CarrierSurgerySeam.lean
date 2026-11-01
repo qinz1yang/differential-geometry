@@ -171,7 +171,7 @@ theorem surgery_quotientMap_cross_collar (P : TorusPairing C)
       have hi := P.surgerySideCollar_core_index hd (i := Sum.inl j) hxl hcore
       exact (Sum.inl_ne_inr hi).elim
 
-theorem surgeryHalfLift_nonpos {s : ℝ} (hs : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
+theorem le_zero_of_halfSpaceOneLift_eq_halfZero {s : ℝ} (hs : halfSpaceOneLift s = halfZero) : s ≤ 0 := by
   have hcoord := congrArg (fun h : EuclideanHalfSpace 1 => h.1 0) hs
   change max s 0 = 0 at hcoord
   exact (le_max_left s 0).trans hcoord.le
@@ -214,13 +214,13 @@ theorem surgerySeamMap_injective (P : TorusPairing C)
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j p)
         ((P.right_source j) ▸ P.surgerySigned_right_source j q) hpq
-      exact (hq (surgeryHalfLift_nonpos hcross.2.1)).elim
+      exact (hq (le_zero_of_halfSpaceOneLift_eq_halfZero hcross.2.1)).elim
   · by_cases hq : q.val.2 ≤ 0
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have hcross := P.surgery_quotientMap_cross_collar hd j
         ((P.left_source j) ▸ P.surgerySigned_left_source j q)
         ((P.right_source j) ▸ P.surgerySigned_right_source j p) hpq.symm
-      exact (hp (surgeryHalfLift_nonpos hcross.2.1)).elim
+      exact (hp (le_zero_of_halfSpaceOneLift_eq_halfZero hcross.2.1)).elim
     · simp only [surgerySeamMap, hp, hq, ↓reduceIte] at hpq
       have he := P.surgery_quotientMap_injOn_sideCollar hd (.inr j)
         ((P.rightCollar j).map_source' (P.surgerySigned_right_source j p))
@@ -548,7 +548,7 @@ theorem surgerySignedSeam_disjoint (P : TorusPairing C)
     · exact (hd (Sum.inr_ne_inl : Sum.inr i ≠ Sum.inl j)).le_bot ⟨hx, hxj⟩
     · exact (hd (fun h => hij (Sum.inr.inj h))).le_bot ⟨hx, hxj⟩
 
-theorem surgeryHalfLift_halfPoint (s : ℝ) (hs : 0 ≤ s) :
+theorem halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (s : ℝ) (hs : 0 ≤ s) :
     halfSpaceOneLift s = halfSpacePoint s hs :=
   (halfPoint_eq_self (halfSpaceOneLift s) hs (max_eq_left hs).symm).symm
 
@@ -567,7 +567,7 @@ theorem surgerySignedSeam_negative (P : TorusPairing C)
     P.surgerySignedSeam hd j (t, s) =
       P.quotientMap (P.leftCollar j (t, halfSpacePoint (-s) (neg_nonneg.mpr hs))) := by
   rw [P.surgerySignedSeam_apply hd j (t, s) ⟨hs1, hs.trans_lt zero_lt_one⟩]
-  simp only [surgerySeamMap, hs, ↓reduceIte, surgeryHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
+  simp only [surgerySeamMap, hs, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-s) (neg_nonneg.mpr hs)]
 
 theorem surgerySignedSeam_positive (P : TorusPairing C)
     (hd : Pairwise fun i j => Disjoint (P.surgerySideCollar i).target
@@ -583,6 +583,6 @@ theorem surgerySignedSeam_positive (P : TorusPairing C)
       P.quotientMap (P.rightCollar j (P.matching j t, halfZero))
     rw [P.right_zero]
   · rw [P.surgerySignedSeam_apply hd j (t, s) ⟨(by linarith), hs1⟩]
-    simp only [surgerySeamMap, hzero, ↓reduceIte, surgeryHalfLift_halfPoint s hs]
+    simp only [surgerySeamMap, hzero, ↓reduceIte, halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.TorusPairing

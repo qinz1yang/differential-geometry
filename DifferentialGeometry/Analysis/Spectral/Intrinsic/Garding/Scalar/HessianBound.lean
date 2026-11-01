@@ -44,7 +44,7 @@ private theorem rawLap_repr_delta
     (hv : (Function.support v.coeff).Finite) (x : M) :
     rawTensorConnLap (I := I) g 0 0
         (tensorHsSmoothRepr (I := I) (M := M) v hv).toSection x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
           (ΔG (I := I) g ⟨_, (reprScalar0_smooth (I := I) (M := M) v hv)⟩ x)) := by
   rw [rawLap_repr_scalar (I := I) (M := M) g v hv x]
@@ -72,7 +72,7 @@ theorem lap_energy_eq
     rawTensorConnLapSmooth_toSection_apply]
   rw [show rawTensorConnLap (I := I) g 0 0
       (fun y : M => S.toSection y) x =
-        Tensor0SSpace.toRS0
+        Tensor0SSpace.toTensorRSSpace
           ((Tensor0SNabla.tensor0Iso I M x).symm
             (ΔG (I := I) g ⟨_, (reprScalar0_smooth (I := I) (M := M) v hv)⟩ x)) by
       simpa only [S] using rawLap_repr_delta (I := I) (M := M) g v hv x]

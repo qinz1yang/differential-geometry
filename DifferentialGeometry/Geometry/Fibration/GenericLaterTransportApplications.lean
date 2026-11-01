@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 open DifferentialGeometry.Analysis DifferentialGeometry.MetricGeometry
 
-theorem cgp08_stage_two_slimCutoff_BPRE {H E : Type*} [NormedAddCommGroup H]
+theorem adjustmentMap_cfsUniformAxisCutoff_starProjection_injOn_contDiffAt {H E : Type*} [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [NormedAddCommGroup E] [NormedSpace ℝ E] {M ι : Type*}
     {I : Type*} [Fintype I] {Es : I → Type*} [∀ i, NormedAddCommGroup (Es i)]
     [∀ i, InnerProductSpace ℝ (Es i)] (Q₂ Q₃ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
@@ -38,10 +38,10 @@ theorem cgp08_stage_two_slimCutoff_BPRE {H E : Type*} [NormedAddCommGroup H]
   obtain ⟨h1, h2, -, -, -⟩ := stage_two Q₂ Q₃ h32 hP₃ hψ g₂ univ Z u v R ℓ hu hv hinj
   exact ⟨h1, h2, fun y hy => contDiffAt_adjustmentMap_starProjection Q₂ Q₃ h32 P₃ hψ hy⟩
 
-abbrev imaginaryAxis_BPRE : Set ℂ := {z : ℂ | z.re = 0}
+abbrev imaginaryAxis : Set ℂ := {z : ℂ | z.re = 0}
 
-theorem injOn_im_imaginaryAxis_BPRE (R ℓ : ℝ) :
-    InjOn Complex.imCLM (markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM R ℓ) := by
+theorem injOn_im_markedPatch_imaginaryAxis (R ℓ : ℝ) :
+    InjOn Complex.imCLM (markedPatch imaginaryAxis Complex.imCLM Complex.imCLM R ℓ) := by
   intro z₁ h₁ z₂ h₂ h
   have hre₁ : z₁.re = 0 := h₁.1
   have hre₂ : z₂.re = 0 := h₂.1
@@ -51,44 +51,44 @@ theorem injOn_im_imaginaryAxis_BPRE (R ℓ : ℝ) :
 theorem im_kills_realAxis_BPRE : ∀ q ∈ realAxis, Complex.imCLM q = 0 := fun _ hq =>
   im_eq_zero_of_mem_realAxis hq
 
-theorem cgp08_stage_two_complex_BPRE :
+theorem adjustmentMap_injOn_and_fiber_eq_imaginaryAxis :
     InjOn (adjustmentMap realAxis (fun _ => 0) (fun _ => 1))
-      (⋃ _k : Unit, markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1) ∧
-    ∀ w₀ ∈ ⋃ _k : Unit, markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1,
+      (⋃ _k : Unit, markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1) ∧
+    ∀ w₀ ∈ ⋃ _k : Unit, markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1,
       {p : ℂ | p ∈ univ ∩ (fun q => (⊤ : Submodule ℝ ℂ).starProjection (id q)) ⁻¹'
-          (⋃ _k : Unit, markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1) ∧
+          (⋃ _k : Unit, markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1) ∧
         (⊤ : Submodule ℝ ℂ).starProjection
             (adjustmentMap realAxis (fun _ => 0) (fun _ => 1) (id p)) =
           adjustmentMap realAxis (fun _ => 0) (fun _ => 1) w₀} =
       {p : ℂ | p ∈ univ ∩ (fun q => (⊤ : Submodule ℝ ℂ).starProjection (id q)) ⁻¹'
-          (⋃ _k : Unit, markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1) ∧
+          (⋃ _k : Unit, markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1) ∧
         (⊤ : Submodule ℝ ℂ).starProjection (id p) = w₀} := by
   have hψ : ∀ z, (fun _ : ℂ => (1 : ℝ)) ((⊤ : Submodule ℝ ℂ).starProjection z) =
       (fun _ : ℂ => (1 : ℝ)) z := fun _ => rfl
   obtain ⟨-, h2, -, h4, -⟩ := stage_two (⊤ : Submodule ℝ ℂ) realAxis le_top
-    (P₃ := fun _ => 0) (ψ₃ := fun _ => 1) (fun _ => realAxis.zero_mem) hψ id univ imaginaryAxis_BPRE
+    (P₃ := fun _ => 0) (ψ₃ := fun _ => 1) (fun _ => realAxis.zero_mem) hψ id univ imaginaryAxis
     (fun _ : Unit => Complex.imCLM) (fun _ : Unit => Complex.imCLM) (fun _ => 1) (fun _ => 1)
     (fun _ => im_kills_realAxis_BPRE) (fun _ => im_kills_realAxis_BPRE)
-    (fun _ => injOn_im_imaginaryAxis_BPRE 1 1)
+    (fun _ => injOn_im_markedPatch_imaginaryAxis 1 1)
   exact ⟨h2, h4⟩
 
-theorem cgp08_stage_one_complex_BPRE :
+theorem adjustmentMap_comp_injOn_and_im_eq_imaginaryAxis :
     InjOn (fun w => adjustmentMap (⊥ : Submodule ℝ ℂ) (fun _ => 0) (fun _ => 1)
         (adjustmentMap realAxis (fun _ => 0) (fun _ => 1) w))
-      (⋃ _k : Unit, markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1) ∧
+      (⋃ _k : Unit, markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1) ∧
     ∀ p : ℂ, Complex.imCLM (adjustmentMap (⊥ : Submodule ℝ ℂ) (fun _ => 0) (fun _ => 1)
         (adjustmentMap realAxis (fun _ => 0) (fun _ => 1) (id p))) = Complex.imCLM (id p) := by
   obtain ⟨h1, -, -, h4⟩ := stage_one realAxis (⊥ : Submodule ℝ ℂ) bot_le
     (P₂ := fun _ => 0) (P₃ := fun _ => 0) (fun _ => realAxis.zero_mem)
-    (fun _ => (⊥ : Submodule ℝ ℂ).zero_mem) (fun _ => 1) (fun _ => 1) id univ imaginaryAxis_BPRE
+    (fun _ => (⊥ : Submodule ℝ ℂ).zero_mem) (fun _ => 1) (fun _ => 1) id univ imaginaryAxis
     (fun _ : Unit => Complex.imCLM) (fun _ : Unit => Complex.imCLM) (fun _ => 1) (fun _ => 1)
     (fun _ => im_kills_realAxis_BPRE) (fun _ => im_kills_realAxis_BPRE)
-    (fun _ => injOn_im_imaginaryAxis_BPRE 1 1)
+    (fun _ => injOn_im_markedPatch_imaginaryAxis 1 1)
   exact ⟨h1, fun p => h4 () p⟩
 
-theorem I_mem_markedPatch_BPRE :
-    Complex.I ∈ markedPatch imaginaryAxis_BPRE Complex.imCLM Complex.imCLM 1 1 :=
-  mem_markedPatch_of_full_marker (M := ℂ) imaginaryAxis_BPRE Complex.imCLM
+theorem imaginary_unit_mem_markedPatch_imaginaryAxis :
+    Complex.I ∈ markedPatch imaginaryAxis Complex.imCLM Complex.imCLM 1 1 :=
+  mem_markedPatch_of_full_marker (M := ℂ) imaginaryAxis Complex.imCLM
     Complex.imCLM_norm.le Complex.imCLM Complex.imCLM_norm.le id id (fun z => z.im) (fun _ => 1)
     (c := 0) one_pos le_rfl (by simp) (by simp) (by simp) (by norm_num) (by simp) (by norm_num)
     (by norm_num) (by norm_num)

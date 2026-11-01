@@ -188,11 +188,11 @@ def markerPair (i : Fin S.packet.cusp.count) (p : W.Carrier) : ℝ × ℝ :=
   augmentedBoundaryCoord i (C.E p)
 
 def cuspCore (i : Fin S.packet.cusp.count) : Set W.Carrier :=
-  S.packet.toBoundaryCollarPacket.cuspCore i (fun k p => (C.markerPair k p).1)
+  S.packet.toBoundaryCollar.cuspCore i (fun k p => (C.markerPair k p).1)
     (fun k p => (C.markerPair k p).2)
 
 def cuspFront (i : Fin S.packet.cusp.count) : Set W.Carrier :=
-  S.packet.toBoundaryCollarPacket.cuspFront i (fun k p => (C.markerPair k p).1)
+  S.packet.toBoundaryCollar.cuspFront i (fun k p => (C.markerPair k p).1)
     (fun k p => (C.markerPair k p).2)
 
 def cuspCores : Set W.Carrier :=

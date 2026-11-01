@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.BufferedMapsAtScale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KL70B1SlicePt_O51
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcoreA1Seq
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroWholeBallShi
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroLowPoint
@@ -271,14 +271,14 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
   have hRw : metricScalarAt ((sliceSlab F s).endpointTerminalLimitMetric
       ((sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount))).metric w =
       metricScalarAt s.metric w.val := by
-    rw [slice_endpoint_metric_O51]
+    rw [endpointTerminalLimitMetric_eq_restrictOpen]
     exact metricScalarAt_restrictOpen (I := ThreeModel) s.metric U w
   have hw' : Hp.C2 * metricScalarAt s.metric y < metricScalarAt s.metric w.val := by
     rw [← hRy, ← hRw]; exact hw
   have hy1 : 1 ≤ metricScalarAt s.metric y := hRy ▸ hQ
   have hfin : riemannianEDistOf s.metric y w.val < ⊤ := by
     have h := hd
-    rw [edistOf_scale, slice_endpoint_metric_O51] at h
+    rw [edistOf_scale, endpointTerminalLimitMetric_eq_restrictOpen] at h
     have h' := ENNReal.lt_top_of_mul_ne_top_right h.ne
       (ENNReal.ofReal_pos.mpr (Real.sqrt_pos.mpr (zero_lt_one.trans_le hQ))).ne'
     exact (riemannianEDistOf_restrictOpen_of_isClosed s.metric U hUc _ w).symm.trans_lt h'
@@ -323,7 +323,7 @@ theorem hvw_slice (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryP
     subst hcw
     rw [← restrictOpen_scaleMetric]
     exact hvol.trans_eq (riemannianVolumeMeasure_ball_restrictOpen_of_isClosed _ U hUc w b).symm
-  exact key _ (slice_endpoint_metric_O51 F s) _ _ rfl
+  exact key _ (endpointTerminalLimitMetric_eq_restrictOpen F s) _ _ rfl
 
 end Slice
 

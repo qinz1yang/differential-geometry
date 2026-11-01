@@ -33,10 +33,10 @@ theorem EdgeFamilyOn.lift (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s 
     {j : X} (hj : j ∈ F.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
     ∃ y, |(ρ j)⁻¹ * dist x y - t| ≤ 3 * b ∧
-      |egpRaw_BAUGP F j y - egpRaw_BAUGP F j x - t| < 2 * b ∧
+      |edgeGraphCoordinate F j y - edgeGraphCoordinate F j x - t| < 2 * b ∧
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2_BAUGP F hj
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hj
   obtain ⟨f', hf'⟩ := exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
@@ -47,9 +47,9 @@ theorem EdgeFamilyOn.lift (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s 
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
   rw [hf' y, hf' x, hf y, hf x] at h2
-  have he : EuclideanSpace.single (0 : Fin 1) (egpRaw_BAUGP F j y) -
-      EuclideanSpace.single 0 (egpRaw_BAUGP F j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
-      EuclideanSpace.single 0 (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x - t) := by
+  have he : EuclideanSpace.single (0 : Fin 1) (edgeGraphCoordinate F j y) -
+      EuclideanSpace.single 0 (edgeGraphCoordinate F j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
+      EuclideanSpace.single 0 (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x - t) := by
     ext k
     fin_cases k
     simp
@@ -88,7 +88,7 @@ theorem EdgeFamilyOn.unit_lower
   have hne : x ≠ y := fun h => by
     rw [h, dist_self] at hxy
     nlinarith only [hxy, mul_pos (by linarith only [hΔ] : (0 : ℝ) < Δ) hrj]
-  obtain ⟨v, hv, hgeo⟩ := exists_minimizing_direction_KC2_BAUGP g hmetric hrj hne
+  obtain ⟨v, hv, hgeo⟩ := exists_unitTangent_geodesic_scaledMetric g hmetric hrj hne
   refine ⟨v, hv, ?_⟩
   have hT := F.test_at_scale hj hrj hx hyj hxy v hv hgeo
   rw [div_self hrj.ne', one_mul, one_mul] at hT
@@ -97,7 +97,7 @@ theorem EdgeFamilyOn.unit_lower
     rw [one_div]
     exact inv_anti₀ hDpos hd2
   have hT' : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v -
-      ((ρ j)⁻¹ * dist x y)⁻¹ * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x)| < σc := by
+      ((ρ j)⁻¹ * dist x y)⁻¹ * (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x)| < σc := by
     simpa only [div_eq_inv_mul] using hT
   exact long_test_scalar (by linarith only [hΔ]) hb0.le hb1 hq
     (by linarith only [hb0, (abs_lt.mp h2).1]) hT'

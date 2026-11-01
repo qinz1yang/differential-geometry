@@ -2,8 +2,8 @@ import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointJets
 import DifferentialGeometry.Analysis.Integration.Measure.ModelHaar
 import DifferentialGeometry.Analysis.ODE.Flow.Planar.CompactPointMotion
 import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
-import DifferentialGeometry.Geometry.Collapse.CirclePacketApplications
-import DifferentialGeometry.Geometry.Collapse.CirclePacketFamilyLate
+import DifferentialGeometry.Geometry.Collapse.CircleFiberBundleApplications
+import DifferentialGeometry.Geometry.Collapse.EventuallyCircleFiberBundleFamily
 import DifferentialGeometry.Geometry.Collapse.EdgeReferenceChartRows
 import DifferentialGeometry.Geometry.Collapse.EdgeRowSequenceApplications
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.ClosedSurfaceTypeApplications
@@ -11,7 +11,7 @@ import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapGeodesic
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapRankOne
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.EdgeCapTrivial
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeProductModel
 import DifferentialGeometry.Geometry.Collapse.LocalVolumeCube
 import DifferentialGeometry.Geometry.Collapse.SimultaneousEdgeAnalyticData
@@ -1102,8 +1102,8 @@ noncomputable def capExampleEdgeProductModel :
     · change capProductCoordinates (capProductCoordinates.symm y) = y
       exact capProductCoordinates.apply_symm_apply y
 
-noncomputable def capExampleEdgeDiskPacket :
-    @EdgeDiskPacket E3 capExampleMetricSpace (chartedSpaceSelf E3)
+noncomputable def capExampleEdgeDiskChart :
+    @EdgeDiskCollarModel E3 capExampleMetricSpace (chartedSpaceSelf E3)
       (by
         let _ : ChartedSpace E3 E3 := chartedSpaceSelf E3
         infer_instance)

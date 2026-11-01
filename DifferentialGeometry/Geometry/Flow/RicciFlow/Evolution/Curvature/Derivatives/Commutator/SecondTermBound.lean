@@ -116,7 +116,7 @@ theorem curvatureAction0SAt_orthoBasis_eq_sum
   rw [curvatureAction0SAt]
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
-  rw [rm13_apply_eq_rm04_raise (I := I) g (Rm13 x) Rm04 hLower
+  rw [riemannCurvature13_apply_eq_riemannCurvature04_raise (I := I) g (Rm13 x) Rm04 hLower
     (oneFormAtSlot0S (I := I) alpha (fun p => basis (sidx p)) q) (basis a) (basis c)
     (basis (sidx q))]
   rw [cotangentSharp_orthoBasis_expand (I := I) g basis horth

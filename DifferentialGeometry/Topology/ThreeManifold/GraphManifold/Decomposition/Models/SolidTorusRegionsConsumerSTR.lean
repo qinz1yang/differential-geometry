@@ -21,9 +21,9 @@ theorem ball_sublevel :
 theorem regions :
     (cutChoice ballZeroDomainsL).M₂ = M1set ∧
       (cutChoice ballZeroDomainsL).edgeSet =
-        {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} ∧
+        {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} ∧
       (cutChoice ballZeroDomainsL).M₃ =
-        {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
+        {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
           RadialBand.height p ≤ -(1 / 4 : ℝ)} :=
   ⟨M2_eq, edgeSet_eq, M3_eq⟩
 

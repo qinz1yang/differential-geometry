@@ -19,7 +19,7 @@ open scoped Topology Manifold ContDiff NNReal ENNReal ComplexConjugate
 
 namespace DifferentialGeometry.Geometry
 
-theorem paired_chart_image_ball_eq_interior
+theorem image_ball_eq_interior_image_closedBall_of_closedBall_subset_source
     (e : PartialDiffeomorph 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ℂ ℂ 1)
     (hsrc : Metric.closedBall (0 : ℂ) 1 ⊆ e.source) :
     e '' Metric.ball (0 : ℂ) 1 = interior (e '' Metric.closedBall (0 : ℂ) 1) := by
@@ -171,7 +171,7 @@ theorem exists_paired_subdisk_replacement_with_cayley_sheets
         Complex.norm_conj] using h
     obtain ⟨hzc, _, hz₂, _, hzD⟩ := hbuffer (conj z) hzB
     have hout : e₂ (c (conj z)) ∉ interior (e₂ '' Metric.closedBall (0 : ℂ) 1) := by
-      rw [← paired_chart_image_ball_eq_interior e₂ hsrc₂]
+      rw [← image_ball_eq_interior_image_closedBall_of_closedBall_subset_source e₂ hsrc₂]
       rintro ⟨a, ha, hea⟩
       have heq : a = c (conj z) :=
         e₂.toPartialEquiv.injOn (hsrc₂ (Metric.ball_subset_closedBall ha)) hz₂ hea
@@ -204,7 +204,7 @@ private theorem paired_fold_sheet_regular
   have hdU := (hU.contMDiffAt
     (Metric.isOpen_ball.mem_nhds (htarget (ψ.map_source' (hsource hz))))).mdifferentiableAt
       (by simp)
-  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closed_halfdisk hr z hz) (hdU.comp z hdψ),
+  rw [mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero hr z hz) (hdU.comp z hdψ),
     mfderiv_comp z hdU hdψ]
   exact (hiU (ψ z) (htarget (ψ.map_source' (hsource hz)))).comp
     ((ψ.isLocalDiffeomorphAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℂ) ∞ (hsource hz)).mfderivToContinuousLinearEquiv (by simp)).injective
@@ -360,7 +360,7 @@ theorem exists_regular_nonzero_fold_of_paired_subdisk_replacement
     change (fun a b : E => a + b)
       (inwardConormalWithin g F (closedHalfDisk 0 r) 0)
       (inwardConormalWithin g (F ∘ conj) (closedHalfDisk 0 r) 0) ≠ 0
-    rw [slit_fold_conormal_congr g hF₁ hz, slit_fold_conormal_congr g hF₂ hz]
+    rw [inwardConormalWithin_congr g hF₁ hz, inwardConormalWithin_congr g hF₂ hz]
     exact hnonzero
 
 private theorem paired_subdisk_area_le_of_morrey
@@ -716,7 +716,7 @@ theorem IsMorreyDisk.not_transverse_of_paired_source_disks_smooth_near
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension d) (closedHalfDisk 0 (1 / 4)) 0)
       (inwardConormalWithin g (diskExtension d ∘ conj) (closedHalfDisk 0 (1 / 4)) 0) ≠ 0
-    rw [slit_fold_conormal_congr g hF₁ hzero, slit_fold_conormal_congr g hF₂ hzero]
+    rw [inwardConormalWithin_congr g hF₁ hzero, inwardConormalWithin_congr g hF₂ hzero]
     exact hnonzero
   have hdcenter : diskExtension d 0 ∈ interior W := by
     rw [hF₁ hzero, Function.comp_apply, hcenter₁]

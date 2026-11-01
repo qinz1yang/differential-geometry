@@ -183,7 +183,7 @@ theorem integral_adjoint_test_eq_integral_chart
         rw [show b ((extChartAt I_hs α).symm y) = 0 from
           adjoint_test_eq_zero_of_notMem_tsupport h X a v
             (notMem_tsupport_of_mem_chart_target_sdiff_interior α v hy), mul_zero, mul_zero])]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   have hsrc := (extChartAt I_hs α).map_target (interior_subset hy)
   rw [extChartAt_source_eq_chartAt_source (I := I_hs)] at hsrc
@@ -257,13 +257,13 @@ private theorem chartVossWeylLaplacian_chartPullback
   have heq : chartVossWeylIntegrand (I := I_hs) h α
       (DifferentialGeometry.Analysis.Sobolev.Chart.chartPullback I_hs α ψ) i =ᶠ[𝓝 y]
         F ∘ (toEuclidean (E := EuN)) := by
-    filter_upwards [isOpen_interior.mem_nhds hy] with z hz
+    filter_upwards [_root_.isOpen_interior.mem_nhds hy] with z hz
     simp only [chartVossWeylIntegrand, gradChartCoeffOnE, Function.comp_apply, F,
       ContinuousLinearEquiv.symm_apply_apply]
     congr 1
     apply Finset.sum_congr rfl
     intro j _
-    rw [partialDeriv_scalarOnE_chartPullback α ψ hz j]
+    rw [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ hz j]
   rw [partialDeriv, heq.fderiv_eq, (toEuclidean (E := EuN)).comp_right_fderiv,
     ContinuousLinearMap.comp_apply, chartModelBasis_apply]
   simp only [ContinuousLinearEquiv.coe_coe, ContinuousLinearEquiv.apply_symm_apply]
@@ -295,10 +295,10 @@ theorem integral_mul_chartPullback_eq_integral_euclidean
       (c ((extChartAt I_hs α).symm (e.symm z)) *
         (U ((extChartAt I_hs α).symm (e.symm z)) * ψ z)))
     (interior (extChartAt I_hs α).target)]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   dsimp only
-  rw [hveq, scalarOnE_chartPullback_eq α ψ (interior_subset hy)]
+  rw [hveq, scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hy)]
   simp only [e, ContinuousLinearEquiv.symm_apply_apply]
 
 theorem integral_adjoint_chartPullback_eq_integral_euclidean
@@ -344,12 +344,12 @@ theorem integral_adjoint_chartPullback_eq_integral_euclidean
           fderiv ℝ ψ z (EuclideanSpace.single i 1)) -
         localDivergence (I := I_hs) h α X (x z) * ψ z - a * ψ z))
     (interior (extChartAt I_hs α).target)]
-  apply setIntegral_congr_fun isOpen_interior.measurableSet
+  apply setIntegral_congr_fun _root_.isOpen_interior.measurableSet
   intro y hy
   dsimp only
   rw [hveq, chartVossWeylLaplacian_chartPullback h α ψ hy,
-    scalarOnE_chartPullback_eq α ψ (interior_subset hy)]
-  simp_rw [partialDeriv_scalarOnE_chartPullback α ψ hy]
+    scalarOnE_chartPullback_eq_comp_toEuclidean α ψ (interior_subset hy)]
+  simp_rw [partialDeriv_scalarOnE_chartPullback_eq_fderiv α ψ hy]
   simp only [e, x, ρ, A, B, ContinuousLinearEquiv.symm_apply_apply]
 
 open DifferentialGeometry.Analysis.Sobolev.Chart
@@ -391,7 +391,7 @@ theorem integral_adjoint_chartPullback_eq_neg_sum_integral
   rw [integral_adjoint_chartPullback_eq_integral_euclidean h α X a
       (H1ComplDirichletToLp q u) test ψ hsrc rfl]
   refine (Sobolev.Euclidean.integral_adjoint_eq_integral_of_tsupport_subset
-    ((toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ isOpen_interior).measurableSet
+    ((toEuclidean (E := EuN)).toHomeomorph.isOpenMap _ _root_.isOpen_interior).measurableSet
       (subset_closure.trans hΩs) hψs v ρ
       (fun z => localDivergence (I := I_hs) h α X ((extChartAt I_hs α).symm (e.symm z)))
       (fun _ => a) A B).trans ?_

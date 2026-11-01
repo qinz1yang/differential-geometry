@@ -18,7 +18,7 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H) (i :
 
 def realCuspChart : PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   ((Diffeomorph.refl torusModel Torus ∞).toPartialDiffeomorph.prod
-    halfSpaceOneInteriorDiffeomorph).trans (cuspChart_CPA2 T i)
+    halfSpaceOneInteriorDiffeomorph).trans (cuspChartOfTruncation T i)
 
 theorem realCuspChart_apply (p : Torus × ℝ) :
     realCuspChart T i p = T.cuspMap i (p.1, halfSpaceOneLift p.2) :=
@@ -27,7 +27,7 @@ theorem realCuspChart_apply (p : Torus × ℝ) :
 theorem realCuspChart_mem_source {p : Torus × ℝ} (hp : 0 < p.2) :
     p ∈ (realCuspChart T i).source := by
   refine ⟨⟨trivial, hp⟩, ?_⟩
-  change (p.1, halfSpaceOneLift p.2) ∈ (cuspChart_CPA2 T i).source
+  change (p.1, halfSpaceOneLift p.2) ∈ (cuspChartOfTruncation T i).source
   rw [cuspChart_source]
   exact lift_height_pos hp
 
@@ -113,11 +113,11 @@ theorem extendedCuspMap_injective :
     exact d.toPartialDiffeomorph.toPartialEquiv.injOn
       (by rw [d.toPartialDiffeomorph_source]; exact ⟨trivial, hps⟩)
       (by rw [d.toPartialDiffeomorph_source]; exact ⟨trivial, hqs⟩) heq
-  · have hc := (mem_openCoreImage_iff_CX1 T _).mp
+  · have hc := (mem_openCoreImage_iff T _).mp
       (extendedCuspMap_negative T i d hd hneg hp.2 hpn) i
     exact (hc ⟨(q.1, halfSpaceOneLift q.2),
       (extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hqn)).symm.trans heq.symm⟩).elim
-  · have hc := (mem_openCoreImage_iff_CX1 T _).mp
+  · have hc := (mem_openCoreImage_iff T _).mp
       (extendedCuspMap_negative T i d hd hneg hq.2 hqn) i
     exact (hc ⟨(p.1, halfSpaceOneLift p.2),
       (extendedCuspMap_eq_cusp T i d hd (le_of_not_gt hpn)).symm.trans heq⟩).elim
@@ -163,7 +163,7 @@ theorem exists_cuspEndChart : Nonempty (CuspEndChart T i) := by
     constructor
     · intro hqcore
       by_contra hn
-      have hnot := (mem_openCoreImage_iff_CX1 T (E q)).mp hqcore i
+      have hnot := (mem_openCoreImage_iff T (E q)).mp hqcore i
       exact hnot ⟨(q.1, halfSpaceOneLift q.2), (hcusp q (le_of_not_gt hn)).symm⟩
     · intro hn
       rw [heq]

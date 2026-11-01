@@ -220,7 +220,7 @@ private theorem SpatialNeck.exists_orientation_into_compact_side
     simp only [neg_one_mul]
     exact hnc ⟨(q, -t), ⟨mem_univ _, by constructor <;> linarith⟩, rfl⟩
 
-theorem compactSide_cast
+theorem _root_.DifferentialGeometry.Topology.SphereSeparation.SphereSides.compactSide_cast
     {X : Type*} [TopologicalSpace X] {S T : Set X} (h : S = T) (d : SphereSides S) :
     (h ▸ d).compactSide = d.compactSide := by
   cases h
@@ -279,7 +279,7 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
     obtain ⟨η,h,hh,hb,_,heq⟩ := hstep eps heps M g p p' nk₀ nk' nk₀.center rfl
     let d₀ : SphereSides (range (fun q : Sphere 2 => nk₀.map (q,0))) := hcenter.symm ▸ d
     have hd₀ : d₀.compactSide = d.compactSide := by
-      exact compactSide_cast hcenter.symm d
+      exact SphereSides.compactSide_cast hcenter.symm d
     have hin₀ : ∀ q t, 0 < t → t < 2 → nk₀.map (q,t) ∈ d₀.compactSide := by
       intro q t ht ht2
       rw [hd₀]
@@ -295,7 +295,7 @@ private theorem exists_spatial_neck_compact_side_step_tolerance :
         obtain ⟨r,rfl⟩ := η.surjective q
         exact ⟨r,heq r⟩
     let d₂ : SphereSides (range (fun q : Sphere 2 => nk'.map (q, 0))) := hsphere ▸ d₁
-    have hd₂ : d₂.compactSide = d₁.compactSide := compactSide_cast hsphere d₁
+    have hd₂ : d₂.compactSide = d₁.compactSide := SphereSides.compactSide_cast hsphere d₁
     refine ⟨p',hp',nk',d₂,?_,?_⟩
     · rw [hd₂]
       simpa only [hd₀] using hsub

@@ -348,7 +348,7 @@ private theorem exists_mem_of_acute_unit
   have hγcont : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm p w
   have hγ0 : γ 0 = p := intrinsicGeodesic_zero (I := I) g hEnorm p w
   set B := standardDiagonalInverseBranch (I := I) g hEnorm p with hBdef
-  obtain ⟨A, hA, rt, hrt, htube⟩ := branch_source_tube (I := I) B
+  obtain ⟨A, hA, rt, hrt, htube⟩ := exists_branch_source_tube (I := I) B
   obtain ⟨A₀, hA₀A, hA₀open, hpA₀⟩ := mem_nhds_iff.1 hA
   have hgood : ∀ᶠ yz : M × M in 𝓝 (p, p),
       (yz.2 ∈ (B.fixed yz.1).hom.target ∧
@@ -357,7 +357,7 @@ private theorem exists_mem_of_acute_unit
       (yz.1 ∈ maxSliceLocus I C → yz.2 ∈ maxSliceLocus I C →
         ∀ t ∈ Icc (0 : ℝ) 1,
           minJoin (I := I) g hEnorm yz.2 yz.1 t ∈ maxSliceLocus I C) := by
-    filter_upwards [branch_minimizing_pair (I := I) B,
+    filter_upwards [eventually_branch_symm_eq_minimizingVec (I := I) B,
       maxSliceLocus_minJoin (C := C) hEnorm hC B] with yz h1 h2
     exact ⟨⟨h1.1, h1.2.1⟩, h2⟩
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hgood

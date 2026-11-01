@@ -62,7 +62,7 @@ def metricPerturbationCoefficientH2
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-lemma perturbCoeff4_add
+lemma metricPerturbationCoefficientH2_add
     (g : SmoothRiemannianMetric I M) (T U : SmoothCcTensor g 0 2) :
       metricPerturbationCoefficientH2 (I := I) (M := M) g (T + U) =
       metricPerturbationCoefficientH2 (I := I) (M := M) g T +
@@ -72,7 +72,7 @@ lemma perturbCoeff4_add
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-lemma perturbCoeff4_smul
+lemma metricPerturbationCoefficientH2_smul
     (g : SmoothRiemannianMetric I M) (a : ℝ) (T : SmoothCcTensor g 0 2) :
     metricPerturbationCoefficientH2 (I := I) (M := M) g (a • T) =
       a • metricPerturbationCoefficientH2 (I := I) (M := M) g T := by
@@ -166,7 +166,7 @@ lemma raise_iteratedCovGrad_norm
       (I := I) (M := M) g s W i x
   exact (sq_eq_sq₀ (norm_nonneg _) (norm_nonneg _)).mp hsq
 
-lemma insert3_iteratedCovGrad_le
+lemma norm_iteratedCovGrad_slotInsertEndoCc_le_of_finrank_eq_three
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (i : ℕ)
     (Λ : ContMDiffSection I (E →L[ℝ] E) ∞
@@ -254,7 +254,7 @@ private theorem perturbCc_bound
         27 * ‖iteratedCovGrad (I := I) g 0 2 j T‖ := by
     intro j
     let Λ := symmRaiseEndo (I := I) (M := M) g T
-    have hslot := insert3_iteratedCovGrad_le (I := I) (M := M) hDim g j Λ
+    have hslot := norm_iteratedCovGrad_slotInsertEndoCc_le_of_finrank_eq_three (I := I) (M := M) hDim g j Λ
     have hbase :
         ‖iteratedCovGrad (I := I) g 1 1 j
             (slotInsertEndoCc (I := I) (M := M) g 0 Λ)‖ ≤
@@ -332,12 +332,12 @@ private noncomputable def perturbCcLin
   map_add' := fun T U => by
     apply ContinuousLinearMap.ext
     intro V
-    rw [perturbCoeff4_add, appHs_add, add_apply]
+    rw [metricPerturbationCoefficientH2_add, appHs_add, add_apply]
   map_smul' := fun a T => by
     apply ContinuousLinearMap.ext
     intro V
     simpa only [RingHom.id_apply, smul_apply,
-      perturbCoeff4_smul] using
+      metricPerturbationCoefficientH2_smul] using
       appHs_smul (I := I) (M := M) g 4 4 2 a
         (metricPerturbationCoefficientH2 (I := I) (M := M) g T) V
 

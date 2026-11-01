@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.A08ReductionCoreMY
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CanonicalMetricAgreeMY
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 import DifferentialGeometry.Geometry.MinimalSurface.FixedBoundary.SpanningDiskRegularity
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.MorreyAreaHCAT
@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_attained_leastExteriorDiskArea_of_hMY_MY
+theorem exists_attained_leastExteriorDiskArea_of_profile_disk_regularity
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {cores : PersistentHyperbolicCores F (K + 4)} (M : PrescribedCuspMeridian cores)
     (hMY : ∀ (t : ℝ) (ht : M.exterior.start ≤ t) (a : ℝ) (ha : 0 < a)

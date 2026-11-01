@@ -51,7 +51,7 @@ theorem sphereHeight_neg (x : sphereW.Carrier) :
   change ⟪((-spherePoint x : sphere (0 : E4) 1) : E4), spherePole⟫_ℝ = _
   rw [coe_neg_sphere, inner_neg_left]
 
-theorem neg_stereo_gt_iff_FXR {r : ℝ} (hr : 0 ≤ r) :
+theorem neg_stereo_gt_iff_of_nonneg {r : ℝ} (hr : 0 ≤ r) :
     4 / 5 < -((r ^ 2 - 4) / (r ^ 2 + 4)) ↔ r < 2 / 3 := by
   have hpos : 0 < r ^ 2 + 4 := by positivity
   rw [show -((r ^ 2 - 4) / (r ^ 2 + 4)) = (4 - r ^ 2) / (r ^ 2 + 4) by ring, lt_div_iff₀ hpos]

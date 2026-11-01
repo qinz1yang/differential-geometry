@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainEDerivative
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryBasesStageSubmersion
 import DifferentialGeometry.Geometry.Fibration.StageChainPlateau
 
@@ -264,7 +264,7 @@ theorem Ψ_contDiffAt_input (st : Fin 3) (hst : st ≠ 0) (p : W.Carrier) :
         have hstage : C.stage (1 : Fin 3).castSucc p =
             (actualSlots S).adjust 0 (C.slot 0).map (S.boundaryOriginalMap p) :=
           (show C.stage (1 : Fin 3).castSucc p = C.g₁ p from rfl).trans
-            (C.g₁_apply_V2_BAUGD p)
+            (C.g₁_apply_of_augmentedPlane p)
         refine hstage.symm ▸ ?_
         have h1 := hB.2.1.2.2.2.2 p 1 ⟨zero_le_one, le_rfl⟩
         have e := segment_one (S.boundaryOriginalMap p)
@@ -414,7 +414,7 @@ def laterSplit (source : Fin 3 → Set W.Carrier)
     rintro _ ⟨p, hp, rfl⟩
     exact C.native_scope st O h p (hplateau st p hp)
   base_eq := hbase
-  final_factor := C.factor
+  stageMap_eq_later_nativeStageMap := C.factor
   later_last := rfl
   later_isEmbedding := hemb
   later_contDiffAt := fun st y hy => by

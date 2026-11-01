@@ -18,9 +18,9 @@ theorem rows_edge_components :
   ⟨rfl, rfl⟩
 
 theorem cover_pointwise (p : Wc.Carrier) :
-    4 / 5 ≤ uW_STR p ∨ -(1 / 4 : ℝ) ≤ RadialBand.height p ∨
-      (uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)) := by
-  rcases le_total (4 / 5 : ℝ) (uW_STR p) with hu | hu
+    4 / 5 ≤ sphereSecondRe p ∨ -(1 / 4 : ℝ) ≤ RadialBand.height p ∨
+      (sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)) := by
+  rcases le_total (4 / 5 : ℝ) (sphereSecondRe p) with hu | hu
   · exact Or.inl hu
   · rcases le_total (-(1 / 4 : ℝ)) (RadialBand.height p) with hh | hh
     · exact Or.inr (Or.inl hh)

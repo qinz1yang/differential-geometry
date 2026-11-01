@@ -48,7 +48,7 @@ theorem edgeBase_fibre_disk (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 �
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
     {w : BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)}
-    (hw : w ∈ Ĉ.edgeBase_EDP23) :
+    (hw : w ∈ Ĉ.edgeMarkedBase) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {x | (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
           (Ĉ.toChain.E x) = w ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
@@ -67,7 +67,7 @@ theorem edgeBase_subset_image (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000) :
-    Ĉ.edgeBase_EDP23 ⊆ (fun x => (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
+    Ĉ.edgeMarkedBase ⊆ (fun x => (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
       (Ĉ.toChain.E x)) '' Ĉ.edgeTotal := by
   intro w hw
   obtain ⟨φ, -, hr, -⟩ := Ĉ.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
@@ -76,7 +76,7 @@ theorem edgeBase_subset_image (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 
   rw [hr] at hx
   obtain ⟨hπ, hT⟩ := hx
   have hmem : (gafStageQ L.toLocalChartFamily L.zero 1).starProjection
-      (Ĉ.toChain.E (φ (closedCellCenter 2))) ∈ Ĉ.edgeBase_EDP23 := by
+      (Ĉ.toChain.E (φ (closedCellCenter 2))) ∈ Ĉ.edgeMarkedBase := by
     rw [hπ]
     exact hw
   exact ⟨φ (closedCellCenter 2), ⟨hmem, Or.inr ⟨(Ĉ.toChain.scale_pos _).2, hT⟩⟩, hπ⟩
@@ -111,7 +111,7 @@ theorem edgeBase_fibre_disk
     (hσc : σc ≤ 1 / 1000) (hb : b * (1000 * Δ) ≤ 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100)
     (hβc1 : βc ≤ 1 / 100000)
     {w : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
-    (hw : w ∈ Ĉ.edgeBase_EDP23) :
+    (hw : w ∈ Ĉ.edgeMarkedBase) :
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = {x | (gafStageQ P.toLocalChartFamily P.zero 1).starProjection
           (Ĉ.toChain.E x) = w ∧ EuclideanSpace.proj (0 : Fin 2) (gafHeightVector

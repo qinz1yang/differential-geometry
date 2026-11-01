@@ -438,7 +438,7 @@ omit [NeZero (Module.finrank ℝ E)]
     [SigmaCompactSpace M] [PseudoEMetricSpace M] [T2Space (TangentBundle I M)]
     [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
     [IsRiemannianManifold I M] [ConnectedSpace M] [CompleteSpace M] in
-lemma geo_init_deriv
+lemma mfderiv_geodesic_zero_eq_initial_velocity
     (g : SmoothRiemannianMetric I M)
     {γ : ℝ → M} {J : Set ℝ} {p : M} {v : TangentSpace I p}
     (hJ : IsOpen J) (h0J : (0 : ℝ) ∈ J)
@@ -717,7 +717,7 @@ theorem minExp_of_cptBall
     have h0J : (0 : ℝ) ∈ J := hsegJ ⟨le_rfl, hr_pos.le⟩
     have hγzero : γ 0 = p := hγinit.start_eq
     have hγderiv : mfderiv (modelWithCornersSelf ℝ ℝ) I γ 0 (1 : ℝ) = u :=
-      geo_init_deriv (I := I) g hJopen h0J hγinit
+      mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJopen h0J hγinit
     have hγunit : ∀ t ∈ Set.Icc (0 : ℝ) r,
         g.inner (γ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1)
           (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t 1) = 1 := by
@@ -839,7 +839,7 @@ theorem minExp_of_cptBall
       have h0Jσ : (0 : ℝ) ∈ Jσ := hsegJσ ⟨le_rfl, hδ'pos.le⟩
       have hσzero : σ 0 = c := hσinit.start_eq
       have hσderiv : mfderiv (modelWithCornersSelf ℝ ℝ) I σ 0 (1 : ℝ) = w₂ :=
-        geo_init_deriv (I := I) g hJσopen h0Jσ hσinit
+        mfderiv_geodesic_zero_eq_initial_velocity (I := I) g hJσopen h0Jσ hσinit
       have hσunit : ∀ t ∈ Set.Icc (0 : ℝ) δ',
           g.inner (σ t) (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1)
             (mfderiv (modelWithCornersSelf ℝ ℝ) I σ t 1) = 1 := by

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DistCFinalP6DC2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HIPropagationP6HP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDistanceControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HamiltonIveyPropagation
 import DifferentialGeometry.Analysis.Calculus.OrderedRingBounds
 
 set_option autoImplicit false

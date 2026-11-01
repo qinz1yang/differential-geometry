@@ -22,7 +22,7 @@ namespace Decomposition
 theorem strongCertificateOfAdapted_GFIN_edgeCircleFibreCompatible
     {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
     (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows)
-    (A : AdaptedEdgeRimDataV2 Pr safe) :
+    (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     (strongCertificateOfAdapted Pr safe A).1.EdgeCircleFibreCompatible := by
   change ∀ e : Fin A.edges.edgeCircleCount, ∀ z : Circle,
     ∃ b : A.circ.Base, (A.edges.edgeCircle e).piece.map ''

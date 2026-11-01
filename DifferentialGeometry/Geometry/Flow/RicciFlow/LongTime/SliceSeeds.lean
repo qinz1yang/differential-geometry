@@ -58,7 +58,7 @@ theorem isTracedRegion_restrict_iff (s : RegularSlice F.observation)
       (sliceTowerHistory s).isTracedRegion
         (restrictTime (sliceTowerHistory s) (sliceTowerTime s) t)
         (restrictPoint (sliceTowerHistory s) (sliceTowerTime s) t p) ρ τ K :=
-  isTracedRegion_restrict_iff_CX2 (sliceTowerHistory s) (sliceTowerTime s) t p ρ τ K
+  isTracedRegion_restrict_iff_of_observedHistory (sliceTowerHistory s) (sliceTowerTime s) t p ρ τ K
 
 theorem enlarged_rm_bound_of_slice_seed (Hp : AnalyticSurgeryProfile F δ)
     {a c₁ : ℝ} (ha : 0 < a) (hc₁ : 0 < c₁) :

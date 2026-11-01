@@ -75,7 +75,7 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
     nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
   have hspread : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 2 := by
-    refine sqrt_ratio_bound (transverseShortcutConstant_pos W) he ?_
+    refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) he ?_
     have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
         metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
     linarith
@@ -83,7 +83,7 @@ theorem hornRadialExitPositionAtEndChart_of_neckEndScaleWindow
     intro q
     have hle : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 2) :=
-      div_sqrt_lt_mul hs_pos hdpos hspread
+      div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hs_pos hdpos hspread
     have hdiam := endChart_section_diameter_le g H (ray.point (d i)) hx (E.F (q, 0))
       (by
         rw [← GlobalNeckTube.range_sectionMap E.cross.tube (1 / 2),

@@ -121,7 +121,7 @@ theorem phiDeficit_mul (V c d t : ℝ) (hp : 0 < t + c) :
   field_simp
   nlinarith [hsq]
 
-theorem phiDeficit_le_iff_O7 (V c d t φ : ℝ) (hp : 0 < t + c) :
+theorem phiDeficit_le_iff (V c d t φ : ℝ) (hp : 0 < t + c) :
     phiDeficit V c d t ≤ φ ↔ V ≤ φ * (t + c) ^ (3 / 2 : ℝ) + 2 * d * (t + c) := by
   have hq : 0 < (t + c) ^ (3 / 2 : ℝ) := Real.rpow_pos_of_pos hp _
   conv_rhs => rw [phiDeficit_mul V c d t hp]
@@ -168,7 +168,7 @@ theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : �
     intro t ht
     have htpos : 0 < t + c := by linarith [ht.1]
     have h1 := hanti (show a' ∈ Ico a' s from ⟨le_rfl, has'⟩) ⟨ht.1.le, ht.2⟩ ht.1.le
-    exact (phiDeficit_le_iff_O7 _ c d t φ0 htpos).1 h1
+    exact (phiDeficit_le_iff _ c d t φ0 htpos).1 h1
   have hBs : 0 ≤ B s := by
     have hlim : Tendsto B (𝓝[<] s) (𝓝 (B s)) := hBcont.tendsto.mono_left nhdsWithin_le_nhds
     apply ge_of_tendsto hlim
@@ -198,7 +198,7 @@ theorem event_step_deficit {a s : ℝ} (E : MetricCutCapEvent P Q a s) {c d : �
   have hout' : (riemannianVolumeMeasure ThreeModel Q.Carrier E.outputMetric univ).toReal ≤ B s :=
     le_of_forall_pos_le_add fun ε hε => hout ε hε
   change phiDeficit _ c d s ≤ φ0
-  exact (phiDeficit_le_iff_O7 _ c d s φ0 hspos).2 hout'
+  exact (phiDeficit_le_iff _ c d s φ0 hspos).2 hout'
 
 theorem closed_slab_step_deficit {a b : ℝ} (G : P.ClosedSlab a b) {c d : ℝ} (hc : 0 < c)
     (ha : 0 ≤ a) (a' : ℝ) (haa : a ≤ a') (hab' : a' ≤ b)

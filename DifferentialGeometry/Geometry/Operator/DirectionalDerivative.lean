@@ -361,7 +361,7 @@ theorem tangentSectionAction_chartLocal_of_boundaryless [I.Boundaryless]
     extChartAt_target_subset_interior_of_boundaryless (I := I) α hx_target
   exact tangentSectionAction_chartLocal (I := I) α X hf hx hx_int
 
-lemma partialDeriv_scalarOnE_contDiffOn_interior
+lemma _root_.DifferentialGeometry.Geometry.Operator.contDiffOn_partialDeriv_scalarOnE_interior
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ) ∞ f)
     (i : Fin (Module.finrank ℝ E)) :
     ContDiffOn ℝ ∞
@@ -391,7 +391,7 @@ private lemma partialDeriv_scalarOnE_comp_extChartAt_contMDiffOn
   have hpartial : ContDiffOn ℝ ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) :=
-    partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf i
+    Geometry.Operator.contDiffOn_partialDeriv_scalarOnE_interior (I := I) α hf i
   have hpartialM : ContMDiffOn 𝓘(ℝ, E) 𝓘(ℝ) ∞
       (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) i (scalarOnE (I := I) α f))
       (interior (extChartAt I α).target) := hpartial.contMDiffOn

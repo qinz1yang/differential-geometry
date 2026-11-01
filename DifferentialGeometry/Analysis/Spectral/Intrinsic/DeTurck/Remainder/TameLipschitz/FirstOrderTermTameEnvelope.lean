@@ -517,7 +517,7 @@ private theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturba
         intro x
         rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
           gP g_bg]
-        refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
+        refine le_trans (riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
         have h1 := hcd0 x
         have h2 := hΛfx x
         exact add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num))

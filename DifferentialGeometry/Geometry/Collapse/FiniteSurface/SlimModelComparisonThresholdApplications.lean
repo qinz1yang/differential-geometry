@@ -4,7 +4,7 @@ import DifferentialGeometry.External.CanonicalTopology.LinearAlgebra.Orientation
 import DifferentialGeometry.Geometry.Collapse.CurvatureRadiusScaling
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelComparisonThreshold
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimModelEmbeddingThreshold
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacketApplications
+import DifferentialGeometry.Geometry.Collapse.SlimFibreChartApplications
 import DifferentialGeometry.Geometry.Compactness.CheegerGromov.Pointed.Convergence.InverseDistance
 import DifferentialGeometry.Geometry.Comparison.AmbientBufferComparison
 import DifferentialGeometry.Geometry.Comparison.BonnetMyers.RicciLower
@@ -25,7 +25,7 @@ import DifferentialGeometry.Geometry.Metric.UniversalCover.ProductScalar
 import DifferentialGeometry.Geometry.Metric.UniversalCover.UniversalCoverCurvatureNorm
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.UniversalCoverSplitNoncollapse
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Noncollapsing.Parabolic
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureBounds
 import DifferentialGeometry.Geometry.Metric.Approximation.ControlledProductLimit
 import DifferentialGeometry.Geometry.Metric.Approximation.KleinerLottConvergence
 import DifferentialGeometry.Geometry.Metric.Approximation.RealSplitting
@@ -71,7 +71,7 @@ attribute [local instance] SlimProductModel.instMetricN SlimProductModel.instCha
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-local instance nezero_finrank_euclidean_three_cmpApp_LFR20CMP :
+local instance nezero_finrank_euclidean_three_slimModelComparison :
     NeZero (Module.finrank ℝ E3) :=
   ⟨by rw [finrank_euclideanSpace_fin]; decide⟩
 

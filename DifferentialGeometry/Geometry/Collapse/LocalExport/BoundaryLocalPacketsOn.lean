@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
 
 set_option autoImplicit false
 
@@ -91,7 +91,7 @@ structure SlimCentreOn (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    SlimPacket gR hnR Δ σs split
+    SlimZeroLevelChart gR hnR Δ σs split
   model :
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

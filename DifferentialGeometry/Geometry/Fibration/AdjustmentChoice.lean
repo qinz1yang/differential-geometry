@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.ParameterSelection.ThreeStageAdjustmentChoiceBelow
 import DifferentialGeometry.Geometry.Collapse.OneSheetBudget
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 import DifferentialGeometry.Geometry.Metric.CloudSmoothingModulusRow
 
@@ -55,7 +55,7 @@ end Constants
 
 section Choice
 
-theorem gaf_cfs15_ratio : (1 : ℝ) ≤ 5 / 3 := by norm_num
+theorem one_le_five_thirds : (1 : ℝ) ≤ 5 / 3 := by norm_num
 
 theorem exists_three_stage_adjustment_choice (K : ℕ) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ),
@@ -178,7 +178,7 @@ theorem exists_three_stage_adjustment_choice (K : ℕ) :
             (2 * e j + 25 / 12 * (1 + Ω) * Ξ j (Γ j) * S j) * R < S j * R / 100 ∧
               S j * R / 100 < rx / 4 ∧ Ξ j (Γ j) < 1 / (2 * Ω)) := by
   choose θ hθ Ξ hΞ using fun st : Fin 3 =>
-    modulus_row.{0} (gafStageDim st) K (5 / 3) gaf_cfs15_ratio
+    modulus_row.{0} (gafStageDim st) K (5 / 3) one_le_five_thirds
   have hpos : ∀ st Γ, 0 < Γ → Γ < θ st → 0 < Ξ st Γ := fun st Γ hΓ hθΓ => by
     obtain ⟨m, hm⟩ := ((hΞ st).2 Γ hΓ hθΓ).1
     rw [hm]

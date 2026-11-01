@@ -81,7 +81,7 @@ variable [RiemannianBundle (fun x : M => TangentSpace I x)]
   [PseudoEMetricSpace M] [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M => TangentSpace I x)]
 
-theorem unit_intrinsic_dist_le_abs
+theorem intrinsicGeodesic_riemannianEDist_toReal_le_abs_sub_of_unit
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (q : M) (u : TangentSpace I q) (hu : g.inner q u u = 1) (s t : ℝ) :
     (riemannianEDist I (intrinsicGeodesic (I := I) g hEnorm q u s)
@@ -136,7 +136,7 @@ theorem cosh_distance_upper_support_of_sectional_lower_bound_on_minimizing_lens
       rw [abs_mul, abs_mul, abs_of_nonneg (ENNReal.toReal_nonneg)]
       apply mul_le_mul_of_nonneg_left _ (abs_nonneg k)
       rw [hpx]
-      exact unit_intrinsic_dist_le_abs g hEnorm q u hu x t
+      exact intrinsicGeodesic_riemannianEDist_toReal_le_abs_sub_of_unit g hEnorm q u hu x t
     · have hd : deriv (fun t => Real.cosh (k * (t - x))) =
           fun t => Real.sinh (k * (t - x)) * k := by
         funext t

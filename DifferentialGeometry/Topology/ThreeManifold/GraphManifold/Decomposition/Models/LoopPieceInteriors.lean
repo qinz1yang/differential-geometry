@@ -13,7 +13,7 @@ private theorem pieceInterior_ballSource (x : ClosedCell 3) :
   rw [loopBallChart_source,Metric.mem_ball,dist_zero_right]
   linarith [x.property]
 
-theorem pieceInterior_handleSource (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
+theorem closedCell_mem_loopHandleChart_source (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1) :
     (y.1.val,y.2.val) ∈ loopHandleChart.source := by
   rw [loopHandleChart_source]
   change ‖y.1.val‖ < 13/10 ∧ -1/4 < y.2.val ∧ y.2.val < 5/4
@@ -55,7 +55,7 @@ private theorem pieceInterior_handleImage : loopHandleChart.toOpenPartialHomeomo
     let y : ClosedCell 2 × Set.Icc (0 : ℝ) 1 := (⟨u.1,hw⟩,⟨u.2,ht⟩)
     exact ⟨y,(loopHandleChart_handle y).symm⟩
   · rintro ⟨y,hy⟩
-    have he := loopHandleChart.injOn hu (pieceInterior_handleSource y)
+    have he := loopHandleChart.injOn hu (closedCell_mem_loopHandleChart_source y)
       (hy.symm.trans (loopHandleChart_handle y).symm)
     rw [he]
     exact ⟨by simpa only [Metric.mem_closedBall,dist_zero_right] using y.1.property,y.2.property⟩
@@ -87,7 +87,7 @@ theorem loopHandleDefining_handleInterior {z : loopCircleBase}
       (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map)) :
     0 < loopHandleDefining z := by
   obtain ⟨y,hy⟩ := interior_subset hp
-  have hs := pieceInterior_handleSource y
+  have hs := closedCell_mem_loopHandleChart_source y
   have he : loopHandleChart (y.1.val,y.2.val) = loopCircleSection z :=
     (loopHandleChart_handle y).trans hy
   have ht : loopCircleSection z ∈ loopHandleChart.target :=

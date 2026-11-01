@@ -20,7 +20,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem W4_scalar_bound_local_O3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem scalar_bound_at_distance_of_local_volume_test_for_profile {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hP4 : hasExplicitConeToleranceBound Hp) (κ : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ}
     (hphi : Perelman.AdmissiblePinchingFunction phi) :
@@ -54,7 +54,7 @@ theorem W4_scalar_bound_local_O3 {P : OrientedThreeStage.{u}} {g : P.Metric}
           S.flow.scalar t z ≤ Q * S.flow.scalar t y :=
   scalar_bound_at_distance_of_local_volume_test.{u} κ Hp.C1 Hp.C2 hκ Ctime Cgrad hphi Hp.epsilon hP4
 
-theorem micro_scalar_bound_of_volume_test_O3 (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
+theorem scalar_bound_of_local_volume_test (w : ℝ) (hw : 0 < w) (C1 C2 : ℝ)
     (Ctime Cgrad : ℝ≥0) {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) :
     ∀ ε : ℝ, ε ≤ coneTolerance → ∀ A : ℝ, 0 < A → ∀ Cq : ℝ,
       ∃ Q Λ : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧

@@ -107,7 +107,7 @@ theorem standard_metric_bounds_on_shorter_windows
           metricDerivNorm N (S.metric s) (S.metric t) DifferentialGeometry.RicciFlow.StandardCap.metric x ≤
             L N * |s - t| := by
   obtain ⟨A, _, hA⟩ := standard_initial_curvature_derivative_bounds
-  let V := fun N => completeCurvatureEndpointBound (Module.finrank ℝ E3) N T K A
+  let V := fun N => completeCurvatureBoundOnSlab (Module.finrank ℝ E3) N T K A
   let κ := fun N => Real.sqrt (∑ k ∈ Finset.range (N + 1),
     (3 : ℝ) ^ ((2 + k) + 2) * (V N) ^ 2)
   have hκ (N : ℕ) : 0 ≤ κ N := Real.sqrt_nonneg _
@@ -130,11 +130,11 @@ theorem standard_metric_bounds_on_shorter_windows
     (fun t ht x => (Real.sqrt_le_iff.mp (hRm t ht x)).2)
   have hjet (N k : ℕ) (hk : k ≤ N) (t : ℝ) (ht : t ∈ Icc 0 θ) (x : E3) :
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k t x) ≤ V N := by
-    have hh := curvature_endpoint_bound_complete_terminal θ hθ N K hK A
+    have hh := curvature_bound_on_slab_of_complete_of_Ioo_regular θ hθ N K hK A
       (lifetimeInterval S.lifetime S.lifetime_pos) S.toSolutionOn S.isSolutionOn
       (S.complete 0 (hslab ⟨le_rfl, hθ⟩)) hslab hreg hgram
       (hRm) (fun j _ y => hA S j y) k hk t ht x
-    exact hh.trans (completeCurvatureEndpointBound_mono_time _ N θ T K A hK hθ hθα)
+    exact hh.trans (completeCurvatureBoundOnSlab_mono_time _ N θ T K A hK hθ hθα)
   have hShi (N : ℕ) : MovingShiBoundOn univ 0 θ (fun _ t => S.metric t) N (κ N) := by
     intro k hk _i t ht x _
     apply Real.sqrt_le_sqrt

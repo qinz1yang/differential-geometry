@@ -29,7 +29,7 @@ theorem firstVolumeScale_strictAntiOn_everywhere (p : W.Carrier) :
       rw [he₁] at hh
       exact absurd hh (not_lt_of_ge hcube.le)
 
-theorem firstVolumeScale_bsa03_everywhere (p : W.Carrier) :
+theorem firstVolumeScale_ballVolume_eq_and_strictAntiOn (p : W.Carrier) :
     (∀ w : ℝ, 0 < w → w < euclideanThreeUnitBallVolume / 4 →
       0 < firstVolumeScale g p w ∧
         (ballVolume g p (firstVolumeScale g p w)).toReal = w * firstVolumeScale g p w ^ 3 ∧
@@ -50,6 +50,6 @@ theorem firstVolumeScale_lt_modified_everywhere (p : W.Carrier) {Λ w : ℝ} (h�
       (by simpa only [mul_one] using mul_lt_mul_of_pos_left hx3 two_pos)
   have hw' : 0 < w / (2 * (1 + 2 / Λ) ^ 3) := div_pos hw (lt_trans zero_lt_one hden)
   have hlt : w / (2 * (1 + 2 / Λ) ^ 3) < w := div_lt_self hw hden
-  exact (firstVolumeScale_bsa03_everywhere W g p).2 _ _ hw' hlt hwc
+  exact (firstVolumeScale_ballVolume_eq_and_strictAntiOn W g p).2 _ _ hw' hlt hwc
 
 end DifferentialGeometry.Geometry.Collapse

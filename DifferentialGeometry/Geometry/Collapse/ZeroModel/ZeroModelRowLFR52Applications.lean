@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRow
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR52
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.TwistedZeroModels
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFacesBoundary
 
 set_option autoImplicit false

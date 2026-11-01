@@ -42,7 +42,7 @@ private theorem hurewiczCubeChain_apply_one_eq_sum (c : GenLoop (Fin 3) X x) :
   erw [moduleCat_sum_apply]
   exact Finset.sum_congr rfl fun e _ => rfl
 
-theorem cubeTetrahedralChain_eq_sum :
+theorem cubeTetrahedralChain_eq_sum_signed_staircaseSimplices :
     DifferentialGeometry.Topology.cubeTetrahedralChain =
       ∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) •
         DifferentialGeometry.Topology.integralSimplexChain 3
@@ -56,7 +56,7 @@ theorem hurewiczCubeChain_apply_one (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c (ULift.up (1 : ℤ)) =
       DifferentialGeometry.Topology.singularChainImageGen 3 c.val
         DifferentialGeometry.Topology.cubeTetrahedralChain := by
-  rw [hurewiczCubeChain_apply_one_eq_sum c, cubeTetrahedralChain_eq_sum, map_sum]
+  rw [hurewiczCubeChain_apply_one_eq_sum c, cubeTetrahedralChain_eq_sum_signed_staircaseSimplices, map_sum]
   refine Finset.sum_congr rfl fun e _ => ?_
   rw [map_zsmul, DifferentialGeometry.Topology.singularChainImageGen_simplex]
   have hσ : ((TopCat.toSSetObjEquiv (TopCat.of X) (Opposite.op ⦋3⦌)).symm

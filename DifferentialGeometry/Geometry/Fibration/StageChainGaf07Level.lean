@@ -65,7 +65,7 @@ theorem isCompact_circleSlab (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ 
   rw [hc] at h1
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
 
 theorem isConnected_circleLevel (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s
     b' s' ε γc βc Lmax τ γ δ εr e T V) (i : P.toLocalChartFamily.circle.finite_centres.toFinset)
@@ -87,7 +87,7 @@ theorem isConnected_circleLevel (P : LocalChartPackets X g hmetric ρ hρ Λ β 
   · rintro ⟨hx, hxa⟩
     have hxR : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
       rw [hc]
-      exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mpr hx
+      exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hx
     have hxa' : c.coord x = a := hxa
     refine ⟨⟨x, hxR, ?_⟩, ?_, rfl⟩
     · change c.coord x ∈ ball (0 : ℝ²) 100
@@ -101,7 +101,7 @@ theorem isConnected_circleLevel (P : LocalChartPackets X g hmetric ρ hρ Λ β 
       exact congrArg Subtype.val hy
     have hxR' : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := hyx ▸ y.2.1
     rw [hc] at hxR'
-    exact ⟨(mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mp hxR', hy'⟩
+    exact ⟨(mem_ball_rescale_iff (m := mX) hr (k := 200)).mp hxR', hy'⟩
 
 namespace Gaf02Chain
 

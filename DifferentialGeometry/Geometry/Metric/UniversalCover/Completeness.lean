@@ -114,9 +114,9 @@ theorem proj_pathELength_eq
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Icc (0 : ℝ) 1)) :
     pathELength I (proj ∘ γ) 0 1 = pathELength I γ 0 1 := by
   exact pathELength_eq_of_isRiemannianCovering (p := proj)
-    proj_isCoveringMap (fun x => (proj_deriv_id (I := I) (M := M) x).mdifferentiableAt)
+    proj_isCoveringMap (fun x => (proj_hasMFDerivAt_id (I := I) (M := M) x).mdifferentiableAt)
     (fun x v => by
-      rw [(proj_deriv_id (I := I) (M := M) x).mfderiv, hEnormCover x v]
+      rw [(proj_hasMFDerivAt_id (I := I) (M := M) x).mfderiv, hEnormCover x v]
       exact hEnormBase (proj x) ((ContinuousLinearMap.id ℝ E) v))
     hγ
 

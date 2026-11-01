@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private PreparedSpatialChain.quality_state_count PreparedSpatialChain.quality_native_birth_block from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 
 private theorem retained_event_samePresentation_of_heq
@@ -107,7 +107,7 @@ theorem PreparedSpatialChain.exists_native_birth_block_of_observation_event
     let jH : Fin H.eventCount := j.castLE hcut
     have hindexH : iH = jH := Fin.ext hindex.symm
     have hLater := event_samePresentation_of_prefix
-      (PreparedSpatialChain.quality_state_prefix S (m + 1) (n + 1) (Nat.succ_le_succ hmn))
+      (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (n + 1) (Nat.succ_le_succ hmn))
       hcountNext iFull
     change (H.toHistory.event iH).SamePresentation (R.history.toHistory.event iFull) at hLater
     have hObserved : ((S.tower.history n).toHistory.event j).SamePresentation

@@ -55,11 +55,11 @@ theorem exists_boundaryCompactSlimChoice_faces {Bs : Bases C.toChain}
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ Kc : CompactSlimChoice Bs, Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier
-        C.toChain.M₁_BIFc ∧
-      frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-        (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) ∧
-      Disjoint (frontier C.toChain.M₁_BIFc \ Kc.piece)
-        (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := by
+        C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+      frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+        (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) ∧
+      Disjoint (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece)
+        (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) := by
   obtain ⟨Kc⟩ := C.exists_boundaryCompactSlimChoice WF Z hrd hrd4 hrdc hprem hθ
   exact ⟨Kc, slimCut_faces Z Kc.slimCut⟩
 

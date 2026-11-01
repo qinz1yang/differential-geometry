@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CompatibleCaps
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DeltaKnob
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrontierCollarFull
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedWindows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P5LinkedSupplyC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LinkedRecordSupply
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongSupplyPackMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TimeDerivative
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Outer.RequestCofinal
@@ -229,7 +229,7 @@ theorem a12EnhancedFull_of_gaps (P : OrientedThreeStage.{u}) (g : P.Metric)
     exact ⟨h2, h1, h3⟩
   have hlate := lateLinkedRecordsSupply_of_outer T.toChain W F q records hfixed hrc hmi hRaw
     hcof (lateLinkedHlink_of_fineLinked T.toChain W (hfine T.toChain W))
-  have hStrong := strongCanonicalSupplyV2_of_towerFull_C12X
+  have hStrong := strongCanonicalSupply_of_pointwise_full
     (hfull T.toChain F q hTower hdiag haccK hradB hordB)
   have hacc17 : ∀ n, T.toChain.accuracy n ≤ 1 / 8646 :=
     fun n => ((T.extension n).accuracy_le_cap).trans (hQ n).2

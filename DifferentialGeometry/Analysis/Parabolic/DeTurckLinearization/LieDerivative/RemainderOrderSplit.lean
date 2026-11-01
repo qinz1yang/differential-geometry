@@ -196,9 +196,9 @@ private lemma partialDeriv_christoffelFirstOrderCorrection_split
       DifferentiableAt ℝ (chartChristoffelBracket (I := I) g₀ α a b l) y := by
     intro l
     unfold chartChristoffelBracket
-    exact ((gramD1_diffAt (I := I) g₀ α a l b hy).add
-      (gramD1_diffAt (I := I) g₀ α b l a hy)).sub
-      (gramD1_diffAt (I := I) g₀ α l a b hy)
+    exact ((differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α a l b hy).add
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α b l a hy)).sub
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α l a b hy)
   rw [show (fun y' => christoffelFirstOrderCorrection (I := I) g₀ α h a b k y') =
       (fun y' => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
         (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),
@@ -721,9 +721,9 @@ private lemma christoffelFirstOrderCorrectionRaw_differentiableAt'
     exact ((RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α k p hy).mul
       (hf p q)).mul (RicciLinearization.chartInvGramOnE_differentiableAt_interior (I := I) g₀ α q l hy)
   · unfold chartChristoffelBracket
-    exact ((gramD1_diffAt (I := I) g₀ α a l b hy).add
-      (gramD1_diffAt (I := I) g₀ α b l a hy)).sub
-      (gramD1_diffAt (I := I) g₀ α l a b hy)
+    exact ((differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α a l b hy).add
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α b l a hy)).sub
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α l a b hy)
 
 omit [SigmaCompactSpace M] [T2Space M] [BoundarylessManifold I M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -860,9 +860,9 @@ private lemma partialDeriv_christoffelFirstOrderCorrectionRaw_split
       DifferentiableAt ℝ (chartChristoffelBracket (I := I) g₀ α a b l) y := by
     intro l
     unfold chartChristoffelBracket
-    exact ((gramD1_diffAt (I := I) g₀ α a l b hy).add
-      (gramD1_diffAt (I := I) g₀ α b l a hy)).sub
-      (gramD1_diffAt (I := I) g₀ α l a b hy)
+    exact ((differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α a l b hy).add
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α b l a hy)).sub
+      (differentiableAt_partialDeriv_chartGramOnE (I := I) g₀ α l a b hy)
   rw [show (fun y' => christoffelFirstOrderCorrectionRaw (I := I) g₀ α f a b k y') =
       (fun y' => (1 / 2 : ℝ) * ∑ l : Fin (Module.finrank ℝ E),
         (-(∑ q : Fin (Module.finrank ℝ E), ∑ p : Fin (Module.finrank ℝ E),

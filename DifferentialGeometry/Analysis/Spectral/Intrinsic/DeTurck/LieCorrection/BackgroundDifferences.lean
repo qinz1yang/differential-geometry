@@ -52,7 +52,7 @@ theorem lieCorrectionZeroNEndoSec_sub_insert_eq_lieCorrectionZeroCdVField_sub
           lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀) =
       lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ g₀ -
         lieCorrectionZeroCdVField (I := I) (M := M) g₀ g₁ gB := by
-  rw [deTurckLieCovariantDerivativeInsertion_endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 0,
+  rw [endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 0,
     lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ gB,
     lieCorrectionZero_NEndoIns_decomp (I := I) (M := M) g₀ g₁ g₀]
   abel
@@ -72,7 +72,7 @@ theorem lieCorrectionZeroInsertionField_sub_eq_nEndoInsert
                 (lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ gB -
                   lieCorrectionZeroNEndoSec (I := I) (M := M) g₀ g₁ g₀)))
             (Equiv.swap (0 : Fin 2) 1) := by
-  rw [deTurckLieCovariantDerivativeInsertion_endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 1,
+  rw [endoSlotZeroCcTensor_sub (I := I) (M := M) g₀ 1,
     rsDomDomCongrSection_sub (I := I) (M := M) g₀ (Equiv.swap (0 : Fin 2) 1),
     deTurckLieCovariantDerivativeInsertion_reindex_sub (I := I) (M := M) g₀]
   change (_ + _) - (_ + _) = _

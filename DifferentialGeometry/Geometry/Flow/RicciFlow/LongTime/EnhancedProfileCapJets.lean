@@ -160,7 +160,7 @@ theorem late_cap_window_jets (Hp : DifferentialGeometry.RicciFlow.LongTime.Analy
         |derivWithin (fun v => (H.event j).incoming.flow.scalar v y) (Iic t) t| ≤
           Ctime * (H.event j).incoming.flow.scalar t y ^ 2 := by
     intro j _ hjl y t ht hqy
-    refine eventSlab_derivative_of_P2_O2 Hp hP2 n j q₀ ?_ y t ht hqy
+    refine eventSlab_scalarDerivativeBound_of_uniformScalarTimeDerivative Hp hP2 n j q₀ ?_ y t ht hqy
     have h0 : 0 ≤ (F.tower.history n).time j.succ := H.time_nonneg j.succ
     have htl : (F.tower.history n).time j.succ ≤ H.time last :=
       (F.tower.history n).time_strictMono.monotone hjl

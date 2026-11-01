@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementWitness
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
 
 set_option autoImplicit false
 
@@ -34,7 +34,7 @@ theorem LocalPacketsOnB.continuous_edgeBCoord
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ F.edgeB.centres) :
     Continuous (F.edgeB.coord j) := by
   rw [F.edgeB.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold EdgeFamilyOn.coordOfMem
   let C := F.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -110,7 +110,7 @@ theorem LocalPacketsOnB.edgeB_buffer [ProperSpace X]
     have hd : (ρ j)⁻¹ * dist p j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hp.1
     have hcen := F.edgeB.chart_center j hj
     rw [F.edgeB.coord_BAUGA_of_mem hj]
-    unfold EdgeFamilyOn.coord_BCG1
+    unfold EdgeFamilyOn.coordOfMem
     let C := F.edgeB.chart j hj
     let hMc : CompleteSpace X := ‹CompleteSpace X›
     let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -202,7 +202,7 @@ theorem LocalPacketsOnBF.edgeB_smoothDisk
   have hD := F.edgeDiskB j hj
   have hcc := F.edgeB.chart_center j hj
   set η := F.edgeB.coord j with hηdef
-  have hc0 : η = F.edgeB.coord_BCG1 j hj := F.edgeB.coord_BAUGA_of_mem hj
+  have hc0 : η = F.edgeB.coordOfMem j hj := F.edgeB.coord_BAUGA_of_mem hj
   let c := F.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let _ := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

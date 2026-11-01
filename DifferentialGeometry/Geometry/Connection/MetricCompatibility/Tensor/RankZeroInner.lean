@@ -32,11 +32,11 @@ lemma inner_nat_cast
     (TensorMetric.tensorInnerPointwise_0s_domDomCongr (I := I) (M := M) g x b
       (Equiv.refl (Fin b)) A B)
 
-lemma lower_toRS0
+lemma lowerAllUpperIndices_toRS0_eq_domDomCongr_finCongr
     (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A : Tensor0SSpace s I x) :
     TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel (Tensor0SSpace.toRS0 A)) =
+        (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace A)) =
       (Tensor0SSpace.toModel A).domDomCongr
         (finCongr (Nat.zero_add s).symm) := by
   apply ContinuousMultilinearMap.ext
@@ -49,7 +49,7 @@ lemma lower_toRS0
     rw [Tensor0SSpace.toModel_ofModel]
   rw [← hunit_model]
   rw [← toModel_tensorRS_apply (I := I) (M := M) 0 s x
-    (Tensor0SSpace.toRS0 A)
+    (Tensor0SSpace.toTensorRSSpace A)
     (Tensor0SSpace.ofModel (I := I) (x := x)
       (ContinuousMultilinearMap.constOfIsEmpty ℝ (fun _ : Fin 0 => E) (1 : ℝ)))]
   rw [Tensor0SSpace.toRS0_apply]
@@ -70,24 +70,24 @@ lemma lower_toRS0
   congr 1
   exact (Fin.ext (by simp)).symm
 
-lemma inner_toRS0
+lemma tensorInnerPointwise_toRS0_eq_covariantTensorInnerPointwise
     (g : SmoothRiemannianMetric I M) (s : ℕ) (x : M)
     (A B : Tensor0SSpace s I x) :
     TensorMetric.tensorInnerPointwise (I := I) (M := M) g 0 s x
-        (TensorRSSpace.toModel (Tensor0SSpace.toRS0 A))
-        (TensorRSSpace.toModel (Tensor0SSpace.toRS0 B)) =
+        (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace A))
+        (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace B)) =
       TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) s g x
         (Tensor0SSpace.toModel A) (Tensor0SSpace.toModel B) := by
   rw [show TensorMetric.tensorInnerPointwise (I := I) (M := M) g 0 s x
-      (TensorRSSpace.toModel (Tensor0SSpace.toRS0 A))
-      (TensorRSSpace.toModel (Tensor0SSpace.toRS0 B)) =
+      (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace A))
+      (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace B)) =
         TensorMetric.covariantTensorInnerPointwise (I := I) (M := M) (0 + s) g x
           (TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel (Tensor0SSpace.toRS0 A)))
+            (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace A)))
           (TensorMetric.lowerAllUpperIndices (I := I) (M := M) g 0 s x
-            (TensorRSSpace.toModel (Tensor0SSpace.toRS0 B))) from rfl]
-  rw [lower_toRS0 (I := I) (M := M) g s x A,
-    lower_toRS0 (I := I) (M := M) g s x B]
+            (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace B))) from rfl]
+  rw [lowerAllUpperIndices_toRS0_eq_domDomCongr_finCongr (I := I) (M := M) g s x A,
+    lowerAllUpperIndices_toRS0_eq_domDomCongr_finCongr (I := I) (M := M) g s x B]
   exact inner_nat_cast (I := I) (M := M) g x (Nat.zero_add s)
     (Tensor0SSpace.toModel A) (Tensor0SSpace.toModel B)
 
@@ -95,11 +95,11 @@ lemma inner_toRS0_zero
     (g : SmoothRiemannianMetric I M) (x : M)
     (A B : Tensor0SSpace 0 I x) :
     TensorMetric.tensorInnerPointwise (I := I) (M := M) g 0 0 x
-        (TensorRSSpace.toModel (Tensor0SSpace.toRS0 A))
-        (TensorRSSpace.toModel (Tensor0SSpace.toRS0 B)) =
+        (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace A))
+        (TensorRSSpace.toModel (Tensor0SSpace.toTensorRSSpace B)) =
       tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x A *
         tensor0SSpaceEvalScalar (𝕜 := ℝ) (I := I) (M := M) x B := by
-  rw [inner_toRS0 (I := I) (M := M) g 0 x,
+  rw [tensorInnerPointwise_toRS0_eq_covariantTensorInnerPointwise (I := I) (M := M) g 0 x,
     TensorMetric.tensorInnerPointwise_0s_zero_arity,
     Tensor0SSpace.evalScalar_apply, Tensor0SSpace.evalScalar_apply]
   rfl
@@ -108,9 +108,9 @@ lemma inner_toRS0_scalar
     (g : SmoothRiemannianMetric I M) (x : M) (a b : ℝ) :
     TensorMetric.tensorInnerPointwise (I := I) (M := M) g 0 0 x
         (TensorRSSpace.toModel
-          (Tensor0SSpace.toRS0 ((Tensor0SNabla.tensor0Iso I M x).symm a)))
+          (Tensor0SSpace.toTensorRSSpace ((Tensor0SNabla.tensor0Iso I M x).symm a)))
         (TensorRSSpace.toModel
-          (Tensor0SSpace.toRS0 ((Tensor0SNabla.tensor0Iso I M x).symm b))) =
+          (Tensor0SSpace.toTensorRSSpace ((Tensor0SNabla.tensor0Iso I M x).symm b))) =
       a * b := by
   rw [inner_toRS0_zero (I := I) (M := M) g x]
   change Tensor0SNabla.tensor0Iso I M x ((Tensor0SNabla.tensor0Iso I M x).symm a) *

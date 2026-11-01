@@ -155,7 +155,7 @@ private theorem wkpNorm_telescope_sum
               iteratedWeakSobolevNorm (d := d) k p
                 (fun x => v (n + i + 1) x - v (n + i) x) Ω := h_succ_eq
 
-theorem wkpNorm_sub_comm
+theorem iteratedWeakSobolevNorm_sub_comm
     {k : ℕ} {p : ℝ≥0∞} (hp : 1 ≤ p)
     {Ω : Set E} (hΩ : IsOpen Ω)
     {a b : E → ℝ}
@@ -277,7 +277,7 @@ private theorem wkpNorm_subseq_lt
         ENNReal.ofReal ((1 : ℝ) / 2 ^ n) < ENNReal.ofReal (2 * (1 : ℝ) / 2 ^ N) := by
       rw [ENNReal.ofReal_lt_ofReal_iff (by positivity)]
       exact h_strict_real n hn
-    rw [wkpNorm_sub_comm (d := d) hp hΩ (hu_mem (φ n)) (hu_mem (φ m))]
+    rw [iteratedWeakSobolevNorm_sub_comm (d := d) hp hΩ (hu_mem (φ n)) (hu_mem (φ m))]
     exact lt_of_le_of_lt h_le h_strict
   · have hm_le_n : m ≤ n := Nat.le_of_lt (Nat.lt_of_not_le hnm)
     have h_le := h_aux m n hm_le_n

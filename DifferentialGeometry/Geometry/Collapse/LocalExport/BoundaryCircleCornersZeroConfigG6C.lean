@@ -147,11 +147,11 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
     rw [← Kc.closure_interior_piece]
     exact isClosed_closure
   obtain ⟨hG1', -, -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hfS : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.piece := by
     intro q hq hqS
-    have hq1 : q ∈ frontier C.toChain.M₁_BIFc := hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hk hq⟩)
+    have hq1 : q ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hk hq⟩)
     exact (hG1.subset ⟨hqS, hfibM hq⟩).2 hq1
   have hfP : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.edgePiece := by
     intro q hq hqP
@@ -188,9 +188,9 @@ theorem zeroOnly_localData {Bs : Bases C.toChain}
     · intro hpR f _
       exact hval.mpr (hUkM.subset ⟨hpR.1.1, hpUk⟩).1
     · intro h
-      have hpM1 : p ∈ C.toChain.M₁_BIFc := (hUkM.symm.subset ⟨hval.mp (h _ hkL), hpUk⟩).1
-      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_BIF _ _ hrel)⟩
-      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
+      have hpM1 : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement := (hUkM.symm.subset ⟨hval.mp (h _ hkL), hpUk⟩).1
+      have hpM2 : p ∈ Kc.M₂ := ⟨hpM1, fun hrel => hpS (relInterior_subset_right _ _ hrel)⟩
+      exact ⟨hpM2, fun hrel => hpP (relInterior_subset_right _ _ hrel)⟩
   · rintro f hf p ⟨-, ⟨⟨⟨hpOW, -⟩, -⟩, -⟩⟩
     rw [hL f hf]
     change p ∈ C.toChain.actualZeroFace k ↔ -zeroRatio_G6C S k (C.toChain.stageMap 0 p) = 0

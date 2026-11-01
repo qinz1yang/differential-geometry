@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SecLowerCompP6ST4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SectionalLowerComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WholeComponentSurvivor
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData

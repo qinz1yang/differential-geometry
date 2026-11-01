@@ -39,7 +39,7 @@ def toGeometricDecomposition {M : ConnectedClosedOrientedManifold.{u} 3}
   carrier := D.carrier
   components := D.components
   boundary := D.boundary
-  assembly := D.reconstructionAtlas
+  smoothGluing := D.reconstructionAtlas
   reconstruction := D.reconstruction
   incompressible := h
   leftPiece := D.leftPiece

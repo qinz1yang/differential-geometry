@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HAnchor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L1Assembly_O62
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepWrap_O74
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NearIsometryRigidity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceApproxAmbientIsotopy
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -172,7 +172,7 @@ theorem hEnd_wired {P : OrientedThreeStage.{u}} {g : P.Metric}
             ENNReal.ofReal (wstar * r ^ 3) ≤ ballVolume (scaleMetric s⁻¹
               (inv_pos.mpr (lt_of_lt_of_le ht hs.1)) (postMetric F.observation s))
               (f s hs (E (μ, y))) r) :=
-  hEnd_O74 F H wstar a S Φ C hcan hHG06 exists_near_isometry_inverse (hHG03 H).some hthickW'
+  exists_sliceApprox_ambientIsotopy F H wstar a S Φ C hcan hHG06 exists_near_isometry_inverse (hHG03 H).some hthickW'
     (hanchor F H wstar old Hold sold mold hHG03 hHG06 hMIN hold hNewLim)
 
 end CX3

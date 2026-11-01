@@ -83,7 +83,7 @@ theorem edgeModelOf_slim_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have hS : j.1 ∉ slimComparisonList S.family.toLocalPacketsOnB a.1 := fun hS => by
-    have h1 := egpSlimList_ratio_GAF4_BAUGP S.family.toLocalPacketsOnB hΔ hΛ hLΛ hS
+    have h1 := slimComparisonList_ratio_gt S.family.toLocalPacketsOnB hΔ hΛ hLΛ hS
     linarith only [h1, hj]
   change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
     (.inr (.inl j)) u = 0
@@ -105,7 +105,7 @@ theorem edgeModelOf_edge_eq_zero_of_small (hΔ : 0 < Δ) (hΛ : 0 ≤ Λ)
     rw [h] at hj
     linarith only [hj, hri]
   have hE : j.1 ∉ edgeComparisonList S.family.toLocalPacketsOnB a.1 := fun hE => by
-    have h1 := egpEdgeList_ratio_GAF4_BAUGP S.family.toLocalPacketsOnB hΔ hΛ hLΛ hE
+    have h1 := edgeComparisonList_ratio_gt S.family.toLocalPacketsOnB hΔ hΛ hLΛ hE
     linarith only [h1, hj]
   change edgeModelComponent S.family.toLocalPacketsOnB S.family.zero a.1 sgn c
     (.inr (.inr (.inl j))) u = 0

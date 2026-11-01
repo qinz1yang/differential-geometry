@@ -16,7 +16,7 @@ private local instance sigmaCompactTRO_S10'' {Q : OrientedThreeStage.{u}} {a s :
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel
       G.terminalRegularOpen.isOpen)
 
-theorem normalizedTotalVolume_eq_S13_S10 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem normalizedTotalVolume_eq_self {P : OrientedThreeStage.{u}} {g : P.Metric}
     {T : ObservationTower P g} (s : RegularSlice T) :
     normalizedTotalVolume s = normalizedTotalVolume_S13 s := rfl
 

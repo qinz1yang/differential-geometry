@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Metric.Completeness.PositiveDomain
 import DifferentialGeometry.Geometry.Metric.Conformal.OfContDiff
 import DifferentialGeometry.Geometry.Metric.Conformal.PositiveDomainCharts
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 
 set_option autoImplicit false
 noncomputable section

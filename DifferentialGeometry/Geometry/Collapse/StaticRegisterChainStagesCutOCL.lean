@@ -150,7 +150,7 @@ theorem cut_D₃_image :
       (S.goodCut B hT hεr).D₃.carrier :=
   image_preimage_eq_of_subset (S.goodCut_slim_subset B hT hεr).2.1
 
-def closedStagesAt (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S) :
+def closedStagesAt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S) :
     ClosedStageGeometry (S.goodCut B hT hεr) zero where
   slim := S.slimStage A
   edge := S.edgeStage74 A
@@ -181,7 +181,7 @@ def closedStagesAt (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S) :
   comp_eq := fun c => (actualComponentEquivOfEq_OCL_val (S.cut_D₃_image B hT hεr)
     (actualComponentEquiv S.slimι S.slimι_isEmbedding _ c)).symm
 
-theorem closedStagesAt_A (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S) :
+theorem closedStagesAt_A (A : SmoothStageBases74 S) (zero : ZeroDomainExit S) :
     (S.closedStagesAt B hT hεr A zero).A =
       assembleStages74 M zero.rows (S.slimStage A) (S.edgeStage74 A) (S.circleStage A) :=
   rfl

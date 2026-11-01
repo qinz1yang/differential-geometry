@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Curvature
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceRecords
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceHistoryBridgeP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPrefixHistory
 
 set_option autoImplicit false
 

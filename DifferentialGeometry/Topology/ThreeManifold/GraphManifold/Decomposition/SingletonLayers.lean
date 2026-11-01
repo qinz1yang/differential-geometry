@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ClosedZero
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Layers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SlimCircle
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 
 set_option autoImplicit false
 

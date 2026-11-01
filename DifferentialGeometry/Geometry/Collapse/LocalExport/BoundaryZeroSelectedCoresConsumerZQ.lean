@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32ProducerOBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCornersConstruction
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroSelectedCoresZQ
 
 set_option autoImplicit false
@@ -39,7 +39,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem boundary_rows_of_actual_decomposition74_V32_ZQ
+theorem boundary_rows_of_decomposition_with_zeroSelectedCores
     (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -54,7 +54,7 @@ theorem boundary_rows_of_actual_decomposition74_V32_ZQ
   C.boundary_rows_of_decomposition74b dec geom.toExports74b S.zeroSelectedCores hrd
     hrd4 hrdc hprem hθ hlift
 
-theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ
+theorem boundary_graphPresentation_of_decomposition_with_zeroSelectedCores
     (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74V32 C.toChain dec)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
@@ -67,7 +67,7 @@ theorem boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ
       Nonempty {D : DecompositionCertificate W Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = S.packet.cusp.component i := by
   obtain ⟨Et, hEt, Rw, -⟩ :=
-    C.boundary_rows_of_actual_decomposition74_V32_ZQ dec geom hrd hrd4 hrdc hprem hθ hlift
+    C.boundary_rows_of_decomposition_with_zeroSelectedCores dec geom hrd hrd4 hrdc hprem hθ hlift
   exact boundary_graphPresentation_of_rows S Rw hEt
 
 end BoundaryGaf02ChainE

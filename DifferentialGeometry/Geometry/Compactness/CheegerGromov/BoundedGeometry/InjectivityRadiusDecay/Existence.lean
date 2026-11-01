@@ -416,7 +416,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       hyperbolicRadialVolume q d (D + s) ≤
         (shiftC * Real.exp (C * D)) * hyperbolicRadialVolume q d s := by
     simpa only [shiftC, C, hdSucc, mul_assoc] using
-      (InjectivityRadius.hyperbolic_shift_le d hq hs hD)
+      (InjectivityRadius.hyperbolicRadialVolume_add_le_exp_mul d hq hs hD)
   have hcoeffNonneg :
       0 ≤ shiftC * Real.exp (C * D) :=
     mul_nonneg hshift.le (Real.exp_pos _).le
@@ -461,7 +461,7 @@ def injectivityRadiusDecayOfBoundedGeometry
       (shiftC * Real.exp (C * D)) * low =
         lowerC * s ^ n := by
     dsimp only [low]
-    exact InjectivityRadius.shift_exp_mul_decay hshift.ne'
+    exact InjectivityRadius.shift_exp_mul_inv_eq hshift.ne'
   have hVxLow : ENNReal.ofReal low ≤ Vx := by
     apply
       (ENNReal.mul_le_mul_iff_right
@@ -604,8 +604,8 @@ def injectivityRadiusDecayOfBoundedGeometry
       _ = ENNReal.ofReal den := rfl
   have hfivePos : 0 < 5 * s :=
     mul_pos (by norm_num) hs
-  have hfit : s + 2 * s < 5 * s := InjectivityRadius.cheeger_gromov_taylor_fit hs
-  have hquarter : s < (5 * s) / 4 := InjectivityRadius.cheeger_gromov_taylor_quarter hs
+  have hfit : s + 2 * s < 5 * s := InjectivityRadius.add_two_mul_lt_five_mul_of_pos hs
+  have hquarter : s < (5 * s) / 4 := InjectivityRadius.lt_five_mul_div_four_of_pos hs
   have hcgt :
       ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
         intrinsicInjRadius (I := I) Y.metric hEnorm x := by
@@ -629,7 +629,7 @@ def injectivityRadiusDecayOfBoundedGeometry
         a * b * Real.exp (-C * D) := by
     dsimp only [low, den, T, a]
     rw [show s = tau * b from rfl]
-    exact InjectivityRadius.decay_ratio_eq n hshift.ne' hspheres.ne' hupper.ne'
+    exact InjectivityRadius.decay_ratio_mul_pow_div_eq n hshift.ne' hspheres.ne' hupper.ne'
       htau.ne' hb.ne'
   have hprofileRatio :
       a * b ^ n * Real.exp (-C * D) ≤

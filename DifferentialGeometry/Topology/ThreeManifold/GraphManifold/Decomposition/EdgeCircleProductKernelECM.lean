@@ -25,7 +25,7 @@ attribute [local instance] finrank_real_complex_fact'
 local instance closedCellNonemptyKernel : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
-theorem contMDiff_fibreReturnMap_ECM {M : Type u} [TopologicalSpace M]
+theorem contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding {M : Type u} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] (ι : M → N)
@@ -65,9 +65,9 @@ theorem exists_monodromy {M : Type u} [TopologicalSpace M]
             invFun := fibreReturnMap Φ fibre (-(2 * Real.pi))
             left_inv := fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange Circle.exp_two_pi
             right_inv := fun x => ?_
-            contMDiff_toFun := contMDiff_fibreReturnMap_ECM ι hι hΦ hΦp hfibre_sm hφ hrange
+            contMDiff_toFun := contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding ι hι hΦ hΦp hfibre_sm hφ hrange
               Circle.exp_two_pi
-            contMDiff_invFun := contMDiff_fibreReturnMap_ECM ι hι hΦ hΦp hfibre_sm hφ hrange
+            contMDiff_invFun := contMDiff_fibreReturnMap_of_comp_isSmoothEmbedding ι hι hΦ hΦp hfibre_sm hφ hrange
               (by rw [Circle.exp_neg, Circle.exp_two_pi, inv_one]) },
     fun x => fibre_fibreReturnMap hΦp hrange Circle.exp_two_pi x⟩
   have h := fibreReturnMap_neg_apply hΦadd hΦp hfibre_inj hrange
@@ -171,7 +171,7 @@ theorem monodromy_preservesOrientation [ConnectedSpace M]
 
 end Orientation
 
-theorem contMDiff_liftFlowTurnInv_ECM {M : Type*} [TopologicalSpace M]
+theorem contMDiff_liftFlowTurnInv_of_comp_isSmoothEmbedding {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] {E' : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] {H' : Type*} [TopologicalSpace H'] {J' : ModelWithCorners ℝ E' H'}
     {N : Type*} [TopologicalSpace N] [ChartedSpace H' N] (ι : M → N)
@@ -376,7 +376,7 @@ theorem edge_circle_product_kernel {M : Type u} [TopologicalSpace M]
       right_inv := liftFlowTurnMap_turnInv hΦadd hΦp hrange K
       contMDiff_toFun := contMDiff_liftFlowTurnMap hΦ hΦadd hfibre_sm hK hε hlo hhi
       contMDiff_invFun :=
-        contMDiff_liftFlowTurnInv_ECM ι hι hp hΦ hΦadd hΦp hinj hφ hrange hKi hε hlo hhi }
+        contMDiff_liftFlowTurnInv_of_comp_isSmoothEmbedding ι hι hp hΦ hΦadd hΦp hinj hφ hrange hKi hε hlo hhi }
   refine ⟨T, fun q => ?_⟩
   obtain ⟨x, z⟩ := q
   have hp1 : p (fibre (K (circleTurnAngle z) x)) = 1 := by

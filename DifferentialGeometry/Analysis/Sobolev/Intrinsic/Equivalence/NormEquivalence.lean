@@ -923,7 +923,7 @@ private lemma eLpNorm_gNormGrad_pou_mul_le_const_mul_wkpNormChart_smooth
       exact chartSmoothExt_eq_zero_off_image_tsupport_local
         (I := I) (M := M) α (f := f) hy_off
     exact hK_compact.of_isClosed_subset (isClosed_tsupport _) h_sub_image
-  have h_fderiv_le := eLpNorm_norm_fderiv_le_d_mul_wkpNorm
+  have h_fderiv_le := eLpNorm_norm_fderiv_le_finrank_mul_iteratedWeakSobolevNorm
     (q := p) hp_one (Ω :=
       DifferentialGeometry.Analysis.Sobolev.Chart.chartTargetEuclid
         (I := I) (M := M) α)

@@ -416,7 +416,7 @@ theorem exists_puncturedRP3_data_of_side (b : Bool) {P : PieceEmbedding W}
   rw [hv]
   exact ⟨f, hf, hrange⟩
 
-theorem boundaryImage_eq_zeroSphere_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
+theorem boundaryImage_eq_zeroSphere_of_puncturedProjectiveThreeSpace (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier}
     {hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f}
@@ -425,7 +425,7 @@ theorem boundaryImage_eq_zeroSphere_of_puncturedRP3 (b : Bool) {P : PieceEmbeddi
     (D.vertex (D.sphereSide c b)).boundaryImage = (D.sphereSeam c).zeroSphere := by
   obtain ⟨f', hf', hrange'⟩ := D.exists_puncturedRP3_data_of_side c b hv
   obtain ⟨g, hgc, -, hrg⟩ :=
-    (D.vertex (D.sphereSide c b)).piece.exists_sphereTwo_boundary_of_puncturedRP3 c' f' hf' hrange'
+    (D.vertex (D.sphereSide c b)).piece.exists_sphereTwo_boundary_of_puncturedProjectiveThreeSpace c' f' hf' hrange'
   have hS2 : ConnectedSpace (Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1) :=
     isConnected_iff_connectedSpace.mp (isConnected_sphere (by
       rw [← Module.finrank_eq_rank]; simp) 0 zero_le_one)
@@ -498,7 +498,7 @@ theorem capUnion_eq_componentPiece_of_boundaryImage (b : Bool)
   exact Subset.antisymm (hUconn.subset_isClopen hpi ⟨_, hx₀U, hx₀i⟩)
     (hpconn.subset_isClopen hclopen ⟨_, hx₀i, hx₀U⟩)
 
-theorem capUnion_projective_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
+theorem capUnion_projective_of_puncturedProjectiveThreeSpace (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier}
     {hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f}
@@ -508,7 +508,7 @@ theorem capUnion_projective_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
         range (X.capping.cap (Fin.cast X.h2.symm (sideCopy b)))),
       Nonempty ((⟨_, hU⟩ : TopologicalSpace.Opens X.Q.Carrier) ≃ₘ⟮X.Q.model, 𝓡 3⟯
         projectiveThreeSpaceLift.{u}.Carrier) := by
-  have hbd := D.boundaryImage_eq_zeroSphere_of_puncturedRP3 c b hv
+  have hbd := D.boundaryImage_eq_zeroSphere_of_puncturedProjectiveThreeSpace c b hv
   obtain ⟨f', hf', hrange'⟩ := D.exists_puncturedRP3_data_of_side c b hv
   have hU := D.isOpen_capUnion_of_boundaryImage c X b hbd
   refine ⟨hU, ?_⟩
@@ -522,7 +522,7 @@ theorem capUnion_projective_of_puncturedRP3 (b : Bool) {P : PieceEmbedding W}
 
 end Side
 
-theorem componentCarrier_projective_of_puncturedRP3 (c : Fin D.sphereSeamCount)
+theorem componentCarrier_projective_of_puncturedProjectiveThreeSpace (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier} {hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f}
@@ -534,9 +534,9 @@ theorem componentCarrier_projective_of_puncturedRP3 (c : Fin D.sphereSeamCount)
       (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).model, 𝓡 3⟯
       projectiveThreeSpaceLift.{u}.Carrier) := by
-  obtain ⟨hU, ⟨φ⟩⟩ := D.capUnion_projective_of_puncturedRP3 c X b hv
+  obtain ⟨hU, ⟨φ⟩⟩ := D.capUnion_projective_of_puncturedProjectiveThreeSpace c X b hv
   have hset := D.capUnion_eq_componentPiece_of_boundaryImage c X b
-    (D.boundaryImage_eq_zeroSphere_of_puncturedRP3 c b hv) DQ
+    (D.boundaryImage_eq_zeroSphere_of_puncturedProjectiveThreeSpace c b hv) DQ
   have hopens : (⟨_, hU⟩ : TopologicalSpace.Opens X.Q.Carrier) =
       DQ.piece (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b))) :=
     TopologicalSpace.Opens.ext hset

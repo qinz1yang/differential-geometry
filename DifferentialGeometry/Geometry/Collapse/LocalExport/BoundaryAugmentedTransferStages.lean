@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransferCloud
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 import DifferentialGeometry.Geometry.Fibration.EdgeGraph
 
 set_option autoImplicit false
@@ -87,7 +87,7 @@ theorem edgeEta_deriv_le (hσc0 : 0 ≤ σc) (hσc1 : σc ≤ 1) {a : W.pieceInt
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have ha' : a ∈ S.family.edgeB.centres := ha
-  have heta : S.edgeEta a = S.family.edgeB.coord_BCG1 a ha' := by
+  have heta : S.edgeEta a = S.family.edgeB.coordOfMem a ha' := by
     unfold BoundarySupplyCore.edgeEta
     rw [dite_eq_left ha']
   rw [heta, Real.norm_eq_abs]
@@ -147,24 +147,24 @@ theorem exists_boundaryCircleSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧ ‖S.circleEta (ref x) (pre x)‖ ≤ 7) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
+        dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x) ∧
         (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 0),
         ∀ y ∈ (actualSlots S).stageCloudEnlarged 0,
           ‖augIntProjCLM (y - x)‖ ≤ 5 / 4 * sg * S.rho (ref ⟨x, hx⟩) / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ u : ℝ²,
         ‖u - S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
           S.circleEta (ref ⟨x, hx⟩) q = u ∧
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
             (actualSlots S).stageCloudEnlarged 0) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
         (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
-        (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+        (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
           S.circleEta (ref ⟨x, hx⟩) q = S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
         (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
@@ -204,14 +204,14 @@ theorem exists_boundaryCircleSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 
       (∀ a ∈ S.stageCentres 0, ∀ u v : ℝ²,
         ((fderiv ℝ (Kint a ∘ Ψ a) u v) S.scaleTag).snd = 0)) :
     ∃ R : BoundaryStageReferences (actualSlots S) 0 ℝ² S.circleEta
-      S.circleRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+      S.circleRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   obtain ⟨Ψ, Kint, Pc, rpre, pre, ref, hM, hOWN, hQ, hTG, hSEL1, hSEL2, hLOC, hCOV, hPRE, hPP, hSB,
     hFM, hZB, hSCL⟩ := hport
   rw [← actualSlots_stageTags] at hOWN hQ hTG
   have href : ∀ x, ref x ∈ S.stageCentres 0 := fun x => (hSEL2 x).1
   have hpre : ∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x)) :=
+       dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x)) :=
     fun x => ⟨(hSEL2 x).2.2.2, (hSEL2 x).2.2.1⟩
   have hnum := transfer_numbers hΓ (lt_of_lt_of_le one_pos one_le_tcpGraphConst) hsgΓ hsgC
     heg hegΓ h16
@@ -280,24 +280,24 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 1 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres 1 ∧ (dist (pre x) (ref x) < 100 * Δ * S.rho (ref x) ∧ |S.edgeEta (ref x) (pre x)| ≤ 7 * Δ ∧ S.edgeHeightRaw (pre x) ≤ 7 * Δ) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 1 * S.rho (ref x) ∧
+        dist (pre x) (ref x) < boundaryStageDomain Δ 1 * S.rho (ref x) ∧
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1),
         ∀ y ∈ (actualSlots S).stageCloudEnlarged 1,
           ‖augIntProjCLM (y - x)‖ ≤ 5 / 4 * sg * S.rho (ref ⟨x, hx⟩) / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = y) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1), ∀ u : ℝ,
         ‖u - S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = u ∧
           (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
             (actualSlots S).stageCloudEnlarged 1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 1), ∀ q : W.pieceInterior ⊤,
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = x →
-        (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
+        (dist q (ref ⟨x, hx⟩) < 100 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.edgeEta (ref ⟨x, hx⟩) q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 1 * S.rho (ref ⟨x, hx⟩) ∧
           S.edgeEta (ref ⟨x, hx⟩) q = S.edgeEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
       (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 1,
@@ -348,14 +348,14 @@ theorem exists_boundaryEdgeSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q₂.val) = x →
       S.rho q₁ ≤ 5 / 3 * S.rho q₂) :
     ∃ R : BoundaryStageReferences (actualSlots S) 1 ℝ S.edgeEta
-      S.edgeRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+      S.edgeRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   obtain ⟨Ψ, Kint, Pc, rpre, pre, ref, hM, hOWN, hQ, hTG, hSEL1, hSEL2, hLOC, hCOV, hPRE, hMCb, hPP,
     hSB, hFM, hZB⟩ := hport
   rw [← actualSlots_stageTags S] at hOWN hQ hTG
   have href : ∀ x, ref x ∈ S.stageCentres 1 := fun x => (hSEL2 x).1
   have hpre : ∀ x, (actualSlots S).stageProj 1 (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (pre x) (ref x) < stageDomain_BIF Δ 1 * S.rho (ref x)) :=
+       dist (pre x) (ref x) < boundaryStageDomain Δ 1 * S.rho (ref x)) :=
     fun x => ⟨(hSEL2 x).2.2.2, (hSEL2 x).2.2.1⟩
   have hnum := transfer_numbers hΓ DifferentialGeometry.Geometry.Collapse.edgeGraphBound_pos hsgΓ hsgC heg hegΓ h16
   have hM' : ∀ a ∈ S.stageCentres 1, ContDiff ℝ 2 (Kint a ∘ Ψ a) := fun a ha => (hM a ha).1
@@ -437,24 +437,24 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
             eg / 2 * Real.sqrt ((S.rho a)⁻¹ ^ 2 * S.completion.metric.inner x w w)) ∧
       (∀ x, (actualSlots S).stageProj 2 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres 2 ∧ (dist (pre x) (ref x) < 1000000 * Δ * S.rho (ref x) ∧ |S.slimEta (ref x) (pre x)| ≤ 7 * (100000 * Δ)) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x) ∧
+        dist (pre x) (ref x) < boundaryStageDomain Δ 2 * S.rho (ref x) ∧
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 2),
         ∀ y ∈ (actualSlots S).stageCloudEnlarged 2,
           ‖augIntProjCLM (y - x)‖ ≤ 5 / 4 * sg * S.rho (ref ⟨x, hx⟩) / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 2), ∀ u : ℝ,
         ‖u - S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = u ∧
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
             (actualSlots S).stageCloudEnlarged 2) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 2), ∀ q : W.pieceInterior ⊤,
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
-        (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+        (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧ |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
       (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,
@@ -505,14 +505,14 @@ theorem exists_boundarySlimSpec_of_port {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : 
       (actualSlots S).stageProj 2 (S.boundaryOriginalMap q₂.val) = x →
       S.rho q₁ ≤ 5 / 3 * S.rho q₂) :
     ∃ R : BoundaryStageReferences (actualSlots S) 2 ℝ S.slimEta
-      S.slimRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+      S.slimRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   obtain ⟨Ψ, Kint, Pc, rpre, pre, ref, hM, hOWN, hQ, hTG, hSEL1, hSEL2, hLOC, hCOV, hPRE, hMCb, hPP,
     hSB, hFM, hZB⟩ := hport
   rw [← actualSlots_stageTags] at hOWN hQ hTG
   have href : ∀ x, ref x ∈ S.stageCentres 2 := fun x => (hSEL2 x).1
   have hpre : ∀ x, (actualSlots S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x)) :=
+       dist (pre x) (ref x) < boundaryStageDomain Δ 2 * S.rho (ref x)) :=
     fun x => ⟨(hSEL2 x).2.2.2, (hSEL2 x).2.2.1⟩
   have hnum := transfer_numbers hΓ DifferentialGeometry.Geometry.Collapse.sgpGraphBound_pos hsgΓ hsgC heg hegΓ h16
   have hM' : ∀ a ∈ S.stageCentres 2, ContDiff ℝ 2 (Kint a ∘ Ψ a) := fun a ha => (hM a ha).1

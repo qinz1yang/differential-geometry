@@ -45,7 +45,7 @@ theorem relFrontier_slimBaseDomain_of_chain {Bs : Bases C.toChain}
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-      C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) := by
+      C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) := by
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   exact relFrontier_image_subset (Bs.continuousOn_stageMap 2) (Bs.image_eq 2)
     (Bs.proper 2) C.toChain.isClosed_M₁ fun p hp q hq hpq hpM =>

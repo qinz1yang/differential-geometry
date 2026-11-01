@@ -95,7 +95,7 @@ theorem expMapIntrinsic_mfderiv_inner_of_radial_curvature_zero
   obtain ⟨basis, hON0⟩ :=
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis (I := I) g (γ 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I) g γ (N := 2) (by norm_num) hγ2
       (L := 1) one_pos basis hON0
   have hfin : Module.finrank Real (TangentSpace I (γ 0)) ≠ 0 := by
     change Module.finrank Real E ≠ 0

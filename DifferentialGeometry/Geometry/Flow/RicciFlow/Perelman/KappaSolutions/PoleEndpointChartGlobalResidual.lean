@@ -118,7 +118,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_Ioi_of_
           (fderiv ℝ (fun y => f (z.1, y)) z.2)
           (fderiv ℝ (fun y => ψ (z.1, y)) z.2))
   have hrzero {z : ℝ × E} (hz : z ∉ tsupport ψ) : r z = 0 := by
-    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.time_spatial_derivatives_eq_zero ψ hz
+    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.time_spatial_derivatives_eq_zero_of_notMem_tsupport ψ hz
     simp only [r, ht, hx, map_zero, zero_add, mul_zero]
   have hzero :=
     co.integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_interval_of_ancient

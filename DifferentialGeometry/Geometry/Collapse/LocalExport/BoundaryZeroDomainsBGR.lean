@@ -98,13 +98,13 @@ theorem zeroFace_eq_slimFibre_direct {Bs : Bases C.toChain}
       (singleton_subset_iff.mpr hbase) isCompact_singleton)
     ⟨p, hpX, rfl⟩
 
-theorem frontier_M₁_image_finite_V2b_BGR {Bs : Bases C.toChain}
+theorem frontier_M₁_image_finite_of_sourceBufferedFive {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    (C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2)).Finite := by
-  have hF := C.frontier_M₁_unconditional_BGR hεr hrd hrd4 hrdc hprem hθ
+    (C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2)).Finite := by
+  have hF := C.frontier_M₁_eq_zeroFaces_union_cuspFronts hεr hrd hrd4 hrdc hprem hθ
   have hpiece : ∀ T : Set W.Carrier, (T ∩ Bs.source 2).Nonempty →
       (∃ y ∈ Bs.base 2, T = Bs.fibre 2 y) → (C.toChain.stageMap 2 '' (T ∩ Bs.source 2)).Finite :=
     fun T _ ⟨y, _, hy⟩ => by

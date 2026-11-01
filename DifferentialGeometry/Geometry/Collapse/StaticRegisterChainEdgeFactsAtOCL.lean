@@ -132,9 +132,9 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
-theorem edgeSublevel_at_OCL (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) :
+theorem edge_sublevel_eq_image (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) :
     Subtype.val '' {x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource |
         (S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
           (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen x ∈ Kc ∧
@@ -152,18 +152,18 @@ theorem edgeSublevel_at_OCL (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.ed
   obtain ⟨b, ⟨c, -, rfl⟩, hb⟩ := hp.1
   exact ⟨c.1, c.2, hb⟩
 
-theorem edge_proper_at_OCL (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen)
+theorem edge_proper (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen)
     (hK : IsCompact Kc) :
     IsCompact (Subtype.val '' {x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource |
         (S.closedStagesAt B hT hεr A zero).A.edge.restrictProj
           (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen x ∈ Kc ∧
         (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x ≤
           (S.closedStagesAt B hT hεr A zero).A.edge.level}) := by
-  exact Eq.mpr (congrArg IsCompact (S.edgeSublevel_at_OCL B hT hεr A zero Kc))
+  exact Eq.mpr (congrArg IsCompact (S.edge_sublevel_eq_image B hT hεr A zero Kc))
     ((S.isCompact_edgeSublevel ((hK.image continuous_subtype_val).image
       (S.closedStagesAt B hT hεr A zero).edge_ident.emb.continuous)).image M.ψ.continuous)
 
-theorem edge_fibre_disk_at_OCL (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem edge_fibre_disk (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (c : (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) :
     ∃ φ : ClosedCell 2 → W.Carrier, IsSmoothEmbedding (𝓡∂ 2) W.model ∞ φ ∧
       range φ = Subtype.val '' {x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource |
@@ -177,7 +177,7 @@ theorem edge_fibre_disk_at_OCL (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     exact mem_image_of_mem _ c.2
   obtain ⟨φ, hφ, hr, -⟩ := S.goodCut_edge_disk B hT hNb hcw hεr hc
   refine ⟨M.ψ ∘ φ, isSmoothEmbedding_comp_closedModel M.ψ hφ, ?_⟩
-  have h := S.edgeSublevel_at_OCL B hT hεr A zero {c}
+  have h := S.edge_sublevel_eq_image B hT hεr A zero {c}
   simp only [image_singleton] at h
   exact (range_comp M.ψ φ).trans
     ((congrArg (fun t : Set M.X => M.ψ '' t) hr).trans h.symm)
@@ -186,7 +186,7 @@ theorem goodCut_C₂_compact (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     IsCompact (S.goodCut B hT hεr).C₂ :=
   Htail.edge_compact.image S.continuous_cutQ1
 
-theorem edge_cbase_compact_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
+theorem edge_cbase_compact (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     IsCompact (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₂ :
       Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen) := by
   let ι : (S.goodCut B hT hεr).edgeBaseOpens → S.blockSpace := fun c => c.1.1
@@ -222,9 +222,9 @@ theorem edgeCutFactsAt (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut where
   rank_two := rank_two
-  proper := S.edge_proper_at_OCL B hT hεr A zero
-  fibre_disk := S.edge_fibre_disk_at_OCL B hT hεr A zero hNb hcw
-  cbase_compact := S.edge_cbase_compact_at_OCL B hT hεr A zero Htail
+  proper := S.edge_proper B hT hεr A zero
+  fibre_disk := S.edge_fibre_disk B hT hεr A zero hNb hcw
+  cbase_compact := S.edge_cbase_compact B hT hεr A zero Htail
   cbase_domain := cbase_domain
 
 end At

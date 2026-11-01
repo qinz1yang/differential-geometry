@@ -48,7 +48,7 @@ private lemma continuous_memLp_of_compactSpace
       (I := I) (M := M) g
   have hmeas : AEStronglyMeasurable f (riemannianVolumeMeasure I M g) :=
     hf.aestronglyMeasurable
-  obtain ⟨C, _hC_nn, hC⟩ := Equivalence.exists_bound_continuous_compactSpace hf
+  obtain ⟨C, _hC_nn, hC⟩ := Equivalence.exists_abs_le_of_continuous_of_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
 private lemma tangentSectionAction_continuous_of_X_interior_support
@@ -78,7 +78,7 @@ private lemma tangentSectionAction_continuous_of_X_interior_support
         (extChartAt I x : M → E) ⁻¹' interior (extChartAt I x).target) := by
       have hcontOn := continuousOn_extChartAt (I := I) x
       exact hcontOn.isOpen_inter_preimage (isOpen_extChartAt_source (I := I) x)
-        isOpen_interior
+        _root_.isOpen_interior
     exact ((hsmooth x hxU).continuousWithinAt.continuousAt) (hUopen.mem_nhds hxU)
   · have h_open : IsOpen (tsupport (X : ∀ x, TangentSpace I x))ᶜ :=
       (isClosed_tsupport _).isOpen_compl
@@ -131,7 +131,7 @@ private theorem integral_tangentSectionAction_eq_neg_no_u_interior_support
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (isOpen_interior_M'.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (isOpen_interior.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -278,7 +278,7 @@ theorem MemW1pIntrinsicLp_withBoundary_of_contMDiff_interior
       memLp_g_norm_gradFun_interior_smooth
         (I := I) (M := M) g p hu hu_int⟩
 
-lemma partialDerivWithin_scalarOnE_continuousOn_target
+lemma continuousOn_partialDerivWithin_scalarOnE_extChartAt_target
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -297,7 +297,7 @@ lemma partialDerivWithin_scalarOnE_continuousOn_target
     partialDerivWithin_contDiffOn_top_of_uniqueDiffOn (i := j) hbase hUD
   exact hpartial_target.continuousOn
 
-lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+lemma continuousOn_partialDerivWithin_scalarOnE_extChartAt_source
     (α : M) {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (j : Fin (Module.finrank ℝ E)) :
     ContinuousOn
@@ -309,7 +309,7 @@ lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
       (partialDerivWithin (E := E) (extChartAt I α).target j
         (scalarOnE (I := I) α u))
       (extChartAt I α).target :=
-    partialDerivWithin_scalarOnE_continuousOn_target (I := I) α hu j
+    continuousOn_partialDerivWithin_scalarOnE_extChartAt_target (I := I) α hu j
   have hchart : ContinuousOn (extChartAt I α : M → E) (chartAt H α).source := by
     have h1 : ContinuousOn (extChartAt I α : M → E) (extChartAt I α).source :=
       continuousOn_extChartAt (I := I) α
@@ -324,7 +324,7 @@ lemma partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
     exact (extChartAt I α).map_source hxsrc
   exact hpartial.comp hchart hmaps
 
-lemma gradChartCoeffWithin_continuousOn_source
+lemma continuousOn_gradChartCoeffWithin_source
     (g : SmoothRiemannianMetric I M) (α : M)
     {u : M → ℝ} (hu : ContMDiff I 𝓘(ℝ, ℝ) ∞ u)
     (i : Fin (Module.finrank ℝ E)) :
@@ -351,7 +351,7 @@ lemma gradChartCoeffWithin_continuousOn_source
     intro y hy
     rw [trivializationAt_baseSet_eq_chartAt_source]
     exact hy
-  · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+  · exact continuousOn_partialDerivWithin_scalarOnE_extChartAt_source
       (I := I) α hu j
 
 private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
@@ -424,8 +424,8 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hu i
-  · exact gradChartCoeffWithin_continuousOn_source (I := I) g α hu j
+  · exact continuousOn_gradChartCoeffWithin_source (I := I) g α hu i
+  · exact continuousOn_gradChartCoeffWithin_source (I := I) g α hu j
   · exact Parabolic.TensorSpectral.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 private lemma g_inner_gradFun_gradFun_continuous
@@ -480,7 +480,7 @@ private lemma tangentSectionAction_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine ContinuousOn.mul ?_ ?_
   · exact chartCoeff_continuousOn_source (I := I) α Y i
-  · exact partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+  · exact continuousOn_partialDerivWithin_scalarOnE_extChartAt_source
       (I := I) α hu i
 
 private lemma tangentSectionAction_continuous

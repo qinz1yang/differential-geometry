@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.WhitneyEmbedding
 import DifferentialGeometry.Topology.Manifold.Boundary.DefiningCollar
-import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Assembly
+import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.DiffeomorphismGluing
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.BoundaryPiece
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Normal
 import DifferentialGeometry.Topology.Manifold.SmoothApproximation.Boundary.Collar.Projection

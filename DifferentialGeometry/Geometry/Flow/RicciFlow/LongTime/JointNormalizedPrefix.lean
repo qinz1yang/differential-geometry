@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosedHICondKappaP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaNoncollapsedHamiltonIvey
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaRescaleP6CK
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaVolumeRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedPrefixSelection
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

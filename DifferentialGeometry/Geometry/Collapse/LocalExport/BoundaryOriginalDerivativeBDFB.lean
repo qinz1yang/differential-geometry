@@ -42,7 +42,7 @@ section Generic
 variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSpace H]
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
-theorem mvfderiv_congr_BDFB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
+theorem mvfderiv_apply_congr_of_eventuallyEq {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] {f f' : M → F}
     {x : M} (h : f =ᶠ[𝓝 x] f') (v : TangentSpace I x) :
     mvfderiv I f x v = mvfderiv I f' x v := by
   rw [DifferentialGeometry.Analysis.mvfderiv_apply, DifferentialGeometry.Analysis.mvfderiv_apply, h.mfderiv_eq]
@@ -51,7 +51,7 @@ theorem mvfderiv_congr_BDFB {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ 
 theorem mvfderiv_eq_zero_of_eventuallyEq_zero {F : Type*} [NormedAddCommGroup F]
     [NormedSpace ℝ F] {f : M → F} {x : M} (h : f =ᶠ[𝓝 x] fun _ => 0) (v : TangentSpace I x) :
     mvfderiv I f x v = 0 := by
-  rw [mvfderiv_congr_BDFB h, DifferentialGeometry.Analysis.mvfderiv_apply, mfderiv_const]
+  rw [mvfderiv_apply_congr_of_eventuallyEq h, DifferentialGeometry.Analysis.mvfderiv_apply, mfderiv_const]
   rfl
 
 theorem mvfderiv_clm_comp_BDFB {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
@@ -442,7 +442,7 @@ theorem norm_mvfderiv_interiorMapW_le (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
     have h1 : 1 ≤ 1000 * ((tcp01SupportBound : ℝ) + 2) := by linarith only [h2]
     exact hΛ1.trans (h1.trans hCP)
 
-theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
+theorem norm_mvfderiv_boundaryOriginalMap_le
     (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10)
     (hΔ1 : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000)
@@ -461,14 +461,14 @@ theorem norm_mvfderiv_boundaryOriginalMap_le_BDFB
       Disjoint ((S.packet.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((S.packet.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij =>
     (hsep.1 i j hij).1
-  have hbd := S.packet.toBoundaryCollarPacket.sum_norm_mvfderiv_block_le
+  have hbd := S.packet.toBoundaryCollar.sum_norm_mvfderiv_block_le
     (cuspTolerance_le_thousandth _ _ _) hdisj norm_fderiv_boundaryBlock_le p v
   have hF := S.contMDiff_interiorMapW hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he p
-  have hB : ∀ bb, ContMDiffAt W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollarPacket.block bb) p :=
-    fun bb => S.packet.toBoundaryCollarPacket.contMDiff_block bb p
+  have hB : ∀ bb, ContMDiffAt W.model 𝓘(ℝ, ℝ × ℝ) ∞ (S.packet.toBoundaryCollar.block bb) p :=
+    fun bb => S.packet.toBoundaryCollar.contMDiff_block bb p
   have h := norm_mvfderiv_boundaryAugmentedMap_le (by simp) hF hB v hint hbd
   change ‖mvfderiv W.model (boundaryAugmentedMap S.interiorMapW
-    S.packet.toBoundaryCollarPacket.block) p v‖ ≤ _
+    S.packet.toBoundaryCollar.block) p v‖ ≤ _
   refine h.trans ?_
   unfold boundaryDerivBound
   nlinarith only [mul_nonneg hP0 hν]
@@ -496,7 +496,7 @@ theorem norm_mvfderiv_boundaryOriginalMap_le
     (v : TangentSpace W.model p) :
     ‖mvfderiv W.model S.toBoundarySupplyCore.boundaryOriginalMap p v‖ ≤
       boundaryDerivBound * Real.sqrt (g.inner p v v) :=
-  S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
+  S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he
     hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
     (S.toBoundarySupplyCore.geometric_cases_BIF.resolve_left hsep) p v
 

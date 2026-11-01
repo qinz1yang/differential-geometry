@@ -21,7 +21,7 @@ local instance carrierSmooth : IsManifold (𝓡∂ 3) ∞ Wc.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-local instance decEqLab_V32BC3d : DecidableEq Lab := Classical.decEq _
+local instance localFacesDecEqLab : DecidableEq Lab := Classical.decEq _
 
 theorem eq_of_phi_zero {c : rows.circle.Base} {f : Lab}
     (h : ∀ g : Lab, g ≠ f → phiL g c < 0) :
@@ -30,7 +30,7 @@ theorem eq_of_phi_zero {c : rows.circle.Base} {f : Lab}
   by_contra hne
   exact (h g hne).ne hg
 
-theorem localFaces_single_V32_BC3d (c : rows.circle.Base) (f : Lab)
+theorem exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero (c : rows.circle.Base) (f : Lab)
     (U : TopologicalSpace.Opens rows.circle.Base) (hcU : c ∈ U) (hz : phiL f c = 0)
     (hreg : mfderiv (𝓡 2) 𝓘(ℝ, ℝ) (phiL f) c ≠ 0)
     (hcb : ∀ c' ∈ U, (c' ∈ rows.circle.cbase ↔ phiL f c' ≤ 0))
@@ -56,9 +56,9 @@ theorem localFaces_single_V32_BC3d (c : rows.circle.Base) (f : Lab)
     ext c'
     constructor
     · rintro ⟨hU, hcb', h0⟩
-      exact ⟨hU, hcb', (fibre_iff_STR hcb').2 h0⟩
+      exact ⟨hU, hcb', (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcb').2 h0⟩
     · rintro ⟨hU, hcb', hs⟩
-      exact ⟨hU, hcb', (fibre_iff_STR hcb').1 hs⟩
+      exact ⟨hU, hcb', (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcb').1 hs⟩
   · intro v
     obtain ⟨w, hw⟩ := surjective_of_ne_zero hreg (v ⟨f, Finset.mem_singleton_self f⟩)
     refine ⟨w, funext fun k => ?_⟩
@@ -75,9 +75,9 @@ theorem localFaces_single_V32_BC3d (c : rows.circle.Base) (f : Lab)
       exact ⟨(hcb c' hU).2 (hle f (Finset.mem_singleton_self f)), hU⟩
   · intro g hg
     have hcm : c ∈ rows.circle.cbase := (hcb c hcU).2 hz.le
-    exact Finset.mem_singleton.2 (eq_of_phi_zero hother g ((fibre_iff_STR hcm).1 hg))
+    exact Finset.mem_singleton.2 (eq_of_phi_zero hother g ((fibre_subset_circleFaceSet_iff_phiL_eq_zero hcm).1 hg))
 
-theorem localFaces_corner_V32_BC3d (c : rows.circle.Base) (hV : phiVert c = 0)
+theorem exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero (c : rows.circle.Base) (hV : phiVert c = 0)
     (hB : phiBall c = 0) (hA : phiCusp c < 0) :
     ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
       ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
@@ -95,14 +95,14 @@ theorem localFaces_corner_V32_BC3d (c : rows.circle.Base) (hV : phiVert c = 0)
   obtain ⟨U, hcU, L, φ, hL, h1, h2, h3, h4, h5⟩ := localFaces_corner c hV hB hA
   refine ⟨U, hcU, L, φ, hL, h1, h2, h3, h4, h5, fun g hg => ?_⟩
   have hcm : c ∈ rows.circle.cbase := mem_cbase_L.2 ⟨hA.le, hV.le, hB.le⟩
-  have hz : phiL g c = 0 := (fibre_iff_STR hcm).1 hg
+  have hz : phiL g c = 0 := (fibre_subset_circleFaceSet_iff_phiL_eq_zero hcm).1 hg
   rw [hL]
   rcases lab_cases g with rfl | rfl | rfl
   · exact Finset.mem_insert_of_mem (Finset.mem_singleton_self _)
   · exact absurd hz hA.ne
   · exact Finset.mem_insert_self _ _
 
-theorem local_faces_V32_STR_BC3d : ∀ c ∈ frontier rows.circle.cbase,
+theorem exists_localFaces_of_mem_frontier : ∀ c ∈ frontier rows.circle.cbase,
     ∃ U : TopologicalSpace.Opens rows.circle.Base, c ∈ U ∧
       ∃ (L : Finset Lab) (φ : Lab → rows.circle.Base → ℝ),
         1 ≤ L.card ∧ L.card ≤ 2 ∧
@@ -129,7 +129,7 @@ theorem local_faces_V32_STR_BC3d : ∀ c ∈ frontier rows.circle.cbase,
       simp only [phiCusp, gCusp] at hA
       linarith
     have hB : phiBall c < 0 := cusp_ball c hA h3'
-    refine localFaces_single_V32_BC3d c labCusp (negOpen labVert labBall)
+    refine exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero c labCusp (negOpen labVert labBall)
       ⟨hV, hB⟩ hA (mfderiv_phiCusp_ne c) ?_ ?_
     · intro c' hU
       rw [mem_cbase_L]
@@ -146,11 +146,11 @@ theorem local_faces_V32_STR_BC3d : ∀ c ∈ frontier rows.circle.cbase,
   · by_cases hV : phiVert c = 0
     · by_cases hB : phiBall c = 0
       · obtain ⟨U, hcU, L, φ, -, rest⟩ :=
-          localFaces_corner_V32_BC3d c hV hB (lt_of_le_of_ne h1' hA)
+          exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero c hV hB (lt_of_le_of_ne h1' hA)
         exact ⟨U, hcU, L, φ, rest⟩
       · have hA' : phiCusp c < 0 := lt_of_le_of_ne h1' hA
         have hB' : phiBall c < 0 := lt_of_le_of_ne h3' hB
-        refine localFaces_single_V32_BC3d c labVert (negOpen labCusp labBall)
+        refine exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero c labVert (negOpen labCusp labBall)
           ⟨hA', hB'⟩ hV (mfderiv_phiVert_ne c) ?_ ?_
         · intro c' hU
           rw [mem_cbase_L]
@@ -171,7 +171,7 @@ theorem local_faces_V32_STR_BC3d : ∀ c ∈ frontier rows.circle.cbase,
         · exact h
       have hA' : phiCusp c < 0 := lt_of_le_of_ne h1' hA
       have hV' : phiVert c < 0 := lt_of_le_of_ne h2' hV
-      refine localFaces_single_V32_BC3d c labBall (negOpen labCusp labVert)
+      refine exists_localFaces_single_of_phiL_eq_zero_and_mfderiv_ne_zero c labBall (negOpen labCusp labVert)
         ⟨hA', hV'⟩ hB (mfderiv_phiBall_ne c) ?_ ?_
       · intro c' hU
         rw [mem_cbase_L]
@@ -203,7 +203,7 @@ theorem corner_V32_nonempty :
           circleFaceSet rows.slimPieces rows.edge g → g ∈ L) := by
   obtain ⟨e, -⟩ := corner_incidences
   obtain ⟨hB, hV, hA, -⟩ := corner_labels e
-  obtain ⟨U, hcU, L, φ, hL, -, -, rest⟩ := localFaces_corner_V32_BC3d (rimBase e.1) hV hB hA
+  obtain ⟨U, hcU, L, φ, hL, -, -, rest⟩ := exists_localFaces_corner_of_phiVert_phiBall_eq_zero_and_phiCusp_lt_zero (rimBase e.1) hV hB hA
   refine ⟨e, U, hcU, L, φ, ?_, rest⟩
   rw [hL]
   exact Finset.card_pair labVert_ne_labBall

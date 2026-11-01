@@ -58,7 +58,7 @@ theorem isPreconnected_circle_fibre (WF : BoundaryWholeFiberSpecV2b C Bs) {y : _
   obtain ⟨e⟩ := WF.circle_fibre y hy
   exact isPreconnected_of_homeomorph e
 
-theorem isPreconnected_fibre_V2b_BGR (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
+theorem isPreconnected_fibre_of_sourceBufferedFive (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
     (hst : st ≠ 1) {y : _} (hy : y ∈ Bs.base st) : IsPreconnected (Bs.fibre st y) := by
   fin_cases st
   · exact isPreconnected_circle_fibre WF hy
@@ -115,7 +115,7 @@ theorem saturated_frontier_fibre_subset {Bs : Bases C.toChain}
     hA ▸ disjoint_iUnion_frontier_interior P hcl hdisj
   intro st hst p hp q hq hpq hpA hqI
   have hy : C.toChain.stageMap st p ∈ Bs.base st := Bs.image_eq st ▸ mem_image_of_mem _ hp
-  have hZ := isPreconnected_fibre_V2b_BGR WF hst hy
+  have hZ := isPreconnected_fibre_of_sourceBufferedFive WF hst hy
   have hZF : ¬ (Bs.fibre st (C.toChain.stageMap st p) ∩
       (⋃ j, frontier (P j))).Nonempty := by
     rintro ⟨r, ⟨hrX, hr⟩, hrF⟩
@@ -147,8 +147,8 @@ theorem stageMap_saturated_on_of_defining {Bs : Bases C.toChain}
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-      Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+    ∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+      Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
         Bs.source st)) := by
   intro st hst
   ext q
@@ -164,8 +164,8 @@ theorem stageMap_saturated_on {Bs : Bases C.toChain}
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-      Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+    ∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+      Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
         Bs.source st)) := by
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   exact C.stageMap_saturated_on_of_defining WF Zd hrd hrd4 hrdc hprem hθ
@@ -176,7 +176,7 @@ theorem source_inter_preimage_slimBaseDomain_eq {Bs : Bases C.toChain}
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' Bs.slimBaseDomain =
-      C.toChain.M₁_BIFc ∩ Bs.source 2 :=
+      C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 :=
   (C.stageMap_saturated_on WF hεr hrd hrd4 hrdc hprem hθ 2 (by decide)).symm
 
 theorem exists_isOpen_inter_image_eq_singleton {Bs : Bases C.toChain}
@@ -275,7 +275,7 @@ theorem relFrontier_slimBaseDomain_subset_stageMap_frontier {Bs : Bases C.toChai
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-      C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) := by
+      C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) := by
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   exact relFrontier_image_subset (Bs.continuousOn_stageMap 2) (Bs.image_eq 2)
     (Bs.proper 2) C.toChain.isClosed_M₁ fun p hp q hq hpq hpM =>
@@ -316,7 +316,7 @@ theorem boundary_collar_certificate {Bs : Bases C.toChain}
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
     (((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -324,16 +324,16 @@ theorem boundary_collar_certificate {Bs : Bases C.toChain}
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤
+            S.packet.toBoundaryCollar.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v))) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall :=
   ⟨fun i => collar_block S.packet i,
@@ -384,7 +384,7 @@ theorem exists_boundary_collar_certificate
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
     (((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -392,16 +392,16 @@ theorem exists_boundary_collar_certificate
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤
+            S.packet.toBoundaryCollar.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v))) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall ) := by
   obtain ⟨C⟩ := h

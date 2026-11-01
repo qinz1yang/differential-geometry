@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedPresentationCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SeedRestrictionCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvaturePresentation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallParabolicCurvatureRestriction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HK03Bridge_S132
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.VectorThresholdBridge
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

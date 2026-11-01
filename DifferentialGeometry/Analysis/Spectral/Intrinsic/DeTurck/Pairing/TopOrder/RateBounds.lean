@@ -233,11 +233,11 @@ private theorem edge_lap_smul
       (I := I) (M := M) g W x v'
   simp only [v', ContinuousLinearEquiv.apply_symm_apply] at hleft hright
   rw [hleft,
-    DeTurckCoefficients.unitModel_smul_app (I := I) (M := M) g c
+    DeTurckCoefficients.unitModel_smul_apply (I := I) (M := M) g c
       (rawTensorConnLapSmooth (I := I) g 0 2 W) x v,
     hright,
     iteratedCovGrad_smul, operatorFieldApplication_smul_right,
-    DeTurckCoefficients.unitModel_smul_app (I := I) (M := M) g c
+    DeTurckCoefficients.unitModel_smul_apply (I := I) (M := M) g c
       (operatorFieldApply (I := I) (M := M) g 4 2
         (cometricDoubleTraceCoefficient (I := I) (M := M) g g)
         (iteratedCovGrad (I := I) g 0 2 2 W)) x v]
@@ -415,7 +415,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
   let D : SmoothCcTensor g 0 3 :=
     iteratedCovGrad (I := I) g 0 2 1 W
   have hP : ‖P‖ ≤ Real.sqrt C0 * delta * ‖W‖ := by
-    apply ric_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 4 0 2 P W
+    apply tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 4 0 2 P W
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x
     calc
@@ -433,7 +433,7 @@ theorem ricciDeTurckTopOrderPairing_upper_bound
         rw [mul_pow, Real.sq_sqrt hC0]
   have hP1 : ‖covGrad (I := I) (M := M) g 0 4 P‖ ≤
       Real.sqrt C1 * delta * ‖D‖ := by
-    apply ric_l2_of_riemannianFiberNormSq (I := I) (M := M) g 0 5 0 3
+    apply tensorL2Norm_le_of_riemannianFiberNormSq_le (I := I) (M := M) g 0 5 0 3
       (covGrad (I := I) (M := M) g 0 4 P) D
       (mul_nonneg (Real.sqrt_nonneg _) hdelta0')
     intro x

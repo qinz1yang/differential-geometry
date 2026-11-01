@@ -198,7 +198,7 @@ theorem ricciTensor_add_eq_sectionalCurvature_add_half_metricScalarAt_of_orthono
       (I := 𝓘(ℝ, E)) g x basis hON
   have hdiag (i : Fin 3) : ricciTensor (I := 𝓘(ℝ, E)) g x (basis i) (basis i) =
       ∑ a : Fin 3, Rm (basis a) (basis i) (basis i) (basis a) := by
-    have h := ricci_diag_eq_sum_rm04_diag_of_orthonormal (I := 𝓘(ℝ, E)) (M := M)
+    have h := ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal (I := 𝓘(ℝ, E)) (M := M)
       (Idx := Fin 3) g basis
       (metricRicci (I := 𝓘(ℝ, E)) (M := M) g)
       (metricRm13 (I := 𝓘(ℝ, E)) (M := M) g)

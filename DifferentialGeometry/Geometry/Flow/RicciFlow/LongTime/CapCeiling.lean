@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.Protection
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SLTLocalStaySeqP6SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDSupplyP6SB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaySequenceFirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabNoncollapsing
 
 set_option autoImplicit false
 

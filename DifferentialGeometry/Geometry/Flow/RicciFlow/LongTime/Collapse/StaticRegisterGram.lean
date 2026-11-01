@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -39,7 +39,7 @@ theorem exists_closed_realization_gram (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
-    ∃ T : ClosedStaticThresholds D, ClosedStrategyRefinesV4 T U.withGram ∧
+    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T U.withGram ∧
       ClosedStrategyBelow T U ∧ closedFamilyAtDensity K Wseq gseq T ∧
       ∀ R : ClosedStaticRegister D T, ∃ εr δ' Λz : ℝ, ∃ δ : ℝ, δ < δ' ∧ ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m), ∃ F : ClosedFamilyInstanceDensity K R M δ εr Λz,

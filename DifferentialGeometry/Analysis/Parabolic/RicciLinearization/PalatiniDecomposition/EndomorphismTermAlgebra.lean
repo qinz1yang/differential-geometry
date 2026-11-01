@@ -212,7 +212,7 @@ lemma palatiniConnectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothR
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 0))
           ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 1)))
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm (m 2)) := by
-  rw [connectionDifferenceLoweredCc_unitModel]
+  rw [unitModel_metricLoweredConnectionDifferenceCoefficient]
   rfl
 
 omit [I.Boundaryless] in

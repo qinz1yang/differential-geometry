@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.ClosedCutComponent
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
 
 set_option autoImplicit false
 

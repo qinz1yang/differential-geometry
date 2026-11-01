@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResFEngFS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResFThSFS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualFromRecentCutoff
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionDriverResidualReduction
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

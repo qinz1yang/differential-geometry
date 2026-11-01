@@ -23,12 +23,12 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem boundary_height_differential_eq_edge_coord {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n Lb : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →
@@ -62,14 +62,14 @@ theorem bcg02_edge_differential_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : 
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * (E.coord_BCG1 j hj y - E.coord_BCG1 j hj j)| < θ) ∧
+            a * (E.coordOfMem j hj y - E.coordOfMem j hj j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j)
-              x u - a * mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) x u| ≤
+              x u - a * mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) x u| ≤
             θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
               x u u) := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_edge_differential_of_split_on_BCG7 hθ hθ1 hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := edge_differential_of_split hθ hθ1 hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n Lb ĝ hK
     hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hσc0 hσcθ hbθ hεθ hwθ
@@ -240,7 +240,7 @@ theorem edge_differential_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs n Lb : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →
@@ -271,14 +271,14 @@ theorem edge_differential_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ) ∧
+            a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ) ∧
         ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
           ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j)
-              x u - a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord_BCG1 j hj) x u| ≤
+              x u - a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coordOfMem j hj) x u| ≤
             θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
               x u u) := by
-  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := bcg02_edge_differential_on_BCG7 hθ hθ1 hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := boundary_height_differential_eq_edge_coord hθ hθ1 hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs n Lb ĝ hK
     hΛ hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hσc0 hσcθ hbθ hεθ hwθ

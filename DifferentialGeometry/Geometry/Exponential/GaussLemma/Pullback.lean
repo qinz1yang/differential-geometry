@@ -494,7 +494,7 @@ private lemma speedSq_hasDerivAt_zero_of_geodesic
   have hmc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V V t₀
     hγC2.continuousAt hchartDeriv hVdiff hVdiff
   have hzero : covDerivAlong (I := I) g γ V t₀ = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hgeo
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t₀ hγC2 hgeo
   have hval : g.inner (γ t₀) (covDerivAlong (I := I) g γ V t₀) (V t₀)
         + g.inner (γ t₀) (V t₀) (covDerivAlong (I := I) g γ V t₀) = 0 := by
     rw [hzero]; simp
@@ -792,7 +792,7 @@ private lemma longitVelocityChartRep_differentiableAt_of_contDiffAt2
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [CompleteSpace E]
     [T2Space (TangentBundle I M)] in
-lemma launchSpeedSq_s_hasDerivAt
+lemma hasDerivAt_inner_add_smul_zero
     (g : SmoothRiemannianMetric I M) (p : M) (v w : E) :
     HasDerivAt (fun s : ℝ => g.inner p (v + s • w) (v + s • w))
       (2 * g.inner p v w) 0 := by
@@ -926,7 +926,7 @@ private lemma gauss_phi_hasDerivAt_of_variation
   have hφ_mc := metric_compat_hasDerivAt_inner_of_chartCurveDeriv (I := I) g γ V W t₀
     hγC2.continuousAt hchartDeriv hVdiff hWdiff
   have hVcov0 : covDerivAlong (I := I) g γ V t₀ = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t₀ hγC2 hγgeo
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t₀ hγC2 hγgeo
   have hWcov_eq : covDerivAlong (I := I) g γ W t₀
       = covDerivAlong (I := I) g (fun s : ℝ => F s t₀)
           (fun s : ℝ => mfderiv 𝓘(ℝ, ℝ) I (fun u : ℝ => F s u) t₀ (1 : ℝ)) 0 :=
@@ -1092,7 +1092,7 @@ private lemma gauss_phi_hasDerivAt
     rw [hcomp]
     have hbase : HasDerivAt (fun r : ℝ => g.inner p (v + r • w) (v + r • w))
         (2 * g.inner p v w) (gaussClamp δ 0) := by
-      rw [gaussClamp_zero δ]; exact launchSpeedSq_s_hasDerivAt (I := I) g p v w
+      rw [gaussClamp_zero δ]; exact hasDerivAt_inner_add_smul_zero (I := I) g p v w
     have hchain := hbase.comp 0 hclamp_deriv
     simpa only [mul_one] using hchain
   have hspeed_hasDerivAt : HasDerivAt

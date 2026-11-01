@@ -55,7 +55,7 @@ private local instance scalarFluxTensorRSFiberBundle (r s : ℕ) :
     FiberBundle (TensorRSModel r s ℝ E) (fun x : M => TensorRSSpace r s I x) :=
   Tensor0SBundle.tensorRSBundleFiber r s
 
-lemma grid_mono {a b : ℕ → ℝ}
+lemma antidiagonalTupleGrid_mono {a b : ℕ → ℝ}
     (ha : ∀ j, 0 ≤ a j) (hab : ∀ j, a j ≤ b j) (i : ℕ) :
     DifferentialGeometry.Combinatorics.antidiagonalTupleGrid a i ≤
       DifferentialGeometry.Combinatorics.antidiagonalTupleGrid b i := by
@@ -486,7 +486,7 @@ theorem scalarFlux_slab
           (fun j => riemannianFiberNormSq (I := I) (M := M) q 0 (2 + j) x
             ((iteratedCovGrad (I := I) q 0 2 j (P ((T : ℝ) - s))).toSection x)) i ≤
         DifferentialGeometry.Combinatorics.antidiagonalTupleGrid J i := by
-    apply grid_mono
+    apply antidiagonalTupleGrid_mono
     · intro j
       exact riemannianFiberNormSq_nonneg (I := I) (M := M) q 0 (2 + j) x _
     · intro j

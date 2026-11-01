@@ -37,7 +37,7 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem endoSlotZero_sub_h2
+theorem endoSlotZeroCcTensor_sub
     (g : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -154,7 +154,7 @@ private theorem h2Jet_sub
       ‖iteratedCovGrad (I := I) g r s j (-Z)‖ ^ 2) ≤ B ^ 2 := by
     simpa only [iteratedCovGrad_neg, norm_neg] using hZ
   simpa only [sub_eq_add_neg] using
-    amix_jet_sum2 (I := I) (M := M) g r s n W (-Z) A B hW hZneg
+    sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g r s n W (-Z) A B hW hZneg
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
@@ -176,11 +176,11 @@ private theorem h2Jet_sum4
   let CD : ℝ := Real.sqrt (2 * (C ^ 2 + D ^ 2))
   have hAB0 : 0 ≤ 2 * (A ^ 2 + B ^ 2) := by positivity
   have hCD0 : 0 ≤ 2 * (C ^ 2 + D ^ 2) := by positivity
-  have hAB := amix_jet_sum2 (I := I) (M := M)
+  have hAB := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M)
     g r s n W X A B hW hX
-  have hCD := amix_jet_sum2 (I := I) (M := M)
+  have hCD := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M)
     g r s n Y Z C D hY hZ
-  have hsum := amix_jet_sum2 (I := I) (M := M)
+  have hsum := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M)
     g r s n (W + X) (Y + Z) AB CD
     (by simpa only [AB, Real.sq_sqrt hAB0] using hAB)
     (by simpa only [CD, Real.sq_sqrt hCD0] using hCD)
@@ -713,12 +713,12 @@ theorem exists_lieCorrectionZeroMixedConnection_backgroundDifference_covariantJe
     lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne R A hR hA hP2 hP
   have h1 := hhalf g₁ P htie hδ_le hδ_nonneg hbound
     (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne) R A hR hA hP2 hP
-  have hsum := amix_jet_sum2 (I := I) (M := M) g₀ 2 2 3
+  have hsum := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g₀ 2 2 3
     (bgAmixHalf (I := I) (M := M) g₀ g₁ gB lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne)
     (bgAmixHalf (I := I) (M := M) g₀ g₁ gB
       (lieCorrectionZeroMixedConnectionTraceOutputSwapPermutation * lieCorrectionZeroMixedConnectionPermutationCycleZeroTwoOne))
     (B R * A) (B R * A) h0 h1
-  rw [bgAmix_eq (I := I) (M := M) g₀ g₁ gB, amix_jet_two]
+  rw [bgAmix_eq (I := I) (M := M) g₀ g₁ gB, sum_iteratedCovGrad_normSq_two_smul]
   calc
     4 * (∑ i ∈ Finset.range 3,
         ‖iteratedCovGrad (I := I) g₀ 2 2 i
@@ -1293,7 +1293,7 @@ theorem exists_lowerScaleZeroCoefficient_backgroundDifference_covariantJetNormSq
       ((lowerScaleActionCoefficients (I := I) (M := M) g₀ gB T hδ_lt hδ hδZ).zeroOrderCoefficient -
         (lowerScaleActionCoefficients (I := I) (M := M) g₀ g₀ T hδ_lt hδ hδZ).zeroOrderCoefficient) ≤ _
   rw [hdiff]
-  have hsum := amix_jet_sum2 (I := I) (M := M) g₀ 2 2 3 Cb F V Bf
+  have hsum := sum_iteratedCovGrad_normSq_add_le (I := I) (M := M) g₀ 2 2 3 Cb F V Bf
     hcorr' hfixed
   have hkey : 2 * (V ^ 2 + Bf ^ 2) ≤ (2 * (V + Bf)) ^ 2 := by
     nlinarith [mul_nonneg hV hBf, sq_nonneg V, sq_nonneg Bf]

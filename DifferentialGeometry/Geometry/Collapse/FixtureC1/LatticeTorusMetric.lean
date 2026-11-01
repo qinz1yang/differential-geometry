@@ -84,7 +84,7 @@ theorem le_edist_torPi (Λ : TorusPeriods) (x y : E3) (r : ℝ)
   refine le_edistOf_of_coveringMap_localPullMetric (euclideanMetric (E := E3))
     (torMetric Λ) (torPi_isLocalDiffeomorph Λ) (torPi_isCoveringMap Λ)
     (torMetric_localPull Λ) x (torPi Λ y) fun x' hx' => ?_
-  obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp hx'.symm
+  obtain ⟨n, hn⟩ := torPi_eq_iff.mp hx'.symm
   rw [riemannianEDistOf_euclid, hn]
   exact ENNReal.ofReal_le_ofReal (h n)
 

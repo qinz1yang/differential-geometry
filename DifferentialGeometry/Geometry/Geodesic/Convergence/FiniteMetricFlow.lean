@@ -57,7 +57,7 @@ theorem tendstoUniformlyOn_metricSpray_of_mapCPConvergenceOn
   let Psi : (E →L[ℝ] E →L[ℝ] E) × E → E × E := fun y => (y.2, -(y.1 y.2 y.2))
   have hPsi : Continuous Psi :=
     continuous_snd.prodMk ((continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd).neg
-  exact (Analysis.ODE.tendstoUniformlyOn_prodMk_aux hGammaC hsnd).comp_continuousAt_of_isCompact hK
+  exact (Analysis.ODE.tendstoUniformlyOn_prodMk hGammaC hsnd).comp_continuousAt_of_isCompact hK
     (fun y hy => ⟨mem_image_of_mem (Gamma bInf) (mem_image_of_mem Prod.fst hy),
       mem_image_of_mem Prod.snd hy⟩) (fun y _ => hPsi.continuousAt)
 

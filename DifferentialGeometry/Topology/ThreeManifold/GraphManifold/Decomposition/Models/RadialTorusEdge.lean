@@ -18,11 +18,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 local instance sphereSecondCountable : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
-local instance carrierCharts_EdgeX135 :
+local instance radialTorusEdgeCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
   inferInstanceAs (ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0})
 
-local instance carrierSmooth_EdgeX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
+local instance radialTorusEdge_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
   inferInstanceAs (IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0})
 
 def edgeCoreDefiner (p : SphereCarrier.{0}) : ℝ := cliffordHeight p - (-(3 / 4 : ℝ))

@@ -52,7 +52,7 @@ theorem sphereArcExitGlob_of_product (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -68,7 +68,7 @@ theorem sphereArcExitGlob_of_product (dec : BoundaryDecompositionV2b C.toChain)
       ∃ hI : slimModelIsInterval x.model, ∀ b : Bool,
         x.slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ'.toFun (iccEnd b)} ∧
         (x.endKind b hI = none ↔ γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
         (x.endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
           (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
             ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y)) := by
@@ -88,7 +88,7 @@ theorem torusArcExitGlob_of_product (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -104,7 +104,7 @@ theorem torusArcExitGlob_of_product (dec : BoundaryDecompositionV2b C.toChain)
       ∃ hI : slimModelIsInterval x.model, ∀ b : Bool,
         x.slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ'.toFun (iccEnd b)} ∧
         (x.endKind b hI = none ↔ γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
         (x.endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
           (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
             ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y)) := by
@@ -124,7 +124,7 @@ theorem exists_slimArcExit_glob (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -134,7 +134,7 @@ theorem exists_slimArcExit_glob (dec : BoundaryDecompositionV2b C.toChain)
       ∃ hI : slimModelIsInterval x.model, ∀ b : Bool,
         x.slice b = dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {γ'.toFun (iccEnd b)} ∧
         (x.endKind b hI = none ↔ γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-          (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+          (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
         (x.endKind b hI = none → ∃ a : BoundaryAmbient S.IntTag
           (Fin S.packet.cusp.count) → ℝ, ContDiff ℝ ∞ a ∧
             ∀ y, x.endFn b hI y = a (C.toChain.stageMap 2 y)) := by

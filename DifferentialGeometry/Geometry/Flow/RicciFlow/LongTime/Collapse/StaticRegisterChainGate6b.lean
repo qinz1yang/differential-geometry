@@ -30,7 +30,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (A : SmoothStageBases74 S) (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
 
 theorem closed_rows_gate6b (hK : 5 ≤ K)
-    (faces : EDP05HorizontalExitU74 (S.stagesAtZ B hT hεr A)
+    (faces : JunctionFaceExitWithCharts (S.stagesAtZ B hT hεr A)
       (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
         (S.slimExitAt2 B hT hεr A hK))
       (S.edgeExitAtZ B hT hNb hcw hεr A Htail)

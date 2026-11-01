@@ -83,7 +83,7 @@ lemma scalarOnE_mdifferentiableWithinAt
     hcont.differentiableWithinAt (by simp)
   exact hdiff.mdifferentiableWithinAt
 
-lemma mfderiv_extChartAt_chartBasisVecFiber'
+lemma mfderiv_extChartAt_chartBasisVecFiber
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source)
     (i : Fin (Module.finrank ℝ E)) :
     mfderiv I 𝓘(ℝ, E) (extChartAt I α) x
@@ -117,13 +117,13 @@ lemma mfderivWithin_extChartAt_open (α : M) {x : M}
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma mfderivWithin_chart_source_of_mdiff'
+lemma mfderivWithin_chart_source
     (α : M) {x : M} (hx : x ∈ (chartAt H α).source) (f : M → ℝ) :
     mfderivWithin I 𝓘(ℝ, ℝ) f (chartAt H α).source x = mfderiv I 𝓘(ℝ, ℝ) f x :=
   mfderivWithin_of_isOpen (chartAt H α).open_source hx
 
 omit [Module.Finite ℝ E] in
-lemma mfderiv_factor_through_extChartAt'
+lemma mfderiv_factor_through_extChartAt
     (α : M) {f : M → ℝ} (hf : ContMDiff I 𝓘(ℝ, ℝ) ∞ f)
     {x : M} (hx : x ∈ (chartAt H α).source)
     (v : TangentSpace I x) :
@@ -182,7 +182,7 @@ lemma mfderiv_factor_through_extChartAt'
             (extChartAt I α : M → E)) s x =
         mfderiv I 𝓘(ℝ, ℝ) (Function.comp (scalarOnE (I := I) α f)
             (extChartAt I α : M → E)) x :=
-    mfderivWithin_chart_source_of_mdiff' (I := I) α hx _
+    mfderivWithin_chart_source (I := I) α hx _
   have hgoal_full :
       mfderiv I 𝓘(ℝ, ℝ) f x =
         (mfderivWithin 𝓘(ℝ, E) 𝓘(ℝ, ℝ) (scalarOnE (I := I) α f)
@@ -207,9 +207,9 @@ lemma mfderiv_chartBasisVecFiber_within_of_smooth
       partialDerivWithin (E := E) (extChartAt I α).target i
         (scalarOnE (I := I) α f) ((extChartAt I α) x) := by
   classical
-  rw [mfderiv_factor_through_extChartAt' (I := I) α hf hx
+  rw [mfderiv_factor_through_extChartAt (I := I) α hf hx
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i x)]
-  rw [mfderiv_extChartAt_chartBasisVecFiber' (I := I) α hx i]
+  rw [mfderiv_extChartAt_chartBasisVecFiber (I := I) α hx i]
   rfl
 
 lemma inner_gradChartLocalWithin_chartBasis
@@ -471,7 +471,7 @@ private lemma gradChartLocalWithin_contMDiffOn_total
   exact hsum
 
 omit [Module.Finite ℝ E] in
-lemma isOpen_interior_M' : IsOpen (I.interior M) :=
+lemma isOpen_interior : IsOpen (I.interior M) :=
   I.isOpen_interior (M := M) (n := ∞)
     (by exact (by decide : (∞ : WithTop ℕ∞) ≠ 0))
 

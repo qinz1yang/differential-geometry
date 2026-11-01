@@ -33,7 +33,7 @@ lemma tangent_symmL_self_eq_one (α : M) :
     (by rw [tangentBundleCore_baseSet, coe_achart]; exact mem_chart_source H α) v
 
 omit [Module.Finite ℝ E] in
-lemma tangent_clmAt_self_eq_one (α : M) :
+lemma tangent_continuousLinearMapAt_self_eq_one (α : M) :
     (trivializationAt E (TangentSpace I) α).continuousLinearMapAt ℝ α =
       (1 : E →L[ℝ] E) := by
   rw [TangentBundle.continuousLinearMapAt_trivializationAt_eq_core
@@ -140,7 +140,7 @@ theorem tangentCoordChangeL_entry_eq_symmL_entry_self
         ((trivializationAt E (TangentSpace I) α).symmL ℝ b₀ w)) =
     φ
       ((trivializationAt E (TangentSpace I) α).symmL ℝ b₀ w) := by
-  have h := tangent_clmAt_self_eq_one (I := I) b₀
+  have h := tangent_continuousLinearMapAt_self_eq_one (I := I) b₀
   rw [h]
   rfl
 

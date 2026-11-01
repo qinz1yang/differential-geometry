@@ -158,20 +158,20 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realInverse_geodesicFlow_on_interval (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q)
     {T : ℝ} (hT : 0 ≤ T) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    let alpha := fun s => j.symm (intrinsicGeodesic g realMetricNorm q w s)
+    let alpha := fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)
     ∀ t ∈ Icc 0 T,
       (DifferentialGeometry.velocityLift alpha 0, t) ∈ g.geodesicFlowDomain ∧
       g.geodesicFlow (DifferentialGeometry.velocityLift alpha 0) t =
         DifferentialGeometry.velocityLift alpha t := by
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-  apply inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval g g realMetricNorm j
+  apply inverseIntrinsicGeodesic_eq_geodesicFlow_on_interval g g isMetricNorm_euclideanMetric j
   · intro x hx v w'
     change g.inner x v w' = g.inner x (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x v)
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x w')

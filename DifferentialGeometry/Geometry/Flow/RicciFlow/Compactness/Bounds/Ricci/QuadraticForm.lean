@@ -47,7 +47,7 @@ theorem ricci_quadratic_form_on_unit_vector_le_of_solution
             (vec4 (I := I) (basis a) (basis i) (basis j) (basis a)) := by
     intro i j
     have h :=
-      ricci_diag_eq_sum_rm04_diag_of_orthonormal (I := I) (S.base.metric t) basis
+      ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal (I := I) (S.base.metric t) basis
         (S.ricci t) (S.base.rm13 t) (S.base.rm04 t)
         (DifferentialGeometry.RicciFlow.ricciTraceOfSolution (I := I) S t)
         (DifferentialGeometry.RicciFlow.solution_rm04LowersRm13At (I := I) S t x) hON i j

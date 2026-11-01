@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCons2FIX2
+import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexCurveDisk
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexNotion
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.PreparedSheetComplexSubdiv
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SingularCell
@@ -43,14 +43,14 @@ structure IsPlanarInterface (f : C(closedDisk, M)) (F : ℂ → M)
         (-(show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F w))) →
     ∃ v ∈ T.vertices, α v = z
   nodal : ∀ z ∈ Metric.ball (0 : ℂ) 1, ∀ w ∈ Metric.ball (0 : ℂ) 1, z ≠ w → F z = F w →
-    IsCollisionNodal_FIX2 (E := E) F z w
+    IsCollisionNodalHalfOpen (E := E) F z w
 
 omit [FiniteDimensional ℝ E] [IsManifold 𝓘(ℝ, E) ∞ M] in
-theorem IsPreparedSheetComplex_FIX2.toPlanarInterface {f : C(closedDisk, M)} {F : ℂ → M}
+theorem IsCollaredPreparedSheetComplex.toPlanarInterface {f : C(closedDisk, M)} {F : ℂ → M}
     {T : _root_.Geometry.SimplicialComplex ℝ ℂ} {α : ℂ → ℂ} {N : ℕ}
     {A : _root_.Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin N))}
     {φ : ℂ → EuclideanSpace ℝ (Fin N)} {h : EuclideanSpace ℝ (Fin N) → M}
-    (hprep : IsPreparedSheetComplex_FIX2 (E := E) f F T α N A φ h) :
+    (hprep : IsCollaredPreparedSheetComplex (E := E) f F T α N A φ h) :
     IsPlanarInterface (E := E) f F T α where
   faces_finite := hprep.faces_finite
   dim_le := hprep.dim_le
@@ -121,7 +121,7 @@ theorem curve2_planar_interface :
       intro h
       have := congrArg Complex.re h
       norm_num [tri] at this
-    have hgV : triGauge tri = 1 := triGauge_V1_FIX
+    have hgV : triGauge tri = 1 := triGauge_tri
     have hα1 : ‖radialGrid tri‖ = 1 := by rw [norm_radialGrid, hgV]
     set u : ℂ := (1 / 2 : ℝ) • tri with hu
     set u' : ℂ := (3 / 4 : ℝ) • tri with hu'

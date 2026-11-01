@@ -889,7 +889,7 @@ private lemma jointChristoffelPartial_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma jointRiemann_continuousOn
+lemma chartRiemannTensor_joint_continuousOn
     (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
@@ -930,7 +930,7 @@ lemma jointRiemann_continuousOn
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma jointRicci_continuousOn
+lemma chartRicciTensor_joint_continuousOn
     (hgood : ∀ q ∈ Sp, q.2 ∈ chartLeviCivitaGoodSet (I := I) α)
     (h0 : ∀ a b : Fin (Module.finrank ℝ E),
       ContinuousOn (fun q : ℝ × M => iteratedFDeriv ℝ 0
@@ -951,7 +951,7 @@ lemma jointRicci_continuousOn
     funext q; rw [chartRicciTensor_def]
   rw [heq]
   refine continuousOn_finsetSum _ (fun j _ => ?_)
-  exact jointRiemann_continuousOn g_DT α Sp hgood h0 h1 h2 i j k j
+  exact chartRiemannTensor_joint_continuousOn g_DT α Sp hgood h0 h1 h2 i j k j
 
 end JointRicciContinuity
 
@@ -1042,7 +1042,7 @@ theorem moving_chartCoord_jointContinuousWithinAt
     rw [hF, e.apply_eq_prod_continuousLinearEquivAt ℝ _ hbase0,
       e.coe_continuousLinearEquivAt_eq (R := ℝ) hbase0]
 
-lemma cwa_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
+lemma continuousWithinAt_finset_sum {ι : Type*} {N : Type*} [AddCommMonoid N] [TopologicalSpace N]
     [ContinuousAdd N] {f : ι → ℝ → N} (s : Finset ι) {t : Set ℝ} {x : ℝ}
     (h : ∀ i ∈ s, ContinuousWithinAt (f i) t x) :
     ContinuousWithinAt (fun a : ℝ => ∑ i ∈ s, f i a) t x := by
@@ -1201,8 +1201,8 @@ theorem gfam_inner_continuous_on
             (mfderiv I I (Φ_fam s : M → M) x w))) j *
         DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I) (g_DT s) α i j
           (extChartAt I α ((Φ_fam s : M → M) x))) (Set.Ico 0 T) s₀ := by
-    refine cwa_finset_sum _ (fun i _ => ?_)
-    refine cwa_finset_sum _ (fun j _ => ?_)
+    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun i _ => ?_)
+    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun j _ => ?_)
     exact ((hcoordV i).mul (hcoordW j)).mul (hgram i j)
   refine hsumcont.congr_of_eventuallyEq ?_ ?_
   · have hbnhds : e.baseSet ∈ nhds ((Φ_fam s₀ : M → M) x) := e.open_baseSet.mem_nhds hbase0
@@ -1285,7 +1285,7 @@ theorem ricci_gfam_continuous_on
         (fun s : ℝ => chartRicciTensor (I := I) (g_DT s) α p q
           (extChartAt I α ((Φ_fam s : M → M) x))) (Set.Ico 0 T) s₀ := by
     intro p q
-    have hjoint := jointRicci_continuousOn g_DT α Sp hgoodSp
+    have hjoint := RicciFlow.JointRicciContinuity.chartRicciTensor_joint_continuousOn g_DT α Sp hgoodSp
       (hjet 0 (by norm_num)) (hjet 1 (by norm_num)) (hjet 2 (by norm_num)) p q
     have hpair : ContinuousWithinAt (fun s : ℝ => (s, (Φ_fam s : M → M) x))
         (Set.Ico 0 T) s₀ :=
@@ -1327,8 +1327,8 @@ theorem ricci_gfam_continuous_on
             (mfderiv I I (Φ_fam s : M → M) x w))) q *
         chartRicciTensor (I := I) (g_DT s) α p q
           (extChartAt I α ((Φ_fam s : M → M) x))) (Set.Ico 0 T) s₀ := by
-    refine cwa_finset_sum _ (fun p _ => ?_)
-    refine cwa_finset_sum _ (fun q _ => ?_)
+    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun p _ => ?_)
+    refine RicciFlow.MovingPushforwardContinuity.continuousWithinAt_finset_sum _ (fun q _ => ?_)
     exact ((hcoordV p).mul (hcoordW q)).mul (hric p q)
   refine hsumcont.congr_of_eventuallyEq ?_ ?_
   · have hgnhds : chartLeviCivitaGoodSet (I := I) α ∈ nhds ((Φ_fam s₀ : M → M) x) :=
@@ -1421,7 +1421,7 @@ theorem ricciChartFrameComp_jointContinuousOn [I.Boundaryless]
       ricciTensor (I := I) (g_DT q.1) q.2
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i q.2)
         (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j q.2)) Sp :=
-  (JointRicciContinuity.jointRicci_continuousOn g_DT α Sp hgood h0 h1 h2 i j).congr
+  (JointRicciContinuity.chartRicciTensor_joint_continuousOn g_DT α Sp hgood h0 h1 h2 i j).congr
     (fun q hq => ricciTensor_chartBasisVec_alpha_eq (I := I) (g_DT q.1) α i j (hgood q hq))
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]

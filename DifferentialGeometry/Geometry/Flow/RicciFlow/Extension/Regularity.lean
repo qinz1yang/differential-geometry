@@ -824,7 +824,7 @@ theorem rm04Cont_of_joint [I.Boundaryless]
             DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I) (g q.1) x₀ q.2 (idx 3) l)
       (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) := by
     refine continuousOn_finsetSum _ (fun l _ => ?_)
-    refine (JointRicciContinuity.jointRiemann_continuousOn (I := I) g x₀
+    refine (JointRicciContinuity.chartRiemannTensor_joint_continuousOn (I := I) g x₀
         (J ×ˢ chartLeviCivitaGoodSet (I := I) x₀) (fun q hq => hq.2)
         (fun a' b' => chartGram_jet_set
           (I := I) g J hJ x₀ hsmooth subset_rfl 0 (by omega) a' b')

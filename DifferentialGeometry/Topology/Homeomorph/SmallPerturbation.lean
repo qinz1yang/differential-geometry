@@ -36,7 +36,7 @@ theorem locallyFinite_frontier {X : Type*} [TopologicalSpace X]
 
 end CompactExhaustion
 
-theorem exists_continuous_pos_ball_subset_component {X : Type*} [MetricSpace X]
+theorem exists_continuous_pos_closedBall_subset_connectedComponent {X : Type*} [MetricSpace X]
     [LocallyConnectedSpace X] :
     ∃ δ : C(X, ℝ), (∀ x, 0 < δ x) ∧
       ∀ x, Metric.closedBall x (δ x) ⊆ connectedComponent x := by
@@ -99,7 +99,7 @@ theorem exists_continuous_pos_surjective_of_dist_lt {X : Type*} [MetricSpace X]
   obtain ⟨δ₁, hδ₁pos, hδ₁⟩ := Metric.exists_continuous_real_forall_closedBall_subset
     (fun i => isClosed_frontier (s := K (i + 1)))
     (fun i => (K.isCompact i).isClosed.isOpen_compl) hdis (DifferentialGeometry.Topology.CompactExhaustion.locallyFinite_frontier K)
-  obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := exists_continuous_pos_ball_subset_component (X := X)
+  obtain ⟨δ₂, hδ₂pos, hδ₂⟩ := exists_continuous_pos_closedBall_subset_connectedComponent (X := X)
   refine ⟨⟨fun x => min (δ₁ x) (δ₂ x), δ₁.continuous.min δ₂.continuous⟩,
     fun x => lt_min (hδ₁pos x) (hδ₂pos x), ?_⟩
   intro g hg hinj hopen hclose
@@ -119,7 +119,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 export DifferentialGeometry.Topology (image_frontier_of_continuous_injective_isOpenMap_of_isCompact exists_continuous_pos_surjective_of_dist_lt)
 
-theorem exists_continuous_pos_ball_subset_open {Y : Type*} [MetricSpace Y]
+theorem exists_continuous_pos_ball_subset_of_isOpen {Y : Type*} [MetricSpace Y]
     {V : Set Y} (hV : IsOpen V) :
     ∃ δ : C(V, ℝ), (∀ x, 0 < δ x) ∧ ∀ x : V, Metric.ball (x : Y) (δ x) ⊆ V := by
   by_cases hne : Vᶜ.Nonempty
@@ -162,7 +162,7 @@ theorem exists_continuousOn_pos_image_eq_of_dist_lt
   let : LocallyPathConnectedSpace V := hV.locallyPathConnectedSpace
   let L : CompactExhaustion V := compactExhaustionHomeomorph K e
   obtain ⟨δ, hδpos, hδ⟩ := exists_continuous_pos_surjective_of_dist_lt L
-  obtain ⟨r, hrpos, hr⟩ := exists_continuous_pos_ball_subset_open hV
+  obtain ⟨r, hrpos, hr⟩ := exists_continuous_pos_ball_subset_of_isOpen hV
   let ε : X → ℝ := fun x => if hx : x ∈ U then
     min (φ x) (min (r (e ⟨x, hx⟩)) (δ (e ⟨x, hx⟩))) else 0
   have hε : ∀ x : U, ε x = min (φ x) (min (r (e x)) (δ (e x))) := by

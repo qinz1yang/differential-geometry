@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.Ehresmann.BoundaryEndpointTransport
+import DifferentialGeometry.Topology.Ehresmann.BoundaryLevelTransport
 import DifferentialGeometry.Topology.Ehresmann.SphereBoundaryDegree
 
 noncomputable section

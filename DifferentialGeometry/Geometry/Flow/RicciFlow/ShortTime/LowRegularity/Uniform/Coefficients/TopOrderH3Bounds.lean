@@ -691,7 +691,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       riemannianFiberNormSq (I := I) (M := M) g 6 2 x
         ((cometricDoublePairTraceCoefficient (I := I) (M := M) g gm).toSection x) ≤ (Ct ^ 2) ^ 2 := by
     intro x
-    rw [IntrinsicSpectral.lcvPair_eq]
+    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
     calc
       _ ≤ riemannianFiberNormSq (I := I) (M := M) g 4 2 x (T2.toSection x) *
           riemannianFiberNormSq (I := I) (M := M) g 6 4 x (T4.toSection x) :=
@@ -705,7 +705,7 @@ theorem cometricDoublePairTraceCoefficient_h3_uniform
       ‖iteratedCovGrad (I := I) g 6 2 j
         (cometricDoublePairTraceCoefficient (I := I) (M := M) g gm)‖ ^ 2) ≤
       K * (1 + N) ^ 2 := by
-    rw [IntrinsicSpectral.lcvPair_eq]
+    rw [IntrinsicSpectral.cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace]
     refine hraw.trans ?_
     calc
       Ca * (Ct ^ 2 * (∑ j ∈ Finset.range 4,
@@ -911,7 +911,7 @@ private theorem perm_left_jet_four_le
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem conn_low_nf
+theorem connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc
     (g gm : SmoothRiemannianMetric I M) :
     RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm =
       ccOperatorFieldComp (I := I) (M := M) g 3 3 3
@@ -1148,7 +1148,7 @@ theorem ricciConnectionPrincipalCoefficient_h3_uniform
       ‖iteratedCovGrad (I := I) g 3 3 j
         (RicciDeTurckLowOrder.connectionDifferenceLowOrderOperator (I := I) (M := M) g gm)‖ ^ 2) ≤
         10 * (n * (Cf * (1 + N)) ^ 2) := by
-    rw [conn_low_nf (I := I) (M := M) g gm, hYeq]
+    rw [connectionDifferenceLowOrderOperator_eq_permCoeff_comp_slotInsertEndoCc (I := I) (M := M) g gm, hYeq]
     exact (perm_left_jet_four_le (I := I) (M := M) g
       RicciDeTurckLowOrder.connectionDifferenceLowOrderPermutation Y).trans hY
   have hdag : (∑ j ∈ Finset.range 4,

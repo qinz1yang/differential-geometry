@@ -184,7 +184,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
       ((volume : Measure EuclN).restrict (Kα (I := I) (M := M) α)) := by
   classical
   obtain ⟨C, hC_bd⟩ :=
-    DiffChartEffectiveSource.exists_bound_continuousOn_compact (I := I) (M := M) (α := α)
+    DiffChartEffectiveSource.exists_abs_bound_of_continuousOn_compact (I := I) (M := M) (α := α)
       hh_contOn (Kα_compact (I := I) (M := M) α)
       (Kα_subset_target (I := I) (M := M) α)
   have h_meas :
@@ -200,7 +200,7 @@ private lemma memLp_two_continuousOn_mul_on_Kα
     refine Filter.Eventually.of_forall ?_
     intro y hy
     exact hC_bd y hy
-  exact DiffChartEffectiveSource.memLp_two_of_bounded_mul (h := h) h_meas h_ae_bd hf
+  exact DiffChartEffectiveSource.memLp_two_mul_of_bounded (h := h) h_meas h_ae_bd hf
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [T2Space M] [SigmaCompactSpace M] in
 private lemma weightedInvGramSecondDerivOnEuclid_partial_continuousOn
@@ -752,7 +752,7 @@ theorem fChartEffectiveTwice_memLp_two_weighted
     congr 1
     exact Set.inter_eq_self_of_subset_left hK_in
   rw [h_double_restrict]
-  refine DiffChartEffectiveSource.memLp_chartPulledWeighted_restrict_of_volume_restrict
+  refine DiffChartEffectiveSource.memLp_chartPulledWeighted_of_memLp_volume
     (g := g) (α := α) hK_compact hK_meas hK_in ?_
   exact fChartEffectiveTwiceNumerator_div_density_memLp_vol_K
     (I := I) (M := M) g α l₁ l₂ hu_h

@@ -595,7 +595,7 @@ theorem edge_assemble (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
   · intro a ha y hy
     convert herr a ha y hy using 3
 
-theorem cgp07_edge_of_graph_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem edge_chart_one_sheet_of_graph (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset)
     (sgn cc : CGPTag P.toLocalChartFamily P.zero → ℝ) (hsgn : ∀ t, |sgn t| ≤ 1)
     (hcl : ∀ x ∈ ball j.1 (100 * Δ * ρ j.1), |P.edge.coord j.1 x| ≤ 8 * Δ →
@@ -666,7 +666,7 @@ theorem edge_chart_one_sheet (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg
             ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafEdgeVector P.toLocalChartFamily P.zero j)) ⁻¹'
               K) := by
   obtain ⟨sgn, cc, hsgn, hcl⟩ := R.edge j.1 ((Set.Finite.mem_toFinset _).mp j.2)
-  exact C.cgp07_edge_of_graph_BAS R j sgn cc hsgn hcl
+  exact C.edge_chart_one_sheet_of_graph R j sgn cc hsgn hcl
 
 end Gaf02Chain
 

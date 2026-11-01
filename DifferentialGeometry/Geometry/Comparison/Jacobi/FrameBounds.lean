@@ -53,7 +53,7 @@ theorem intrinsicRm04Bound_of_curvature_le
   exact (hbound.trans (ENNReal.ofReal_le_ofReal htlen)).trans_lt
     ((ENNReal.ofReal_lt_ofReal_iff_of_nonneg (norm_nonneg z)).2 hz)
 
-lemma local_quarter_models {A s : ℝ} (hs : 0 ≤ s)
+lemma gronwallBound_quarter_bounds {A s : ℝ} (hs : 0 ≤ s)
     (herr : gronwallBound 0 (max A 1) A 1 ≤ 1 / 4) :
     s + gronwallBound 0 (max A 1) (A * s) 1 ≤ (5 / 4) * s ∧
       (3 / 4) * s ≤ s - gronwallBound 0 (max A 1) (A * s) 1 := by
@@ -88,7 +88,7 @@ theorem intrinsicFrameMetric_bounds_of_gronwall
   have herror : gronwallBound 0 (max A 1) A 1 ≤ 1 / 4 := by
     simpa only [A, u, normalFrame_normSq, Fintype.card_fin] using herr
   obtain ⟨hmodelLe, hmodelGe⟩ :=
-    local_quarter_models (s := ‖v‖) (norm_nonneg _) herror
+    gronwallBound_quarter_bounds (s := ‖v‖) (norm_nonneg _) herror
   have hODE := intrinsicJacobi_ode (I := I) g hEnorm p u w hK
     (DifferentialGeometry.Geometry.Comparison.Jacobi.intrinsicRm04Bound_of_curvature_le (I := I) g hEnorm p hRm hz)
   obtain ⟨hupper, hlower⟩ := intrinsicJacobi_bounds (I := I) g hEnorm p u w
@@ -125,7 +125,7 @@ theorem intrinsicFrameMetric_bounds_of_gronwall
   rw [hmetric]
   constructor <;> nlinarith [sq_nonneg ‖v‖]
 
-lemma local_exists_pos_mul_sq_le {S κ : ℝ} (hκ : 0 < κ) :
+lemma exists_pos_mul_sq_le {S κ : ℝ} (hκ : 0 < κ) :
     ∃ r : ℝ, 0 < r ∧ S * r ^ 2 ≤ κ := by
   let T : ℝ := max S 1
   have hT : 0 < T := lt_of_lt_of_le zero_lt_one (le_max_right S 1)
@@ -146,7 +146,7 @@ theorem exists_uniform_intrinsicFrame_gronwall_scale (n : ℕ) {R K : ℝ}
     exists_gron_smallK (B₀ := (1 / 4 : ℝ)) (D := 1) (by norm_num) (by norm_num)
   let S : ℝ := Real.sqrt (n : ℝ) * K
   have hS : 0 ≤ S := mul_nonneg (Real.sqrt_nonneg _) hK
-  obtain ⟨r₀, hr₀, hcap⟩ := local_exists_pos_mul_sq_le (S := S) hκ
+  obtain ⟨r₀, hr₀, hcap⟩ := exists_pos_mul_sq_le (S := S) hκ
   refine ⟨min R r₀, lt_min hR hr₀, min_le_left _ _, ?_⟩
   intro s hs hsr
   have hsq : s ^ 2 ≤ r₀ ^ 2 :=

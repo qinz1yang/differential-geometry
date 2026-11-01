@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestJointPrefixAssembleP6HP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlots
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StageRescaling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.LongTime (p6CoarseC p6FineEta p6FineEta_pos 
 
 namespace ObservedHistory
 
-theorem hrestP_of_slots_gate_P6F4 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem beyond_last_event_or_no_spatial_canonical_witness_of_slots_gate_and_neck_radius_bound {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {T₀ Qt : ℕ → ℝ}
     {ε C1 C2 : ℝ} {Ctime : ℝ≥0} {C1f C2f m η₁ C1₁ C2₁ : ℝ} {kk : ℕ} {Ctime₁ : ℝ≥0}
     (hcapWL : ∀ (ind : ℕ → ℕ) (c : ℕ → ℝ) (hc : ∀ k, 0 < c k),

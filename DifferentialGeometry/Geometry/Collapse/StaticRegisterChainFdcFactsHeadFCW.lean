@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFdcCaps74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainNumerics74
 import DifferentialGeometry.Geometry.Fibration.StageChainCutChoiceSlimRNUM
 import DifferentialGeometry.Geometry.Fibration.StageChainZeroExclusionM1Applications
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 import DifferentialGeometry.Geometry.Collapse.CurvatureScale
 import DifferentialGeometry.Geometry.Collapse.GraphManifold
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
@@ -17,12 +17,12 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbBinding
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Realization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ValidityRows
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyDensity
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterThresholdValidityRows
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 import DifferentialGeometry.Geometry.Comparison.Volume.FirstCrossingScale
 import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
@@ -56,8 +56,8 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
@@ -68,7 +68,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
               ClosedFdcMemberFacts74 S B := by
   classical
   have h2 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
-    eventually_fdc02_M1_C14Z_EFC h.1 h.2.1 h.2.2.1 h.2.2.2
+    eventually_edge_compact_domain_of_zero_excluded h.1 h.2.1 h.2.2.1 h.2.2.2
   choose! Lc₂ η₂ hLc₂ hη₂ w₂ hw₂ ht₂ using h2
   have h4 := fun (Δ β₂ Λ : ℝ) (h : 100 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < Λ) =>
     eventually_fdc04 h.1 h.2.1 h.2.2.1 h.2.2.2
@@ -80,8 +80,8 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       (fun Δ β₂ Λ => min (w₂ Δ β₂ Λ) (w₄ Δ β₂ Λ)))
   obtain ⟨T, hTU', hH, hlc18, hfam⟩ :=
     exists_oriented_closed_realization K hK A hA Wseq gseq hf hg U'
-  have hTU := hTU'.trans_RGC hU'U
-  have hT0 := hTU.trans_RGC (ClosedStaticThresholds.withFdcCaps_refines _ _ _ _)
+  have hTU := hTU'.trans hU'U
+  have hT0 := hTU.trans (ClosedStaticThresholds.withFdcCaps_refines _ _ _ _)
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   have hb : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)) :=
     hT0.below
@@ -89,13 +89,13 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   have hsc : ClosedStrategyBelow T (scaleStrategy (earlyDataShared K)) :=
     hrows.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
       (ClosedStaticThresholds.inf_below_left _ _))
-  have hv : PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T :=
+  have hv : PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T :=
     ⟨⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hlc18, hT0.I₁_eq, fun m p => by
       rw [hH m]
       exact closed_standing_clauses K A Wseq gseq hg m p, fun _ => hfam.toDensity.toUnorientedFamily⟩,
       hC, closedScaleBudget_of_below hsc,
       fun _ _ _ _ hεr hΛz _ _ F => closedRowOuts_of_below hC hrows F hεr hΛz⟩
-  refine ⟨T, hT0, hv, hT0.Nb_eq, hT0.cw_eq, exists_closedRegisterV4 _ T, fun R => ?_⟩
+  refine ⟨T, hT0, hv, hT0.Nb_eq, hT0.cw_eq, exists_closedStaticRegister _ T, fun R => ?_⟩
   obtain ⟨εrF, δ'F, ΛzF, hF⟩ := hfam
   obtain ⟨hεr0, hεr14, hεrε₀, -, -, hΛz, δc, -, -, ht⟩ := hF R
   generalize εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
@@ -175,7 +175,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   have hLmax : max (Lc₂ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ)
       (Lc₄ R.later.excl.Δ R.later.excl.β₂ R.later.scale.Λ) ≤ R.later.Lmax := by
     have h1 := R.later.T₀_le_V
-    have h2 := R.later.Lmax_gt_VAL6
+    have h2 := R.later.four_hundred_mul_V_lt_Lmax
     have h3 := R.later.T₀_pos
     linarith only [hLcT, h1, h2, h3]
   have hσc : R.later.err.co.qe ≤ 1 / 10 ^ 12 := by
@@ -201,7 +201,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     R.later.circle.γ δc εr R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve
     R.later.err.co.ζ Λz (M' m).orientation hβ3 hβ2 hb6
     (hb.trans_le (min_le_left _ _)).le hs6 (hβ1.trans_le (min_le_left _ _)).le
-    ((le_max_left _ _).trans hLmax) R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le hσc hμΔ hεr2 he
+    ((le_max_left _ _).trans hLmax) R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le hσc hμΔ hεr2 he
     F.family K (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
     R.stage.e R.stage.c (stageCwAt R.stage) C.toGaf02ChainE C.zeroUnion D.slimSet
     (interior C.zeroUnion)ᶜ D.M₂ rfl rfl D.M₂_eq hSfar
@@ -213,7 +213,7 @@ theorem register_yields_fdcFacts_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     R.later.circle.γ δc εr R.later.err.co.e₀ R.later.split.T₀ R.later.split.V R.later.err.co.ve
     R.later.err.co.ζ Λz (M' m).orientation hβ3 hβ2 hb6
     (hb.trans_le (min_le_right _ _)).le hs6 (hβ1.trans_le (min_le_right _ _)).le
-    ((le_max_right _ _).trans hLmax) R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le hσc hμΔ hεr2 he
+    ((le_max_right _ _).trans hLmax) R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le hσc hμΔ hεr2 he
     F.family K (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig
     R.stage.e R.stage.c (stageCwAt R.stage) C.toGaf02ChainE C.zeroUnion D.slimSet
     (interior C.zeroUnion)ᶜ D.M₂ D.edgeSet D.M₃ rfl rfl D.M₂_eq hEq D.M₃_eq

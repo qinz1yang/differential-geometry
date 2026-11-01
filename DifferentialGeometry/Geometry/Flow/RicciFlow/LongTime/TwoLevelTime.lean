@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HP6bAssemblyP6HPB
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HP6bSwitchHrestP6HPB3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromLateLinkedRecords
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryRestrictionContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -1147,8 +1147,8 @@ theorem hP6bTwoLevelTime_of_slots_no (P : OrientedThreeStage.{u}) (g : P.Metric)
   refine (hB Γ.epsilon Γ.epsilon_pos hε11 hW hW hεX hεN hεc).2
     (C1 := LongTime.C1P6.{u} LongTime.p6X1std.{u} Γ) (C2 := LongTime.C2P6.{u} LongTime.p6X2std.{u} Γ)
     (Ctime := LongTime.p6Ctime.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6.{u} Γ)
-    (DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard.{u} Γ)
+    (DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard.{u} Γ)
     (DifferentialGeometry.RicciFlow.LongTime.coarseTime_le_p6Ctime.{u} Γ)
     (P := P) (g := g) (F := F) (q := q)
     (C1f := max (LongTime.p6BadC.{u} Γ) 9 + Real.sqrt (LongTime.p6BadC.{u} Γ))

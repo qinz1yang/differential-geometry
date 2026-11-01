@@ -152,7 +152,7 @@ theorem exists_regional_chartFamilyEAB (K : ℕ) (hK : 5 ≤ K) :
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) g
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
           (∀ j (hj : j ∈ E.centres),
             let c := E.chart j hj

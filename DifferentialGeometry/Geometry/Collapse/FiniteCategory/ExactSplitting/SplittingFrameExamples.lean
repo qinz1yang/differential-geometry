@@ -42,7 +42,7 @@ def realFrameMetric :
 def realFrameSplitting : ℝ ≃ᵢ WithLp 2 (ℝ × PUnit) :=
   (IsometryEquiv.withLpProdUnique 2 ℝ PUnit).symm
 
-theorem realFrame_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
+theorem realFrameMetric_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
     ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (realFrameMetric.inner x w w)) := by
   intro x w
   change ‖(w : ℝ)‖ₑ = ENNReal.ofReal (Real.sqrt (inner ℝ (w : ℝ) w))
@@ -51,12 +51,12 @@ theorem realFrame_enorm : ∀ (x : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) x),
 theorem real_splittingFrame_inner (x u v : ℝ) :
     realFrameMetric.inner x (splittingFrame (r := 2) realFrameMetric realFrameSplitting x u)
       (splittingFrame (r := 2) realFrameMetric realFrameSplitting x v) = inner ℝ u v :=
-  inner_splittingFrame (r := 2) realFrameMetric le_rfl realFrame_enorm realFrameSplitting x u v
+  inner_splittingFrame (r := 2) realFrameMetric le_rfl realFrameMetric_enorm realFrameSplitting x u v
 
 theorem real_splittingFrame_expMap (x u s : ℝ) :
     realFrameMetric.expMap (⟨x, s • splittingFrame (r := 2) realFrameMetric realFrameSplitting
       x u⟩ : TangentBundle 𝓘(ℝ, ℝ) ℝ) = realFrameSplitting.symm
       (toLp 2 ((realFrameSplitting x).fst + s • u, (realFrameSplitting x).snd)) :=
-  expMap_splittingFrame (r := 2) realFrameMetric le_rfl realFrame_enorm realFrameSplitting x u s
+  expMap_splittingFrame (r := 2) realFrameMetric le_rfl realFrameMetric_enorm realFrameSplitting x u s
 
 end DifferentialGeometry.Geometry.ExactSplitting

@@ -37,7 +37,7 @@ theorem exists_smoothMetric_of_contDiffOn_bilinearField
         (trivializationAt E (TangentSpace 𝓘(ℝ, E)) x₀).baseSet := by
     intro x₀ i j
     simp only [gm, openMetricInner, frameVec]
-    simp only [symmL_open_model_space_finite]
+    simp only [trivializationAt_symmL_eq_id]
     exact (((hB.clm_apply contDiffOn_const).clm_apply contDiffOn_const).contMDiffOn.comp
       (contMDiff_subtype_val (I := 𝓘(ℝ, E)) (U := U)).contMDiffOn
       (fun x _ => x.property))

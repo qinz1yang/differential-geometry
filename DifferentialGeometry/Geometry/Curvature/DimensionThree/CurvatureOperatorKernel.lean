@@ -241,7 +241,7 @@ theorem curvatureOperatorPairingAt_curvatureTwoFormBasisAt
             (curvatureKernelSlots4 p q r s)) =
     2 * DimensionThree.curvatureOperatorMatrixAt (I := I) x basis A i j
   rw [hsum]
-  have hcollapse := DimensionThree.sum_four_by_pairs f
+  have hcollapse := DimensionThree.sum_eq_four_mul_sum_bivectorIndex3 f
     (by
       intro p q r s
       have hcurv := hA.1 (basis p) (basis q) (basis r) (basis s)

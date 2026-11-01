@@ -274,7 +274,7 @@ theorem boundary_packets_BFR_of_no_threshold
         (∀ n, ¬ Good (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)) ∧
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -349,7 +349,7 @@ theorem boundary_packets_BFR_of_no_threshold
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -460,8 +460,8 @@ theorem boundary_packets_BFR_of_no_threshold
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
-  refine (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A hA).elim fun δ2 t1 => ?_
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) := by
+  refine (exists_boundary_packets_rank_le_two_successor K hK A hA).elim fun δ2 t1 => ?_
   refine t1.2.elim fun a₂ t2 => ?_
   refine ⟨δ2, t1.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩
   refine (t2.2 γ hγ hγ1).elim fun β₀ t3 => ?_

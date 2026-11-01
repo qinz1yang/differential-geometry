@@ -60,7 +60,7 @@ theorem s16d_castSlab_metric_heq {P Q : OrientedThreeStage.{u}} {a a' s : ℝ} (
   subst ha
   rfl
 
-def s16d_traceEndpoint {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
+def backwardPointTraceOfPointEq {H : ObservedHistory.{u}} {first last : Fin (H.eventCount + 1)}
     {hle : first ≤ last} {p p' : (H.stage last).Carrier}
     (B : BackwardPointTrace H first last hle p) (h : p = p') :
     BackwardPointTrace H first last hle p' where
@@ -258,7 +258,7 @@ theorem historyStrongNeckFull_affine (k : Fin (K.eventCount + 1)) {s : ℝ}
   let B := Classical.choice x.property
   have hend : s16d_castPoint (A.stageIndex_stage k).symm x.val = x'.val :=
     eq_of_heq ((s16d_castPoint_heq _ _).trans (s16d_val_heq (A.stageIndex_stage k) hO hx).symm)
-  let B' := s16d_traceEndpoint (A.traceEquiv first k hle x.val B) hend
+  let B' := backwardPointTraceOfPointEq (A.traceEquiv first k hle x.val B) hend
   exact (heq_of_eq (J.toHistory.backwardSurvivorMap_eq_point _ _ hle' _ hj
     ((Fin.castSucc_lt_succ (i := A.eventIndex i)).le.trans hl) x' B')).trans
     ((A.traceEquiv_point_heq B i.castSucc hi1 (i.castSucc_lt_succ.le.trans hi2)).trans

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KL70B1SlicePt_O51
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularSliceMetric
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KcapPt
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroGlueLateRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroP5Linked
@@ -208,7 +208,7 @@ theorem htrace_U (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryPr
                   θ * (((records j hj).static b).neck.scale)⁻¹) →
           ∀ z ∈ riemannianBallOf s.metric y (A / Real.sqrt (metricScalarAt s.metric y)),
             metricScalarAt s.metric z ≤ Q * metricScalarAt s.metric y)
-    (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : P5Linked_O13 Hp)
+    (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (A : ℝ) (hA : 0 < A) (s : ℕ → RegularSlice F.observation) (y : ∀ n, (s n).stage.Carrier)
     (h1 : Tendsto (fun n => (s n).time) atTop atTop)
     (h2 : ∀ n, (Hp.parameters.neckRadius (s n).time ^ 2)⁻¹ ≤ metricScalarAt (s n).metric (y n))

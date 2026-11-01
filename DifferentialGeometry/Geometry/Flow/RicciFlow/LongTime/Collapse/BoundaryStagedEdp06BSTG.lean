@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_bdry_staged_edp06_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_boundary_staged_packets_with_edge_collar (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧ ∀ (t : C14Tol) (ϑ₃ : ℝ), 0 < ϑ₃ → ∀ Rq : C14BdryStagedRequestsBSTG,
     ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toSTG.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
@@ -47,7 +47,7 @@ theorem exists_bdry_staged_edp06_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
           BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
             ((n + 1 : ℕ) : ℝ) P.Λ P.w P.β P.Δ P.σs P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc
             (c14Lmax Rq.toSTG.toStagedRequests P V) P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz
-            (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ∧
+            (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
           letI := interiorChartedT (W n)
           haveI := interiorManifoldT (W n)
           ∀ (ρ : (W n).Carrier → ℝ) (hρpos : ∀ p, 0 < ρ p)
@@ -101,6 +101,6 @@ theorem exists_bdry_staged_edp06_BSTG (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   intro ρ hρpos ĝ hXc F h hh j hj x hx hη ht
   let instM_BSTG : MetricSpace ((W n).pieceInterior ⊤) := inducedMetricSpace ĝ
   obtain ⟨hη', hF1, hF2⟩ := band_mem_band hΔ hh hη ht
-  exact F.edgeB_collar_circle_IDX2 h3 hβ2 P.γ_pos.le hΔ hj hx hη' hF1 hF2
+  exact F.edgeB_collar_circle_of_coord_bound h3 hβ2 P.γ_pos.le hΔ hj hx hη' hF1 hF2
 
 end DifferentialGeometry.Geometry.Collapse

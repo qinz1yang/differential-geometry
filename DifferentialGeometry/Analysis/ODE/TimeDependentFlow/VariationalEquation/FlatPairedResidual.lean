@@ -51,7 +51,7 @@ theorem leviCivita_basepoint_eq_rawFderiv_add_corrections
   rw [← hbridge]
   have h := chartLeviCivitaInnerCLM_basepoint_eq_rawFderiv_add_corrections
     (I := I) g α X w hRdiff hCdiff
-  rw [trivToE_self_apply] at h
+  rw [Geometry.Connection.trivToE_self_apply] at h
   rw [h]
 
 end Bridge

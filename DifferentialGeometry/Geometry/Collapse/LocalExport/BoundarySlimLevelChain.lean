@@ -82,7 +82,7 @@ theorem slim_value_close (hc : c 2 < 1 / 1000) (j : S.SlimIdx)
   have hF : S.slimKappa j (S.boundaryOriginalMap q.val) = S.slimEta j.1 q :=
     (S.slimKappa_boundaryOriginalMap_eventuallyEq j hq hη hΔ.le).self_of_nhds
   have hE := C.stage_error_lt 2 q.val
-  have hcut := S.slim_cutoff_eq_one_BBP j hq hη hΔ.le
+  have hcut := S.slim_cutoff_eq_one j hq hη hΔ.le
   have hρq : S.rho q.val ≤ 5 / 4 * S.rho j.1 :=
     (S.slim_scale_comparable hΛ h1Δ hΔΛ' hV hβ1 hb j q.val (by rw [hcut]; exact one_pos)).2.1
   rw [C.slimKappa_stageMap_two j, ← hF, ← map_sub, ← Real.norm_eq_abs]
@@ -110,7 +110,7 @@ theorem slim_value_close (hc : c 2 < 1 / 1000) (j : S.SlimIdx)
   rw [h55] at h54
   linarith
 
-theorem slim_final_deriv_close_OWF (hc : c 2 < 1 / 1000) :
+theorem exists_slimKappa_comp_stageMap_deriv_close (hc : c 2 < 1 / 1000) :
     ∃ H : ℝ, 0 ≤ H ∧ H < 1 / 1000 ∧ ∀ (j : S.SlimIdx) {q : W.pieceInterior ⊤},
       (letI := inducedMetricSpace S.completion.metric; dist q j.1 < 1000000 * Δ * S.rho j.1) →
       |S.slimEta j.1 q| < 6 * (10 ^ 5 * Δ) → ∀ u : TangentSpace (𝓡 3) q,

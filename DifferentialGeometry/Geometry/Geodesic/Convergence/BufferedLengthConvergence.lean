@@ -75,7 +75,7 @@ theorem realIdentity_buffered_lengths_tendsto :
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   have hd (x y : ℝ) : riemannianEDistOf g x y = ENNReal.ofReal (dist x y) := by
-    rw [riemannianEDistOf_eq_riemannianEDist g realMetricNorm,
+    rw [riemannianEDistOf_eq_riemannianEDist g isMetricNorm_euclideanMetric,
       ← IsRiemannianManifold.out (I := 𝓘(ℝ, ℝ)), edist_dist]
   have hball : riemannianClosedBallOf g 0 10 = Metric.closedBall (0 : ℝ) 10 := by
     ext x

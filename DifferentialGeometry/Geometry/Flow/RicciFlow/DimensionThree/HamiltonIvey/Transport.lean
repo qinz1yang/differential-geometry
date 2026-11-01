@@ -38,7 +38,7 @@ private lemma tensor04StandardAt_compU_apply
   fin_cases i <;> simp [vec4]
 
 omit [FiniteDimensional Real E] [CompleteSpace E] [IsManifold I 1 M] [IsManifold I 2 M] [IsManifold I 3 M] [SigmaCompactSpace M] [T2Space M] in
-lemma uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule
+lemma uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule
     {x : M}
     (basisAt : ∀ x : M, Module.Basis (Fin 3) Real (TangentSpace I x))
     (iota : MatrixComp M (Fin 3)) (t : Real)
@@ -104,11 +104,11 @@ theorem fiberInner_compUhlenbeck_isometry
   have hXalg : (X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t X
+    uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule basisAt iota t X
   have hYalg : (Y : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
       (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t) ∈
       algebraicCurvatureTensorSubmodule (I := I) (M := M) x :=
-    uhlenbeckComp_mem_algebraicCurvatureTensorSubmodule basisAt iota t Y
+    uhlenbeckEndomorphism_comp_mem_algebraicCurvatureTensorSubmodule basisAt iota t Y
   have hmatX : curvatureOperatorMatrixAt (I := I) x (basisAt x)
         ⟨(X : Tensor04At (I := I) (M := M) x).compContinuousLinearMap
           (fun _ : Fin 4 => uhlenbeckEndomorphismAt (basisAt x) iota t), hXalg⟩ =

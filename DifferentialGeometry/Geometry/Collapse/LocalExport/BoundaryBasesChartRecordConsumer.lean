@@ -43,7 +43,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
+theorem exists_baseChartCover_of_isEmpty [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
     [IsEmpty S.SlimIdx] :
     ∃ (σc : S.CircleIdx → ℝ² →
         BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
@@ -51,8 +51,8 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
         BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
       (σs : S.SlimIdx → ℝ →
         BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
-      BoundaryBaseChartsSpec_BBP C σc σe σs := by
-  have hsrc : ∀ st, C.baseSource st = ∅ := fun st => C.baseSet_eq_empty_of_isEmpty_BBP st
+      BoundaryBaseChartCover C σc σe σs := by
+  have hsrc : ∀ st, C.baseSource st = ∅ := fun st => C.baseSource_eq_empty_of_isEmpty st
   have hset : ∀ st, C.baseSet st = ∅ := fun st => by
     unfold baseSet
     rw [hsrc st, Set.image_empty]
@@ -61,13 +61,13 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
     · exact Set.iUnion_of_empty _
     · exact Set.iUnion_of_empty _
     · exact Set.iUnion_of_empty _
-  have hnat : ∀ st, C.nativePatch_BBP st = ∅ := fun st => by
+  have hnat : ∀ st, C.markedPatchUnion st = ∅ := fun st => by
     fin_cases st
     · exact Set.iUnion_of_empty _
     · exact Set.iUnion_of_empty _
     · exact Set.iUnion_of_empty _
-  have hbig : ∀ st, C.bigBase_BBP st = ∅ := fun st => by
-    unfold bigBase_BBP
+  have hbig : ∀ st, C.laterMarkedPatch st = ∅ := fun st => by
+    unfold laterMarkedPatch
     rw [hnat st, Set.image_empty]
   have hU : C.edgeParentSet = ∅ := by
     ext p
@@ -101,7 +101,7 @@ theorem chartSpec_of_isEmpty_BBP [IsEmpty S.CircleIdx] [IsEmpty S.EdgeIdx]
       edgeParent_sub := (le_of_eq hU).trans (Set.empty_subset _) }
 
 include C in
-theorem exists_basesV2_of_chartSpec_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
+theorem exists_bases_of_baseChartCover (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000)
@@ -111,10 +111,10 @@ theorem exists_basesV2_of_chartSpec_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ
       BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
     {σs' : S.SlimIdx → ℝ →
       BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
-    (hspec : BoundaryBaseChartsSpec_BBP C σc' σe σs') :
+    (hspec : BoundaryBaseChartCover C σc' σe σs') :
     Nonempty (Bases C.toChain) := by
-  obtain ⟨sp⟩ := C.laterSplit_basesCore_BBP hspec.later_isEmbedding
-  obtain ⟨par⟩ := C.edgeParent_of_basesCore_BBP hβ2 hγ hσ hb hc hC hε0 hε hγc hγc1 hβc1
+  obtain ⟨sp⟩ := C.nonempty_boundaryLaterSplit_of_later_isEmbedding hspec.later_isEmbedding
+  obtain ⟨par⟩ := C.nonempty_boundaryEdgeParent_of_basesCore hβ2 hγ hσ hb hc hC hε0 hε hγc hγc1 hβc1
     hspec.edgeParent_sub
   exact ⟨{ toBoundaryGaf02BasesCore := C.basesCore hβ2 hγ hσ hb
            split := sp

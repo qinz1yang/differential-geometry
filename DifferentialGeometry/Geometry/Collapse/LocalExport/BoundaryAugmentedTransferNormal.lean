@@ -126,7 +126,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
 
 theorem stageDomain_BIF_bounds {Δ : ℝ} (hΔ : 1 ≤ Δ) (st : Fin 3) :
-    0 ≤ stageDomain_BIF Δ st ∧ stageDomain_BIF Δ st ≤ 950000 * Δ := by
+    0 ≤ boundaryStageDomain Δ st ∧ boundaryStageDomain Δ st ≤ 950000 * Δ := by
   fin_cases st
   · change (0 : ℝ) ≤ 10 ∧ (10 : ℝ) ≤ 950000 * Δ
     constructor <;> linarith
@@ -223,10 +223,10 @@ theorem four_lt_distanceToBoundary_of_dist_lt (hV : 0 ≤ V) (hβ1 : 0 < β 1) (
 theorem notMem_tsupport_block_of_notMem {st : Fin 3} {a q : W.pieceInterior ⊤}
     {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a) :
-    q.val ∉ tsupport (S.packet.toBoundaryCollarPacket.block i) := by
+      dist q a < boundaryStageDomain Δ st * S.rho a) :
+    q.val ∉ tsupport (S.packet.toBoundaryCollar.block i) := by
   intro hmem
-  refine hi (BoundaryCollarPacket.mem_boundarySupportList_iff_edist.mpr ⟨q.val, hmem, ?_⟩)
+  refine hi (BoundaryCollar.mem_boundarySupportList_iff_edist.mpr ⟨q.val, hmem, ?_⟩)
   let _ := inducedMetricSpace S.completion.metric
   refine lt_of_le_of_lt (S.riemannianEDistOf_le_ofReal_dist a q) ?_
   rw [dist_comm]
@@ -238,31 +238,31 @@ theorem boundaryList_facts (hsep : S.SeparatedCollarZero) (hΛ : 0 ≤ Λ) (hΔ 
     (S.boundaryList st a).Subsingleton ∧
       ∀ i ∈ S.boundaryList st a, S.rho a ≤ 1 ∧
         ∀ q : W.pieceInterior ⊤, (letI := inducedMetricSpace S.completion.metric;
-          dist q a < stageDomain_BIF Δ st * S.rho a) →
-          ∃ q' ∈ cuspDomain, (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q' = q.val ∧
+          dist q a < boundaryStageDomain Δ st * S.rho a) →
+          ∃ q' ∈ cuspDomain, (S.packet.toBoundaryCollar.cusp.collar i).toFun q' = q.val ∧
             2 < q'.2.val 0 ∧ q'.2.val 0 < 98 := by
   obtain ⟨Λ', hΛ'0, hΛ'Δ, -, hlip'⟩ := S.exists_pos_scale_lipschitz hΛ hΔ hΛΔ
   have hε : cuspTolerance (β 1) βd εN ≤ 1 / 4 :=
     (cuspTolerance_le_thousandth _ _ _).trans (by norm_num)
   have hΔ0 : 0 < Δ := by linarith
-  have hC : stageDomain_BIF Δ st ≤ 95 / 100 * (1000000 * Δ) :=
+  have hC : boundaryStageDomain Δ st ≤ 95 / 100 * (1000000 * Δ) :=
     (stageDomain_BIF_bounds hΔ st).2.trans (by linarith)
-  have hdisj : ∀ i j : Fin S.packet.toBoundaryCollarPacket.cusp.count, i ≠ j →
-      Disjoint ((S.packet.toBoundaryCollarPacket.cusp.collar i).toFun ''
+  have hdisj : ∀ i j : Fin S.packet.toBoundaryCollar.cusp.count, i ≠ j →
+      Disjoint ((S.packet.toBoundaryCollar.cusp.collar i).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92})
-        ((S.packet.toBoundaryCollarPacket.cusp.collar j).toFun ''
+        ((S.packet.toBoundaryCollar.cusp.collar j).toFun ''
           {q : CuspHalfSpace | q.2.val 0 < 92}) := fun i j hij => (hsep.1 i j hij).1
-  refine ⟨S.packet.toBoundaryCollarPacket.boundarySupportList_subsingleton hε hdisj
+  refine ⟨S.packet.toBoundaryCollar.boundarySupportList_subsingleton hε hdisj
       S.rho_pos hΛ'0 hΔ0 hβ1 hlip' S.scale_spec.2.2.2.1 hΛ'Δ hreq hC a.val, fun i hi => ?_⟩
-  obtain ⟨hρp, hband, -⟩ := S.packet.toBoundaryCollarPacket.mem_boundarySupportList
+  obtain ⟨hρp, hband, -⟩ := S.packet.toBoundaryCollar.mem_boundarySupportList
     hε S.rho_pos hΛ'0 hΔ0 hβ1 hlip' S.scale_spec.2.2.2.1 hΛ'Δ hreq hC
     (Empty.elim : Empty → W.Carrier) (Empty.elim : Empty → ℝ) (fun k => k.elim) hi
   refine ⟨?_, fun q hq => ?_⟩
   · have h1 : β 1 ^ 3 < 1 := by nlinarith [pow_pos hβ1 3]
     linarith
-  · have hqg : q.val ∈ riemannianBallOf g a.val (stageDomain_BIF Δ st * S.rho a) := by
+  · have hqg : q.val ∈ riemannianBallOf g a.val (boundaryStageDomain Δ st * S.rho a) := by
       let _ := inducedMetricSpace S.completion.metric
-      change riemannianEDistOf g a.val q.val < ENNReal.ofReal (stageDomain_BIF Δ st * S.rho a)
+      change riemannianEDistOf g a.val q.val < ENNReal.ofReal (boundaryStageDomain Δ st * S.rho a)
       refine lt_of_le_of_lt (S.riemannianEDistOf_le_ofReal_dist a q) ?_
       rw [dist_comm]
       exact (ENNReal.ofReal_lt_ofReal_iff (lt_of_le_of_lt dist_nonneg hq)).mpr hq
@@ -272,9 +272,9 @@ theorem boundaryList_facts (hsep : S.SeparatedCollarZero) (hΛ : 0 ≤ Λ) (hΔ 
 theorem mvfderiv_block_eq_zero_of_notMem {st : Fin 3} {a q : W.pieceInterior ⊤}
     {i : Fin S.packet.cusp.count} (hi : i ∉ S.boundaryList st a)
     (hq : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a) (v : TangentSpace W.model q.val) :
-    mvfderiv W.model (S.packet.toBoundaryCollarPacket.block i) q.val v = 0 := by
-  have hev : S.packet.toBoundaryCollarPacket.block i =ᶠ[𝓝 q.val] fun _ => (0 : ℝ × ℝ) :=
+      dist q a < boundaryStageDomain Δ st * S.rho a) (v : TangentSpace W.model q.val) :
+    mvfderiv W.model (S.packet.toBoundaryCollar.block i) q.val v = 0 := by
+  have hev : S.packet.toBoundaryCollar.block i =ᶠ[𝓝 q.val] fun _ => (0 : ℝ × ℝ) :=
     (notMem_tsupport_iff_eventuallyEq).mp (S.notMem_tsupport_block_of_notMem hi hq)
   rw [DifferentialGeometry.Analysis.mvfderiv_apply, hev.mfderiv_eq, mfderiv_const]
   rfl
@@ -368,28 +368,28 @@ theorem stageProj_mvfderiv_inr (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) (Φ : BoundaryInteriorSlots S) (st : Fin 3)
     (p : W.Carrier) (v : TangentSpace W.model p) (i : Fin S.packet.cusp.count) :
     Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap p v) (Sum.inr i) =
-      planeBlockEmbed (mvfderiv W.model (S.packet.toBoundaryCollarPacket.block i) p v) := by
+      planeBlockEmbed (mvfderiv W.model (S.packet.toBoundaryCollar.block i) p v) := by
   rw [BoundaryInteriorSlots.stageProj_inr]
   exact mvfderiv_boundaryAugmentedMap_inr S.interiorMapW
-    S.packet.toBoundaryCollarPacket.block
+    S.packet.toBoundaryCollar.block
     ((S.boundaryOriginalMap_smooth hΛ hΔ0 hμ hτ hΔΛ hV hβ1 hb he p).mdifferentiableAt (by simp)) i
-    ((S.packet.toBoundaryCollarPacket.contMDiff_block i p).mdifferentiableAt (by simp)) v
+    ((S.packet.toBoundaryCollar.contMDiff_block i p).mdifferentiableAt (by simp)) v
 
 theorem mvfderiv_smul_block_val (i : Fin S.packet.cusp.count) (R : ℝ)
     (q : W.pieceInterior ⊤) (w : TangentSpace 𝓘(ℝ, E3) q) :
-    mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => R • S.packet.toBoundaryCollarPacket.block i y)
+    mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => R • S.packet.toBoundaryCollar.block i y)
         q w =
-      R • mvfderiv W.model (S.packet.toBoundaryCollarPacket.block i) q.val
+      R • mvfderiv W.model (S.packet.toBoundaryCollar.block i) q.val
         (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w) := by
-  have hB : MDifferentiableAt W.model 𝓘(ℝ, ℝ × ℝ) (S.packet.toBoundaryCollarPacket.block i)
-      q.val := (S.packet.toBoundaryCollarPacket.contMDiff_block i q.val).mdifferentiableAt (by simp)
+  have hB : MDifferentiableAt W.model 𝓘(ℝ, ℝ × ℝ) (S.packet.toBoundaryCollar.block i)
+      q.val := (S.packet.toBoundaryCollar.contMDiff_block i q.val).mdifferentiableAt (by simp)
   have hf : MDifferentiableAt W.model 𝓘(ℝ, ℝ × ℝ)
-      (fun p => (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) (S.packet.toBoundaryCollarPacket.block i p))
+      (fun p => (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) (S.packet.toBoundaryCollar.block i p))
       q.val :=
     (((R • ContinuousLinearMap.id ℝ (ℝ × ℝ)).contMDiff (n := ∞)).contMDiffAt.mdifferentiableAt
       (by simp)).comp q.val hB
   have h1 := mvfderiv_comp_val W
-    (fun p => (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) (S.packet.toBoundaryCollarPacket.block i p))
+    (fun p => (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) (S.packet.toBoundaryCollar.block i p))
     q hf w
   have h2 := DifferentialGeometry.Analysis.mvfderiv_clm_comp (R • ContinuousLinearMap.id ℝ (ℝ × ℝ)) hB
     (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w)
@@ -402,7 +402,7 @@ theorem normal_listed_slot (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
     {E : Type} [NormedAddCommGroup E] [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → E)
     (Ar : E →L[ℝ] ℝ) (hA : ‖Ar‖ ≤ 1) (a q : W.pieceInterior ⊤) (i : Fin S.packet.cusp.count)
     (hρ1 : S.rho a ≤ 1)
-    (hband : ∃ q' ∈ cuspDomain, (S.packet.toBoundaryCollarPacket.cusp.collar i).toFun q' = q.val ∧
+    (hband : ∃ q' ∈ cuspDomain, (S.packet.toBoundaryCollar.cusp.collar i).toFun q' = q.val ∧
       2 < q'.2.val 0 ∧ q'.2.val 0 < 98)
     (hval : |(S.packet.height i q - S.packet.height i a) / S.rho a - Ar (eta q - eta a)| < θ)
     (hdiff : ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) q,
@@ -422,7 +422,7 @@ theorem normal_listed_slot (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
         (mvfderiv 𝓘(ℝ, E3) eta q w))‖ ≤
       6 * bmConst * θ * Real.sqrt (S.completion.metric.inner q w w) := by
   have hρa := S.rho_pos a
-  have err := (model_errors_row W g S.packet.toBoundaryCollarPacket i
+  have err := (model_errors_row W g S.packet.toBoundaryCollar i
     S.completion.metric S.rho S.rho_pos norm_fderiv_boundaryBlock_le_bmConst
     norm_fderiv_fderiv_boundaryBlock_le_bmConst a q hρ1 hband eta hA hval hdiff hη).2 w
   rw [mvfderiv_smul_block_val (S := S) i (S.rho a)⁻¹ q w] at err
@@ -436,7 +436,7 @@ theorem normal_listed_slot (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ)
   have hsplit : ∀ D X : ℝ × ℝ, D - S.rho a • X = S.rho a • ((S.rho a)⁻¹ • D - X) := fun D X => by
     rw [smul_sub, smul_smul, mul_inv_cancel₀ hρa.ne', one_smul]
   rw [hsplit, norm_smul, Real.norm_of_nonneg hρa.le]
-  have h3 : S.rho a * ‖(S.rho a)⁻¹ • mvfderiv W.model (S.packet.toBoundaryCollarPacket.block i)
+  have h3 : S.rho a * ‖(S.rho a)⁻¹ • mvfderiv W.model (S.packet.toBoundaryCollar.block i)
         q.val (mfderiv 𝓘(ℝ, E3) W.model Subtype.val q w) -
       fderiv ℝ (boundaryModel (S.packet.height i a) (S.rho a) Ar (eta a)) (eta q)
         (mvfderiv 𝓘(ℝ, E3) eta q w)‖ ≤
@@ -455,7 +455,7 @@ theorem normal_unlisted_slot (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 
     [NormedAddCommGroup E] [NormedSpace ℝ E] (Db : Fin S.packet.cusp.count → E →L[ℝ] ℝ × ℝ)
     (a q : W.pieceInterior ⊤)
     (hqa : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a)
+      dist q a < boundaryStageDomain Δ st * S.rho a)
     (w : TangentSpace 𝓘(ℝ, E3) q) (u : E) {i : Fin S.packet.cusp.count}
     (hi : i ∉ S.boundaryList st a) :
     Φ.stageProj st (mvfderiv W.model S.boundaryOriginalMap q.val
@@ -475,7 +475,7 @@ theorem normal_slot (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (h
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ)
     (hrow : ∀ a i, ‖row a i‖ ≤ 1) (a q : W.pieceInterior ⊤) (z : E) (hηe : eta a q = z)
     (hqa : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a)
+      dist q a < boundaryStageDomain Δ st * S.rho a)
     (hBAv : ∀ i ∈ S.boundaryList st a,
       |(S.packet.height i q - S.packet.height i a) / S.rho a - row a i (eta a q - eta a a)| < θ)
     (hBAd : ∀ i ∈ S.boundaryList st a, ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) q,
@@ -520,7 +520,7 @@ theorem normal_at_preimage (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 
         fun i => fderiv ℝ (bmBlocks (fun i => S.packet.height i a) (S.rho a) (row a)
           (eta a a) i) z) u ∈ K)
     (hqa : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a)
+      dist q a < boundaryStageDomain Δ st * S.rho a)
     (hBAv : ∀ i ∈ S.boundaryList st a,
       |(S.packet.height i q - S.packet.height i a) / S.rho a - row a i (eta a q - eta a a)| < θ)
     (hBAd : ∀ i ∈ S.boundaryList st a, ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) q,
@@ -573,7 +573,7 @@ theorem normal_at_preimage_original (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ
         (S.boundaryList st a) fun i => fderiv ℝ (bmBlocks (fun i => S.packet.height i a)
           (S.rho a) (row a) (eta a a) i) z) u ∈ K)
     (hqa : letI := inducedMetricSpace S.completion.metric;
-      dist q a < stageDomain_BIF Δ st * S.rho a)
+      dist q a < boundaryStageDomain Δ st * S.rho a)
     (h4 : ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val)
     (hBAv : ∀ i ∈ S.boundaryList st a,
       |(S.packet.height i q - S.packet.height i a) / S.rho a - row a i (eta a q - eta a a)| < θ)
@@ -631,7 +631,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
   (hpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (pre x).val) = x.1 ∧
     (letI := inducedMetricSpace S.completion.metric
-     dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
+     dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x)))
 
 theorem portTable_mem_plane
     (hM : ∀ a ∈ S.stageCentres st, ContDiff ℝ 2 (Kint a ∘ Ψ a))
@@ -665,12 +665,12 @@ theorem portTable_normal (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 10
     (hrow : ∀ a i, ‖row a i‖ ≤ 1)
     (hBAv : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ st * S.rho a →
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ st * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a -
           row a i (eta a y - eta a a)| < θ)
     (hBAd : ∀ a ∈ S.stageCentres st, ∀ i ∈ S.boundaryList st a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ x : W.pieceInterior ⊤, dist x a < stageDomain_BIF Δ st * S.rho a → ∃ θ' < θ,
+      ∀ x : W.pieceInterior ⊤, dist x a < boundaryStageDomain Δ st * S.rho a → ∃ θ' < θ,
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ => (S.packet.height i y - S.packet.height i a) / S.rho a)
@@ -681,7 +681,7 @@ theorem portTable_normal (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 10
     (hPREq : ∀ x (hx : x ∈ Φ.stageCloud st) (q : W.pieceInterior ⊤),
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x →
         (letI := inducedMetricSpace S.completion.metric
-         dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ st * S.rho (ref ⟨x, hx⟩)) ∧
+         dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ st * S.rho (ref ⟨x, hx⟩)) ∧
         eta (ref ⟨x, hx⟩) q = eta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩))
     (hTGq : ∀ x (hx : x ∈ Φ.stageCloud st) (q : W.pieceInterior ⊤),
       Φ.stageProj st (S.boundaryOriginalMap q.val) = x → ∀ w : TangentSpace 𝓘(ℝ, E3) q,
@@ -729,12 +729,12 @@ theorem circle_normal_inputs :
     (∀ a i, ‖S.circleRow a i‖ ≤ 1) ∧
     (∀ a ∈ S.stageCentres 0, ∀ i ∈ S.boundaryList 0 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ 0 * S.rho a →
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ 0 * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a -
           S.circleRow a i (S.circleEta a y - S.circleEta a a)| < θ) ∧
     (∀ a ∈ S.stageCentres 0, ∀ i ∈ S.boundaryList 0 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ x : W.pieceInterior ⊤, dist x a < stageDomain_BIF Δ 0 * S.rho a → ∃ θ' < θ,
+      ∀ x : W.pieceInterior ⊤, dist x a < boundaryStageDomain Δ 0 * S.rho a → ∃ θ' < θ,
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ => (S.packet.height i y - S.packet.height i a) / S.rho a)
@@ -752,12 +752,12 @@ theorem edge_normal_inputs :
     (∀ a i, ‖S.edgeRow a i‖ ≤ 1) ∧
     (∀ a ∈ S.stageCentres 1, ∀ i ∈ S.boundaryList 1 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ 1 * S.rho a →
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ 1 * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a -
           S.edgeRow a i (S.edgeEta a y - S.edgeEta a a)| < θ) ∧
     (∀ a ∈ S.stageCentres 1, ∀ i ∈ S.boundaryList 1 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ x : W.pieceInterior ⊤, dist x a < stageDomain_BIF Δ 1 * S.rho a → ∃ θ' < θ,
+      ∀ x : W.pieceInterior ⊤, dist x a < boundaryStageDomain Δ 1 * S.rho a → ∃ θ' < θ,
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ => (S.packet.height i y - S.packet.height i a) / S.rho a)
@@ -776,12 +776,12 @@ theorem slim_normal_inputs :
     (∀ a i, ‖S.slimRow a i‖ ≤ 1) ∧
     (∀ a ∈ S.stageCentres 2, ∀ i ∈ S.boundaryList 2 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ y : W.pieceInterior ⊤, dist y a < stageDomain_BIF Δ 2 * S.rho a →
+      ∀ y : W.pieceInterior ⊤, dist y a < boundaryStageDomain Δ 2 * S.rho a →
         |(S.packet.height i y - S.packet.height i a) / S.rho a -
           S.slimRow a i (S.slimEta a y - S.slimEta a a)| < θ) ∧
     (∀ a ∈ S.stageCentres 2, ∀ i ∈ S.boundaryList 2 a,
       letI := inducedMetricSpace S.completion.metric
-      ∀ x : W.pieceInterior ⊤, dist x a < stageDomain_BIF Δ 2 * S.rho a → ∃ θ' < θ,
+      ∀ x : W.pieceInterior ⊤, dist x a < boundaryStageDomain Δ 2 * S.rho a → ∃ θ' < θ,
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           |mvfderiv 𝓘(ℝ, E3)
               (fun y : W.pieceInterior ⊤ => (S.packet.height i y - S.packet.height i a) / S.rho a)

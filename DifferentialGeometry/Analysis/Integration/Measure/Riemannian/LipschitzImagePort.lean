@@ -4,7 +4,7 @@ import DifferentialGeometry.Analysis.Calculus.Derivative.DifferentialComparison
 import DifferentialGeometry.Analysis.Integration.Measure.Jacobian.LipschitzImageIntegral
 import DifferentialGeometry.Analysis.Integration.Measure.ParamDensityComposition
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparison
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparisonC11X
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
 import DifferentialGeometry.Analysis.Integration.Measure.Parametric.Evaluation
 import DifferentialGeometry.Analysis.ODE.Flow.Complete
 import DifferentialGeometry.Analysis.ODE.TimeDependentFlow.Bijective.ChartCoverBijective

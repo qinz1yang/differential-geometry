@@ -181,7 +181,7 @@ theorem frobeniusSq_grad_vector_eq_chartHessFrobeniusSq
         ∑ m : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x n m *
             g.inner x (T (b l)) (b m) :=
-    fun l n => finBasis_repr_eq_invGram_inner_sum (I := I) g x (T (b l)) n
+    fun l n => centeredChartBasis_repr_eq_invGram_inner_sum (I := I) g x (T (b l)) n
   rw [show (∑ k : Fin (Module.finrank ℝ E),
         ∑ l : Fin (Module.finrank ℝ E),
           chartInvGramMatrix (I := I) g x x k l *

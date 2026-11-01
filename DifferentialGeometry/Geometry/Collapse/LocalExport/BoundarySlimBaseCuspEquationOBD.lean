@@ -157,12 +157,12 @@ theorem cuspFront_subset_M₁ {Bs : Bases C.toChain}
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    C.toChain.cuspFront i ⊆ C.toChain.M₁_BIFc := by
+    C.toChain.cuspFront i ⊆ C.toChain.zeroDomainCuspCoreInteriorComplement := by
   intro x hx
-  have hfr : x ∈ frontier C.toChain.M₁_BIFc := by
+  have hfr : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := by
     rw [C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ]
     exact Or.inr (mem_iUnion.mpr ⟨i, hx⟩)
-  have hcl : IsClosed C.toChain.M₁_BIFc := isOpen_interior.isClosed_compl
+  have hcl : IsClosed C.toChain.zeroDomainCuspCoreInteriorComplement := isOpen_interior.isClosed_compl
   exact hcl.frontier_subset hfr
 
 theorem slimBaseDomain_cuspEquation {Bs : Bases C.toChain}
@@ -187,12 +187,12 @@ theorem slimBaseDomain_cuspEquation {Bs : Bases C.toChain}
     have hpy : C.toChain.stageMap 2 p = y₀ := hpf.2
     rw [← hpy]
     exact C.cuspBase_front_zero 2 i hp
-  have hM : C.toChain.M₁_BIFc = (interior (((⋃ k, C.toChain.actualZeroDomain k) ∪
+  have hM : C.toChain.zeroDomainCuspCoreInteriorComplement = (interior (((⋃ k, C.toChain.actualZeroDomain k) ∪
       ⋃ (j) (_ : j ≠ i), C.toChain.cuspCore j) ∪ C.toChain.cuspCore i))ᶜ := by
-    unfold BoundaryGaf02Chain.M₁_BIFc
+    unfold BoundaryGaf02Chain.zeroDomainCuspCoreInteriorComplement
     rw [C.removed_split i]
   have hlev : {x | x ∈ near ∧ chainBoundaryU C.toChain.E i x -
-      40 * chainBoundaryV C.toChain.E i x = 0} ⊆ C.toChain.M₁_BIFc := by
+      40 * chainBoundaryV C.toChain.E i x = 0} ⊆ C.toChain.zeroDomainCuspCoreInteriorComplement := by
     rw [← hfront]
     exact C.cuspFront_subset_M₁ Z hrd hrd4 hrdc hprem hθ i
   refine ⟨y₀, hy₀, hH, hzero, O, hO, hy₀O, fun y hy => ?_⟩

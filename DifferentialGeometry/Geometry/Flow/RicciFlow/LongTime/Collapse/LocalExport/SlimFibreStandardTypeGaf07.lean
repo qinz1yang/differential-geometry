@@ -36,7 +36,7 @@ variable {M : Type*} [MetricSpace M] [ChartedSpace E3 M] [IsManifold 𝓘(ℝ, E
   {Y : Type*} [MetricSpace Y] {p : M} {y₀ : Y} {β : ℝ}
   {α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β}
 
-theorem SlimPacket.slim_fibre_standard_type (P : SlimPacket g hEnorm Δ σ α) {K : ℕ}
+theorem SlimZeroLevelChart.slim_fibre_standard_type (P : SlimZeroLevelChart g hEnorm Δ σ α) {K : ℕ}
     (hK : 5 ≤ K) (hΔ : 1 ≤ Δ) (PM : SlimProductModel P.toSlimChart K)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) M 3) {r : ℝ} (hr : r ≤ 905 * 10 ^ 3 * Δ)
     (a : lineBallOpens r)

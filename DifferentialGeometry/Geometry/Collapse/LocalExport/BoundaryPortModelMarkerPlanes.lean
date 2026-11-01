@@ -39,7 +39,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem tcpModelGraph_marker_fderiv_GAFS_BAUGP
+theorem tcpModelGraph_fderiv_marker_block
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -50,13 +50,13 @@ theorem tcpModelGraph_marker_fderiv_GAFS_BAUGP
     (a : ℝ²)
     (hplat : (.inl j : BlockTag L Z) ∈ S → j.1 ≠ i →
       ‖(ρ j.1 / ρ i)⁻¹ • (Ac (.inl j) a + cc (.inl j))‖ < 8) (h : ℝ²) :
-    blockMarkerCLM (.inl j : BlockTag L Z) (fderiv ℝ (tcpModelGraph_BAUGP L Z i S Se Ac cc A1
+    blockMarkerCLM (.inl j : BlockTag L Z) (fderiv ℝ (blockModelGraph L Z i S Se Ac cc A1
         c1 Bτ cτ) a h)
       = 0 := by
   classical
-  have hΦ : DifferentiableAt ℝ (tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ) a :=
-    ((contDiff_tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ).differentiable (by simp)) a
-  have hval : ∀ y, tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ y (.inl j) =
+  have hΦ : DifferentiableAt ℝ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a :=
+    ((contDiff_blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ).differentiable (by simp)) a
+  have hval : ∀ y, blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ y (.inl j) =
       modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ (.inl j) y := fun _ => rfl
   by_cases hji : j.1 = i
   · refine blockMarkerCLM_fderiv_eq_zero (c := 1) _ hΦ (Eventually.of_forall fun y => ?_) h
@@ -82,7 +82,7 @@ theorem tcpModelGraph_marker_fderiv_GAFS_BAUGP
       simp only [modelComponent, hji, hS, ite_false]
       rfl
 
-theorem tcpModelGraph_scale_fderiv_GAFS_BAUGP
+theorem tcpModelGraph_fderiv_scale_block
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
@@ -90,12 +90,12 @@ theorem tcpModelGraph_scale_fderiv_GAFS_BAUGP
     (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²) (A1 : BlockTag L Z → ℝ²
         →L[ℝ] ℝ)
     (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) (a h : ℝ²) :
-    fderiv ℝ (tcpModelGraph_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ) a h (cgpScaleTag_BAUGP L Z) =
+    fderiv ℝ (blockModelGraph L Z i S Se Ac cc A1 c1 Bτ cτ) a h (scaleBlockTag L Z) =
         0 := by
   have hd : ∀ t, Differentiable ℝ (modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t) := fun t
       =>
-    (contDiff_tcpModelComponent_BAUGP L Z i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
-  rw [tcpModelGraph_BAUGP, fderiv_orthogonalBlocks_apply hd a h (cgpScaleTag_BAUGP L Z)]
+    (contDiff_modelComponent L Z i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
+  rw [blockModelGraph, fderiv_orthogonalBlocks_apply hd a h (scaleBlockTag L Z)]
   change fderiv ℝ (fun _ : ℝ² => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ))) a h = 0
   rw [fderiv_const_apply]
   rfl

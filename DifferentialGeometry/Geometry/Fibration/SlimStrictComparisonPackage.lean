@@ -22,7 +22,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem sgp03_inner_tolerances_PKG {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
+theorem half_tolerance_bounds {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     0 < θ / 2 ∧ θ / 2 < 1 ∧ θ / 2 < θ ∧ 0 < min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) ∧
       min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) < E ∧
       min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) < (θ / 2) ^ 2 / 10 ^ 6 := by
@@ -31,12 +31,12 @@ theorem sgp03_inner_tolerances_PKG {θ E : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (
     (min_le_left _ _).trans_lt (by linarith), (min_le_right _ _).trans_lt ?_⟩
   apply div_lt_div_of_pos_left h2 (by positivity) (by norm_num)
 
-theorem lt_of_le_half_mul_sqrt_PKG {d θ q : ℝ} (hθ : 0 < θ) (hq : 0 < q)
+theorem lt_mul_sqrt_of_le_half_mul_sqrt {d θ q : ℝ} (hθ : 0 < θ) (hq : 0 < q)
     (h : d ≤ θ / 2 * Real.sqrt q) : d < θ * Real.sqrt q := by
   have hs := Real.sqrt_pos.mpr hq
   nlinarith
 
-theorem sgp03_strict_row_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem strict_slim_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -91,7 +91,7 @@ theorem sgp03_strict_row_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 
                 |(P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial x -
                   (a₀ * (P.slim.centre i hi).coord x +
                     (P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial i)| < θ / 2 := by
-  obtain ⟨hθ'0, hθ'1, -, hE'0, hE'E, hE'θ⟩ := sgp03_inner_tolerances_PKG hθ hθ1 hE
+  obtain ⟨hθ'0, hθ'1, -, hE'0, hE'E, hE'θ⟩ := half_tolerance_bounds hθ hθ1 hE
   set E' := min (E / 2) ((θ / 2) ^ 2 / (2 * 10 ^ 6)) with hE'def
   obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := slim_affine_comparison hΔ hβ₂ hβ₂1 hθ'0 hθ'1 hE'0 hE'θ
   obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := zero_derivative_value_comparison_row hΔ hβ₂ hβ₂1 hθ'0 hθ'1 hE'0 hE'θ
@@ -105,16 +105,16 @@ theorem sgp03_strict_row_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 
       γ δ εr e T V vs P.toLocalChartPacketsRVZ.toLocalChartPacketsRV hβ2
       (hβ1.trans (min_le_left _ _)) ((le_max_left _ _).trans hLmax) hΛ hLΛ hσs hσθ hvθ i hi j hj
     refine ⟨a, ha, fun x hx => (hRA x hx).trans hE'E, fun x hxi hxj w =>
-      ⟨hD x hxi hxj w, fun hw => lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) (hD x hxi hxj w)⟩,
+      ⟨hD x hxi hxj w, fun hw => lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hxi hxj w)⟩,
       hM, hV⟩
   · obtain ⟨a₀, ha₀, hR0, hD, hV⟩ := h2 X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ
       δ εr e T V vs ζ Λz P.toLocalChartPacketsRVZ hβ2 (hβ1.trans (min_le_right _ _))
       ((le_max_right _ _).trans hLmax) hΛ hLΛ he hT hTz hσs hσθ hvθ hζ0 hζθ hζL hεr i hi k hk
       hmeet
     refine ⟨a₀, ha₀, fun x hx => (hR0 x hx).trans hE'E, fun x hx w =>
-      ⟨hD x hx w, fun hw => lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) (hD x hx w)⟩, hV⟩
+      ⟨hD x hx w, fun hw => lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) (hD x hx w)⟩, hV⟩
 
-theorem sgp03_strict_value_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
+theorem strict_slim_value_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1)
     (hθ : 0 < θ) (hθ1 : θ < 1) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -139,7 +139,7 @@ theorem sgp03_strict_value_PKG {Δ β₂ θ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 
               |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj.1).coord x w -
                 a * mvfderiv 𝓘(ℝ, E3) (P.slim.centre i hi).coord x w| <
                 θ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := sgp03_strict_row_PKG hΔ hβ₂ hβ₂1 hθ hθ1 hE
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := strict_slim_comparison hΔ hβ₂ hβ₂1 hθ hθ1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM P
     hβ2 hβ1 hLmax hΛ hLΛ he hT hTz hσs hσθ hvθ hζ0 hζθ hζL hεr i hi j hj

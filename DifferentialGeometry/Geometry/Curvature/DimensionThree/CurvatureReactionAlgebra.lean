@@ -192,7 +192,7 @@ theorem curvatureOperatorReaction3_diagonal (l1 l2 l3 : Real) :
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.diagonal, Matrix.mul_apply,
-      diagProduct_erase] <;> ring
+      prod_erase_eq_ite] <;> ring
 
 theorem trace_curvatureOperatorReactionEndomorphism3_eq_eigenvalues
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]

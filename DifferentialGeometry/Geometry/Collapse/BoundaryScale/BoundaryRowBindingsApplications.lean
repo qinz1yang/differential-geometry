@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem bsa01_curvatureRadius_le_thirteen_of_near :
+theorem curvatureRadius_mem_Icc_one_thirteen_of_distanceToBoundary_le_ten :
     ∃ δStar > 0, ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (δ : ℝ), 2 ≤ K → 0 ≤ δ →
       δ ≤ δStar → NearlyCuspidalBoundary W g K δ → ∀ p,
@@ -36,7 +36,7 @@ theorem bsa01_curvatureRadius_le_thirteen_of_near :
       rw [← ENNReal.ofReal_add (by norm_num) (by norm_num)]
       norm_num
 
-theorem bsa04_standing_eventually :
+theorem eventually_two_mul_firstVolumeScale_lt_curvatureRadius :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ)
       (W : ℕ → CompactCarrier.{u}) (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier),
       (∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δ₀ n)) →
@@ -51,7 +51,7 @@ theorem bsa04_standing_eventually :
   filter_upwards [eventually_ge_atTop 3] with n hn p
   exact (h4 hδ₀ hδ₀S K hK A W g B hcoll hder n hn p).1
 
-theorem bsa06_scaled_ball_interior_eventually :
+theorem eventually_scaled_ball_subset_interior_of_distanceToBoundary_gt_ten :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K → ∀ (A : ℝ → ℝ),
       (∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]

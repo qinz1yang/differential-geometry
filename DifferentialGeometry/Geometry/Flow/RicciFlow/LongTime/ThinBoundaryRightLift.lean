@@ -38,11 +38,11 @@ variable (hmem : ∀ p ∈ cuspDomain, 1 ≤ p.2.val 0 → φ p ∈ cutSet F)
 def rightLift : CuspHalfSpace → (cutCarrier F).Carrier := fun p =>
   open Classical in
   if h : 1 ≤ p.2.val 0 ∧ p ∈ cuspDomain then liftPt F (φ p) (hmem p h.2 h.1)
-  else sideCollar_S12 F i hR_C2a p
+  else smoothSideCollar F i one_eq_one_or_eq_neg_one p
 
 include hmem in
 theorem rightLift_of_lt {p : CuspHalfSpace} (h : p.2.val 0 < 1) :
-    rightLift F i φ hmem p = sideCollar_S12 F i hR_C2a p := by
+    rightLift F i φ hmem p = smoothSideCollar F i one_eq_one_or_eq_neg_one p := by
   unfold rightLift
   exact dite_eq_right (fun h' => absurd h'.1 (not_le.mpr h))
 
@@ -61,7 +61,7 @@ theorem rightLift_val
   by_cases h1 : 1 ≤ p.2.val 0
   · exact rightLift_val_of_ge F i φ hmem hp h1
   · push Not at h1
-    rw [rightLift_of_lt F i φ hmem h1, sideCollar_val_S12 F i hR_C2a h1, hcol p h1,
+    rw [rightLift_of_lt F i φ hmem h1, smoothSideCollar_val F i one_eq_one_or_eq_neg_one h1, hcol p h1,
       one_mul, psi_of_ge h.le]
 
 include hmem in
@@ -90,7 +90,7 @@ theorem contMDiffOn_rightLift
   refine contMDiffOn_of_locally_contMDiffOn fun x hx => ?_
   by_cases h1 : x.2.val 0 < 1
   · refine ⟨{p | p.2.val 0 < 1}, isOpen_lt hcoord continuous_const, h1, ?_⟩
-    refine (((sideCollar_S12 F i hR_C2a).contMDiffOn).mono ?_).congr ?_
+    refine (((smoothSideCollar F i one_eq_one_or_eq_neg_one).contMDiffOn).mono ?_).congr ?_
     · exact fun p hp => hp.2
     · exact fun p hp => rightLift_of_lt F i φ hmem hp.2
   · push Not at h1
@@ -101,14 +101,14 @@ theorem contMDiffOn_rightLift
 
 include hmem in
 theorem rightLift_zero (t : Torus) :
-    rightLift F i φ hmem (t, halfZero) = sideTorus F i hR_C2a t := by
+    rightLift F i φ hmem (t, halfZero) = sideTorus F i one_eq_one_or_eq_neg_one t := by
   rw [rightLift_of_lt F i φ hmem (p := (t, halfZero)) (by change (0 : ℝ) < 1; norm_num)]
-  exact sideCollar_zero_S12 F i hR_C2a t
+  exact smoothSideCollar_zero F i one_eq_one_or_eq_neg_one t
 
 theorem mem_boundary_of_val (x : (cutCarrier F).Carrier) (t : Torus)
     (hx : x.1 = F.collar i (t, 1 / 2)) :
     x ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier :=
-  (cutIncl_boundary_iff_C2a F x).mpr ⟨i, Or.inl ⟨t, hx⟩⟩
+  (cutIncl_boundary_iff_exists_collar_eq F x).mpr ⟨i, Or.inl ⟨t, hx⟩⟩
 
 theorem exists_rightLift
     (hcol : ∀ p : CuspHalfSpace, p.2.val 0 < 1 → φ p = F.collar i (p.1, p.2.val 0))
@@ -118,7 +118,7 @@ theorem exists_rightLift
     ∃ L : CuspHalfSpace → (cutCarrier F).Carrier,
       ContMDiffOn halfCollarModel (cutCarrier F).model ∞ L cuspDomain ∧
       (∀ p ∈ cuspDomain, rmapK F (L p) = φ p) ∧
-      (∀ t, L (t, halfZero) = sideTorus F i hR_C2a t) ∧
+      (∀ t, L (t, halfZero) = sideTorus F i one_eq_one_or_eq_neg_one t) ∧
       (∀ t, L (t, halfZero) ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier) := by
   have hmem := mem_cutSet_of_out F φ hout
   refine ⟨rightLift F i φ hmem, contMDiffOn_rightLift F i φ hmem hcol hsm,

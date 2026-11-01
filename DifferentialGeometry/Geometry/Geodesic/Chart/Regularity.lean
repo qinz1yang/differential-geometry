@@ -56,7 +56,7 @@ theorem chartCurve_contDiffOn [I.Boundaryless]
   have hF : ContDiffOn ℝ ∞
       (fun z : E × E => - chartChristoffelContraction (I := I) g q z.2 z.2 z.1)
       ((interior (extChartAt I q).target) ×ˢ (Set.univ : Set E)) :=
-    (uniqChartChristoffelContraction_contDiffOn (I := I) g q).neg
+    (contDiffOn_chartChristoffelContraction (I := I) g q).neg
   exact contDiffOn_infty_of_secondOrderODE hO hF hmem hy₁ hy₂
 
 omit [NeZero (Module.finrank ℝ E)] in

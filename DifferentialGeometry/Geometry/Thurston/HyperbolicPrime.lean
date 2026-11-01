@@ -75,7 +75,7 @@ theorem framedExpMap_isCoveringMap_of_nonpos [ConnectedSpace M]
   have hγ1 : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Icc 0 1) := hγ.of_le (by simp)
   have hfin : Manifold.pathELength I γ 0 1 ≠ ⊤ := by
     rw [Geodesic.pathELength_eq_arcLength_of_enorm_eq (I := I) g zero_le_one
-      ((Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g zero_le_one hγ1).mono_set
+      ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g zero_le_one hγ1).mono_set
         Ioo_subset_Icc_self) (fun t _ => hEnorm _ _)]
     exact ENNReal.ofReal_ne_top
   let L : ℝ := (Manifold.pathELength I γ 0 1).toReal

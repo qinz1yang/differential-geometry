@@ -251,7 +251,7 @@ theorem exists_noncollapsed_geometric_observation_with_quality
     obtain ⟨hfixedK, hlowerK⟩ := A.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hv hKB hdebit
-    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.prefix_initial_budget hA.1 v (3 / a) B] at hb
+    rw [DifferentialGeometry.RicciFlow.Surgery.Topology.initial_card_add_volume_eq_of_isPrefixOf hA.1 v (3 / a) B] at hb
     exact_mod_cast hb.trans (Nat.le_ceil budget)
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab

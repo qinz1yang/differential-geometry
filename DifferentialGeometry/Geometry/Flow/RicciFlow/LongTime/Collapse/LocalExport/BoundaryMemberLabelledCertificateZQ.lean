@@ -37,7 +37,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem member_separated_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem member_separated_to_labelled_certificate_of_decomposition {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A
@@ -63,11 +63,11 @@ theorem member_separated_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A
       Nonempty {D : DecompositionCertificate (Sq.W m) Et // D.RimProduct} ∧
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i :=
   labelledCertificate_of_packetLabels Sup
-    (C.boundary_graphPresentation_of_actual_decomposition_V32_BCF04_ZQ dec geom R.rd_pos
+    (C.boundary_graphPresentation_of_decomposition_with_zeroSelectedCores dec geom R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul
       (memberPremise hm) EW.θ_lt hlift)
 
-theorem member_output_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem member_output_to_labelled_certificate_of_product_or_decomposition {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w} {Ch : Type}
     {egOf : Ch → Fin 3 → ℝ} (EW : BoundaryEarlyWithChoice K hK A hA egOf)
     (Sq : BoundaryStandingSequence K A
@@ -97,6 +97,6 @@ theorem member_output_to_labelled_certificate_ZQ {K : ℕ} {hK : 10 ≤ K} {A : 
         ∀ i, range (Et.torusMap i) = (Sq.B m).component i := by
   rcases O with h | ⟨DP, C, dec, geom⟩
   · exact labelledCertificate_of_product Sup h
-  · exact member_separated_to_labelled_certificate_ZQ EW Sq R hm Sup rr C dec geom (hlift DP C dec)
+  · exact member_separated_to_labelled_certificate_of_decomposition EW Sq R hm Sup rr C dec geom (hlift DP C dec)
 
 end DifferentialGeometry.Geometry.Collapse

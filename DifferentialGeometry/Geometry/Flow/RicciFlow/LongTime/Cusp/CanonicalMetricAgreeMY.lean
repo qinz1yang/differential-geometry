@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 import DifferentialGeometry.Geometry.Measure.Area.OpenTarget
 
 set_option autoImplicit false
@@ -11,7 +11,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem cutoff_eq_one_of_le_half_MY {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) :
+theorem cutoff_eq_one_of_le_half {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) :
     cutoff_P2A a r = 1 := by
   have h : 2 * r / a - 1 ≤ 0 := by
     have h2 : 2 * r / a ≤ 1 := by
@@ -23,7 +23,7 @@ theorem cutoff_eq_one_of_le_half_MY {a r : ℝ} (ha : 0 < a) (hr : r ≤ a / 2) 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
 
-theorem canonicalPositiveDomainMetric_inner_eq_of_le_half_MY
+theorem canonicalPositiveDomainMetric_inner_eq_of_le_half
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
@@ -34,12 +34,12 @@ theorem canonicalPositiveDomainMetric_inner_eq_of_le_half_MY
       (canonicalPositiveDomainMetric g hδ U hU).inner x =
         (g.restrictOpen U).inner x := by
   intro U δ hδ hU x hx
-  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_le_half_MY ha hx
+  have h1 : δ (x : M) = 1 := cutoff_eq_one_of_le_half ha hx
   ext v w
   change Real.exp (2 * -Real.log (δ (x : M))) * (g.restrictOpen U).inner x v w = _
   rw [h1, Real.log_one, neg_zero, mul_zero, Real.exp_zero, one_mul]
 
-theorem canonicalPositiveDomainMetric_inner_eventuallyEq_MY
+theorem canonicalPositiveDomainMetric_inner_eventuallyEq_of_nonpos
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
@@ -56,9 +56,9 @@ theorem canonicalPositiveDomainMetric_inner_eventuallyEq_MY
     change ρ (x : M) < a / 2
     linarith
   filter_upwards [hopen.mem_nhds hmem] with y hy
-  exact canonicalPositiveDomainMetric_inner_eq_of_le_half_MY g ha hρ y (le_of_lt hy)
+  exact canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ y (le_of_lt hy)
 
-theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_MY
+theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_of_range_le_half
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {a : ℝ} (ha : 0 < a)
     {ρ : M → ℝ} (hρ : ContMDiff 𝓘(ℝ, E) 𝓘(ℝ, ℝ) ∞ ρ) :
     let U : Opens M := ⟨{x | ρ x < a}, isOpen_lt hρ.continuous continuous_const⟩
@@ -74,7 +74,7 @@ theorem riemannianDiskArea_canonicalPositiveDomainMetric_eq_MY
   apply Filter.Eventually.of_forall
   intro z
   unfold riemannianAreaDensity tangentTwoJacobian
-  rw [canonicalPositiveDomainMetric_inner_eq_of_le_half_MY g ha hρ (diskExtension u z)
+  rw [canonicalPositiveDomainMetric_inner_eq_of_le_half g ha hρ (diskExtension u z)
     (hu (diskRetraction z))]
 
 end DifferentialGeometry.RicciFlow.LongTime

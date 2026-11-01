@@ -93,7 +93,7 @@ private theorem iter_two_jet_two_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 2 1 S]
   nlinarith [sq_nonneg ‖S‖,
     sq_nonneg ‖iteratedCovGrad (I := I) g r s 1 S‖]
@@ -113,12 +113,12 @@ private theorem iter_two_jet_three_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 2) 1
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 2 1 S,
     show ‖iteratedCovGrad (I := I) g r (s + 2) 2
       (iteratedCovGrad (I := I) g r s 2 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 2 2 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -141,7 +141,7 @@ private theorem iter_three_jet_two_le_five_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 3) 1
       (iteratedCovGrad (I := I) g r s 3 S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 4 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 3 1 S]
   nlinarith [norm_nonneg S,
     norm_nonneg (iteratedCovGrad (I := I) g r s 1 S),
@@ -222,12 +222,12 @@ private theorem slot_covgrad_jet_three_le_four_h5
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 1
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 2 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 1 1 S] at h1
   rw [show ‖iteratedCovGrad (I := I) g r (s + 1) 2
       (covGrad (I := I) (M := M) g r s S)‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g r s 3 S‖ ^ 2 by
-        exact iterated_covgrad_comp_l2_sq
+        exact iteratedCovGrad_comp_normSq_eq
           (I := I) (M := M) g r s 1 2 S] at h2
   simp only [iteratedCovGrad_zero] at h0
   have h0' :

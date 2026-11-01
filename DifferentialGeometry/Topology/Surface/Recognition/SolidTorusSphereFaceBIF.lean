@@ -18,12 +18,12 @@ theorem norm_sq_three (v : E3) : ‖v‖ ^ 2 = v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 := by
   rw [EuclideanSpace.norm_eq, Real.sq_sqrt (by positivity), Fin.sum_univ_three]
   simp [Real.norm_eq_abs, sq_abs]
 
-theorem mem_sphere_three_iff_BIF {v : E3} :
+theorem mem_sphere_three_iff {v : E3} :
     v ∈ sphere (0 : E3) 1 ↔ v 0 ^ 2 + v 1 ^ 2 + v 2 ^ 2 = 1 := by
   rw [mem_sphere_zero_iff_norm, ← norm_sq_three]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg v) two_ne_zero).symm
 
-theorem mem_sphere_two_iff_BIF {v : E2} :
+theorem mem_sphere_two_iff {v : E2} :
     v ∈ sphere (0 : E2) 1 ↔ v 0 ^ 2 + v 1 ^ 2 = 1 := by
   rw [mem_sphere_zero_iff_norm, ← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg v) two_ne_zero).symm
@@ -77,7 +77,7 @@ theorem capVec_mem (i : Fin 2) (v : Disk 2) :
     rw [← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
     have := mem_closedBall_zero_iff.mp v.2
     nlinarith [norm_nonneg (v : E2)]
-  rw [mem_sphere_three_iff_BIF]
+  rw [mem_sphere_three_iff]
   obtain ⟨a0, a1, a2⟩ := capVec_apply i (v : E2)
   rw [a0, a1, a2, mul_pow, mul_pow, mul_pow, sqrt_three_half_sq, capSign_sq,
     Real.sq_sqrt (by nlinarith)]
@@ -125,7 +125,7 @@ theorem half_eq_sqrt_quarter : (1 / 2 : ℝ) = Real.sqrt (1 / 4) := by
 
 theorem sphere_coords (p : SphereTwo) :
     (p : E3) 0 ^ 2 + (p : E3) 1 ^ 2 + (p : E3) 2 ^ 2 = 1 :=
-  mem_sphere_three_iff_BIF.mp p.2
+  mem_sphere_three_iff.mp p.2
 
 theorem disk_sq_le (v : Disk 2) : (v : E2) 0 ^ 2 + (v : E2) 1 ^ 2 ≤ 1 := by
   rw [← DifferentialGeometry.MetricGeometry.norm_sq_fin_two]
@@ -250,10 +250,10 @@ theorem bandVec_apply (θ : E2) (t : ℝ) :
 
 theorem bandVec_mem (q : sphere (0 : E2) 1 × Icc (0 : ℝ) 1) :
     bandVec q.1 q.2 ∈ sphere (0 : E3) 1 := by
-  have hθ := mem_sphere_two_iff_BIF.mp q.1.2
+  have hθ := mem_sphere_two_iff.mp q.1.2
   have ht0 := q.2.2.1
   have ht1 := q.2.2.2
-  rw [mem_sphere_three_iff_BIF]
+  rw [mem_sphere_three_iff]
   obtain ⟨a0, a1, a2⟩ := bandVec_apply (q.1 : E2) q.2
   rw [a0, a1, a2, mul_pow, mul_pow, Real.sq_sqrt (by nlinarith)]
   linear_combination (1 - ((q.2 : ℝ) - 1 / 2) ^ 2) * hθ
@@ -327,7 +327,7 @@ theorem bandParam_surj (p : SphereTwo) (hp : |sphereHeight p| ≤ 1 / 2) :
   have hne : Real.sqrt (1 - sphereHeight p ^ 2) ≠ 0 := (Real.sqrt_pos.mpr hpos).ne'
   have hc := sphere_coords p
   have hθ : bandPreθ p ∈ sphere (0 : E2) 1 := by
-    rw [mem_sphere_two_iff_BIF]
+    rw [mem_sphere_two_iff]
     simp only [bandPreθ]
     simp [div_pow, hsq]
     field_simp
@@ -366,7 +366,7 @@ theorem range_bandParam : range bandParam = sphereBand := by
   · intro hp
     exact bandParam_surj p hp
 
-theorem mem_cap_inter_band_iff_BIF {i : Fin 2} {p : SphereTwo} :
+theorem mem_cap_inter_band_iff {i : Fin 2} {p : SphereTwo} :
     p ∈ sphereCap i ∩ sphereBand ↔ sphereHeight p = capSign i / 2 := by
   constructor
   · rintro ⟨hc, hb⟩
@@ -394,7 +394,7 @@ def capEndT (i : Fin 2) : ℝ :=
 theorem cap_inter_band_eq (i : Fin 2) :
     sphereCap i ∩ sphereBand = bandParam '' {q | (q.2 : ℝ) = capEndT i} := by
   ext p
-  rw [mem_cap_inter_band_iff_BIF]
+  rw [mem_cap_inter_band_iff]
   constructor
   · intro h
     have hb : |sphereHeight p| ≤ 1 / 2 := by
@@ -420,7 +420,7 @@ theorem capEndT_cases (i : Fin 2) : capEndT i = 0 ∨ capEndT i = 1 := by
     norm_num
 
 def equatorPoint : SphereTwo :=
-  ⟨!₂[1, 0, 0], by rw [mem_sphere_three_iff_BIF]; simp⟩
+  ⟨!₂[1, 0, 0], by rw [mem_sphere_three_iff]; simp⟩
 
 def solidTorusSphereFace : EmbeddedFacePartition SphereTwo where
   diskCount := 2

@@ -113,7 +113,7 @@ theorem dist_torPi_le (Λ : TorusPeriods) (x y : E3) :
   have hn1 : n.toInts 1 = 0 := by simp [n, TorusGroup.toInts, TorusGroup.ofInts]
   have hn2 : n.toInts 2 = k := by simp [n, TorusGroup.toInts, TorusGroup.ofInts]
   have hπ : torPi Λ (y + latticeVec Λ n) = torPi Λ y :=
-    (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm
+    (torPi_eq_iff.mpr ⟨n, rfl⟩).symm
   have hpl : planeL (x - (y + latticeVec Λ n)) = planeL (x - y) := by
     have e : x - (y + latticeVec Λ n) = (x - y) - latticeVec Λ n := by abel
     rw [e, map_sub, planeL_latticeVec_eq_zero Λ n hn0 hn1, sub_zero]

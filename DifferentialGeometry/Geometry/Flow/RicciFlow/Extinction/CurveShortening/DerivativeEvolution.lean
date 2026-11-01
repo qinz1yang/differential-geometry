@@ -90,7 +90,7 @@ theorem ds_nablaRicci_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M
       nablaRicci G t (c.lift x t) (U x t) (V x t) (c.Ds G.metric W x t)) at hh
   exact hh.trans (by ring)
 
-theorem ds_rm04_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem ds_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
     (U V W Z : c.Field (I := I)) (x t : ℝ)
     (hγ : MDifferentiableAt 𝓘(ℝ, ℝ) I (fun y => c.lift y t) x)
     (hU : DifferentiableAt ℝ (chartRepAt (I := I) (fun y => c.lift y t) (fun y => U y t) x) x)
@@ -136,7 +136,7 @@ theorem ds_rm04_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
   exact hh.trans (by ring)
 
 omit [I.Boundaryless] in
-theorem contDiffAt_rm04_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
+theorem contDiffAt_riemannCurvature_eval (c : CurveMap M) (G : SolutionFamily (I := I) (M := M))
     (U V W Z : c.Field (I := I)) (x t : ℝ)
     (hγ : ContMDiffAt 𝓘(ℝ, ℝ) I ∞ (fun y => c.lift y t) x)
     (hU : ContMDiffAt 𝓘(ℝ, ℝ) I.tangent ∞ (fun y => (⟨c.lift y t, U y t⟩ : TangentBundle I M)) x)
@@ -307,7 +307,7 @@ theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : SolutionFamily (I := 
   have hZr := chartRep_diff _ _ hZ x
   have hR : DifferentiableAt ℝ
       (fun y => G.rm04At t (c.lift y t) (vec4 (Hc y t) (T y t) (T y t) (Z y t))) x :=
-    (c.contDiffAt_rm04_eval G Hc T T Z x t (hγ x) (hH x) (hT x) (hT x) (hZ x)).differentiableAt (by simp)
+    (c.contDiffAt_riemannCurvature_eval G Hc T T Z x t (hγ x) (hH x) (hT x) (hT x) (hZ x)).differentiableAt (by simp)
   have hN : DifferentiableAt ℝ
       (fun y => nablaRicci G t (c.lift y t) (T y t) (T y t) (Z y t)) x :=
     (c.contDiffAt_nablaRicci_eval G T T Z x t (hγ x) (hT x) (hT x) (hZ x)).differentiableAt (by simp)
@@ -330,7 +330,7 @@ theorem ds_curvature_forcing_pairing (c : CurveMap M) (G : SolutionFamily (I := 
     rw [deriv_fun_add hRN hN', deriv_fun_sub hR h2N, deriv_const_mul 2 hN]
     ring
   dsimp only
-  rw [hsplit, c.ds_rm04_eval G Hc T T Z x t ((hγ x).mdifferentiableAt (by simp)) hHr hTr hTr hZr,
+  rw [hsplit, c.ds_riemannCurvature_eval G Hc T T Z x t ((hγ x).mdifferentiableAt (by simp)) hHr hTr hTr hZr,
     c.ds_nablaRicci_eval G T T Z x t ((hγ x).mdifferentiableAt (by simp)) hTr hTr hZr,
     c.ds_nablaRicci_eval G Z T T x t ((hγ x).mdifferentiableAt (by simp)) hZr hTr hTr]
   change _ = _
@@ -436,7 +436,7 @@ theorem curvatureDerivative_evolution
     contMDiffOn_univ.mp (c.space_slice_contMDiffOn _ hc.smooth t ht)
   have hS (Z : c.Field (I := I)) (hZ : Z.SmoothOn (I := I) (Icc s u)) (y : ℝ) :
       ContDiffAt ℝ ∞ (fun z => S Z z t) y :=
-    ((c.contDiffAt_rm04_eval B.family Hc T T Z y t (hγ y)
+    ((c.contDiffAt_riemannCurvature_eval B.family Hc T T Z y t (hγ y)
       (hspace Hc hH y) (hspace T hT y) (hspace T hT y) (hspace Z hZ y)).sub
       (contDiffAt_const.mul (c.contDiffAt_nablaRicci_eval B.family T T Z y t (hγ y)
         (hspace T hT y) (hspace T hT y) (hspace Z hZ y)))).add

@@ -235,7 +235,7 @@ lemma chartBasisVecFiber_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma covApply_chartBasisVecFiber_T₀_mdiffAt
+lemma mdifferentiableAt_covApply_chartBasisVecFiber_of_mem_trivialization_baseSet
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α : M)
     (T₀ : SmoothCcTensor g r s)
     (k : Fin (Module.finrank ℝ E))
@@ -281,7 +281,7 @@ lemma covApply_chartBasisVecFiber_T₀_mdiffAt
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma finsum_smul_section_mdiffAt
+lemma mdifferentiableAt_finset_sum_smul_section
     {ι : Type*} (s_finset : Finset ι)
     (r s : ℕ) (f : ι → M → ℝ)
     (σ : ι → Π z : M, TensorRSSpace r s I z)
@@ -316,7 +316,7 @@ lemma finsum_smul_section_mdiffAt
 
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma cov_RS_finsum_smul_section_leibniz_apply
+lemma tensorRSCovariantDerivative_finset_sum_smul_section_apply
     {ι : Type*} (s_finset : Finset ι)
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (f : ι → M → ℝ) (σ : ι → Π z : M, TensorRSSpace r s I z)
@@ -356,7 +356,7 @@ lemma cov_RS_finsum_smul_section_leibniz_apply
     have hterm := MDifferentiableAt.smul_section (𝕜 := ℝ)
       (E := fun z : M => TensorRSSpace r s I z) (F := TensorRSModel r s ℝ E)
       (f := f k) (s := σ k) (x₀ := b) hf_k hσ_k
-    have hrest := finsum_smul_section_mdiffAt (I := I) (M := M)
+    have hrest := mdifferentiableAt_finset_sum_smul_section (I := I) (M := M)
       (s_finset := t) r s f σ (b := b) hf_rest hσ_rest
     have hfun : (fun z : M => ∑ i ∈ insert k t, f i z • σ i z) =
         ((fun z : M => f k z • σ k z) + (fun z : M => ∑ i ∈ t, f i z • σ i z)) := by
@@ -439,12 +439,12 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b := by
     subst cov_RS
-    exact fun k => covApply_chartBasisVecFiber_T₀_mdiffAt
+    exact fun k => mdifferentiableAt_covApply_chartBasisVecFiber_of_mem_trivialization_baseSet
       (I := I) (M := M) g r s α T₀ k (b := b) hb_base
   have hS : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z : M => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (S z)) b :=
-    finsum_smul_section_mdiffAt (I := I) (M := M)
+    mdifferentiableAt_finset_sum_smul_section (I := I) (M := M)
       (s_finset := Finset.univ) r s C σ (b := b)
       (fun k _ => hC k) (fun k _ => hσ k)
   have hτS : ∀ᶠ z in 𝓝 b, τ z = S z := by
@@ -472,7 +472,7 @@ theorem cov_RS_covApply_frameVec_eq_coord_expansion
       ∑ k, (C k b • cov_RS.toFun (σ k) b v +
         mvfderiv I (C k) b v • σ k b) := by
     subst cov_RS
-    exact cov_RS_finsum_smul_section_leibniz_apply
+    exact tensorRSCovariantDerivative_finset_sum_smul_section_apply
       (ι := Fin (Module.finrank ℝ E)) (s_finset := Finset.univ)
       (g := g) (r := r) (s := s) (f := C) (σ := σ) (b := b)
       (hf := fun k _ => hC k) (hσ := fun k _ => hσ k) (v := v)

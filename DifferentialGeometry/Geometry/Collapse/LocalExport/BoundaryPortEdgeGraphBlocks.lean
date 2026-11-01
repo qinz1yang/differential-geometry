@@ -43,7 +43,7 @@ theorem EdgeFamilyOn.coord_lipschitz_max
       max (1 + σc) 0 / ρ j * dist y z := by
     rw [Real.coe_toNNReal']
     field_simp
-  unfold Collapse.EdgeFamilyOn.coord EdgeFamilyOn.coord_BCG1
+  unfold Collapse.EdgeFamilyOn.coord Collapse.EdgeFamilyOn.coordOfMem
   rw [dite_eq_left hj]
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -105,7 +105,7 @@ theorem edge_graph_own_block
   subst hj
   have hri := hρ j
   have hζ1 : L.edgeB.cutoff j x = 1 := L.edgeB.cutoff_eq_one_of_le hΔ hi hx hη ht
-  have hζle : ∀ y, L.edgeB.cutoff j y ≤ 1 := fun y => (cgpEdgeCutoff_mem_Icc_BAUGP L hΔ j y).2
+  have hζle : ∀ y, L.edgeB.cutoff j y ≤ 1 := fun y => (edgeCutoff_mem_Icc L hΔ j y).2
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.edgeB.cutoff j) x :=
     (L.edgeB.contMDiff_cutoff_of_margin hΔ L.contMDiff_scale.continuous (hmargin j hi)
       x).mdifferentiableAt (by simp)
@@ -214,7 +214,7 @@ theorem edge_graph_edge_block
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
     own_block_bounds.1.differentiable (by simp)
   have hWd : Differentiable ℝ (scaledModelBlock Δ sj) :=
-    (contDiff_graphPacketModelBlock Δ sj).differentiable (by simp)
+    (contDiff_scaledModelBlock Δ sj).differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, globalBlockMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))) =
       ρ i • blockLift (scaledModelBlock Δ sj (sj * L.edgeB.coord j y)) +
         (L.edgeB.cutoff j y - scaledEdgeCoordinateProfile Δ (L.edgeB.coord j y)) •
@@ -236,9 +236,9 @@ theorem edge_graph_edge_block
         (sgn (.inr (.inr (.inl ⟨j, hjm⟩))) * a + c (.inr (.inr (.inl ⟨j, hjm⟩))))) := by
     simp only [edgeModelComponent, hji, hjl, ite_true, ite_false, hsjdef]
   obtain ⟨hB0, hBe, -, -⟩ := block_bounds
-  have hb := graphPacketModelBlock_derivative_bounds hΔ hs
+  have hb := scaledModelBlock_derivative_bounds hΔ hs
   exact tag_compare blockLift norm_blockLift_apply
-    ((contDiff_graphPacketModelBlock Δ sj).of_le (by simp)) hB0
+    ((contDiff_scaledModelBlock Δ sj).of_le (by simp)) hB0
     (fun y => (hb y).1.trans hBe) (fun y => (hb y).2.trans hBe) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 
@@ -430,7 +430,7 @@ theorem edge_graph_unlisted_block
       (ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y t) x w -
         fderiv ℝ (edgeModelComponent L Z i sgn c t) (L.edgeB.coord i x)
           (mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord i) x w) = 0 := by
-  have h0 := egpModelComponent_eq_zero_BAUGP L Z i sgn c t hl
+  have h0 := edgeModelComponent_eq_zero_of_not_listed L Z i sgn c t hl
   have hval : globalBlockMap L Z x t = 0 := by
     change blockMap (blockRadius L Z) (blockCutoff L Z) (blockCoord L Z) x t = 0
     rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]

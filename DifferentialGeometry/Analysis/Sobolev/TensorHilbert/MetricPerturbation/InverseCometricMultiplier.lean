@@ -335,7 +335,7 @@ private lemma riemannianFiberNormSq_slotInsert_eq_dim_mul (g₀ : SmoothRiemanni
           (g₀.inner x (Λ (e (J 0))) (e (K 0)) *
             (if K 1 = J 1 then (1 : ℝ) else 0)) ^ 2 := by
     refine Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => ?_))
-    rw [fiberComponent_slotInsertEndoFib_eq_two (I := I) g₀ x Λ e horth K J]
+    rw [fiberNormSqComponent_slotInsertEndoFib_eq_inner_mul_ite (I := I) g₀ x Λ e horth K J]
   rw [h22',
     slotInsert_sqsum_kroneckerDelta_eq_dim_mul_sqsum n (fun a b => g₀.inner x (Λ (e a)) (e b))]
 

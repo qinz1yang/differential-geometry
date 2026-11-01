@@ -98,7 +98,7 @@ theorem tubeClosed_subset_target (i : Fin F.count) : tubeClosed F i ⊆ (F.colla
   rintro _ ⟨p, hp, rfl⟩
   exact (F.collar i).map_source (by rw [F.source_eq]; exact Icc_subset_collar hp)
 
-theorem collar_mem_tubeOpen_iff_C2a (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
+theorem collar_mem_tubeOpen_iff (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource) :
     F.collar i p ∈ tubeOpen F i ↔ -1/2 < p.2 ∧ p.2 < 1/2 := by
   constructor
   · rintro ⟨q, ⟨-, hq⟩, hqp⟩
@@ -132,7 +132,7 @@ theorem exists_boundary_param {x : N} (hx : x ∈ cutSet F) (hx' : x ∉ cutInt 
   push Not at hne
   apply hx
   refine mem_iUnion.mpr ⟨i, ?_⟩
-  rw [collar_mem_tubeOpen_iff_C2a i (Icc_subset_collar ⟨trivial, h1, h2⟩)]
+  rw [collar_mem_tubeOpen_iff i (Icc_subset_collar ⟨trivial, h1, h2⟩)]
   exact ⟨lt_of_le_of_ne h1 (Ne.symm hne.2), lt_of_le_of_ne h2 hne.1⟩
 
 theorem collar_mem_cutSet (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signedCollarSource)
@@ -141,7 +141,7 @@ theorem collar_mem_cutSet (i : Fin F.count) {p : Torus × ℝ} (hp : p ∈ signe
   intro j
   by_cases hj : j = i
   · subst hj
-    rw [collar_mem_tubeOpen_iff_C2a j hp]
+    rw [collar_mem_tubeOpen_iff j hp]
     intro hc
     have := abs_lt.mpr ⟨by linarith [hc.1], hc.2⟩
     linarith [this]
@@ -250,10 +250,10 @@ theorem exists_boundary_chart (i : Fin F.count) (ε : ℝ) (hε : ε = 1 ∨ ε 
       simp only [cutSet, mem_compl_iff, mem_iUnion, not_exists]
       constructor
       · intro h
-        exact (collar_mem_tubeOpen_iff_C2a i hp).not.mp (h i)
+        exact (collar_mem_tubeOpen_iff i hp).not.mp (h i)
       · intro h j
         by_cases hj : j = i
-        · subst hj; exact (collar_mem_tubeOpen_iff_C2a j hp).not.mpr h
+        · subst hj; exact (collar_mem_tubeOpen_iff j hp).not.mpr h
         · exact collar_not_mem_tube_other hj ((F.collar i).map_source (by rw [F.source_eq]; exact hp))
     rw [hiff]
     rcases hε with rfl | rfl
@@ -303,7 +303,7 @@ def cutAtlas : SmoothBoundaryAtlas (𝓡 3) 3 (cutSet F) where
   mem_source x := (Classical.choose_spec (exists_cut_chart F x.1 x.2)).1
   mem_iff x := (Classical.choose_spec (exists_cut_chart F x.1 x.2)).2.1
 
-theorem cutAtlas_zero_iff_C2a (x : cutSet F) :
+theorem cutAtlas_zero_iff_not_mem_cutInt (x : cutSet F) :
     (cutAtlas F).ambientChart x x.1 0 = 0 ↔ x.1 ∉ cutInt F := by
   have h := Classical.choose_spec (exists_cut_chart F x.1 x.2)
   by_cases hx : x.1 ∈ cutInt F
@@ -353,9 +353,9 @@ theorem cutIncl_oriented (x : (cutCarrier F).Carrier) :
 
 theorem cutIncl_boundary (x : (cutCarrier F).Carrier) :
     x ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier ↔ x.1 ∉ cutInt F :=
-  ((cutAtlas F).isBoundaryPoint_iff x).trans (cutAtlas_zero_iff_C2a F x)
+  ((cutAtlas F).isBoundaryPoint_iff x).trans (cutAtlas_zero_iff_not_mem_cutInt F x)
 
-theorem cutIncl_boundary_iff_C2a (x : (cutCarrier F).Carrier) :
+theorem cutIncl_boundary_iff_exists_collar_eq (x : (cutCarrier F).Carrier) :
     x ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier ↔
       ∃ i, (∃ t, x.1 = F.collar i (t, 1/2)) ∨ (∃ t, x.1 = F.collar i (t, -1/2)) := by
   rw [cutIncl_boundary]

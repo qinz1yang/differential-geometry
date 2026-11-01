@@ -140,7 +140,7 @@ theorem joint_rs_add {r s : ℕ} {S : Set ℝ}
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannianFiberNormSq_joint_cont
+theorem riemannianFiberNormSq_joint_continuousOn
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ)
     (hSI : Set.Icc (0 : ℝ) 1 ⊆ S)
@@ -200,7 +200,7 @@ theorem riemannianFiberNormSq_joint_cont
     DifferentialGeometry.Tensor.TensorRSRiemannianBundle.tensorRSRiemannianInnerCLM_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem path_field_congr
+theorem pathIntegralCoeffField_congr
     (g₀ : SmoothRiemannianMetric I M) (r s : ℕ)
     (Φ₁ Φ₂ : ℝ → SmoothCcTensor g₀ r s) (S : Set ℝ) (hS : IsOpen S)
     (hSI : Set.uIcc (0 : ℝ) 1 ⊆ S)
@@ -235,7 +235,7 @@ private theorem iteratedCovGrad_riemannianFiberNormSq_cont
       riemannianFiberNormSq (I := I) (M := M) g₀ r (s + i) p.2
         ((iteratedCovGrad (I := I) g₀ r s i (Φ p.1)).toSection p.2))
       (Set.Icc (0 : ℝ) 1 ×ˢ (Set.univ : Set M)) :=
-  riemannianFiberNormSq_joint_cont (I := I) g₀ r (s + i)
+  riemannianFiberNormSq_joint_continuousOn (I := I) g₀ r (s + i)
     (fun t => iteratedCovGrad (I := I) g₀ r s i (Φ t)) S
     (by rw [Set.uIcc_of_le (zero_le_one (α := ℝ))] at hSI; exact hSI)
     (covGrad_iter_joint (I := I) g₀ r s i Φ S hjoint)
@@ -307,7 +307,7 @@ theorem iteratedCovGrad_path_comm
   induction i with
   | zero =>
     rw [iteratedCovGrad_zero]
-    exact path_field_congr (I := I) g₀ r s Φ
+    exact pathIntegralCoeffField_congr (I := I) g₀ r s Φ
       (fun t => iteratedCovGrad (I := I) g₀ r s 0 (Φ t)) S hS hSI hjoint hji
       (by funext t; rw [iteratedCovGrad_zero])
   | succ j ih =>
@@ -317,7 +317,7 @@ theorem iteratedCovGrad_path_comm
     rw [iteratedCovGrad_succ, ih hjg_j]
     rw [covGrad_pathIntegral_comm (I := I) (M := M) g₀ r (s + j)
       (fun t => iteratedCovGrad (I := I) g₀ r s j (Φ t)) S hS hSI hjg_j hjgsucc]
-    exact path_field_congr (I := I) g₀ r (s + j + 1)
+    exact pathIntegralCoeffField_congr (I := I) g₀ r (s + j + 1)
       (fun t => covGrad (I := I) (M := M) g₀ r (s + j)
         (iteratedCovGrad (I := I) g₀ r s j (Φ t)))
       (fun t => iteratedCovGrad (I := I) g₀ r s (j + 1) (Φ t)) S hS hSI hjgsucc hji

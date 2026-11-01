@@ -951,7 +951,7 @@ private theorem SpatialCanonicalWitness.metricDistance_le_image {x : N}
     ∀ y ∈ W.domain.carrier, metricDistance h x y ≤ metricDistance g (e x) (e y) := by
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom := W.domain_subset_of_ball_subset hR hsrc
+  have hdom := W.domain_subset_of_closedBall_subset hR hsrc
   have hB2 := image_riemannianBall_eq_of_isometric_on_compact_ball_lift
     h g e x (by linarith : 0 < 2 * W.radius) hR hcpt hsrc (fun z hz v => hiso z (hsrc hz) v v)
   intro y hy
@@ -974,7 +974,7 @@ private def SpatialCanonicalWitness.pushforwardLift {x : N} (W : SpatialCanonica
     SpatialCanonicalWitness g eps C1 C2 (e x) := by
   have hr : 0 < W.radius :=
     (inv_pos.mpr (Real.sqrt_pos.mpr W.Q_pos)).trans_le W.radius_lower
-  have hdom : W.domain.carrier ⊆ e.source := W.domain_subset_of_ball_subset hR hsrc
+  have hdom : W.domain.carrier ⊆ e.source := W.domain_subset_of_closedBall_subset hR hsrc
   have hx : x ∈ e.source := hdom (interior_subset W.center_inside)
   have hRx := metricScalarAt_eq_of_isometryOn_lift e hiso hx
   have hquad : ∀ z ∈ riemannianClosedBallOf h x R, ∀ v : TangentSpace I3 z,
@@ -1049,7 +1049,7 @@ private theorem SpatialCanonicalWitness.capTubeHasNeckChart.pushforwardLift {x :
         ∀ z ∈ univ ×ˢ Ioo (-alpha⁻¹) alpha⁻¹, nk.map z ∈ e.source) :
     (W.pushforwardLift e hiso hR hcpt hsrc hneck hcap).capTubeHasNeckChart alpha := by
   intro cap depth heq
-  change W.alternative.pushforwardLift e hiso (W.domain_subset_of_ball_subset hR hsrc)
+  change W.alternative.pushforwardLift e hiso (W.domain_subset_of_closedBall_subset hR hsrc)
     W.domain.compact (W.metricDistance_le_image e hiso hR hcpt hsrc) hneck hcap = _ at heq
   obtain ⟨data, deep, hA, htube⟩ := SpatialCanonicalAlternative.pushforwardLift_eq_cap heq
   obtain ⟨v, nk, hnk⟩ := hW data deep hA

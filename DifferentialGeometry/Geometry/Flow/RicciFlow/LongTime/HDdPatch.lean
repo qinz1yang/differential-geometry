@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HDdSeam_S128
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallRetentionAcrossSeam
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFlow
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -124,7 +124,7 @@ theorem hDd_of_patch {P : OrientedThreeStage.{u}} {g : P.Metric}
                 mold i' t hti '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i' - L i') →
               smoothedPhysicalMap H T hT θ f E r hr H.basepoint ∈
                 mold i' r hri '' riemannianBallOf (Hold i').metric (Hold i').basepoint (Rold i')) := by
-  refine hDd_S128 F wstar a old Hold sold mold Rold H S Φ ?_
+  refine smoothedPhysicalMap_mem_image_ball_of_quarter_seam_distance_bound F wstar a old Hold sold mold Rold H S Φ ?_
     (hflow F wstar a old Hold sold mold Rold H S Φ hpatch hdrift)
   intro i'
   obtain ⟨K, α, Ω, h0, h1, h2, h3, h4, h5, h6, h7, -⟩ := hpatch i'

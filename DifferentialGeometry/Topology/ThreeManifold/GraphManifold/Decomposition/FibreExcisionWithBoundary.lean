@@ -29,7 +29,7 @@ variable {E F G H H' H'' M P N : Type*}
   {I : ModelWithCorners ℝ E H} {J : ModelWithCorners ℝ F H'}
   {Z : ModelWithCorners ℝ G H''} [IsManifold J ∞ P]
 
-theorem boundedParameterImmersion
+theorem isImmersionAtOfComplement_of_comp_partialDiffeomorph
     (e : PartialDiffeomorph I J M P ∞) (f : P → N)
     (hf : ContMDiff J Z ∞ f) (θ : H ≃ₘ⟮I, J⟯ H') (L : E ≃L[ℝ] F)
     (hθ : ∀ y, J (θ y) = L (I y)) {p : M} (hp : p ∈ e.source)
@@ -858,7 +858,7 @@ private theorem retainedImmersion_model (k : CarrierModel)
       apply hid.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact ((he (e y) (e.map_source hy)).trans (e.left_inv hy)).symm
-    have h := boundedParameterImmersion e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
+    have h := isImmersionAtOfComplement_of_comp_partialDiffeomorph e f hf (Diffeomorph.refl (𝓡∂ 3) _ ∞)
       (ContinuousLinearEquiv.refl ℝ BoundedE3) (fun y => rfl) hp hcomp
     have hright : e p = x := e.right_inv hx
     exact hright ▸ h
@@ -892,7 +892,7 @@ private theorem boundedExcisionVal_immersion (x : boundedExcisionSet C φ) :
       apply hn.congr_of_eventuallyEq
       filter_upwards [e.open_source.mem_nhds hp] with y hy
       exact (annulusPatch_apply C φ hφ y hy).symm
-    have h := boundedParameterImmersion e Subtype.val (boundedExcisionVal_smooth C φ hφ)
+    have h := isImmersionAtOfComplement_of_comp_partialDiffeomorph e Subtype.val (boundedExcisionVal_smooth C φ hφ)
       (Diffeomorph.refl (𝓡∂ 3) _ ∞) (ContinuousLinearEquiv.refl ℝ BoundedE3)
       (fun y => rfl) hp hc
     have hright : e p = x := e.right_inv hx

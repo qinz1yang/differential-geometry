@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaNoEventWindow
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularEndpointBlock
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.UniformRegularMinimizerBall
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -46,7 +46,7 @@ theorem sqrt_three_quarters_mul (r : ℝ) :
   rw [Real.sqrt_div (by norm_num) 4, h4]
   ring
 
-theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem seedRegularBlock_at_of_lowAction_regularMinimizer {P : OrientedThreeStage.{u}} {g : P.Metric}
     (R : RetainedCoreHistory.{u}) (identification : InitialIdentification P g R.toHistory)
     (params : CutoffParameters) (records : ∀ i, GeometricCutoffRecord R.toHistory i params)
     {Bf : ℝ} (hBf : ScalarFloor R Bf) (Cderiv : ℝ≥0)
@@ -64,7 +64,7 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
     (hq₁ : q₁ ∈ riemannianBallOf (R.toHistory.stageMetric (R.toHistory.activeStage s₁) s₁)
       (seedTrace.point (R.toHistory.activeStage s₁) (R.toHistory.activeStage_mono hbs₁)
         (R.toHistory.activeStage_mono hs₁t)) (r / 10))
-    (hlow : IsLowActionEndpoint_C11Q R Bf t s₁ x
+    (hlow : IsLowActionRegularMinimizerEnd R Bf t s₁ x
       (weightedMinLengthConst (fun A => cutoffBarrierConst (max A 1)) A) q₁) :
     ∀ (a : Icc (0 : ℝ) R.toHistory.horizon), a = projIcc 0 R.toHistory.horizon
       R.toHistory.horizon_nonneg ((t : ℝ) - (Real.sqrt 3 * r / 2) ^ 2) →
@@ -107,7 +107,7 @@ theorem seedRegularBlock_at_of_URE_C11Q3 {P : OrientedThreeStage.{u}} {g : P.Met
               (R.toHistory.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))
               ((t : ℝ) - (Real.sqrt (3 / 4) * r) ^ 2)) U ∧
         ∀ y ∈ U,
-          IsLowActionEndpoint_C11Q R Bf t (clockSlice R t (Real.sqrt (3 / 4) * r)) x
+          IsLowActionRegularMinimizerEnd R Bf t (clockSlice R t (Real.sqrt (3 / 4) * r)) x
             (ureBlockD A) y := by
   intro a ha has hat nodeA nodeE nodeR nodeQ nodeRho hdata hbud
   subst ha

@@ -85,7 +85,7 @@ theorem inner_acceleration_comp_mfderiv_eq_zero
   have h1 := secondFundamentalFormAmbientAt_diagonal_along_curve gN gM hι γ hγ t
   have h0 : covariantAcceleration gN γ t = 0 := by
     rw [covariantAcceleration_def]
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 gN γ t
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two gN γ t
       ((hγ t).of_le (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ (⊤ : ℕ∞)))) (hgeo t)
   rw [secondFundamentalFormDiagonalAlongCurve_def, h0, map_zero, sub_zero,
     covariantAcceleration_def] at h1

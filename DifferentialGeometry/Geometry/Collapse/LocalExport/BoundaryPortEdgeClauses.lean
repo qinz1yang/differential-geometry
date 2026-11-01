@@ -56,7 +56,7 @@ end Section
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem stageDomain_one (Δ : ℝ) : stageDomain_BIF Δ 1 = 20 * Δ :=
+theorem stageDomain_one (Δ : ℝ) : boundaryStageDomain Δ 1 = 20 * Δ :=
   rfl
 
 private theorem edge_localization_coordinates_BPE {Δ r R u v c : ℝ}
@@ -103,7 +103,7 @@ theorem edge_domain_of_cutoff_ne_zero (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ 
       letI := S.completion.complete
       S.family.edgeB.cutoff j.1 q) ≠ 0) :
     letI := inducedMetricSpace S.completion.metric
-    dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 := by
+    dist q j.1 < boundaryStageDomain Δ 1 * S.rho j.1 := by
   have h := S.edge_dist_le_of_cutoff_ne_zero hΛ hΔ hμ hτ hΔΛ j hq
   have hrj := S.rho_pos j.1
   rw [stageDomain_one]
@@ -118,7 +118,7 @@ theorem edge_core_dist_lt (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100)
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta j.1 q| ≤ 8 * Δ) (ht : S.edgeHeightRaw q ≤ 8 * Δ) :
     letI := inducedMetricSpace S.completion.metric
-    dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 :=
+    dist q j.1 < boundaryStageDomain Δ 1 * S.rho j.1 :=
   S.edge_domain_of_cutoff_ne_zero hΛ hΔ hμ hτ hΔΛ j
     (by rw [S.edge_cutoff_eq_one hΔ j hd hη ht]; exact one_ne_zero)
 
@@ -132,7 +132,7 @@ theorem edge_preimage_core (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100
     letI := inducedMetricSpace S.completion.metric
     ((dist q j.1 < 100 * Δ * S.rho j.1 ∧ |S.edgeEta j.1 q| ≤ 8 * Δ ∧
         S.edgeHeightRaw q ≤ 8 * Δ) ∧
-      dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 ∧ S.edgeEta j.1 q = S.edgeEta j.1 p) ∧
+      dist q j.1 < boundaryStageDomain Δ 1 * S.rho j.1 ∧ S.edgeEta j.1 q = S.edgeEta j.1 p) ∧
       (letI := S.completion.complete; S.family.edgeB.cutoff j.1 q) = 1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -145,7 +145,7 @@ theorem edge_preimage_core (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hμ : μ ≤ 1 / 100
   have hv := congrArg (S.edgeVector j) hpq
   rw [S.edgeVector_stageOne j q, S.edgeVector_stageOne j p, hcp, hcq, mul_one] at hv
   have hηq : S.edgeEta j.1 q = S.edgeEta j.1 p :=
-    planeAxis_injective_SGP3 (smul_right_injective _ hrj.ne' hv)
+    planeAxis_injective (smul_right_injective _ hrj.ne' hv)
   have hcore := S.edge_core_of_cutoff_eq_one hΔ j hcq
   refine ⟨⟨hcore, ?_, hηq⟩, hcq⟩
   exact S.edge_domain_of_cutoff_ne_zero hΛ hΔ hμ hτ hΔΛ j (by rw [hcq]; exact one_ne_zero)
@@ -161,7 +161,7 @@ theorem edge_localization (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 1
     letI := inducedMetricSpace S.completion.metric
     (dist q j.1 < 100 * Δ * S.rho j.1 ∧ |S.edgeEta j.1 q| ≤ 8 * Δ ∧
         S.edgeHeightRaw q ≤ 8 * Δ) ∧
-      dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 := by
+      dist q j.1 < boundaryStageDomain Δ 1 * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   have hΔ : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ1
@@ -185,7 +185,7 @@ theorem edge_coverage (hΔ1 : 1 ≤ Δ) (j : S.EdgeIdx) {p : W.pieceInterior ⊤
     ∃ q : W.pieceInterior ⊤,
       (dist q j.1 < 100 * Δ * S.rho j.1 ∧ |S.edgeEta j.1 q| ≤ 8 * Δ ∧
         S.edgeHeightRaw q ≤ 8 * Δ) ∧
-      dist q j.1 < stageDomain_BIF Δ 1 * S.rho j.1 ∧ S.edgeEta j.1 q = u ∧
+      dist q j.1 < boundaryStageDomain Δ 1 * S.rho j.1 ∧ S.edgeEta j.1 q = u ∧
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
         (actualSlots S).stageCloudEnlarged 1 := by
   let _ := inducedMetricSpace S.completion.metric

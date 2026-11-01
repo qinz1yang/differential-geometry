@@ -167,7 +167,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
     by_cases hx : x ∈ tsupport (divergenceGWithBoundary (I := I) g Y)
     · exact ((divergence_g_with_boundary_continuousOn_interior
         (I := I) g Y) x (hdiv_supp hx)).continuousAt
-          (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds (hdiv_supp hx))
+          (Geometry.Operator.WithBoundary.isOpen_interior.mem_nhds (hdiv_supp hx))
     · have hopen : IsOpen (tsupport (divergenceGWithBoundary (I := I) g Y))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have heq : divergenceGWithBoundary (I := I) g Y =ᶠ[𝓝 x]
@@ -275,7 +275,7 @@ theorem integral_tangentSectionAction_eq_neg_integral_smul_divergence_with_bound
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]

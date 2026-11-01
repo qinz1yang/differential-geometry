@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornEndpointRadius
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Contract.HornDistanceLevel
 import DifferentialGeometry.Geometry.Metric.Distance.SeparatingMinimizer
 
 set_option autoImplicit false

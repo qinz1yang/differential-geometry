@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.RescaledLimits.KL618Tail
+import DifferentialGeometry.Geometry.Collapse.RescaledLimits.MetricModelTail
 import DifferentialGeometry.Geometry.Collapse.StrongEdgeRiemannian
 import Mathlib.Order.CompletePartialOrder
 import Mathlib.Algebra.Order.Archimedean.Real.Hom
@@ -43,7 +43,7 @@ universe u w w'
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem exists_kl618_prescribed_one_dimensional_model_tail (hdim : Module.finrank ℝ E = 3)
+theorem exists_prescribed_one_dimensional_model_tail (hdim : Module.finrank ℝ E = 3)
     {e Λ₀ : ℝ} (he : 0 < e) (heone : e < 1) (hΛ₀ : 0 < Λ₀) :
     ∃ a₀ : ℝ, 0 < a₀ ∧ a₀ < e / 10 ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →

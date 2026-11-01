@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BcadLateCgP6S3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateCgP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVGlobalCgP6S3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceBoundedCurvatureComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventSlabCurvatureCoefficient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

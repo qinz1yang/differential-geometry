@@ -179,7 +179,7 @@ theorem solutionCurvatureComponents_hasDerivWithinAt
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem solution_rm04_kn_firstTrace_gform_at
+theorem solution_metricRm04_eq_kulkarni_of_orthonormalBasis
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x : M)
     {basis : Module.Basis (Fin 3) Real (TangentSpace I x)}
@@ -207,7 +207,7 @@ theorem solution_rm04_kn_firstTrace_gform_at
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem solution_rm04_kn_field
+theorem solution_metricRm04_eq_kulkarni_of_finrank_three
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (s : Real) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -227,11 +227,11 @@ theorem solution_rm04_kn_field
   obtain ⟨basis, horth⟩ :=
     DifferentialGeometry.Geometry.Curvature.exists_orthonormalBasisAt (I := I)
       (S.base.metric s) x hdim
-  exact solution_rm04_kn_firstTrace_gform_at (I := I) S s x horth X Y Z W
+  exact solution_metricRm04_eq_kulkarni_of_orthonormalBasis (I := I) S s x horth X Y Z W
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem solution_rm04_timeDeriv_kn
+theorem solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn (I := I) S)
     (t : DifferentialGeometry.Geometry.Curvature.RealTimeInterval.RegularTime D) (x : M)
@@ -302,7 +302,7 @@ theorem solution_rm04_timeDeriv_kn
             + (S.scalar σ x / 2)
               * ((S.base.metric σ).inner x X Z * (S.base.metric σ).inner x Y W
                   - (S.base.metric σ).inner x Y Z * (S.base.metric σ).inner x X W) :=
-    funext fun σ => solution_rm04_kn_field (I := I) S σ x hdim X Y Z W
+    funext fun σ => solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S σ x hdim X Y Z W
   rw [hfield]
   have hg : ∀ P Q : TangentSpace I x,
       HasDerivWithinAt (fun σ : Real => (S.base.metric σ).inner x P Q)
@@ -411,7 +411,7 @@ theorem rm04CompknOrtho
           (DifferentialGeometry.Geometry.Curvature.vec2 (I := I) (frame a x) (frame b x))
         = R a b := fun a b => (hRdef a b).symm
   unfold DifferentialGeometry.Geometry.Curvature.rm04Comp
-  rw [hsec, solution_rm04_kn_field (I := I) S t x hdim, htr]
+  rw [hsec, solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S t x hdim, htr]
   simp only [horthf, hR']
   unfold rm kd
   ring
@@ -507,7 +507,7 @@ theorem ricDot_of_solution
             (basis a) (basis k) (basis b) (basis l)) =
         rm (R (t : Real)) a k b l := by
     intro a k b l
-    rw [solution_rm04_kn_field (I := I) S (t : Real) x hdim, htr]
+    rw [solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S (t : Real) x hdim, htr]
     simp only [horthf, hRic]
     unfold rm kd
     ring
@@ -588,7 +588,7 @@ theorem rm04BaseEvolution_at
   have hXW := (hRicDot a d).congr (fun s _ => (hR s a d).symm) ((hR (t : Real) a d).symm)
   have hYW := (hRicDot b d).congr (fun s _ => (hR s b d).symm) ((hR (t : Real) b d).symm)
   have hbig :=
-    solution_rm04_timeDeriv_kn (I := I) S hS t x hdim
+    solution_metricRm04_hasDerivWithinAt_eq_kulkarni_of_finrank_three (I := I) S hS t x hdim
       (e a) (e b) (e c) (e d) hXZ hYZ hXW hYW hScDot
   refine hbig.congr_deriv ?_
   have hmatch := DifferentialGeometry.Dim3Reaction.reaction_match hsym a b c d
@@ -612,7 +612,7 @@ theorem ricci_symmetric_in_frame
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-theorem solution_rm04_kn_all
+theorem solution_metricRm04_apply_eq_kulkarni_of_finrank_three
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (s : Real) (x : M)
     (hdim : Module.finrank Real (TangentSpace I x) = 3)
@@ -633,7 +633,7 @@ theorem solution_rm04_kn_all
     funext q
     fin_cases q <;> rfl
   rw [hv]
-  exact solution_rm04_kn_field (I := I) S s x hdim (v 0) (v 1) (v 2) (v 3)
+  exact solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S s x hdim (v 0) (v 1) (v 2) (v 3)
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
@@ -1090,7 +1090,7 @@ private theorem knField_eq_rm04
     fin_cases j
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h0
     · simpa [DifferentialGeometry.Geometry.Curvature.vec2] using h1
-  have hrm := solution_rm04_kn_all (I := I) S t x (hdim x) v
+  have hrm := solution_metricRm04_apply_eq_kulkarni_of_finrank_three (I := I) S t x (hdim x) v
   change Tensor0SSpace.eval (S.base.rm04 t x) v = _ at hrm
   rw [hrm]
   have hricT (e : Fin (2 + 2) ≃ Fin (2 + 2)) :

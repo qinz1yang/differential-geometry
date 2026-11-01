@@ -55,7 +55,7 @@ private theorem deriv_snd_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (0, 1)) =
       (fun p : ℝ × ℝ => deriv (f p.1) p.2) := by
     funext p
-    exact (ODE.deriv_snd_line (H := G)
+    exact (ODE.deriv_prodMk_snd (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 
@@ -73,7 +73,7 @@ private theorem deriv_fst_slice_contDiff_one {f : ℝ → ℝ → E}
   have hfun : (fun p : ℝ × ℝ => fderiv ℝ G p (1, 0)) =
       (fun p : ℝ × ℝ => deriv (fun u : ℝ => f u p.2) p.1) := by
     funext p
-    exact (ODE.deriv_fst_line (H := G)
+    exact (ODE.deriv_prodMk_fst (H := G)
       ((hG.differentiable (by norm_num)) p)).symm
   rwa [hfun] at hfd'
 

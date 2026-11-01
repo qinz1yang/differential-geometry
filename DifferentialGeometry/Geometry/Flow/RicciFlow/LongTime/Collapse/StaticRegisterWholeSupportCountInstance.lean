@@ -35,7 +35,7 @@ theorem exists_partialClosedThresholdValidityRows_wholeCounts (K : ℕ) (hK : 10
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ (R : ClosedStaticRegister (earlyDataShared K) T) (δ εr Λz : ℝ) (m : ℕ)
         (M : ClosedModel (Wseq m) (gseq m)) (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) (i : M.X),
         (tcp01CircleList F.family.toLocalChartFamily i).ncard +

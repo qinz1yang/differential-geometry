@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edge_value_of_split_of_centres_subset {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -36,7 +36,7 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
           (WithLp.toLp 2 (0, t₀)) ε₁,
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ y, dist y j < 20 * Δ * ρ j →
         |(@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ φ y).fst -
-          a * (E.coord_BCG1 j hj y - E.coord_BCG1 j hj j)| < θ := by
+          a * (E.coordOfMem j hj y - E.coordOfMem j hj j)| < θ := by
   set H : ℝ := 20 * Δ with hH
   have hH0 : 0 < H := by rw [hH]; linarith only [hΔ]
   set τ' : ℝ := min (θ / 200) (1 / (2 * (H + 1))) with hτdef
@@ -78,7 +78,7 @@ theorem bcg02_edge_value_of_split_on_BCG2 {θ ν Δ : ℝ} (hθ : 0 < θ) (hν :
   rw [hc0, sub_zero]
   set u := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ φ y).fst
   set fy := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _ f y).fst
-  set cy := E.coord_BCG1 j hj y
+  set cy := E.coordOfMem j hj y
   have h2 : |a * (fy - cy)| < μ * Δ := by
     rw [abs_mul, ha1, one_mul, abs_sub_comm]
     exact hv
@@ -96,7 +96,7 @@ theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ} {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
       1 ≤ K → 0 ≤ Λ →
@@ -125,8 +125,8 @@ theorem exists_sign_raw_alignment {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         ∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * (E.coord_BCG1 j hj y - E.coord_BCG1 j hj j)| < θ := by
-  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := bcg02_edge_value_of_split_on_BCG2 hθ hν hν1 hΔ
+            a * (E.coordOfMem j hj y - E.coordOfMem j hj j)| < θ := by
+  obtain ⟨σ, hσ, hσ1, η₀, hη₀, habs⟩ := edge_value_of_split_of_centres_subset hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, min η₀ (1 / 2), lt_min hη₀ (by norm_num), min_le_right _ _, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n ĝ hK hΛ
     hlip hcol heq hbcp hn hβ1 hβη hwβ hεβ hΛ20 hβΔ hσL h3b hbH hb6 hs6 hμ hcN U₁ U₂ Ue₁ Ue₂ hU₁ F E

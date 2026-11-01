@@ -206,7 +206,7 @@ theorem edge_tag
   have hW₀ : Differentiable ℝ (fun a : ℝ => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ × ℝ))) :=
     own_block_bounds.1.differentiable (by simp)
   have hWd : Differentiable ℝ (scaledModelBlock Δ sj) :=
-    (contDiff_graphPacketModelBlock Δ sj).differentiable (by simp)
+    (contDiff_scaledModelBlock Δ sj).differentiable (by simp)
   have hB : ∀ᶠ y in 𝓝 x, cgpGlobalMap L Z y (.inr (.inr (.inl ⟨j, hjm⟩))) =
       ρ i • blockLift (scaledModelBlock Δ sj (sj * L.edge.coord j y)) +
         (L.edge.cutoff j y - scaledEdgeCoordinateProfile Δ (L.edge.coord j y)) •
@@ -227,9 +227,9 @@ theorem edge_tag
         (sgn (.inr (.inr (.inl ⟨j, hjm⟩))) * a + c (.inr (.inr (.inl ⟨j, hjm⟩))))) := by
     simp only [egpModelComponent, hji, hjl, ite_true, ite_false, hsjdef]
   obtain ⟨hB0, hBe, -, -⟩ := block_bounds
-  have hb := graphPacketModelBlock_derivative_bounds hΔ hs
+  have hb := scaledModelBlock_derivative_bounds hΔ hs
   exact tag_compare blockLift norm_blockLift_apply
-    ((contDiff_graphPacketModelBlock Δ sj).of_le (by simp)) hB0
+    ((contDiff_scaledModelBlock Δ sj).of_le (by simp)) hB0
     (fun y => (hb y).1.trans hBe) (fun y => (hb y).2.trans hBe) hθ1 hri.ne' hu hdu hσ hda hcomp
     hv hd
 

@@ -396,7 +396,7 @@ private theorem scalar_product_rescale_bounds_O3 {s a d c B : ℝ}
     have := Real.le_sqrt_of_sq_le hup
     linarith only [this]
 
-theorem final_slab_punctured_cone_end_exclusion_local_O3
+theorem terminal_slab_punctured_cone_end_exclusion_local
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))

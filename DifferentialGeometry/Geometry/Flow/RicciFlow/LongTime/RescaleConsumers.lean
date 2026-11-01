@@ -504,7 +504,7 @@ theorem hκPB_of_fresh_family {θ₀ : ℝ} (hθ₀ : 0 < θ₀) {κ : ℝ} (hκ
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallEndpointRicci_C11PK
+          PickedBallTwoPointRicciLowerBound
             (ℓ₀ / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)) θ₀ Rad (K n)
             j' v w ((seedTrace n).point j'.castSucc h1 h2)) :
     ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →
@@ -611,7 +611,7 @@ theorem hκPB_of_fresh_jointPrefix {P : OrientedThreeStage.{u}} {g : P.Metric}
         riemannianEDistOf (((K n).toHistory.event j').incoming.flow.base.metric v)
             (tr.point j'.castSucc le_rfl hjσ) w < ENNReal.ofReal (Dd / Real.sqrt (R n)) →
         R n ≤ ((K n).toHistory.event j').incoming.flow.scalar v w →
-          PickedBallEndpointRicci_C11PK
+          PickedBallTwoPointRicciLowerBound
             (ℓ₀ / Real.sqrt (((K n).toHistory.event j').incoming.flow.scalar v w)) θ₀ Rad (K n)
             j' v w ((seedTrace n).point j'.castSucc h1 h2)) :
     ∀ Rad σ₁ σ₂ : ℝ, σ₁ ≤ σ₂ → σ₂ < 0 → ∀ φ : ℕ → ℕ, StrictMono φ →

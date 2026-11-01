@@ -1236,7 +1236,7 @@ private lemma lieCorrectionZeroVectorBundleMetricConnectionDifference_unitModel 
   exact metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ g₀ x m
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma toModel_rightProduct_metricConnectionDifferenceLoweredFib_eq_toModel_slotExtendFib (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (B : Tensor0SSpace 1 I x) :
     Tensor0SSpace.toModel
         (DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.rightProductContinuousLinearMap (I := I) (p := 1) (q := 3) x
@@ -1293,7 +1293,7 @@ lemma vbPK_eq_slotExt (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
   rw [metricConnectionDifferenceLoweredFib_toModel (I := I) g₁ g₁ g₀ x (fun j => Fin.tail u j)]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
-lemma lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_toModel (g₀ g₁ : SmoothRiemannianMetric I M) :
+lemma toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (g₀ g₁ : SmoothRiemannianMetric I M) :
     ∀ (y : M) (d : Tensor0SSpace 1 I y),
       Tensor0SSpace.toModel
           ((show Tensor0SSpace 1 I y →L[ℝ] Tensor0SSpace 4 I y from
@@ -1311,7 +1311,7 @@ lemma lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_toModel (g₀ 
           (metricConnectionDifferenceLoweredFib (I := I) g₁ g₁ g₀ y) d) from rfl]
   rw [DifferentialGeometry.Tensor0SBundle.Tensor0SSpace.reindexContinuousLinearMap_apply, Tensor0SSpace.toModel_ofModel]
   exact congrArg (ContinuousMultilinearMap.domDomCongr lieCorrectionZeroVectorBundleTracePermutation)
-    (vbPK_eq_slotExt (I := I) (M := M) g₀ g₁ y d)
+    (toModel_rightProduct_metricConnectionDifferenceLoweredFib_eq_toModel_slotExtendFib (I := I) (M := M) g₀ g₁ y d)
 
 omit [SigmaCompactSpace M] in
 lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_le (g₀ g₁ : SmoothRiemannianMetric I M) (m : ℕ) (x : M) :
@@ -1324,7 +1324,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_lieCorrectionZeroVectorBundleMetricC
   rw [riemannianFiberNormSq_iteratedCovGrad_rs_eq_of_section_domDomCongr (I := I) (M := M) g₀ 1 4
     lieCorrectionZeroVectorBundleTracePermutation
     (slotExtend (I := I) (M := M) g₀ 0 3 (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀))
-    (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁) (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_toModel (I := I) (M := M) g₀ g₁) m x]
+    (lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm (I := I) (M := M) g₀ g₁) (toModel_lieCorrectionZeroVectorBundleMetricConnectionDifferenceTerm_eq_domDomCongr_slotExtend (I := I) (M := M) g₀ g₁) m x]
   exact riemannianFiberNormSq_iteratedCovGrad_slotExtend_le (I := I) (M := M) g₀ 0 3
     (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g₀ g₁ g₀) m x
 

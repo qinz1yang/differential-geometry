@@ -26,7 +26,7 @@ theorem faceKind_partitioned (sf : SeamFacesLink extportRowsW V vlink O S F N)
   · exfalso
     rw [(F.face_external f i hk).1] at hx
     obtain ⟨t, rfl⟩ := hx
-    rcases carrier_isBoundaryPoint_iff_XPI.mp (portsE.boundary_zero i t) with h | h
+    rcases carrier_isBoundaryPoint_iff.mp (portsE.boundary_zero i t) with h | h
     · exact hhalf h
     · exact hthree h
   · exfalso

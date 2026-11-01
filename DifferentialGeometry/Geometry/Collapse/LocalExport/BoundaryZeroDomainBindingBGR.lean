@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceZeroDomains
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroDomainIsotopyBGR
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryZeroIsolationChainBGR
@@ -195,7 +195,7 @@ theorem BoundaryGaf02Chain.contMDiff_zeroBindMap (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ)
     (hβ1 : 0 < β 1) (hb : 0 < b) (he : e ≤ 1 / 10) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : S.IntTag => ℝ²)) ∞ C.zeroBindMap :=
   (augIntProjCLM (ι := S.IntTag) (κ := Fin S.packet.cusp.count)).contDiff.contMDiff.comp
-    ((C.contMDiff_E_V2_BAUGD hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).comp (contMDiff_val_interior W))
+    ((C.contMDiff_E_of_augmentedPlane hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he).comp (contMDiff_val_interior W))
 
 theorem isCompact_zeroAnnulus
     (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ

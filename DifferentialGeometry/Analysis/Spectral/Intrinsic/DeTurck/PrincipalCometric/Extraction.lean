@@ -289,7 +289,7 @@ theorem deTurckPrincipalCometricTerm_unitModel_eq_gInvDiffContraction
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-lemma deTurckCoeff_clm_eq_doubleTrace_sub (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
+lemma deTurckPrincipalCometricCoeff_eq_cometricDoubleTrace_sub (g₀ g₁ : SmoothRiemannianMetric I M) (x : M) :
     (show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
         (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x) =
       cometricDoubleTraceFib (I := I) g₁ 2 x - cometricDoubleTraceFib (I := I) g₀ 2 x := by
@@ -300,7 +300,7 @@ lemma deTurckCoeff_clm_eq_doubleTrace_sub (g₀ g₁ : SmoothRiemannianMetric I 
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-lemma deTurckCoeff_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma deTurckPrincipalCometricCoeff_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (w : Tensor0SSpace 4 I x) (m : Fin 2 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 4 I x →L[ℝ] Tensor0SSpace 2 I x from
@@ -316,7 +316,7 @@ lemma deTurckCoeff_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
                       ((Module.finBasis ℝ E).cDualBasis k))))))
             (Fin.cons (((Module.finBasis ℝ E) k : E)) m)) := by
   classical
-  rw [deTurckCoeff_clm_eq_doubleTrace_sub (I := I) (M := M) g₀ g₁ x,
+  rw [deTurckPrincipalCometricCoeff_eq_cometricDoubleTrace_sub (I := I) (M := M) g₀ g₁ x,
     sub_apply, Tensor0SSpace.toModel_sub,
     sub_apply,
     cometricDoubleTraceFib_toModel, cometricDoubleTraceFib_toModel,
@@ -362,7 +362,7 @@ lemma deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slot
   apply Tensor0SSpace.toModel_injective
   refine ContinuousMultilinearMap.ext (fun m => ?_)
   beta_reduce
-  rw [deTurckCoeff_toModel_eq (I := I) (M := M) g₀ g₁ x w m,
+  rw [deTurckPrincipalCometricCoeff_toModel_eq (I := I) (M := M) g₀ g₁ x w m,
     DifferentialGeometry.Analysis.Spectral.operatorFieldComposition_toSection,
     ContinuousLinearMap.comp_apply, cometricDoubleTraceField_toSection,
     cometricDoubleTraceFib_toModel, modelDoubleTrace_apply]
@@ -373,7 +373,7 @@ lemma deTurckPrincipalCometricCoeff_eq_operatorFieldComposition_doubleTrace_slot
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma cometricLmodel_covOf_g0flat_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma cometricLmodel_flatCovector_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
     (v : TangentSpace I x) :
     cometricLmodel (I := I) g₀ x
         (Tensor0SBundle.modelCovectorOfCLM (𝕜 := ℝ) (E := E)
@@ -393,7 +393,7 @@ lemma cometricLmodel_covOf_g0flat_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma flatRecon_eq_basisVec (g₀ : SmoothRiemannianMetric I M) (x : M)
+lemma sum_inner_smul_cometricLmodel_finBasis_eq (g₀ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x) (b : Fin n) :
     ∑ k : Fin (Module.finrank ℝ E),
         (g₀.inner x (e b) ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm
@@ -439,11 +439,11 @@ lemma flatRecon_eq_basisVec (g₀ : SmoothRiemannianMetric I M) (x : M)
     rw [hcoe k]
     congr 1
   rw [hsum]
-  exact cometricLmodel_covOf_g0flat_eq (I := I) g₀ x (e b)
+  exact cometricLmodel_flatCovector_eq (I := I) g₀ x (e b)
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
+lemma deTurckPrincipalCometricCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     {n : ℕ} (e : Fin n → TangentSpace I x)
     (horth : ∀ i j : Fin n, g₀.inner x (e i) (e j) = if i = j then (1 : ℝ) else 0)
     (K : Fin 4 → Fin n) (J : Fin 2 → Fin n) :
@@ -461,7 +461,7 @@ lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
           (deTurckPrincipalCometricCoeff (I := I) (M := M) g₀ g₁).toSection x)
           (coframeS (I := I) (M := M) g₀ x 4 e K))
         (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k))) := rfl
-  rw [hcomp, deTurckCoeff_toModel_eq (I := I) (M := M) g₀ g₁ x
+  rw [hcomp, deTurckPrincipalCometricCoeff_toModel_eq (I := I) (M := M) g₀ g₁ x
     (coframeS (I := I) (M := M) g₀ x 4 e K)
       (fun k => tangentSpaceModelContinuousLinearEquiv (I := I) x (e (J k)))]
   set Rk : Fin (Module.finrank ℝ E) → TangentSpace I x := fun k =>
@@ -520,7 +520,7 @@ lemma deTurckCoeff_component_eq (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     apply (tangentSpaceModelContinuousLinearEquiv (I := I) x).injective
     rw [map_sum]
     refine (Finset.sum_congr rfl (fun k _ => ?_)).trans
-      (flatRecon_eq_basisVec (I := I) g₀ x e (K 1))
+      (sum_inner_smul_cometricLmodel_finBasis_eq (I := I) g₀ x e (K 1))
     rw [map_smul, hRk, ContinuousLinearEquiv.apply_symm_apply]
   rw [← hpull, hflat]
 
@@ -533,7 +533,7 @@ lemma sum_pi_fin_succ {n : ℕ} {β : Type*} [AddCommMonoid β]
   rw [Fintype.sum_prod_type]
   rfl
 
-lemma deTurckCoeff_componentSqSum_eq (n : ℕ) (f : Fin n → Fin n → ℝ) :
+lemma sum_sq_mul_delta_eq_card_sq_mul_sum_sq (n : ℕ) (f : Fin n → Fin n → ℝ) :
     (∑ K : Fin 4 → Fin n, ∑ J : Fin 2 → Fin n,
       (f (K 0) (K 1) *
         ((if K 2 = J 0 then (1 : ℝ) else 0) * (if K 3 = J 1 then (1 : ℝ) else 0))) ^ 2)
@@ -640,9 +640,9 @@ theorem riemannianFiberNormSq_deTurckPrincipalCometricCoeff_le
         = (g₀.inner x (e (K 0)) (Λ (e (K 1))) *
             ((if K 2 = J 0 then (1 : ℝ) else 0) * (if K 3 = J 1 then (1 : ℝ) else 0))) ^ 2 := by
     intro K J
-    rw [deTurckCoeff_component_eq (I := I) g₀ g₁ x e horth K J, hΛ]
+    rw [deTurckPrincipalCometricCoeff_component_eq (I := I) g₀ g₁ x e horth K J, hΛ]
   rw [Finset.sum_congr rfl (fun K _ => Finset.sum_congr rfl (fun J _ => hcompsq K J))]
-  rw [deTurckCoeff_componentSqSum_eq n (fun a b => g₀.inner x (e a) (Λ (e b)))]
+  rw [sum_sq_mul_delta_eq_card_sq_mul_sum_sq n (fun a b => g₀.inner x (e a) (Λ (e b)))]
   have hr_nn : (0 : ℝ) ≤ δ / (1 - δ) := div_nonneg hδ_nn (by linarith)
   set r : ℝ := δ / (1 - δ) with hr
   have hper : ∀ b : Fin n, g₀.inner x (Λ (e b)) (Λ (e b)) ≤ r ^ 2 := by
@@ -776,7 +776,7 @@ theorem ricciDeTurckPrincipalCoefficient_sub_add_self_eq_reindex_sum
     add_apply, Tensor0SSpace.toModel_sub, Tensor0SSpace.toModel_add,
     sub_apply, add_apply]
   simp only [reindexCoefficientInputSlots_toSection, reindexCoefficientInputSlotsFiber_apply, rsDomDomCongrSection_toSection,
-    toModel_rsDomDomCongr_apply, deTurckCoeff_clm_eq_doubleTrace_sub,
+    toModel_rsDomDomCongr_apply, deTurckPrincipalCometricCoeff_eq_cometricDoubleTrace_sub,
       cometricDoubleTraceFib_toModel,
     Tensor0SSpace.toModel_ofModel, Tensor0SSpace.toModel_sub, sub_apply,
     ContinuousMultilinearMap.domDomCongr_apply]

@@ -119,15 +119,15 @@ theorem EdgeFamilyOn.exists_split_test
     ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
           (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j (WithLp.toLp 2 (0, q)) b,
-        E.coord_BCG1 j hj j = 0 ∧
+        E.coordOfMem j hj j = 0 ∧
         (∀ x, dist x j < 100 * Δ * ρ j →
-          |E.coord_BCG1 j hj x - (@KleinerLottApprox.toFun X _
+          |E.coordOfMem j hj x - (@KleinerLottApprox.toFun X _
             (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ f x).fst| < μ * Δ) ∧
-        (∀ x y, |E.coord_BCG1 j hj x - E.coord_BCG1 j hj y| ≤
+        (∀ x y, |E.coordOfMem j hj x - E.coordOfMem j hj y| ≤
           (1 + σc) * ((ρ j)⁻¹ * dist x y)) ∧
         (∀ x, dist x j < 100 * Δ * ρ j →
-          MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (E.coord_BCG1 j hj) x) ∧
-        (let cE : X → ℝ := E.coord_BCG1 j hj;
+          MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (E.coordOfMem j hj) x) ∧
+        (let cE : X → ℝ := E.coordOfMem j hj;
           let hMc : CompleteSpace X := ‹CompleteSpace X›;
           letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j));
           letI := radialScaledBundle g (ρ j)⁻¹ (inv_pos.mpr (hρ j));
@@ -195,7 +195,7 @@ theorem EdgeFamilyOn.exists_split_test
 
 end EdgeTest
 
-theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
+theorem edge_differential_of_split {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1)
     (hν : 0 < ν) (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -235,9 +235,9 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
             (U (intrinsicGeodesic gR hnR x w ℓ) - U x) / ℓ| ≤ ρ j * ℓ) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y, dist y j < 20 * Δ * ρ j →
-          |U y - a * (E.coord_BCG1 j hj y - E.coord_BCG1 j hj j)| < θ) ∧
+          |U y - a * (E.coordOfMem j hj y - E.coordOfMem j hj j)| < θ) ∧
         ∀ x, dist x j < 20 * Δ * ρ j → ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) x,
-          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) x u| ≤
+          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) x u| ≤
             θ' * Real.sqrt
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   set H : ℝ := 421 * Δ with hH
@@ -314,7 +314,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
     rw [hc0, sub_zero]
     set fy := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)) _ _ _ _
       f y).fst
-    set cy := E.coord_BCG1 j hj y
+    set cy := E.coordOfMem j hj y
     have hr := hraw y (lt_of_lt_of_le hy
       (mul_le_mul_of_nonneg_right h20_H hρj.le))
     have h2 : |a * (fy - cy)| < μ * Δ := by
@@ -344,13 +344,13 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
         (mul_le_mul_of_nonneg_right h420_H hρj.le))
       exact lt_of_le_of_lt h1 h50_100
     have hdiff' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
-        (100 * Δ), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (E.coord_BCG1 j hj) y := by
+        (100 * Δ), MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (E.coordOfMem j hj) y := by
       intro y hy
       change (ρ j)⁻¹ * dist y j < 100 * Δ at hy
       rw [inv_mul_lt_iff₀ hρj, mul_comm] at hy
       exact hdiffc y hy
     have hnc' : ∀ y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hρj)).toPseudoMetricSpace j
-        (20 * Δ), ∀ u : TangentSpace 𝓘(ℝ, E3) y, |mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) y u| ≤
+        (20 * Δ), ∀ u : TangentSpace 𝓘(ℝ, E3) y, |mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) y u| ≤
           (1 + σc) * Real.sqrt
             ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr hρj) 2) g).inner y u u) := by
       intro y hy u
@@ -383,7 +383,7 @@ theorem bcg02_edge_differential_of_split_on_BCG7 {θ ν Δ : ℝ} (hθ : 0 < θ)
       (radialScaledManifold (m := mX) g hmetric (ρ j)⁻¹ (inv_pos.mpr hρj))
       ((mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr hρj)).mpr hXc)
       (radialScaledContinuous g (ρ j)⁻¹ (inv_pos.mpr hρj))
-      gR hnR Y mY j q b f a ha (E.coord_BCG1 j hj) U θ (400 * Δ) (20 * Δ) (100 * Δ) (1000 * Δ)
+      gR hnR Y mY j q b f a ha (E.coordOfMem j hj) U θ (400 * Δ) (20 * Δ) (100 * Δ) (1000 * Δ)
       (100 * Δ) σc (100 * τ') δN (ρ j) hθ hθ1 (hquality b hb6)
       h2L (hlength b hbinv) h20_100 hfar hsep hσc0
       (mul_nonneg (by norm_num) hτ.le) hδN0 hρj.le
@@ -430,12 +430,12 @@ theorem edge_differential_inherited {θ ν Δ : ℝ} (hθ : 0 < θ) (hθ1 : θ <
             (U (intrinsicGeodesic gR hnR x w ℓ) - U x) / ℓ| ≤ ρ j * ℓ) →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         (∀ y, dist y j < 20 * Δ * ρ j →
-          |U y - a * (F.edge.coord_BCG1 j hj y - F.edge.coord_BCG1 j hj j)| < θ) ∧
+          |U y - a * (F.edge.coordOfMem j hj y - F.edge.coordOfMem j hj j)| < θ) ∧
         ∀ x, dist x j < 20 * Δ * ρ j → ∃ θ' < θ, ∀ u : TangentSpace 𝓘(ℝ, E3) x,
-          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (F.edge.coord_BCG1 j hj) x u| ≤
+          |mvfderiv 𝓘(ℝ, E3) U x u - a * mvfderiv 𝓘(ℝ, E3) (F.edge.coordOfMem j hj) x u| ≤
             θ' * Real.sqrt
               ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
-  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := bcg02_edge_differential_of_split_on_BCG7 hθ hθ1 hν hν1 hΔ
+  obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edge_differential_of_split hθ hθ1 hν hν1 hΔ
   exact ⟨σ, hσ, hσ1, η, hη, fun F => h F F.edge F.edge.centres_subset⟩
 
 end DifferentialGeometry.Geometry.Collapse

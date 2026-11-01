@@ -191,7 +191,7 @@ theorem hKcap (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfi
   let x' : G.terminalRegularOpen := ⟨y, hyG⟩
   have hLm : L.metric = s.metric.restrictOpen G.terminalRegularOpen := by
     change ((sliceSlab F s).flow.base.metric s.time).restrictOpen _ = _
-    rw [sliceSlabR_metric_time_O3 F s]
+    rw [sliceSlab_metric_time F s]
     rfl
   let z : standardCapWindow (32 * (Dc + 1) + 1) := ⟨x.val, by
     change ‖x.val‖ < 32 * (Dc + 1) + 1 + 1

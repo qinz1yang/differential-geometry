@@ -120,11 +120,11 @@ theorem almost_euclidean_subball_of_almost_model_ball {σ₀ : ℝ} (hσ₀ : 0 
   set V := fun c : ℝ => modelVolume (-(r ^ 2)⁻¹) 3 c with hV
   set V1 := fun c : ℝ => modelVolume (-((1 : ℝ) ^ 2)) 3 c with hV1
   have hVσ : V σ = r ^ 3 * V1 (σ / r) := by
-    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_scale_O3 hr (σ / r)
+    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_inv_sq_scale hr (σ / r)
     rw [show r * (σ / r) = σ by field_simp] at h
     exact h
   have hVσρ : V (σ + ρ) = r ^ 3 * V1 (σ / r + θ) := by
-    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_scale_O3 hr (σ / r + θ)
+    have h := DifferentialGeometry.RicciFlow.LongTime.modelVolume_neg_inv_sq_scale hr (σ / r + θ)
     rw [show r * (σ / r + θ) = σ + ρ by rw [hρ]; field_simp] at h
     exact h
   have hs0 : σ₀ ≤ σ / r := (le_div_iff₀ hr).mpr hsigma

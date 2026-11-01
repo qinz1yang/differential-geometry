@@ -58,7 +58,7 @@ theorem rp3BallChart_image (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0
     have hn : ‖(2 / 3 : ℝ) • x‖ < 2 / 3 := by
       rw [norm_smul, Real.norm_eq_abs, abs_of_pos (by norm_num : (0 : ℝ) < 2 / 3)]
       linarith
-    have h45 := (neg_stereo_gt_iff_FXR (norm_nonneg ((2 / 3 : ℝ) • x))).2 hn
+    have h45 := (neg_stereo_gt_iff_of_nonneg (norm_nonneg ((2 / 3 : ℝ) • x))).2 hn
     nlinarith
   · intro hy
     obtain ⟨p, rfl⟩ := rp3Cover_surjective y
@@ -81,7 +81,7 @@ theorem rp3BallChart_image (d : BallChart 3 (𝓡 3) projectiveThreeSpaceLift.{0
     have hh : 4 / 5 < -((‖y'‖ ^ 2 - 4) / (‖y'‖ ^ 2 + 4)) := by
       rw [← sphereHeight_ambient_true, hy']
       exact hp'h
-    have hr : ‖y'‖ < 2 / 3 := (neg_stereo_gt_iff_FXR (norm_nonneg y')).1 hh
+    have hr : ‖y'‖ < 2 / 3 := (neg_stereo_gt_iff_of_nonneg (norm_nonneg y')).1 hh
     refine ⟨(3 / 2 : ℝ) • y', ?_, ?_⟩
     · rw [mem_ball, dist_zero_right, norm_smul, Real.norm_eq_abs,
         abs_of_pos (by norm_num : (0 : ℝ) < 3 / 2)]

@@ -173,7 +173,7 @@ private theorem heatD3_path_integrable_of_holder {alpha K : NNReal}
         _ ≤ (K : Real) * ‖y‖ ^ (alpha : Real) +
               ‖f (x - s • h)‖ := by
           gcongr
-          exact holder_bound hf (x - s • h) y
+          exact holderWith_norm_sub_le hf (x - s • h) y
     rw [norm_smul]
     have hd3 := heatD3_bound ht h v w y
     have hd3holder := heatD3_holder_bound alpha ht h v w y
@@ -763,7 +763,7 @@ theorem heatD2Convolution_time_add_sub_norm_le_of_holder
       apply norm_integral_le_of_norm_le hmajor
       filter_upwards with y
       rw [norm_smul, Real.norm_eq_abs]
-      have hshift := holder_bound hf x y
+      have hshift := holderWith_norm_sub_le hf x y
       rw [← Real.norm_eq_abs]
       calc
         ‖heatD2 (t + d) v w y - heatD2 t v w y‖ *

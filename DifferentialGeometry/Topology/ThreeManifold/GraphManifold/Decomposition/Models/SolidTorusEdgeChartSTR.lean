@@ -12,11 +12,11 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 def kap : ℝ := 4 / 5
 
-def cR_STR (r : ℝ) : ℝ := √((r + kap) / (r - kap))
+def edgeRadialScale (r : ℝ) : ℝ := √((r + kap) / (r - kap))
 
 def zOf (q : ℂ) : ℝ := q.im / (‖q‖ - q.re)
 
-def tOf (q : ℂ) : ℝ := (1 - zOf q / cR_STR ‖q‖) / 2
+def tOf (q : ℂ) : ℝ := (1 - zOf q / edgeRadialScale ‖q‖) / 2
 
 def qOf (r Z : ℝ) : ℂ := ⟨r * (Z ^ 2 - 1) / (Z ^ 2 + 1), 2 * r * Z / (Z ^ 2 + 1)⟩
 
@@ -72,7 +72,7 @@ def rho2 (x : EuclideanSpace ℝ (Fin 3)) : ℝ := x 0 ^ 2 + x 1 ^ 2
 
 def rOf (x : EuclideanSpace ℝ (Fin 3)) : ℝ := √(1 - rho2 x / 16)
 
-def zFwd (x : EuclideanSpace ℝ (Fin 3)) : ℝ := (1 - 2 * x 2) * cR_STR (rOf x)
+def zFwd (x : EuclideanSpace ℝ (Fin 3)) : ℝ := (1 - 2 * x 2) * edgeRadialScale (rOf x)
 
 def edgeFirst (x : EuclideanSpace ℝ (Fin 3)) : ℂ := ⟨x 0 / 4, x 1 / 4⟩
 
@@ -92,8 +92,8 @@ theorem rOf_sq {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2 x < 4) :
   rw [rOf]
   exact Real.sq_sqrt (by nlinarith)
 
-theorem cR_sq {r : ℝ} (hr : kap < r) : cR_STR r ^ 2 = (r + kap) / (r - kap) := by
-  rw [cR_STR]
+theorem cR_sq {r : ℝ} (hr : kap < r) : edgeRadialScale r ^ 2 = (r + kap) / (r - kap) := by
+  rw [edgeRadialScale]
   apply Real.sq_sqrt
   have h1 : 0 < r - kap := sub_pos.mpr hr
   have h2 : 0 < r + kap := by
@@ -101,8 +101,8 @@ theorem cR_sq {r : ℝ} (hr : kap < r) : cR_STR r ^ 2 = (r + kap) / (r - kap) :=
     linarith
   positivity
 
-theorem cR_pos {r : ℝ} (hr : kap < r) : 0 < cR_STR r := by
-  rw [cR_STR]
+theorem cR_pos {r : ℝ} (hr : kap < r) : 0 < edgeRadialScale r := by
+  rw [edgeRadialScale]
   apply Real.sqrt_pos.mpr
   have h1 : 0 < r - kap := sub_pos.mpr hr
   have h2 : 0 < r + kap := by
@@ -242,7 +242,7 @@ theorem contDiffAt_rOf {x : EuclideanSpace ℝ (Fin 3)} (hx : rho2 x < 4) :
     (contDiff_const.sub (contDiff_rho2.div_const 16)).contDiffAt
   exact (Real.contDiffAt_sqrt hpos.ne').comp x hin
 
-theorem contDiffAt_cR {r : ℝ} (hr : kap < r) : ContDiffAt ℝ ∞ cR_STR r := by
+theorem contDiffAt_cR {r : ℝ} (hr : kap < r) : ContDiffAt ℝ ∞ edgeRadialScale r := by
   have h1 : 0 < r - kap := sub_pos.mpr hr
   have h2 : 0 < r + kap := by
     have : 0 < kap := by norm_num [kap]
@@ -297,7 +297,7 @@ theorem contDiffAt_tOf {q : ℂ} (hq : kap < ‖q‖) (hre : q.re < ‖q‖) :
     unfold zOf
     exact (Complex.imCLM.contDiff.contDiffAt).div
       (hn.sub Complex.reCLM.contDiff.contDiffAt) (sub_pos.mpr hre).ne'
-  have hc : ContDiffAt ℝ ∞ (fun q : ℂ => cR_STR ‖q‖) q := (contDiffAt_cR hq).comp q hn
+  have hc : ContDiffAt ℝ ∞ (fun q : ℂ => edgeRadialScale ‖q‖) q := (contDiffAt_cR hq).comp q hn
   unfold tOf
   exact (contDiffAt_const.sub (hz.div hc (cR_pos hq).ne')).div_const 2
 

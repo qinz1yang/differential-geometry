@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedBallSeedClosureLocalC11SC2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PickedCenterProducerC11PT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedBallSeedLocalFirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterSeed
 
 set_option autoImplicit false
 

@@ -40,7 +40,7 @@ local instance instMetricCRG_C14KA2
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp01_rowR_gram
+theorem circle_coord_gram_and_radius_bound
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (hLmax : 4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax)

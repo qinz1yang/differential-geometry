@@ -41,9 +41,9 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private quality_common_prefix_open_stage PreparedSpatialChain.quality_nat_le_horizon PreparedSpatialChain.quality_radius_lower_on_next_band PreparedSpatialChain.quality_native_birth_block PreparedSpatialChain.quality_observation_record_of_state from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (activation)
 
 theorem PreparedSpatialChain.exists_surgery_with_retained_quality
@@ -244,10 +244,10 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_quality
     let K := (S.state (max (n + 1) (m + 2))).history
     have hHK : H.toHistory.IsPrefixOf K.toHistory :=
       ((S.state (n + 1)).initial.restrict_isPrefixOf (S.observationTime n)).1.trans
-        (PreparedSpatialChain.quality_state_prefix S (n + 1) (max (n + 1) (m + 2))
+        (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (n + 1) (max (n + 1) (m + 2))
           (le_max_left _ _))
     have hJK : J.toHistory.IsPrefixOf K.toHistory :=
-      PreparedSpatialChain.quality_state_prefix S (m + 2) (max (n + 1) (m + 2)) (le_max_right _ _)
+      Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 2) (max (n + 1) (m + 2)) (le_max_right _ _)
     have hsJ : s < J.horizon := by
       rw [show J.horizon = preparedSpatialHorizon (m + 2) from (S.state (m + 2)).horizon_eq]
       exact hcap
@@ -259,7 +259,7 @@ theorem PreparedSpatialChain.exists_surgery_with_retained_quality
     let fJ : ℝ → ℝ := fun t => metricScalarAt (J.toHistory.stageMetric k t) z
     have hGerm : f =ᶠ[𝓝 s] fJ := by
       filter_upwards [hmetric] with t ht
-      exact overlap_scalar_eq hstage ht hpoint
+      exact metricScalarAt_eq_of_heq hstage ht hpoint
     have hk : (S.state (m + 1)).offset ≤ k.val := by
       rw [hkval]
       exact hj

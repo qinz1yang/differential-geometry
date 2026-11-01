@@ -76,7 +76,7 @@ theorem slimCentre_zeroFibre_smooth_type_of_comparison {Δ σs : ℝ} (hΔ1 : 1 
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∧
           tsupport c.cutoff ⊆
             @ball X mX.toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-          (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+          (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
           ∃ P : SlimProductModel c K,
             closedBall P.q Rm ⊆ P.j.source ∧
             (∀ x y : P.N, (|(P.e x).fst| ≤ 95 / 100 * (10 ^ 6 * Δ) ∨ dist x P.q ≤ Rm) →

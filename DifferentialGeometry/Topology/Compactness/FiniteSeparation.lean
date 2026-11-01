@@ -10,7 +10,7 @@ open Set
 
 namespace DifferentialGeometry.Topology.Compactness
 
-theorem exists_pos_uniform_finite {ι : Type*} [Finite ι]
+theorem exists_pos_uniform_of_finite {ι : Type*} [Finite ι]
     (P : ι → ℝ → Prop)
     (hP : ∀ i, ∃ ε : ℝ, 0 < ε ∧ ∀ δ : ℝ, 0 < δ → δ < ε → P i δ) :
     ∃ ε : ℝ, 0 < ε ∧ ∀ i δ, 0 < δ → δ < ε → P i δ := by
@@ -89,7 +89,7 @@ theorem exists_perturbation_radius_preserving_containment_pairwise_disjoint
     obtain ⟨ε, hε, hεW⟩ := (hA i).exists_thickening_subset_open (hWopen i) (hAW i)
     exact ⟨ε, hε, fun δ _ hδε => (Metric.thickening_mono hδε.le _).trans hεW⟩
   obtain ⟨ε, hε, hinside⟩ :=
-    exists_pos_uniform_finite (fun i δ => Metric.thickening δ (A i) ⊆ W i) hinside
+    exists_pos_uniform_of_finite (fun i δ => Metric.thickening δ (A i) ⊆ W i) hinside
   let δ := ε / 2
   have hδ : 0 < δ := half_pos hε
   have hδε : δ < ε := half_lt_self hε

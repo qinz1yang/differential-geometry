@@ -15,7 +15,7 @@ namespace RetainedCoreHistory
 
 variable {H : RetainedCoreHistory.{u}} {p : CutoffParameters}
 
-theorem IsCanonicalCutoffRecordFamily.rescale_P6M {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}
+theorem IsCanonicalCutoffRecordFamily.rescale {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
     (hrec : H.IsCanonicalCutoffRecordFamily p₀ δ₀ ρ₀ records) (μ : ℝ) (hμ : 0 < μ) :
     (H.rescale μ hμ).IsCanonicalCutoffRecordFamily p₀ δ₀ (ρ₀ / Real.sqrt μ)
@@ -29,21 +29,21 @@ theorem IsCanonicalCutoffRecordFamily.rescale_P6M {p₀ : CutoffParameters} {δ�
   · exact (p.rescale_eval μ hμ (H.time i.succ)).2.1.trans_le
       (div_le_div_of_nonneg_right (hρ i) (Real.sqrt_nonneg μ))
 
-theorem hasCanonicalCutoffRecords_rescale_P6M {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}
+theorem hasCanonicalCutoffRecords_rescale {p₀ : CutoffParameters} {δ₀ ρ₀ : ℝ}
     (h : H.hasCanonicalCutoffRecords p₀ δ₀ ρ₀) (μ : ℝ) (hμ : 0 < μ) :
     (H.rescale μ hμ).hasCanonicalCutoffRecords p₀ δ₀ (ρ₀ / Real.sqrt μ) := by
   have h' := (H.hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily p₀ δ₀ ρ₀).mp h
   obtain ⟨q, records, hrec⟩ := h'
   exact ((H.rescale μ hμ).hasCanonicalCutoffRecords_iff_exists_isCanonicalCutoffRecordFamily
     p₀ δ₀ _).mpr ⟨q.rescale μ hμ, fun i => (records i).rescale μ hμ,
-      hrec.rescale_P6M μ hμ⟩
+      hrec.rescale μ hμ⟩
 
 private theorem cap_time_iff_P6M {μ t T θ s s' : ℝ} (hμ : 0 < μ) (hs : s' = μ * s) :
     t / μ - T / μ ≤ θ * s'⁻¹ ↔ t - T ≤ θ * s⁻¹ := by
   rw [hs, ← sub_div, mul_inv, show θ * (μ⁻¹ * s⁻¹) = θ * s⁻¹ / μ by ring]
   exact div_le_div_iff_of_pos_right hμ
 
-theorem capWindowPoint_rescale_iff_P6M
+theorem capWindowPoint_rescale_iff
     {records : ∀ i : Fin H.eventCount, GeometricCutoffRecord H.toHistory i p}
     (μ : ℝ) (hμ : 0 < μ) {k : Fin (H.eventCount + 1)} {y : (H.stage k).Carrier}
     {t Dcap θcap : ℝ} :

@@ -49,7 +49,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [CompleteSpace E] in
-lemma mu_mul_inv_pow_le_inv_pow
+lemma mul_inv_pow_le_inv_pow_of_pos_of_le_one
     {μ : ℝ} (hμ_pos : 0 < μ) (hμ_le_one : μ ≤ 1) (eN : ℕ) :
     μ * μ⁻¹ ^ eN ≤ μ⁻¹ ^ eN := by
   have hμ_inv_nn : 0 ≤ μ⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
@@ -61,7 +61,7 @@ lemma mu_mul_inv_pow_le_inv_pow
 section MainResults
 
 omit [CompleteSpace E] in
-lemma eigenval_le_one_local
+lemma eigenvalue_le_one
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s) :
     i.fst.val ≤ 1 :=
@@ -262,7 +262,7 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
   have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
-  have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
+  have hμ_le_one : i.fst.val ≤ 1 := eigenvalue_le_one
     (I := I) (M := M) g r s i
   have h_resolv_mem : MemWkp (d := Module.finrank ℝ E) (K' + 1) 2
       (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
@@ -354,7 +354,7 @@ theorem eigenvector_resolventHigh_perK_from_uniform_β
     have h_reorder : i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
-    have h_mu_bd := mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN
+    have h_mu_bd := mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN
     exact mul_le_mul_of_nonneg_left h_mu_bd hCN_nn
   calc
     ENNReal.ofReal i.fst.val *
@@ -427,7 +427,7 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
   have hΩ_open : IsOpen Ω := chartTargetEuclid_isOpen (I := I) (M := M) β
   have hμ_pos : 0 < i.fst.val := eigenvalue_pos
     (I := I) (M := M) g r s i
-  have hμ_le_one : i.fst.val ≤ 1 := eigenval_le_one_local
+  have hμ_le_one : i.fst.val ≤ 1 := eigenvalue_le_one
     (I := I) (M := M) g r s i
   have h_resolv_mem : MemWkp (d := Module.finrank ℝ E) K' 2
       (fun y => ((tensorL2ChartComponent (I := I) (M := M) g r s
@@ -519,7 +519,7 @@ theorem eigenvector_resolventLow_perK_from_uniform_β
     have h_reorder : i.fst.val * (CN * (i.fst.val)⁻¹ ^ eN)
         = CN * (i.fst.val * (i.fst.val)⁻¹ ^ eN) := by ring
     rw [h_reorder]
-    have h_mu_bd := mu_mul_inv_pow_le_inv_pow hμ_pos hμ_le_one eN
+    have h_mu_bd := mul_inv_pow_le_inv_pow_of_pos_of_le_one hμ_pos hμ_le_one eN
     exact mul_le_mul_of_nonneg_left h_mu_bd hCN_nn
   calc
     ENNReal.ofReal i.fst.val *

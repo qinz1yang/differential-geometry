@@ -143,6 +143,6 @@ theorem exists_prime_geometric_decomposition_of_count_eq_zero_of_inputs
     ∃ P : PrimeDecomposition M,
       ∀ j : Fin P.factors.length, Nonempty (GeometricDecomposition (P.factors.get j)) :=
   exists_prime_geometric_decomposition_of_hyperbolicOrGraph_of_count_eq_zero_of_inputs hP hS hC
-    (goodBlockUnionGeometry_unconditional hA hC) M D h fun i => (pieces i).toOr
+    (goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock hA hC) M D h fun i => (pieces i).toOr
 
 end DifferentialGeometry.Topology.ThreeManifold

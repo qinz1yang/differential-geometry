@@ -13,12 +13,12 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance carrierCharts_StageGeomJN74 :
+local instance radialStageGeometryCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_StageGeomJN74 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialStageGeometry_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
@@ -36,7 +36,7 @@ theorem radialCover74 : CutCoverFacts74 radialStage74 radialCut74 where
         ⋃ b, range (radialCuspCores.piece b).map)
     · exact Or.inl (Or.inl (interior_subset hx))
     · by_cases h2 : x ∈ relInt (regionM1 radialZeros radialCuspCores) radialCut74.slimSet
-      · exact Or.inl (Or.inr (relInt_subset_JN74 h2))
+      · exact Or.inl (Or.inr (relInt_subset_right h2))
       · exact Or.inr ⟨hx, h2⟩
   slimSet_subset_M₁ := by
     intro x hx
@@ -53,7 +53,7 @@ theorem radialCover74 : CutCoverFacts74 radialStage74 radialCut74 where
     linarith
   zero_cusp_disjoint i _ := Fin.elim0 i
 
-local instance radialEdgeEndEmpty_JN74 : IsEmpty radialRows74.edge.EdgeEnd :=
+local instance radialStage_edgeEnd_isEmpty : IsEmpty radialRows74.edge.EdgeEnd :=
   radialEdgeEnd_isEmpty74
 
 theorem radialHorizontalDisks74 : radialRows74.edge.horizontalDisks = ∅ :=
@@ -107,27 +107,27 @@ theorem radialRim74 (c : radialRows74.edge.Base) :
     radialRows74.edge.rim c = radialEdgeBundle.rim c.1 :=
   rim_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _) c
+    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) c
 
 theorem radialFibre74 (c : radialRows74.circle.Base) :
     radialRows74.circle.fibre c = radialCircleBundle.fibre c.1 :=
   fibre_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
     (radialCut74_M₃.trans radialCut74_circleRegion.symm) c
 
 theorem radialVertical74 :
     radialRows74.edge.vertical = radialEdgeBundle.vertical :=
   vertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
 theorem radialWholeVertical74 (C' : Component radialEdgeBundle.cbase) :
     radialRows74.edge.wholeVertical (baseComponentEquiv74 radialEdgeBundle.cbase C') =
       radialEdgeBundle.wholeVertical C' :=
   wholeVertical_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _) C'
+    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _) C'
 
 theorem radialFaceSet74 (l : Fin 2) :
     circleFaceSet radialRows74.slimPieces radialRows74.edge (radialFaceEquiv74 l) =

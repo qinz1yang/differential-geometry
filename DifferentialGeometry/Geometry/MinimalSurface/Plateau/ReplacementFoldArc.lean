@@ -173,7 +173,7 @@ private theorem arc_mfderivWithin_comp {F : ℂ → M}
   have hdF := hF.mdifferentiableOn (by simp) _ (arcSource_maps_closed x hx hz)
   have hdT := (arcSourceDiffeomorph x).contMDiff.mdifferentiableAt (by simp) (x := z)
   rw [mfderivWithin_comp z hdF hdT.mdifferentiableWithinAt (arcSource_maps_closed x hx)
-    (seam_uniqueMDiff z hz), mfderivWithin_eq_mfderiv (seam_uniqueMDiff z hz) hdT]
+    (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz), mfderivWithin_eq_mfderiv (uniqueMDiffOn_closedHalfDisk_zero_quarter z hz) hdT]
   ext v
   let A : ℂ →L[ℝ] E := mfderivWithin 𝓘(ℝ, ℂ) 𝓘(ℝ, E) F
     (closedHalfDisk 0 (1 / 4)) (arcSourceDiffeomorph x z)
@@ -250,7 +250,7 @@ private theorem arc_chart_boundary_eq (d u : C(closedDisk, M))
     apply le_of_not_gt
     intro hlt
     apply houter
-    rw [← paired_chart_image_ball_eq_interior e hsrc]
+    rw [← image_ball_eq_interior_image_closedBall_of_closedBall_subset_source e hsrc]
     exact ⟨w, by simpa only [Metric.mem_ball, dist_zero_right] using hlt, rfl⟩
   exact (congrArg (diskExtension d) (e.toPartialEquiv.left_inv (hsrc hw))).trans
     (hboundary w (by simpa only [Metric.mem_sphere, dist_zero_right] using hwnorm))
@@ -359,7 +359,7 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero_on_arc
   have heqx : EqOn (diskExtension d ∘ e.symm ∘ χx)
       (diskExtension qAlt ∘ (ψAlt ∘ T)) (openHalfDisk 0 (1 / 4)) :=
     fun _ hz => heqAlt (hTopen hz)
-  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := cauchy_real_mem_halfdisk hx
+  have hpoint : (x : ℂ) ∈ closedHalfDisk 0 (1 / 4) := real_mem_closedHalfDisk_of_abs_lt hx
   have hcenterEq : diskExtension d (e.symm (χ (x : ℂ))) = diskExtension u (χ (x : ℂ)) := by
     apply arc_chart_boundary_eq d u e hsrc hboundary (hinner hpoint)
     simpa only [Complex.conj_ofReal] using houter (x : ℂ) hpoint

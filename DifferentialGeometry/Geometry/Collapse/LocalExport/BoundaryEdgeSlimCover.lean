@@ -57,9 +57,9 @@ theorem exists_open_avoid_other_arcs {Bs : Bases C.toChain}
 theorem mem_relInterior_of_arc_interior {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
     (j : Fin Kc.arcCount) {t : ℝ} (ht : t ∈ Ioo (0 : ℝ) 1) {p : W.Carrier}
-    (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.M₁_BIFc)
+    (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hpt : C.toChain.stageMap 2 p = Kc.arc j t) :
-    p ∈ relInterior C.toChain.M₁_BIFc Kc.piece := by
+    p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece := by
   obtain ⟨ℓ, V, δ, hV, hy, hδ, -, -, hcls, -, -⟩ := C.slim_point_datum WF Kc j
     (t₀ := t) ⟨ht.1.le, ht.2.le⟩ (δ₀ := 1) one_pos
   have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
@@ -82,8 +82,8 @@ theorem mem_relInterior_of_arc_interior {Bs : Bases C.toChain}
 
 theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
-    {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.M₁_BIFc)
-    (hrel : p ∈ relInterior C.toChain.M₁_BIFc Kc.piece) (j : Fin Kc.arcCount) {e : ℝ}
+    {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
+    (hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) (j : Fin Kc.arcCount) {e : ℝ}
     (he : e = 0 ∨ e = 1) : C.toChain.stageMap 2 p ≠ Kc.arc j e := by
   intro heq
   have he1 : e ∈ Icc (0 : ℝ) 1 := by
@@ -93,12 +93,12 @@ theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
   obtain ⟨N', hN', hyN', hN'K⟩ : ∃ N' : Set (BoundaryAmbient S.IntTag
       (Fin S.packet.cusp.count)), IsOpen N' ∧ C.toChain.stageMap 2 p ∈ N' ∧
       ∀ z ∈ N' ∩ Bs.base 2, z ∈ Kc.K₃ := by
-    by_cases hfr : p ∈ frontier C.toChain.M₁_BIFc
+    by_cases hfr : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement
     · have hmem := Kc.faces_subset ⟨p, ⟨hfr, hpX⟩, rfl⟩
       obtain ⟨-, N', hN', hyN', hsub⟩ := mem_relInterior_iff.mp hmem
       exact ⟨N', hN', hyN', fun z hz => hsub hz⟩
     · obtain ⟨-, U, hU, hpU, hUS⟩ := mem_relInterior_iff.mp hrel
-      have hint : p ∈ interior C.toChain.M₁_BIFc := by
+      have hint : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
         rw [← self_sdiff_frontier]
         exact ⟨hpM, hfr⟩
       obtain ⟨V, hV, hpV, hVimg⟩ := C.exists_open_nbhd_image_slim WF
@@ -119,8 +119,8 @@ theorem not_arcEnd_of_mem_relInterior {Bs : Bases C.toChain}
 
 theorem exists_arc_interior_of_mem_relInterior {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
-    {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.M₁_BIFc)
-    (hrel : p ∈ relInterior C.toChain.M₁_BIFc Kc.piece) :
+    {p : W.Carrier} (hpX : p ∈ Bs.source 2) (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement)
+    (hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) :
     ∃ j : Fin Kc.arcCount, ∃ t ∈ Ioo (0 : ℝ) 1, C.toChain.stageMap 2 p = Kc.arc j t := by
   obtain ⟨-, U, hU, hpU, hUS⟩ := mem_relInterior_iff.mp hrel
   have hS : p ∈ Kc.piece := hUS ⟨hpU, hpM⟩

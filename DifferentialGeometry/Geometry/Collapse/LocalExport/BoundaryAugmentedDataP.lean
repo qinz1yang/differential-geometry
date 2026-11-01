@@ -56,7 +56,7 @@ section Inhabitant
 variable (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ
   Λz θ W g δn n B oM)
 
-theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots S) (st : Fin 3)
+theorem exists_boundaryStageReferences_of_empty_slots (Φ : BoundaryInteriorSlots S) (st : Fin 3)
     (hc : Φ.stageCore st = ∅) (he : Φ.stageEnlargement st = ∅)
     (hsc : S.scaleTag ∈ Φ.stageTags st) {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
@@ -106,16 +106,16 @@ theorem exists_boundaryStageTable_of_empty_BAUGD (Φ : BoundaryInteriorSlots S) 
 
 theorem exists_boundaryAugmentedDataP_of_empty (hsep : S.SeparatedCollarZero)
     (hempty : ∀ st, S.stageCentres st = ∅) (Γ Sg eg : Fin 3 → ℝ) :
-    Nonempty (BoundaryAugmentedDataP S (actualSlots_BAUGD S) Γ Sg eg) := by
-  have h0 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 0)
-  have h1 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 1)
-  have h2 := actualSlots_eq_empty_of_stageCentres_BAUGD S (hempty 2)
-  obtain ⟨Rc, hRc⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 0 h0.1 h0.2
-    (actualSlots_scale_kept_BAUGD S 0) S.circleEta S.circleRow (Γ 0) (Sg 0) (eg 0)
-  obtain ⟨Re, hRe⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 1 h1.1 h1.2
-    (actualSlots_scale_kept_BAUGD S 1) S.edgeEta S.edgeRow (Γ 1) (Sg 1) (eg 1)
-  obtain ⟨Rs, hRs⟩ := exists_boundaryStageTable_of_empty_BAUGD S (actualSlots_BAUGD S) 2 h2.1 h2.2
-    (actualSlots_scale_kept_BAUGD S 2) S.slimEta S.slimRow (Γ 2) (Sg 2) (eg 2)
+    Nonempty (BoundaryAugmentedDataP S (markerStageSlotsWithScale S) Γ Sg eg) := by
+  have h0 := markerStageSlotsWithScale_eq_empty_of_stageCentres S (hempty 0)
+  have h1 := markerStageSlotsWithScale_eq_empty_of_stageCentres S (hempty 1)
+  have h2 := markerStageSlotsWithScale_eq_empty_of_stageCentres S (hempty 2)
+  obtain ⟨Rc, hRc⟩ := exists_boundaryStageReferences_of_empty_slots S (markerStageSlotsWithScale S) 0 h0.1 h0.2
+    (scaleTag_mem_markerStageSlotsWithScale_stageTags S 0) S.circleEta S.circleRow (Γ 0) (Sg 0) (eg 0)
+  obtain ⟨Re, hRe⟩ := exists_boundaryStageReferences_of_empty_slots S (markerStageSlotsWithScale S) 1 h1.1 h1.2
+    (scaleTag_mem_markerStageSlotsWithScale_stageTags S 1) S.edgeEta S.edgeRow (Γ 1) (Sg 1) (eg 1)
+  obtain ⟨Rs, hRs⟩ := exists_boundaryStageReferences_of_empty_slots S (markerStageSlotsWithScale S) 2 h2.1 h2.2
+    (scaleTag_mem_markerStageSlotsWithScale_stageTags S 2) S.slimEta S.slimRow (Γ 2) (Sg 2) (eg 2)
   exact ⟨{ separated := hsep
            circle := Rc
            edge := Re

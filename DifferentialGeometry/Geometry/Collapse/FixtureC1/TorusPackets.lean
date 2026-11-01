@@ -30,7 +30,7 @@ variable (Λ : TorusPeriods) {R : ℝ} (hR : 0 < R) {β : ℕ → ℝ} (hβ2 : 0
   (hγ : 0 < γ) (hb : b ≤ 1 / 6) (hs : s ≤ 1 / 7) (hbs : b + s ≤ 1 / 100)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
-def torPacketsC14_FXC1 :
+def torusLocalChartFamily :
     LocalChartFamilyWithZeroCurvatureAndEdgeSections (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
   toLocalChartFamilyE := torFamilyE Λ hR hβ2 hβ2s hL2 hLp hβ3 N hL0 hL1 hb hs hbs
@@ -57,14 +57,14 @@ def torPackets :
     LocalChartFamilyWithWeakEdgeDensity (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz where
   toLocalChartFamilyWithZeroCurvatureAndEdgeSections :=
-    torPacketsC14_FXC1 Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ hb hs hbs
+    torusLocalChartFamily Λ hR hβ2 hβ2s hL2 hLp N hL0 hL1 hβ3 hγ hb hs hbs
   weak_edge_density := fun p hp => absurd hp
     (torNotMemStratum Λ hR hβ2 hβ2s hL2 hLp hβ3 (by decide : (1 : Fin 4) ≠ 2) p)
 
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor Λ) 3)
 
 include hR hβ2 hβ2s hL2 hLp hβ3 hL0 hL1 hγ hb hs hbs in
-def torPacketsC14Z_FXC1 :
+def torusChartFamilyWithZeroSublevelTypes :
     ChartPacketsWithZeroSublevelTypes (Tor Λ) (torMetric Λ) (torMS_hmetric Λ) (fun _ => R)
       (fun _ => hR) Lam β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz oM where
   toLocalChartFamilyWithWeakEdgeDensity :=

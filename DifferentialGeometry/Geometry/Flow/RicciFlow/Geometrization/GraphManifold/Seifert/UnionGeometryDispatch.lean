@@ -76,7 +76,7 @@ theorem goodBlockUnionGeometry (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) (hC : ClosedTriangleBlockGeometry.{u}) :
     GoodBlockUnionGeometry.{u} := by
   intro Q hQ
-  rcases goodBlockUnionGeometry_or_closedSmallBlock hT hA hC Q hQ with hG | ⟨d, hp, hc, B⟩
+  rcases goodBlockUnionGeometry_or_closedSmallBlock_of_torusMappingClassLinear hT hA hC Q hQ with hG | ⟨d, hp, hc, B⟩
   · exact hG
   · exact B.some.geometricDecomposition_of_closed_small hp hc hT
 

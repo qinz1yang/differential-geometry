@@ -101,7 +101,7 @@ theorem uniform_on_compact_of_restricted_chart_bounds
   have hys := hyt.eventually ((isOpen_extChartAt_source (I := I) p).mem_nhds (mem_extChartAt_source p))
   obtain ⟨n, hn, hyQn, hysn⟩ := ((hindex.eventually_ge_atTop N).and (hyQ.and hys)).exists
   have hval : (extChartAt I (p : M)).symm (extChartAt I p (y n)) = x (σ n) := by
-    rw [← openRestrictionVolume_inverse_chart V p ((extChartAt I p).map_source hysn)]
+    rw [← extChartAt_subtype_symm_eq V p ((extChartAt I p).map_source hysn)]
     exact congrArg Subtype.val ((extChartAt I p).left_inv hysn)
   have hsmall := hN (k (σ n)) hn (τ (σ n)) (hτ (σ n))
     (extChartAt I p (y n)) (interior_subset hyQn)

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProdFinalFS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromOpenResidual
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DriverResidualSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

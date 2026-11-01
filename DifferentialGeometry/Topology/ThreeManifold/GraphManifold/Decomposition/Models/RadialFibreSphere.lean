@@ -18,12 +18,12 @@ local instance edgeFibreCellCharts : ChartedSpace (EuclideanHalfSpace 2) (Closed
 local instance edgeFibreCellSmooth : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
-local instance carrierCharts_FibresX135 :
+local instance radialFibreSphereCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_FibresX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialFibreSphere_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 

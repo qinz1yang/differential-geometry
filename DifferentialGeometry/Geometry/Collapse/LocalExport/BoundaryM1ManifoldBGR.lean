@@ -190,47 +190,47 @@ theorem cuspLevel_data {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => S.packet.toBoundaryCollarPacket.coreLevel i
+    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun y => S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) y - 40) ∧
-    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel i
+    (∀ x, S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x - 40 = 0 →
-      mfderiv W.model 𝓘(ℝ, ℝ) (fun y => S.packet.toBoundaryCollarPacket.coreLevel i
+      mfderiv W.model 𝓘(ℝ, ℝ) (fun y => S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) y - 40) x ≠ 0) ∧
-    (∀ x, S.packet.toBoundaryCollarPacket.coreLevel i
+    (∀ x, S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x - 40 = 0 → W.model.IsInteriorPoint x) ∧
-    {x | S.packet.toBoundaryCollarPacket.coreLevel i
+    {x | S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x - 40 ≤ 0} = C.toChain.cuspCore i ∧
-    {x | S.packet.toBoundaryCollarPacket.coreLevel i
+    {x | S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x - 40 = 0} = C.toChain.cuspFront i := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3 i
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
-  have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hBI := (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i
+  have hBFM := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i
+  have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
+  have hR := BoundaryCollar.register_R hεd hc₃
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) :=
     contMDiff_chainBoundaryU (C.stage_smooth 3) i
-  have hcore : C.toChain.cuspCore i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+  have hcore : C.toChain.cuspCore i = {x | S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x ≤ 40} :=
-    S.packet.toBoundaryCollarPacket.cuspCore_eq hεd hBI hBFM
-  have hfront : C.toChain.cuspFront i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+    S.packet.toBoundaryCollar.cuspCore_eq hεd hBI hBFM
+  have hfront : C.toChain.cuspFront i = {x | S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x = 40} :=
-    S.packet.toBoundaryCollarPacket.cuspFront_eq hεd hBI hBFM
-  refine ⟨(S.packet.toBoundaryCollarPacket.contMDiff_coreLevel i hu).sub contMDiff_const,
+    S.packet.toBoundaryCollar.cuspFront_eq hεd hBI hBFM
+  refine ⟨(S.packet.toBoundaryCollar.contMDiff_coreLevel i hu).sub contMDiff_const,
     fun x hx => ?_, fun x hx => ?_, ?_, ?_⟩
-  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+  · have hx40 : S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x = 40 := by linarith
     rw [DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.mfderiv_sub_const]
-    exact S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero i
+    exact S.packet.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
       (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
       (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)
-  · have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+  · have hx40 : S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) x = 40 := by linarith
-    have hxF : x ∈ S.packet.toBoundaryCollarPacket.cuspFront i
+    have hxF : x ∈ S.packet.toBoundaryCollar.cuspFront i
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) := by
       change x ∈ C.toChain.cuspFront i
       rw [hfront]
       exact hx40
-    exact (S.packet.toBoundaryCollarPacket.mem_strip_of_mem_front hεd hBI hxF).2
+    exact (S.packet.toBoundaryCollar.mem_strip_of_mem_front hεd hBI hxF).2
   · rw [hcore]
     ext x
     simp only [mem_ofPred_eq, sub_nonpos]
@@ -242,20 +242,20 @@ theorem M₁_isManifold (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.M₁_BIFc,
+    ∃ cs : ChartedSpace (EuclideanHalfSpace 3) ↥C.toChain.zeroDomainCuspCoreInteriorComplement,
       letI := cs
-      IsManifold (𝓡∂ 3) ∞ ↥C.toChain.M₁_BIFc ∧
-      ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥C.toChain.M₁_BIFc => x.1) ∧
-      (∀ x : ↥C.toChain.M₁_BIFc, Function.Bijective
-        (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.M₁_BIFc => y.1) x)) ∧
-      (∀ x : ↥C.toChain.M₁_BIFc, (𝓡∂ 3).IsBoundaryPoint x ↔
+      IsManifold (𝓡∂ 3) ∞ ↥C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+      ContMDiff (𝓡∂ 3) W.model ∞ (fun x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement => x.1) ∧
+      (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, Function.Bijective
+        (mfderiv (𝓡∂ 3) W.model (fun y : ↥C.toChain.zeroDomainCuspCoreInteriorComplement => y.1) x)) ∧
+      (∀ x : ↥C.toChain.zeroDomainCuspCoreInteriorComplement, (𝓡∂ 3).IsBoundaryPoint x ↔
         x.1 ∈ (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i) ∧
-      CompactSpace ↥C.toChain.M₁_BIFc := by
+      CompactSpace ↥C.toChain.zeroDomainCuspCoreInteriorComplement := by
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   have hspec := C.coreSpec_on_chain hrd hrd4 hrdc hprem hθ
   have hcusp := C.cuspLevel_data hrd hrd4 hrdc hprem hθ
   let t : S.ZeroIdx ⊕ Fin S.packet.cusp.count → W.Carrier → ℝ :=
-    Sum.elim Zd.defFn (fun i y => S.packet.toBoundaryCollarPacket.coreLevel i
+    Sum.elim Zd.defFn (fun i y => S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) y - 40)
   have hsm : ∀ i, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (t i) := by
     rintro (k | i)
@@ -286,7 +286,7 @@ theorem M₁_isManifold (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : r
       exact C.cuspCore_disjoint_actualZeroDomain hrd hrd4 hrdc hprem hθ i k'
     · rw [Function.onFun, hsub, hsub]
       exact hspec.pairwise_disjoint i i' fun h => hne (congrArg Sum.inr h)
-  have hM : C.toChain.M₁_BIFc = (interior (⋃ i, {x | t i x ≤ 0}))ᶜ := by
+  have hM : C.toChain.zeroDomainCuspCoreInteriorComplement = (interior (⋃ i, {x | t i x ≤ 0}))ᶜ := by
     rw [iUnion_congr hsub, iUnion_sum]
     rfl
   obtain ⟨cs, h1, h2, h3, h4⟩ := isManifold_compl_interior_union hsm hreg hint hdisj hM

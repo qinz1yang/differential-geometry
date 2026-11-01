@@ -24,7 +24,7 @@ attribute [local instance] PointedFlowData.topology PointedFlowData.charted
   PointedFlowData.smooth PointedFlowData.t2 PointedFlowData.sigmaCompact
   PointedFlowData.t2TangentBundle
 
-theorem threeSpace_finrank_cast : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
+theorem threeSpace_finrank_cast_eq_three : ((Module.finrank ℝ ThreeSpace : ℕ) : ℝ) = 3 := by
   rw [finrank_threeSpace_eq_three]; norm_num
 
 private local instance threeSpace_finrank_neZero : NeZero (Module.finrank ℝ ThreeSpace) :=
@@ -73,7 +73,7 @@ theorem abs_scalarDifferential_le_of_universal {C₁ : ℝ}
         Real.sqrt ((F.S.base.metric t).inner x v v) := by
   have hR : 0 < F.S.scalar t x := ancientKappa_scalar_pos F hF ht x
   have hbase := abs_scalarDifferential_le (I := I3) F.S t x v
-  rw [threeSpace_finrank_cast] at hbase
+  rw [threeSpace_finrank_cast_eq_three] at hbase
   have hjet : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3) F.S 1 t x) =
       mixedCurvatureNorm F.S 1 0 t x := rfl
   rw [hjet] at hbase
@@ -109,7 +109,7 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
         2 * normSq0S (I := I3) (F.S.family.metric t) x 2 (F.S.ricci t x) :=
     (hevol.hasDerivAt hnhds).deriv
   have hlap0 := abs_laplacian_scalar_le_second_curvature (I := I3) F.S t x
-  rw [threeSpace_finrank_cast] at hlap0
+  rw [threeSpace_finrank_cast_eq_three] at hlap0
   have hjet2 : Real.sqrt (nablaKRm04NormSqIntrinsic (I := I3) F.S 2 t x) =
       mixedCurvatureNorm F.S 2 0 t x := rfl
   rw [hjet2] at hlap0
@@ -125,7 +125,7 @@ theorem abs_deriv_scalar_le_of_universal {C₀ C₂ : ℝ}
       (Module.finrank ℝ ThreeSpace : ℝ) ^ 4 *
         nablaKRm04NormSqIntrinsic (I := I3) F.S 0 t x :=
     ricciSq_le_rm04 (I := I3) (F.S.base.metric t) (F.S.base.metric t) x
-  rw [threeSpace_finrank_cast] at hric
+  rw [threeSpace_finrank_cast_eq_three] at hric
   have hnn0 : (0 : ℝ) ≤ nablaKRm04NormSqIntrinsic (I := I3) F.S 0 t x :=
     normSq0S_nonneg (I := I3) _ _ _ _
   have hsq0 : nablaKRm04NormSqIntrinsic (I := I3) F.S 0 t x =

@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicStep
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicWindowLift
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndBetaLinked
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HEndParts
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch12.DyadicEndV5_O24
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DyadicEnd
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

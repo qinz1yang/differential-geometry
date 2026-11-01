@@ -28,7 +28,7 @@ theorem pathLength_eq_ofReal_arcLength (g : SmoothRiemannianMetric ThreeModel M)
   unfold Variation.arcLength
   rw [intervalIntegral.integral_of_le zero_le_one, integral_Ioc_eq_integral_Ioo]
   exact (ofReal_integral_eq_lintegral_ofReal
-    ((Geodesic.speedSqrt_integrableOn_Icc_of_C1 g zero_le_one hγ.contMDiffOn).mono_set Ioo_subset_Icc_self)
+    ((Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hγ.contMDiffOn).mono_set Ioo_subset_Icc_self)
     (ae_of_all _ (fun _ => Real.sqrt_nonneg _))).symm
 
 theorem continuousOn_pathLength {D : RealTimeInterval}

@@ -29,14 +29,14 @@ def deTurckMetricPrincipalDefectTotal (g₀ g : SmoothRiemannianMetric I M) :
     - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
         + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g)
 
-theorem trace_perm_comp (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
+theorem traceHessianSlotPerm_inv_mul_apply (σ : Equiv.Perm (Fin 4)) (j : Fin 4) :
     traceHessianSlotPerm ((traceHessianSlotPerm⁻¹ * σ) j) = σ j := by
   rw [Equiv.Perm.mul_apply, Equiv.Perm.inv_def, Equiv.apply_symm_apply]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem lieTrace_reindex (g₀ g₁ : SmoothRiemannianMetric I M)
+theorem deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (g₀ g₁ : SmoothRiemannianMetric I M)
     (σ ρ : Equiv.Perm (Fin 4))
     (hcomp : ∀ j : Fin 4, traceHessianSlotPerm (ρ j) = σ j) :
     deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ =
@@ -86,12 +86,12 @@ theorem deTurckMetricPrincipalDefectTotal_eq_reindex (g₀ g : SmoothRiemannianM
       - (ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g
           + ricciDeTurckPrincipalCoefficient (I := I) (M := M) g₀ g) := rfl
   rw [hPhi,
-    lieTrace_reindex (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
+    deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermA
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-      (trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
-    lieTrace_reindex (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
+      (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
+    deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g deTurckLieSecondOrderDivSlotPermAT
       (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-      (trace_perm_comp deTurckLieSecondOrderDivSlotPermAT)]
+      (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT)]
   abel
 
 omit [SigmaCompactSpace M] in

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.EdgeHeightFactors
 
 set_option autoImplicit false
@@ -40,7 +40,7 @@ local instance instMetricCC14EH_GAFS
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp02_weakEdge_vector_C14
+theorem cgpGlobalMap_edgeTag_fst_norm_bounds
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) (i : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball i.1 (100 * Δ * ρ i.1)) (hη : |P.edge.coord i.1 p| < 8 * Δ) {d : ℝ}

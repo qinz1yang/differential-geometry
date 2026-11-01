@@ -109,7 +109,7 @@ theorem reducedCostDistanceEikonal_of_changingDistance
       Real.sqrt (redLength F.S 0 x b tau + 1) +
     Real.sqrt 3 * t ^ (-(3 / 4) : ℝ) * Real.sqrt (redLength F.S 0 x a tau + 1)
   have hGint : IntervalIntegrable G volume 0 1 :=
-    intervalIntegrable_growthIntegrand (E := E)
+    intervalIntegrable_reducedCostDistanceGrowthIntegrand (E := E)
       (Lm := redLength F.S 0 x b tau) (LM := redLength F.S 0 x a tau)
   have hstep := ContinuousOn.sub_le_integral_of_dini_le (f := D) (g := G) (a := 0) (b := 1)
     (by norm_num) hcont hac hGint hdini

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomyLateCg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HcenProducerP6HE
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CenterDistanceEstimate
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedStripBig
@@ -98,7 +98,7 @@ theorem eventually_witness_of_hwin (K : RetainedCoreHistory.{u}) (j : Fin K.even
     ht1.2.le.trans (K.toHistory.time_le_horizon_at j.succ)
   let t' : Icc (0 : ℝ) K.toHistory.horizon := ⟨t, h0, hH⟩
   have hact : K.toHistory.activeStage t' = j.castSucc :=
-    K.toHistory.activeStage_eq_castSucc_P6ST2 j t' ht1.1.le ht1.2
+    K.toHistory.activeStage_eq_castSucc_of_mem_slab j t' ht1.1.le ht1.2
   have hav : aSeed ≤ t' := Subtype.coe_le_coe.mp ht2.1.le
   have hvs : t' ≤ σ := by
     change t ≤ (σ : ℝ)

@@ -37,7 +37,7 @@ theorem exists_abs_chartRiemannTensor_sub_le
           chartRiemannTensor (I := I) u' α i j k l (extChartAt I α y)| ≤
         C * ∑ q ∈ Finset.range 3, metricDerivNorm (I := I) q u u' gRef y := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   obtain ⟨CJ, hCJ0, hCJ⟩ := exists_chartMetricJet2DiffSum_le (I := I) gRef α hK hKchart
@@ -224,7 +224,7 @@ theorem exists_abs_chartRiemannTensor_le
       ∀ y ∈ K, ∀ i j k l : Fin (Module.finrank Real E),
         |chartRiemannTensor (I := I) u α i j k l (extChartAt I α y)| ≤ C := by
   classical
-  obtain ⟨Q, hQ0, hQ⟩ := chartGram_partial_bound (I := I) gRef α hK hKchart B
+  obtain ⟨Q, hQ0, hQ⟩ := exists_chartGram_partialDeriv_bound_of_metricCovDerivNorm_le (I := I) gRef α hK hKchart B
   obtain ⟨Mb, hMb0, hMb⟩ := exists_abs_chartInvGramMatrix_le_of_lower_bound (I := I) gRef α hK
     (by rwa [trivializationAt_baseSet_eq_chartAt_source]) lam hlam
   set nR : Real := (Module.finrank Real E : Real) with hnR

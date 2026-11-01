@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointMetricBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.MetricCovariantBounds
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Self
 
 set_option autoImplicit false

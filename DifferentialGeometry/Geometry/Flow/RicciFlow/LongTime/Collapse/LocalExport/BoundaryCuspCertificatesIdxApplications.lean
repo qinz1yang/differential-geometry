@@ -28,7 +28,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
+theorem exists_boundary_export_packet_of_no_threshold_successor
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -71,7 +71,7 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
         (∀ n, ¬ Good (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)) ∧
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -146,7 +146,7 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -195,7 +195,7 @@ theorem lc88_boundary_collapse_packet_cusp_of_no_threshold_IDX2
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   refine Exists.imp (fun δS => And.imp_right (fun hR => ?_))
     (boundary_collapse_packet_cusp hσs hσs1 K hK A hA)
   refine Exists.imp (fun a₂ => And.imp_right (fun hR γ hγ hγ1 => ?_)) hR

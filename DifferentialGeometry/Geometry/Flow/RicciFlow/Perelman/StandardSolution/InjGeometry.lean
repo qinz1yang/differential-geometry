@@ -24,7 +24,7 @@ variable {E H M : Type*}
   [PseudoMetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [T2Space M]
   {D : RealTimeInterval}
 
-theorem rm_bound_of_original_min
+theorem exists_rm_bound_on_slab_of_mem_lMinDomain
     (S : SolutionOn (I := I) (M := M) D) (T : ℝ) (x : M)
     (hRm : ∀ sigma : ℝ, 0 < sigma → Icc (T - sigma) T ⊆ D.regular →
       ∃ K : ℝ, ∀ t ∈ Icc (T - sigma) T, ∀ z : M,
@@ -62,7 +62,7 @@ theorem lInj_local_of_rm
     IsLocalDiffeomorphAt 𝓘(ℝ, E) I ∞
       (fun W : E ↦ lExp S T x W tau) Z := by
   obtain ⟨sigma, hsigma, hmin⟩ := hZ
-  obtain ⟨K, hK⟩ := rm_bound_of_original_min S T x hRm hmin
+  obtain ⟨K, hK⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hmin
   have hminTau : (Z, tau) ∈ lMinDomain S T x :=
     lMinDomain_down_of_rm S hS K T x Z hmin htau hsigma.le hK
   have hdom : (Z, tau) ∈ lExpPosDom S T x :=
@@ -86,8 +86,8 @@ theorem lInj_inj_of_rm
   intro Z hZ W hW hend
   obtain ⟨sigmaZ, hsigmaZ, hZmin⟩ := hZ
   obtain ⟨sigmaW, hsigmaW, hWmin⟩ := hW
-  obtain ⟨KZ, hKZ⟩ := rm_bound_of_original_min S T x hRm hZmin
-  obtain ⟨KW, hKW⟩ := rm_bound_of_original_min S T x hRm hWmin
+  obtain ⟨KZ, hKZ⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hZmin
+  obtain ⟨KW, hKW⟩ := exists_rm_bound_on_slab_of_mem_lMinDomain S T x hRm hWmin
   have hWtau : (W, tau) ∈ lMinDomain S T x :=
     lMinDomain_down_of_rm S hS KW T x W hWmin htau hsigmaW.le hKW
   exact (lMinVec_unique_lt_of_rm S hS KZ T x

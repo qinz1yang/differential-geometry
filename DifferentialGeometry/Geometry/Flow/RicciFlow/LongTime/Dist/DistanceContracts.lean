@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaBridgeMarginP6B2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaWindowMargin
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

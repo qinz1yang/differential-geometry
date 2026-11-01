@@ -25,7 +25,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 local notation "S2" => Metric.sphere (0 : EuclideanSpace ℝ (Fin 3)) 1
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem loopPacket_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
+theorem exists_sphere_loop_local_chart_family_with_slim_centre {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100)
     (hvs : 0 < vs) {β₂ η₁ η₀₁ η₀₂ : ℝ} (hβ₂1 : β₂ < 1 / 10) (hη₁ : 0 < η₁)
     (hη₀₁ : 0 < η₀₁) (hη₀₂ : 0 < η₀₂)
     {Lam σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V ζ Λz : ℝ} (hbs : b + s ≤ 1 / 100) :
@@ -82,7 +82,7 @@ theorem loopPacket_register_FXC2 {σs vs : ℝ} (hσs : 0 < σs) (hσs1 : σs �
     rw [hβ1]
     exact lt_of_le_of_lt ((min_le_left _ _).trans (min_le_left _ _)) (half_lt_self hβ0pos)
   have hN1 : 0 < N := Nat.succ_pos _
-  let P := loopPacketsC14_FXC2 (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s') (ε := ε)
+  let P := sphereLoopChartFamilyWithZeroCurvatureAndEdgeSections (Lam := Lam) (σc := σc) (μ := μ) (b' := b') (s' := s') (ε := ε)
     (γc := γc) (βc := βc) (Lmax := Lmax) (τ := τ) (γ := γ) (δ := δ) (εr := εr) (e := e)
     (T := T) (V := V) (ζ := ζ) (Λz := Λz) ℓ hR hD0 hβ1pos hβ1lt hβ2 hβ3 hthin hℓ hΔ hσs hσs1
     hvs hK hR1 hD00 z₀ hN hΔR hβ0lt hbs

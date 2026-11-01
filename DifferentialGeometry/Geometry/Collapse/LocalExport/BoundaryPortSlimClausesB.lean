@@ -288,7 +288,7 @@ theorem interiorMapOn_zero_eq_zero (hT : 0 < T) (he : e < 1 / 40) (k : S.ZeroIdx
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   have h := congrArg (fun F => F q (S.zeroTag k)) S.interiorMapOn_eq_cgpGlobalMap
-  exact h.trans (zsp01_original_zero_block_BPS S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
+  exact h.trans (zero_block_eq_zero_of_twenty_radius_lt S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
     k hρq)
 
 theorem not_sgpZeroMeets (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hT : 0 < T)
@@ -307,7 +307,7 @@ theorem not_sgpZeroMeets (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 10000
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rintro ⟨z, hz, hza⟩
-  have h1 := zero_cutoff_ratio_BPS S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
+  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he
     ((Set.Finite.mem_toFinset _).mp k.2) hz
   have hk : Λ * (95 / 100 * (1000000 * Δ)) ≤ 1 / 4 := by linarith only [hΛΔ]
   have h2 := (scale_mem_of_dist_lt (ρ := fun x : W.pieceInterior ⊤ => S.rho x)

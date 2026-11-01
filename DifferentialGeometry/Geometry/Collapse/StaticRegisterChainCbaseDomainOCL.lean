@@ -74,7 +74,7 @@ theorem goodCut_hcpt (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
   rw [S.goodCut_edgeSet B hT hεr]
   exact Htail.edge_compact
 
-variable (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+variable (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem cut_C₂ {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     {hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K))}
@@ -100,7 +100,7 @@ theorem cut_C₂ {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases
       ((c : ↥(S.chain.toChain.finalBase 1)) : S.blockSpace)) hzy
     exact h1
 
-theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem edge_cbase_domain (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     ∀ c ∈ frontier (Subtype.val ⁻¹' (S.closedStagesAt B hT hεr A zero).cut.C₂ :
         Set (S.closedStagesAt B hT hεr A zero).cut.edgeBaseOpen),
@@ -134,7 +134,7 @@ theorem edge_cbase_domain_at_OCL (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     obtain ⟨hD, hKs, hKF, -⟩ := S.chain.slimDomains_spec hεr
     have hE := R.edpE_numerics hT hNb hcw
     have h := S.chain.edgeCompactDomain A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
-      hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+      hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
       R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
       hE.2.2.2.2.2.2.2.2 (S.chain.slimK₃ hεr) (S.chain.slimD₃ hεr) hD hKs hKF
       (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr)
@@ -154,7 +154,7 @@ theorem edgeCutFactsAt2 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut :=
   S.edgeCutFactsAt B hT hεr A zero hNb hcw Htail rank_two
-    (S.edge_cbase_domain_at_OCL B hT hεr A zero hNb hcw Htail)
+    (S.edge_cbase_domain B hT hεr A zero hNb hcw Htail)
 
 end At
 

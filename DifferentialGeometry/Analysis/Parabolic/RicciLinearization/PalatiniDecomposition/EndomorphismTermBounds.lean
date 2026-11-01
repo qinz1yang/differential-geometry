@@ -634,8 +634,8 @@ private theorem palatiniDLbDiff_eq_slotInsert_sum
               (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
                 (palatiniWEndoSecDiff (I := I) (M := M) g₁ g_bg g₀)))
             (Equiv.swap (0 : Fin 2) 1) := by
-  rw [deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀ g₁ g_bg,
-    deTurckLieCovariantDerivativeInsertionField_eq_slotInsert_sum (I := I) (M := M) g₀ g₁ g₀]
+  rw [deTurckLieCovariantDerivativeInsertionField_eq_endoSlotZero_add_reindexCoefficientInputSlots (I := I) (M := M) g₀ g₁ g_bg,
+    deTurckLieCovariantDerivativeInsertionField_eq_endoSlotZero_add_reindexCoefficientInputSlots (I := I) (M := M) g₀ g₁ g₀]
   rw [show (endoSlotZeroCcTensor (I := I) (M := M) g₀ 1
           (deTurckVectorFieldCovariantDerivativeEndomorphismSection (I := I) (M := M) g₁ g_bg)
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 2 2

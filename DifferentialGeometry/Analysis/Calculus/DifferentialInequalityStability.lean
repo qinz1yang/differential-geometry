@@ -173,7 +173,7 @@ theorem half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite {u : ℝ → ℝ} {
     nlinarith
   linarith
 
-theorem reflect_hypotheses_of_finite {u : ℝ → ℝ} {S : Set ℝ} (hS : S.Finite) {a b : ℝ}
+theorem finite_preimage_neg_and_differentiableAt_comp_neg {u : ℝ → ℝ} {S : Set ℝ} (hS : S.Finite) {a b : ℝ}
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s) :
     (Neg.neg ⁻¹' S).Finite ∧
       ∀ s ∈ Icc (-b) (-a), DifferentiableAt ℝ (fun v => u (-v)) s := by
@@ -186,7 +186,7 @@ theorem le_two_mul_of_abs_deriv_le_mul_sq_of_left_le_of_finite {u : ℝ → ℝ}
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → B < u s → |deriv u s| ≤ K * u s ^ 2) (ha : u a ≤ B)
     (hlen : K * (b - a) ≤ 1 / (2 * B)) : ∀ s ∈ Icc a b, u s ≤ 2 * B := by
-  obtain ⟨hS', hdiff'⟩ := reflect_hypotheses_of_finite hS hdiff
+  obtain ⟨hS', hdiff'⟩ := finite_preimage_neg_and_differentiableAt_comp_neg hS hdiff
   have hmem : ∀ s ∈ Icc (-b) (-a), -s ∈ Icc a b :=
     fun s hs => ⟨by linarith [hs.2], by linarith [hs.1]⟩
   have hv := le_two_mul_of_abs_deriv_le_mul_sq_of_right_le_of_finite (u := fun s => u (-s))
@@ -203,7 +203,7 @@ theorem half_lt_of_abs_deriv_le_mul_sq_of_le_left_of_finite {u : ℝ → ℝ} {A
     (hdiff : ∀ s ∈ Icc a b, DifferentiableAt ℝ u s)
     (hder : ∀ s ∈ Icc a b, s ∉ S → A / 2 < u s → |deriv u s| ≤ K * u s ^ 2) (ha : A ≤ u a)
     (hlen : K * (b - a) ≤ 1 / (2 * A)) : ∀ s ∈ Icc a b, A / 2 < u s := by
-  obtain ⟨hS', hdiff'⟩ := reflect_hypotheses_of_finite hS hdiff
+  obtain ⟨hS', hdiff'⟩ := finite_preimage_neg_and_differentiableAt_comp_neg hS hdiff
   have hmem : ∀ s ∈ Icc (-b) (-a), -s ∈ Icc a b :=
     fun s hs => ⟨by linarith [hs.2], by linarith [hs.1]⟩
   have hv := half_lt_of_abs_deriv_le_mul_sq_of_le_right_of_finite (u := fun s => u (-s))

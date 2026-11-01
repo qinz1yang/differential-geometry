@@ -27,14 +27,14 @@ private theorem factor_cont {rho : ℝ → ℝ} {a b s : ℝ}
   intro t ht
   change ContinuousWithinAt (fun v => Real.exp (∫ w in s..v, rho w)) (Icc a b) t
   exact Real.continuous_exp.continuousAt.comp_continuousWithinAt
-    (Analysis.primitive_deriv hc hs ht).continuousWithinAt
+    (Analysis.intervalIntegral_hasDerivWithinAt hc hs ht).continuousWithinAt
 
 private theorem factor_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
     (hc : ContinuousOn rho (Icc a b)) (hs : s ∈ Icc a b) (ht : t ∈ Icc a b) :
     HasDerivWithinAt (factor rho s) (rho t * factor rho s t) (Icc a b) t := by
   change HasDerivWithinAt (fun v => Real.exp (∫ w in s..v, rho w))
     (rho t * Real.exp (∫ w in s..t, rho w)) (Icc a b) t
-  simpa only [mul_comm] using (Analysis.primitive_deriv hc hs ht).exp
+  simpa only [mul_comm] using (Analysis.intervalIntegral_hasDerivWithinAt hc hs ht).exp
 
 private theorem factor_pos (rho : ℝ → ℝ) (s t : ℝ) : 0 < factor rho s t :=
   Real.exp_pos _
@@ -44,7 +44,7 @@ private theorem factor_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
     (hu : u ∈ Icc a b) (ht : t ∈ Icc a b) :
     factor rho s t = factor rho s u * factor rho u t := by
   unfold factor
-  rw [← intervalIntegral.integral_add_adjacent_intervals (Analysis.rho_int hc hs hu) (Analysis.rho_int hc hu ht),
+  rw [← intervalIntegral.integral_add_adjacent_intervals (Analysis.intervalIntegrable_of_continuousOn_Icc hc hs hu) (Analysis.intervalIntegrable_of_continuousOn_Icc hc hu ht),
     Real.exp_add]
 
 private theorem factor_primitive_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
@@ -53,7 +53,7 @@ private theorem factor_primitive_cocycle {rho : ℝ → ℝ} {a b s u t : ℝ}
     (∫ v in s..t, factor rho s v) = (∫ v in s..u, factor rho s v) +
       factor rho s u * ∫ v in u..t, factor rho u v := by
   rw [← intervalIntegral.integral_add_adjacent_intervals
-    (Analysis.rho_int (factor_cont hc hs) hs hu) (Analysis.rho_int (factor_cont hc hs) hu ht)]
+    (Analysis.intervalIntegrable_of_continuousOn_Icc (factor_cont hc hs) hs hu) (Analysis.intervalIntegrable_of_continuousOn_Icc (factor_cont hc hs) hu ht)]
   congr 1
   rw [← intervalIntegral.integral_const_mul]
   apply intervalIntegral.integral_congr
@@ -75,7 +75,7 @@ private theorem affine_deriv {rho : ℝ → ℝ} {a b s t : ℝ}
       (-2 * Real.pi - rho t * affine rho s t z) (Icc a b) t := by
   have hF := ((factor_deriv hc hs ht).inv (factor_pos rho s t).ne').mul
     ((hasDerivWithinAt_const t (Icc a b) z).sub
-      ((Analysis.primitive_deriv (factor_cont hc hs) hs ht).const_mul (2 * Real.pi)))
+      ((Analysis.intervalIntegral_hasDerivWithinAt (factor_cont hc hs) hs ht).const_mul (2 * Real.pi)))
   convert! hF using 1
   simp only [affine, Pi.inv_apply, Pi.sub_apply]
   field_simp [(factor_pos rho s t).ne']

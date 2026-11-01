@@ -98,7 +98,7 @@ lemma partialLpLimit_ae_zero_off_chartPouKernel
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    (eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    (tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou α P).memW1p
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       (eigenvectorChartWeakPartial (I := I) (M := M)

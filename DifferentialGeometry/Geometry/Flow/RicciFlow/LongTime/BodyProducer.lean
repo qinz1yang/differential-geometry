@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedScalarBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyAnchorA6K
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelRowsGuardedA6K
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaEventSlabAnchorBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaGuardedEventSlabContradiction
 import DifferentialGeometry.Geometry.Neck.ModelWitness
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Analysis.Calculus.EventualDomination

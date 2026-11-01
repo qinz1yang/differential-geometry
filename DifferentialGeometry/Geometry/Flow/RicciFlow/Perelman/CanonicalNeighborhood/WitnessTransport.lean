@@ -276,7 +276,7 @@ theorem modelComparison_metricCovDerivOrderBoundOn
   rw [hfield]
   exact hclose
 
-theorem sqrt_le_of_sq_bound {A F a b c : ℝ} (hF : 0 ≤ F)
+theorem sqrt_le_mul_sqrt_of_le_sq_mul {A F a b c : ℝ} (hF : 0 ≤ F)
     (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c) (hA : A ≤ F ^ 2 * a * b * c) :
     Real.sqrt A ≤ F * Real.sqrt a * Real.sqrt b * Real.sqrt c := by
   have hprod : F ^ 2 * a * b * c = (F * Real.sqrt a * Real.sqrt b * Real.sqrt c) ^ 2 := by
@@ -358,7 +358,7 @@ theorem modelComparison_riemannOp_sub_norm_le
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y v v) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y w w) *
         Real.sqrt ((witnessModelMetric (I := I) F h s).inner y u u) :=
-  sqrt_le_of_sq_bound (witnessRiemannC_nonneg heps0.le (by linarith))
+  sqrt_le_mul_sqrt_of_le_sq_mul (witnessRiemannC_nonneg heps0.le (by linarith))
     (localInner_self_nonneg (I := I) _ _ _) (localInner_self_nonneg (I := I) _ _ _)
     (localInner_self_nonneg (I := I) _ _ _)
     (modelComparison_riemannOp_sub_sq_le (I := I) heps0 heps1 C hs hy v w u)
@@ -451,7 +451,7 @@ theorem modelComparison_riemannOp_norm_le
   have hRhb : Real.sqrt (hU.inner y Rh Rh) ≤
       Real.sqrt Kb * Real.sqrt (hU.inner y v v) * Real.sqrt (hU.inner y w w) *
         Real.sqrt (hU.inner y u u) := by
-    refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb) (localInner_self_nonneg (I := I) _ _ _)
+    refine sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb) (localInner_self_nonneg (I := I) _ _ _)
       (localInner_self_nonneg (I := I) _ _ _) (localInner_self_nonneg (I := I) _ _ _) ?_
     rw [Real.sq_sqrt hKb0]
     exact hKb v w u

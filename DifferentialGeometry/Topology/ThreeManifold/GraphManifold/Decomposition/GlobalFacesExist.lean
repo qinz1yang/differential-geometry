@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesKernel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.TraceAtlas
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 
 set_option autoImplicit false
 
@@ -57,7 +57,7 @@ theorem chart_coords_regular {N : Type*} [TopologicalSpace N]
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem exists_globalFaceFunctions (Rw : Rows W E) :
-    Nonempty (GlobalFaceFunctionsV2 Rw) := by
+    Nonempty (GlobalFaceFunctionsWithLocalCorners Rw) := by
   classical
   have hfin := Rw.finite_circleFace
   have hfinE := Rw.finite_edgeEnd

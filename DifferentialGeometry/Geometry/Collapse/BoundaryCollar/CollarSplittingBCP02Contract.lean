@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingBCP02
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarSplittingComparison
 
 set_option autoImplicit false
 

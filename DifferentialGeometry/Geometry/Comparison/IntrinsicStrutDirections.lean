@@ -34,7 +34,7 @@ theorem exists_endpoint_directions_of_intrinsic_8_buffer
     (by positivity : 0 < 8 * R) hκ.le hlocal
     (by change dist q p < 8 * R; linarith)
   let q' : ball p R := ⟨q, by change dist q p < R; linarith⟩
-  obtain ⟨τ, hτ, hhinges⟩ := exists_consistent_endpoint_representatives_of_eight_buffer hcurves p hR
+  obtain ⟨τ, hτ, hhinges⟩ := exists_consistent_geodesic_representatives_of_locally_compact_ball hcurves p hR
   let σ : ι → GeodesicRepresentative q := fun i => τ q' (a i) (ha i)
   refine ⟨σ, ?_, ?_⟩
   · intro i

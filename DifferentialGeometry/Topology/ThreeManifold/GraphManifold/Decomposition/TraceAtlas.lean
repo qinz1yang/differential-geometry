@@ -20,7 +20,7 @@ namespace CircleBundle
 
 variable (R : CircleBundle W)
 
-theorem fibre_subset_iff_GTR {c : R.Base} {S : Set W.Carrier} {P : Prop}
+theorem fibre_subset_iff {c : R.Base} {S : Set W.Carrier} {P : Prop}
     (h : ∀ y : R.domain, R.proj y = c → ((y : W.Carrier) ∈ S ↔ P)) : R.fibre c ⊆ S ↔ P := by
   obtain ⟨_, ⟨y, hy, rfl⟩⟩ := R.fibre_nonempty_GSAFE c
   constructor
@@ -68,20 +68,20 @@ theorem mem_cbase_iff_of_mem_base {e : Rw.edge.EdgeEnd} {c : Rw.circle.Base}
     c ∈ Rw.circle.cbase ↔
       0 ≤ (Rw.labelledTubes.chart e c).1 ∧ 0 ≤ (Rw.labelledTubes.chart e c).2 := by
   rw [CircleBundle.mem_cbase_iff_fibre_subset_region]
-  apply Rw.circle.fibre_subset_iff_GTR
+  apply Rw.circle.fibre_subset_iff
   intro y hy
   subst hy
   exact Rw.labelledTubes.region_side hc
 
 variable {Rw} in
-theorem mem_baseTrace_vertical_iff_GTR {e : Rw.edge.EdgeEnd} {c : Rw.circle.Base}
+theorem mem_baseTrace_vertical_iff {e : Rw.edge.EdgeEnd} {c : Rw.circle.Base}
     (hc : c ∈ Rw.labelledTubes.base e) :
     c ∈ Rw.baseTrace (.vertical e.component) ↔
       (Rw.labelledTubes.chart e c).1 = 0 ∧ 0 ≤ (Rw.labelledTubes.chart e c).2 := by
   have key : Rw.circle.fibre c ⊆ circleFaceSet Rw.slim Rw.edge (.vertical e.component) ↔
       (0 ≤ (Rw.labelledTubes.chart e c).2 ∧ (Rw.labelledTubes.chart e c).1 ≤ 0) ∧
         (0 ≤ (Rw.labelledTubes.chart e c).1 ∧ 0 ≤ (Rw.labelledTubes.chart e c).2) := by
-    apply Rw.circle.fibre_subset_iff_GTR
+    apply Rw.circle.fibre_subset_iff
     intro y hy
     subst hy
     change (y : W.Carrier) ∈ Rw.edge.wholeVertical e.component ↔ _
@@ -163,7 +163,7 @@ theorem exists_corner_atlas (e : Rw.edge.EdgeEnd) :
     ⟨hcV₀, Rw.labelledTubes.rimBase_mem e⟩, inter_subset_right, ?_, ?_, ?_, ?_⟩
   · exact fun c hc => mem_cbase_iff_of_mem_base hc.2
   · intro c hc
-    rw [mem_baseTrace_vertical_iff_GTR hc.2, mem_cbase_iff_of_mem_base hc.2]
+    rw [mem_baseTrace_vertical_iff hc.2, mem_cbase_iff_of_mem_base hc.2]
     constructor
     · rintro ⟨h1, h2⟩
       exact ⟨⟨h1.ge, h2⟩, h1⟩
@@ -184,7 +184,7 @@ theorem exists_corner_atlas (e : Rw.edge.EdgeEnd) :
             rw [← Rw.labels_rimBase_eq e]
             exact hg0
           rcases hg' with rfl | rfl
-          · exact absurd ((mem_baseTrace_vertical_iff_GTR hc.2).1 hg).1 hX.ne'
+          · exact absurd ((mem_baseTrace_vertical_iff hc.2).1 hg).1 hX.ne'
           · exact hg
         · exact absurd hc.1 (Set.disjoint_left.1 (havoid g hg0) hg)
       · have hκ : Rw.labelledTubes.chart e c =
@@ -226,7 +226,7 @@ theorem false_of_single_label_at_corner (e : Rw.edge.EdgeEnd)
       exact mem_cbase_iff_of_mem_base hy)
 
 variable {Rw} in
-theorem mem_localFaces_iff_GTR {c : Rw.circle.Base} (hc : c ∈ frontier Rw.circle.cbase)
+theorem mem_localFaces_iff_mem_baseTrace {c : Rw.circle.Base} (hc : c ∈ frontier Rw.circle.cbase)
     {U : TopologicalSpace.Opens Rw.circle.Base} (hcU : c ∈ U) {L : Finset Rw.CircleFace}
     {φ : Rw.CircleFace → Rw.circle.Base → ℝ} (hL1 : 1 ≤ L.card)
     (hφ : ∀ f ∈ L, ContMDiffOn (𝓡 2) 𝓘(ℝ, ℝ) ∞ (φ f) U ∧ φ f c = 0 ∧
@@ -296,7 +296,7 @@ theorem labelled_baseTrace_atlas {c : Rw.circle.Base} (hc : c ∈ frontier Rw.ci
         ∀ f, f ∉ L → Disjoint (Rw.baseTrace f) (U : Set Rw.circle.Base) := by
   obtain ⟨U, hcU, L, φ, hL1, hL2, hφ, hsurj, hcb⟩ := Rw.junctions.local_faces c hc
   have hmem : ∀ f, f ∈ L ↔ c ∈ Rw.baseTrace f := fun _ =>
-    mem_localFaces_iff_GTR hc hcU hL1 hφ hsurj hcb
+    mem_localFaces_iff_mem_baseTrace hc hcU hL1 hφ hsurj hcb
   obtain ⟨V, hV, hcV, havoid⟩ := Rw.exists_open_avoid c
   refine ⟨⟨U ∩ V, U.isOpen.inter hV⟩, ⟨hcU, hcV⟩, L, φ, hmem, hL1, hL2, ?_, ?_, ?_, ?_⟩
   · intro f hf

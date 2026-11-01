@@ -104,9 +104,9 @@ theorem slice_history_fixedHI
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (stageMetric_heq_of_index_eq_O3 _ hlast.symm (v : ℝ)).trans ?_
+    refine (stageMetric_heq_of_index_eq _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
-  exact stageMetric_transport_O3 hst' hm'
+  exact stageMetric_transport hst' hm'
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v) x)
     (Hp.pinching v hv0)
 

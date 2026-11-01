@@ -45,7 +45,7 @@ theorem sphereMap_linear_postcomp (A : F ≃L[ℝ] G)
   have hp : 0 < ‖f (x + (r : ℝ) • (v : E))‖⁻¹ :=
     inv_pos.mpr (norm_pos_iff.mpr (h.nonzero _ hm he))
   rw [sphereMap_apply, ContinuousMap.comp_apply, linearSphereMap_apply, sphereMap_apply, map_smul]
-  exact (normalize_pos_smul _ hp).symm
+  exact (normalize_smul_of_pos _ hp).symm
 
 theorem euclideanLocalDegree_linear_postcomp {d : ℕ}
     (A : EuclideanSpace ℝ (Fin (d + 1)) ≃L[ℝ] EuclideanSpace ℝ (Fin (d + 1)))

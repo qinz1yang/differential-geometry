@@ -16,7 +16,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (H : ObservedHistory.{u})
+theorem abs_derivWithin_scalar_le_of_survivor_maps_of_lt_local (H : ObservedHistory.{u})
     (t : Icc (0 : ℝ) H.horizon) {R θ t₀ q qD C : ℝ} (hR : 0 < R) (hC : 0 ≤ C)
     (hqD : q ≤ R * qD) {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
     {h : ℝ → SmoothRiemannianMetric ThreeModel W}

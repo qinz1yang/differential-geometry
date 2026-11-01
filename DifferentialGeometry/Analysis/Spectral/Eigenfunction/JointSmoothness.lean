@@ -13,7 +13,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace Spectral
 
-lemma norm_iteratedFDeriv_clm_le
+lemma norm_iteratedFDeriv_continuousLinearMap_le
     {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     (L : F →L[ℝ] G) (i : ℕ) (hi : 1 ≤ i) (x : F) :
@@ -65,7 +65,7 @@ lemma norm_iteratedFDerivWithin_compFst_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_fst (𝕜 := ℝ)).contDiffAt.of_le le_top) hq
       rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
+      exact norm_iteratedFDeriv_continuousLinearMap_le L i hi1 q)
   have hcomp : (f ∘ (fun p : ℝ × X => p.1)) = (fun p : ℝ × X => f p.1) := rfl
   rw [hcomp] at hbound
   exact hbound
@@ -97,7 +97,7 @@ private lemma norm_iteratedFDerivWithin_compSnd_le
         iteratedFDerivWithin_eq_iteratedFDeriv hUD
           ((contDiff_snd (𝕜 := ℝ)).contDiffAt.of_le (by exact_mod_cast le_top)) hq
       rw [hwithin]
-      exact norm_iteratedFDeriv_clm_le L i hi1 q)
+      exact norm_iteratedFDeriv_continuousLinearMap_le L i hi1 q)
   have hcomp : (spatial ∘ (fun p : ℝ × X => p.2)) = (fun p : ℝ × X => spatial p.2) := rfl
   rw [hcomp] at hbound
   exact hbound
@@ -135,7 +135,7 @@ private lemma summable_sqrt_mul_rpow_neg
     (fun i => mul_nonneg (Real.sqrt_nonneg _) (hW_nn i)) hle
     (((hC.add hW2)).div_const 2)
 
-lemma majorant_product_le
+lemma choose_mul_factorial_mul_pow_mul_factorial_mul_pow_le
     (k a : ℕ) (hak : a ≤ k) (F G C S U V W : ℝ)
     (hF : 1 ≤ F) (hG : 1 ≤ G) (hC : 0 ≤ C) (hS : 0 ≤ S) (hW : 0 ≤ W)
     (hUV : U * V = W) :
@@ -365,7 +365,7 @@ theorem exists_iteratedFDerivWithin_summable_majorant_of_weighted_deriv_bounds
         mul_le_mul_of_nonneg_left hprod hchoose_nn
       _ ≤ termf a i := by
         simp only [htermf_def, hKconst_def, hS_def, hUexp_def, hVexp_def]
-        exact majorant_product_le n a han
+        exact choose_mul_factorial_mul_pow_mul_factorial_mul_pow_le n a han
           (‖ContinuousLinearMap.fst ℝ ℝ X‖ + 1)
           (‖ContinuousLinearMap.snd ℝ ℝ X‖ + 1) Csp S Uexp Vexp Wexp
           (by linarith [norm_nonneg (ContinuousLinearMap.fst ℝ ℝ X)])

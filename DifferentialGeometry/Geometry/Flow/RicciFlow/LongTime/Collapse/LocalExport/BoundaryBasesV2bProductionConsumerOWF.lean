@@ -42,7 +42,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem a4_fibre_exits_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
+theorem exists_boundary_bases_fibre_types (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) (hn : 32 * (1000000 * Δ) ≤ (n : ℝ))
     (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8) (hσc : σc ≤ 1 / 1000)
     (hb : b ≤ 1 / (1000 * Δ)) (hc : c 2 < 1 / 100000)
@@ -61,7 +61,7 @@ theorem a4_fibre_exits_OWF (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
 
 end BoundaryGaf02ChainE
 
-theorem exists_a4_of_nonempty_OWF {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
+theorem exists_boundary_chain_with_bases {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM} {Γ Sg eg : Fin 3 → ℝ}
     {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
     {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}

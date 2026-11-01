@@ -59,7 +59,7 @@ private theorem local_time_tower_chart_contDiffOn_closed
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : M) = (extChartAt I (p : M)).symm z :=
-    openRestrictionVolume_inverse_chart U p (hVt hz)
+    extChartAt_subtype_symm_eq U p (hVt hz)
   let v : Fin 2 → TangentSpace I (x : M) :=
     fun j => chartBasisVecFiber (I := I) (p : M) (slots j) (x : M)
   have hbase (s : ℝ) (_hs : s ∈ Icc c b) :
@@ -70,8 +70,8 @@ private theorem local_time_tower_chart_contDiffOn_closed
     change (T.base.metric s).inner x
       (chartBasisVecFiber (I := I) p (slots 0) x)
       (chartBasisVecFiber (I := I) p (slots 1) x) = _
-    rw [chartBasisVec_open U p x hxchart,
-      chartBasisVec_open U p x hxchart]
+    rw [chartBasisVecFiber_open U p x hxchart,
+      chartBasisVecFiber_open U p x hxchart]
   have heq := derivWithin_tower_eq_of_genuine (uniqueDiffOn_Icc hcb)
     (fun k s => iteratedDerivWithin k
       (fun r => chartGramOnE (I := I) (T.base.metric r) p (slots 0) (slots 1) z) (Icc c b) s)

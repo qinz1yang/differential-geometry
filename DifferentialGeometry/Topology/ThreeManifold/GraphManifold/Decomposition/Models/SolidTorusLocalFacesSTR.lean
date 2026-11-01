@@ -64,17 +64,17 @@ theorem contMDiff_phiL (f : Lab) : ContMDiff (𝓡 2) 𝓘(ℝ, ℝ) ∞ (phiL f
   · rw [phiL_vert]
     exact contMDiff_phi contDiff_gVert
 
-theorem fibre_iff_STR {f : Lab} {c : rows.circle.Base}
+theorem fibre_subset_circleFaceSet_iff_phiL_eq_zero {f : Lab} {c : rows.circle.Base}
     (hc : c ∈ rows.circle.cbase) :
     rows.circle.fibre c ⊆ circleFaceSet rows.slimPieces rows.edge f ↔
       phiL f c = 0 := by
   rcases lab_cases f with rfl | rfl | rfl
   · rw [phiL_ball]
-    exact fibre_ball_iff_STR
+    exact fibre_subset_residualSet_ballRes_iff
   · rw [phiL_cusp]
-    exact fibre_cusp_iff_STR
+    exact fibre_subset_residualSet_cuspRes_iff
   · rw [phiL_vert]
-    exact fibre_vert_iff_STR hc cbaseComp
+    exact fibre_subset_wholeVertical_iff hc cbaseComp
 
 theorem norm_v_pos (c : rows.circle.Base) : (1 / 2 : ℝ) < ‖vOf c‖ ^ 2 := c.val.property
 

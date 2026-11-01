@@ -336,7 +336,7 @@ private theorem egp07_row_C14_aux {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (h�
     · intro k hk
       simpa only [hTx x hx] using hrk4 k (by rwa [← hTx x hx] at hk)
 
-theorem egp07_row_C14 {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
+theorem exists_edge_cloud_plane_rank_one {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000)
     (hΓ : Γ ∈ Ioo (0 : ℝ) 1) (hS : 0 < Sg)
     (hSmin : Sg < min (Γ / 200) (Γ ^ 3 / (100 * egpGraphConst)))
     (heg : 0 < eg) (hemin : eg < min (1 / 100) (min (Γ * Sg / 100) (Sg / 1000))) :
@@ -448,7 +448,7 @@ theorem edge_coherence {Δ β₂ Γ Sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < 
                 ‖(plane x)ᗮ.starProjection - (plane y)ᗮ.starProjection‖ ≤ 6 * (5 / 3 + 1) * Γ := by
   have hsm : ∀ Λ : ℝ, 1000000 * Δ * Λ < 1 / 100000 → Λ * (1000000 * Δ) ≤ 1 / 4 :=
     fun Λ h => by linarith only [h]
-  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := egp07_row_C14 hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
+  obtain ⟨Lc, η₀, hLc, hη₀, hrow⟩ := exists_edge_cloud_plane_rank_one hΔ hβ₂ hβ₂1 hΓ hS hSmin heg hemin
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz P hb
     hs hβ1 hLmax hΛ hLΛ hμ hτ hσc hμΔ hσs0 hσs hvs he hT hTz hζ0 hζθ hζL hεr

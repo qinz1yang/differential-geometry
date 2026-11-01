@@ -49,7 +49,7 @@ private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem fiber_cont
+theorem continuous_fiberLpFun
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensor g r s) : Continuous (fiberLpFun g r s S) := by
   apply Real.continuous_sqrt.comp
@@ -66,7 +66,7 @@ private theorem fiber_nonneg
     0 ≤ fiberLpFun g r s S x := Real.sqrt_nonneg _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem inner_fiber_le
+theorem abs_inner_le_integral_fiberLpFun_mul
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (Q B : SmoothCcTensor g r s)
     (rA sA rC sC : ℕ)
@@ -95,9 +95,9 @@ theorem inner_fiber_le
         (fun x => K * (fiberLpFun g rA sA A x * fiberLpFun g r s B x *
           fiberLpFun g rC sC C x)) :=
       continuous_const.mul
-        (((fiber_cont (I := I) (M := M) g rA sA A).mul
-          (fiber_cont (I := I) (M := M) g r s B)).mul
-          (fiber_cont (I := I) (M := M) g rC sC C))
+        (((continuous_fiberLpFun (I := I) (M := M) g rA sA A).mul
+          (continuous_fiberLpFun (I := I) (M := M) g r s B)).mul
+          (continuous_fiberLpFun (I := I) (M := M) g rC sC C))
     exact hc.integrable_of_hasCompactSupport (HasCompactSupport.of_compactSpace _)
   have hpoint : ∀ x : M,
       |tensorInnerPointwise (I := I) (M := M) g r s x
@@ -423,7 +423,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
           fiberLpFun g 0 2 LT p * fiberLpFun g 0 4 D2T p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        inner_fiber_le (I := I) (M := M) g 0 4 QTL D2T
+        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 QTL D2T
           0 2 0 2 LT V Kedge hQTL
       _ ≤ Kedge *
           (lpNorm (fiberLpFun g 0 2 LT) 6
@@ -458,7 +458,7 @@ theorem top_order_path_pairing_permuted_h4_uniform_bound
           fiberLpFun g 0 2 T p * fiberLpFun g 0 4 D2LT p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        inner_fiber_le (I := I) (M := M) g 0 4 QLT D2LT
+        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 QLT D2LT
           0 2 0 2 T V Kedge hQLT
       _ ≤ Kedge * ((Cmor * C2 * R) * ‖D2LT‖ * ‖V‖) :=
         mul_le_mul_of_nonneg_left hholderLT hKedge
@@ -657,7 +657,7 @@ theorem top_order_path_pairing_diagonal_h4_uniform_bound
           fiberLpFun g 0 2 T p * fiberLpFun g 0 4 D2T p *
             fiberLpFun g 0 2 V p
           ∂(riemannianVolumeMeasure (I := I) (M := M) g) :=
-        inner_fiber_le (I := I) (M := M) g 0 4 PTT D2T
+        abs_inner_le_integral_fiberLpFun_mul (I := I) (M := M) g 0 4 PTT D2T
           0 2 0 2 T V Kedge hPTT
       _ ≤ Kedge * ((Cmor * C2 * R) * ‖D2T‖ * ‖V‖) :=
         mul_le_mul_of_nonneg_left hholder hKedge

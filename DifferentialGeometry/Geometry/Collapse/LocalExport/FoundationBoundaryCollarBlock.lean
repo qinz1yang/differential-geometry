@@ -16,15 +16,15 @@ universe u
 variable {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem BoundaryCollarPacket.block_fst_eq (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem BoundaryCollar.block_fst_eq (P : BoundaryCollar W g K A w₀ ε)
     (i : Fin P.cusp.count) (x : W.Carrier) :
     (P.block i x).1 = P.height i x * (P.block i x).2 := by
   by_cases hx : x ∈ (P.cusp.collar i).toFun '' {p : CuspHalfSpace | 2 < p.2.val 0 ∧ p.2.val 0 < 98}
-  · rw [BoundaryCollarPacket.block, indicator_of_mem hx, boundaryBlock_fst, boundaryBlock_snd]
-  · rw [BoundaryCollarPacket.block, indicator_of_notMem hx]
+  · rw [BoundaryCollar.block, indicator_of_mem hx, boundaryBlock_fst, boundaryBlock_snd]
+  · rw [BoundaryCollar.block, indicator_of_notMem hx]
     simp
 
-theorem BoundaryCollarPacket.cutoff_eq_profile (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem BoundaryCollar.cutoff_eq_profile (P : BoundaryCollar W g K A w₀ ε)
     (i : Fin P.cusp.count) {p : CuspHalfSpace} (h2 : 2 < p.2.val 0) (h98 : p.2.val 0 < 98) :
     P.cutoff i ((P.cusp.collar i).toFun p) =
       boundaryProfile (P.height i ((P.cusp.collar i).toFun p)) := by
@@ -32,9 +32,9 @@ theorem BoundaryCollarPacket.cutoff_eq_profile (P : BoundaryCollarPacket W g K A
   have hmem : (P.cusp.collar i).toFun p ∈
       (P.cusp.collar i).toFun '' {q : CuspHalfSpace | 2 < q.2.val 0 ∧ q.2.val 0 < 98} :=
     mem_image_of_mem _ (show 2 < p.2.val 0 ∧ p.2.val 0 < 98 from ⟨h2, h98⟩)
-  rw [BoundaryCollarPacket.block, indicator_of_mem hmem, boundaryBlock_snd]
+  rw [BoundaryCollar.block, indicator_of_mem hmem, boundaryBlock_snd]
 
-theorem collar_block [ConnectedSpace W.Carrier] (P : BoundaryExportPacket W g K A w₀ ε)
+theorem collar_block [ConnectedSpace W.Carrier] (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) :
     ContMDiff W.model 𝓘(ℝ, ℝ × ℝ) ∞ (P.block i) ∧
       (∀ x, (P.block i x).1 = P.height i x * (P.block i x).2 ∧ (P.block i x).2 = P.cutoff i x) ∧

@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRows
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4Realization
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedDensityRealization
 
 set_option autoImplicit false
 
@@ -30,14 +30,14 @@ theorem exists_closed_realization_with_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
-    ∃ T : ClosedStaticThresholds D, ClosedStrategyRefinesV4 T (rowsStrategy D) ∧
+    ∃ T : ClosedStaticThresholds D, ClosedStaticStrategyRefines T (rowsStrategy D) ∧
       (∀ m, T.H m = (m : ℝ) + 2) ∧ T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       closedFamilyAtRegisters K Wseq gseq T ∧ (∀ R : ClosedStaticRegister D T, closedScaleBudget R) ∧
       ∀ (R : ClosedStaticRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
         20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
         (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz), closedRowConclusions F := by
   obtain ⟨T, hTU, hH, hlc, hfam⟩ :=
-    exists_closed_realization_VAL6 K hK A hA Wseq gseq hf hg (rowsStrategy D)
+    exists_closed_realization_with_registers K hK A hA Wseq gseq hf hg (rowsStrategy D)
   have hb := hTU.below
   have hsc : ClosedStrategyBelow T (scaleStrategy D) :=
     hb.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
@@ -51,7 +51,7 @@ theorem exists_partialClosedThresholdValidityRows (K : ℕ) (hK : 10 ≤ K) (A :
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T := by
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T := by
   obtain ⟨hN, hP, hPs, hPz, hL₀, hΞ, hΞr, hC⟩ := earlyDataShared_fields K
   obtain ⟨T, hTU, hH, hlc, hfam, hsc, hrows⟩ :=
     exists_closed_realization_with_rows K hK A hA Wseq gseq hf hg hC

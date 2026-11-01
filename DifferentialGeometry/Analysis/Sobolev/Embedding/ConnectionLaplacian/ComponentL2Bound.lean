@@ -192,7 +192,7 @@ private lemma sq_eLpNorm_scalar_le_const_mul_hsNorm_zero_summand
                     ((default : Fin 0 → Fin (Module.finrank ℝ E)) i))| ^ 2)
           ∂(volume : Measure EuclN) := by
     rw [hchE_def, hw_def,
-      ← hsNorm_zero_integrand_eq_sq_eLpNorm_chartPushedRaw
+      ← lintegral_zero_iteratedFDeriv_integrand_eq_sq_eLpNorm_chartPushedRaw
           (I := I) (M := M) g r s T α Idx Jdx (default : Fin 0 → Fin (Module.finrank ℝ E))]
   rw [← h_chE_sq]
   calc lhsE ^ 2 ≤ (ENNReal.ofReal Cbr * chE) ^ 2 := pow_le_pow_left' h_lhsE_le 2

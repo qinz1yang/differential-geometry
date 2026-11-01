@@ -40,7 +40,7 @@ theorem standardCapEta_eq_smoothTransition (x : ℝ) :
     sub_sub_cancel]
   rw [add_comm]
 
-theorem standardCapAngle_eq (r : ℝ) :
+theorem standardCapAngle_eq_angle (r : ℝ) :
     standardCapAngle r = DifferentialGeometry.RicciFlow.StandardCap.angle r := by
   have h1 : (∫ u in (0 : ℝ)..r, standardCapEta (u - standardCapA0)) =
       (∫ u in (0 : ℝ)..r,
@@ -63,7 +63,7 @@ theorem standardCapAngle_eq (r : ℝ) :
 theorem standardCapWarp_eq_warpingFunction (r : ℝ) :
     standardCapWarp r = DifferentialGeometry.RicciFlow.StandardCap.warpingFunction r := by
   simp only [standardCapWarp, DifferentialGeometry.RicciFlow.StandardCap.warpingFunction,
-    standardCapAngle_eq]
+    standardCapAngle_eq_angle]
 
 theorem exists_unique_standardCapMetric :
     ∃! g : SmoothRiemannianMetric ThreeModel ThreeSpace,

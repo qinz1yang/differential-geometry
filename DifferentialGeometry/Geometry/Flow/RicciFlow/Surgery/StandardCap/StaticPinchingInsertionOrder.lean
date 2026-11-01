@@ -21,7 +21,7 @@ private local instance quotientIsManifold {B : ℝ} {hB : 0 < B} :
 private local instance quotientT2Space {B : ℝ} {hB : 0 < B} :
     T2Space (InsertionQuotient hB) := radialCapAttachment_t2Space transitionEnd_pos hB
 
-theorem exists_uniform_positiveCoordinate_static_estimates_order_C12X :
+theorem exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
@@ -85,7 +85,7 @@ theorem exists_uniform_positiveCoordinate_static_estimates_order_C12X :
   obtain ⟨hR, hHI⟩ := hb k (by omega) g x₀ d
   exact ⟨hwbound k (by omega) g x₀ d, hR, hHI, hcbound k (by omega) g x₀ d⟩
 
-theorem exists_staticInsertion_with_additional_properties_order_C12X :
+theorem exists_staticInsertion_with_additional_properties_of_m_add_four_le :
     ∃ C : ℕ → ℝ, (∀ j, 0 < C j) ∧ ∃ (A : ℝ) (hA : 0 < A), 2 * A < 1 / 2 ∧
       ∀ (D : ℝ), 0 < D → ∀ (m : ℕ) (ε : ℝ), 0 < ε →
       ∃ δ₀ : ℝ, 0 < δ₀ ∧ δ₀ < 1 / 2 ∧ ∀ δ : ℝ, 0 < δ → δ ≤ δ₀ →
@@ -98,7 +98,7 @@ theorem exists_staticInsertion_with_additional_properties_order_C12X :
           ∃ w : CanonicalStaticInsertionWitness d A hA D m ε,
             StaticInsertionAdditionalProperties C w := by
   obtain ⟨C, hC, A, hA, hsmall, hmod⟩ :=
-    exists_uniform_positiveCoordinate_static_estimates_order_C12X
+    exists_uniform_positiveCoordinate_static_estimates_of_m_add_four_le
   refine ⟨C, hC, A, hA, hsmall, ?_⟩
   intro D hD m ε hε
   obtain ⟨δ₀, hδ₀, hhalf, hb⟩ := hmod D hD m ε hε

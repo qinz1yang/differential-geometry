@@ -190,7 +190,7 @@ private theorem cross_point_le
         calc
           _ <= 2 * (Real.sqrt (normSq0S (I := I) q x 2 HessQ)) ^ 2 +
               2 * (Real.sqrt (normSq0S (I := I) q x 2 B)) ^ 2 :=
-            sq_add_le_two_mul_sq_add_sq_local _ _
+            sq_add_le_two_mul_sq_add_sq _ _
           _ = _ := by rw [Real.sq_sqrt hHq0, Real.sq_sqrt hB0]
   have hcompH := normSq0S_upper_le_of_equiv
     (I := I) q k x 2 hEq.1 (hEq.2 x (Set.mem_univ x)) HessK

@@ -33,7 +33,7 @@ def BoundaryPacketsOutBA (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (idx : ℝ) (Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN θ : ℝ) : Prop :=
-  ∃ P : BoundaryExportPacket W g K A δn
+  ∃ P : BoundaryCollarWithProductOrSeparation W g K A δn
     (cuspTolerance (β 1) βd εN),
   P.cusp = B ∧ δn ≤ βd ^ 2 / 1000 ∧
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -108,7 +108,7 @@ def BoundaryPacketsOutBA (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
       ∀ (C : ℝ) (p : W.Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
         Λ * C ≤ 1 / 2 →
-        (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+        (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
           riemannianEDistOf g p x < ENNReal.ofReal (C * ρ p)) →
         ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * ρ p) →
@@ -220,10 +220,10 @@ def BoundaryPacketsOutBA (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
             ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
         Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
-          (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
+          (⋃ i, tsupport (P.toBoundaryCollar.block i)))) ∧
         (∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR.circle.centres)
           (bb : Fin P.cusp.count),
-          (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+          (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
             riemannianEDistOf g j.val x < ENNReal.ofReal (10 * ρ j)) →
           ∃ Ab : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1),
             Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ ∧
@@ -247,24 +247,24 @@ def BoundaryPacketsOutBA (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
                   (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
         (∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR.edgeB.centres)
           (bb : Fin P.cusp.count),
-          (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+          (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
             riemannianEDistOf g j.val x < ENNReal.ofReal (20 * Δ * ρ j)) →
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
               |(P.height bb y - P.height bb j) / ρ j -
-                a * (F.forgetBFR.edgeB.coord_BCG1 j hj y -
-                  F.forgetBFR.edgeB.coord_BCG1 j hj j)| < θ) ∧
+                a * (F.forgetBFR.edgeB.coordOfMem j hj y -
+                  F.forgetBFR.edgeB.coordOfMem j hj j)| < θ) ∧
             ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
               ∀ u : TangentSpace 𝓘(ℝ, E3) x,
               |mvfderiv 𝓘(ℝ, E3)
                   (fun y : W.pieceInterior ⊤ =>
                     (P.height bb y - P.height bb j) / ρ j) x u -
-                a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR.edgeB.coord_BCG1 j hj) x u| ≤
+                a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR.edgeB.coordOfMem j hj) x u| ≤
                 θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                   (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
         ∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.forgetBFR.slim.centres)
           (bb : Fin P.cusp.count),
-          (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+          (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
             riemannianEDistOf g j.val x < ENNReal.ofReal (950000 * Δ * ρ j)) →
           ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             (∀ y : W.pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →

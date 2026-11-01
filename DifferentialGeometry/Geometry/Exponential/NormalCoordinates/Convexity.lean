@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.Hessian.AlongGeodesic
 import DifferentialGeometry.Geometry.Exponential.Injectivity
 import DifferentialGeometry.Geometry.Exponential.MinimizingVector
 import DifferentialGeometry.Geometry.Exponential.NormalCoordinates.MetricExtension
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 import DifferentialGeometry.Geometry.Comparison.Hessian.CurvatureConvexity
 
 noncomputable section

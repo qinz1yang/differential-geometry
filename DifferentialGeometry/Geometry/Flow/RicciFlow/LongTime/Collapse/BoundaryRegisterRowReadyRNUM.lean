@@ -150,7 +150,7 @@ theorem a4_whole_ready
     ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs := by
   obtain ⟨hβ2, hγ, hd, hμ, hτ, hσc, hb, hε0, hε, hγc, hγc1, hβc1⟩ := ea.a4_premises
   exact C.exists_boundaryGaf02BasesV2b hβ2 hγ hd (by omega) mr.index hμ hτ hσc hb
-    hval.c_two_lt_E4 ea.hC hε0 hε hγc hγc1 hβc1
+    hval.c_two_lt_one_hundred_thousandth ea.hC hε0 hε hγc hγc1 hβc1
 
 theorem row_ready
     (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
@@ -160,7 +160,7 @@ theorem row_ready
   C.cusp_core_row R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul
     hmem.1.1.2 EW.θ_lt
 
-theorem fc43_row_ready_RNUM
+theorem fibration_row_ready
     (hA4 : ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs)
     (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
     (hmem : BoundaryMemberOutputXBA Sq m R) :
@@ -176,21 +176,21 @@ theorem rim_mem_source_zero_ready
     (Bs : Bases C.toChain) {p : (Sq.W m).Carrier} (hp : p ∈ Bs.source 1)
     (hT : C.toChain.heightRatio p = 4 * EW.early.Δ) : p ∈ Bs.source 0 := by
   obtain ⟨h3, hβ2, hγ0, hγ34, hC⟩ := ea.f1_premises
-  exact C.rim_mem_source_zero h3 hβ2 hγ0 hγ34 hval.c_two_lt_E4 hC Bs hp hT
+  exact C.rim_mem_source_zero h3 hβ2 hγ0 hγ34 hval.c_two_lt_one_hundred_thousandth hC Bs hp hT
 
-theorem bcg07_row_ready_RNUM
+theorem boundary_chain_row_ready
     (hval : BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj)
     (ea : EarlyRowReady EW.early.toBoundaryEarlyOverX
       (100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0)))
     (rr : RegisterRowReady R.toBoundaryRegisterOver (c 2))
     (hmem : BoundaryMemberOutputXBA Sq m R) {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
-    type_of% (C.bcg07_row_BGR (rd := R.rd) ea.f1_premises.1 ea.f1_premises.2.1
-      ea.f1_premises.2.2.1 ea.f1_premises.2.2.2.1 hval.c_two_lt_E4
+    type_of% (C.boundaryBuffer_zeroDomains_cuspFront (rd := R.rd) ea.f1_premises.1 ea.f1_premises.2.1
+      ea.f1_premises.2.2.1 ea.f1_premises.2.2.2.1 hval.c_two_lt_one_hundred_thousandth
       ea.f1_premises.2.2.2.2 ea.f3_premises.1 ea.f3_premises.2 R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul hmem.1.1.2 EW.θ_lt WF) :=
-  C.bcg07_row_BGR ea.f1_premises.1 ea.f1_premises.2.1 ea.f1_premises.2.2.1
-    ea.f1_premises.2.2.2.1 hval.c_two_lt_E4 ea.f1_premises.2.2.2.2
+  C.boundaryBuffer_zeroDomains_cuspFront ea.f1_premises.1 ea.f1_premises.2.1 ea.f1_premises.2.2.1
+    ea.f1_premises.2.2.2.1 hval.c_two_lt_one_hundred_thousandth ea.f1_premises.2.2.2.2
     ea.f3_premises.1 ea.f3_premises.2 R.rd_pos
     R.toBoundaryRegisterOver.rd_lt_ten_thousandth rr.rd_mul hmem.1.1.2 EW.θ_lt WF
 
@@ -204,7 +204,7 @@ theorem exists_edgeParent_ready
     (hrk : ∀ p ∈ U, C.toChain.stageRank 1 p = 1) :
     Nonempty (BoundaryEdgeParent C.toChain Bc.source Bc.base) := by
   obtain ⟨hε0, hε, hγc, hγc1, hβc1⟩ := EW.early.toBoundaryEarlyOver.edgeParent_numerics
-  exact C.exists_edgeParent_of_core hval.c_two_lt_E4 ea.hC hε0 hε hγc hγc1 hβc1 Bc U hU
+  exact C.exists_edgeParent_of_core hval.c_two_lt_one_hundred_thousandth ea.hC hε0 hε hγc hγc1 hβc1 Bc U hU
     hcut hsub hrk
 
 theorem actualZeroDomain_cover_ready

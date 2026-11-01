@@ -17,7 +17,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 universe u
 
-theorem sectionalBoundedBelow_zero_of_rm04_eq_mul_gram74
+theorem sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -31,7 +31,7 @@ theorem sectionalBoundedBelow_zero_of_rm04_eq_mul_gram74
 theorem exists_nonneg_metric_sphericalSpaceForm74 (G : SphericalSpaceFormGroup) :
     ∃ g : SmoothRiemannianMetric (𝓡 3) G.manifold.Carrier, SectionalBoundedBelow g 0 :=
   ⟨DifferentialGeometry.Geometry.sphericalMetric (sphericalSpaceFormQuotientModelOfSphericalSpaceFormGroup G),
-    sectionalBoundedBelow_zero_of_rm04_eq_mul_gram74 _ zero_le_one (fun x X Y =>
+    sectionalBoundedBelow_zero_of_metricRm04StandardAt_eq_mul_gram _ zero_le_one (fun x X Y =>
       (DifferentialGeometry.Geometry.sphericalMetric_sectional_one _ x X Y).trans (one_mul _).symm)⟩
 
 theorem exists_nonneg_metric_dihedral74 :

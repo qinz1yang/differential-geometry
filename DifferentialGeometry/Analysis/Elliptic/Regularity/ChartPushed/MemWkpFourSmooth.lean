@@ -93,7 +93,7 @@ theorem chosenSecondPartialChartPushedU_memWkp_two_two_of_twice_diff_identity
           (I := I) (M := M) g α u_h l₁ l₂ y = 0 :=
     chosenSecondPartialChartPushedU_ae_zero_off_chartImagePOUTsupport
       (I := I) (M := M) g α hu_h l₁ l₂
-  exact MemWkp_two_extend_via_cutoff (E := E) 2
+  exact memWkp_of_memWkp_of_ae_eq_zero_off_compact (E := E) 2
     h_chart_open hΩ''_open hΩ''_in_chart hK_α_compact hK_α_in_Ω''
     h_memWkp22_Ω'' h_ae_zero_off_K_α
 

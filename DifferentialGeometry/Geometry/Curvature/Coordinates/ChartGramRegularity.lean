@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.EndpointChartCurvature
+import DifferentialGeometry.Geometry.Curvature.Coordinates.MetricJet.ChartCurvatureSmoothness
 import DifferentialGeometry.Geometry.Curvature.Metric.LeviCivita
 import DifferentialGeometry.Geometry.Connection.ChartBridge.Curvature.BasisIdentityOffCenter
 import DifferentialGeometry.Geometry.Metric.Family.Cartesian

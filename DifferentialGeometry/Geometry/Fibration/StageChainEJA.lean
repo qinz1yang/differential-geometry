@@ -37,12 +37,12 @@ variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ h�
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
   {C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw} {cadj : ℝ}
 
-theorem c_two_lt_512_GAFC (R : Gaf02RoughDataJA C cadj) : c 2 < 1 / 512 :=
+theorem c_two_lt_five_hundred_twelfth (R : Gaf02RoughDataJA C cadj) : c 2 < 1 / 512 :=
   R.c_two_lt.trans (by norm_num)
 
-theorem ja_GAFC (R : Gaf02RoughDataJA C cadj) :
+theorem sigma_le_and_c_two_lt_min (R : Gaf02RoughDataJA C cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
-  ⟨fun j => (R.sigma_le j).le, lt_min R.c_lt_adj (lt_min R.c_two_lt R.c_two_lt_512_GAFC)⟩
+  ⟨fun j => (R.sigma_le j).le, lt_min R.c_lt_adj (lt_min R.c_two_lt R.c_two_lt_five_hundred_twelfth)⟩
 
 end Gaf02RoughDataJA
 
@@ -66,12 +66,12 @@ theorem roughJA (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     Gaf02RoughDataJA C.toChain cadj :=
   { C.rough with c_lt_adj := C.c_lt_adj, c_two_lt := C.c_two_lt }
 
-theorem c_two_lt_512_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
-  C.roughJA.c_two_lt_512_GAFC
+theorem c_two_lt_five_hundred_twelfth (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) : c 2 < 1 / 512 :=
+  C.roughJA.c_two_lt_five_hundred_twelfth
 
-theorem ja_GAFC (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem sigma_le_and_c_two_lt_min (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     (∀ j, S j ≤ Ξ j / 10000) ∧ c 2 < min cadj (min (1 / 1000) (1 / 512)) :=
-  C.roughJA.ja_GAFC
+  C.roughJA.sigma_le_and_c_two_lt_min
 
 theorem toGaf02ChainE_E_scale (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     C.toGaf02ChainE.E = C.toChain.E ∧ C.toGaf02ChainE.scale = C.toChain.scale :=

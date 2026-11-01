@@ -2,10 +2,10 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WiringK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapKcapMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowZCMain
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFrontSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HKL70DirectV2_O72
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalSliceScalarRatioBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HZTWire
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kcore
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KL82R_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegionalTracedRegions
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862KappaCert
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.MicroPointwiseK
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedsKL84GlueKappa
@@ -41,7 +41,7 @@ theorem A13_of_supplies {P : OrientedThreeStage.{u}} {g : P.Metric}
     (L : DifferentialGeometry.RicciFlow.LongTime.LateCutFamily F K slices)
     (Hp : AnalyticSurgeryProfile F δ)
     (hP1 : hasLinkedCanonicalWindows Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP3 : hasAllOrderCanonicalCollarWitnesses Hp) (hP4 : hasExplicitConeToleranceBound Hp)
-    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : P5Linked_O13 Hp)
+    (hP6 : hasLateCanonicalNeighbourhoods Hp) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (hcompat : compatibleUpgradedCapRecords Hp)
     (hStrong : ∃ T : ℝ, ∀ s : RegularSlice F.observation, T ≤ s.time →
       ∀ x : s.stage.Carrier,

@@ -952,7 +952,7 @@ private theorem false_of_terminal_counterexamples_late_O3L {ε : ℝ}
   have hloc (n : ℕ) := terminal_volume_lower_bound_of_local_bound_O3L
     ((H n).stage (Fin.last (H n).eventCount)) (Asl n) inferInstance inferInstance (x n) (y n)
     (div_nonneg hA.le (Real.sqrt_nonneg _)) (hxy n) (hnc n)
-  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local_O3
+  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq
     (fun n j y' t' ht' hq' => hslabs n j (Fin.castSucc_lt_last j) y' t' ht' hq')
     (fun n y' t' ht' hq' => hder n y' t' ht' hq')
@@ -1447,7 +1447,7 @@ private theorem false_of_closed_counterexamples_late_O3L {ε : ℝ}
         ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen) zz b)
     rw [heq]
     exact hv
-  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local_O3
+  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local
     H t Asl (fun n => hS n) (fun n => (hend n) ▸ (S n).lt) Ctime Cgrad q hq
     (fun n j y' t' ht' hq' => hslabs n j (Fin.castSucc_lt_last j) y' t' ht' hq')
     (fun n y' t' ht' hq' => hder n y' t' ht' hq')

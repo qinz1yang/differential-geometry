@@ -799,7 +799,7 @@ private lemma covGrad_pointwise_integrand_le
           mul_le_mul_of_nonneg_left h_LHSsum_le hρ_nn
       _ = combinedConst E r s σ Γbd * (ρ * R) := by ring
   · have hρ0 : ρ = 0 :=
-      rawConnLapPouPull_eq_zero_off_kernel (I := I) (M := M) α y hy hyK
+      chartAtlasPOU_eq_zero_of_notMem_chartImagePOUTsupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
 
 omit [BoundarylessManifold I M] in
@@ -839,7 +839,7 @@ private lemma rawPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (pouPull_contOn (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 

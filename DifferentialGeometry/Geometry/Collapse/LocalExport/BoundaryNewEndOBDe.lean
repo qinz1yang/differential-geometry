@@ -46,7 +46,7 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
   {dec : BoundaryDecompositionV2b C.toChain} {zc : BoundaryZeroCuspExit74b C.toChain dec}
   (P : BoundaryStageGeometry74b zc) (R : StageCutRows74 P.stageGeometry P.cut)
 
-theorem stageMap_two_eq_proj_OBDe (x : W.Carrier) :
+theorem stageMap_two_eq_stageProj_two_comp_stageMap_one (x : W.Carrier) :
     C.toChain.stageMap 2 x =
       (actualSlots S).stageProj 2 (C.toChain.stageMap 1 x) :=
   ((stageProj_one_two S (C.toChain.E x)).1).symm
@@ -98,7 +98,7 @@ theorem hprim_newEnd (geom : BoundaryGeometricExports74b C.toChain dec)
     have h1 : ι' (R.edge.proj ⟨x, hx⟩) = C.toChain.stageMap 1 x :=
       P.edge_ident.proj_eq ⟨x, hxe⟩
     rw [h1]
-    exact C.stageMap_two_eq_proj_OBDe x
+    exact C.stageMap_two_eq_stageProj_two_comp_stageMap_one x
   have hb : ContMDiff (𝓡 1) 𝓘(ℝ, ℝ) ∞
       (fun c => a ((actualSlots S).stageProj 2 (ι' c))) :=
     (ha.comp ((actualSlots S).stageProj 2).contDiff).contMDiff.comp hι'

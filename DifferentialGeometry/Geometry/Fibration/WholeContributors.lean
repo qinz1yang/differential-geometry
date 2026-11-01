@@ -177,7 +177,7 @@ theorem ChartPacketsWithZeroSublevelTypes.circle_slab_subset_tsupport
     P.circle.cutoff_eq_one i hi
   intro y hy
   refine subset_tsupport _ ?_
-  rw [mem_support, hone y ((mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mpr hy.1) hy.2]
+  rw [mem_support, hone y ((mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hy.1) hy.2]
   exact one_ne_zero
 
 theorem ChartPacketsWithZeroSublevelTypes.slim_slab_subset_tsupport

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusFixV2P6SF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 
 set_option autoImplicit false
 noncomputable section

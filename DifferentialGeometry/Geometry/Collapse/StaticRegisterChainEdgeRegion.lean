@@ -54,19 +54,19 @@ theorem goodCut_edgeSet_inter_M₃ (A : SmoothStageBases74 S) (hNb : T.Nb = maxN
     rw [S.height_eq, ClosedStaticRegister.edgeLevel] at hxT
     exact absurd hxT (ne_of_lt h)
 
-theorem cut_M₃_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem cut_M₃_eq_image (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     (S.closedStagesAt B hT hεr A zero).cut.M₃ = M.ψ '' (S.goodCut B hT hεr).M₃ := by
   have hE := S.goodCut_edgeSet_eq B hT hεr hNb hcw
   change (S.closedStagesAt B hT hεr A zero).cut.M₂ \
     relInt (S.closedStagesAt B hT hεr A zero).cut.M₂
       (S.closedStagesAt B hT hεr A zero).cut.edgeSet = _
-  rw [S.M₂_at_OCL B hT hεr A zero, S.edgeSet_at_OCL B hT hεr A zero hE,
+  rw [S.cut_M₂_eq_image B hT hεr A zero, S.cut_edgeSet_eq_image B hT hεr A zero hE,
     relInt_image M.ψ, ← image_sdiff (f := (M.ψ : M.X → W.Carrier)) M.ψ.injective]
   rfl
 
 private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
-    (zero : ZSP02SmoothExit74 S) {choice : ClosedCutChoice74 S B}
+    (zero : ZeroDomainExit S) {choice : ClosedCutChoice74 S B}
     (P : ClosedStageGeometry choice zero) (F : EdgeCutFacts74 P.A P.cut)
     (E N : Set M.X) (hES : P.cut.edgeSet = M.ψ '' E)
     (hM3 : P.cut.M₃ = M.ψ '' N)
@@ -105,7 +105,7 @@ private theorem edgeSet_inter_M₃_eq_vertical_of_images_JN74
     exact hh
 
 theorem cut_edgeSet_inter_M₃_eq_vertical (A : SmoothStageBases74 S)
-    (zero : ZSP02SmoothExit74 S) (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+    (zero : ZeroDomainExit S) (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
     (S.closedStagesAt B hT hεr A zero).cut.edgeSet ∩
@@ -116,11 +116,11 @@ theorem cut_edgeSet_inter_M₃_eq_vertical (A : SmoothStageBases74 S)
   exact edgeSet_inter_M₃_eq_vertical_of_images_JN74 S B zero
     (S.closedStagesAt B hT hεr A zero) F
     (S.goodCut B hT hεr).edgeSet (S.goodCut B hT hεr).M₃
-    (S.edgeSet_at_OCL B hT hεr A zero hE)
-    (S.cut_M₃_at_JN74 B hT hεr A zero hNb hcw)
+    (S.cut_edgeSet_eq_image B hT hεr A zero hE)
+    (S.cut_M₃_eq_image B hT hεr A zero hNb hcw)
     (S.goodCut_edgeSet_inter_M₃ B hT hεr A hNb hcw)
 
-def junctionRimFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+def junctionRimFacts_ofPrimitives (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)

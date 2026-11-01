@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 
 set_option autoImplicit false
 
@@ -63,7 +63,7 @@ def ClosedStaticThresholds.withChainCaps {D : ClosedEarlyData} (U : ClosedStatic
     (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) : ClosedStaticThresholds D :=
   { U with
     lc18 := min U.lc18 1
-    lc18_pos := lt_min U.lc18_pos one_pos
+    threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos one_pos
     circleUp := fun st β₃ θs θe θ₂ => min (U.circleUp st β₃ θs θe θ₂)
       (min (posOr (γ₀f st (β₃ / 3))) (min (posOr (ηcf st (β₃ / 3))) 1))
     circleUp_pos := fun st β₃ θs θe θ₂ => lt_min (U.circleUp_pos st β₃ θs θe θ₂)
@@ -90,7 +90,7 @@ def ClosedStaticThresholds.withChainCaps {D : ClosedEarlyData} (U : ClosedStatic
 theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
     (U : ClosedStaticThresholds D) (σf η₂f γ₀f ηcf θf : ClosedStage D → ℝ → ℝ)
     (η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f : ClosedStage D → ℝ → ℝ → ℝ) :
-    ClosedStrategyRefinesV4 (U.withChainCaps σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f)
+    ClosedStaticStrategyRefines (U.withChainCaps σf η₂f γ₀f ηcf θf η₁f Lc₁f η₀₁f θsf Lc₂f η₀₂f)
       U where
   Nb_eq := rfl
   cw_eq := rfl
@@ -98,7 +98,7 @@ theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
   LmaxLow_eq := rfl
   endpointUp_eq := rfl
   circleUp_le := fun _ _ _ _ _ => min_le_left _ _
-  lc18_le := min_le_left _ _
+  threshold_le_threeSplittingExclusionThreshold := min_le_left _ _
   β₂Up_le := fun _ _ _ => min_le_left _ _
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => min_le_left _ _
@@ -112,16 +112,16 @@ theorem ClosedStaticThresholds.withChainCaps_refines {D : ClosedEarlyData}
   T₀Low_ge := fun _ _ _ _ _ _ _ => le_max_left _ _
   tailLow_ge := fun _ _ _ _ _ _ _ => le_rfl
 
-theorem ClosedStrategyRefinesV4.trans_RGC {D : ClosedEarlyData} {T U W : ClosedStaticThresholds D}
-    (h₁ : ClosedStrategyRefinesV4 T U) (h₂ : ClosedStrategyRefinesV4 U W) :
-    ClosedStrategyRefinesV4 T W where
+theorem ClosedStaticStrategyRefines.trans {D : ClosedEarlyData} {T U W : ClosedStaticThresholds D}
+    (h₁ : ClosedStaticStrategyRefines T U) (h₂ : ClosedStaticStrategyRefines U W) :
+    ClosedStaticStrategyRefines T W where
   Nb_eq := h₁.Nb_eq.trans h₂.Nb_eq
   cw_eq := h₁.cw_eq.trans h₂.cw_eq
   I₁_eq := h₁.I₁_eq.trans h₂.I₁_eq
   LmaxLow_eq := h₁.LmaxLow_eq.trans h₂.LmaxLow_eq
   endpointUp_eq := h₁.endpointUp_eq.trans h₂.endpointUp_eq
   circleUp_le := fun _ _ _ _ _ => (h₁.circleUp_le _ _ _ _ _).trans (h₂.circleUp_le _ _ _ _ _)
-  lc18_le := h₁.lc18_le.trans h₂.lc18_le
+  threshold_le_threeSplittingExclusionThreshold := h₁.threshold_le_threeSplittingExclusionThreshold.trans h₂.threshold_le_threeSplittingExclusionThreshold
   β₂Up_le := fun _ _ _ => (h₁.β₂Up_le _ _ _).trans (h₂.β₂Up_le _ _ _)
   ΔLow_ge := fun _ _ _ _ => (h₂.ΔLow_ge _ _ _ _).trans (h₁.ΔLow_ge _ _ _ _)
   errorsUp_le := fun _ _ _ => (h₁.errorsUp_le _ _ _).trans (h₂.errorsUp_le _ _ _)
@@ -210,7 +210,7 @@ theorem ClosedStaticRegister.chainCaps {D : ClosedEarlyData} {U T : ClosedStatic
       R.later.split.b R.later.split.β₁ ≤ R.later.split.T₀ := (le_max_right _ _).trans R.later.T₀_ge
   simp only [max_le_iff] at htu
   obtain ⟨-, htσ, htL₁, htL₂⟩ := htu
-  have hl := h.lc18_le
+  have hl := h.threshold_le_threeSplittingExclusionThreshold
   change _ ≤ min _ 1 at hl
   refine ⟨R.later.β₃_lt.trans_le (hl.trans (min_le_right _ _)), by linarith [hβ₂.trans_le hbuσ],
     (hβ₂.trans_le hbuη).le, (hγ.trans_le hcuγ).le, (hγc.trans_le hcuγ).le, (hγc.trans_le hcu1).le,

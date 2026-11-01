@@ -61,7 +61,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem egp02_zero_lc73_inputs_ZERO_BAUGP
+theorem zero_meeting_radius_and_scale_bounds
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)
     (hT : 1600 * (1000000 * Δ) ≤ T) {Λz' : ℝ} (hΛz : 20 * Λz' ≤ T) (i : X) {k : X}
@@ -95,7 +95,7 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
           (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
             ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty →
           ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (600 * Δ * ρ i),
-            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeRaw_KA3_BAUGP P.toLocalPacketsOnB i x| < E := by
+            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeRawCoord P.toLocalPacketsOnB i x| < E := by
   set H : ℝ := 600 * Δ with hH
   set τz : ℝ := min (E / 100) (1 / (2 * (H + 1))) with hτz
   obtain ⟨hτ0, hτ1, ha0, ha, ha2, hτE, hHτ⟩ :=
@@ -121,12 +121,12 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
     linarith only [this]
   have hβη : β 1 ≤ η := hβ1.trans (min_le_left _ _)
   have hii : i ∈ ball i (20 * Δ * ρ i) := mem_ball_self (by have := hρ i; positivity)
-  obtain ⟨h1, h2, -⟩ := egp02_zero_lc73_inputs_ZERO_BAUGP P hΛ hΔ hLΛ he hT
+  obtain ⟨h1, h2, -⟩ := zero_meeting_radius_and_scale_bounds P hΛ hΔ hLΛ he hT
     (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
   have hno : ¬ @HasEuclideanSplitting.{0, 0} X (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i 2 ν :=
     @not_hasEuclideanSplitting_two_of_isEdgePoint.{0, 0, 0} X
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) i Δ b s ν (P.edgeB.strong i hi) hb6 hs hν1
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3_BAUGP P.toLocalPacketsOnB hi
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P.toLocalPacketsOnB hi
   let ψ := @KleinerLottApprox.mapTargetIsometryAt X (WithLp 2 (ℝ × Y)) (WithLp 2 (E1 × Y))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ i (WithLp.toLp 2 ((0 : ℝ), q)) b f
     (realProdIso Y) (WithLp.toLp 2 ((0 : E1), q)) (realProdIso_SGP_zero q)
@@ -142,7 +142,7 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
   have hui := abs_fst_le_of_kla hri f (by rw [hH]; linarith only [hΔ]) hbH hxR
   rw [hf x] at hui
   have hψx : (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
-      ψ x).fst = realFinOneIso (edgeRaw_KA3_BAUGP P.toLocalPacketsOnB i x) := by
+      ψ x).fst = realFinOneIso (edgeRawCoord P.toLocalPacketsOnB i x) := by
     rw [← hf x]
     rfl
   have hnorm : ‖(@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b
@@ -154,23 +154,23 @@ theorem raw_alignment_zero {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν) (hν1
     Real.norm_eq_abs] at hmain
   exact hmain.trans_lt hτE
 
-theorem egpRaw_eq_edgeRaw_KA3_ZERO_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem edgeRaw_eq_egpRaw {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (j x : X) :
-    egpRaw_BAUGP L.edgeB j x = edgeRaw_KA3_BAUGP L j x := by
+    edgeGraphCoordinate L.edgeB j x = edgeRawCoord L j x := by
   by_cases hj : j ∈ L.edgeB.centres
-  · rw [egpRaw_of_mem_BAUGP L.edgeB hj]
-    unfold edgeRaw_KA3_BAUGP
+  · rw [edgeGraphCoordinate_eq_edgeGraphChartCoordinate L.edgeB hj]
+    unfold edgeRawCoord
     rw [dite_eq_left hj]
     rfl
-  · unfold egpRaw_BAUGP edgeRaw_KA3_BAUGP
+  · unfold edgeGraphCoordinate edgeRawCoord
     rw [dite_eq_right hj, dite_eq_right hj]
     rfl
 
-theorem egp03_zero_supplier_egpRaw_ZERO_BAUGP {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν)
+theorem exists_signed_radial_alignment {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hE : 0 < E) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧
       ∀ (X : Type) [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -185,14 +185,14 @@ theorem egp03_zero_supplier_egpRaw_ZERO_BAUGP {Δ ν E : ℝ} (hΔ : 1 ≤ Δ) (
           (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
             ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty →
           ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (600 * Δ * ρ i),
-            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| < E := by
+            |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| < E := by
   obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := raw_alignment_zero hΔ hν hν1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P
     hb hs hβ1 hLmax hΛ hLΛ he hT i hi k hk hmeet
   obtain ⟨a₀, ha₀, hal⟩ := h X g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs hβ1 hLmax hΛ hLΛ he hT i hi k hk hmeet
   refine ⟨a₀, ha₀, fun x hx => ?_⟩
-  rw [egpRaw_eq_edgeRaw_KA3_ZERO_BAUGP]
+  rw [edgeRaw_eq_egpRaw]
   exact hal x hx
 
 variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -252,7 +252,7 @@ theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
         scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       ∀ c t : ℝ, c * t = 1 → intrinsicGeodesic gR hnR x (c • v) t = y) :
-    |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v - (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x)| <
+    |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v - (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x)| <
       σc * ((ρ j)⁻¹ * dist x y) := by
   have hr := hρ j
   have hd : 0 < dist x y := (pos_of_mem_ball hx).trans hxy
@@ -275,18 +275,18 @@ theorem EdgeFamilyOn.test_phys (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ
   have hmain := F.test_at_scale hj (hρ j) hx hy hxy ((ρ j / dist x y) • v) hw1
     (hgeo _ _ hct)
   have hmain' : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / dist x y) • v) -
-      (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / r| < σc := by
+      (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x) / r| < σc := by
     simpa only [div_self hr.ne', one_mul, ← hrdef] using hmain
   rw [hsm] at hmain'
   exact abs_sub_lt_of_normalized hrpos hmain'
 
-theorem egp04_zero_saturation_KC3_BAUGP
+theorem zero_edge_saturation_of_meeting_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hζ0 : 0 < ζ) (hζL : ζ ≤ 1 / (1000 * (1000000 * Δ)))
     (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ P.edgeB.centres)
     {k : X} (hk : k ∈ P.zero.centres) (ha₀ : a₀ = 1 ∨ a₀ = -1)
     (hal : ∀ x ∈ ball i (600 * Δ * ρ i),
-      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| < E)
+      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| < E)
     {x : X} (hx : x ∈ ball i (20 * Δ * ρ i))
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -306,7 +306,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
   have hE0 : 0 ≤ E := (abs_nonneg _).trans (hal i (mem_ball_self (by positivity))).le
   obtain ⟨hZlip, hZtest⟩ := P.zero_adapted_phys hk h1 h2 hΛz hdiff
   clear hZlip
-  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP P.edgeB hi
+  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_edgeGraphCoordinate P.edgeB hi
   have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
   have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by
@@ -337,7 +337,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
   have hr2 : r < 400 * Δ + 3 * b := by rw [hr, hd]; linarith only [(abs_lt.mp hyd).2]
   have hdeq : d = ρ i * r := by
     rw [hr, ← mul_assoc, mul_inv_cancel₀ hri.ne', one_mul]
-  have hA : 400 * Δ - 2 * b < a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x) := by
+  have hA : 400 * Δ - 2 * b < a₀ * (edgeGraphCoordinate P.edgeB i y - edgeGraphCoordinate P.edgeB i x) := by
     have h := abs_lt.mp hyu
     rcases ha₀ with rfl | rfl
     · linarith only [h.1]
@@ -383,14 +383,14 @@ theorem egp04_zero_saturation_KC3_BAUGP
   rw [← hd] at Tz
   clear hZtest hgeo
   have hinc : |(ρ i)⁻¹ * (dist k y - dist k x) -
-      a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x)| < 2 * E := by
-    have he : (ρ i)⁻¹ * (dist k y - dist k x) - a₀ * (egpRaw_BAUGP P.edgeB i y - egpRaw_BAUGP P.edgeB i x) =
-        ((ρ i)⁻¹ * (dist k y - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i y) -
-          ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x) :=
+      a₀ * (edgeGraphCoordinate P.edgeB i y - edgeGraphCoordinate P.edgeB i x)| < 2 * E := by
+    have he : (ρ i)⁻¹ * (dist k y - dist k x) - a₀ * (edgeGraphCoordinate P.edgeB i y - edgeGraphCoordinate P.edgeB i x) =
+        ((ρ i)⁻¹ * (dist k y - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i y) -
+          ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x) :=
       radial_alignment_increment _ _ _ _ _ _ _
     rw [he]
-    calc _ ≤ |(ρ i)⁻¹ * (dist k y - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i y| +
-          |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| := abs_sub _ _
+    calc _ ≤ |(ρ i)⁻¹ * (dist k y - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i y| +
+          |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| := abs_sub _ _
       _ < E + E := add_lt_add (hal y hy600) (hal x hx600)
       _ = 2 * E := by ring
   have hl0 := lower_zero hri hD hD1 hD2 hdeq Tz hinc hV
@@ -413,7 +413,7 @@ theorem egp04_zero_saturation_KC3_BAUGP
     rw [hcr]
     exact hli
 
-theorem egp04_zero_derivative_KC3_BAUGP
+theorem zero_edge_derivative_close_of_meeting_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {θ E a₀ : ℝ} (hΔ : 1 ≤ Δ) (hθ : 0 < θ) (hθ1 : θ < 1) (hE : E ≤ θ ^ 2 / 10 ^ 8)
     (hσc : σc ≤ θ ^ 2 / 10 ^ 8) (hζ0 : 0 < ζ) (hζθ : ζ ≤ θ ^ 2 / 10 ^ 8)
@@ -421,7 +421,7 @@ theorem egp04_zero_derivative_KC3_BAUGP
     (hbL : b ≤ 1 / (1000 * (1000000 * Δ))) {i : X} (hi : i ∈ P.edgeB.centres)
     {k : X} (hk : k ∈ P.zero.centres) (ha₀ : a₀ = 1 ∨ a₀ = -1)
     (hal : ∀ x ∈ ball i (600 * Δ * ρ i),
-      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| < E)
+      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| < E)
     {x : X} (hx : x ∈ ball i (20 * Δ * ρ i))
     (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
     (h2 : dist k x ≤ 10 * (P.zero.zero k hk).radius)
@@ -433,7 +433,7 @@ theorem egp04_zero_derivative_KC3_BAUGP
         a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ := by
   intro w hw
   obtain ⟨hb0, hE0, hσc0, v, hv, hf, hh⟩ :=
-    egp04_zero_saturation_KC3_BAUGP P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
+    zero_edge_saturation_of_meeting_ball P hΔ hζ0 hζL hbL hi hk ha₀ hal hx h1 h2 hΛz hdiff hρx1 hρx2
   have hri := hρ i
   have hrx := hρ x
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
@@ -506,12 +506,12 @@ theorem egp04_zero_derivative_KC3_BAUGP
   rw [smul_apply, smul_apply, smul_eq_mul, smul_eq_mul] at hsat
   exact hsat.trans_lt (riesz_budget hεs0 hθ hθ1 hεθ)
 
-theorem egp04_zero_value_KC3_BAUGP
+theorem zero_edge_value_close_of_meeting_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.edgeB.centres) {k : X} (hk : k ∈ P.zero.centres) {a₀ E : ℝ}
     (ha₀ : a₀ = 1 ∨ a₀ = -1)
     (hal : ∀ x ∈ ball i (600 * Δ * ρ i),
-      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| < E)
+      |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| < E)
     (hΔ : 0 < Δ) {x : X} (hx : x ∈ ball i (20 * Δ * ρ i)) :
     |(P.zero.zero k hk).radius / ρ i * (P.zero.zero k hk).radial x -
         (a₀ * P.edgeB.coord i x +
@@ -551,17 +551,17 @@ theorem egp04_zero_value_KC3_BAUGP
       rescale_error_factor _ _ _ _ hR.ne' hri.ne'
     rw [he, he2, abs_mul, abs_of_pos (div_pos hR hri)]
     exact mul_le_mul_of_nonneg_left hd2 (div_pos hR hri).le
-  have hC : |a₀ * egpRaw_BAUGP P.edgeB i x - a₀ * P.edgeB.coord i x| < μ * Δ := by
+  have hC : |a₀ * edgeGraphCoordinate P.edgeB i x - a₀ * P.edgeB.coord i x| < μ * Δ := by
     rw [← mul_sub, abs_mul, haabs, one_mul, abs_sub_comm]
     exact h3
   have he : R / ρ i * η x - (a₀ * P.edgeB.coord i x + R / ρ i * η i) =
       (R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i)) +
-        ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x) +
-        (a₀ * egpRaw_BAUGP P.edgeB i x - a₀ * P.edgeB.coord i x) := by ring
+        ((ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x) +
+        (a₀ * edgeGraphCoordinate P.edgeB i x - a₀ * P.edgeB.coord i x) := by ring
   rw [he]
   calc _ ≤ |R / ρ i * (η x - η i) - (ρ i)⁻¹ * (dist k x - dist k i)| +
-        |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| +
-        |a₀ * egpRaw_BAUGP P.edgeB i x - a₀ * P.edgeB.coord i x| := abs_add_three _ _ _
+        |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| +
+        |a₀ * edgeGraphCoordinate P.edgeB i x - a₀ * P.edgeB.coord i x| := abs_add_three _ _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E + μ * Δ := by
         have := add_lt_add_of_le_of_lt hA h2
         linarith only [this, hC]
@@ -593,7 +593,7 @@ theorem zero_block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
                     mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
                   a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ := by
   have hE : (0 : ℝ) < θ ^ 2 / 10 ^ 8 := by positivity
-  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := egp03_zero_supplier_egpRaw_ZERO_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨Lc, η₃, hLc, hη₃, h3⟩ := exists_signed_radial_alignment hΔ hβ₂ hβ₂1 hE
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
   refine ⟨Lc, min η₃ (min (θ ^ 2 / 10 ^ 8) (1 / (1000 * (1000000 * Δ)))), hLc,
     lt_min hη₃ (lt_min hE (by positivity)), ?_⟩
@@ -614,13 +614,13 @@ theorem zero_block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
     have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by linarith only [hLΛ]
     exact (add_le_add (mul_le_mul_of_nonneg_left h1 (by norm_num : (0 : ℝ) ≤ 2))
       (mul_le_mul_of_nonneg_left h2 (by norm_num : (0 : ℝ) ≤ 2))).trans (by norm_num)
-  obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i
+  obtain ⟨-, hcl⟩ := zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i
     (mul_pos (by norm_num : (0 : ℝ) < 20) hΔ0) hsmall
   obtain ⟨hball, O, hO, hDO, hsmooth⟩ := hcl k hk hmeet
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
   have hc : ((Real.toNNReal Λ : NNReal) : ℝ) = Λ := Real.coe_toNNReal _ hΛ
   refine ⟨a₀, ha₀, fun x hx => ⟨?_, ?_⟩⟩
-  · have hv := egp04_zero_value_KC3_BAUGP P hi hk ha₀ hal hΔ0 hx
+  · have hv := zero_edge_value_close_of_meeting_ball P hi hk ha₀ hal hΔ0 hx
     have hxi : dist x i < 20 * Δ * ρ i := hx
     have ht0 : 0 ≤ (ρ i)⁻¹ * dist x i := mul_nonneg (inv_pos.mpr hri).le dist_nonneg
     have ht : (ρ i)⁻¹ * dist x i < 1000000 * Δ :=
@@ -648,7 +648,7 @@ theorem zero_block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
       have hΔρi : 0 < Δ * ρ i := mul_pos hΔ0 hri
       linarith only [this, hΔρi]
     obtain ⟨hρx1, hρx2⟩ := rho_ratio hri hΛ hlip hxi hLΛ
-    exact egp04_zero_derivative_KC3_BAUGP P hΔ hθ hθ1 le_rfl hσc hζ0 hζθ hζL hbθ hbL hi hk ha₀ hal hx
+    exact zero_edge_derivative_close_of_meeting_ball P hΔ hθ hθ1 le_rfl hσc hζ0 hζθ hζL hbθ hbL hi hk ha₀ hal hx
       h33 h34 hΛz hdiff hρx1 hρx2
 
 end Row
@@ -667,19 +667,19 @@ theorem raw_alignment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (
         1600 * (1000000 * Δ) ≤ T → ∀ i ∈ P.edgeB.centres,
           (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * egpRaw_BAUGP P.edgeB j x - a * egpRaw_BAUGP P.edgeB i x -
-                ρ j / ρ i * egpRaw_BAUGP P.edgeB j i| < E) ∧
+              |ρ j / ρ i * edgeGraphCoordinate P.edgeB j x - a * edgeGraphCoordinate P.edgeB i x -
+                ρ j / ρ i * edgeGraphCoordinate P.edgeB j i| < E) ∧
           (∀ j ∈ slimComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * slimRaw P.slim j x - a * egpRaw_BAUGP P.edgeB i x -
+              |ρ j / ρ i * slimRaw P.slim j x - a * edgeGraphCoordinate P.edgeB i x -
                 ρ j / ρ i * slimRaw P.slim j i| < E) ∧
           ∀ k (hk : k ∈ P.zero.centres),
             (tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
               ((P.zero.zero k hk).radial y)) ∩ ball i (20 * Δ * ρ i)).Nonempty →
             ∃ a₀ : ℝ, (a₀ = 1 ∨ a₀ = -1) ∧ ∀ x ∈ ball i (600 * Δ * ρ i),
-              |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * egpRaw_BAUGP P.edgeB i x| < E := by
+              |(ρ i)⁻¹ * (dist k x - dist k i) - a₀ * edgeGraphCoordinate P.edgeB i x| < E := by
   obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := raw_alignment_edge hΔ hβ₂ hβ₂1 hE
-  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := egp03_zero_supplier_egpRaw_ZERO_BAUGP hΔ hβ₂ hβ₂1 hE
+  obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := exists_signed_radial_alignment hΔ hβ₂ hβ₂1 hE
   refine ⟨max L₁ L₂, min η₁ η₂, lt_max_of_lt_left hL₁, lt_min hη₁ hη₂, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb hs
     hβ1 hLmax hΛ hLΛ hμ hτ he hT i hi
@@ -708,7 +708,7 @@ theorem block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
           (∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (20 * Δ * ρ i),
               |ρ j / ρ i * P.edgeB.coord j x -
-                  (a * P.edgeB.coord i x + ρ j / ρ i * egpRaw_BAUGP P.edgeB j i)| < θ ∧
+                  (a * P.edgeB.coord i x + ρ j / ρ i * edgeGraphCoordinate P.edgeB j i)| < θ ∧
                 ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
                   |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x w -
                     a * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ) ∧
@@ -731,7 +731,7 @@ theorem block_comparison {Δ β₂ θ : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                   |(P.zero.zero k hk).radius / ρ i *
                       mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w -
                     a₀ * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w| < θ := by
-  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := egp04_row_BAUGP hΔ hβ₂ hβ₂1 hθ hθ1
+  obtain ⟨L₁, η₁, hL₁, hη₁, h1⟩ := exists_signed_edge_slim_comparison hΔ hβ₂ hβ₂1 hθ hθ1
   obtain ⟨L₂, η₂, hL₂, hη₂, h2⟩ := zero_block_comparison hΔ hβ₂ hβ₂1 hθ hθ1
   refine ⟨max L₁ L₂, min η₁ η₂, lt_max_of_lt_left hL₁, lt_min hη₁ hη₂, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ P hb

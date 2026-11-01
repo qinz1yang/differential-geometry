@@ -105,7 +105,7 @@ private lemma inner_grad_grad_continuous_of_interior_support
           (extChartAt I x : M → E) ⁻¹' interior (extChartAt I x).target) := by
         have hcontOn := continuousOn_extChartAt (I := I) x
         exact hcontOn.isOpen_inter_preimage (isOpen_extChartAt_source (I := I) x)
-          isOpen_interior
+          _root_.isOpen_interior
       exact ((hsmooth x hxU).continuousWithinAt.continuousAt) (hUopen.mem_nhds hxU)
     · have h_open : IsOpen (tsupport (Y : ∀ x, TangentSpace I x))ᶜ :=
         (isClosed_tsupport _).isOpen_compl

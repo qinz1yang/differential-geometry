@@ -60,7 +60,7 @@ lemma fiberNormSqComponent_sharpFlatEndoCc
           (sharpFlatEndoCc (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
+  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [sharpFlatEndoCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 1 I x from
         TensorRSSpace.ofCLM
@@ -267,7 +267,7 @@ private lemma fiberNormSqComponent_raisedKoszul
           (raisedKoszul (I := I) g₀ g₁).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
+  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [raisedKoszul_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         raisedKoszulFib (I := I) g₀ g₁ x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
@@ -443,7 +443,7 @@ private lemma fiberNormSqComponent_covGrad_raisedKoszul
         · exact j'.elim0
   rw [hcomp]
   rw [raisedKoszul_covGrad_eq_covDerivRaisedKoszulVec (I := I) g₀ g₁ om X Y Z x]
-  rw [homx, coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
+  rw [homx, coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [show (g0FlatCLM (I := I) g₀ x (e (K 0)))
         (fun _ : Fin 1 => covDerivRaisedKoszulVec (I := I) g₀ g₁ X Y Z x) =
       cotangentToDual (I := I) (x := x) (g0FlatCLM (I := I) g₀ x (e (K 0)))
@@ -652,7 +652,7 @@ private theorem g0_inner_endoCov_sharpFlatRaise_eq
     rw [inverseMetricSharpFib_inner (I := I) g₀ x _ z, cotangentToDualLinear_apply,
       cotangentToDual_g0FlatCLM (I := I) g₁ x gradY₀ z]
   rw [map_sub, sub_apply, hA, hBb]
-  have hθmd : MDiffAtCotangent (I := I) θ x := cotangent_g0FlatY_mdiffAtCotangent (I := I) g₁ Y x
+  have hθmd : MDiffAtCotangent (I := I) θ x := mdiffAtCotangent_cotangentToCLM_g0FlatCLM (I := I) g₁ Y x
   have hsplit := cotangentCov_leviCivita_connectionDifference (I := I) g₀ g₁ hθmd v z
   have hflatθ : θ = metricFlat (I := I) g₁ (fun b => Y b) := by
     funext b
@@ -1798,7 +1798,7 @@ private lemma fiberNormSqComponent_flatTermCc
           (flatTermCc (I := I) g₀ g₁ kind).toSection x)
         (coframeS (I := I) (M := M) g₀ x 1 e K))
         (fun k => e (J k)) from rfl]
-  rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
+  rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
   rw [flatTermCc_toSection]
   rw [show (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 2 I x from
         flatTermFib (I := I) g₀ g₁ kind x) (g0FlatCLM (I := I) g₀ x (e (K 0)))

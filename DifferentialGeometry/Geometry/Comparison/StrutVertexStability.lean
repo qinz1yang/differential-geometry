@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.PairedPacketLocalization
+import DifferentialGeometry.Geometry.Comparison.PairedAngleLocalization
 
 set_option autoImplicit false
 

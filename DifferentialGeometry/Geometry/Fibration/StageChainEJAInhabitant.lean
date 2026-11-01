@@ -91,6 +91,6 @@ theorem exists_gaf02ChainEJA_row_dihedralTiny_small (Kj : ℕ) :
         ∀ j, S j ≤ Ξ j / 10000 := by
   obtain ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, -, hσs, hζ, hx⟩ :=
     exists_gaf02ChainEJA_row_dihedralTiny Kj (cadj := 1 / 100000) (by norm_num)
-  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hσs, hζ, hx, C.c_lt_adj, C.ja_GAFC.1⟩
+  exact ⟨Ξ, Γ, S, eg, c, cw, β₂, γc, Lmax, σs, ζ, h, C, hβ₂, hσs, hζ, hx, C.c_lt_adj, C.sigma_le_and_c_two_lt_min.1⟩
 
 end DifferentialGeometry.Geometry.Collapse

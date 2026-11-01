@@ -173,7 +173,7 @@ theorem Gaf02Chain.ZI_hx {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   have hT0 : 0 < T := by linarith only [hT, hΔ]
   have h0 : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
       P.toLocalChartFamily P.zero) = 0 :=
-    zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith only [he])
+    original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith only [he])
       (by linarith only [hεr.1]) i hp
   have tube := C.stage_input_mem_tube p
   have h1 : C.g₁ p (.inr (.inr (.inr (.inl i))) : CGPTag P.toLocalChartFamily P.zero) = 0 := by
@@ -259,7 +259,7 @@ theorem Gaf02Chain.ZE_hx {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     by_cases hp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p
     · have h0 : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))) : CGPTag
         P.toLocalChartFamily P.zero) = 0 :=
-        zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith only [he])
+        original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith only [he])
           (by linarith only [hεr.1]) i hp
       rw [hZI hp, h0, sub_zero, norm_zero]
       exact hδ

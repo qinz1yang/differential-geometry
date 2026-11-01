@@ -106,7 +106,7 @@ private theorem nonpositive_of_dissipative_lower_supports
           (pow_le_pow_left₀ hF.1 hF.2 2)
           hvle hvpos.le (sq_nonneg _)
       · simpa only [pow_two] using
-          cutoff_square_dissipation G T (cut.err n) s
+          parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support G T (cut.err n) s
             (cut.chi n) v x F B a w
             (cut.err_nonneg n) (cut.range n s x hs)
             hB hw hvpos.le

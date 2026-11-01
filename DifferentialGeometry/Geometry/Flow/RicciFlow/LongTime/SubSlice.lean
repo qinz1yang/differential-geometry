@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem sub86_3_S94 {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
+theorem exists_tracedRegion_of_sliceTower {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
     (s : RegularSlice F.observation) {x0 : (s.history.stageAt (sliceTop s)).Carrier}
     {ρ τ K c : ℝ}
     (hwin : ∃ (a₁ : Icc (0 : ℝ) (sliceTowerHistory s).horizon)

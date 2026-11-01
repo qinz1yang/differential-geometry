@@ -130,7 +130,7 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realUnit_tangent_subsequence :
     let g := euclideanMetric (E := ℝ)
@@ -144,7 +144,7 @@ theorem realUnit_tangent_subsequence :
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
   dsimp only
   refine exists_inverse_metricUnit_tangent_subsequence (M := fun i => ℝ)
-    (fun i => g) g realMetricNorm (show IsCompact ({0} : Set ℝ) from isCompact_singleton)
+    (fun i => g) g isMetricNorm_euclideanMetric (show IsCompact ({0} : Set ℝ) from isCompact_singleton)
     ?_ (fun i => g) (fun i => j) (fun i => 0) (fun i => 1) ?_ ?_ ?_ ?_
   · intro epsilon hepsilon
     exact ⟨0, fun i hi => by rw [metricDerivNormSupOn_self]; exact hepsilon⟩

@@ -366,7 +366,7 @@ private theorem rawCoord_eq
     congr 1
     funext q
     fin_cases q <;> rfl
-  have hraise := rm13_apply_eq_rm04_raise
+  have hraise := riemannCurvature13_apply_eq_riemannCurvature04_raise
     (I := I) (S.base.metric t) (S.base.rm13 t x₀) (S.base.rm04 t x₀)
     (solution_rm04LowersRm13At (I := I) S t x₀) β A B C
   calc

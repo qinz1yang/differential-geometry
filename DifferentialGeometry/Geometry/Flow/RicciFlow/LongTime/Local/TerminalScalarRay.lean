@@ -67,12 +67,12 @@ private theorem localGradientBound_P6L
         (2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n)))) ⊆ U n :=
     hUn.mono fun τ hτ =>
       (DifferentialGeometry.riemannianBallOf_mono _ _ hradle).trans hτ
-  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_P6L C
+  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_local C
     (mul_pos hApos (hQ n)) hqAQ (U n) (hgradient n) (gamma n t) hUn' hbL y hclosed
   apply (div_le_iff₀ (hQ n)).mpr
   nlinarith only [hlocal]
 
-theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
+theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -121,7 +121,7 @@ private local instance {P : OrientedThreeStage.{u}} {a s : ℝ}
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel G.terminalRegularOpen.isOpen)
 
-theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup_P6L
+theorem terminal_pointed_scalar_tendsto_atTop_of_normalized_scalar_blowup
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -165,7 +165,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup_P6L
         (2 * (localPropagationRadius C / Real.sqrt (2 * Q n))) ⊆ U n) :
     Tendsto (fun t => metricScalarAt limit.metric (curve t))
       (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
-  refine terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L P a s G L Q hQ q qbar hq C
+  refine terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup P a s G L Q hQ q qbar hq C
     U hgradient p hp rho ell hell γ hdist _ ?_ hU
   intro t
   have ht := pointedScalar_tendsto_of_inverse_tendsto metricConvergence hcanonical
@@ -177,7 +177,7 @@ theorem terminal_pointed_scalar_tendsto_atTop_of_endpoint_blowup_P6L
   rw [metricScalarAt_scaleMetric]
   ring
 
-theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
+theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_local
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -305,7 +305,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
       hφ.tendsto_atTop (hellconv.eventually_const_lt t.property.2)] with k hk hk'
     change (t : ℝ) < ell (φ k) at hk'
     exact hk t ⟨t.property.1, hk'.le⟩
-  exact terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_P6L
+  exact terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup
     (fun n => P (σ (φ n))) (fun n => a (σ (φ n))) (fun n => s (σ (φ n)))
     (fun n => G (σ (φ n))) (fun n => L (σ (φ n)))
     (fun n => Q (σ (φ n))) (fun n => hQ (σ (φ n)))
@@ -314,7 +314,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
     (hhigh.comp hφ.tendsto_atTop) rho (ell ∘ φ) (hellconv.comp hφ.tendsto_atTop)
     (fun n t => γ (φ n) t) hdist (fun t => metricScalarAt limit.metric (g t)) hlimit hUφ
 
-theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
+theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_local
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -406,7 +406,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
             (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
   obtain ⟨κ, hκ, A, ell, y, γ, hA, hAlim, helllim, hell, hy, hlength, hshort,
       hends, hγ, hbelow, hbound, hmin⟩ :=
-    exists_terminal_minimizing_segments_at_scalar_escape_radius_P6L
+    exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_limit
       (fun n => P (σ n)) (fun n => a (σ n)) (fun n => s (σ n))
       (fun n => G (σ n)) (fun n => L (σ n)) (fun n => basepoint (σ n)) z
       (fun n => Q (σ n)) (fun n => hQ (σ n))
@@ -432,7 +432,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_P6L
   let _ : EMetricSpace limit.M := limit.emetricSpace
   refine ⟨κ, hκ, A, ell, y, γ, hA, hAlim, helllim, hell, hy, hlength, hshort,
     hends, hγ, hbelow, hbound, hmin, ?_⟩
-  exact exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_P6L
+  exact exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_local
       P a s G L Q hQ q qbar hq C U hgradient basepoint limit (σ ∘ κ) (hσ.comp hκ)
       maps' (Mconv.compSubseq κ hκ) hcanonical' hrho (r ∘ κ) ell
       (fun n => hr (κ n)) (fun n => (hell n).le) (hrconv.comp hκ.tendsto_atTop) helllim

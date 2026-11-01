@@ -134,40 +134,40 @@ private noncomputable def chartLowerAllUpperIndices_modelML
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
       rw [chartSeparableFormAt_update_add,
           ContinuousLinearMap.map_add,
           add_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
       rw [ContinuousMultilinearMap.map_update_add]
   · refine Fin.addCases ?_ ?_ i
     · intro i'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [update_castAdd_first_noop_last,
-          update_castAdd_first_noop_last,
-          update_castAdd_first,
-          update_castAdd_first]
+      rw [update_castAdd_apply_natAdd,
+          update_castAdd_apply_natAdd,
+          update_castAdd_eq_update,
+          update_castAdd_eq_update]
       rw [chartSeparableFormAt_update_smul,
           ContinuousLinearMap.map_smul,
           smul_apply]
     · intro j'
       simp only [chartLowerAllUpperIndices_modelFn]
-      rw [update_natAdd_last_noop_first,
-          update_natAdd_last_noop_first,
-          update_natAdd_last,
-          update_natAdd_last]
+      rw [update_natAdd_apply_castAdd,
+          update_natAdd_apply_castAdd,
+          update_natAdd_eq_update,
+          update_natAdd_eq_update]
       rw [ContinuousMultilinearMap.map_update_smul]
 
 @[simp]
@@ -332,7 +332,7 @@ lemma chartLowerAllUpperIndices_model_smul
 section Smoothness
 
 omit [IsManifold I ∞ M] in
-lemma contMDiffOn_into_tensor0SModel_of_eval_basis_local
+lemma contMDiffOn_into_tensor0SModel_of_eval_basisTuple
     {n : ℕ} {U : Set M} (Φ : M → Tensor0SModel n ℝ E)
     (h : ∀ φ : Fin n → Fin (Module.finrank ℝ E),
       ContMDiffOn I 𝓘(ℝ, ℝ) ∞ (fun b : M =>
@@ -445,7 +445,7 @@ private lemma chartSeparableFormAt_basis_contMDiffOn
       (fun b : M => chartSeparableFormAt (I := I) (M := M) g α b r
         (fun k : Fin r => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
   intro ψ
   have heq :
       (fun b : M =>
@@ -468,7 +468,7 @@ theorem chartLowerAllUpperIndices_model_contMDiffOn
       (fun b : M => chartLowerAllUpperIndicesModel
         (I := I) (M := M) r s g α b T)
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
   intro φ
   set v_first : Fin r → E :=
     fun k => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ (Fin.castAdd s k)) with hv_first

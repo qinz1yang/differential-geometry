@@ -95,7 +95,7 @@ theorem slim_fibre_mem_Y (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p +
       (1 : ℝ) • C.toChain.E p = C.toChain.E p := by
     rw [sub_self, zero_smul, zero_add, one_smul]
-  obtain ⟨hpi, hη, -⟩ := C.toChain.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
+  obtain ⟨hpi, hη, -⟩ := C.toChain.slim_cutoff_and_coordinate_of_marker_ratio hc i p 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1, ← hmk]; exact hm) (by rw [h1, ← hmk, ← hvk]; exact hr.le)
   exact ⟨hpi, by nlinarith only [hΔ1, hη]⟩
 

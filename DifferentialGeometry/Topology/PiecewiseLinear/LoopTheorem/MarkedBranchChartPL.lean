@@ -269,10 +269,10 @@ private theorem exists_marked_chart_pl_of_sheets (hD : NormalSingularCellData D 
     · rintro ⟨h1, h2⟩
       have hh2 : ((e z).2.1, (e z).2.2) = ((0 : ℝ), (0 : ℝ)) := by rw [h1, h2]
       exact hh2
-  obtain ⟨O₂, hO₂open, hO₂mem, hO₂sub⟩ := exists_isOpen_image_inter_subset_image
+  obtain ⟨O₂, hO₂open, hO₂mem, hO₂sub⟩ := exists_isOpen_inter_image_subset_image_of_continuousOn_invFunOn
     hplA.bijOn.injOn hplA.isPiecewiseAffineOn_invFunOn.continuousOn haA
     (hPaopen.mem_nhds haPa)
-  obtain ⟨O₃, hO₃open, hO₃mem, hO₃sub⟩ := exists_isOpen_image_inter_subset_image
+  obtain ⟨O₃, hO₃open, hO₃mem, hO₃sub⟩ := exists_isOpen_inter_image_subset_image_of_continuousOn_invFunOn
     hplB.bijOn.injOn hplB.isPiecewiseAffineOn_invFunOn.continuousOn hbB
     (hPbopen.mem_nhds hbPb)
   have hO₃mem' : ⇑e₀ (⇑D a) ∈ O₃ := by

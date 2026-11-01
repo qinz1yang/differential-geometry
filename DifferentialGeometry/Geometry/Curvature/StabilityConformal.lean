@@ -175,7 +175,7 @@ theorem hasCompactSupport_comp_val (N : TopologicalSpace.Opens ℂ) {ψ : ℂ �
   exact (isClosed_tsupport ψ).preimage continuous_subtype_val
 
 open scoped Classical in
-theorem dite_mem_WS2 (N : TopologicalSpace.Opens ℂ) (f : N → ℝ) (q : N) :
+theorem dite_mem_eq (N : TopologicalSpace.Opens ℂ) (f : N → ℝ) (q : N) :
     (if hz : (q : ℂ) ∈ N then f ⟨q, hz⟩ else 0) = f q := by
   simp [q.2]
 
@@ -185,7 +185,7 @@ theorem contDiffOn_extend (N : TopologicalSpace.Opens ℂ) (f : N → ℝ)
     ContDiffOn ℝ ∞ (fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) (N : Set ℂ) := by
   have hfun : (fun q : N => (fun z : ℂ => if hz : z ∈ N then f ⟨z, hz⟩ else 0) q) = f := by
     funext q
-    exact dite_mem_WS2 N f q
+    exact dite_mem_eq N f q
   rw [← contMDiffOn_iff_contDiffOn]
   intro z hz
   have h1 : ContMDiffAt 𝓘(ℝ, ℂ) 𝓘(ℝ, ℝ) ∞
@@ -276,11 +276,11 @@ theorem stability_inequality_conformal (hdim : Module.finrank ℝ E = 3)
   refine ⟨fun z => if hz : z ∈ N then VJ ⟨z, hz⟩ else 0, hVJC, ?_, ?_, ?_⟩
   · intro q
     beta_reduce
-    rw [dite_mem_WS2 N VJ q]
+    rw [dite_mem_eq N VJ q]
     exact hform q
   · intro q
     beta_reduce
-    rw [dite_mem_WS2 N VJ q]
+    rw [dite_mem_eq N VJ q]
     exact hbound q
   · intro ψ hψ hψc hψN
     have hint' := integrable_energy hψ hψc hψN
@@ -295,7 +295,7 @@ theorem stability_inequality_conformal (hdim : Module.finrank ℝ E = 3)
       (fun x => ‖fderiv ℝ ψ x‖ ^ 2 +
         diskMapConformalCoefficient g U x * (if hz : x ∈ N then VJ ⟨x, hz⟩ else 0) * ψ x ^ 2)
       (fun q => by
-        rw [mul_add, lam_mul_gradSq g N hUN hiN hconf ψ q, dite_mem_WS2 N VJ q]
+        rw [mul_add, lam_mul_gradSq g N hUN hiN hconf ψ q, dite_mem_eq N VJ q]
         ring)] at hnn
     rw [setIntegral_eq_integral_of_forall_compl_eq_zero] at hnn
     · exact hnn
@@ -347,7 +347,7 @@ theorem stability_inequality_scalar_lower_conformal (hdim : Module.finrank ℝ E
     ((scalarCurv_contMDiff gN).div_const 2)
   obtain ⟨K, hKC, hK⟩ : ∃ K : ℂ → ℝ, ContDiffOn ℝ ∞ K (N : Set ℂ) ∧
       ∀ q : N, K q = scalarCurv gN q / 2 :=
-    ⟨_, hKC, fun q => dite_mem_WS2 N (fun q : N => scalarCurv gN q / 2) q⟩
+    ⟨_, hKC, fun q => dite_mem_eq N (fun q : N => scalarCurv gN q / 2) q⟩
   refine ⟨K, hKC, hK, ?_⟩
   intro ψ hψ hψc hψN hσ
   obtain ⟨hI, hnn⟩ := hstab ψ hψ hψc hψN

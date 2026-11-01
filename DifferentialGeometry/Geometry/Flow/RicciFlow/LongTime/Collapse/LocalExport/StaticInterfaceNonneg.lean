@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LatePieceGeometry
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Thurston.NonnegativeClassificationProof
 
 set_option autoImplicit false
@@ -33,7 +33,7 @@ theorem HyperbolicOrCollapsed.hyperbolicOrGraph_or_closedGeometric
     exact Or.inl ⟨.graph G⟩
   | nonnegative h _ hclosed hcurvature =>
     exact Or.inr ⟨hclosed,
-      @DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved
+      @DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification
         (D.component i) instConn h hclosed hcurvature⟩
 
 theorem HyperbolicOrCollapsed.nonempty_hyperbolicOrGraph_of_boundary_nonempty

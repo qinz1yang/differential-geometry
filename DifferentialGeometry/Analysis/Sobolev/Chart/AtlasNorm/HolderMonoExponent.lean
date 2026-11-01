@@ -35,7 +35,7 @@ private noncomputable def K (α : M) :
 omit [I.Boundaryless] in
 private lemma K_isCompact [CompactSpace M] (α : M) :
     IsCompact (K (I := I) (M := M) α) :=
-  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
@@ -56,7 +56,7 @@ private lemma K_volume_lt_top [CompactSpace M] (α : M) :
 omit [I.Boundaryless] in
 private lemma K_subset_target [CompactSpace M] (α : M) :
     K (I := I) (M := M) α ⊆ chartTargetEuclid (I := I) (M := M) α :=
-  (Chart.toEuclidean_extChartAt_tsupport_pou_compact_subset
+  (Chart.isCompact_toEuclidean_image_extChartAt_tsupport_chartAtlasPOU_and_subset_chartTargetEuclid
     (I := I) (M := M) α).2
 
 private noncomputable def fRaw (α : M) (u : M → ℝ) :
@@ -68,7 +68,7 @@ private noncomputable def fRaw (α : M) (u : M → ℝ) :
 omit [I.Boundaryless] in
 private lemma fRaw_tsupport_subset_K [CompactSpace M] (α : M) (u : M → ℝ) :
     tsupport (fRaw (I := I) (M := M) α u) ⊆ K (I := I) (M := M) α :=
-  Chart.tsupport_chartPushedRaw_pou_mul_subset (I := I) (M := M) α u
+  Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset (I := I) (M := M) α u
 
 omit [I.Boundaryless] in
 private lemma chartPushed_ae_eq_fRaw (α : M) (u : M → ℝ) :

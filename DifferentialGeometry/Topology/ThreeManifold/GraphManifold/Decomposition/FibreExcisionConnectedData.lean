@@ -143,13 +143,13 @@ private theorem connected_of_single_raw_component {K : CompactCarrier.{u}}
     G.reconstruction.surjective.comp Quotient.mk_surjective
   exact hq.connectedSpace (G.reconstruction.continuous.comp G.pairing.quotientMap.continuous)
 
-theorem onePort_cast_collar {K : CompactCarrier.{u}} {n : ℕ}
+theorem boundaryTori_one_collar_cast {K : CompactCarrier.{u}} {n : ℕ}
     (Γ : BoundaryTori K n) (hn : n = 1) (i : Fin 1) :
     (hn ▸ Γ : BoundaryTori K 1).collar i = Γ.collar (Fin.cast hn.symm i) := by
   subst n
   rfl
 
-theorem onePort_cast_image {K : CompactCarrier.{u}} {n : ℕ}
+theorem boundaryTori_one_image_cast {K : CompactCarrier.{u}} {n : ℕ}
     (Γ : BoundaryTori K n) (hn : n = 1) : (hn ▸ Γ : BoundaryTori K 1).image = Γ.image := by
   subst n
   rfl
@@ -187,9 +187,9 @@ theorem exists_fibredExcisionConnectedData
     exists_fibredExcisionRaw M F
   let Γ : BoundaryTori K 1 := hn ▸ G.external
   have hcollar : ∀ i : Fin 1, Γ.collar i = G.external.collar (Fin.cast hn.symm i) :=
-    onePort_cast_collar G.external hn
+    boundaryTori_one_collar_cast G.external hn
   have hb : K.model.boundary K.Carrier = Γ.image :=
-    G.external_exhausted.trans (onePort_cast_image G.external hn).symm
+    G.external_exhausted.trans (boundaryTori_one_image_cast G.external hn).symm
   refine ⟨φ, h3, K, ι, G, hK, hι, hr, hbij, hO, hc, hp, hn, hrad,
     connected_of_single_raw_component G hc, Γ, hcollar, hb, ?_⟩
   intro p hps

@@ -299,7 +299,7 @@ theorem integral_heatD3Maj {t : ℝ} (ht : 0 < t) :
       field_simp [hr.ne']
     _ = t⁻¹ * (heatScale t)⁻¹ * ∫ x : V, baseD3Maj x := by rw [hscale]
 
-theorem integral_norm_D3 {t : ℝ} (ht : 0 < t) (u v w : V) :
+theorem integral_norm_heatD3_le {t : ℝ} (ht : 0 < t) (u v w : V) :
     (∫ x : V, ‖heatD3 t u v w x‖) ≤
       ‖u‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V := by
   have hker : Integrable (fun x : V => ‖heatD3 t u v w x‖) := by
@@ -546,7 +546,7 @@ theorem integral_heatD2DtMaj {t : ℝ} (ht : 0 < t) :
   simp only [smul_eq_mul]
   field_simp [hr.ne']
 
-theorem integral_norm_D2Dt {t : ℝ} (ht : 0 < t) (v w : V) :
+theorem integral_norm_heatD2Dt_le {t : ℝ} (ht : 0 < t) (v w : V) :
     (∫ x : V, ‖heatD2Dt t v w x‖) ≤
       ‖v‖ * ‖w‖ * (t ^ 2)⁻¹ * heatC2Dt V := by
   have hker : Integrable (fun x : V => ‖heatD2Dt t v w x‖) := by

@@ -13,9 +13,9 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimExitAt3OCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSmoothBases
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainZeroExit74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Fibration.StageChainCutChoice
 import DifferentialGeometry.Geometry.Fibration.StageChainGoodCutOCL
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimPiece
@@ -72,7 +72,7 @@ theorem endSet_mem_slimPiece (e : (S.slimPieces3 B hT hεr A hK).End) {z : W.Car
   have hU' : z ∈ (S.stagesAtZ B hT hεr A).cut.slimSet := by
     have h := (slimCutPieces_of_exit74 (S.slimExitAt3 B hT hεr A hK)).union_eq
     exact h ▸ hU
-  rw [S.slimSet_at_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)] at hU'
+  rw [S.cut_slimSet_eq_image B hT hεr A (S.zsp02SmoothExit74 hεr)] at hU'
   obtain ⟨y, hy, rfl⟩ := hU'
   exact ⟨y, rfl, (S.goodCut B hT hεr).slimSet_eq ▸ hy⟩
 
@@ -155,7 +155,7 @@ theorem newPart_bwd {x : M.X}
     (hxe : M.ψ x ∈ (S.slimPieces3 B hT hεr A hK).endSet en.1) :
     x ∈ frontier (S.chain.slimPiece (S.goodCut B hT hεr).K₃.carrier) ∧
       x ∉ frontier (interior S.chain.zeroUnion)ᶜ := by
-  obtain ⟨k, -, hset, hiff⟩ := S.slimEnd_free_iff_OCL B hT hεr A hK en.1
+  obtain ⟨k, -, hset, hiff⟩ := S.slim_end_free_iff_not_mem_face_points B hT hεr A hK en.1
   have hxe' : M.ψ x ∈ M.ψ '' (S.chain.slimMap ⁻¹'
       {(S.chain.slimD₃ hεr).arc k (iccEnd en.1.1.2)}) := hset ▸ hxe
   obtain ⟨y, hy, hyx⟩ := hxe'

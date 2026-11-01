@@ -268,7 +268,7 @@ lemma partialDerivOnEuclid_ae_eq_chosenWeakPartial
       (α := α) (u := u) hu_smooth hu_support
   have hΛ_smoothTop : ContDiff ℝ (⊤ : ℕ∞) Λ := hΛ_smooth
   have hΛ_compact : HasCompactSupport Λ :=
-    DiffChartBilinearH1ComplResidualMemW1p.chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M)
+    DiffChartBilinearH1ComplResidualMemW1p.hasCompactSupport_chartPushedRaw_of_tsupport_subset_source (I := I) (M := M)
       (α := α) (f := u) hu_support
   have hΛ_tsupp_in_Ω : tsupport Λ ⊆ Ω :=
     tsupport_chartPushedRaw_subset_chartTargetEuclid (I := I) (M := M)

@@ -266,7 +266,7 @@ theorem exists_capWindow_age_bound_of_scalar_le_along_trace :
 
 variable (H : RetainedCoreHistory.{u})
 
-theorem initialMetric_inner_le_exp_of_normSq_le_at (K : ObservedHistory.{u})
+theorem initialMetric_inner_le_exp_of_normSq_le (K : ObservedHistory.{u})
     (t : Icc (0 : ℝ) K.horizon) (x : (K.stage (K.activeStage t)).Carrier) {C : ℝ}
     (hbound : ∀ r ∈ Icc (K.time (K.activeStage t)) (t : ℝ),
       normSq0S (K.stageMetric (K.activeStage t) r) x 4
@@ -288,7 +288,7 @@ private theorem exp_metric_distortion_compose (L a b c v : ℝ) :
   congr 2
   ring
 
-theorem sqrt_exp_metric_distortion (L T : ℝ) :
+theorem sqrt_exp_eighteen_mul_eq_exp_nine_mul (L T : ℝ) :
     Real.sqrt (Real.exp (18 * L * T)) = Real.exp (9 * L * T) := by
   rw [show 18 * L * T = 9 * L * T + 9 * L * T by ring,
     Real.exp_add, Real.sqrt_mul_self (Real.exp_pos _).le]
@@ -349,7 +349,7 @@ private theorem backwardSurvivorInitialMetric_inner_le_exp_at (K : ObservedHisto
     rw [BackwardPointTrace.endpoint_eq] at heq
     exact heq.symm.le.trans hb
   have h1 := ObservedHistory.backwardSurvivorInitialMetric_inner_le_exp K hle q hb1 w
-  have h2 := initialMetric_inner_le_exp_of_normSq_le_at K t q.val hb2 w
+  have h2 := initialMetric_inner_le_exp_of_normSq_le K t q.val hb2 w
   rw [Real.sqrt_sq hL] at h1 h2
   rw [SmoothRiemannianMetric.restrictOpen_inner]
   calc _ ≤ _ := h1
@@ -536,7 +536,7 @@ theorem exists_cap_capture_of_ball_point_without_trace_of_scalar_le {p : CutoffP
       ((t : ℝ) - H.toHistory.time j.succ))) =
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
         ((t : ℝ) - H.toHistory.time j.succ)) := by
-    exact sqrt_exp_metric_distortion _ _
+    exact sqrt_exp_eighteen_mul_eq_exp_nine_mul _ _
   set dd := Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) *
       ((t : ℝ) - H.toHistory.time j.succ)) * r with hdd
   have hnear : riemannianEDistOf (H.toHistory.initialMetric j.succ)
@@ -667,7 +667,7 @@ theorem exists_isTracedRegion_or_capWindowPoint_of_scalar_le_along_traces :
     exact hscal y hyB u' huj hu't (A.restrictFirst (le_of_eq hau'.symm)
       (H.toHistory.activeStage_mono hu't)) v hu'v hvt
 
-theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
+theorem sqrt_exp_metric_distortion_rescale {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < R) :
     Real.sqrt (8 * (Q * R)) * Real.exp (9 * (K * (Q * R)) * (T / R)) * (A / Real.sqrt R) =
       Real.sqrt (8 * Q) * Real.exp (9 * K * Q * T) * A := by
   have hsR : 0 < Real.sqrt R := Real.sqrt_pos.mpr hR
@@ -677,7 +677,7 @@ theorem sqrt_mul_exp_mul_div_sqrt_eq {K Q R T A : ℝ} (hQ : 0 ≤ Q) (hR : 0 < 
   rw [h1, h2]
   field_simp
 
-theorem two_mul_mul_one_sub_le_of_le {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
+theorem two_mul_mul_one_sub_le_of_thetaCap_bounds {c T Q R θcap : ℝ} (hc : 0 < c) (hT : 0 < T)
     (hQ : 0 < Q) (hR : 0 < R) (hθ4 : 1 / 4 ≤ θcap) (hθ : 1 - c / (8 * T * Q) ≤ θcap) :
     2 * (Q * R) * (T / R) * (1 - θcap) ≤ c * θcap := by
   have h1 : 2 * (Q * R) * (T / R) = 2 * Q * T := by field_simp
@@ -750,12 +750,12 @@ theorem exists_isTracedRegion_or_capWindowPoint_at_scale :
   have hwin' : 2 * StandardCap.transitionEnd + Real.sqrt (8 * (Q * R)) *
       Real.exp (9 * (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * (Q * R)) * ((t : ℝ) - u)) *
         (A / Real.sqrt R) < Dcap := by
-    rw [htu, sqrt_mul_exp_mul_div_sqrt_eq hQ.le hR]
+    rw [htu, sqrt_exp_metric_distortion_rescale hQ.le hR]
     exact hwin
   have h := hD H p₀ δbound ρbound records hfam hδb hRp hmp hζp qcan a₀ hqcan hHI hlow hbirth haq
     phi hphi hpinch u t hut hlast hslabs hcurrent hfinal y (Q * R) (A / Real.sqrt R) Dcap θcap
     (div_pos hA (Real.sqrt_pos.mpr hR)) (by linarith) hQR (by linarith) hθΘ hDc hscal hwin'
-    (by rw [htu]; exact two_mul_mul_one_sub_le_of_le hc hT hQ hR hθ4 hθ)
+    (by rw [htu]; exact two_mul_mul_one_sub_le_of_thetaCap_bounds hc hT hQ hR hθ4 hθ)
   rwa [htu] at h
 
 end RetainedCoreHistory

@@ -113,7 +113,7 @@ theorem slim_submersion (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 10
   have h1 : (1 - (1 : ℝ)) • cgpGlobalMap P.toLocalChartFamily P.zero p + (1 : ℝ) • C.E p =
       C.E p := by
     rw [sub_self, zero_smul, zero_add, one_smul]
-  obtain ⟨hpi, hη, -⟩ := C.gaf06_slim_G47 hc i p 1 ⟨zero_le_one, le_rfl⟩
+  obtain ⟨hpi, hη, -⟩ := C.slim_cutoff_and_coordinate_of_marker_ratio hc i p 1 ⟨zero_le_one, le_rfl⟩
     (by rw [h1]; exact hm) (by rw [h1]; exact hr.le)
   refine ⟨⟨hpi, by nlinarith only [hη, hΔ1]⟩, ?_⟩
   obtain ⟨H, hH, hder⟩ := C.slim_derivative

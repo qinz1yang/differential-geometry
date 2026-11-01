@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthR4AssembleP6DP4E
-import DifferentialGeometry.Analysis.Calculus.P6DepthR4DiagP6DP4E2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionCenterFamily
+import DifferentialGeometry.Analysis.Calculus.DiagonalSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6StageStabP6ST
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalWitnessStability
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Topology.Sequences.UniformEventually
 

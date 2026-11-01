@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BcadLateCgP6S3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalCondP6FCSlice
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVCondCgP6S3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceBoundedCurvatureComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateComparisonSliceDichotomy
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalScalarControlWithVariableThreshold
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -448,7 +448,7 @@ theorem ObservedHistory.hbcadC_lateHI_of_slice_data_cond
   refine hB K σ y R hRpos hR1 ?_
   intro A Dd hA hDd
   obtain ⟨QB, Dcap, D₂, Rad, Bw, hQB, hD₂, hcore⟩ :=
-    ObservedHistory.hsliceR_lateHI_core_final_P6HF hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI
+    Topology.ObservedHistory.hsliceR_lateHI_core_terminalSlab hεle hκ hphi hCg hη₃ hLc hfin hG recordsF hHI
       hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y R hRpos hqR hT₀
       Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV A Dd hA hDd
   refine ⟨QB, Dcap, D₂, hQB, hD₂, fun φ hφ σ₁ σ₂ h12 hσ₂ Dw hDw T Kc hT hKc htr => ?_⟩

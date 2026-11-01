@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGoodCg
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstExitFinalP6M6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVFinalP6HF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalScalarControlWithVariableThreshold
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceScalarCeiling
 
 set_option autoImplicit false
@@ -180,7 +180,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
         ((KH.toHistory.event e).incoming.flow.base.metric t) (A.point e.castSucc hka hkσ)
           (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) →
         (KH.toHistory.event e).incoming.flow.scalar t w ≤ 3 * (2 * (Qb * R)) := fun w0 hw0 =>
-      scalar_le_on_ball_of_gradient_bound_P6L (KH.toHistory.event e).incoming.flow hC2 hQ0 U hU
+      scalar_le_on_ball_of_gradient_bound_on_region (KH.toHistory.event e).incoming.flow hC2 hQ0 U hU
       (fun w hwU hw v => by
         have hRw : Cg * R ≤ (KH.toHistory.event e).incoming.flow.scalar t w := by linarith
         have hg := gradient_of_hgood_slab_Cg (Ctime' := Ctime') hC2 KH.toHistory haT hσT has
@@ -237,7 +237,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
           (localPropagationRadius C2' / Real.sqrt (2 * (Qb * R))) →
         ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w ≤
           3 * (2 * (Qb * R)) := fun w0 hw0 =>
-      scalar_le_on_ball_of_gradient_bound_P6L
+      scalar_le_on_ball_of_gradient_bound_on_region
       ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow hC2 hQ0 U hU
       (fun w hwU hw v => by
         have hRw : Cg * R ≤
@@ -259,7 +259,7 @@ theorem hRicC_top_of_hgood_ceiling {eps C1' C2' : ℝ} {Ctime' : ℝ≥0}
       have h := hball w (hw'.le.trans (ENNReal.ofReal_le_ofReal hℓρ))
       change ((KH.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl).flow.scalar t w ≤ _
       linarith
-    exact KH.toHistory.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀ hpin h1 h2
+    exact KH.toHistory.ricciTensor_le_of_seed_trace_or_scalar_bound haT hsmall hclock seedTrace ha₀ hpin h1 h2
       (A.point (Fin.last KH.toHistory.eventCount) hka hkσ) (Q := R) (C := 6 * Qb) hR hℓ hKℓ hℓr hKr
       (by linarith) hKC hkt (show (aSeed : ℝ) ≤ t from haS.trans hatI) (htσ.le.trans hσT) hRt
       hscal w ξ hw

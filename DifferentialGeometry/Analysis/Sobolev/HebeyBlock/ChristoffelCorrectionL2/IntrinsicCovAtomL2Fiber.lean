@@ -41,7 +41,7 @@ private local instance intrinsicCovAtomTensorRSRiemannianNormedAddCommGroup
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
-lemma covAtom_pouTsupport_subset_chartSource (α : M) :
+lemma tsupport_chartAtlasPOU_subset_chartAt_source (α : M) :
     tsupport (fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
       (chartAt H α).source :=
@@ -101,7 +101,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
       tsupport (fun x : M =>
           ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x) ⊆
         (chartAt H α).source :=
-    covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+    tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
   obtain ⟨Cop, hCop_pos, hCop_bound⟩ :=
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
@@ -279,7 +279,7 @@ theorem exists_eLpNorm_pou_mul_sum_fiber_chart_cov_le_const_mul_h1Norm
     have hsub : tsupport ρ ⊆ (chartAt H α).source := by
       rw [show ρ = fun x : M =>
         ((chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯) : M → ℝ) x by rfl]
-      exact covAtom_pouTsupport_subset_chartSource (I := I) (M := M) α
+      exact tsupport_chartAtlasPOU_subset_chartAt_source (I := I) (M := M) α
     have h_pou : ContinuousOn ρ (tsupport ρ) := by
       exact ((chartAtlasPOU I M α).contMDiff.continuous).continuousOn
     have h_sumsq : ContinuousOn

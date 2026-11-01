@@ -47,7 +47,7 @@ omit [NeZero (Module.finrank ℝ E)] in
 theorem isGeodesicOn_Iio_extend
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {b : ℝ}
     (hγ : IsGeodesicOn (I := I) g γ (Set.Iio b))
-    (hcont : HasEndpointContinuation (I := I) g γ b) :
+    (hcont : hasGeodesicExtension (I := I) g γ b) :
     ∃ (γ' : ℝ → M) (b' : ℝ), b < b' ∧
       IsGeodesicOn (I := I) g γ' (Set.Iio b') ∧
       (∀ t < b, γ' t = γ t) := by
@@ -77,7 +77,7 @@ theorem isGeodesicOn_Ici_of_endpointContinuation
     (hcont : ∀ (γ : ℝ → M) (b : ℝ), 0 < b →
       IsGeodesicOn (I := I) g γ (Set.Iio b) →
       (∀ t < b₀, t < b → γ t = γ₀ t) →
-      HasEndpointContinuation (I := I) g γ b) :
+      hasGeodesicExtension (I := I) g γ b) :
     ∃ γ : ℝ → M,
       IsGeodesicOn (I := I) g γ (Set.Ici (0 : ℝ)) ∧
       (∀ t, t < b₀ → γ t = γ₀ t) := by
@@ -140,7 +140,7 @@ theorem isGeodesicOn_Ici_of_endpointContinuation
       obtain ⟨a, ha, hab⟩ := hbS
       exact hΓ_geo_at a ha t (lt_of_lt_of_eq htb hab.symm)
     have hagree_s : ∀ t < b₀, t < s → Γ t = γ₀ t := fun t ht _ => hΓ_agree t ht
-    have hcont_s : HasEndpointContinuation (I := I) g Γ s :=
+    have hcont_s : hasGeodesicExtension (I := I) g Γ s :=
       hcont Γ s hs_pos hΓ_geo_Iios hagree_s
     obtain ⟨Γ', s', hss', hΓ'_geo, hΓ'_agree⟩ :=
       isGeodesicOn_Iio_extend (I := I) g hΓ_geo_Iios hcont_s
@@ -256,7 +256,7 @@ theorem isGeodesicOn_Ioo_extend
     (g : SmoothRiemannianMetric I M) {γ : ℝ → M} {a₀ b : ℝ} (ha₀b : a₀ < b)
     (hγ : IsGeodesicOn (I := I) g γ (Set.Ioo a₀ b))
     (hγ_cont : ContinuousOn γ (Set.Ioo a₀ b))
-    (hcont : HasEndpointContinuation (I := I) g γ b) :
+    (hcont : hasGeodesicExtension (I := I) g γ b) :
     ∃ (γ' : ℝ → M) (b' : ℝ), b < b' ∧
       IsGeodesicOn (I := I) g γ' (Set.Ioo a₀ b') ∧
       ContinuousOn γ' (Set.Ioo a₀ b') ∧
@@ -357,7 +357,7 @@ theorem isGeodesicOn_Ioi_of_endpointContinuation
       IsGeodesicOn (I := I) g γ (Set.Ioo a₀ b) →
       ContinuousOn γ (Set.Ioo a₀ b) →
       (∀ t < b₀, t < b → γ t = γ₀ t) →
-      HasEndpointContinuation (I := I) g γ b) :
+      hasGeodesicExtension (I := I) g γ b) :
     ∃ γ : ℝ → M,
       IsGeodesicOn (I := I) g γ (Set.Ioi a₀) ∧
       ContinuousOn γ (Set.Ioi a₀) ∧
@@ -443,7 +443,7 @@ theorem isGeodesicOn_Ioi_of_endpointContinuation
       have hcw := hΓ_cont_at a ha t ht.1 (lt_of_lt_of_eq htb hab.symm)
       exact hcw.mono (fun u hu => hu.1)
     have hagree_s : ∀ t < b₀, t < s → Γ t = γ₀ t := fun t ht _ => hΓ_agree t ht
-    have hcont_s : HasEndpointContinuation (I := I) g Γ s :=
+    have hcont_s : hasGeodesicExtension (I := I) g Γ s :=
       hcont Γ s hs_pos hΓ_geo_Ioos hΓ_cont_Ioos hagree_s
     obtain ⟨Γ', s', hss', hΓ'_geo, hΓ'_cont, hΓ'_agree⟩ :=
       isGeodesicOn_Ioo_extend (I := I) g ha₀_lt_s hΓ_geo_Ioos hΓ_cont_Ioos hcont_s
@@ -498,7 +498,7 @@ theorem isGeodesicOn_Ioo_of_endpointContinuation
       IsGeodesicOn (I := I) g γ (Set.Ioo a₀ b) →
       ContinuousOn γ (Set.Ioo a₀ b) →
       (∀ t < b₀, t < b → γ t = γ₀ t) →
-      HasEndpointContinuation (I := I) g γ b) :
+      hasGeodesicExtension (I := I) g γ b) :
     ∃ γ : ℝ → M,
       IsGeodesicOn (I := I) g γ (Set.Ioo a₀ B) ∧
       ContinuousOn γ (Set.Ioo a₀ B) ∧
@@ -509,7 +509,7 @@ theorem isGeodesicOn_Ioo_of_endpointContinuation
       IsGeodesicOn (I := I) g γ (Set.Ioo a₀ b) →
       ContinuousOn γ (Set.Ioo a₀ b) →
       (∀ t < b₀, t < b → γ t = γ₀ t) →
-      HasEndpointContinuation (I := I) g γ b := by
+      hasGeodesicExtension (I := I) g γ b := by
     intro γ b hb hγ hγ_cont hagree
     by_cases hbB : b < B
     · exact hcont γ b hb hbB hγ hγ_cont hagree
@@ -543,7 +543,7 @@ theorem isGeodesicOn_Ici_of_complete_Ioo
       IsGeodesicOn (I := I) g γ (Set.Ioo a₀ b) →
       ContinuousOn γ (Set.Ioo a₀ b) →
       (∀ t < b₀, t < b → γ t = γ₀ t) →
-      HasEndpointContinuation (I := I) g γ b := by
+      hasGeodesicExtension (I := I) g γ b := by
     intro γ b hb hγ hγ_cont hagree
     obtain ⟨c, hc_nonneg, hγ_smooth, hSpeedBound, hSpeedSq⟩ :=
       hreg γ b hb hγ hγ_cont (fun t _ ht_b₀ ht_b => hagree t ht_b₀ ht_b)

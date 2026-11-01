@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacket
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollar
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPackets
 import DifferentialGeometry.Geometry.Metric.NormalizedCenter
 
@@ -55,10 +55,10 @@ structure LocalChartPacketsD (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X]
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+    ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
         (fun x => Fs x / ρ j), P.toEdgeChart = c
 
-theorem normalized_volume_and_derivatives_LC87 {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
+theorem volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     [RiemannianBundle (fun x : X => TangentSpace 𝓘(ℝ, E3) x)] [IsRiemannianManifold 𝓘(ℝ, E3) X]
     [IsContinuousRiemannianBundle E3 (fun x : X => TangentSpace 𝓘(ℝ, E3) x)]
@@ -163,7 +163,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
             (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
             (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
               dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-            ∃ P : EdgeDiskPacket gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
               P.toEdgeChart = c))
     {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
@@ -209,7 +209,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
           (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
           (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
             dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-        ∃ P : EdgeDiskPacket gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+        ∃ P : EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
           P.toEdgeChart = c) := by
     rcases Je.eq_empty_or_nonempty with hJe | hJne
     · refine ⟨fun _ => 0, fun _ => le_rfl, (LipschitzWith.const (0 : ℝ)).weaken bot_le,
@@ -229,7 +229,7 @@ theorem edgeDiskFamily_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a : ℝ} {K 
     obtain ⟨p₀, hp₀⟩ := hJne
     have : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric p₀
     have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
-      normalized_volume_and_derivatives_LC87 g hEnorm (p := p) (hρpos p)
+      volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric g hEnorm (p := p) (hρpos p)
         (K := K) Acurv hab (hvol0 p (hJefin.mem_toFinset.mp hp)) (hder0 p (hJefin.mem_toFinset.mp hp))
     obtain ⟨F, hF0, hFL, hFc⟩ := hE X g hEnorm o ρ hρpos hJefin.toFinset
       (by rw [Set.Finite.toFinset_nonempty]; exact ⟨p₀, hp₀⟩)

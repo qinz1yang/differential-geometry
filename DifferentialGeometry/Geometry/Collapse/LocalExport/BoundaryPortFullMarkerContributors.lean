@@ -40,28 +40,28 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 theorem dist_lt_of_fullMarker_and_meet (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
-    {I : Type*} (ι : I → CGPMarkerIndex_BAUGP L) (t : Finset (BlockTag L Z))
-    (ht : ∀ i, cgpMarkerTag_BAUGP L Z (ι i) ∈ t) (core : I → Set X)
-    (hcore : ∀ i, core i ⊆ ball (cgpMarkerCentre_BAUGP L (ι i))
-      (cgpMarkerDomain_BAUGP L (ι i) * ρ (cgpMarkerCentre_BAUGP L (ι i))))
-    (hplateau : ∀ i p, p ∈ core i → cgpMarkerCutoff_BAUGP L (ι i) p = 1) (cloud : Set X)
+    {I : Type*} (ι : I → MarkerIndex L) (t : Finset (BlockTag L Z))
+    (ht : ∀ i, markerTag L Z (ι i) ∈ t) (core : I → Set X)
+    (hcore : ∀ i, core i ⊆ ball (markerCentre L (ι i))
+      (markerDomain L (ι i) * ρ (markerCentre L (ι i))))
+    (hplateau : ∀ i p, p ∈ core i → markerCutoff L (ι i) p = 1) (cloud : Set X)
     (hcover : ∀ p ∈ cloud, ∃ i, p ∈ core i) {εc σ : ℝ} (hε : 0 < εc) (hσ : 0 ≤ σ)
     (hσε : σ ≤ εc / 10000) {px pu : X} (hpx : px ∈ cloud) (hpu : pu ∈ cloud) (i : I)
-    (hfullx : cgpMarker_BAUGP L Z (ι i) (projectedGlobalMap L Z t px) = ρ (cgpMarkerCentre_BAUGP L (ι
+    (hfullx : markerValue L Z (ι i) (projectedGlobalMap L Z t px) = ρ (markerCentre L (ι
         i)))
     (hmeet : (closedBall (projectedGlobalMap L Z t pu) (80 * εc⁻¹ * (σ * ρ pu)) ∩
       ball (projectedGlobalMap L Z t px) (8 * εc⁻¹ * (σ * ρ px))).Nonempty) :
-    dist (projectedGlobalMap L Z t pu) (projectedGlobalMap L Z t px) < ρ (cgpMarkerCentre_BAUGP L (ι
+    dist (projectedGlobalMap L Z t pu) (projectedGlobalMap L Z t px) < ρ (markerCentre L (ι
         i)) / 50 := by
   obtain ⟨hs, hfull, -, -⟩ :=
     marker_scale_on_projected_cloud L Z hΔ hΛ hsmall ι t ht core hcore hplateau cloud hcover
   exact contributor_dist_lt_fiftieth_of_full_marker (P := cloud)
-    (fun z => projectedGlobalMap L Z t z.1) (fun z => ρ z.1) (fun i => cgpMarker_BAUGP L Z (ι i))
-    (fun i => ρ (cgpMarkerCentre_BAUGP L (ι i))) (fun _ => hρ _)
-    (fun i => lipschitzWith_cgpMarker_BAUGP L Z (ι i)) (fun z => hfull _ ⟨z.1, z.2, rfl⟩)
+    (fun z => projectedGlobalMap L Z t z.1) (fun z => ρ z.1) (fun i => markerValue L Z (ι i))
+    (fun i => ρ (markerCentre L (ι i))) (fun _ => hρ _)
+    (fun i => lipschitzWith_markerValue L Z (ι i)) (fun z => hfull _ ⟨z.1, z.2, rfl⟩)
     (fun i z hz => hs i z.1 hz) hε hσ hσε ⟨px, hpx⟩ ⟨pu, hpu⟩ i hfullx hmeet
 
-theorem cgpProjMap_univ_GAF_BAUGP : projectedGlobalMap L Z Finset.univ = globalBlockMap L Z := by
+theorem projectedGlobalMap_univ : projectedGlobalMap L Z Finset.univ = globalBlockMap L Z := by
   funext p
   refine PiLp.ext fun a => ?_
   simp only [projectedGlobalMap, blockRestrict_apply, Finset.mem_univ, ite_true]

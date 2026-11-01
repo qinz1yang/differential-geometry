@@ -50,7 +50,7 @@ theorem contMDiff_cgpGlobalMap_family
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
       (globalBlockMap L Z) :=
-  contMDiff_cgpGlobalMap_BAUGP L Z hΔ he fun _ hj =>
+  contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball L Z hΔ he fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 theorem row_family
@@ -58,10 +58,10 @@ theorem row_family
     (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
         (globalBlockMap L Z) ∧
-      (∀ p, (globalBlockMap L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p) ∧
-      (∀ p, ‖(globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ =
+      (∀ p, (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p) ∧
+      (∀ p, ‖(globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst‖ =
           ρ p * edgeHeight L p * edgeMarker L p ∧
-        (globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).snd = ρ p * edgeMarker L p) ∧
+        (globalBlockMap L Z p (edgeMarkerBlockTag L Z)).snd = ρ p * edgeMarker L p) ∧
       (∀ p, 0 ≤ edgeHeight L p) ∧
       (∀ p, edgeMarker L p = cgpEdgeH (edgeHeight L p / Δ) *
         cfsRamp lc87EdgeTransition (1 / 2) 1
@@ -69,15 +69,15 @@ theorem row_family
       (∀ u, cgpEdgeH u ∈ Icc (0 : ℝ) 1) ∧
       (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u) ∧
       (∀ (j : L.edgeB.finite_centres.toFinset) p,
-        (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).fst =
+        (globalBlockMap L Z p (edgeBlockTag L Z j)).fst =
             (ρ j * L.edgeB.cutoff j p) • planeAxis (L.edgeB.coord j p) ∧
-          (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).snd =
+          (globalBlockMap L Z p (edgeBlockTag L Z j)).snd =
             ρ j * L.edgeB.cutoff j p) ∧
       (∀ j p, L.edgeB.cutoff j p ∈ Icc (0 : ℝ) 1) ∧
       (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edgeB.cutoff j p = 0) ∧
       (∀ j ∈ L.edgeB.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edgeB.coord j p| < 8 * Δ →
         L.edgeB.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (edgeHeight L p / Δ)) :=
-  cgp01_row_BAUGP L Z hΔ he fun _ hj =>
+  globalBlockMap_contMDiff_and_edge_rows L Z hΔ he fun _ hj =>
     (L.tsupport_edgeB_cutoff_subset hΛ hΔ hμ hτ hΔΛ hj).2.2
 
 end Generic
@@ -111,7 +111,7 @@ theorem scaleTag_eq_cgpScaleTag :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.scaleTag = cgpScaleTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
+    S.scaleTag = scaleBlockTag S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
 theorem edgeTag_eq_cgpEdgeTag :
@@ -120,7 +120,7 @@ theorem edgeTag_eq_cgpEdgeTag :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    S.edgeTag = cgpEdgeTag_BAUGP S.family.toLocalPacketsOnB S.family.zero :=
+    S.edgeTag = edgeMarkerBlockTag S.family.toLocalPacketsOnB S.family.zero :=
   rfl
 
 theorem interiorMapOn_eq_cgpGlobalMap :
@@ -192,7 +192,7 @@ theorem interiorMapOn_scale (x : W.pieceInterior ⊤) :
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rw [S.interiorMapOn_eq_cgpGlobalMap]
-  exact cgpGlobalMap_scale_BAUGP S.family.toLocalPacketsOnB S.family.zero x
+  exact globalBlockMap_scaleBlockTag_snd S.family.toLocalPacketsOnB S.family.zero x
 
 end BoundarySupplyCore
 

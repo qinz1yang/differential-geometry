@@ -86,7 +86,7 @@ theorem edge_value_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧ η ≤ 1 / 2 ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs ζ Λz : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
@@ -114,7 +114,7 @@ theorem edge_value_edgeB {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
         ∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
           |(P.height bb y - P.height bb j) / ρ j -
-            a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ := by
+            a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ := by
   obtain ⟨σ, hσ, hσ1, η, hη, hη2, h⟩ := exists_sign_raw_alignment hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, hη2, ?_⟩
   intro W _ g K A w₀ εB P ρ hρ Λ β σs Kf σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V n vs ζ Λz ĝ hK

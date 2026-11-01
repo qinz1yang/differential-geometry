@@ -90,7 +90,7 @@ theorem ricciFirstTraceAt_of_frame
     using hRic x i j
 
 omit [DecidableEq Idx] in
-theorem ricciComp_eq_firstTrace_rm04_frame
+theorem ricciCompAt_eq_sum_riemannCurvatureComp_of_firstTrace
     (Ric : Tensor02Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (gInv : InverseMetricComponents M Idx)
@@ -123,7 +123,7 @@ theorem scalarTraceAt_of_frame
     tensor02ToField, IsLocalFrameOn.toBasisAt_coe] using hScalar x
 
 omit [DecidableEq Idx] in
-theorem ricciComp_eq_trace_rm04_frame
+theorem ricciCompAt_eq_sum_riemannCurvatureComp_of_trace
     (Ric : Tensor02Section (I := I) (M := M))
     (Rm04 : Tensor04Section (I := I) (M := M))
     (gInv : InverseMetricComponents M Idx)

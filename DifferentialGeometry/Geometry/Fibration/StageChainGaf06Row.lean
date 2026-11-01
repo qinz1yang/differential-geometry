@@ -29,7 +29,7 @@ namespace Gaf02ChainEJA
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
 
-theorem gaf06_row_GAFD (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
+theorem marker_cutoff_and_coordinate_bounds (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj) :
     (∀ ℓ : ℝ, 1 ≤ ℓ → ∀ (i : CGPMarkerIndex P.toLocalChartFamily) (p : X), ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ (cgpMarkerCentre P.toLocalChartFamily i) <
         blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)

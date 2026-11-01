@@ -27,11 +27,11 @@ def torC1_packets
     ChartPacketsWithZeroSublevelTypes (Tor torPeriodsC1) (torMetric torPeriodsC1)
       (torMS_hmetric torPeriodsC1) (fun _ => (1 : ℝ)) (fun _ => one_pos) 0
       torBetaC1 1 0 0 0 0 (1 / 1000) (1 / 1000) 0 0 0 0 0 0 0 (1 / 10) 0 0 0 0 0 0 0 0 oM :=
-  torPacketsC14Z_FXC1 torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
+  torusChartFamilyWithZeroSublevelTypes torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
     (by simp [torBetaC1]) (by simp [torBetaC1])
-    (by rw [torC1_L2_FXC1]; simp [torBetaC1])
+    (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; simp [torBetaC1])
     (by rw [torC1_planePeriod]; simp [torBetaC1]; norm_num)
-    80000000 torC1 torC1_L1_FXC1 torC1_hβ3 (by norm_num) (by norm_num)
+    80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million torC1_hβ3 (by norm_num) (by norm_num)
     (by norm_num) (by norm_num) oM
 
 variable (oM : ManifoldOrientation 𝓘(ℝ, E3) (Tor torPeriodsC1) 3)

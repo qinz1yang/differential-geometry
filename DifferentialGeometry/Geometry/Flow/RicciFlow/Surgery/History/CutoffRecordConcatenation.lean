@@ -373,7 +373,7 @@ private theorem append_core_event_old_heq
     HEq ((H.appendEvent hs E hi).coreEvent i.castSucc) (H.coreEvent i) := by
   change HEq (H.extendCoreEventFamily E i.castSucc) (H.coreEvent i)
   rw [H.extendCoreEventFamily_castSucc]
-  exact retainedCoreEvent_heq_transport _ _ _ _ _
+  exact retainedCoreEvent_transport_heq _ _ _ _ _
 
 private theorem append_core_event_last_heq
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
@@ -385,7 +385,7 @@ private theorem append_core_event_last_heq
     HEq ((H.appendEvent hs E hi).coreEvent (Fin.last H.eventCount)) E := by
   change HEq (H.extendCoreEventFamily E (Fin.last H.eventCount)) E
   rw [H.extendCoreEventFamily_last]
-  exact retainedCoreEvent_heq_transport _ _ _ _ _
+  exact retainedCoreEvent_transport_heq _ _ _ _ _
 
 structure AffineEventPrefix
     (K J : RetainedCoreHistory.{u}) (c : ℝ) (offset : ℕ)
@@ -409,7 +409,7 @@ theorem AffineEventPrefix.incoming_metric_heq
     (j : Fin n.val) (t : ℝ) :
     HEq ((J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩).incoming.flow.base.metric t)
       ((K.coreEvent (j.castLE (by omega))).incoming.flow.base.metric (t - c)) := by
-  exact heq_retainedCoreEvent_incoming_metric
+  exact incoming_metric_heq_of_retainedCoreEvent_heq
     (E := J.coreEvent ⟨offset + j.val, by have := A.count_eq; omega⟩)
     (F := translate_retained_event (K.coreEvent (j.castLE (by omega))) c)
     (A.stage_eq j.castSucc) (A.stage_eq j.succ)
@@ -786,7 +786,7 @@ private theorem affine_prefix_step
         exact (append_core_event_last_heq L.history
           (concatStepEvent i L).incoming.lt (concatStepEvent i L)
           (concatStepEvent_init i L)).trans
-          (retainedCoreEvent_heq_transport _ _ _ _ _)
+          (retainedCoreEvent_transport_heq _ _ _ _ _)
     | cast j =>
         let k : Fin L.history.eventCount := ⟨H.eventCount + j.val, by
           have := A.count_eq
@@ -1166,7 +1166,7 @@ private def translate_cutoff_fields
     obtain ⟨x, hx, h1, h2⟩ := R'.retained_meets_protected c₁ hc₁
     exact ⟨x, hx, h1, by rw [hp]; exact h2⟩
 
-theorem metric_event_heq_of_retained_event_heq
+theorem metricCutCapEvent_heq_of_retainedCoreEvent_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     {E : RetainedCoreEvent P Q a s} {E' : RetainedCoreEvent P' Q' a' s'}
@@ -1203,7 +1203,7 @@ def AffineEventPrefix.translateRecord
     (F' := fun {δ} {k} N r => @IncomingBackwardNeck J.toHistory (A.eventIndex i) δ k N r)
     (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ)
-    (metric_event_heq_of_retained_event_heq
+    (metricCutCapEvent_heq_of_retainedCoreEvent_heq
       (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i))
     (fun hN B => B _ hN) R')
@@ -1261,7 +1261,7 @@ theorem AffineEventPrefix.translateRecord_canonical
   exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     (A.stage_eq i.castSucc) (A.stage_eq i.succ)
     (A.time_eq i.castSucc) (A.time_eq i.succ)
-    (metric_event_heq_of_retained_event_heq
+    (metricCutCapEvent_heq_of_retainedCoreEvent_heq
       (A.stage_eq i.castSucc) (A.stage_eq i.succ)
       (A.time_eq i.castSucc) (A.time_eq i.succ) (A.event_heq i))
     rfl rfl rfl rfl
@@ -1279,12 +1279,12 @@ def RawInitialPrefix.transportRecord
     (F' := fun {δ} {k} N r => @IncomingBackwardNeck J.toHistory (i.castLE I.count_le) δ k N r)
     (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ)
-    (metric_event_heq_of_retained_event_heq
+    (metricCutCapEvent_heq_of_retainedCoreEvent_heq
       (I.stage_eq i.castSucc) (I.stage_eq i.succ)
       (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i))
     (fun hN B => IncomingBackwardNeck.ofInitialEmbedding I.count_le
       I.time_eq I.stage_eq
-      (fun j => metric_event_heq_of_retained_event_heq
+      (fun j => metricCutCapEvent_heq_of_retainedCoreEvent_heq
         (I.stage_eq j.castSucc) (I.stage_eq j.succ)
         (I.time_eq j.castSucc) (I.time_eq j.succ) (I.event_heq j)) hN B)
     (CutoffFields.ofRecord R))
@@ -1313,7 +1313,7 @@ theorem RawInitialPrefix.transportRecord_canonical
   exact MetricCutCapEvent.PresentedStaticCap.hasCanonicalWindow_of_family_heq
     (I.stage_eq i.castSucc) (I.stage_eq i.succ)
     (I.time_eq i.castSucc) (I.time_eq i.succ)
-    (metric_event_heq_of_retained_event_heq
+    (metricCutCapEvent_heq_of_retainedCoreEvent_heq
       (I.stage_eq i.castSucc) (I.stage_eq i.succ)
       (I.time_eq i.castSucc) (I.time_eq i.succ) (I.event_heq i))
     rfl rfl rfl rfl R.static (I.transportRecord R).static

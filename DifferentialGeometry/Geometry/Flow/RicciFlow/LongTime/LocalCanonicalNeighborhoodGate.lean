@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilingDomC11CL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HPB3TruncP6KT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HlocHProducerP6LH
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixCanonicalLateCore
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
@@ -975,7 +975,7 @@ theorem false_of_local_coarse_canonical_neighborhood_gate :
   have hF8 := false_of_jointPrefix_finalRerun8_loc hkerF8 (ε := ε) hε hsmall hεA hεX hεN hεcone
     (C1 := C1) (C2 := C2) (Ctime := Ctime) hC2'
     (P := P) (g := g) (F := F) (q := q) T₀ Qt hgapJF8
-  exact hrestP_of_slots_gate_P6F4 (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
+  exact beyond_last_event_or_no_spatial_canonical_witness_of_slots_gate_and_neck_radius_bound (P := P) (g := g) (F := F) (q := q) (T₀ := T₀) (Qt := Qt)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
     (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)

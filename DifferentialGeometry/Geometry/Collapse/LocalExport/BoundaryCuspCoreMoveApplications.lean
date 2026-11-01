@@ -19,9 +19,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-structure BoundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
+structure BoundaryCuspCoreSpecWithRelativeMove (P : BoundaryCollar W g K A w₀ ε)
     (u v : Fin P.cusp.count → W.Carrier → ℝ) {ζ : Type*} (Zb : ζ → Set W.Carrier) : Prop
     extends BoundaryCuspCoreSpec P u v Zb where
   relative_move : ∀ b,
@@ -38,7 +38,7 @@ structure BoundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
       (fun x => (Φ x : W.Carrier)) '' {x : W.pieceInterior ⊤ | P.level b x = 40} =
         P.cuspFront b u v
 
-theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
+theorem boundaryCuspCoreSpecWithRelativeMove_of_approximate_boundary_coordinates (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
     (hBI : ∀ b x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -52,14 +52,14 @@ theorem boundaryCuspCoreSpecM_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε) (
     {ζ : Type*} (Zb : ζ → Set W.Carrier)
     (hZ : ∀ j (i : Fin P.cusp.count),
       Disjoint (Zb j) ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) :
-    BoundaryCuspCoreSpecM_BCG6K P u v Zb :=
+    BoundaryCuspCoreSpecWithRelativeMove P u v Zb :=
   { toBoundaryCuspCoreSpec :=
       boundaryCuspCoreSpec P hε hu hεd hc₃0 hc₃ hBI hBFM hBD hsep Zb hZ
     relative_move := fun b =>
       cuspCore_relative_move hε (hu b) hεd hc₃0 (register_R hεd hc₃) (hBI b)
         (hBFM b) (hBD b) }
 
-theorem original_cuspCore_relative_move_BCG6K (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem originalBoundaryU_V_cuspCore_relative_move (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) (b : Fin P.cusp.count) :
     letI := interiorCharted W
     ∃ (K' : Set (W.pieceInterior ⊤))
@@ -75,18 +75,18 @@ theorem original_cuspCore_relative_move_BCG6K (P : BoundaryCollarPacket W g K A 
         P.cuspFront b P.originalBoundaryU P.originalBoundaryV :=
   cuspCore_relative_move hε (P.contMDiff_originalBoundaryU b)
     (εd := 1 / 10000000) (c₃ := 1 / 1000000) (by norm_num) (by norm_num) (by norm_num)
-    (P.original_BI_BCG6K (by norm_num) b) (P.original_BFM_BCG6K b)
+    (P.originalBoundaryU_V_abs_sub_block_lt (by norm_num) b) (P.originalBoundaryV_eq_one_of_mem_safeBand b)
     (P.original (by norm_num) b)
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
-local instance connectedSpace_annulusCircleCarrier_move_BCG6K :
+local instance connectedSpace_annulusCircleCarrier_relative_move :
     ConnectedSpace annulusCircleCarrier.{u}.Carrier :=
   connectedSpace_productSet (Or.inl rfl)
 
-theorem doubleCusp_cuspCore_relative_move_BCG6K (K : ℕ) (hK : 2 ≤ K) :
+theorem doubleCusp_cuspCore_relative_move (K : ℕ) (hK : 2 ≤ K) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
-      ∃ P : BoundaryExportPacket annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
+      ∃ P : BoundaryCollarWithProductOrSeparation annulusCircleCarrier.{u} (doubleCuspMetric.{u} a ha) K A
           (1 / 6408) (1 / 1000),
         P.cusp.count = 2 ∧ ∀ b,
           letI := interiorCharted annulusCircleCarrier.{u}
@@ -101,7 +101,7 @@ theorem doubleCusp_cuspCore_relative_move_BCG6K (K : ℕ) (hK : 2 ≤ K) :
     (by norm_num) le_rfl (by norm_num) le_rfl
   refine ⟨a, ha, A, hA, P, hc, fun b => ?_⟩
   obtain ⟨K', Φ, hK', -, hid, -, hfront⟩ :=
-    P.toBoundaryCollarPacket.original_cuspCore_relative_move_BCG6K le_rfl b
+    P.toBoundaryCollar.originalBoundaryU_V_cuspCore_relative_move le_rfl b
   exact ⟨K', Φ, hK', hid, hfront⟩
 
 end DifferentialGeometry.Geometry.Collapse

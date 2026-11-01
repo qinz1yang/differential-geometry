@@ -23,7 +23,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-private theorem incomingSlab_cast_metric {P : OrientedThreeStage.{u}} {a b finish : ℝ}
+private theorem incomingSlab_cast_metric' {P : OrientedThreeStage.{u}} {a b finish : ℝ}
     (h : a = b) (G : P.IncomingSlab a finish) :
     (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
   cases h
@@ -136,7 +136,7 @@ theorem exists_stage_zero_window_of_initialIdentification (P₀ : OrientedThreeS
   have he0 : H.time 0 < H.stageEndTime 0 := by rw [htime0]; exact hθ.trans hθe
   obtain ⟨G, hG0, hGstage⟩ := ObservedHistory.exists_incomingSlab_stageMetric (H := H) 0 he0
   let G' : (H.stage 0).IncomingSlab 0 (H.stageEndTime 0) := htime0 ▸ G
-  have hG'metric : G'.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric htime0 G
+  have hG'metric : G'.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric' htime0 G
   have hG'0 : G'.flow.base.metric 0 = H.initialMetric 0 := by
     rw [hG'metric, ← htime0]
     exact hG0

@@ -51,11 +51,11 @@ theorem edgeFaceSet_inter_M₂_subset_frontier {Bs : Bases C.toChain}
     {p : W.Carrier} (hpM : p ∈ Kc.M₂) (hpℓ : p ∈ Kc.edgeFaceSet ℓ) : p ∈ frontier Kc.M₂ := by
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   obtain ⟨hG1', hG2', -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
-  have hG2 : frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-      (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := hG2'
-  have hM₁ : p ∈ C.toChain.M₁_BIFc := hpM.1
-  have hbd : p ∈ frontier C.toChain.M₁_BIFc → p ∈ frontier Kc.M₂ := fun hpf => by
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
+  have hG2 : frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+      (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) := hG2'
+  have hM₁ : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement := hpM.1
+  have hbd : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement → p ∈ frontier Kc.M₂ := fun hpf => by
     have hpS : p ∉ Kc.piece := fun hS => (hG1.subset ⟨hS, hpM⟩).2 hpf
     rw [hG2]
     exact Or.inl ⟨hpf, hpS⟩
@@ -69,7 +69,7 @@ theorem edgeFaceSet_inter_M₂_subset_frontier {Bs : Bases C.toChain}
       cases e <;> simp [CompactSlimChoice.arcEnd]
     have hyK : C.toChain.stageMap 2 p ∈ Kc.K₃ := hpy ▸ mem_iUnion.mpr ⟨j, _, hend, rfl⟩
     have hpS : p ∈ Kc.piece := ⟨hpX, hyK, p, ⟨hM₁, hpX⟩, rfl⟩
-    have hp1 : p ∈ frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1.subset ⟨hpS, hpM⟩
+    have hp1 : p ∈ frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1.subset ⟨hpS, hpM⟩
     rw [hG2]
     exact Or.inr hp1
 

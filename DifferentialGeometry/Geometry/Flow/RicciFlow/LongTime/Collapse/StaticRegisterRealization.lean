@@ -25,13 +25,13 @@ private theorem dite_pos_of_pos_VAL3 {p : Prop} [Decidable p] {f : p → ℝ}
   · exact hf h
   · exact one_pos
 
-theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_closed_realization_with_zero_curvature (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedThresholdsV2 D) :
-    ∃ T : ClosedThresholdsV2 D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
+    {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
+    ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ (∀ m, T.H m = (m : ℝ) + 2) ∧
       T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧ closedFamilyAt K Wseq gseq T := by
   classical
   have hnum100 : (0 : ℝ) < 1 / 100 := by norm_num
@@ -255,30 +255,30 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       threeSplittingExclusionThreshold_pos
   let circleUpT : ClosedStage D → ℝ → ℝ → ℝ → ℝ := fun st θs θe θ₂ =>
     min (U.circleUp st θs θe θ₂) (1 / 100)
-  let β₂UpT : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ := fun st ci β₃ =>
+  let β₂UpT : ClosedStage D → ClosedCircleParameters → ℝ → ℝ := fun st ci β₃ =>
     min (U.β₂Up st ci β₃) (B0 ci.γ)
-  let ΔLowT : ClosedStage D → ClosedCircleRequestsV2 → ℝ → ℝ → ℝ := fun st ci β₃ β₂ =>
+  let ΔLowT : ClosedStage D → ClosedCircleParameters → ℝ → ℝ → ℝ := fun st ci β₃ β₂ =>
     max (U.ΔLow st ci β₃ β₂) (max (D0 ci.γ ci.βc ci.γc) (504000 * (4000 / ci.γc) ^ 2))
-  let errorsUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ℝ := fun st ci ex =>
+  let errorsUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ℝ := fun st ci ex =>
     min (U.errorsUp st ci ex) (min (S0 ci.γ ci.βc ci.γc) (min (1 / 10 ^ 10)
       (posOr (ci.γc / 8000))))
-  let sectionUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+  let sectionUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
       ℝ := fun st ci ex co => min (U.sectionUp st ci ex co) (min (T0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ)
       (min (posOr ((co.ε ^ 2 / 2800) ^ 2)) (posOr ((ci.γc / 4000) ^ 2 / 3780))))
-  let lfr29WT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+  let lfr29WT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
       ClosedBorder → ℝ := fun st ci ex co bd =>
     min (U.lfr29W st ci ex co bd) (min (posOr (1 / (1000000 * ex.Δ)))
       (posOr (bd.τ * ex.Δ / 1000000000)))
-  let σcolUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedCoordErrors →
+  let σcolUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedCoordErrors →
       ClosedBorder → ClosedWeak → ℝ → ℝ := fun st ci ex co bd wk s =>
     min (U.σcolUp st ci ex co bd wk s) (min a₂ (min threeSplittingExclusionThreshold.{0, 0}
       (A0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ co.qe co.ε bd.μ bd.τ s wk.b' wk.s')))
-  let scaleUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 → ℝ :=
+  let scaleUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters → ℝ :=
     fun st ci ex er => min (U.scaleUp st ci ex er) (posOr (ci.γc / (1200000 * ex.Δ)))
-  let wUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 → ℝ → ℝ :=
+  let wUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters → ℝ → ℝ :=
     fun st ci ex er Λ => min (U.wUp st ci ex er Λ) (min (W0 ci.γ ci.βc ci.γc ex.β₂ ex.Δ
       er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol Λ) (WL er.σcol Λ))
-  let splitUpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let splitUpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ := fun st ci ex er sc =>
     min (U.splitUp st ci ex er sc) (min (posOr (er.s / 100000))
       (min (BC ci.γ ci.βc ci.γc ex.β₂ ex.Δ)
@@ -286,30 +286,30 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
           er.wk.s') (min (posOr (1 / (100 * ex.Δ)))
           (BD ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b'
             er.wk.s' er.σcol sc.Λ sc.w)))))
-  let β₁UpT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let β₁UpT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ := fun st ci ex er sc b =>
     min (U.β₁Up st ci ex er sc b) (BZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ
       er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve)
-  let T₀LowT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let T₀LowT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun st ci ex er sc b β₁ =>
     max (U.T₀Low st ci ex er sc b β₁) (20 * LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
       er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w b er.co.qs er.co.ve
       (closedβV3 β₁ ex) er.co.ζ er.co.ε₀)
-  let lpa02VT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let lpa02VT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ T₀ =>
     VV ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
       er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀ T₀ er.co.e₀
-  let tailLowT : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let tailLowT : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ClosedSplittings → ℝ → ℕ := fun st ci ex er sc sp Lmax =>
     max (U.tailLow st ci ex er sc sp Lmax) (TL ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε
       er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s' er.σcol sc.Λ sc.w sp.b er.co.qs er.co.ve
       (closedβV3 sp.β₁ ex) er.co.ζ er.co.ε₀ sp.T₀ er.co.e₀ Lmax)
-  let T : ClosedThresholdsV2 D := {
+  let T : ClosedCollapseThresholds D := {
     Nb := U.Nb, Nb_nonneg := U.Nb_nonneg, cw := U.cw, cw_nonneg := U.cw_nonneg
     circleUp := circleUpT
     circleUp_pos := fun st θs θe θ₂ => lt_min (U.circleUp_pos st θs θe θ₂) hnum100
     lc18 := min U.lc18 threeSplittingExclusionThreshold.{0, 0}
-    lc18_pos := lt_min U.lc18_pos hthr
+    threeSplittingExclusionBound_pos := lt_min U.threeSplittingExclusionBound_pos hthr
     β₂Up := β₂UpT
     β₂Up_pos := fun st ci β₃ => lt_min (U.β₂Up_pos st ci β₃) (B0_pos ci.γ)
     ΔLow := ΔLowT
@@ -365,15 +365,15 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have hlc18 : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} := min_le_right _ _
   refine ⟨T, hTU, hH, hlc18, ?_⟩
   unfold closedFamilyAt
-  let erF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let erF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     ER ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
       er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
-  let dpF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let dpF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     DP ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
       er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
-  let lzF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+  let lzF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ := fun _ ci ex er sc b β₁ =>
     LZ ci.γ ci.βc ci.γc ex.β₂ ex.Δ er.co.qe er.co.ε er.bd.μ er.bd.τ er.s er.wk.b' er.wk.s'
       er.σcol sc.Λ sc.w b er.co.qs er.co.ve (closedβV3 β₁ ex) er.co.ζ er.co.ε₀
@@ -421,7 +421,7 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   have h3 : C3 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       := ⟨h2, R.later.β₂_pos,
     (R.later.β₂_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _))).le,
-    R.later.β₂_lt_audit.trans hnum1e6_100, R.later.hundred_div_β₂_lt_Δ,
+    R.later.β₂_lt_one_millionth.trans hnum1e6_100, R.later.hundred_div_β₂_lt_Δ,
     (((le_max_left _ _).trans (le_max_right _ _)).trans ((le_max_right _ _).trans
       (le_max_right _ _))).trans R.later.Δ_gt.le⟩
   have h4 : C4 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
@@ -430,11 +430,11 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (R.later.qe_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
     R.later.qe_lt_one, hε0, hε10.trans hnum1e10_100, R.later.μ_pos,
-    (R.later.μ_lt_VAL2.trans hnum1e8_1e6).le, hτ0,
+    (R.later.μ_lt_hundred_millionth.trans hnum1e8_1e6).le, hτ0,
     (R.later.τ_lt.trans_le ((min_le_right _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).le,
-    sqrt_lt_of_lt_sq_div hε0 hτ0.le hτε, (hε10.trans hnum1e10_1e8).le, R.later.μ_lt_VAL2.le⟩,
-    R.later.s_pos, R.later.s_lt_audit.trans hnum1e6_100, R.later.s_lt_b',
+    sqrt_lt_of_lt_sq_div hε0 hτ0.le hτε, (hε10.trans hnum1e10_1e8).le, R.later.μ_lt_hundred_millionth.le⟩,
+    R.later.s_pos, R.later.s_lt_one_millionth.trans hnum1e6_100, R.later.s_lt_b',
     R.later.s_lt_s',
     (R.later.b'_lt.trans_le ((min_le_left _ _).trans ((min_le_right _ _).trans (min_le_left _
         _)))).trans_eq
@@ -464,9 +464,9 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       unfold closedLongLength at h
       rw [lt_div_iff₀ (mul_pos hnum1000000pos hΔ0)]
       nlinarith only [h],
-    (R.later.regScale_100.trans hnum1e8_1e6).le,
+    (R.later.hundred_mul_Δ_mul_scale_lt.trans hnum1e8_1e6).le,
     c14_staged_budget hγc0 hε8000 hroot hΛγc hτ0.le hτγc,
-    R.later.lfr29_Λ.trans_eq (by norm_num), R.later.regScale_100.le⟩
+    R.later.scale_lt_s'.trans_eq (by norm_num), R.later.hundred_mul_Δ_mul_scale_lt.le⟩
   have h6 : C6 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w := ⟨h5,
@@ -497,7 +497,7 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       R.later.split.b R.later.err.co.qs R.later.err.co.ve (closedβV3 R.later.split.β₁ R.later.excl)
       R.later.err.co.ζ R.later.err.co.ε₀ := ⟨h7, ⟨hβ2, hβ1 ▸ R.later.β₁_pos,
     hβ1 ▸ R.later.β₁_lt.trans_le ((min_le_left _ _).trans (min_le_right _ _)),
-    hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_audit.trans hnum1e6_1),
+    hβ1 ▸ R.later.β₁_lt_β₂.trans (R.later.β₂_lt_one_millionth.trans hnum1e6_1),
     hβ3 ▸ (R.later.β₃_lt.trans_le (min_le_right _ _)).le⟩,
     hβ1 ▸ R.later.β₁_lt_ζ, hζ10.trans hnum1e10_1, R.later.ε₀_pos⟩
   have h9 : C9 R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
@@ -507,7 +507,7 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
       R.later.err.co.ζ R.later.err.co.ε₀ R.later.split.T₀ R.later.err.co.e₀ := ⟨h8,
       ⟨R.later.T₀_pos,
     (le_max_right _ _).trans ((le_max_right _ _).trans R.later.T₀_ge)⟩,
-    R.later.e₀_pos, R.later.e₀_lt_VAL2⟩
+    R.later.e₀_pos, R.later.e₀_lt_fortieth⟩
   have hCT : CT R.later.circle.γ R.later.circle.βc R.later.circle.γc R.later.excl.β₂ R.later.excl.Δ
       R.later.err.co.qe R.later.err.co.ε R.later.err.bd.μ R.later.err.bd.τ R.later.err.s
       R.later.err.wk.b' R.later.err.wk.s' R.later.err.σcol R.later.scale.Λ R.later.scale.w
@@ -532,7 +532,7 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     dite_eq_left hCT
   have hσthr : R.later.err.σcol ≤ threeSplittingExclusionThreshold.{0, 0} := h5.2.1.2.2.1
   have hβthr : R.later.excl.β₃ ≤ threeSplittingExclusionThreshold.{0, 0} := hβ3 ▸ h8.2.1.2.2.2.2
-  simp only [PartialClosedFamilyOnTailV2]
+  simp only [partialClosedZeroCurvatureFamilyOnTail]
   rw [eER, eDP]
   refine ⟨hεr _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
     hεr4 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ h8,
@@ -553,19 +553,19 @@ theorem exists_closed_realization_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
   rw [eLZ]
   exact ⟨⟨ρ, hρ, hwin, by rw [eV]; exact fam⟩⟩
 
-theorem exists_realized_closedRegisterV2_VAL3 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_realized_closedRegister_zero_curvature (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
-    {D : ClosedEarlyData} (U : ClosedThresholdsV2 D) :
-    ∃ T : ClosedThresholdsV2 D, ClosedStrategyRefines T U ∧ ∃ R : ClosedRegisterV2 D T,
+    {D : ClosedEarlyData} (U : ClosedCollapseThresholds D) :
+    ∃ T : ClosedCollapseThresholds D, ClosedStrategyRefines T U ∧ ∃ R : ClosedCollapseRegister D T,
       ∃ δ εr Λz : ℝ, 20 * Λz ≤ R.later.split.T₀ ∧ εr < R.later.err.co.ε₀ ∧
         ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
-          Nonempty (PartialClosedFamilyInstanceV2 K R M δ εr Λz) := by
+          Nonempty (PartialClosedZeroCurvatureFamily K R M δ εr Λz) := by
   obtain ⟨T, hTU, -, -, εrF, δ'F, ΛzF, h⟩ :=
-    exists_closed_realization_VAL3 K hK A hA Wseq gseq hf hg U
-  obtain ⟨R⟩ := exists_closedRegisterV2 D T
+    exists_closed_realization_with_zero_curvature K hK A hA Wseq gseq hf hg U
+  obtain ⟨R⟩ := exists_closedCollapseRegister D T
   obtain ⟨-, -, hcap, -, -, hT, δ, -, -, ht⟩ := h R
   exact ⟨T, hTU, R, δ, _, _, hT.trans ((le_max_right _ _).trans R.later.T₀_ge), hcap,
     fun m hm => (ht m hm).imp fun _ hM => hM.1⟩

@@ -69,7 +69,7 @@ namespace Gaf02Chain
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem mvfderiv_projMap_two_BASP (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
+theorem mvfderiv_projMap_stage_two (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (p : X)
     (w : TangentSpace 𝓘(ℝ, E3) p) :
     mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
       (cgpQ3Tags P.toLocalChartFamily P.zero)) p w =
@@ -91,7 +91,7 @@ theorem slim_stage_input_close (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S 
         r⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap P.toLocalChartFamily P.zero
           (cgpQ3Tags P.toLocalChartFamily P.zero)) p v‖ ≤
       Hd * Real.sqrt (r⁻¹ ^ 2 * g.inner p v v) := by
-  rw [C.mvfderiv_projMap_two_BASP p v, ← smul_sub, ← map_sub, norm_smul, Real.norm_eq_abs,
+  rw [C.mvfderiv_projMap_stage_two p v, ← smul_sub, ← map_sub, norm_smul, Real.norm_eq_abs,
     abs_of_pos (inv_pos.mpr hr)]
   have h1 := (Submodule.norm_starProjection_apply_le (gafStageQ P.toLocalChartFamily P.zero 2)
     (mvfderiv 𝓘(ℝ, E3) C.g₂ p v - mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap P.toLocalChartFamily P.zero)

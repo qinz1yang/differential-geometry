@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RmRescaleCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

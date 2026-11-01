@@ -1,6 +1,6 @@
 import Mathlib.Geometry.Manifold.VectorBundle.CovariantDerivative.Metric
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Radial
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 open DifferentialGeometry.Geometry.Curvature
 
@@ -317,7 +317,7 @@ private theorem intrinsicJacobi_dperp
       covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 := by
     change covDerivAlong (I := I) g γ
       (fun s => mfderiv 𝓘(Real, Real) I γ s (1 : Real)) t = 0
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g γ t hγ hgeo
   have huniq := hinner.unique hzero
   simp only [hvelZero, map_zero, zero_apply, zero_add] at huniq

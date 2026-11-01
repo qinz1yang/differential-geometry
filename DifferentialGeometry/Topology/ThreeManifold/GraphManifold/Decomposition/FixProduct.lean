@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspCollars
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 import DifferentialGeometry.Geometry.Collapse.BoundaryProductPresentation
 
 set_option autoImplicit false

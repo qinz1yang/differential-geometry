@@ -46,7 +46,7 @@ private lemma continuous_g_norm_sq_smooth_section
   TangentBundle.continuous_g_inner_of_smooth_sections g G G
 
 omit [Module.Finite ℝ E] in
-lemma continuous_g_norm_smooth_section
+lemma continuous_sqrt_inner_smooth_section
     (g : SmoothRiemannianMetric I M)
     (G : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     Continuous (fun b : M => Real.sqrt (g.inner b (G b) (G b))) :=
@@ -86,7 +86,7 @@ private lemma continuous_memLp_of_compactSpace
   obtain ⟨C, hC⟩ := exists_bound_continuous_compactSpace hf
   exact MemLp.of_bound hmeas C (Filter.Eventually.of_forall (fun x => hC x))
 
-lemma continuous_integrable_of_compactSpace
+lemma integrable_of_continuous_of_compactSpace
     [CompactSpace M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric I M)
     {f : M → ℝ} (hf : Continuous f) :
@@ -177,7 +177,7 @@ theorem MemW1pIntrinsic_of_contMDiff
   refine ⟨?_, gradG (I := I) g ⟨_, hu⟩, ?_, ?_⟩
   · exact continuous_memLp_of_compactSpace g p hu.continuous
   · exact hasWeakRiemannianGrad_grad_g_of_contMDiff (I := I) (M := M) g hu
-  · have hcont := continuous_g_norm_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
+  · have hcont := continuous_sqrt_inner_smooth_section g (gradG (I := I) g ⟨_, hu⟩)
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.add
@@ -204,11 +204,11 @@ theorem HasWeakRiemannianGrad.add
   rw [integral_congr_ae (Filter.Eventually.of_forall hpt_add)]
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
+    integrable_of_continuous_of_compactSpace g
       (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
+    integrable_of_continuous_of_compactSpace g
       (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_add h_int_G h_int_G']
   rw [h₁.pairing_eq X hX, h₂.pairing_eq X hX]
@@ -263,7 +263,7 @@ theorem MemW1pIntrinsic.add
   obtain ⟨hv_p, G', hG'_weak, _hG'_p⟩ := hv
   refine ⟨hu_p.add hv_p, G + G', ?_, ?_⟩
   · exact HasWeakRiemannianGrad.add (I := I) (M := M) hp hG_weak hG'_weak hu_p hv_p
-  · have hcont := continuous_g_norm_smooth_section g (G + G')
+  · have hcont := continuous_sqrt_inner_smooth_section g (G + G')
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.zero
@@ -352,7 +352,7 @@ theorem MemW1pIntrinsic.const_smul
   obtain ⟨hu_p, G, hG_weak, _hG_p⟩ := hu
   refine ⟨hu_p.const_mul c, c • G, ?_, ?_⟩
   · exact HasWeakRiemannianGrad.const_smul (I := I) (M := M) hp c hG_weak hu_p
-  · have hcont := continuous_g_norm_smooth_section g (c • G)
+  · have hcont := continuous_sqrt_inner_smooth_section g (c • G)
     exact continuous_memLp_of_compactSpace g p hcont
 
 theorem HasWeakRiemannianGrad.pairing_inner_eq
@@ -382,11 +382,11 @@ theorem HasWeakRiemannianGrad.pairing_inner_diff_eq_zero
       (I := I) (M := M) g
   have h_int_G : Integrable (fun x : M => g.inner x (G x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
+    integrable_of_continuous_of_compactSpace g
       (TangentBundle.continuous_g_inner_of_smooth_sections g G X)
   have h_int_G' : Integrable (fun x : M => g.inner x (G' x) (X x))
       (riemannianVolumeMeasure I M g) :=
-    continuous_integrable_of_compactSpace g
+    integrable_of_continuous_of_compactSpace g
       (TangentBundle.continuous_g_inner_of_smooth_sections g G' X)
   rw [integral_sub h_int_G h_int_G']
   rw [HasWeakRiemannianGrad.pairing_inner_eq h₁ h₂ X hX, sub_self]
@@ -616,7 +616,7 @@ private lemma gradInfimum_add_le_of_weakGrads
           Real.sqrt (g.inner x (G' x) (G' x))) p
         (riemannianVolumeMeasure I M g) := by
     refine eLpNorm_mono
-      (continuous_g_norm_smooth_section g (G + G')).aestronglyMeasurable ?_
+      (continuous_sqrt_inner_smooth_section g (G + G')).aestronglyMeasurable ?_
     intro x
     rw [Real.norm_eq_abs (Real.sqrt _)]
     rw [Real.norm_eq_abs (Real.sqrt (g.inner x (G x) (G x)) +

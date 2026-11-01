@@ -197,7 +197,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {N : Type*} [TopologicalSpace N] [ChartedSpace G N] [IsManifold J ∞ N]
 
-theorem inner_symm_of_partialDiffeomorph_inner
+theorem inner_symm_of_inner
     (g : SmoothRiemannianMetric I M) (h : SmoothRiemannianMetric J N)
     (Φ : PartialDiffeomorph I J M N ∞)
     (hinner : ∀ x ∈ Φ.source, ∀ v w : TangentSpace I x,
@@ -288,7 +288,7 @@ private theorem exists_inverse_isometric_ball_images
   have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
       E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
         (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
-    DifferentialGeometry.PartialDiffeomorph.inner_symm_of_partialDiffeomorph_inner
+    DifferentialGeometry.PartialDiffeomorph.inner_symm_of_inner
       E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm) hy v w
   have hcenter : F.symm q = p := by
     rw [← hpq]

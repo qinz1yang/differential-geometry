@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.CradleEnlargement
 import DifferentialGeometry.Geometry.Comparison.HingeOfGerms
-import DifferentialGeometry.Geometry.Comparison.EndpointEnlargementThreeFifths
+import DifferentialGeometry.Geometry.Comparison.HingeComparisonEnlargement
 
 set_option autoImplicit false
 

@@ -133,7 +133,7 @@ lemma cutoffCovDerivComponent_le_chartPushedRaw
   · set b : M := (extChartAt I α).symm ((toEuclidean (E := E)).symm y)
       with hb_def
     have hb_good : b ∈ chartLeviCivitaGoodSet (I := I) α :=
-      chartBasePoint_mem_goodSet (I := I) (M := M) α hy
+      chartBasePoint_mem_chartLeviCivitaGoodSet (I := I) (M := M) α hy
     have hb_source : b ∈ (chartAt H α).source := by
       have := symm_toEuclidean_symm_mem_chartAtSource (I := I) (M := M) α hy
       rwa [← hb_def] at this

@@ -735,7 +735,7 @@ private lemma tensorSectionMDiffAt_cast_transport
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [T2Space M]
     [BoundarylessManifold I M] in
-lemma tensorSectionMDiffAt_curriedSection_applyVF
+lemma tensorSectionMDiffAt_curriedSection_apply
     (s : ℕ) (W : Π y : M, Tensor0SSpace (s + 1) I y) {x : M}
     (hW : TensorSectionMDiffAt (I := I) (s + 1) W x)
     (Y : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
@@ -973,7 +973,7 @@ private lemma loweredCovDeriv_metricForm_eval_aux (g : SmoothRiemannianMetric I 
         (rawLiftFun (I := I) (M := M) g r s T') z := by
       intro z
       rw [← hpeelEq]
-      exact tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) (r + s)
+      exact tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) (r + s)
         castLift (hcastLiftDiff z) (Y 0)
     have hYcons : (fun k : Fin (r + 1) ↦
           tangentSpaceModelContinuousLinearEquiv (I := I) x (Y k x)) =

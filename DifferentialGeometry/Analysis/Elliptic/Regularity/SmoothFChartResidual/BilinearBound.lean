@@ -545,7 +545,7 @@ private lemma memWkp_chartPushedRaw_etaTimesV
   have hCP_compact : HasCompactSupport
       (chartPushedRaw (I := I) (M := M) α
         (etaTimesV (I := I) (M := M) α v.toFun)) :=
-    chartPushedRaw_smooth_hasCompactSupport (I := I) (M := M) hηv_support
+    hasCompactSupport_chartPushedRaw_of_tsupport_subset_source (I := I) (M := M) hηv_support
   have hCP_tsupp : tsupport (chartPushedRaw (I := I) (M := M) α
         (etaTimesV (I := I) (M := M) α v.toFun)) ⊆
       chartTargetEuclid (I := I) (M := M) α :=

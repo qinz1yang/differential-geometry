@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14StagedSTG
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
 
 set_option autoImplicit false
 
@@ -9,10 +9,10 @@ open Filter Set
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-def c14ShortBufferRq_BSTG : C14StagedRequestsSTG :=
+def shortBufferStagedRequests : C14StagedRequestsSTG :=
   { C14StagedRequestsSTG.trivial with Δ := fun _ => 1200 }
 
-theorem C14PreScale.short_buffers_BSTG (p : C14PreScale) :
+theorem C14PreScale.short_buffer_bounds (p : C14PreScale) :
     1 ≤ p.Δ ∧ 1200 ≤ p.Δ ∧ 1000000 ≤ p.Δ ∧ p.β₂⁻¹ < p.Δ ∧ p.Δ₀ ≤ p.Δ := by
   have h6 := p.Δ_gt6
   have hβ := p.β₂_pos
@@ -21,11 +21,11 @@ theorem C14PreScale.short_buffers_BSTG (p : C14PreScale) :
     exact div_le_div_of_nonneg_right (by norm_num) hβ.le
   exact ⟨by linarith, by linarith, h6.le, hinv.trans_lt p.Δ_gt, p.Δ₀_le⟩
 
-theorem C14PreScale.meets_shortBufferΔ_BSTG (p : C14PreScale) :
-    c14ShortBufferRq_BSTG.Δ p.toC14PreExcl ≤ p.Δ :=
-  p.short_buffers_BSTG.2.1
+theorem C14PreScale.meets_short_buffer_request (p : C14PreScale) :
+    shortBufferStagedRequests.Δ p.toC14PreExcl ≤ p.Δ :=
+  p.short_buffer_bounds.2.1
 
-theorem ClosedStaticChoices.short_buffers_BSTG {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
+theorem ClosedStaticChoices.short_buffer_bounds {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
     {st : ClosedStage D} (la : ClosedStaticChoices D T st) :
     1 ≤ la.excl.Δ ∧ 1200 ≤ la.excl.Δ ∧ 1000000 < la.excl.Δ ∧ la.excl.β₂⁻¹ < la.excl.Δ := by
   have h := la.Δ_gt
@@ -39,13 +39,13 @@ theorem ClosedStaticChoices.short_buffers_BSTG {D : ClosedEarlyData} {T : Closed
   norm_num at h6
   exact ⟨by linarith, by linarith, h6, hinv.trans_lt h100⟩
 
-theorem C14Pre.tcp_row_numerics_BSTG (P : C14Pre) (Rq : C14StagedRequests) {V : ℝ}
+theorem C14Pre.short_buffer_parameter_bounds (P : C14Pre) (Rq : C14StagedRequests) {V : ℝ}
     (hV : P.T ≤ V) :
     0 ≤ P.Λ ∧ 1200 ≤ P.Δ ∧ P.μ ≤ 1 / 100 ∧ P.τ ≤ 1 / 100 ∧
       1000000 * P.Δ * P.Λ < 1 / 100000 ∧
       4 * (10 + 2 * (2000000 * P.Δ) + P.Δ / 3) ≤ c14Lmax Rq P V ∧ P.e < 1 / 40 ∧
       1600 * (1000000 * P.Δ) ≤ P.T := by
-  have hb := P.short_buffers_BSTG
+  have hb := P.short_buffer_bounds
   have hL := c14Lmax_gt Rq P V
   have hT := P.T_Δ
   have hΔ := P.Δ_gt6

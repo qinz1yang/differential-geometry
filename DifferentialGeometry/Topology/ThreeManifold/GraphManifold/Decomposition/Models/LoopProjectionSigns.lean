@@ -17,7 +17,7 @@ theorem loopHandleProjection_middle (y : ClosedCell 2 × Set.Icc (0 : ℝ) 1)
       ⟨(standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y, hd⟩) =
     16*(1-‖y.1.val‖) := by
   let q : ModelSpace := (y.1.val,y.2.val)
-  have hq := pieceInterior_handleSource y
+  have hq := closedCell_mem_loopHandleChart_source y
   have he : loopHandleChart q =
       (standardLoopBallHandleCycle.handle ⟨0, standardLoopBallHandleCycle.len_pos⟩).map y :=
     loopHandleChart_handle y
@@ -60,7 +60,7 @@ theorem loopHandleBall_intersection_face {p : SphereCarrier.{0}}
   have hi : p ∈ Set.range (standardLoopBallHandleCycle.handle k).map ∩
       Set.range (standardLoopBallHandleCycle.ball k).map := ⟨hh,hb⟩
   rw [standardLoopBallHandleCycle.handle_ball_inter k k] at hi
-  have hrot : finRotate standardLoopBallHandleCycle.len k = k := rawRim_single _
+  have hrot : finRotate standardLoopBallHandleCycle.len k = k := standardLoopBallHandleCycle_fin_eq_zero _
   rw [hrot] at hi
   change p ∈ (standardLoopBallHandleCycle.ball k).map ''
     (𝓡∂ 3).boundary (standardLoopBallHandleCycle.ball k).Piece

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RmRescaleCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WeightedCurvatureNormRescaling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
@@ -70,7 +70,7 @@ private theorem rescaleTrace_point_heq_CXSP {a t : Icc (0 : ℝ) H.toHistory.hor
   have hfi : H.toHistory.activeStage a ≤ i := by simpa only [hij] using hf
   have hil : i ≤ H.toHistory.activeStage t := by simpa only [hij] using hl
   rw [H.rescaleTrace_point_CXSP hc hat A i hfi hil hf' hl']
-  exact trace_point_heq_of_index_eq (H := H.toHistory) A hij hfi hil hf hl
+  exact backwardPointTrace_point_heq_of_index_eq (H := H.toHistory) A hij hfi hil hf hl
 
 theorem rescaleTrace_point_at_time {a t : Icc (0 : ℝ) H.toHistory.horizon}
     (hat : a ≤ t) {p : (H.toHistory.stageAt t).Carrier}

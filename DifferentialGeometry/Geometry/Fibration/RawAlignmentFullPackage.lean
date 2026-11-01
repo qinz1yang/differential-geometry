@@ -24,13 +24,13 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem single_three_term_PKG {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
+theorem single_mul_sub_clm_sub_single {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : F →L[ℝ] E1) (r a c : ℝ) (u : F) :
     EuclideanSpace.single (0 : Fin 1) (r * a) - A u - EuclideanSpace.single 0 (r * c) =
       EuclideanSpace.single 0 (r * (a - c)) - A u := by
   rw [sub_right_comm, single_zero_sub, ← mul_sub]
 
-theorem tcp02_zero_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_zero_distance_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -57,10 +57,10 @@ theorem tcp02_zero_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν
   obtain ⟨A₀, hA₀, hal⟩ := hzero P.toLocalChartPacketsRVZ.toLocalChartPacketsZ hΛ hΔ hLΛ he hT hν3
     hβ3 hβ2σ hβ1 hσL i hi k hk hmeet
   refine ⟨A₀, hA₀, fun x hx => ?_⟩
-  rw [single_three_term_PKG]
+  rw [single_mul_sub_clm_sub_single]
   exact hal x hx
 
-theorem tcp02_full_row_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_raw_alignment_parameters_all_markers {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -83,9 +83,9 @@ theorem tcp02_full_row_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 
         (∀ j ∈ P.slim.centres, (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             ∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
                 A (circleRaw P.toLocalChartPackets i x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
                 E₀) ∧
         (∀ j ∈ P.edge.centres, (tsupport (P.edge.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
@@ -114,10 +114,10 @@ theorem tcp02_full_row_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 
   refine ⟨hc, hsl, hed, fun k hk hmeet => ?_⟩
   obtain ⟨A₀, hA₀, hal⟩ := hz k hk hmeet
   refine ⟨A₀, hA₀, fun x hx => ?_⟩
-  rw [single_three_term_PKG]
+  rw [single_mul_sub_clm_sub_single]
   exact hal x hx
 
-theorem tcp02_full_row_zero_difference_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_zero_difference_alignment_parameters {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -139,7 +139,7 @@ theorem tcp02_full_row_zero_difference_PKG {E₀ ν : ℝ} (hE : 0 < E₀) (hν 
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k y)) -
               A₀ (circleRaw P.toLocalChartPackets i x -
                 circleRaw P.toLocalChartPackets i y)‖ < 2 * E₀ := by
-  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := tcp02_full_row_PKG hE hν hν1
+  obtain ⟨σ, hσ, hσ1, η₂, hη₂, hrow⟩ := exists_raw_alignment_parameters_all_markers hE hν hν1
   refine ⟨σ, hσ, hσ1, η₂, hη₂, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩

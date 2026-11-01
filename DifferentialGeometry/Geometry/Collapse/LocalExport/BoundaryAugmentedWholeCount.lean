@@ -166,7 +166,7 @@ theorem ncard_augmented_zero_slot_le {α γ κ : Type*} {S : Set α} {Z : Set γ
 
 theorem augmented_count (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {Kc : ℕ} {Ac : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g Kc Ac w₀ εB) (hεB : εB ≤ 1 / 4)
+    (P : BoundaryCollar W g Kc Ac w₀ εB) (hεB : εB ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -306,7 +306,7 @@ theorem augmented_count_le_N {Kv : ℕ} {Av : ℝ → ℝ} {Dr : BoundaryEarlyDa
     {Tr : BoundaryThresholds Dr} (hv : BoundaryThresholdValidity.{u} Kv Av Dr Tr)
     (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {Kc : ℕ} {Ac : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g Kc Ac w₀ εB) (hεB : εB ≤ 1 / 4)
+    (P : BoundaryCollar W g Kc Ac w₀ εB) (hεB : εB ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))

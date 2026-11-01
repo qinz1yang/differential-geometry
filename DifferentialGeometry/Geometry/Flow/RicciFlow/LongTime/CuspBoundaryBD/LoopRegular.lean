@@ -31,7 +31,7 @@ theorem inner_velocity_const_of_isGeodesic (g : SmoothRiemannianMetric I M) {γ 
     have h := inner_deriv_at (I := I) (by simp : (1 : WithTop ℕ∞) ≤ ∞) g γ
       (fun y => mfderiv 𝓘(ℝ, ℝ) I γ y 1) (fun y => mfderiv 𝓘(ℝ, ℝ) I γ y 1) x
       (hγ x) hr hr
-    have hacc := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ x hγ2 (hgeo x)
+    have hacc := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ x hγ2 (hgeo x)
     erw [hacc] at h
     simpa using h
   have hdiff : Differentiable ℝ (fun y => g.inner (γ y) (mfderiv 𝓘(ℝ, ℝ) I γ y 1)

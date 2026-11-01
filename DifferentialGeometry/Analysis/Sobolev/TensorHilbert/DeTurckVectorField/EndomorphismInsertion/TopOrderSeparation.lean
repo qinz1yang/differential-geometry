@@ -517,7 +517,7 @@ private theorem connectionDifference_L2_topsep
             Ktop * ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ ^ 2 + C n := by
   classical
   obtain ⟨Ktop_pt, hKtop_pt_nn, Kc_pt, hKc_pt_nn, hpt⟩ :=
-    exists_riemannianFiberNormSq_connectionDifference_topsep_rf (I := I) (M := M) g₀ hδ₀
+    exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGrad_add_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨K, hK_nn, hKint⟩ :=
     antidiagonalTupleGrid_integral_ballUniform_tameWindow (I := I) (M := M) g₀ a ha_super hR
   refine ⟨Ktop_pt, hKtop_pt_nn,
@@ -716,7 +716,7 @@ private theorem wOmega_fiberNormSq_iteratedCovGrad_comp_le
       (I := I) (M := M) g₀ 0 3 1 S T n x) ?_
     refine mul_le_mul_of_nonneg_left ?_
       (mul_nonneg (Nat.cast_nonneg n) (operatorFieldApplicationGdiag_nonneg (E := E) n))
-    exact sum_antidiagonal_mul_le_triangular_grid
+    exact sum_antidiagonal_mul_le_triangular_sum
       (fun i => riemannianFiberNormSq (I := I) (M := M) g₀ 3 (1 + i) x
         ((iteratedCovGrad (I := I) g₀ 3 1 i S).toSection x))
       (fun l => riemannianFiberNormSq (I := I) (M := M) g₀ 0 (3 + l) x

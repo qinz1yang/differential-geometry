@@ -80,7 +80,7 @@ private lemma eLpNorm_tendsto_zero_of_wkpNorm_one_two_tendsto_zero
     (fun n => eLpNorm_le_wkpNorm_one_two (fun y => u n y - F_lim y) Ω)
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma exists_subseq_ae_volume_restrict
+lemma exists_subseq_smoothFChartResidual_tendsto_ae_volume
     (g : SmoothRiemannianMetric I M) (α : M)
     {v : ℕ → SmoothScalar g} {F_lim : EuclN → ℝ}
     (h_tendsto : Tendsto (fun n =>
@@ -109,7 +109,7 @@ lemma exists_subseq_ae_volume_restrict
   exact h_tim.exists_seq_tendsto_ae
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma exists_subseq_ae_weighted_restrict
+lemma exists_subseq_smoothFChartResidual_tendsto_ae_weighted
     (g : SmoothRiemannianMetric I M) (α : M)
     {v : ℕ → SmoothScalar g} {F : EuclN → ℝ}
     (h_tendsto : Tendsto (fun n =>
@@ -187,7 +187,7 @@ theorem smoothApproxSeq_smoothFChartResidual_limit_eq_fChartResidual
     smoothFChartResidual_tendsto_fChartResidual_lp_weighted
       (I := I) (M := M) g α v h_h1Compl_tendsto
   obtain ⟨σ, hσ_strict, hσ_ae⟩ :=
-    exists_subseq_ae_volume_restrict (I := I) (M := M) g α
+    exists_subseq_smoothFChartResidual_tendsto_ae_volume (I := I) (M := M) g α
       (v := v) (F_lim := F_lim) h_eLpNorm_volume_tendsto
   have h_eLpNorm_weighted_subseq :
       Tendsto (fun n =>
@@ -200,7 +200,7 @@ theorem smoothApproxSeq_smoothFChartResidual_limit_eq_fChartResidual
         atTop (𝓝 0) :=
     h_eLpNorm_weighted_tendsto.comp hσ_strict.tendsto_atTop
   obtain ⟨τ, hτ_strict, hτ_ae⟩ :=
-    exists_subseq_ae_weighted_restrict (I := I) (M := M) g α
+    exists_subseq_smoothFChartResidual_tendsto_ae_weighted (I := I) (M := M) g α
       (v := fun n => v (σ n))
       (F := DifferentialGeometry.Analysis.Laplacian.DiffChartBilinearH1Compl.fChartResidual
         (I := I) (M := M) g α u_h)
@@ -217,7 +217,7 @@ theorem smoothApproxSeq_smoothFChartResidual_limit_eq_fChartResidual
         (chartTargetEuclid (I := I) (M := M) α) ≪
       (chartPulledWeightedMeasure (I := I) g α).restrict
         (chartTargetEuclid (I := I) (M := M) α) :=
-    vol_abs_chartPulledWeighted_on_chartTarget
+    volume_restrict_absolutelyContinuous_chartPulledWeightedMeasure
       (I := I) (M := M) g α
   have h_volume_ae_σ_τ_fChart :
       ∀ᵐ y ∂((volume : Measure EuclN).restrict

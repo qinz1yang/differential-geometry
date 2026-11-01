@@ -153,7 +153,7 @@ theorem riemannOp_sq_le
         (I := I) g q 4 basis hON
         (metricRm04At (I := I) (M := M) g q)
         (vec4 (I := I) J V V (basis i))
-      have hprod := Riemannian.VolumeComparison.radialSlotProd_basis_le
+      have hprod := Riemannian.VolumeComparison.prod_sqrt_gInner_vec4_le
         (I := I) g basis hON J V i
       have habs : |g.inner q (basis i) Rv| <= B := by
         rw [← eq_inner (I := I) g q J V (basis i)]

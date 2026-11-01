@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreLevelKernels
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreSmoothDisk
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointDiskBand
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.LevelSetDiskTopology
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeCoreBinding
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteSurface.SurfaceTypes
 
@@ -56,7 +56,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
   have hηd : ∀ x, η x = dist x z₀ := fun x => infDist_singleton
   have hFr' : ∀ x, |F x - η x| < μ := hFr
   obtain ⟨V, -, hVR, O, hO, hAO, hOout, Φ, hΦ, hΦ0, hΦadd, hder, hrate, -, hspec, e, he1, -, he3,
-    he4, -⟩ := exists_endpoint_field k hr2 hnorm hK hδ hδ' hq0 hqnn hdist hdense
+    he4, -⟩ := exists_outward_field_of_farPoint k hr2 hnorm hK hδ hδ' hq0 hqnn hdist hdense
   set W : Set Z := OF ∩ O with hW
   have hWo : IsOpen W := hOF.inter hO
   have hdFV : ∀ y ∈ W, 1 / 2 ≤ mvfderiv (𝓡 2) F y (V y) := by
@@ -86,7 +86,7 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
       exact hx'.le
     exact isCompact_iff_compactSpace.mp hK'
   have hPconn : ConnectedSpace P := by
-    have h := (isPathConnected_sphere_of_endpoint k hr2 hnorm hK hδ hδ' hq0 hqnn hdist hdense
+    have h := (isPathConnected_sphere_of_farPoint k hr2 hnorm hK hδ hδ' hq0 hqnn hdist hdense
       (a := 5) ⟨by norm_num, by norm_num⟩).isConnected
     have hset : sphere z₀ 5 = {x : Z | infDist x ({z₀} : Set Z) = 5} := by
       ext y
@@ -186,9 +186,9 @@ theorem exists_disk_sublevel_of_smoothing (o : ManifoldOrientation (𝓡 2) Z 2)
         exists_disk_of_jordan_frontier_sphereTwo hD' hint' hc' hinj' hfr'') hD hint hc₁c hc₁i hfr
   · exfalso
     obtain ⟨Φ'⟩ := hT
-    obtain ⟨u, -, hiso, hz⟩ := exists_endpoint_far_segment k hr2 hnorm
+    obtain ⟨u, -, hiso, hz⟩ := exists_farPoint_unit_speed_segment k hr2 hnorm
       (by linarith only [hδ']) hq0 hqnn hdist hdense
-    exact Bundle.ContMDiffRiemannianMetric.false_of_nonneg_torus_of_endpoint_interval hdim k
+    exact Bundle.ContMDiffRiemannianMetric.false_of_nonneg_sectionalCurvature_torus_of_almost_isometry_on_ball hdim k
       (two_le_coe_add_one_of_three_le hr) hnorm Φ'.symm hK hq0 hqnn hdist (by linarith only [hδ'])
       (γ := fun t => k.expMap (⟨z₀, t • u⟩ : TangentBundle (𝓡 2) Z)) hz
       (fun t ht t' ht' => hiso t ⟨ht.1, by linarith only [ht.2]⟩ t' ⟨ht'.1, by linarith only [ht'.2]⟩)
@@ -275,7 +275,7 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
       (singleton_nonempty z₀) hUo hUY (fun x hx v hv v' hv' => by
         have hx₁ : 1 / 2 ≤ dist z₀ x := by rw [dist_comm]; exact hx.1.le
         have hx₂ : dist z₀ x ≤ 37 / 4 := by rw [dist_comm]; exact hx.2.le
-        exact (sqrt_inner_sub_lt_of_endpoint_band k hr2 hnorm hK hδ (by linarith) hq0 hqnn hdist
+        exact (sqrt_inner_sub_lt_of_farPoint_band k hr2 hnorm hK hδ (by linarith) hq0 hqnn hdist
           hdense hx₁ hx₂ hv hv').trans_le hsqrt) hCc hCU (e := μ) hμ
   have hFc : Continuous F := hFlip.continuous
   have hμ' : μ ≤ 1 / 100 := hμ1.le
@@ -285,7 +285,7 @@ theorem finiteSurface_edge_model_core (o : ManifoldOrientation (𝓡 2) Z 2) {r 
   have hA : ∀ x, 3 / 4 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 9 → x ∈ OF :=
     fun x h1 h2 => hCOF ⟨h1, by linarith [h2]⟩
   obtain ⟨V, hV, hVR, O, hO, hAO, hOout, -⟩ :=
-    exists_endpoint_field k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
+    exists_outward_field_of_farPoint k hr2 hnorm hK hδ hδ1 hq0 hqnn hdist hdense
   have hdFV : ∀ x, 21 / 10 ≤ (fun x => dist x z₀) x → (fun x => dist x z₀) x ≤ 8 →
       1 / 2 < mvfderiv (𝓡 2) F x (V x) := by
     intro x h1 h2

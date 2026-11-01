@@ -77,7 +77,7 @@ set_option backward.isDefEq.respectTransparency false in
 omit [BoundarylessManifold I M] [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [I.Boundaryless] in
 omit [SigmaCompactSpace M] in
-lemma raise_eq_diff
+lemma symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField
     (g₀ g₁ : SmoothRiemannianMetric I M) (T : SmoothCcTensor g₀ 0 2)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
       g₁.inner y v w =
@@ -110,7 +110,7 @@ private lemma perturbCoeff_eq_diff
     metricPerturbationCoefficientH2 (I := I) (M := M) g₀ T =
       diffCoeff4 (I := I) (M := M) g₀ g₁ g₀ := by
   rw [metricPerturbationCoefficientH2, diffCoeff4,
-    raise_eq_diff (I := I) (M := M) g₀ g₁ T htie]
+    symmRaiseEndo_eq_metricComparisonDifferenceEndomorphismField (I := I) (M := M) g₀ g₁ T htie]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in

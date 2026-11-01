@@ -151,7 +151,7 @@ theorem edgeTable_M
   rw [S.edgeStageModel_comp sgnf cf ha']
   exact ⟨(hM _).1.of_le (by simp), (hM _).2⟩
 
-theorem edgeTable_OWN_BPE (hΔ : 0 < Δ) :
+theorem edgeStageOwn_norm_le_one_and_left_inverse (hΔ : 0 < Δ) :
     letI := inducedMetricSpace S.completion.metric
     ∀ a ∈ S.stageCentres 1, (∀ z, ‖S.edgeStageOwn a z‖ ≤ ‖z‖) ∧
       (∀ u, S.edgeStageOwn a ((⇑(ContinuousLinearMap.id ℝ
@@ -189,7 +189,7 @@ theorem edgeTable_Q :
   rw [S.edgeStageModel_comp sgnf cf ha']
   exact S.edgeModelOf_blockRestrict _ _ _ u
 
-theorem edgeTable_TG_BPE {eg : ℝ}
+theorem edgeStageModel_value_derivative_close {eg : ℝ}
     (hTG : ∀ i : S.EdgeIdx, ∀ x : W.pieceInterior ⊤,
       (letI := inducedMetricSpace S.completion.metric
        dist x i.1 < 100 * Δ * S.rho i.1) →
@@ -226,7 +226,7 @@ variable (jref : (actualSlots S).stageCloud 1 → S.EdgeIdx)
   (pre : (actualSlots S).stageCloud 1 → W.pieceInterior ⊤)
   (rpre : (actualSlots S).stageCloudEnlarged 1 → W.pieceInterior ⊤)
 
-theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+theorem edgeStage_selection_mem_and_bounds (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1) ∧
@@ -235,7 +235,7 @@ theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
     letI := inducedMetricSpace S.completion.metric
     ∀ x, (jref x).1 ∈ S.stageCentres 1 ∧ (dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1 ∧
         |S.edgeEta (jref x).1 (pre x)| ≤ 7 * Δ ∧ S.edgeHeightRaw (pre x) ≤ 7 * Δ) ∧
-      dist (pre x) (jref x).1 < stageDomain_BIF Δ 1 * S.rho (jref x).1 ∧
+      dist (pre x) (jref x).1 < boundaryStageDomain Δ 1 * S.rho (jref x).1 ∧
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap (pre x).val) = x.1 := by
   intro x
   have h := hpre x
@@ -244,7 +244,7 @@ theorem edgeTable_SEL_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
       (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
       (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)), h.2.2.2⟩
 
-theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
+theorem exists_edgeStage_preimage_of_close {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ : μ ≤ 1 / 100)
     (hτ : τ ≤ 1 / 100) (hΔΛ : 100 * Δ * Λ ≤ 1 / 100) (hR : sg / Γ < 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1) ∧
@@ -256,7 +256,7 @@ theorem edgeTable_LOC_BPE {Γ sg : ℝ} (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hμ 
         ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (jref ⟨x, hx⟩).1 / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 100 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
             |S.edgeEta (jref ⟨x, hx⟩).1 q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-          dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
+          dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
           (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = y := by
   intro x hx y hy hxy
   obtain ⟨j', q, -, -, htq, hq⟩ := S.exists_core_of_mem_stageCloudEnlarged_one hy
@@ -281,7 +281,7 @@ theorem edgeTable {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 10
       ‖u - S.edgeEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
       ∃ q : W.pieceInterior ⊤, (dist q (jref ⟨x, hx⟩).1 < 100 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
           |S.edgeEta (jref ⟨x, hx⟩).1 q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.edgeEta (jref ⟨x, hx⟩).1 q = u ∧
         (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) ∈
           (actualSlots S).stageCloudEnlarged 1 := by
@@ -290,7 +290,7 @@ theorem edgeTable {Γ sg : ℝ} (hΔ1 : 1 ≤ Δ) (h2sg : 2 * sg / Γ ≤ 1 / 10
   rw [Real.norm_eq_abs] at hu
   exact S.edge_coverage hΔ1 (jref ⟨x, hx⟩) h.2.1 (hu.trans h2sg)
 
-theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
+theorem edgeStage_preimage_bounds_and_eta_eq (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)
     (hΔΛ : 100 * Δ * Λ ≤ 1 / 100)
     (hpre : ∀ x, (letI := inducedMetricSpace S.completion.metric
         dist (pre x) (jref x).1 < 100 * Δ * S.rho (jref x).1) ∧
@@ -301,7 +301,7 @@ theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
       (actualSlots S).stageProj 1 (S.boundaryOriginalMap q.val) = x →
       (dist q (jref ⟨x, hx⟩).1 < 100 * Δ * S.rho (jref ⟨x, hx⟩).1 ∧
           |S.edgeEta (jref ⟨x, hx⟩).1 q| ≤ 8 * Δ ∧ S.edgeHeightRaw q ≤ 8 * Δ) ∧
-        dist q (jref ⟨x, hx⟩).1 < stageDomain_BIF Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
+        dist q (jref ⟨x, hx⟩).1 < boundaryStageDomain Δ 1 * S.rho (jref ⟨x, hx⟩).1 ∧
         S.edgeEta (jref ⟨x, hx⟩).1 q = S.edgeEta (jref ⟨x, hx⟩).1 (pre ⟨x, hx⟩) := by
   intro x hx q hq
   have h := hpre ⟨x, hx⟩
@@ -309,7 +309,7 @@ theorem edgeTable_PRE_BPE (hΛ : 0 ≤ Λ) (hΔ0 : 0 < Δ) (hμ : μ ≤ 1 / 100
     (h.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0))
     (h.2.2.1.trans (edgeTable_scalar_seven_le_eight_BPE Δ hΔ0)) (hq.trans h.2.2.2.symm)).1
 
-theorem edgeTable_MCb_BPE {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
+theorem edgeStage_scale_ratio_bounds {sg : ℝ} (hsg : 0 ≤ sg) (hΔ1 : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
     (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (hV : 0 ≤ V) (hβ1 : 0 < β 1) (hb : 0 < b) :
     ∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
       (∀ x ∈ (actualSlots S).stageCloudEnlarged 1,

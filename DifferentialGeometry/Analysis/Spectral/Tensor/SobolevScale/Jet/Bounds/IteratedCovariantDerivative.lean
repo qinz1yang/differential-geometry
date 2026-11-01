@@ -194,7 +194,7 @@ theorem ccToHs_norm_mono
     · exact (ccTensorToHs (I := I) (M := M) g₀ s τ S).weighted_summable
   exact le_of_sq_le_sq hsq hnn
 
-theorem rawIter_coeff
+theorem tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (h_compact : IsCompactOperator
       (tensorResolventL2 (I := I) (M := M) g₀ 0 s))
@@ -230,7 +230,7 @@ theorem rawIter_tsum
   rw [← tensorParseval_l2Coeff_ofCompact_sq (I := I) (M := M) h_compact
     (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S))]
   refine tsum_congr (fun m => ?_)
-  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m i]
+  rw [tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m i]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m
   set L := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
     (I := I) (M := M) m
@@ -291,9 +291,9 @@ theorem covIter_tsum
       real_inner_comm _ _]
   rw [hinner, ← tsum_neg]
   refine tsum_congr (fun m => ?_)
-  rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m (i + 1),
+  rw [tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m (i + 1),
     hU_def,
-    rawIter_coeff (I := I) (M := M) g₀ s h_compact S m i]
+    tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m i]
   set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m with hc_def
   set L := DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
     (I := I) (M := M) m with hL_def
@@ -391,7 +391,7 @@ theorem rawIter_even
         (SmoothCcTensor.toL2 (rawTensorConnLapIter (I := I) g₀ 0 s i S))]
     refine Summable.tsum_le_tsum ?_ ?_ ?_
     · intro m
-      rw [rawIter_coeff (I := I) (M := M) g₀ s h_compact S m i]
+      rw [tensorL2Coeff_rawTensorConnLapIter_eq_neg_lambda_pow_mul (I := I) (M := M) g₀ s h_compact S m i]
       set c := tensorL2Coeff (I := I) (M := M) h_compact (SmoothCcTensor.toL2 S) m
       have hbase_nn : (0 : ℝ) ≤
           DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx.lambda
@@ -521,7 +521,7 @@ private theorem mode_le_jet
       _ = (Cfun 1) ^ 2 * (∑ a ∈ Finset.range (j + 1),
             ‖iteratedCovGrad (I := I) g₀ 0 s a S‖) ^ 2 := by ring
 
-theorem mode_summable
+theorem summable_lambda_pow_mul_tensorL2Coeff_sq
     (g₀ : SmoothRiemannianMetric I M) (s j : ℕ) (S : SmoothCcTensor g₀ 0 s) :
     Summable (fun m : DifferentialGeometry.Analysis.Parabolic.TensorHeatEquation.TensorEigenIdx
         (I := I) (M := M) g₀ 0 s =>
@@ -585,7 +585,7 @@ theorem iteratedCovGrad_comp_norm
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
-theorem norm_iteratedCovGrad_order_eq
+theorem norm_iteratedCovGrad_eq_of_eq
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ) {n n' : ℕ} (h : n = n')
     (S : SmoothCcTensor g₀ 0 s) :
     ‖iteratedCovGrad (I := I) g₀ 0 s n S‖ = ‖iteratedCovGrad (I := I) g₀ 0 s n' S‖ := by
@@ -765,7 +765,7 @@ private theorem jet_odd
           iteratedCovGrad (I := I) g₀ 0 s 1 S := rfl
       have horder : ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (1 + 2 * k) S‖ :=
-        norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) S
+        norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) S
       rw [horder, ← h, hcov]
     rw [hbridge]
     have hgard := hCgard (2 * k) (le_refl _) (covGrad (I := I) (M := M) g₀ 0 s S)
@@ -868,7 +868,7 @@ theorem hs_le_jet
         (SmoothCcTensor.toL2 S) m) ^ 2 with hterm_def
   set mass : ℕ → ℝ := fun j => ∑' m, term j m with hmass_def
   have hterm_sum (j : ℕ) : Summable (term j) := by
-    simpa only [hterm_def] using mode_summable (I := I) (M := M) g₀ s j S
+    simpa only [hterm_def] using summable_lambda_pow_mul_tensorL2Coeff_sq (I := I) (M := M) g₀ s j S
   have hsum₀ : ∑ a ∈ Finset.range (0 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤ Sall := by
     rw [hSall_def]

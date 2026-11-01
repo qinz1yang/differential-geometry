@@ -135,7 +135,7 @@ private lemma per_chart_mul_smooth_bound
     (d := Module.finrank ℝ E) hp_one hΩ_open h_factorize]
   exact h_eucl_bound
 
-theorem mul_smooth_chart_bound_C1
+theorem wkpNormChart_one_mul_le_of_contMDiff
     {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]

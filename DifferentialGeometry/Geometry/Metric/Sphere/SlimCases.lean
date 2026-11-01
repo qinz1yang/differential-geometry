@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimSurfaceFactorApplications
-import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
+import DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 
 set_option autoImplicit false
 
@@ -17,7 +17,7 @@ attribute [local instance] threeMetric threeUniform threeEMetric threePseudoMetr
   threeRiemannian threeContinuous threeComplete threeSigmaCompact
 
 open private exists_slimSphereThree_orientation
-from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSpherePacket
+from DifferentialGeometry.Geometry.Collapse.Inhabitants.SlimSphereProductModel
 
 namespace DifferentialGeometry.Geometry.Collapse
 
@@ -27,7 +27,7 @@ theorem exists_slimCylinder_packet_model_surface (τ : ℝ) (hτ : 0 < τ) :
       ∃ (y : Y) (p : sphereCylinderRechart)
         (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y)) β),
         (∀ a b : Y, @dist Y factorMetric.toDist a b ≤ 10 ^ 3 * Δ) ∧
-        ∃ P : SlimPacket slimSphereThreeMetric slimSphereThreeMetricNorm Δ (1 / 100) α,
+        ∃ P : SlimZeroLevelChart slimSphereThreeMetric slimSphereThreeMetricNorm Δ (1 / 100) α,
         ∃ Q : SlimProductModel P.toSlimChart 5, Nonempty (SlimSurfaceFactor Q) := by
   obtain ⟨Δ, hΔ, Y, mY, y, e, he, hdiam⟩ := exists_slimSphereThree_splitting
   let factorMetric : MetricSpace Y := mY
@@ -43,7 +43,7 @@ theorem exists_slimCylinder_packet_model_surface (τ : ℝ) (hτ : 0 < τ) :
   have hvreal : 0 < (v : ℝ) := by exact_mod_cast hv
   have hvol : ENNReal.ofReal (v : ℝ) ≤ μ (ball p 1) := by
     simpa only [ENNReal.ofReal_coe_nnreal] using hvμ.le
-  obtain ⟨βP, hβP, packet⟩ := exists_slimPacket_threshold hΔ
+  obtain ⟨βP, hβP, packet⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold hΔ
     (by norm_num : 0 < (1 / 100 : ℝ)) le_rfl 5 (by decide)
     zero_lt_one hvreal (Function.const ℝ A)
   obtain ⟨βS, hβS, surface⟩ := slimChart_model_surface_threshold hΔ

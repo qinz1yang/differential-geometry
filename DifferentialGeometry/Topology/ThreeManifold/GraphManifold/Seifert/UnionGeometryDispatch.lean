@@ -148,7 +148,7 @@ theorem exists_unfilledOpenInteriorGeometry_model (B : SeifertBlock W d)
     simp only [hk, SeifertData.openGeometryModel, hs, he, or_self, ite_false]
     decide
 
-theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+theorem exists_openInteriorGeometry_model_of_torusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) :
     ∃ G : W.InteriorGeometry ⊤,
@@ -161,11 +161,11 @@ theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodB
   by_cases h0 : d.fillingCount = 0
   · exact B.exists_unfilledOpenInteriorGeometry_model h0 hopen
   by_cases hs : d.IsSolidTorus
-  · refine ⟨solidTorusShapeGeometry (Classical.choice (B.exists_charts hT)) hs, ?_⟩
+  · refine ⟨solidTorusShapeGeometry (Classical.choice (B.exists_charts_of_torusMappingClassLinear hT)) hs, ?_⟩
     rw [solidTorusShapeGeometry_model]
     simp only [SeifertData.openGeometryModel, hs, true_or, ite_true]
   by_cases hn : d.ports = 2 ∧ d.cones = []
-  · refine ⟨normalT2IntervalGeometry (Classical.choice (B.exists_charts hT)) hn, ?_⟩
+  · refine ⟨normalT2IntervalGeometry (Classical.choice (B.exists_charts_of_torusMappingClassLinear hT)) hn, ?_⟩
     rw [normalT2IntervalGeometry_model]
     have he : d.orbChi = 0 := by simp [SeifertData.orbChi, hn.1, hn.2]
     simp only [SeifertData.openGeometryModel, he, or_true, ite_true]
@@ -173,8 +173,8 @@ theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodB
   · rcases (d.orbChi_eq_zero_iff_of_open hopen hs).mp he with hn' | ht
     · exact False.elim (hn hn')
     obtain ⟨q₁, q₂, hq⟩ := d.cones_eq_two_two_of_map ht.2
-    refine ⟨B.twistedIBundleInteriorGeometry hT q₁ q₂ ht.1 hq, ?_⟩
-    rw [B.twistedIBundleInteriorGeometry_model]
+    refine ⟨B.twistedIBundleInteriorGeometry_of_torusMappingClassLinear hT q₁ q₂ ht.1 hq, ?_⟩
+    rw [B.twistedIBundleInteriorGeometry_model_of_torusMappingClassLinear]
     simp only [SeifertData.openGeometryModel, he, or_true, ite_true]
   have hk : d.k = 3 := by
     have hsum := d.ports_add_length_add_length
@@ -195,16 +195,16 @@ theorem exists_openInteriorGeometry_model (B : SeifertBlock W d) (hB : B.IsGoodB
   rw [hG]
   simp only [SeifertData.openGeometryModel, hs, he, or_self, ite_false]
 
-theorem exists_openInteriorGeometry (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+theorem exists_openInteriorGeometry_of_torusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) : Nonempty (W.InteriorGeometry ⊤) := by
-  obtain ⟨G, hG⟩ := B.exists_openInteriorGeometry_model hB hopen hT hA
+  obtain ⟨G, hG⟩ := B.exists_openInteriorGeometry_model_of_torusMappingClassLinear hB hopen hT hA
   exact ⟨G⟩
 
-def openInteriorGeometry (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+def openInteriorGeometry_of_torusMappingClassLinear (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hT : TorusMappingClassLinear)
     (hA : FilledPantsBlockGeometry.{u}) : W.InteriorGeometry ⊤ :=
-  Classical.choice (B.exists_openInteriorGeometry hB hopen hT hA)
+  Classical.choice (B.exists_openInteriorGeometry_of_torusMappingClassLinear hB hopen hT hA)
 
 end SeifertBlock
 
@@ -330,16 +330,16 @@ theorem geometricDecomposition_of_zeroPort_triangle
     (hc : (B.data i).cones.length = 3) : Nonempty (GeometricDecomposition Q) :=
   hC Q (B.closedTriangleBlock_of_zeroPort i h hc)
 
-def geometricDecomposition_of_positivePorts (B : BlockedPresentation (NoCuts.carrier Q))
+def geometricDecomposition_of_positivePorts_of_torusMappingClassLinear (B : BlockedPresentation (NoCuts.carrier Q))
     (hB : B.IsGood) (hp : ∀ i, 0 < (B.data i).ports)
     (hT : TorusMappingClassLinear) (hA : FilledPantsBlockGeometry.{u}) :
     GeometricDecomposition Q :=
   geometricDecomposition_of_blockGeometry B hB
-    (fun i => (B.block i).openInteriorGeometry (hB i) (hp i) hT hA)
+    (fun i => (B.block i).openInteriorGeometry_of_torusMappingClassLinear (hB i) (hp i) hT hA)
 
 end BlockedPresentation
 
-theorem goodBlockUnionGeometry_or_closedSmallBlock
+theorem goodBlockUnionGeometry_or_closedSmallBlock_of_torusMappingClassLinear
     (hT : TorusMappingClassLinear) (hA : FilledPantsBlockGeometry.{u})
     (hC : ClosedTriangleBlockGeometry.{u}) (Q : ConnectedClosedOrientedManifold.{u} 3)
     (hQ : GoodBlockUnion Q) :
@@ -358,7 +358,7 @@ theorem goodBlockUnionGeometry_or_closedSmallBlock
   · have hp : ∀ i, 0 < (B.data i).ports := by
       intro i
       exact Nat.pos_of_ne_zero (fun hi => hz ⟨i, hi⟩)
-    exact Or.inl ⟨B.geometricDecomposition_of_positivePorts hB hp hT hA⟩
+    exact Or.inl ⟨B.geometricDecomposition_of_positivePorts_of_torusMappingClassLinear hB hp hT hA⟩
 
 namespace TorusPresentation
 

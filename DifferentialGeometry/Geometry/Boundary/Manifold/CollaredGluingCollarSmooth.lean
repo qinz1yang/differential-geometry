@@ -169,14 +169,14 @@ private theorem unitIntervalCollaredGluing_boundary_val
 private theorem unitIntervalCollaredGluing_mem_carrier_left :
     (⊥ : Icc (0 : ℝ) 1) ∈ BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) := by
   obtain ⟨y, hy⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.left 0)
-  have h := val_eq_bot ⟨y, hy⟩
+  have h := unitIntervalCollaredGluing_left_carrier_eq_bot ⟨y, hy⟩
   rw [← h]
   exact hy
 
 private theorem unitIntervalCollaredGluing_mem_carrier_right :
     (⊤ : Icc (0 : ℝ) 1) ∈ BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) := by
   obtain ⟨y, hy⟩ := BoundaryComponent.carrier_nonempty (unitIntervalCollaredGluing.right 0)
-  have h := val_eq_top ⟨y, hy⟩
+  have h := unitIntervalCollaredGluing_right_carrier_eq_top ⟨y, hy⟩
   rw [← h]
   exact hy
 
@@ -192,7 +192,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left :
       change ((q.1 : Icc (0 : ℝ) 1) : ℝ) < 1 / 2
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0) at hq
-      rw [val_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
+      rw [unitIntervalCollaredGluing_left_carrier_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
       exact one_half_pos
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
@@ -228,7 +228,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_left_compl :
         BoundaryComponent.carrier (unitIntervalCollaredGluing.left 0)
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ) at hq
       intro hmem
-      have h := val_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
+      have h := unitIntervalCollaredGluing_left_carrier_eq_bot ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
       exact absurd hq (not_lt_of_ge (le_of_lt one_half_pos))
   rw [hset]
@@ -247,7 +247,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right :
       change 1 / 2 < ((q.1 : Icc (0 : ℝ) 1) : ℝ)
       change (q.1 : Icc (0 : ℝ) 1) ∈
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0) at hq
-      rw [val_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
+      rw [unitIntervalCollaredGluing_right_carrier_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hq⟩]
       exact one_half_lt_one
     · intro hq
       change (q.1 : Icc (0 : ℝ) 1) ∈
@@ -283,7 +283,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right_compl :
         BoundaryComponent.carrier (unitIntervalCollaredGluing.right 0)
       change ((q.1 : Icc (0 : ℝ) 1) : ℝ) < 1 / 2 at hq
       intro hmem
-      have h := val_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
+      have h := unitIntervalCollaredGluing_right_carrier_eq_top ⟨(q.1 : Icc (0 : ℝ) 1), hmem⟩
       rw [h] at hq
       exact absurd hq (not_lt_of_ge (le_of_lt one_half_lt_one))
   rw [hset]
@@ -292,7 +292,7 @@ private theorem unitIntervalCollaredGluing_isOpen_carrier_right_compl :
 
 private theorem unitIntervalCollaredGluing_val_le_one (q : unitIntervalGluingStrip) :
     (q.2 : ℝ) ≤ 1 :=
-  le_trans q.2.2.2 eps_le_one
+  le_trans q.2.2.2 unitIntervalCollaredGluing_eps_zero_le_one
 
 private theorem unitIntervalCollaredGluing_one_sub_nonneg (q : unitIntervalGluingStrip) :
     0 ≤ 1 - (q.2 : ℝ) :=
@@ -331,7 +331,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
             = ((⟨(q.1 : Icc (0 : ℝ) 1), hq⟩ : ↥(BoundaryComponent.carrier
                 (unitIntervalCollaredGluing.left 0))) : Icc (0 : ℝ) 1) + (q.2 : ℝ) := rfl
         have hbot : ((⊥ : Icc (0 : ℝ) 1) : ℝ) = 0 := rfl
-        rw [hval, val_eq_bot, hbot, zero_add]
+        rw [hval, unitIntervalCollaredGluing_left_carrier_eq_bot, hbot, zero_add]
       · rw [CollaredGluing.collarLeftExtend_apply_of_notMem _ _ hq,
           Set.piecewise_eq_of_notMem (s := S) (f := A) (g := B) hq]
         rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h
@@ -368,7 +368,7 @@ theorem unitIntervalCollaredGluing_collarSmooth :
             = ((⟨(q.1 : Icc (0 : ℝ) 1), hq⟩ : ↥(BoundaryComponent.carrier
                 (unitIntervalCollaredGluing.right 0))) : Icc (0 : ℝ) 1) - (q.2 : ℝ) := rfl
         have htop : ((⊤ : Icc (0 : ℝ) 1) : ℝ) = 1 := rfl
-        rw [hval, val_eq_top, htop]
+        rw [hval, unitIntervalCollaredGluing_right_carrier_eq_top, htop]
       · rw [CollaredGluing.collarRightExtend_apply_of_notMem _ _ hq,
           Set.piecewise_eq_of_notMem (s := S) (f := A) (g := B) hq]
         rcases unitIntervalCollaredGluing_boundary_val q.1 with h | h

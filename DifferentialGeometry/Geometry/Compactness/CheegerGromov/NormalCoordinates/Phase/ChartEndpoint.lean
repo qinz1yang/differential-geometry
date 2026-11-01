@@ -41,7 +41,7 @@ theorem _root_.DifferentialGeometry.Geometry.Riemannian.NormalCoordinates.Normal
   have hright : ∀ t ∈ Ico (-1) 1, HasDerivWithinAt Z
       (PhaseFlow.phaseField (c.accel g) (Z t)) (Ici t) t := by
     intro t ht
-    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc'
+    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc
       (hZwithin t ⟨ht.1, ht.2.le⟩) ht
   have hZsmooth : ContDiffOn ℝ ∞ Z (Ioo (-1) 1) :=
     chartFlow_contDiff g c (by norm_num) hZcont hright

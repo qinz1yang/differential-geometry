@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilHnDefsCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FinalLocKFP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RetainedCoreCeilings
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalAncientSolutionExclusion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

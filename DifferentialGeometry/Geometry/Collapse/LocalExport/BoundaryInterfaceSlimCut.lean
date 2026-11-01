@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 import DifferentialGeometry.Topology.Manifold.OneManifold.GraphAtlasCoverBCF
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ def slimPieceOf (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
 
 def M₂Of (Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))) :
     Set W.Carrier :=
-  C.M₁_BIFc \ relInterior C.M₁_BIFc (Bs.slimPieceOf Kset)
+  C.zeroDomainCuspCoreInteriorComplement \ relInterior C.zeroDomainCuspCoreInteriorComplement (Bs.slimPieceOf Kset)
 
 end Bases
 
@@ -53,7 +53,7 @@ structure BoundarySlimCut {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder �
   subset_base : Kset ⊆ Bs.base 2
   isCompact : IsCompact Kset
   slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs) ⊆ relInterior (Bs.base 2) Kset
-  faces_subset : C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) ⊆
+  faces_subset : C.stageMap 2 '' (frontier C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ⊆
     relInterior (Bs.base 2) Kset
   piece_regular : closure (interior (Bs.slimPieceOf Kset)) = Bs.slimPieceOf Kset
 
@@ -69,7 +69,7 @@ structure BoundarySlimChartIntervals {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw 
     At.param (chart e.1) (if e.2 then hi e.1 else lo e.1)
   slabs_subset : C.stageMap 2 '' (Subtype.val '' S.slimSlabs) ⊆
     relInterior (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
-  faces_subset : C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) ⊆
+  faces_subset : C.stageMap 2 '' (frontier C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ⊆
     relInterior (Bs.base 2) (⋃ r, At.param (chart r) '' Icc (lo r) (hi r))
   piece_regular : closure (interior (Bs.slimPieceOf
       (⋃ r, At.param (chart r) '' Icc (lo r) (hi r)))) =

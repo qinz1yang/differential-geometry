@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.FirstGraphData
 import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
 import DifferentialGeometry.Geometry.Fibration.StagePlaneData

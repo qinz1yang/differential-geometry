@@ -83,7 +83,7 @@ theorem pointed_error_jets_uniform_on_compacts
   have hball : ∀ y ∈ (extChartAt I p).target, (extChartAt I (p : L.M)).symm y ∈
       riemannianClosedBallOf (I := I) (L.S.base.metric 0) L.basepoint A := by
     intro y hy
-    rw [← openRestrictionVolume_inverse_chart (I := I) V p hy]
+    rw [← extChartAt_subtype_symm_eq (I := I) V p hy]
     exact hVA ((extChartAt I p).symm y).property
   have hcoord (slots : Fin 2 → Fin (Module.finrank ℝ E))
       (Q' : Set E) (hQ' : IsCompact Q') (hQ't : Q' ⊆ (extChartAt I p).target)

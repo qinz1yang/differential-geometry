@@ -74,7 +74,7 @@ private theorem cauchySeq_smoothScalarDirichletChartPullback
       have ht := wkpNorm_add_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ
         ((hφW j).sub (by norm_num) hΩ hf) (hf.sub (by norm_num) hΩ (hφW k))
       simp only [sub_add_sub_cancel] at ht
-      rw [wkpNorm_sub_comm (by norm_num) hΩ (hφW j) hf] at ht
+      rw [iteratedWeakSobolevNorm_sub_comm (by norm_num) hΩ (hφW j) hf] at ht
       exact ht.trans ((add_le_add (herr j) (herr k)).trans_eq (ENNReal.ofReal_add (hε j) (hε k)).symm)
     have hr := ENNReal.toReal_mono (by simp : ENNReal.ofReal (ε j + ε k) ≠ (⊤ : ℝ≥0∞)) hdiff
     rw [ENNReal.toReal_ofReal (add_nonneg (hε j) (hε k))] at hr
@@ -125,7 +125,7 @@ private theorem wkpNorm_toReal_le_add_of_approx
   have ht := wkpNorm_add_le (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ hf
     (hg.sub (by norm_num) hΩ hf)
   simp only [add_sub_cancel] at ht
-  rw [wkpNorm_sub_comm (by norm_num) hΩ hg hf] at ht
+  rw [iteratedWeakSobolevNorm_sub_comm (by norm_num) hΩ hg hf] at ht
   have he := ht.trans (add_le_add le_rfl herr)
   have hr := ENNReal.toReal_mono
     (ENNReal.add_ne_top.mpr ⟨(wkpNorm_lt_top_of_memWkp hf).ne, by simp⟩) he

@@ -12,7 +12,7 @@ universe u
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 
-theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedRP3 {W : CompactCarrier.{u}}
+theorem PieceEmbedding.exists_sphereTwo_boundary_of_puncturedProjectiveThreeSpace {W : CompactCarrier.{u}}
     (P : PieceEmbedding W)
     (c : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold)
     (f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier)
@@ -175,7 +175,7 @@ theorem torusFaced_of_not_isBall (hsph : D.sphereSeamCount = 0) (hbad : D.badVer
     · exact Or.inl ⟨P, e, rfl⟩
     · exact Or.inr (Or.inl ⟨P, e, rfl⟩)
     · exfalso
-      obtain ⟨g, hg, hinj, hrg⟩ := P.exists_sphereTwo_boundary_of_puncturedRP3 c f hf hrange
+      obtain ⟨g, hg, hinj, hrg⟩ := P.exists_sphereTwo_boundary_of_puncturedProjectiveThreeSpace c f hf hrange
       have hB : (D.vertex k).boundaryImage = range g := by
         rw [hv]
         exact hrg.symm

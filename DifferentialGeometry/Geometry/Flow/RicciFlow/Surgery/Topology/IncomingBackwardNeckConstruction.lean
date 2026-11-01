@@ -160,7 +160,7 @@ theorem eventually_nonempty_incomingBackwardNeck
   · refine ⟨η, hη, ?_⟩
     intro a b hab v z hz
     have hh := hn a b hab v.1 v.2 z hz
-    have hbg := OrientedThreeStage.IncomingSlab.background_eq_surgery_metric δ v.1
+    have hbg := OrientedThreeStage.IncomingSlab.strongNeckBackgroundMetric_eq_shrinkingCylinderMetric δ v.1
     have hbg' : strongNeckBackgroundMetric δ v.1 =
         (shrinkingCylinderMetric ⟨v.1, v.2.2.trans_lt zero_lt_one⟩).restrictOpen
           (neckBuffer δ) := by

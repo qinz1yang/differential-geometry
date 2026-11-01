@@ -33,7 +33,7 @@ theorem loopCircleCornerBase_compact : IsCompact loopCircleCornerBase := by
   rw [loopBaseCorner_source]
   exact loopCornerFill_source
 
-theorem baseCorners_pairwise : Pairwise fun b b' : Bool =>
+theorem loopBaseCorner_pairwise_disjoint : Pairwise fun b b' : Bool =>
     Disjoint (loopBaseCorner b).target (loopBaseCorner b').target := by
   intro b b' h
   cases b <;> cases b'
@@ -62,7 +62,7 @@ theorem loopCircleCornerBase_chart (b : Bool) {v : ℝ × ℝ} (hv : v ∈ rimBo
         exact hv
       have hbb : b' = b := by
         by_contra hn
-        have hd := baseCorners_pairwise hn
+        have hd := loopBaseCorner_pairwise_disjoint hn
         exact Set.disjoint_left.mp hd ((loopBaseCorner b').map_source hws)
           (he.symm ▸ (loopBaseCorner b).map_source hvs)
       subst b'

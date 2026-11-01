@@ -96,9 +96,9 @@ theorem torLpa02V_spec {β₂ w ε₀ T₀ : ℝ} (hβ : 0 < β₂) (hw : 0 < w)
         rw [mul_add, hcancel]
 
 private theorem torRegDiam_eq_FXT {β₂ w : ℝ} (hβ : 0 < β₂) (hw : 0 < w) :
-    2 * ((torRegPeriodsF_RHB β₂ w hβ hw).L 0 + (torRegPeriodsF_RHB β₂ w hβ hw).L 1 +
-      (torRegPeriodsF_RHB β₂ w hβ hw).L 2) = torDiam β₂ w := by
-  simp only [torRegPeriodsF, torRegPeriodsF_L1_RHB, torRegPeriodsF_L2_eq,
+    2 * ((torusRegularWindowPeriods β₂ w hβ hw).L 0 + (torusRegularWindowPeriods β₂ w hβ hw).L 1 +
+      (torusRegularWindowPeriods β₂ w hβ hw).L 2) = torDiam β₂ w := by
+  simp only [torRegPeriodsF, torus_window_periods_second_axis_eq_side_length, torRegPeriodsF_L2_eq,
     torDiam, torFibre]
   ring
 
@@ -111,7 +111,7 @@ def ClosedStaticThresholds.withTorusV {D : ClosedEarlyData} (T : ClosedStaticThr
 theorem ClosedStaticThresholds.withTorusV_below {D : ClosedEarlyData}
     {T U : ClosedStaticThresholds D} (h : ClosedStrategyBelow T U) :
     ClosedStrategyBelow T.withTorusV U := by
-  exact ⟨h.lc18_le, h.circleUp_le, h.β₂Up_le, h.ΔLow_ge, h.errorsUp_le, h.sectionUp_le,
+  exact ⟨h.threshold_le_threeSplittingExclusionThreshold, h.circleUp_le, h.β₂Up_le, h.ΔLow_ge, h.errorsUp_le, h.sectionUp_le,
     h.lfr29W_le, h.endpointUp_le, h.σcolUp_le, h.scaleUp_le, h.wUp_le, h.splitUp_le,
     h.β₁Up_le, h.T₀Low_ge, h.LmaxLow_ge, h.tailLow_ge⟩
 
@@ -138,8 +138,8 @@ theorem ClosedStaticRegister.torPeriods_lower :
       (torRegSide R.later.excl.β₂ : ℝ) := hf.trans (h8.trans hN)
   intro i
   fin_cases i
-  · simpa [torRegPeriodsR, torRegPeriodsF_RHB] using hNle
-  · simpa [torRegPeriodsR, torRegPeriodsF_RHB] using hNle
+  · simpa [torRegPeriodsR, torusRegularWindowPeriods] using hNle
+  · simpa [torRegPeriodsR, torusRegularWindowPeriods] using hNle
   · exact le_of_eq (show torFibre R.later.excl.β₂ R.later.scale.w =
         (torRegPeriodsR R).L 2 from by
       simp only [torRegPeriodsR, torRegPeriodsF_L2_eq, torFibre])
@@ -156,7 +156,7 @@ theorem ClosedStaticRegister.torRegLpa02Witness (Kf : ℕ) :
   refine torLpa02Witness (torRegPeriodsR R)
     (D := torDiam R.later.excl.β₂ R.later.scale.w) (torFibre_pos hβ hw)
     (ClosedStaticRegister.torPeriods_lower R) ?_ Kf (torErr_pos hε) (torErr_lt_one _)
-    R.later.e₀_pos R.later.e₀_lt_VAL6 (torCone_pos hε) (torCone_lt hε)
+    R.later.e₀_pos R.later.e₀_lt_fortieth (torCone_pos hε) (torCone_lt hε)
     R.later.T₀_pos R.later.T₀_le_V ?_
   · refine (torDiam_le (torRegPeriodsR R)).trans_eq ?_
     exact torRegDiam_eq_FXT R.later.β₂_pos R.later.w_pos

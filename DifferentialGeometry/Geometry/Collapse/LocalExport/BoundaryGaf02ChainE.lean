@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChain
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainChoiceValidity
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryOriginalDerivativeBDFB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageNativeOutputV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryStageSlotOutput
 
 set_option autoImplicit false
 
@@ -71,7 +71,7 @@ private theorem exists_boundaryGaf02ChainE_of_chain_BAUGD
     ∃ CE : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
         boundaryDerivBound cutoffKappa cadj,
       ∀ st, ∃ O, CE.toChain.slot st = .active O := by
-  have hderiv := S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le_BDFB
+  have hderiv := S.toBoundarySupplyCore.norm_mvfderiv_boundaryOriginalMap_le
     hΛ hΔ hμ hτ hΔΛ hV hβ1 hb he hΔ1 hLΛ hLmax he40 hT hσs hσc hγc hεr
     DP.toBoundaryAugmentedData.separated
   exact ⟨⟨C, ⟨hΛ, hΔ, hμ, hτ, hΔΛ, hV, hβ1, hb, he, hΔ1, hLΛ, hLmax, he40, hT, hσs, hσc, hγc, hεr⟩,
@@ -103,7 +103,7 @@ theorem exists_boundaryGaf02ChainE_mk (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj)
   have hΓ : ∀ j, 0 < Γ j := fun j =>
     ((hcw (fun _ => 0) (fun _ => le_rfl)).1.quality j).1
   have hnat := fun st : Fin 3 =>
-    boundaryStage_output_V3_BAUGC (Kj := Kj) st (hΓ st) (hj st).2.2.2.1 (hj st).2.2.2.2.1
+    exists_cfs15StageOutput (Kj := Kj) st (hΓ st) (hj st).2.2.2.1 (hj st).2.2.2.2.1
   let cw : Fin 3 → ℝ := fun st => Classical.choose (hnat st)
   have hcw0 : ∀ st, 0 ≤ cw st := fun st => (Classical.choose_spec (hnat st)).1
   refine ⟨Ξ, Γ, Sg, eg, c, cw, (hcw cw hcw0).1, fun j => ⟨(hj j).2.1, (hj j).2.2.1,

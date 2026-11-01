@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartFamilyQuantitative
-import DifferentialGeometry.Geometry.Collapse.SlimGraphPacket
+import DifferentialGeometry.Geometry.Collapse.SlimGraphComparison
 import DifferentialGeometry.Geometry.Collapse.SplittingCompatibility.ScaledRawAlignment
 import DifferentialGeometry.Geometry.Fibration.SupportRows
 
@@ -170,7 +170,7 @@ theorem sgpRaw_center (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (j : X) : 
   · unfold sgpRaw
     rw [dite_eq_right hj]
 
-theorem sgp02_self (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (i x : X) :
+theorem sgpRaw_self_identity (S : SlimFamily X g hmetric ρ hρ β Δ σs K) (i x : X) :
     ρ i / ρ i * sgpRaw S i x - 1 * sgpRaw S i x - ρ i / ρ i * sgpRaw S i i = 0 := by
   rw [div_self (hρ i).ne', sgpRaw_center]
   ring
@@ -207,7 +207,7 @@ theorem sgpSlimList_bounds (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs
     (L := 1000000 * Δ) (by positivity) (by rw [hΛc]; linarith) ⟨x, hxj, hx2⟩
   exact ⟨hjc, hs1, hs2, hd⟩
 
-theorem sgp02_reference_tests (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ} (hΔ : 1 ≤ Δ)
+theorem sgpSplitMap_reference_tests (S : SlimFamily X g hmetric ρ hρ β Δ σs K) {δ : ℝ} (hΔ : 1 ≤ Δ)
     (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X} (hi : i ∈ S.centres) :
     letI := (S.centre i hi).instZ
     100 * (1000000 * Δ) ≤ (β 1)⁻¹ ∧

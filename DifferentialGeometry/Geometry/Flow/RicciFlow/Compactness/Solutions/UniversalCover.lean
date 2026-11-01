@@ -57,7 +57,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
     apply hS.smoothMetric.of_pullback (fun t => liftedMetric (S.base.metric t))
       proj (proj_contMDiff (I := I))
     intro t x v w
-    rw [(proj_deriv_id (I := I) x).mfderiv]
+    rw [(proj_hasMFDerivAt_id (I := I) x).mfderiv]
     rfl
   smoothConnection := by
     intro t
@@ -112,7 +112,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
     change metricRicciAt (S.base.metric t) (proj x)
       (fun k => mfderiv I I proj x (slots k)) =
       metricRicciAt (liftedMetric (S.base.metric t)) x slots
-    rw [(proj_deriv_id (I := I) x).mfderiv]
+    rw [(proj_hasMFDerivAt_id (I := I) x).mfderiv]
     exact (lifted_metricRicci (S.base.metric t) x slots).symm
   rm04Cont := by
     apply tensor0SFamilyContinuousOnSet.congr
@@ -122,7 +122,7 @@ theorem IsSolutionOn.universalCover {D : RealTimeInterval}
     change metricRm04At (S.base.metric t) (proj x)
       (fun k => mfderiv I I proj x (slots k)) =
       metricRm04At (liftedMetric (S.base.metric t)) x slots
-    rw [(proj_deriv_id (I := I) x).mfderiv]
+    rw [(proj_hasMFDerivAt_id (I := I) x).mfderiv]
     exact (metricRm04At_liftedMetric_apply (S.base.metric t) x slots).symm
   ricciNormSpace := by
     intro t _ x

@@ -173,7 +173,7 @@ theorem slimCentre_orientation_upgrade_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∧
           tsupport c.cutoff ⊆
             @ball X mX.toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-          (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+          (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
           ∃ P : SlimProductModel c K,
             ∃ oN : ManifoldOrientation (𝓡 3) P.N 3,
             (∀ (x : P.N) (hx : x ∈ P.j.source),
@@ -340,7 +340,7 @@ private theorem slimOrientationTailBound_apply {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ) 
               c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set X) ∧
           tsupport c.cutoff ⊆
             @ball X mX.toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-          (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+          (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
           ∃ P : SlimProductModel c K,
             ∃ oN : ManifoldOrientation (𝓡 3) P.N 3,
             (∀ (x : P.N) (hx : x ∈ P.j.source),
@@ -494,7 +494,7 @@ theorem eventually_simultaneous_slim_packets_with_orientation_reordered
                   c.lipschitz.continuous.continuousOn (905 * 10 ^ 3 * Δ) : Set (X i)) ∧
               tsupport c.cutoff ⊆
                 @ball (X i) (mX i).toPseudoMetricSpace j (2000000 * (Δ * ρ j)) ∧
-              (∃ P : SlimPacket gR hnR Δ σs αs, P.toSlimChart = c) ∧
+              (∃ P : SlimZeroLevelChart gR hnR Δ σs αs, P.toSlimChart = c) ∧
               ∃ P : SlimProductModel c K,
                 ∃ oN : ManifoldOrientation (𝓡 3) P.N 3,
                 (∀ (x : P.N) (hx : x ∈ P.j.source),

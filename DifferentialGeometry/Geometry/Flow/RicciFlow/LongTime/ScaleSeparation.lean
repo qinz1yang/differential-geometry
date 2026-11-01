@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyP6HC2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ParamCompatTwoP6SS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterCompatibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

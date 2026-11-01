@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_chainE_fc43_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
+theorem exists_chainE_with_boundaryFibres_and_cuspCores_of_empty (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
         {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -51,7 +51,7 @@ theorem exists_chainE_fc43_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0
             ∃ Bs : Bases C.toChain, WholeFiberSpec C.toChain Bs ∧
               (∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Metric.sphere (0 : E3) 1) ∨
                 Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)) ∧
-              ∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+              ∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
                 (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, h⟩ := exists_boundaryGaf02ChainE_of_empty Kj hcadj
   refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, ?_⟩

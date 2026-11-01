@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.AssemblyBindingThresholds
+import DifferentialGeometry.Geometry.Collapse.BindingThresholds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedGraphThresholdDisjunction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 
 set_option autoImplicit false

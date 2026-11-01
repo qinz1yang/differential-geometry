@@ -237,7 +237,7 @@ theorem rimRegionLayer_of_labelled (Pr : Prepared W E)
     · rintro ⟨h1, h2⟩
       constructor <;> nlinarith
 
-theorem exists_handleEndLayer_rimRegionLayer_GHR (Pr : Prepared W E)
+theorem exists_handleEndLayer_rimRegionLayer_of_prepared (Pr : Prepared W E)
     (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimData Pr safe)
     (V : VertexLayer W) (vlink : VertexModelLink Pr.rows V)
     (O : PortLayer W E V) (S : SeamLayer W V A.circ) (F : FaceLayer W E V S O)

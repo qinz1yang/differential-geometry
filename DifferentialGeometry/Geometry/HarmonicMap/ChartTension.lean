@@ -29,7 +29,7 @@ theorem toEuclidean_chartCoord (v : E) (k : Fin (Module.finrank ℝ E)) :
     (toEuclidean v) k
   exact (EuclideanSpace.basisFun_repr _ _ _ k).symm
 
-theorem toEuclidean_christoffelContraction
+theorem toEuclidean_chartChristoffelContraction
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (p : M) (v w y : E)
     (k : Fin (Module.finrank ℝ E)) :
     toEuclidean (chartChristoffelContraction g p v w y) k =
@@ -72,7 +72,7 @@ theorem diskMapTension_eq_zero_of_chart_laplacian
     apply (toEuclidean (E := E)).injective
     ext k
     simp only [map_add, map_zero, PiLp.add_apply, PiLp.zero_apply]
-    rw [← hΔ k, toEuclidean_christoffelContraction, toEuclidean_christoffelContraction]
+    rw [← hΔ k, toEuclidean_chartChristoffelContraction, toEuclidean_chartChristoffelContraction]
     have hh := heq k
     change Laplacian.laplacian (fun x => X x k) z =
       -(∑ j : Fin 2, ∑ a, ∑ b,

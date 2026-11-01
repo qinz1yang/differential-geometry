@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrierMetric
-import DifferentialGeometry.Geometry.Collapse.ZeroModel.ZeroModelRowLFR54
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CarrierMetricSelectedZeroFamilies
+import DifferentialGeometry.Geometry.Collapse.ZeroModel.FiniteZeroModelClassification
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.SublevelTypes
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.FiniteZeroCore.CompactClassification
 

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryAugmentedTransfer
 import DifferentialGeometry.Analysis.Calculus.FDeriv.LeftInverse
 
@@ -125,7 +125,7 @@ def portTable (href : ∀ x, ref x ∈ S.stageCentres st)
     (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
     (hpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x))) :
+       dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x))) :
     BoundaryStageReferences Φ st E eta row where
   planes :=
     { rpre := rpre
@@ -150,7 +150,7 @@ variable (href : ∀ x, ref x ∈ S.stageCentres st)
   (hrpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (rpre x).val) = x.1)
   (hpre : ∀ x, Φ.stageProj st (S.boundaryOriginalMap (pre x).val) = x.1 ∧
     (letI := inducedMetricSpace S.completion.metric
-     dist (pre x) (ref x) < stageDomain_BIF Δ st * S.rho (ref x)))
+     dist (pre x) (ref x) < boundaryStageDomain Δ st * S.rho (ref x)))
 
 theorem portModel_blocks_differentiableAt (a : W.pieceInterior ⊤) (z : E) :
     ∀ i ∈ S.boundaryList st a, DifferentiableAt ℝ
@@ -442,7 +442,7 @@ theorem portTable_circle_fields (hΔ : 0 ≤ Δ) {sg : ℝ} (hsg : 0 < sg)
     (hrpre : ∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1)
     (hpre : ∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1 ∧
       (letI := inducedMetricSpace S.completion.metric
-       dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x)))
+       dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x)))
     (hM : ∀ a ∈ S.stageCentres 0, ContDiff ℝ 2 (Kint a ∘ Ψ a))
     (hOWN : ∀ a ∈ S.stageCentres 0, ∀ u, Pc a ((Kint a ∘ Ψ a) u) = u)
     (hQ : ∀ a ∈ S.stageCentres 0, ∀ u,

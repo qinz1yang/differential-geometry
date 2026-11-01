@@ -86,7 +86,7 @@ private theorem negDiffSlot_model
   rw [negDiffSlot_eq_neg (I := I) g₀ g₁ s x W, TensorRSSpace.toModel_neg]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-theorem negDiffEndo_adjoint
+theorem neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint
     (g₀ g₁ : SmoothRiemannianMetric I M) (x : M)
     (a b : TangentSpace I x) :
     g₀.inner x ((-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x) a) b =
@@ -95,7 +95,7 @@ theorem negDiffEndo_adjoint
   rw [metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x a b]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless]
     [T2Space M] [SigmaCompactSpace M] in
-theorem negDiffEndo_le
+theorem neg_metricComparisonDifferenceEndomorphism_inner_self_le
     (g₀ g₁ : SmoothRiemannianMetric I M)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -137,8 +137,8 @@ theorem negDiffSlot_point_le
   obtain ⟨e, bse, hbse, horth⟩ := exists_orthoFrame_basis_E (I := I) (M := M) g₀ x
   have hslot := tensorInnerPointwise_slotΛ_le g₀ s x
     (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
-    (negDiffEndo_adjoint (I := I) g₀ g₁ x)
-    (fun v => negDiffEndo_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
+    (neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x)
+    (fun v => neg_metricComparisonDifferenceEndomorphism_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
     W e bse hbse horth
   rw [← negDiffSlot_model (I := I) g₀ g₁ s x W]
   exact hslot
@@ -180,8 +180,8 @@ theorem negDiffSlotAt_le
         (TensorRSSpace.toModel W) (TensorRSSpace.toModel W) := by
   have hslot := TensorMetric.tensorInnerPointwise_slot_insert_le (I := I) (M := M) g₀ r j x
     (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
-    (negDiffEndo_adjoint (I := I) g₀ g₁ x)
-    (fun v ↦ negDiffEndo_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
+    (neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x)
+    (fun v ↦ neg_metricComparisonDifferenceEndomorphism_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
     W
   rw [← negSlotAt_model (I := I) g₀ g₁ r j x W]
   exact hslot

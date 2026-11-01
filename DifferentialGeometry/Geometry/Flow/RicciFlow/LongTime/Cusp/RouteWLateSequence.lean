@@ -36,7 +36,7 @@ theorem hasLateSequenceTests_of_thick_thin_and_obstruction_routeW
   refine ⟨max N L.first, ?_⟩
   intro j hj C
   exact ⟨L.decomposition j C, hn j ((le_max_left _ _).trans hj) C,
-    hasAttainedExteriorAreaObstructionAfter_of_routeW_final_WA K hK δ hadm hdec L j
+    hasAttainedExteriorAreaObstructionAfter_of_analyticAdmissibility K hK δ hadm hdec L j
       ((le_max_right _ _).trans hj) C⟩
 
 theorem exists_admissible_surgery_with_late_sequence_tests_routeW

@@ -172,7 +172,7 @@ theorem connectionDifferenceContrInsertionInnerField_eq_reindex_slotExtend
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-lemma rs13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
+lemma toModel_rs13ContrVec_pairing (x : M) (B : Tensor0SBundle.TensorRSSpace 1 3 I x)
     (β : Tensor0SBundle.Tensor0SSpace 1 I x) (v : Fin 3 → E) :
     Tensor0SSpace.toModel
         ((show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from B) β) v =
@@ -358,7 +358,7 @@ theorem connectionDifferenceGradContrInsertionField_eq_reindex_slotExtend
       (show Tensor0SSpace 1 I x →L[ℝ] Tensor0SSpace 3 I x from
         (covGrad (I := I) (M := M) g₀ 1 2
           (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) D' (u 0) (Matrix.vecTail u)]
-    rw [rs13ContrVec_pairing (I := I) (M := M) x
+    rw [toModel_rs13ContrVec_pairing (I := I) (M := M) x
       (show Tensor0SBundle.TensorRSSpace 1 3 I x from
         (covGrad (I := I) (M := M) g₀ 1 2 (connectionDifferenceSection (I := I) g₁ g₀)).toSection x)
       ((tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) 1 x) D'
@@ -476,7 +476,7 @@ private def slotPermCc0 (g₀ : SmoothRiemannianMetric I M) {d : ℕ} (ρ : Equi
   toSection :=
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := slotPermCcFib_contMDiff (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g₀ ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]

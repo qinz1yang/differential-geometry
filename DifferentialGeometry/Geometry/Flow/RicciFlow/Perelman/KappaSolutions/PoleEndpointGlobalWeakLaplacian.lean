@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.EventualLocalInequality
 import DifferentialGeometry.Analysis.Parabolic.WeakEquation.LocalInequality
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.SelectedPoleEndpointWeakLaplacian
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleReducedLengthLocalWeakLaplacianNonnegativity
 import DifferentialGeometry.Topology.Manifold.CompactChartBall
 
 noncomputable section

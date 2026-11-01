@@ -524,7 +524,7 @@ theorem lc_bochner_rm04
     oneFormThirdCovDerivCommAt_of_leviCivita_higherOrder (I := I)
       g Rm13 duSec nablaDuSec (differential1FormFun (I := I) u x)
       (nabla2DuSec x) hRm13 (by simpa [duField] using hdu x) hnabla2
-  exact DifferentialGeometry.Geometry.Curvature.fundamental_bochner_of_lc_terms_of_rm04_skew
+  exact DifferentialGeometry.Geometry.Curvature.fundamental_bochner_of_lc_terms_of_riemannCurvature_output_skew
     (I := I)
     g Ric Rm13 Rm04 hRm13 hRm04 hRic13 u
     (fun y : M => nablaDuSec y) (fun y : M => nablaDuSec y)

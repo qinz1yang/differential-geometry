@@ -68,9 +68,9 @@ private lemma tensorInnerPointwise_chart_eq_component_sum
         (tensorChartBasisElement (E := E) r s Q.1 Q.2) =
       covChartMetricGram (I := I) (M := M) g r s α P Q y from by
     rw [covChartMetricGram_def, ← hb_def]]
-  rw [wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+  rw [wrappedComponentProj_section_eq_tensorChartComponentRaw
     (I := I) (M := M) g r s Sg α b P.1 P.2,
-    wrappedComponentProj_F_section_eq_tensorChartComponentRaw
+    wrappedComponentProj_section_eq_tensorChartComponentRaw
       (I := I) (M := M) g r s T α b Q.1 Q.2]
   rw [show tensorChartComponentRaw (I := I) (M := M) g r s Sg α P.1 P.2 b =
       tensorComponentEuclid (I := I) (M := M) g r s Sg α P y from by

@@ -36,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 section Raw
 
 open Classical in
-def circleRaw_KA3_BAUGP
+def circleRawCoord
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ² :=
   if hj : j ∈ P.circle.centres then fun x =>
@@ -46,7 +46,7 @@ def circleRaw_KA3_BAUGP
   else 0
 
 open Classical in
-def slimRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def slimRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.slim.centres then fun x =>
     letI := (L.slim.centre j hj).instZ
@@ -55,7 +55,7 @@ def slimRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
   else 0
 
 open Classical in
-def edgeRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+def edgeRawCoord (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (j : X) : X → ℝ :=
   if hj : j ∈ L.edgeB.centres then
     let C := L.edgeB.chart j hj
@@ -72,16 +72,16 @@ def edgeRaw_KA3_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc
     fun x => (C.split.toFun x).fst
   else 0
 
-theorem exists_edge_split_KA3_BAUGP
+theorem exists_edgeRawCoord
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI _y := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
           (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j (WithLp.toLp 2 (0, q)) b,
         ∀ x, (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
-          f x).fst = edgeRaw_KA3_BAUGP L j x := by
+          f x).fst = edgeRawCoord L j x := by
   have hcen := L.edgeB.chart_center j hj
-  unfold edgeRaw_KA3_BAUGP
+  unfold edgeRawCoord
   rw [dite_eq_left hj]
   let C := L.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -98,21 +98,21 @@ theorem exists_edge_split_KA3_BAUGP
   obtain ⟨f, hf⟩ := exists_kla_basepoint hcen' C.split
   exact ⟨C.Y, C.instY, C.q, f, fun x => by rw [hf x]⟩
 
-theorem circleRaw_KA3_eq_BAUGP
+theorem circleRawCoord_eq_of_mem_centres
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ P.circle.centres) (x : X) :
-    circleRaw_KA3_BAUGP P j x = letI := (P.circleAdapted j hj).instY
+    circleRawCoord P j x = letI := (P.circleAdapted j hj).instY
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
         (P.circleAdapted j hj).split x).fst := by
-  unfold circleRaw_KA3_BAUGP
+  unfold circleRawCoord
   rw [dite_eq_left hj]
 
-theorem slimRaw_KA3_eq_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem slimRawCoord_eq_of_mem_centres (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     {j : X} (hj : j ∈ L.slim.centres) (x : X) :
-    slimRaw_KA3_BAUGP L j x = letI := (L.slim.centre j hj).instZ
+    slimRawCoord L j x = letI := (L.slim.centre j hj).instZ
       (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
         (L.slim.centre j hj).split x).fst := by
-  unfold slimRaw_KA3_BAUGP
+  unfold slimRawCoord
   rw [dite_eq_left hj]
 
 end Raw

@@ -14,7 +14,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {K : ℕ} {slices : ℕ → RegularSlice F.observation}
 
-def patchMonoBase_CPD7 {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
+def persistentModelPatch_of_le {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
     (hTT : T ≤ T') {α : ℝ → ℝ} {domain : ℝ → TopologicalSpace.Opens H.Carrier}
     {f : (t : ℝ) → T ≤ t → H.Carrier → (postStage F.observation t).Carrier} {t₀ : ℝ}
     {x₀ : H.Carrier} (p : PersistentModelPatch F H T α domain f t₀ x₀) :
@@ -38,7 +38,7 @@ def patchMonoBase_CPD7 {H : FiniteVolumeHyperbolicModel.{u}} {T T' : ℝ}
   agrees := fun t ht hT x hx => p.agrees t ht (hTT.trans hT) x hx
   speed := fun t ht hT x hx => p.speed t ht (hTT.trans hT) x hx
 
-theorem kernel_portLoop_const_CPD7 {L : LateCutFamily F K slices}
+theorem kernel_portLoop_const {L : LateCutFamily F K slices}
     (E : PersistentCuspExterior L.cores) (i : Fin L.cores.count)
     (q : Fin (E.truncation i).count) (x : Torus) {s t : ℝ} (hs : E.start ≤ s) (ht : E.start ≤ t) :
     (FundamentalGroup.map (portLoopMap E i q s hs) x).ker =
@@ -52,12 +52,12 @@ theorem kernel_portLoop_const_CPD7 {L : LateCutFamily F K slices}
     show (E.truncation i).cuspMap q (y, halfZero) ∈ _
     rw [(E.truncation i).cusp_zero q y]
     exact L.cores.advertised_ball i τ (E.after_cores.trans hτ) (E.in_ball i τ hτ ⟨_, rfl⟩)
-  refine kernel_const_Ici_pointwise_CPD6 (F := F) (T₀ := E.start) (α := L.cores.accuracy)
+  refine kernel_const_Ici_pointwise (F := F) (T₀ := E.start) (α := L.cores.accuracy)
     (domain := L.cores.domain i)
     (f := fun t ht => L.cores.map i t (E.after_cores.trans ht)) ι ?_
     (fun t ht => portLoopMap E i q t ht) (fun t ht y => rfl) x hs ht
   intro τ hτ y
   have h := L.cores.static_patches i τ (E.after_cores.trans hτ) (ι y) (hdom τ hτ y)
-  exact ⟨ι y, patchMonoBase_CPD7 E.after_cores h.some, h.some.mem_neighborhood⟩
+  exact ⟨ι y, persistentModelPatch_of_le E.after_cores h.some, h.some.mem_neighborhood⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

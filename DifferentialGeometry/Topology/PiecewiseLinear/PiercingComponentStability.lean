@@ -6,7 +6,7 @@ Authors: Bennett Chow
 import Mathlib.Topology.Homotopy.Lifting
 import Mathlib.Topology.NatEmbedding
 import DifferentialGeometry.Topology.Connected.BicollarComplement
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.ClosedBranchNestedDescent
 
 open Set Topology

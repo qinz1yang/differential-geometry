@@ -14,16 +14,16 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 
 def heightTranslate (S : ℝ) : Diffeomorph (torusModel.prod 𝓘(ℝ, ℝ)) (torusModel.prod 𝓘(ℝ, ℝ))
     (Torus × ℝ) (Torus × ℝ) ∞ :=
-  (Diffeomorph.refl torusModel Torus ∞).prodCongr (translate_CPA2 S)
+  (Diffeomorph.refl torusModel Torus ∞).prodCongr (translationDiffeomorph S)
 
 def levelSignedCollar (S : ℝ) (i : Fin T.count) :
     PartialDiffeomorph signedCollarModel (𝓡 3) (Torus × ℝ) H.Carrier ∞ :=
   (((heightTranslate S).toPartialDiffeomorph.trans interiorLift).trans
-    (cuspChart_CPA2 T i)).restrict signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
+    (cuspChartOfTruncation T i)).restrict signedCollarSource DifferentialGeometry.Topology.ThreeManifold.GraphManifold.isOpen_signedCollarSource
 
 theorem levelSignedCollar_apply (S : ℝ) (i : Fin T.count) (p : Torus × ℝ) :
     levelSignedCollar T S i p = T.cuspMap i (p.1, halfSpaceOneLift (p.2 + S)) := by
-  change cuspChart_CPA2 T i (interiorLift (p.1, p.2 + S)) = _
+  change cuspChartOfTruncation T i (interiorLift (p.1, p.2 + S)) = _
   rw [interiorLift_apply, cuspChart_apply]
 
 theorem levelSignedCollar_source {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) :
@@ -38,7 +38,7 @@ theorem levelSignedCollar_source {S : ℝ} (hS : 2 ≤ S) (i : Fin T.count) :
     rw [interiorLift_source]
     exact ⟨trivial, show (0 : ℝ) < p.2 + S by linarith⟩
   refine ⟨h2, ?_⟩
-  change interiorLift (heightTranslate S p) ∈ (cuspChart_CPA2 T i).source
+  change interiorLift (heightTranslate S p) ∈ (cuspChartOfTruncation T i).source
   rw [cuspChart_source]
   change 0 < (halfSpaceOneLift (p.2 + S)).val 0
   exact lift_height_pos (by linarith)

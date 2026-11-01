@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilingDomC11CL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HlocHProducerP6LH
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestJointPrefixAssembleP6HP3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointFinalContractP6R8B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixSlotsWithoutTransition
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointPrefixKappaOnlyContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -942,8 +942,8 @@ theorem hrestP_of_jointPrefix_bad :
       H.HasSpatialCanonicalTimeControl ηf cb cb Cf.toNNReal v z := fun hg =>
     hasSpatialCanonicalTimeControl_mono_all le_rfl hηs hcb hcb le_rfl hg
   have hE8 := hE ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hgapJ8
-  have hF8 := false_of_jointPrefix_finalRerun8_P6R8B hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
-  exact hrestP_of_slots_P6HP3 (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
+  have hF8 := false_of_jointPrefix_terminalGap hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
+  exact false_of_joint_prefix_slots (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)
     hcapWL hcenE hfootE htransE
     (hlocH_of_transfers F hε hsmall (DifferentialGeometry.RicciFlow.LongTime.thirteenK_mul_fineEta_le ε)
       (DifferentialGeometry.RicciFlow.LongTime.fineEta_le_bJS ε) hL1 hL2)

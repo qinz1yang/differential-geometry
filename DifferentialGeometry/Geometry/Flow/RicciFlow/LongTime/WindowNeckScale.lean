@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.EndpointAssemblyC11G
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10CrossSlabProtCXJD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.DistanceRateBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CrossSlabProtection
 import DifferentialGeometry.Analysis.Asymptotics.Composition
 
 set_option autoImplicit false
@@ -172,7 +172,7 @@ theorem not_windowBudget_of_TnLine {Qb d : ℝ} (hQb : 1 ≤ Qb) (hd0 : 0 < d) (
     rw [h11, mul_one]
     linarith
 
-theorem not_hscale_of_J6_J10_P6HS (Qb : ℝ) :
+theorem exists_not_windowNeckScale (Qb : ℝ) :
     ∃ (c Qs sc R : ℝ) (n : ℕ), 0 < c ∧ ((n : ℝ) + 1) * max (((n : ℝ) + 1) / c) Qs ≤ sc ∧
       c * Qs < R ∧ ¬ (2 * max (3 / (1 : ℝ) ^ 2) (2 * (Qb * R)) < c * sc) := by
   refine ⟨1, 1, 1, 2, 0, one_pos, by norm_num, by norm_num, fun h => ?_⟩

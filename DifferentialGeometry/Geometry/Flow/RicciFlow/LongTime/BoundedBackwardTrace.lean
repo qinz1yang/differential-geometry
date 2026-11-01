@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedInnerJetsCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedInnerJets
 
 set_option autoImplicit false
 

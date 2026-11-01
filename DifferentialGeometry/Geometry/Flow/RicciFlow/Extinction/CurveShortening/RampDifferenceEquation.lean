@@ -429,7 +429,7 @@ theorem scalar_maximum_principle (g : ℝ → SmoothRiemannianMetric I M) (lambd
         (deriv (deriv (fun z => f z p₀.2)) p₀.1) p₀.1 :=
       ((hslice2.derivWithin (m := 1) (by norm_num)).differentiableAt
         (by norm_num)).hasDerivAt
-    have hkey := mp_deriv_inv_mul_nonpos hσcont hσpos hderiv0 hφderiv hsecond
+    have hkey := deriv_inv_mul_nonpos_of_eq_zero hσcont hσpos hderiv0 hφderiv hsecond
     have hfund : c.ds g lambda (c.ds g lambda f) p₀.1 p₀.2 =
         (c.speed g lambda p₀.1 p₀.2)⁻¹ *
           deriv (fun y => (c.speed g lambda y p₀.2)⁻¹ * deriv (fun z => f z p₀.2) y) p₀.1 :=

@@ -40,7 +40,7 @@ attribute [local instance] PointedRiemannianManifold.topology
   PointedRiemannianManifold.riemBundle PointedRiemannianManifold.riemInner
   PointedRiemannianManifold.riemBundle_cont PointedRiemannianManifold.emetricSpace
 
-lemma hyperbolic_shift_le
+lemma hyperbolicRadialVolume_add_le_exp_mul
     (d : Nat) {q s D : Real} (hq : 0 ≤ q) (hs : 0 < s) (hD : 0 ≤ D) :
     hyperbolicRadialVolume q d (D + s) ≤
       (2 ^ (d + 1) * Real.exp (q * (d : Real) * s)) *
@@ -114,15 +114,15 @@ lemma ofReal_add_mul {a b c : Real}
   rw [← add_mul, ← ENNReal.ofReal_add ha hb,
     ← ENNReal.ofReal_mul (add_nonneg ha hb)]
 
-lemma cheeger_gromov_taylor_fit {s : Real} (hs : 0 < s) :
+lemma add_two_mul_lt_five_mul_of_pos {s : Real} (hs : 0 < s) :
     s + 2 * s < 5 * s := by
   nlinarith
 
-lemma cheeger_gromov_taylor_quarter {s : Real} (hs : 0 < s) :
+lemma lt_five_mul_div_four_of_pos {s : Real} (hs : 0 < s) :
     s < (5 * s) / 4 := by
   nlinarith
 
-lemma shift_exp_mul_decay
+lemma shift_exp_mul_inv_eq
     {shift lower s C D : Real} (hshift : shift ≠ 0) :
     (shift * Real.exp (C * D)) *
         ((lower / shift) * s * Real.exp (-C * D)) = lower * s := by
@@ -135,7 +135,7 @@ lemma shift_exp_mul_decay
       ring_nf
       norm_num
 
-lemma decay_ratio_eq
+lemma decay_ratio_mul_pow_div_eq
     {lower tau b shift spheres upper e : Real} (n : Nat)
     (hshift : shift ≠ 0) (hspheres : spheres ≠ 0)
     (hupper : upper ≠ 0) (htau : tau ≠ 0) (hb : b ≠ 0) :
@@ -503,7 +503,7 @@ theorem decay_of_curvatureBound
         hyperbolicRadialVolume q d (D + s) ≤
           (shiftC * Real.exp (Cdecay * D)) * hyperbolicRadialVolume q d s := by
       simpa only [shiftC, Cdecay, hdSucc, mul_assoc] using
-        (hyperbolic_shift_le d hq hs hD)
+        (hyperbolicRadialVolume_add_le_exp_mul d hq hs hD)
     have hcoeffNonneg :
         0 ≤ shiftC * Real.exp (Cdecay * D) :=
       mul_nonneg hshift.le (Real.exp_pos _).le
@@ -548,7 +548,7 @@ theorem decay_of_curvatureBound
         (shiftC * Real.exp (Cdecay * D)) * low =
           lowerC * s ^ n := by
       dsimp only [low]
-      exact shift_exp_mul_decay hshift.ne'
+      exact shift_exp_mul_inv_eq hshift.ne'
     have hVxLow : ENNReal.ofReal low ≤ Vx := by
       apply
         (ENNReal.mul_le_mul_iff_right
@@ -691,8 +691,8 @@ theorem decay_of_curvatureBound
         _ = ENNReal.ofReal den := rfl
     have hfivePos : 0 < 5 * s :=
       mul_pos (by norm_num) hs
-    have hfit : s + 2 * s < 5 * s := cheeger_gromov_taylor_fit hs
-    have hquarter : s < (5 * s) / 4 := cheeger_gromov_taylor_quarter hs
+    have hfit : s + 2 * s < 5 * s := add_two_mul_lt_five_mul_of_pos hs
+    have hquarter : s < (5 * s) / 4 := lt_five_mul_div_four_of_pos hs
     have hcgt :
         ENNReal.ofReal (s / 2) * Vx / (Vx + P) ≤
           intrinsicInjRadius (I := I) Y.metric hEnorm x := by
@@ -716,7 +716,7 @@ theorem decay_of_curvatureBound
           a0 * b * Real.exp (-Cdecay * D) := by
       dsimp only [low, den, T, a0]
       rw [show s = tau * b from rfl]
-      exact decay_ratio_eq n hshift.ne' hspheres.ne' hupper.ne'
+      exact decay_ratio_mul_pow_div_eq n hshift.ne' hspheres.ne' hupper.ne'
         htau.ne' hb.ne'
     have hprofileRatio :
         a0 * b ^ n * Real.exp (-Cdecay * D) ≤

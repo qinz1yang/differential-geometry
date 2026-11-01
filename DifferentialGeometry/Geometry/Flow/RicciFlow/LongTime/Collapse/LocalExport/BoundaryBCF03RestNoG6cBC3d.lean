@@ -78,7 +78,7 @@ theorem exists_boundaryGeometricExports74_A4_rest
         Kc.remainder) :
     ∃ dec : BoundaryDecompositionV2b C.toChain,
       BoundaryGeometricExports74V32 C.toChain dec :=
-  C.exists_boundaryGeometricExports74V32_A4_G6C hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1
+  C.exists_boundary_geometric_exports_with_circle_base_corners hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε hγc hγc1
     hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0
     hG4 fun Bs WF Z Kc er =>
       Kc.pieces_of_rest er (hX1 Bs WF Z Kc) (hV Bs WF Z Kc) (hF Bs WF Z Kc)

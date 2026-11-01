@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ}
 
-theorem thickSequenceHasHyperbolicSubsequence_S36 (Hp : AnalyticSurgeryProfile F δ)
+theorem thickSequenceHasHyperbolicSubsequence_of_tracedRegionSupply_and_seedSupply (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)
     (hneg : EventuallyNegativeScalar F)
     (hLTF03 : ∀ (S : LatePointSequence F) (a v R : ℝ),

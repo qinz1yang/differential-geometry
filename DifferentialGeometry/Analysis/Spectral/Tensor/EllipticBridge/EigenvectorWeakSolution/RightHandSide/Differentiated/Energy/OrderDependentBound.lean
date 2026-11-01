@@ -45,7 +45,7 @@ lemma sum_univ_le_ofReal_card_mul {ι : Type*} [Fintype ι]
     (f : ι → ℝ≥0∞) (C : ℝ) (R : ℝ≥0∞)
     (hC : 0 ≤ C) (hf : ∀ j, f j ≤ ENNReal.ofReal C * R) :
     (∑ j, f j) ≤ ENNReal.ofReal ((Fintype.card ι : ℝ) * C) * R := by
-  have h := energy_sum_const_bound Finset.univ f C R hC (fun j _ => hf j)
+  have h := sum_le_ofReal_card_mul Finset.univ f C R hC (fun j _ => hf j)
   rw [Finset.card_univ] at h
   exact h
 
@@ -224,7 +224,7 @@ lemma rhsZeroAggregate_le_energy_perK
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one
@@ -329,7 +329,7 @@ lemma rhsZeroAggregate_le_energy_perK
             (Cqtot + ((transportChartCenters (I := I) (M := M) β).card : ℝ) *
               Cqtot) * Rhs_effective := by
     intro β _hβ
-    have h_inner_β' := energy_sum_const_bound
+    have h_inner_β' := sum_le_ofReal_card_mul
       (transportChartCenters (I := I) (M := M) β) _ Cqtot Rhs_effective hCqtot_nn
       (fun β' _ => h_high_sum β')
     have h_total := add_le_add (h_high_sum β) h_inner_β'
@@ -375,7 +375,7 @@ lemma rhsZeroAggregate_le_energy_perK
                 EuclN → ℝ) y)
             (chartTargetEuclid (I := I) (M := M) β))
       ≤ ENNReal.ofReal Clow_α * Rhs_effective := by
-    refine energy_sum_const_bound
+    refine sum_le_ofReal_card_mul
       (transportChartCenters (I := I) (M := M) α) _
       ((Fintype.card (TensorCompIdx (E := E) r s) : ℝ) * lowResolventConstant K)
       Rhs_effective
@@ -734,7 +734,7 @@ theorem diffRHSAggregate_le_energy_perK
   have hμ_pos : 0 < i.fst.val :=
     eigenvalue_pos (I := I) (M := M) g r s i
   have hμ_le_one : i.fst.val ≤ 1 :=
-    eigenval_le_one_local (I := I) (M := M) g r s i
+    eigenvalue_le_one (I := I) (M := M) g r s i
   have hμ_inv_nn : 0 ≤ (i.fst.val)⁻¹ := le_of_lt (inv_pos.mpr hμ_pos)
   have hμ_inv_ge_one : (1 : ℝ) ≤ (i.fst.val)⁻¹ := by
     rw [le_inv_comm₀ (by norm_num) hμ_pos]; simpa using hμ_le_one

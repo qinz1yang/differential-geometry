@@ -41,7 +41,7 @@ theorem IsPLHomeomorphOn.postcomp_continuousLinearEquiv [FiniteDimensional ℝ G
   dsimp only [Function.comp_apply]
   rw [hf.bijOn.invOn_invFunOn.2 hyQ, e.apply_symm_apply]
 
-theorem mem_map_continuousLinearEquiv (e : E ≃L[ℝ] F) {P : Submodule ℝ E} {v : E} :
+theorem mem_map_continuousLinearEquiv_iff (e : E ≃L[ℝ] F) {P : Submodule ℝ E} {v : E} :
     e v ∈ P.map e.toLinearMap ↔ v ∈ P := by
   constructor
   · rintro ⟨w, hw, heq⟩
@@ -89,6 +89,6 @@ theorem HasPLCrossingAt.image_continuousLinearEquiv [FiniteDimensional ℝ E]
       (y ∈ e '' B ↔ e (h (e.symm y)) ∈ Q.map e.toLinearMap ∧
         0 ≤ β (e.symm (e (h (e.symm y)))))
     simpa only [e.image_eq_preimage_symm, mem_preimage, Function.comp_apply,
-      mem_map_continuousLinearEquiv, e.symm_apply_apply] using hy
+      mem_map_continuousLinearEquiv_iff, e.symm_apply_apply] using hy
 
 end DifferentialGeometry.Topology.PiecewiseLinear

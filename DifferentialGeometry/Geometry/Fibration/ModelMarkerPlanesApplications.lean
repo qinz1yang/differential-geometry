@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 
 set_option autoImplicit false
@@ -42,7 +42,7 @@ local instance instMetricCC14MMP_GAFS
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf04_model_planes_C14
+theorem modelGraph_fderiv_range_le_blockMarkerKernel
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 0 < Δ) :
     (∀ (i j : P.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) (a : ℝ),
@@ -81,7 +81,7 @@ theorem gaf04_model_planes_C14
   refine ⟨fun i j sgn c zsgn zc a hplat => ?_, fun i sgn c j a hplat => ?_,
     fun i S Se Ac cc A1 c1 Bτ cτ a => ⟨?_, fun j hplat => ?_⟩⟩
   · rintro _ ⟨h, rfl⟩
-    exact sgpFullGraph_marker_fderiv_GAFS P.toLocalChartFamily P.zero hΔ i sgn c zsgn zc j a hplat h
+    exact sgpFullGraph_slim_marker_fderiv_eq_zero P.toLocalChartFamily P.zero hΔ i sgn c zsgn zc j a hplat h
   · rintro _ ⟨h, rfl⟩
     exact egpModelGraph_marker_fderiv P.toLocalChartFamily P.zero hΔ i sgn c j a hplat h
   · rintro _ ⟨h, rfl⟩

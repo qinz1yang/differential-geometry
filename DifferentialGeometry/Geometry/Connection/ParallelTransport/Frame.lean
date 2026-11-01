@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless]
 
-theorem exists_parallel_frame_of_contMDiff
+theorem exists_parallel_orthonormal_frame_of_contMDiff
     (g : SmoothRiemannianMetric I M) (γ : ℝ → M)
     {N : ℕ} (hN : 2 ≤ N) (hγ : ContMDiff 𝓘(ℝ, ℝ) I (N : ℕ∞) γ) {L : ℝ} (hL : 0 < L)
     {ι : Type*} [DecidableEq ι] (v : ι → TangentSpace I (γ 0))
@@ -72,7 +72,7 @@ private theorem exists_parallel_frame_on_Icc_zero
     rw [hbase]
     exact hON0 i j
   obtain ⟨FG, hFG0, hFGdiff, hFGpar, hFGON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g Γ (N := 2) (by norm_num) hΓ
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I) g Γ (N := 2) (by norm_num) hΓ
       (lt_of_lt_of_le zero_lt_one (le_max_right L 1)) w hONw
   let F : ι → ∀ t : ℝ, TangentSpace I (γ t) :=
     fun i t => show TangentSpace I (γ t) from (FG i t : E)

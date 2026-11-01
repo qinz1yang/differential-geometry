@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39GStrongAssemblyV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateLayers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialLoopLayer
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.RadialSeamFaceLink
 
@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 local instance carrierConnected : ConnectedSpace carrier.Carrier := carrier_connected
 
 def radialStrongCertificate : StrongCertificate carrier boundary :=
-  strongCertificateOfLayers_GGFF radialPrepared radialSafe radialAdapted radialVertices
+  strongCertificateOfLayersWithCorners radialPrepared radialSafe radialAdapted radialVertices
     radialVertexLink radialPorts radialSeams radialFaces radialSeamFaceLink
     radialHandleEnds radialRimRegions radialLoopLayer
 

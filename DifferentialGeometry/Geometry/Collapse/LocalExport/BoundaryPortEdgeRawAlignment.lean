@@ -32,7 +32,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
   {U₁ U₂ : Set X}
 
-def egpChartRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
+def edgeGraphChartCoordinate (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ F.centres) (x : X) : ℝ :=
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -48,23 +48,23 @@ def egpChartRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s
   (C.split.toFun x).fst
 
 open Classical in
-def egpRaw_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j x : X) : ℝ :=
-  if hj : j ∈ F.centres then egpChartRaw_BAUGP F hj x else 0
+def edgeGraphCoordinate (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j x : X) : ℝ :=
+  if hj : j ∈ F.centres then edgeGraphChartCoordinate F hj x else 0
 
-theorem egpRaw_of_mem_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
-    (hj : j ∈ F.centres) (x : X) : egpRaw_BAUGP F j x = egpChartRaw_BAUGP F hj x := by
-  unfold egpRaw_BAUGP
+theorem edgeGraphCoordinate_eq_edgeGraphChartCoordinate (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
+    (hj : j ∈ F.centres) (x : X) : edgeGraphCoordinate F j x = edgeGraphChartCoordinate F hj x := by
+  unfold edgeGraphCoordinate
   rw [dite_eq_left hj]
 
-theorem exists_edge_split_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
+theorem exists_kleinerLottApprox_edgeGraphCoordinate (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
           (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j (WithLp.toLp 2 ((0 : ℝ), q)) b,
         ∀ x, (@KleinerLottApprox.toFun X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _
-          f x).fst = egpRaw_BAUGP F j x := by
+          f x).fst = edgeGraphCoordinate F j x := by
   have hcen := F.chart_center j hj
-  have hraw : ∀ x, egpRaw_BAUGP F j x = egpChartRaw_BAUGP F hj x := egpRaw_of_mem_BAUGP F hj
+  have hraw : ∀ x, edgeGraphCoordinate F j x = edgeGraphChartCoordinate F hj x := edgeGraphCoordinate_eq_edgeGraphChartCoordinate F hj
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -82,34 +82,34 @@ theorem exists_edge_split_KC2_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ �
   rw [hraw, hf]
   rfl
 
-theorem egpRaw_center_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j : X) :
-    egpRaw_BAUGP F j j = 0 := by
+theorem edgeGraphCoordinate_self (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (j : X) :
+    edgeGraphCoordinate F j j = 0 := by
   by_cases hj : j ∈ F.centres
-  · obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2_BAUGP F hj
+  · obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hj
     rw [← hf j, @KleinerLottApprox.basepoint X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
       _ b f]
     rfl
-  · unfold egpRaw_BAUGP
+  · unfold edgeGraphCoordinate
     rw [dite_eq_right hj]
 
 theorem self (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x : X) :
-    ρ i / ρ i * egpRaw_BAUGP F i x - 1 * egpRaw_BAUGP F i x - ρ i / ρ i * egpRaw_BAUGP F i i = 0 := by
-  rw [div_self (hρ i).ne', egpRaw_center_BAUGP]
+    ρ i / ρ i * edgeGraphCoordinate F i x - 1 * edgeGraphCoordinate F i x - ρ i / ρ i * edgeGraphCoordinate F i i = 0 := by
+  rw [div_self (hρ i).ne', edgeGraphCoordinate_self]
   ring
 
-theorem egp03_reference_tests_BAUGP (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
+theorem exists_kleinerLottApprox_reference_tests (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {δ : ℝ} (hΔ : 1 ≤ Δ) (hb : b ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ F.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
           (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ i (WithLp.toLp 2 ((0 : ℝ), q)) b,
         let u := @KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ f
-        (∀ x, (u x).fst = egpRaw_BAUGP F i x) ∧ 100 * (1000000 * Δ) ≤ b⁻¹ ∧
+        (∀ x, (u x).fst = edgeGraphCoordinate F i x) ∧ 100 * (1000000 * Δ) ≤ b⁻¹ ∧
           (∀ x ∈ ball i (100 * (1000000 * Δ) * ρ i), ∀ x' ∈ ball i (100 * (1000000 * Δ) * ρ i),
             |dist (u x) (u x') - (ρ i)⁻¹ * dist x x'| ≤ δ) ∧
           ∀ y, dist y (u i) < 20 * (1000000 * Δ) →
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2_BAUGP F hi
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_edgeGraphCoordinate F hi
   have hri := hρ i
   obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
@@ -140,11 +140,11 @@ theorem raw_alignment_edge {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → ∀ i ∈ L.edgeB.centres,
           (∀ j ∈ edgeComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * egpRaw_BAUGP L.edgeB j x - a * egpRaw_BAUGP L.edgeB i x -
-                ρ j / ρ i * egpRaw_BAUGP L.edgeB j i| < E) ∧
+              |ρ j / ρ i * edgeGraphCoordinate L.edgeB j x - a * edgeGraphCoordinate L.edgeB i x -
+                ρ j / ρ i * edgeGraphCoordinate L.edgeB j i| < E) ∧
           (∀ j ∈ slimComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * slimRaw L.slim j x - a * egpRaw_BAUGP L.edgeB i x -
+              |ρ j / ρ i * slimRaw L.slim j x - a * edgeGraphCoordinate L.edgeB i x -
                 ρ j / ρ i * slimRaw L.slim j i| < E) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   set H : ℝ := 600 * Δ with hH
@@ -182,7 +182,7 @@ theorem raw_alignment_edge {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
-  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hi
+  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_edgeGraphCoordinate L.edgeB hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨hjc, y, hy1, hy2⟩ := hj
     have h14 := (L.tsupport_edgeB_cutoff_subset hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
@@ -192,7 +192,7 @@ theorem raw_alignment_edge {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
     obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by
       nlinarith only [h1, h2, h3, hΔ0, hri, hρ j]
-    obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_edge_split_KC2_BAUGP L.edgeB hjc
+    obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_kleinerLottApprox_edgeGraphCoordinate L.edgeB hjc
     obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith only [h1]) (by linarith only [h2]) hd
       Aj Bi qj qi hbη hbσ hbH φ ψ
     refine ⟨a, ha1, fun x hx => ?_⟩
@@ -235,12 +235,12 @@ theorem increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
         1000000 * Δ * Λ < 1 / 100000 → μ ≤ 1 / 100 → τ ≤ 1 / 100 → ∀ i ∈ L.edgeB.centres,
           (∀ j ∈ edgeComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i), ∀ y ∈ ball i (600 * Δ * ρ i),
-              |ρ j / ρ i * (egpRaw_BAUGP L.edgeB j x - egpRaw_BAUGP L.edgeB j y) -
-                a * (egpRaw_BAUGP L.edgeB i x - egpRaw_BAUGP L.edgeB i y)| < 2 * E) ∧
+              |ρ j / ρ i * (edgeGraphCoordinate L.edgeB j x - edgeGraphCoordinate L.edgeB j y) -
+                a * (edgeGraphCoordinate L.edgeB i x - edgeGraphCoordinate L.edgeB i y)| < 2 * E) ∧
           (∀ j ∈ slimComparisonList L i, ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
             ∀ x ∈ ball i (600 * Δ * ρ i), ∀ y ∈ ball i (600 * Δ * ρ i),
               |ρ j / ρ i * (slimRaw L.slim j x - slimRaw L.slim j y) -
-                a * (egpRaw_BAUGP L.edgeB i x - egpRaw_BAUGP L.edgeB i y)| < 2 * E) := by
+                a * (edgeGraphCoordinate L.edgeB i x - edgeGraphCoordinate L.edgeB i y)| < 2 * E) := by
   obtain ⟨Lc, η₀, hLc, hη₀, h⟩ := raw_alignment_edge hΔ hβ₂ hβ₂1 hE
   refine ⟨Lc, η₀, hLc, hη₀, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂ L hb hs hβ1 hLmax hΛ hLΛ
@@ -253,17 +253,17 @@ theorem increment {Δ β₂ E : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ�
   · obtain ⟨a, ha, hER⟩ := hsl j hj
     exact ⟨a, ha, fun x hx y hy => abs_increment_lt_of_affine (hER x hx) (hER y hy)⟩
 
-theorem egp03_self_increment_BAUGP {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem edgeGraphCoordinate_self_increment {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ}
     {U₁ U₂ : Set X} (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (i x y : X) :
-    |ρ i / ρ i * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) - 1 * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y)| = 0 := by
+    |ρ i / ρ i * (edgeGraphCoordinate F i x - edgeGraphCoordinate F i y) - 1 * (edgeGraphCoordinate F i x - edgeGraphCoordinate F i y)| = 0 := by
   have hx := self F i x
   have hy := self F i y
-  have hsplit : ρ i / ρ i * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) - 1 * (egpRaw_BAUGP F i x - egpRaw_BAUGP F i y) =
-      (ρ i / ρ i * egpRaw_BAUGP F i x - 1 * egpRaw_BAUGP F i x - ρ i / ρ i * egpRaw_BAUGP F i i) -
-        (ρ i / ρ i * egpRaw_BAUGP F i y - 1 * egpRaw_BAUGP F i y - ρ i / ρ i * egpRaw_BAUGP F i i) := by ring
+  have hsplit : ρ i / ρ i * (edgeGraphCoordinate F i x - edgeGraphCoordinate F i y) - 1 * (edgeGraphCoordinate F i x - edgeGraphCoordinate F i y) =
+      (ρ i / ρ i * edgeGraphCoordinate F i x - 1 * edgeGraphCoordinate F i x - ρ i / ρ i * edgeGraphCoordinate F i i) -
+        (ρ i / ρ i * edgeGraphCoordinate F i y - 1 * edgeGraphCoordinate F i y - ρ i / ρ i * edgeGraphCoordinate F i i) := by ring
   rw [hsplit, hx, hy, sub_zero, abs_zero]
 
 end DifferentialGeometry.Geometry.Collapse

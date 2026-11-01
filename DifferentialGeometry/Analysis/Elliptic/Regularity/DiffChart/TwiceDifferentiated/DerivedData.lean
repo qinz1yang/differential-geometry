@@ -67,11 +67,11 @@ private lemma integral_chosenSecond_mul_eq_integral_u_mixed
   set ψj : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single j 1) with hψj_def
   have hψj_smooth : ContDiff ℝ (⊤ : ℕ∞) ψj :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth j
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψj_cs : HasCompactSupport ψj :=
-    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs j
+    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
   have hψj_support : tsupport ψj ⊆ Ω :=
-    (Parabolic.TensorSpectral.tsupport_partial_subset ψ j).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_u_memW1p : DeGiorgi.MemW1p (d := Module.finrank ℝ E) 2 u Ω := hu.memW1p
   set g_i : EuclN → ℝ :=
     chosenWeakPartialOrZero (d := Module.finrank ℝ E) 2 i u Ω with hg_i_def
@@ -112,7 +112,7 @@ private lemma integral_u_mixed_partial_swap
         ∂(volume : Measure EuclN) := by
   classical
   refine setIntegral_congr_fun hΩ_open.measurableSet (fun y _hy => ?_)
-  rw [mixed_smooth_classical_partial_swap (ψ := ψ) hψ_smooth i j y]
+  rw [mixed_partial_comm_of_contDiff (ψ := ψ) hψ_smooth i j y]
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
 private lemma integral_chosenSecond_mul_swap
@@ -432,7 +432,7 @@ lemma chartTarget_diff_chartImagePOUTsupport_subset
   Set.sdiff_subset
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma locallyIntegrableOn_of_memLp_two_chartTarget_inline
+lemma locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
     (α : M) {f : EuclN → ℝ}
     (hf : MemLp f 2
       ((volume : Measure EuclN).restrict
@@ -527,9 +527,9 @@ private lemma chosenFirstPartial_chartPushed_ae_zero_off_chartImagePOUTsupport
   have hU_open := chartTarget_diff_chartImagePOUTsupport_isOpen (I := I) (M := M) α
   have hU_sub := chartTarget_diff_chartImagePOUTsupport_subset (I := I) (M := M) α
   have h_chosen_memLp := chosenWeakPartialOrZero_memLp_of_mem h_w1p i
-  have hw_li := locallyIntegrableOn_of_memLp_two_chartTarget_inline
+  have hw_li := locallyIntegrableOn_diff_chartImagePOUTsupport_of_memLp_two
     (I := I) (M := M) (α := α) (f := _) h_chosen_memLp
-  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open hΩ_open hU_open hU_sub (i := i)
+  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_of_ae_eq_zero_on_open hΩ_open hU_open hU_sub (i := i)
     h_isWeak hw_li h_pushed_zero
 
 private noncomputable def twiceDerived_u_chart
@@ -620,7 +620,7 @@ private lemma twiceDerived_u_chart_memLp_weighted
     rw [h_eq] at h_restrict
     exact h_restrict
   obtain ⟨c, _hc_pos, h_le⟩ :=
-    DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_compact_le_volume
+    DiffChartEffectiveSource.chartPulledWeightedMeasure_restrict_le_smul_volume_on_compact
       (I := I) (M := M) (g := g) α hK_compact hK_meas hK_in
   have h_u_weighted_K : MemLp uChart 2
       ((chartPulledWeightedMeasure (I := I) g α).restrict K) :=

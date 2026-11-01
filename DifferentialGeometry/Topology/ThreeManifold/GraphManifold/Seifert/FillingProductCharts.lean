@@ -335,13 +335,13 @@ theorem fillingSelectedBlock_matching_linear (E : ElementaryPresentation (NoCuts
   rw [hu]
   exact ht
 
-theorem exists_fillingSelectedCharts (hT : TorusMappingClassLinear)
+theorem exists_fillingSelectedCharts_of_torusMappingClassLinear (hT : TorusMappingClassLinear)
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
     ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
       Nonempty (SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) := by
   obtain ⟨q, hq⟩ := h.exists_mergeSlope_eq
-  exact ⟨q, hq, (E.fillingSelectedBlock j b h hk3 q hq).exists_charts hT⟩
+  exact ⟨q, hq, (E.fillingSelectedBlock j b h hk3 q hq).exists_charts_of_torusMappingClassLinear hT⟩
 
 theorem exists_fillingSelectedCharts_of_linear (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
@@ -1194,7 +1194,7 @@ theorem SeifertBlock.exists_innerNormalAnnulusProduct {W : CompactCarrier.{u}} {
 namespace ElementaryPresentation
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-theorem fillingProductCarrier_linearize (E : ElementaryPresentation (NoCuts.carrier Q))
+theorem fillingProductCarrier_linearize_of_torusMappingClassLinear (E : ElementaryPresentation (NoCuts.carrier Q))
     (hT : TorusMappingClassLinear) (j : Fin E.toTorus.pairing.count) :
     fillingProductCarrier (E.linearize hT) j = fillingProductCarrier E j := rfl
 
@@ -2346,7 +2346,7 @@ theorem exists_fillingProductDiffeomorph_of_linear (E : ElementaryPresentation (
   exact (E.fillingSelectedBlock j b h hk3 q hq).exists_normalAnnulusProduct
     (E.fillingSelectedBlock_matching_linear j b h hk3 q hq hlin (normalFillingIndex q))
 
-theorem exists_fillingProductDiffeomorph (hT : TorusMappingClassLinear)
+theorem exists_fillingProductDiffeomorph_of_torusMappingClassLinear (hT : TorusMappingClassLinear)
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),

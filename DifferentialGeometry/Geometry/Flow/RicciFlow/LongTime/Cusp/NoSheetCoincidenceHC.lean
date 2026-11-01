@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.HMYOfHNT_MYN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.DiskEmbedding
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Embeddedness.NoSheetCoincidenceR3B
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.MinimalSurface.ExteriorDiskAttainAT
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem coincidentGermPairs_eq_empty_of_HC2_R3B
+theorem coincidentGermPairs_eq_empty_and_no_open_sheet_coincidence_of_convex_profile
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -50,13 +50,13 @@ theorem coincidentGermPairs_eq_empty_of_HC2_R3B
   obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd
   have hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := fun z hz => ((hall Q hQ).2 z hz).1
-  have hsep := hseparate_of_HC2_MYN (fun x : U => ρ (x : (postStage F.observation t).Carrier))
+  have hsep := interior_disjoint_trace_of_negative (fun x : U => ρ (x : (postStage F.observation t).Carrier))
     hMor.trace hbd hneg
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   have hcgp := coincidentGermPairs_eq_empty hMor hsm hd3 hQ hrank hsep
   exact ⟨hcgp, no_open_sheet_coincidence_of_coincidentGermPairs_eq_empty hcgp⟩
 
-theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
+theorem no_open_sheet_coincidence_of_convex_profile
     {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} (t : ℝ)
     (a : ℝ) (ha : 0 < a)
     (ρ : (postStage F.observation t).Carrier → ℝ) (hρ : ContMDiff (𝓡 3) 𝓘(ℝ, ℝ) ∞ ρ)
@@ -87,7 +87,7 @@ theorem no_open_sheet_coincidence_of_HC2_via_contract_R3B
   obtain ⟨⟨Q, hQ⟩, hall⟩ := closed_rank_of_HC_clauses t a ha ρ hρ hcvx γU q hsm hMor hbd
   have hrank : ∀ z ∈ Metric.closedBall (0 : ℂ) 1,
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) (𝓡 3) Q z) := fun z hz => ((hall Q hQ).2 z hz).1
-  have hsep := hseparate_of_HC2_MYN (fun x : U => ρ (x : (postStage F.observation t).Carrier))
+  have hsep := interior_disjoint_trace_of_negative (fun x : U => ρ (x : (postStage F.observation t).Carrier))
     hMor.trace hbd hneg
   have hd3 : Module.finrank ℝ (EuclideanSpace ℝ (Fin 3)) = 3 := finrank_euclideanSpace_fin
   obtain ⟨σ, hσ, htrace⟩ := hMor.trace

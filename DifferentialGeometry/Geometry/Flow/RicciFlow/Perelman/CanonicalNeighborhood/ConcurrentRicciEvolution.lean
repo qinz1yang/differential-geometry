@@ -158,7 +158,7 @@ theorem ricciPairRHS_concurrent
     change (∑ i, ∑ j, c i * c j * ∑ a, ∑ d,
       G t x a d * coordNab2Ric S x t x a d i j) = _
     simp_rw [Finset.mul_sum]
-    rw [sum4Swap]
+    rw [sum_four_swap]
     have heq : (∑ a, ∑ d, ∑ i, ∑ j,
         c i * c j * (G t x a d * coordNab2Ric S x t x a d i j)) =
         ∑ a, ∑ d, G t x a d *

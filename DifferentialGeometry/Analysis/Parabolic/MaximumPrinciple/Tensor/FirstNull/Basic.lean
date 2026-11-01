@@ -142,12 +142,12 @@ theorem firstNullKernel_left
       _ = quad02 (I := I) (M := M) A u := by
           rw [← tensorBarrierSec_apply (I := I) (M := M) G S epsilon delta t0
             d.t1 d.x1 u u]
-          exact (quad02_sec_eq (I := I) (M := M) Bsec d.t1 d.x1 u).symm
+          exact (quadraticForm_eq_twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 u).symm
   have hAnull : quad02 (I := I) (M := M) A d.v = 0 := by
     calc
       quad02 (I := I) (M := M) A d.v =
           twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 d.v d.v :=
-            quad02_sec_eq (I := I) (M := M) Bsec d.t1 d.x1 d.v
+            quadraticForm_eq_twoTensorSecToFamily (I := I) (M := M) Bsec d.t1 d.x1 d.v
       _ =
           tensorBarrierFamily (I := I) (M := M) G
             (twoTensorSecToFamily (I := I) (M := M) S)

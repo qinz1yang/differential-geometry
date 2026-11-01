@@ -17,9 +17,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
 def cuspNbhd35 : Set W.Carrier :=
   {x | ∃ y ∈ P.cusp.component b, riemannianEDistOf g y x < ENNReal.ofReal 35}
@@ -193,6 +193,6 @@ theorem front_localization {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd :
   rw [hx.2, h1]
   norm_num
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

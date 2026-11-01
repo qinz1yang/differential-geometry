@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
 omit [SigmaCompactSpace M] in
-theorem pull_symm_cancel
+theorem pullbackMetric_pullbackMetric_symm
     (g : SmoothRiemannianMetric I M) (Φ : M ≃ₘ⟮I, I⟯ M) :
     Diffeomorph.pullbackMetric
         (Diffeomorph.pullbackMetric g Φ.symm) Φ = g := by
@@ -56,7 +56,7 @@ theorem connectionDifference_push
   have hnatG :=
     LeviCivita_covariantDerivative_pullback_pointwise
       (I := I) (Diffeomorph.pullbackMetric g Φ.symm) Φ v hσ
-  have hcancel := pull_symm_cancel (I := I) g Φ
+  have hcancel := pullbackMetric_pullbackMetric_symm (I := I) g Φ
   rw [hcancel] at hnatG
   have hnatH :=
     LeviCivita_covariantDerivative_pullback_pointwise
@@ -111,7 +111,7 @@ theorem deTurckVF_push
       (Diffeomorph.pullbackMetric g Φ.symm).inner (Φ x) (F i) (F j) =
         if i = j then 1 else 0 := by
     intro i j
-    have hcancel := pull_symm_cancel (I := I) g Φ
+    have hcancel := pullbackMetric_pullbackMetric_symm (I := I) g Φ
     have hinner := congrArg
       (fun metric : SmoothRiemannianMetric I M =>
         metric.inner x (smoothOrthoFrame (I := I) g x i x)

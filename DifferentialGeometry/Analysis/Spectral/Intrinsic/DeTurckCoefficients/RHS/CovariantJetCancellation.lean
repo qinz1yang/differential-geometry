@@ -60,7 +60,7 @@ private theorem tangent_model_pair_eq (x : M) (v w : TangentSpace I x) :
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [SigmaCompactSpace M]
     [T2Space M] [I.Boundaryless] [BoundarylessManifold I M] in
-theorem unitModel_smul_app
+theorem unitModel_smul_apply
     (g : SmoothRiemannianMetric I M) (c : ℝ) (A : SmoothCcTensor g 0 2)
     (x : M) (v : Fin 2 → E) :
     unitModel (I := I) (M := M) g 2 (c • A) x v =
@@ -394,7 +394,7 @@ theorem ricciDeTurckRemainderLowOrder_eq_terms
   rw [hR0, hR1]
   simp only [operatorFieldApplication_add_left, unitModel_add2_apply] at hLower
   simp only [operatorFieldApplication_add_left, operatorFieldApplication_smul_left, unitModel_add2_apply,
-    unitModel_smul_app, tangent_model_pair_eq]
+    unitModel_smul_apply, tangent_model_pair_eq]
   linear_combination hLower
 
 omit [SigmaCompactSpace M] in

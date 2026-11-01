@@ -8,16 +8,16 @@ open Set Function Manifold
 open DifferentialGeometry DifferentialGeometry.Topology DifferentialGeometry.Topology.ThreeManifold DifferentialGeometry.Topology.ThreeManifold.GraphManifold
 open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
-local instance carrierCharts_RegistryX135 :
+local instance radialEdgeComponentsCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
-local instance carrierSmooth_RegistryX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialEdgeComponents_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
-local instance cellCharts_RegistryX135 : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance closedCell2ChartedSpace : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   Handle.closedCellChartedSpaceSucc 1
-local instance cellSmooth_RegistryX135 : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance closedCell2_isManifold : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   Handle.closedCellIsManifold 1
 
 private theorem neg_threeQuarters_lt_zero : -(3 / 4 : ℝ) < 0 := by norm_num

@@ -90,11 +90,11 @@ theorem exists_boundaryGeometricExports74b
     ∃ dec : BoundaryDecompositionV2b C.toChain,
       BoundaryGeometricExports74b C.toChain dec := by
   obtain ⟨Bs, WF⟩ := C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hbA
-    C.validity.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1
+    C.validity.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1
   have hn' : 1140 * Δ ≤ 35 * (n : ℝ) := by linarith
   have hβ2' : β 2 < 1 / 1000000 := by linarith
   have hγ34 : γ ≤ 3 / 4 := by linarith
-  obtain ⟨dec, -, geom⟩ := C.exists_boundaryGeometricExports74b_OBD Bs WF hεr he hrd hrd4 hrdc
+  obtain ⟨dec, -, geom⟩ := C.exists_boundaryGeometricExports_of_bases Bs WF hεr he hrd hrd4 hrdc
     hprem hθ hΔ hΛ hμ hτ hσc hn' hT hσs hσs1 hb hs hβ2' hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hγ34 hC
     (hG4 Bs WF) (hG6 Bs WF) (hG6c Bs WF) (hG7 Bs WF) (hdisk Bs WF)
   exact ⟨dec, geom⟩
@@ -236,7 +236,7 @@ theorem clause_g3
           σ 0 = y₀ ∧ ContDiff ℝ ∞ σ ∧ (∃ O, IsOpen O ∧ range σ = Bs.base 2 ∩ O) ∧
           fderiv ℝ (cuspRatioBase i ∘ σ) 0 ≠ 0 := by
   obtain ⟨Bs, WF⟩ := C.exists_boundaryGaf02BasesV2b hβ2 hγ hd hK hn hμ hτ hσc hbA
-    C.validity.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1
+    C.validity.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1
   obtain ⟨Z⟩ := C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ
   exact ⟨Bs, WF, fun i hX => C.exists_cuspFront_fibre_and_baseDomain_sublevel WF Z hrd hrd4 hrdc hprem hθ i hX⟩
 

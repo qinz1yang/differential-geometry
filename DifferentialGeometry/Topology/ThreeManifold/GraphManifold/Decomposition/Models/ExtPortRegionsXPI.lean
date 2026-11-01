@@ -123,7 +123,7 @@ theorem regionM3 :
     Decomposition.regionM3 extportSlim extportEdgeBundle = {x | 3 / 2 ≤ rad x ∧ rad x ≤ 2} := by
   rw [Decomposition.regionM3, extportEdge_edgePiece, relInt_empty, sdiff_empty, regionM2]
 
-theorem slimEndKind_some_iff_XPI {e : extportSlim.End}
+theorem extportSlim_endKind_some_iff {e : extportSlim.End}
     {F : NeighbourFace extportZeroDomains extportCuspCores} :
     extportSlim.endKind e = some F ↔ e.1.2 = false ∧ F = slimSharedFace := by
   change slimEndKind e = some F ↔ _
@@ -135,7 +135,7 @@ theorem slimEndKind_some_iff_XPI {e : extportSlim.End}
 
 theorem slimEndKind_none_iff_XPI {e : extportSlim.End} :
     extportSlim.endKind e = none ↔ e.1.2 = true :=
-  slimEndKind_eq_none_iff_XPI (e := e)
+  slimEndKind_eq_none_iff (e := e)
 
 theorem endSet (e : extportSlim.End) :
     extportSlim.endSet e = {x | rad x = bandEndRadius slimRadii e.1.2} :=
@@ -159,7 +159,7 @@ def newEndFace : extportSlim.ResidualFace := .inr slimNewEnd
 
 def cusp0Face : extportSlim.ResidualFace :=
   .inl ⟨.inr ⟨0, ⟨extportCuspCores.internalModelFace 0, rfl⟩⟩, fun e h => by
-    rw [slimEndKind_some_iff_XPI] at h
+    rw [extportSlim_endKind_some_iff] at h
     have h2 := congrArg (fun F : NeighbourFace extportZeroDomains extportCuspCores =>
       match F with
       | .inl _ => (2 : ℕ)
@@ -220,7 +220,7 @@ theorem boundaryM2 :
     · exact ⟨newEndFace, by rw [residualSet_newEnd]; exact h⟩
     · exact ⟨cusp0Face, by rw [residualSet_cusp0]; exact h⟩
 
-theorem frontier_M2_XPI :
+theorem frontier_regionM2_eq_boundaryM2 :
     frontier (Decomposition.regionM2 extportSlim) = extportSlim.boundaryM2 := by
   rw [regionM2, boundaryM2]
   have hcl : IsClosed {x : carrierW.Carrier | 3 / 2 ≤ rad x ∧ rad x ≤ 2} :=

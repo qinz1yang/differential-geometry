@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.LatticeTorusFlat
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusLpa02ChartFXT
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2Validity
+import DifferentialGeometry.Geometry.Collapse.ClosedCollapseValidity
 import DifferentialGeometry.Geometry.Metric.InnerProductRadialCone
 import DifferentialGeometry.Geometry.Metric.Regularity
 import DifferentialGeometry.Geometry.Metric.Euclidean.Curvature

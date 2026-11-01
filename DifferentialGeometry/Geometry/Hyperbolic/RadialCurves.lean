@@ -37,7 +37,7 @@ theorem normalizedUniversalCoverProjection_outward_ray :
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -52,7 +52,7 @@ theorem normalizedUniversalCoverProjection_outward_ray :
       (EMetricSpace.ofRiemannianMetric I (UniversalCover M)).toPseudoEMetricSpace
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M))) (p : H₃) (ξ : B₃),
-      let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+      let pH := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let c := fun t : ℝ => rayTo p ξ (-t / 2)
       let γ := fun t : ℝ => pH (c t)
       γ 0 = pH p ∧ ContMDiff 𝓘(ℝ, ℝ) I ∞ γ ∧ IsGeodesic g γ ∧
@@ -67,7 +67,7 @@ theorem normalizedUniversalCoverProjection_outward_ray :
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
@@ -83,7 +83,7 @@ theorem normalizedUniversalCoverProjection_outward_ray :
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   dsimp only
   intro i p ξ
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let c := fun t : ℝ => rayTo p ξ (-t / 2)
   let γ := fun t : ℝ => pH (c t)
   have hzero : γ 0 = pH p := by
@@ -94,7 +94,7 @@ theorem normalizedUniversalCoverProjection_outward_ray :
   let _ : T3Space M := inferInstance
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
   have hL := lipschitzWith_normalizedUniversalCoverProjection_original_metric
-    g hg (-1 / 4) quarter_negative x₀ hsec i
+    g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hscale : (⟨(Real.sqrt (-(-1 / 4 : ℝ)))⁻¹,
       inv_nonneg.mpr (Real.sqrt_nonneg _)⟩ : ℝ≥0) = 2 := by
     apply Subtype.ext
@@ -128,7 +128,7 @@ theorem normalizedUniversalCoverProjection_outward_normal_geodesic :
     letI : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
     letI : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
     letI : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+    let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
     let ĝ := UniversalCover.liftedMetric (I := I) gN
     let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
     letI : IsManifold I 1 (UniversalCover M) :=
@@ -144,7 +144,7 @@ theorem normalizedUniversalCoverProjection_outward_normal_geodesic :
     letI : CompleteSpace (UniversalCover M) := hĝ.complete
     ∀ (i : E₃ ≃ₗᵢ[ℝ] TangentSpace I (UniversalCover.basePoint (X := M)))
       (ξ η : B₃) (hne : ξ ≠ η) (p : H₃) (hp : axisFoot ξ η hne p ≠ p),
-      let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+      let pH := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
       let r₀ := dist (axisFoot ξ η hne p) p
       let c := fun t : ℝ => geodFromTo (axisFoot ξ η hne p) p hp (r₀ + t / 2)
       let γ := fun t : ℝ => pH (c t)
@@ -160,7 +160,7 @@ theorem normalizedUniversalCoverProjection_outward_normal_geodesic :
   let _ : SemilocallySimplyConnectedSpace M := manifold_semilocallySimplyConnectedSpace (I := I)
   let _ : SecondCountableTopology H := ModelWithCorners.secondCountableTopology I
   let _ : SecondCountableTopology M := ChartedSpace.secondCountable_of_sigmaCompact H M
-  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr quarter_negative) g
+  let gN := scaleMetric (-(-1 / 4 : ℝ)) (neg_pos.mpr neg_one_div_four_lt_zero) g
   let ĝ := UniversalCover.liftedMetric (I := I) gN
   let hĝ : RiemannianMetricComplete ĝ := UniversalCover.liftedMetric_complete gN (hg.scaleMetric _ _)
   let _ : IsManifold I 1 (UniversalCover M) :=
@@ -176,7 +176,7 @@ theorem normalizedUniversalCoverProjection_outward_normal_geodesic :
   let _ : CompleteSpace (UniversalCover M) := hĝ.complete
   dsimp only
   intro i ξ η hne p hp
-  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) quarter_negative x₀ hsec i
+  let pH := normalizedUniversalCoverProjection g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   let r₀ := dist (axisFoot ξ η hne p) p
   let c := fun t : ℝ => geodFromTo (axisFoot ξ η hne p) p hp (r₀ + t / 2)
   let γ := fun t : ℝ => pH (c t)
@@ -189,7 +189,7 @@ theorem normalizedUniversalCoverProjection_outward_normal_geodesic :
   let _ : T3Space M := inferInstance
   let _ : PseudoMetricSpace M := g.toPseudoMetricSpace
   have hL := lipschitzWith_normalizedUniversalCoverProjection_original_metric
-    g hg (-1 / 4) quarter_negative x₀ hsec i
+    g hg (-1 / 4) neg_one_div_four_lt_zero x₀ hsec i
   have hscale : (⟨(Real.sqrt (-(-1 / 4 : ℝ)))⁻¹,
       inv_nonneg.mpr (Real.sqrt_nonneg _)⟩ : ℝ≥0) = 2 := by
     apply Subtype.ext

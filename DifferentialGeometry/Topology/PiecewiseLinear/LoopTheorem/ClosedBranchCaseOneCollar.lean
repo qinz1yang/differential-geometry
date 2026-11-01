@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology.PiecewiseLinear
 
 universe u
 
-theorem collar_halves_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
+theorem collar_halves_eq_image_Icc_of_upper_inside {J Q C : Set (EuclideanSpace ℝ (Fin 2))}
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hQ : IsClosed Q)
     (hfrontQ : frontier Q = J) (hρ : IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 1) C)
     (hρ0 : ∀ x ∈ J, ρ (x, 0) = x) (hup : ρ '' (J ×ˢ Ioc (0 : ℝ) 1) ⊆ interior Q)
@@ -244,7 +244,7 @@ theorem exists_isTwoSidedBranchCollar_of_branchPreimage_eq [T2Space M]
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hloout h)
         · exact absurd hyQ (hJQ y h).2
         · exact absurd (interior_subset hyQ) (Set.disjoint_left.mp hupout h)
-  obtain ⟨hCQ, hCout⟩ := collar_halves_of_upper_inside hQclosed hfrontQ hρ' hρ'0 hup hlo
+  obtain ⟨hCQ, hCout⟩ := collar_halves_eq_image_Icc_of_upper_inside hQclosed hfrontQ hρ' hρ'0 hup hlo
   refine ⟨W, ρ', hpre, hWpoly, hWint, hJW, hWnhd, hρ', hρ'0, hWdpp, hCQ, hCout, ?_, ?_, ?_⟩
   · rw [hCQ]
     exact hρ'.restrict

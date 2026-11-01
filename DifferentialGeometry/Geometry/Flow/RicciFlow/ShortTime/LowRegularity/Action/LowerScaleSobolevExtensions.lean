@@ -475,7 +475,7 @@ theorem exists_firstOrderActionSecondToFirstOrder_difference_bound
         covariantJetNormSq (I := I) (M := M) g 1
             (iteratedCovGrad (I := I) g 0 2 1 W) ≤ S ^ 2 := by
       rw [hSsq]
-      exact grad_jet_one_le_two (I := I) (M := M) g W
+      exact covariantJetNormSq_one_iteratedCovGrad_le_two (I := I) (M := M) g W
     have hY0 :
         ‖(⟨Y0⟩ : SmoothCcTensorH1 g 0 2)‖ ≤
           C0 * R0 * S := by

@@ -75,7 +75,7 @@ theorem exists_expMap_smul_mem_interior
   rwa [(hexp (a • v) (hsmul_src v hvV)).2] at hint
 
 omit [IsManifold I ∞ M] in
-theorem convex_comb_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
+theorem convex_comb_midpoint_mem_Ioo {a b s θ : ℝ} (hab : a < b) (hs : s ∈ Icc a b)
     (hθ : θ ∈ Ioc (0 : ℝ) 1) : s + θ * ((a + b) / 2 - s) ∈ Ioo a b := by
   obtain ⟨hθ0, hθ1⟩ := hθ
   constructor <;> nlinarith [hs.1, hs.2]
@@ -191,7 +191,7 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
     have hc0 : 0 < c := lt_min one_pos (by positivity)
     have hc1 : c ≤ 1 := min_le_left _ _
     have hs₂ : s + c * (m - s) ∈ Icc a b :=
-      Ioo_subset_Icc_self (convex_comb_mem_Ioo hab hs ⟨hc0, hc1⟩)
+      Ioo_subset_Icc_self (convex_comb_midpoint_mem_Ioo hab hs ⟨hc0, hc1⟩)
     have hlt : σ * |s - (s + c * (m - s))| < ρ := by
       rw [show s - (s + c * (m - s)) = -(c * (m - s)) by ring, abs_neg, abs_mul, abs_of_pos hc0]
       have hcle : c * ((σ + 1) * (|m - s| + 1)) ≤ ρ := by
@@ -200,7 +200,7 @@ theorem IsTotallyConvexFinite.proj_geodesicFlow_mem_interior
         exact this
       nlinarith [abs_nonneg (m - s)]
     have h := hstep s hs (s + c * (m - s)) hs₂ hlt hsC (1 / 2) ⟨by norm_num, by norm_num⟩
-    refine ⟨s + c / 2 * (m - s), convex_comb_mem_Ioo hab hs ⟨by positivity, by linarith⟩, ?_⟩
+    refine ⟨s + c / 2 * (m - s), convex_comb_midpoint_mem_Ioo hab hs ⟨by positivity, by linarith⟩, ?_⟩
     change γ _ ∈ interior C
     rwa [show s + c * (m - s) + 1 / 2 * (s - (s + c * (m - s))) = s + c / 2 * (m - s) by ring] at h
   rcases (isPreconnected_iff_subset_of_disjoint.1 isPreconnected_Ioo) u v huo hvo hcover hdisj with

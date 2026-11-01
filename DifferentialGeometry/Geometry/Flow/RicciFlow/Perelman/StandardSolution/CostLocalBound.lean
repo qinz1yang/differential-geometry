@@ -1,6 +1,6 @@
 import Mathlib.Topology.Compactness.Compact
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostEndpoint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CostUpperSemicontinuity
 import DifferentialGeometry.Geometry.Metric.SolutionBasic
 import DifferentialGeometry.Topology.Compactness.LocallyBounded
 

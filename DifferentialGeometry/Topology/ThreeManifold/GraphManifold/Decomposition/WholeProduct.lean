@@ -323,7 +323,7 @@ theorem wholeProductCertificate_ends {g : SmoothRiemannianMetric W.model W.Carri
   exact ⟨σ, fun i => ⟨hσ i, wholeProductCertificate_face B e i,
     (hσ i).trans (wholeProductVertex_end e (σ i)).symm⟩⟩
 
-theorem exists_certificate_of_product_shape_v2 {g : SmoothRiemannianMetric W.model W.Carrier}
+theorem exists_strongCertificate_of_product_shape {g : SmoothRiemannianMetric W.model W.Carrier}
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ)
     (e : annulusCircleCarrier.{u}.Carrier ≃ₘ⟮annulusCircleCarrier.{u}.model, W.model⟯ W.Carrier) :
     B.count = 2 ∧
@@ -349,7 +349,7 @@ theorem exists_certificate_of_product_strong
     ∃ E : BoundaryTori W B.count,
       Nonempty {D : DecompositionCertificate W E // D.RimProduct} ∧
       (∀ i, Set.range (E.torusMap i) = B.component i) := by
-  obtain ⟨-, -, -, E, hE, D, -⟩ := exists_certificate_of_product_shape_v2 B e
+  obtain ⟨-, -, -, E, hE, D, -⟩ := exists_strongCertificate_of_product_shape B e
   exact ⟨E, ⟨D⟩, hE⟩
 
 theorem exists_certificate_of_product_shape
@@ -364,7 +364,7 @@ theorem exists_certificate_of_product_shape
       D.sphereSeamCount = 0 ∧ D.arcFaceCount = 0 ∧ D.loopFaceCount = 0 ∧
       D.circ.cornerCount = 0 ∧ (∀ i, Set.range (E.torusMap i) = B.component i) := by
   obtain ⟨h2, -, -, E, hE, D, hcirc, hV, hk, hF, hf, hH, hEC, hT, hS, hA, hL⟩ :=
-    exists_certificate_of_product_shape_v2 B e
+    exists_strongCertificate_of_product_shape B e
   refine ⟨h2, E, D.1, hV, hk, hF, hf, hH, hEC, hT, hS, hA, hL, ?_, hE⟩
   rw [hcirc]
   rfl

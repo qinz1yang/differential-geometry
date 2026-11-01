@@ -41,7 +41,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem laterSplit_basesCore_BBP
+theorem nonempty_boundaryLaterSplit_of_later_isEmbedding
     (hemb : ∀ st, IsEmbedding (fun x : C.toChain.nativeStageMap st '' C.baseSource st =>
       C.toChain.later st x)) :
     Nonempty (BoundaryLaterSplit C.toChain C.baseSource C.baseSet) :=
@@ -50,7 +50,7 @@ theorem laterSplit_basesCore_BBP
     hemb⟩
 
 include C in
-theorem basesCore_source_base_BBP (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
+theorem basesCore_source_eq_baseSource_and_base_eq_baseSet (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ)) :
     (C.basesCore hβ2 hγ hσ hb).source = C.baseSource ∧
       (C.basesCore hβ2 hγ hσ hb).base = C.baseSet :=

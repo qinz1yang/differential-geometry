@@ -289,9 +289,9 @@ theorem tensorSection_L2NormSq_le_chartSobolevSectionNormPou
           ENNReal.ofReal z) hnorm
       change ENNReal.ofReal (chartDensity g α (X α y)) *
           ENNReal.ofReal ((ρ α (X α y)) ^ 2 * f (X α y)) ≤ _
-      exact (ofReal_weighted_mul_le
+      exact (ofReal_mul_le_of_mul_le_mul_right
         (Real.sqrt_nonneg _) (sq_nonneg _) (hD_nn α)
-        (density_pou_sq_le (I := I) (M := M) g α h_support_ne hy)).trans_eq
+        (chartDensity_mul_chartAtlasPOU_sq_le (I := I) (M := M) g α h_support_ne hy)).trans_eq
           (congrArg (fun z : ℝ≥0∞ => ENNReal.ofReal (D α) * z) hQ.symm)
     have hint :
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α, F y

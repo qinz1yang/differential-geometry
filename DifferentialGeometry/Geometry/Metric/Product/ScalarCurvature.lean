@@ -34,7 +34,7 @@ theorem metricScalarAt_eq_sum_sum_rm04_of_orthonormal
     rm04LowersRm13At_of_realizes (I := I) g (metricCov (I := I) g)
       (metricRm13 (I := I) g) (metricRm04 (I := I) g)
       curvature.rm13Realizes curvature.rm04Realizes x
-  have hRic := ricci_diag_eq_sum_rm04_diag_of_orthonormal
+  have hRic := ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
     (I := I) g b (metricRicci (I := I) g) (metricRm13 (I := I) g)
       (metricRm04 (I := I) g) curvature.ricciRealizes hLower hb
   have hinv := metricInverseInBasis_of_orthonormal (I := I) g b hb

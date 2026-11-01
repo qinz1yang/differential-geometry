@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem exists_bufferedCores_O21 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_bufferedPersistentCores_of_noncollapse {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ)
     (hHG03 : ∀ H : FiniteVolumeHyperbolicModel.{u}, Nonempty (HyperbolicTruncation H))
     (hslice : ¬ EventuallyNegativeScalar F →

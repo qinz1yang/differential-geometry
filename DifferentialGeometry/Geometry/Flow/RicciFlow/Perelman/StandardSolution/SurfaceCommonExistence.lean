@@ -23,7 +23,7 @@ theorem flowTo_extendsPastEndpoint_of_le_compactCurvatureControlTime_of_finrank_
     (hdim : Module.finrank ℝ E = 2) {g₀ : SmoothRiemannianMetric I M} {τ : ℝ}
     (P : FlowTo g₀ τ) (K : ℝ) (hτ : τ ≤ compactCurvatureControlTime 2 K)
     (hinit : ∀ x : M, Real.sqrt (normSq0S g₀ x 4 (metricRm04 g₀ x)) ≤ K) :
-    ExtendsPastEndpoint (I := I) P.time_pos P.S := by
+    extendsPastTerminalTime (I := I) P.time_pos P.S := by
   have : NeZero (Module.finrank ℝ E) := ⟨by omega⟩
   have hτ' : τ ≤ compactCurvatureControlTime (Module.finrank ℝ E) K := by rwa [hdim]
   have hi (x : M) : Real.sqrt (normSq0S (P.S.base.metric 0) x 4

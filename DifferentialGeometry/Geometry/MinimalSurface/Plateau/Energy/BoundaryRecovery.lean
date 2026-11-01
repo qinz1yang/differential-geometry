@@ -302,7 +302,7 @@ theorem exists_weakly_monotone_disks_tendsto_energy_of_weak_representative
   let hv (i : ι) : DeGiorgi.MemW1pWitness 2 (fun x => v x i) (ball (0 : V) 1) :=
     (hw i).congr (hvw.symm.mono fun x hx => congrArg (fun z : F => z i) hx)
   have hi :=
-    Analysis.Sobolev.Euclidean.integrableOn_norm_fderiv_comp_complex_repr_sq_of_contDiffOn_of_memW12
+    Analysis.Sobolev.Euclidean.integrableOn_norm_fderiv_comp_complex_repr_sq_of_contDiffOn_of_memW1p
     hv hvc
   have hfi : IntegrableOn (fun z => ‖fderiv ℝ f z‖ ^ 2) (ball (0 : ℂ) 1) := by
     apply hi.congr

@@ -64,7 +64,7 @@ private theorem gramCLM_norm_le : ‖(IsCoercive.gramCLM :
   rw [LinearIsometryEquiv.norm_map]
   exact B.le_opNorm v
 
-theorem inverse_gram_norm_le {B : E →L[ℝ] E →L[ℝ] ℝ}
+theorem inverse_gram_norm_le_of_coercive {B : E →L[ℝ] E →L[ℝ] ℝ}
     (hB : ∀ v : E, (1 / 2 : ℝ) * ‖v‖ ^ 2 ≤ B v v) :
     IsUnit (IsCoercive.gramCLM B) ∧ ‖Ring.inverse (IsCoercive.gramCLM B)‖ ≤ 2 := by
   have hco : IsCoercive B := ⟨1 / 2, by norm_num, fun v => by
@@ -116,8 +116,8 @@ private theorem inverse_metric_derivative_le
   have h := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
     (fun _ : Unit => G) U hU
     (fun _ => hG.contDiffOn.of_le (by simp))
-    (fun _ x hx => (inverse_gram_norm_le (hlower x hx)).1)
-    (fun _ x hx => (inverse_gram_norm_le (hlower x hx)).2)
+    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).1)
+    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).2)
     (fun _ => hGderiv)
   refine ⟨h.1 (), ?_⟩
   intro k hk x hx

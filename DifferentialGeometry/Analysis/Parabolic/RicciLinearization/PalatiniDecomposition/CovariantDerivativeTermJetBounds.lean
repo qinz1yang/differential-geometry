@@ -45,7 +45,7 @@ private local instance tensorRSNormedAddCommGroupOfRiemannianBundle
 
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
-lemma lrBFGW_mono_of_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
+lemma boundedFactorGridWindow_mono_of_coefficient_le (b b' : ℕ → ℝ) (hb : ∀ j, 0 ≤ b j)
     (hbb : ∀ j, b j ≤ b' j) (K w : ℕ) :
     Combinatorics.boundedFactorGridWindow b K w ≤
       Combinatorics.boundedFactorGridWindow b' K w := by
@@ -820,7 +820,7 @@ private theorem riemannCurvatureRemainderGridWindow (g₀ : SmoothRiemannianMetr
     refine le_trans hbase ?_
     refine mul_le_mul_of_nonneg_left ?_ (hCQ_nn w)
     rw [hW_def]
-    exact lrBFGW_mono_of_le _ b
+    exact boundedFactorGridWindow_mono_of_coefficient_le _ b
       (fun l' => riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (2 + l') x _)
       (fun l' => hPT l') K (w + 3)
   linarith [hsub, hA, hB]

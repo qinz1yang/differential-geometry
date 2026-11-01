@@ -35,8 +35,8 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz)
 variable (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
-  (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem slim_label_data
     (en : (S.slimPieces3 B hT hεr A hK).NewEnd)
@@ -61,7 +61,7 @@ theorem slim_label_data
   obtain ⟨z, ⟨hzc, -⟩, rfl⟩ := hx₀
   exact ⟨Ne, ee, z, hzc, hNo, hee, hmem _ hn, hmem, heq⟩
 
-variable (zero : ZSP02SmoothExit74 S)
+variable (zero : ZeroDomainExit S)
 
 end At
 

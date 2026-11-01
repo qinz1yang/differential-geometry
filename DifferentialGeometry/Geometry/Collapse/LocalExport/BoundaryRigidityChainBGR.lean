@@ -256,7 +256,7 @@ theorem stageCloud_two_of_tsupport
     exact hη.le
   have hq_core : q ∈ ⋃ m ∈ {m : S.MarkerIdx | S.markerStage m = 2},
       S.markerCore7 m :=
-    mem_actualSlots_stageCore_slim_BAUGD S hj hd hη'
+    mem_markerStageSlotsWithScale_stageCore_slim S hj hd hη'
   exact ⟨q, hcore 2 hq_core,
     congrArg (fun y => Φ.stageProj 2 (S.boundaryOriginalMap y)) hq⟩
 
@@ -348,17 +348,17 @@ theorem boundary_block_isolation_and_error
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.stage k p)).1 -
-          (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.stage k p)).2 -
-          (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd) ∧
+          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
     ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.E p),
-      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollarPacket.block i p).1| <
+      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollar.block i p).1| <
           20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
+      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollar.block i p).2| <
           20 * c 2 * rd := by
   obtain ⟨hj, h0, -, -, -, -, h1, -, -, -, -, h2, -, -⟩ := C.numbers
   obtain ⟨hΞ0, hS0, -⟩ := hj 0
@@ -378,12 +378,12 @@ theorem boundary_block_isolation_and_error
   have hc2 : 0 < c 2 := by linarith only [hc0, hc01, hc12]
   have hsteps := fun i p => C.chain_steps hcore hc he hs hrd hprem hΛ hΔ hΛΔ i p
   have hblock : ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      S.packet.toBoundaryCollarPacket.block i p =
+      S.packet.toBoundaryCollar.block i p =
         augmentedBoundaryCoord i (S.boundaryOriginalMap p) := fun i p =>
     (S.augmentedBoundaryCoord_boundaryOriginalMap p i).symm
   have cl1 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0) := by
+        S.packet.toBoundaryCollar.block i p = (0, 0) := by
     intro k i p hρ
     have hρ' : rd ≤ S.rho p := by linarith only [hρ, hrd]
     have hb := S.toBoundarySupplyCore.block_eq_zero_of_le_rho hrd hprem i hρ'
@@ -419,9 +419,9 @@ theorem boundary_block_isolation_and_error
       linarith only [he2, hm]
   have cl2 : ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.stage k p)).1 -
-          (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.stage k p)).2 -
-          (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd := by
+          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd := by
     intro k i p
     have hpos : 0 < 20 * c 2 * rd := by positivity
     by_cases hρ : 20 * rd < S.rho p
@@ -437,9 +437,9 @@ theorem boundary_block_isolation_and_error
   obtain ⟨a, bb, ha, hbb, hab, rfl⟩ := hz
   have h3 := cl2 3 i p
   change |(augmentedBoundaryCoord i (C.E p)).1 -
-      (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+      (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
     |(augmentedBoundaryCoord i (C.E p)).2 -
-      (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd at h3
+      (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd at h3
   rw [hblock] at h3 ⊢
   have key : ∀ L : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) →L[ℝ] ℝ,
       L (a • S.boundaryOriginalMap p + bb • C.E p) - L (S.boundaryOriginalMap p) =
@@ -495,9 +495,9 @@ theorem boundary_block_error_lt
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
     (i : Fin S.packet.cusp.count) (p : W.Carrier) :
     |(augmentedBoundaryCoord i (C.E p)).1 -
-        (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+        (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.E p)).2 -
-        (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd :=
+        (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd :=
   (C.boundary_block_isolation_and_error hcore hc he hs hrd hprem hΛ hΔ hΛΔ).2.1 3 i p
 
 end BoundaryGaf02Chain

@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem modelVolume_scale_O3 {r : ℝ} (hr : 0 < r) (c : ℝ) :
+theorem modelVolume_neg_inv_sq_scale {r : ℝ} (hr : 0 < r) (c : ℝ) :
     modelVolume (-(r ^ 2)⁻¹) 3 (r * c) = r ^ 3 * modelVolume (-((1 : ℝ) ^ 2)) 3 c := by
   have h := modelVolume_neg_sq_scale 1 r c 3 zero_le_one hr (by norm_num)
   have hq : (1 / r) ^ 2 = (r ^ 2)⁻¹ := by field_simp

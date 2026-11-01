@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBasesV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceBaseSplitting
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.MixedBoundary
 
 set_option autoImplicit false
@@ -241,7 +241,7 @@ theorem edge_fibre : ∀ y ∈ Bs.base 1, ∃ ed : Bs.fibre 1 y ≃ₜ ClosedCel
       Bs.fibre 1 y ∩ {p | C.heightRatio p = 4 * Δ} :=
   fun y hy => (WF.edge_chart y hy).fibre_disk_rim
 
-theorem toV1_BIFc (Bs₁ : BoundaryGaf02Bases C) (hs : Bs₁.source = Bs.source)
+theorem toBoundaryWholeFiberSpec (Bs₁ : BoundaryGaf02Bases C) (hs : Bs₁.source = Bs.source)
     (hb : Bs₁.base = Bs.base)
     (htor : ∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)) :
     BoundaryWholeFiberSpec C Bs₁ where

@@ -189,7 +189,7 @@ theorem BoundaryZeroDomains.slimPiece_regular {Bs : Bases C}
   have hmaps : MapsTo (C.stageMap 2) (Bs.source 2) (Bs.base 2) :=
     fun p hp => Bs.image_eq 2 ▸ mem_image_of_mem _ hp
   have hclosed : IsClosed (Bs.slimPieceOf Kset) := by
-    have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.M₁_BIFc := by
+    have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.zeroDomainCuspCoreInteriorComplement := by
       ext q
       constructor
       · intro hq

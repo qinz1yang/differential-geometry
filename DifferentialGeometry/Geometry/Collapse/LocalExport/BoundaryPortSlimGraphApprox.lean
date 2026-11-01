@@ -50,23 +50,23 @@ def stageDomain : BlockTag L Z → Set X
   | _ => ∅
 
 theorem proj_map_apply_of_not_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z} (ha : a ∉ t)
-    (p : X) : cgpProjMap_BPS L Z t p a = 0 := by
-  simp only [cgpProjMap_BPS, blockRestrict_apply, ha, ite_false]
+    (p : X) : blockProjection L Z t p a = 0 := by
+  simp only [blockProjection, blockRestrict_apply, ha, ite_false]
 
 theorem stage_projection_eq_block_map :
-    cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
+    blockProjection L Z (slimOrZeroTags L Z) = blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) := by
   funext p
   refine PiLp.ext fun t => ?_
-  have hz : ∀ t, cgpInQ3_BPS L Z t = false → cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) p t =
+  have hz : ∀ t, inSlimOrZeroBlock L Z t = false → blockProjection L Z (slimOrZeroTags L Z) p t =
       blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) p t := by
     intro t ht
-    have hmem : t ∉ cgpQ3Tags_BPS L Z := by simp [cgpQ3Tags_BPS, ht]
+    have hmem : t ∉ slimOrZeroTags L Z := by simp [slimOrZeroTags, ht]
     rw [proj_map_apply_of_not_mem L Z hmem, blockMap_apply]
-    rcases t with j | j | j | k | bb <;> simp_all [cgpInQ3_BPS, stageCutoff] <;> rfl
-  have hq : ∀ t, cgpInQ3_BPS L Z t = true → cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) p t =
+    rcases t with j | j | j | k | bb <;> simp_all [inSlimOrZeroBlock, stageCutoff] <;> rfl
+  have hq : ∀ t, inSlimOrZeroBlock L Z t = true → blockProjection L Z (slimOrZeroTags L Z) p t =
       globalBlockMap L Z p t := by
     intro t ht
-    exact cgpProjMap_apply_of_mem_BPS L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
+    exact blockProjection_apply_of_mem L Z (Finset.mem_filter.mpr ⟨Finset.mem_univ _, ht⟩) p
   rcases t with j | j | j | k | bb
   · exact hz _ rfl
   · rw [hq _ rfl]
@@ -78,7 +78,7 @@ theorem stage_projection_eq_block_map :
 
 theorem contMDiff_stage_projection (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞
-      (cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z)) := by
+      (blockProjection L Z (slimOrZeroTags L Z)) := by
   rw [stage_projection_eq_block_map]
   have hplane : ContMDiff 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ²) ∞ planeAxis := planeAxis.contMDiff
   refine contMDiff_blockMap (U := stageDomain L Z) (fun i => ?_) (fun i => ?_) (fun i => ?_)
@@ -137,7 +137,7 @@ theorem contMDiff_stage_projection (hΔ : 0 < Δ) (he : e ≤ 1 / 8) :
 
 theorem mvfderiv_stage_projection_apply (hΔ : 0 < Δ) (he : e ≤ 1 / 8) (x : X)
     (w : TangentSpace 𝓘(ℝ, E3) x) (t : BlockTag L Z) :
-    mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z)) x w t =
+    mvfderiv 𝓘(ℝ, E3) (blockProjection L Z (slimOrZeroTags L Z)) x w t =
       mvfderiv 𝓘(ℝ, E3)
         (fun y => blockMap (blockRadius L Z) (stageCutoff L Z) (blockCoord L Z) y t) x w := by
   have hF := (contMDiff_stage_projection L Z hΔ he x).mdifferentiableAt (by simp)
@@ -204,7 +204,7 @@ theorem slim_graph_approx_slim_tag (hΔ : 1 ≤ Δ) (i j : Q.slim.finite_centres
         =ᶠ[𝓝 x]
       fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i.1)
         (ρ j.1 / ρ i.1 * (Q.slim.centre j.1 hj).coord y)) := by
-    filter_upwards [slim_cutoff_eventuallyEq_KA2_BAUGP Q hj hxj] with y hy
+    filter_upwards [slimFamilyOn_cutoff_eventuallyEq Q hj hxj] with y hy
     change WithLp.toLp 2 ((ρ j.1 * Q.slim.cutoff j.1 y) •
       planeAxis ((Q.slim.centre j.1 hj).coord y), ρ j.1 * Q.slim.cutoff j.1 y) = _
     exact slim_block_eq hri hrj hy
@@ -378,7 +378,7 @@ private theorem own_tag_block_plateau_bounds_SGP4_BAUGP
     have hm := (hG.hasFDerivAt.hasMFDerivAt.comp x hU.hasMFDerivAt).congr_of_eventuallyEq heq
     rw [DifferentialGeometry.Analysis.mvfderiv_apply, hm.mfderiv]
     change fderiv ℝ (fun u => r • ι (sgpModelBlock ℓ 1 u)) (U x) (mvfderiv I U x w) = _
-    exact fderiv_clm_comp_apply_SGP4 (r • ι.toContinuousLinearMap) (hWd (U x))
+    exact fderiv_clm_comp_apply_real (r • ι.toContinuousLinearMap) (hWd (U x))
       (mvfderiv I U x w)
   have hrr : ∀ v : F, r⁻¹ • r • v = v := fun v => by
     rw [smul_smul, inv_mul_cancel₀ hr, one_smul]
@@ -468,7 +468,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
     intro t hx hm
     obtain ⟨h1, h2⟩ := slim_graph_approx_tag_eq_zero Q Z t hx w
     rw [hm]
-    exact tag_errors_zero h1 h2 rfl (fderiv_const_apply_SGP4 _ _ _)
+    exact tag_errors_zero h1 h2 rfl (fderiv_const_apply_eq_zero _ _ _)
       (mul_nonneg hκ (tag_weight_nonneg _ _ _ _))
       (mul_nonneg hκν (tag_weight_nonneg _ _ _ _))
   have hempty : ∀ t, stageCutoff Q Z t = (fun _ => 0) →
@@ -503,7 +503,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         (stageCutoff Q Z) (blockCoord Q Z) y (.inr (.inl i))) =ᶠ[𝓝 x]
         fun y => ρ i.1 • sgpBlockEmbed (sgpModelBlock (10 ^ 5 * Δ) 1
           ((Q.slim.centre i.1 hi).coord y)) := by
-      filter_upwards [slim_cutoff_eventuallyEq_KA2_BAUGP Q hi hxL] with y hy
+      filter_upwards [slimFamilyOn_cutoff_eventuallyEq Q hi hxL] with y hy
       change WithLp.toLp 2 ((ρ i.1 * Q.slim.cutoff i.1 y) •
         planeAxis ((Q.slim.centre i.1 hi).coord y), ρ i.1 * Q.slim.cutoff i.1 y) = _
       simpa only [div_self hri.ne', one_mul] using (slim_block_eq hri hri hy)
@@ -541,7 +541,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
-      rw [fderiv_affine_comp_apply_SGP4 (hWd _)] at hd
+      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
       rw [hmodel, hd]
       by_cases hxj : x ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1)
       · obtain ⟨hv, hder⟩ := hslim j.1 hjl hxj
@@ -589,7 +589,7 @@ theorem slim_graph_approx_tag_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1
         (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         ((hWd _).comp _ (((differentiableAt_id.const_mul _).add_const _)))
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x w)
-      rw [fderiv_affine_comp_apply_SGP4 (hWd _)] at hd
+      rw [fderiv_affine_comp_apply_real (hWd _)] at hd
       rw [hmodel, hd]
       exact slim_graph_approx_zero_tag Q Z i k hs0 hrad hθ1 w hν hv hder (hdv _ (hzsgn k.1))
     · have hx :
@@ -631,12 +631,12 @@ theorem graph_approximation (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * 
     (huniq : ∀ k₁ (hk₁ : k₁ ∈ Z.centres) k₂ (hk₂ : k₂ ∈ Z.centres),
       zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₁ hk₁ → zeroMeets Z (Δ := Δ) (ρ := ρ) i.1 k₂ hk₂ →
       k₁ = k₂) :
-    ‖(ρ i.1)⁻¹ • cgpProjMap_BPS Q Z (cgpQ3Tags_BPS Q Z) x -
+    ‖(ρ i.1)⁻¹ • blockProjection Q Z (slimOrZeroTags Q Z) x -
       fullGraph Q Z i sgn c zsgn zc
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ ≤
       Real.sqrt ((((slimList Q.slim i.1).ncard : ℝ) + 2) * (4 * sgpBlockBound * θ) ^ 2) ∧
     ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (cgpProjMap_BPS Q Z (cgpQ3Tags_BPS Q Z)) x w -
+        (blockProjection Q Z (slimOrZeroTags Q Z)) x w -
       fderiv ℝ (fullGraph Q Z i sgn c zsgn zc)
         ((Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
         (mvfderiv 𝓘(ℝ, E3) (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x
@@ -651,7 +651,7 @@ theorem graph_approximation (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * 
     exact (htag t).1
   · refine norm_le_of_active_block_weight Q Z i _ (fun t => ?_) huniq le_rfl
     have hcomp := mvfderiv_stage_projection_apply Q Z hΔ0 he x w t
-    have hfd := fderiv_orthogonalBlocks_apply_SGP4
+    have hfd := fderiv_orthogonalBlocks_apply_component
       (fullTag Q Z i sgn c zsgn zc)
       (a := (Q.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
       (fun t => (cont_diff_slim_full_tag Q Z i sgn c zsgn zc t).differentiable
@@ -711,13 +711,13 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
           ∀ x ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1),
             |(P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x| ≤
               8 * 10 ^ 5 * Δ →
-            ‖(ρ i.1)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero) x -
+            ‖(ρ i.1)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
+                (slimOrZeroTags P.toLocalPacketsOnB P.zero) x -
               fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc
                 ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)‖ < eg ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                  (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero)) x w -
+              ‖(ρ i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalPacketsOnB P.zero
+                  (slimOrZeroTags P.toLocalPacketsOnB P.zero)) x w -
                 fderiv ℝ (fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc)
                   ((P.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord x)
                   (mvfderiv 𝓘(ℝ, E3) (P.slim.centre i.1
@@ -855,7 +855,7 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
     obtain ⟨-, -, hD, hV⟩ := Classical.choose_spec (hZ k hk hm)
     obtain ⟨hs0, -⟩ := hzero01 k hk hm
     obtain ⟨-, O, hOo, hOsub, hOc⟩ :=
-      (zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i.1 hℓ0 hsmall).2 k hk hm
+      (zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i.1 hℓ0 hsmall).2 k hk hm
     have hdiff : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (P.zero.zero k hk).radial x :=
       (hOc.contMDiffAt (hOo.mem_nhds (hOsub hxD))).mdifferentiableAt (by simp)
     rw [hzk, hzck]
@@ -865,13 +865,13 @@ theorem exists_slim_chart_model_approximation {Δ β₂ eg : ℝ} (hΔ : 1 ≤ �
   · obtain ⟨hv, -⟩ := graph_approximation P.toLocalPacketsOnB P.zero hΔ hΛ hLΛ he8 i
       sgn (fun j => ρ j / ρ i.1 * slimRaw P.slim j i.1) zsgn zc hsgn1 hzsgn1 hxD hxL hη hθ.le
       hθ1.le 0 (Real.sqrt_nonneg _) (hdη 0) (hslim 0) hsupp (hzero 0) huniq
-    have hb := sgp04_budget_SGP4 hN0 hN heg zero_le_one
+    have hb := sqrt_block_budget_le hN0 hN heg zero_le_one
     rw [mul_one, mul_one, ← hθdef] at hb
     exact lt_of_le_of_lt (hv.trans hb) heg25
   · obtain ⟨-, hd⟩ := graph_approximation P.toLocalPacketsOnB P.zero hΔ hΛ hLΛ he8 i
       sgn (fun j => ρ j / ρ i.1 * slimRaw P.slim j i.1) zsgn zc hsgn1 hzsgn1 hxD hxL hη hθ.le
       hθ1.le w (Real.sqrt_nonneg _) (hdη w) (hslim w) hsupp (hzero w) huniq
-    have hb := sgp04_budget_SGP4 hN0 hN heg (Real.sqrt_nonneg ((ρ i.1)⁻¹ ^ 2 * g.inner x w w))
+    have hb := sqrt_block_budget_le hN0 hN heg (Real.sqrt_nonneg ((ρ i.1)⁻¹ ^ 2 * g.inner x w w))
     rw [← hθdef] at hb
     exact hd.trans (hb.trans (mul_le_mul_of_nonneg_right heg25.le (Real.sqrt_nonneg _)))
 

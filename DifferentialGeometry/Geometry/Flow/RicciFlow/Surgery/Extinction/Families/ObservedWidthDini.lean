@@ -18,7 +18,7 @@ namespace DifferentialGeometry.RicciFlow.Extinction.Width
 
 universe u
 
-theorem historyWidth_final (H : ObservedHistory.{u})
+theorem historyWidth_eq_componentWidth_of_last_event (H : ObservedHistory.{u})
     (h0 : ∀ c : ConnectedComponents (H.stage 0).Carrier,
       SimplyConnectedSpace ((H.stage 0).component c).Carrier)
     (terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier)
@@ -88,7 +88,7 @@ theorem componentHalfScalar_le_of_scalarLowerBound_incoming {H : ObservedHistory
   intro s
   simp only [historyStageMetric, Fin.lastCases_castSucc]
 
-theorem componentHalfScalar_le_of_scalarLowerBound_final {H : ObservedHistory.{u}}
+theorem componentHalfScalar_le_of_scalarLowerBound_after_last_event {H : ObservedHistory.{u}}
     {terminal : ConnectedComponents (H.stage (Fin.last H.eventCount)).Carrier} {c : ℝ}
     (hc : 0 < c) (hscalar : HistoryScalarLowerBound H c)
     (hfin : H.time (Fin.last H.eventCount) < H.horizon)
@@ -284,14 +284,14 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       change historyWidth H h0 terminal (⟨horizonClamp H.horizon s,
         horizonClamp_mem H.horizon_nonneg s⟩ : Icc (0 : ℝ) H.horizon) = W s
       simp only [W]
-      rw [hΦ, historyWidth_final H h0 terminal hfin ⟨s, hmem⟩ hle, horizonClamp_eq_self hmem]
+      rw [hΦ, historyWidth_eq_componentWidth_of_last_event H h0 terminal hfin ⟨s, hmem⟩ hle, horizonClamp_eq_self hmem]
     have hVt : observedHistoryWidthValue H h0 terminal t = W t := by
       have hT : (⟨horizonClamp H.horizon t, horizonClamp_mem H.horizon_nonneg t⟩ :
           Icc (0 : ℝ) H.horizon) = T := Subtype.ext hclamp_t
       change historyWidth H h0 terminal (⟨horizonClamp H.horizon t,
         horizonClamp_mem H.horizon_nonneg t⟩ : Icc (0 : ℝ) H.horizon) = W t
       simp only [W]
-      rw [hT, historyWidth_final H h0 terminal hfin T hdomain.1, hclamp_t]
+      rw [hT, historyWidth_eq_componentWidth_of_last_event H h0 terminal hfin T hdomain.1, hclamp_t]
     have hbound : ∀ ε > 0, ∃ δ > 0, ∀ h ∈ Ioo (0 : ℝ) δ,
         (W (t + h) - W t) / h ≤ -2 * Real.pi - (-3 / (4 * (t + c))) * W t + ε := by
       intro ε hε
@@ -319,7 +319,7 @@ theorem observedHistoryWidthValue_upperRightDiniLE_of_slabIncrementBounds
       have hhalf : -3 / (4 * (t + c)) ≤ componentHalfScalar (H.stage (Fin.last H.eventCount))
           (H.finalSlab hfin).flow.base
           ((finiteAncestorChain H terminal).component (Fin.last H.eventCount)) t :=
-        componentHalfScalar_le_of_scalarLowerBound_final (terminal := terminal)
+        componentHalfScalar_le_of_scalarLowerBound_after_last_event (terminal := terminal)
           hc hscalar hfin hdomain htE
       have hmul := mul_le_mul_of_nonneg_right hhalf hWt
       linarith

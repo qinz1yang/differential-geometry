@@ -112,7 +112,7 @@ theorem stageMap_two_eq_proj (p : W.Carrier) :
   ((stageProj_one_two S (C.toChain.E p)).1).symm
 
 variable {C} in
-theorem arc_Icc_iff_BG4 {Bs : Bases C.toChain}
+theorem arc_Icc_iff {Bs : Bases C.toChain}
     {Kc : CompactSlimChoice Bs} {j : Fin Kc.arcCount} {ta tb : ℝ} (hab : ta ≤ tb)
     {z : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} :
     z ∈ Kc.arc j '' Icc ta tb ↔
@@ -196,7 +196,7 @@ theorem exists_labelFun {Bs : Bases C.toChain}
         Ioo (slimLabelLo je.2) (slimLabelHi je.2) ∨
         C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelLo je.2) ∨
         C.toChain.stageMap 2 p = Kc.arc je.1 (slimLabelHi je.2))
-    rw [arc_Icc_iff_BG4 (C := C) (Kc := Kc) (j := je.1) (slimLabelLo_lt_Hi je.2).le]
+    rw [arc_Icc_iff (C := C) (Kc := Kc) (j := je.1) (slimLabelLo_lt_Hi je.2).le]
 
 end BoundaryGaf02ChainE
 

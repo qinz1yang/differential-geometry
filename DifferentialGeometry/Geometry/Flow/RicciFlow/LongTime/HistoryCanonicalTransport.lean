@@ -51,7 +51,7 @@ theorem canonical_of_overlap {A B : ObservedHistory.{u}}
         W.capTubeHasNeckChart ε := by
   intro x hx
   have hxy : HEq x (overlapPoint_C11RD hstage x) := (overlapPoint_heq_C11RD hstage x).symm
-  have hs := Surgery.overlap_scalar_eq hstage hmetric hxy
+  have hs := Surgery.metricScalarAt_eq_of_heq hstage hmetric hxy
   exact overlap_witness_C11RD hstage.symm hmetric.symm hxy.symm (hB _ (by rw [← hs]; exact hx))
 
 theorem canonical_restrict (H : RetainedCoreHistory.{u}) (a : Icc (0 : ℝ) H.horizon)

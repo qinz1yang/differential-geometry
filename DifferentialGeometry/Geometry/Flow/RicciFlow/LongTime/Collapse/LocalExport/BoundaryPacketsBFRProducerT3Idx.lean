@@ -32,7 +32,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem lc88_boundary_packets_BFR_BCG5_IDX2
+theorem exists_boundary_packets_rank_le_two_successor
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -67,7 +67,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -142,7 +142,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -253,7 +253,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) := by
   refine (eventually_nonempty_boundaryPackets K hK A hA).elim fun δ2 t1 =>
     (standing_inequality_and_derivative_bounds.{0}).elim fun δC hC =>
       t1.2.elim fun a₂ t2 =>
@@ -337,7 +337,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
       Exists.elim u5 fun O u6 =>
         Exists.elim u6.2.2.2.2 fun hcN u7 =>
           Exists.elim u7 fun F u8 =>
-            (exists_boundaryExportPacket_req_BCUSP1 (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
+            (exists_boundaryCollarWithProductOrSeparation_cusp_eq_of_cuspTolerance (B n) (hcoll n) (hder n) hK2 hδ6408 hβ1 hβd hεN
                 (A := A)).elim fun P hP =>
               ?_
   have hscale : ∀ p : (W n).Carrier,
@@ -387,7 +387,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
         y.val = 0 := by
       rw [← u8.1 y hy5]
       exact hy0
-    exact P.zeroBall_disjoint_enlargedCollar_96 i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ
+    exact P.zeroBall_disjoint_enlargedCollar_of_small_scale i ρ hρpos β ζ 0 hβ1 hζ1 hζ2 le_rfl hδβ
       (cuspTolerance_le_beta _ _ _) (hsmall i) z.val _ V n hV0 h300 hR (hscale z.val) hz10
       ⟨y.val, hyg, hyW⟩
   refine ⟨P, hP, hratio, ρ, hρpos, hsm, hlip, hlc, hcolP, hcert, ?_, ?_, ?_, ?_, hbcp, hconn, ĝ, O,
@@ -425,7 +425,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
     have hr0 := cuspPhysicalScale_pos hβd hL hH hϑ hc₃
     have hsm5 := hcert _ hr0 hcond
     refine ⟨fun i q hq => ?_, fun C p bb hC hΛC hmeet =>
-      P.toBoundaryCollarPacket.reference_domain (by linarith only [h1000]) hρpos hΛ.le hlip hsm5 hL hC
+      P.toBoundaryCollar.reference_domain (by linarith only [h1000]) hρpos hΛ.le hlip hsm5 hL hC
         hΛC (cuspPhysicalScale_mul_L hβd hL hH hϑ hc₃) hmeet⟩
     have h := hsm5 i q hq
     have hrH := cuspPhysicalScale_mul_H hβd hL hH hϑ hc₃
@@ -450,7 +450,7 @@ theorem lc88_boundary_packets_BFR_BCG5_IDX2
       obtain ⟨z, hx⟩ := mem_iUnion.mp hx
       obtain ⟨hz, hx⟩ := mem_iUnion.mp hx
       obtain ⟨i, hi⟩ := mem_iUnion.mp hb
-      obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollarPacket.tsupport_block_subset i hi
+      obtain ⟨q, hq, hqx⟩ := P.toBoundaryCollar.tsupport_block_subset i hi
       have hq92 : q.2.val 0 < 92 := by
         have hh : q.2.val 0 ≤ 90 + cuspTolerance (β 1) βd εN := hq.2
         linarith only [hh, h1000]

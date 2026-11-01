@@ -219,7 +219,7 @@ private theorem aa_inner_le
       (I := I) (M := M) g 1 2 A 0 x
 
 omit [SigmaCompactSpace M] in
-theorem aa_outer_le
+theorem riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le
     (g gm : SmoothRiemannianMetric I M) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 3 4 x
         ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x) ≤
@@ -284,7 +284,7 @@ private theorem aa_mid_le
   have hout : riemannianFiberNormSq (I := I) (M := M) g 3 4 x
       ((connectionDifferenceContravariantInsertionField (I := I) g gm).toSection x) ≤
       d ^ 2 * A := by
-    simpa only [d, A] using aa_outer_le (I := I) (M := M) g gm x
+    simpa only [d, A] using riemannianFiberNormSq_connectionDifferenceContravariantInsertionField_le (I := I) (M := M) g gm x
   have hin : riemannianFiberNormSq (I := I) (M := M) g 2 3 x
       (Q.toSection x) ≤ d * A := by
     simpa only [d, A] using hQ x
@@ -616,7 +616,7 @@ private theorem aa_pair_point
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless]
     [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma aa_bound_mono
+lemma metricCauchySchwarzBound_ccTensorBilinSymm_mono
     (g : SmoothRiemannianMetric I M) (W : SmoothCcTensor g 0 2)
     {a b : Real} (hab : a ≤ b)
     (ha : metricCauchySchwarzBound (I := I) (M := M) g
@@ -724,7 +724,7 @@ theorem ricciConnectionDifferenceQuadratic_path_pairing_le (g : SmoothRiemannian
     mul_le_of_le_one_left hdelta0' hsabs
   have hPbound : metricCauchySchwarzBound (I := I) (M := M) g
       (ccTensorBilinSymm (I := I) g P) delta :=
-    aa_bound_mono (I := I) (M := M) g P hrad
+    metricCauchySchwarzBound_ccTensorBilinSymm_mono (I := I) (M := M) g P hrad
       (by simpa only [P] using hPraw)
   have hgrad : ∀ y : M,
       riemannianFiberNormSq (I := I) (M := M) g 0 3 y

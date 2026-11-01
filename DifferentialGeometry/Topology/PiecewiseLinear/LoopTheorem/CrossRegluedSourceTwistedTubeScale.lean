@@ -112,11 +112,11 @@ theorem twistedStripCell_exists_tube_end_buffer_lt {B : Set halfTurnQuotient}
   · apply hbuf₀ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 0) < δ₀
     rw [ht]
-    exact (scale_dist_core_le hr.le hp.1 0).trans_lt hr₀
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 0).trans_lt hr₀
   · apply hbuf₁ _ ?_ hBd
     change dist ((r * p.1.1, r * p.1.2), p.2) ((0, 0), 1) < δ₁
     rw [show p.2 = 1 from ht]
-    exact (scale_dist_core_le hr.le hp.1 1).trans_lt hr₁
+    exact (dist_crossingProductTubeScale_core_le hr.le hp.1 1).trans_lt hr₁
 
 theorem twistedStripCell_exists_tube_end_buffer {B : Set halfTurnQuotient}
     (hB : ∀ z ∈ Set.range twistedStripCell.boundary,

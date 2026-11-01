@@ -62,7 +62,7 @@ def RicciTensorRealizesRm04FirstTraceInFrameOnRegular
 
 omit [DecidableEq Idx] in
 omit [SigmaCompactSpace M] in
-theorem ricciCompInFrame_eq_rm04_trace
+theorem ricciCompInFrame_eq_metricRm04_trace
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
     (Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M))
@@ -135,7 +135,7 @@ theorem ricciTensorRealizesRm04FirstTraceInFrameOnRegular_of_rm13Trace
     metricInverseInBasis_of_local
       (I := I) S gInv frame hframe hinv (t : Real) hx
   have hAt :=
-    DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_rm13_section
+    DifferentialGeometry.Geometry.Curvature.ricciFirstTraceAt_of_curvatureTensor_section
       (I := I) (S.family.metric (t : Real)) (hframe.toBasisAt hx)
       (fun a b : Idx => gInv (t : Real) x a b) hinvAt
       (S.ricci (t : Real)) (Rm13 (t : Real)) (Rm04 (t : Real))

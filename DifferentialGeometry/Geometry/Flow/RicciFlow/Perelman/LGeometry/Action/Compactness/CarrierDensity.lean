@@ -214,7 +214,7 @@ theorem lAction_h1_lim_of_carrier
   exact lAction_chart_lim_of_carrier S hMet hSc T a b t htmono ht0 htlast p alpha gamma
     u uLim hsrc hrep hsrcLim hrepLim K hKc hKchart huK huLimK
     (fun i ↦ timeH1_uniform (u i) (uLim i) (hu i))
-    (fun i ↦ timeH1_deriv_lim (u i) (uLim i) (hu i))
+    (fun i ↦ tendsto_deriv_of_tendsto_timeH1 (u i) (uLim i) (hu i))
     halpha huniform hreg
 
 omit [CompactSpace M] in
@@ -266,7 +266,7 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
     exact (extChartAt I (p i)).map_source (by
       simpa only [extChartAt_source] using hsrcLim i (hshift i r.2))
   obtain ⟨K, hKc, hKtar, huLimInt⟩ :=
-    exists_chart_buf p (fun i ↦ partitionIntervalLength t i) uLim htar
+    exists_compact_chart_buffers p (fun i ↦ partitionIntervalLength t i) uLim htar
   have hKchart (i : Fin m) :
       K i ⊆ interior (extChartAt I (p i)).target := by
     rw [(isOpen_extChartAt_target (I := I) (p i)).interior_eq]
@@ -275,7 +275,7 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
       (uLim i).toFun r.1 ∈ K i :=
     interior_subset (huLimInt i r)
   choose w v hvC1 hwv hv0 hvL hvg0 hvgL hw using fun i ↦
-    exists_flat_nonneg (hseg i) (uLim i)
+    exists_contDiff_one_approximation_flat_at_endpoints (hseg i) (uLim i)
   have hvlim (i : Fin m) : TendstoUniformly
       (fun n (r : Icc (0 : Real) (partitionIntervalLength t i)) ↦ v i n r.1)
       (fun r ↦ (uLim i).toFun r.1) atTop := by
@@ -289,7 +289,7 @@ theorem lAction_c1_dense_const_nhds_endpoints_of_carrier
     isCompact_range (uLim i).continuousOn_toFun.domRestrict
   have hev (i : Fin m) : ∀ᶠ n in atTop,
       ∀ r : Icc (0 : Real) (partitionIntervalLength t i), v i n r.1 ∈ K i :=
-    eventually_mem_buf
+    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range
       (fun r : Icc (0 : Real) (partitionIntervalLength t i) ↦ (uLim i).toFun r.1)
       (fun n r ↦ v i n r.1) (K i) (hfc i) (huLimInt i) (hvlim i)
   have hall : ∀ᶠ n in atTop, ∀ i,

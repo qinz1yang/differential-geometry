@@ -33,8 +33,8 @@ theorem closed_rows_sequence_head_of_rowsAt (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
       ∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
@@ -72,7 +72,7 @@ theorem closed_rows_sequence_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut)
         (hsat : (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.M₃ =
           (S.stagesAtZ B N.strategy_below N.eps_lt Ab).cut.circleRegion)
-        (faces : EDP05HorizontalExitU74 (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
+        (faces : JunctionFaceExitWithCharts (S.stagesAtZ B N.strategy_below N.eps_lt Ab)
           (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab (S.zsp02SmoothExit74 N.eps_lt) X)
           (S.edgeExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail)
           (S.finalExitAtZ B N.strategy_below N.nb_eq N.cw_eq N.eps_lt Ab Htail hsat))
@@ -85,8 +85,8 @@ theorem closed_rows_sequence_head (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         Nonempty (∀ e, CornerDescent74 faces.facts rims e) ∧
           ∀ e, ∃ Kr : CornerRank74 faces.facts rims e, Nonempty (CornerDescended74 Kr)) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧

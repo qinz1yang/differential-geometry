@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapBCP03
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlapProduct
 import DifferentialGeometry.Topology.Ehresmann.Interval
 
 set_option autoImplicit false

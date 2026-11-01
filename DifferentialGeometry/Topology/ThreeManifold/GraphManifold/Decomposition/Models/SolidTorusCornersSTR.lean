@@ -92,7 +92,7 @@ theorem cornerExists (e : rows.edge.EdgeEnd) :
     obtain ⟨x, y, hy, -⟩ := fibre_nonempty (rimBase e.1)
     exact ⟨y, hy⟩
   refine exists_cornerRank_descended_of_local (F := faces) (G := rims) e
-    (descent e) hfib bE_STR ⊤ trivial contMDiff_bE.contMDiffOn (mfderiv_bE_ne e)
+    (descent e) hfib edgeBump ⊤ trivial contMDiff_bE.contMDiffOn (mfderiv_bE_ne e)
     nbhd nbhd_open ?_ ?_ ?_ ?_ ?_ ?_
   · intro p hp
     have h : rows.circle.proj p = rims.rimBase e.1 := hp
@@ -106,16 +106,16 @@ theorem cornerExists (e : rows.edge.EdgeEnd) :
   · intro x hx
     have hxS := nbhd_edgeSource x hx
     refine ⟨hxS, ?_⟩
-    change ratioL x.val = bE_STR (rows.edge.proj ⟨x.val, hxS⟩)
-    rw [ratioL_eq_b x hx, bE_STR, edgeProj_coord x.val hxS]
+    change ratioL x.val = edgeBump (rows.edge.proj ⟨x.val, hxS⟩)
+    rw [ratioL_eq_b x hx, edgeBump, edgeProj_coord x.val hxS]
   · intro x hx
     rw [M2_eq]
-    change (uW_STR x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(1 / 4 : ℝ)) ↔
+    change (sphereSecondRe x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(1 / 4 : ℝ)) ↔
       0 ≤ lamMix (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re)
     have hh := nbhd_height x hx
     have hΛ := lamMix_pos (sphereSecond x.val.val)
     rw [mul_nonneg_iff_of_pos_left hΛ]
-    have hu : uW_STR x.val = (sphereSecond x.val.val).re := rfl
+    have hu : sphereSecondRe x.val = (sphereSecond x.val.val).re := rfl
     rw [hu]
     constructor
     · rintro ⟨h, -⟩
@@ -124,12 +124,12 @@ theorem cornerExists (e : rows.edge.EdgeEnd) :
       exact ⟨by linarith, by linarith⟩
   · intro x hx
     rw [edgeSet_eq]
-    change (uW_STR x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(7 / 8 : ℝ)) ↔
+    change (sphereSecondRe x.val ≤ 4 / 5 ∧ RadialBand.height x.val ≤ -(7 / 8 : ℝ)) ↔
       0 ≤ lamMix (sphereSecond x.val.val) * ((4 / 5 : ℝ) - (sphereSecond x.val.val).re) ∧
         rows.cornerT x ≤ 0
     have hΛ := lamMix_pos (sphereSecond x.val.val)
     rw [mul_nonneg_iff_of_pos_left hΛ, cornerT_eq x hx]
-    have hu : uW_STR x.val = (sphereSecond x.val.val).re := rfl
+    have hu : sphereSecondRe x.val = (sphereSecond x.val.val).re := rfl
     have hh := height_eq_of_first x.val
     rw [hu]
     constructor
@@ -141,8 +141,8 @@ theorem cornerExists (e : rows.edge.EdgeEnd) :
     rw [component_val e.component]
     change (0 ≤ coordE (rows.edge.proj ⟨x.val, hxS⟩) ∧
       coordE (rows.edge.proj ⟨x.val, hxS⟩) ≤ 1) ↔
-        0 ≤ bE_STR (rows.edge.proj ⟨x.val, hxS⟩)
-    rw [bE_STR]
+        0 ≤ edgeBump (rows.edge.proj ⟨x.val, hxS⟩)
+    rw [edgeBump]
     generalize coordE (rows.edge.proj ⟨x.val, hxS⟩) = t
     constructor
     · rintro ⟨h0, h1⟩

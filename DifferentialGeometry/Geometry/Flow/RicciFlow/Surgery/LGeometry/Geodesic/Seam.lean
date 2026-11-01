@@ -3,7 +3,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobian.
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.MinimizerRegularity
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Analysis.Calculus.SmoothExtension.BoundaryDerivLimit
-import DifferentialGeometry.Geometry.Curve.EndpointDerivative
+import DifferentialGeometry.Geometry.Curve.OneSidedDerivative
 
 set_option autoImplicit false
 

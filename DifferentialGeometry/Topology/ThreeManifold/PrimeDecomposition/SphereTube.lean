@@ -16,7 +16,7 @@ universe u
 
 private local instance : Fact ((-2 : ℝ) < 2) := ⟨by norm_num⟩
 
-theorem mem_bufferedCylinder_half (q : bufferedCylinder (1 / 2)) :
+theorem bufferedCylinder_half_coord_bounds (q : bufferedCylinder (1 / 2)) :
     -3 < q.1.2 ∧ q.1.2 < 3 := by
   have h : -(1 / 2 : ℝ)⁻¹ - 1 < q.1.2 ∧ q.1.2 < (1 / 2 : ℝ)⁻¹ + 1 := q.2
   norm_num at h
@@ -26,7 +26,7 @@ private def bufferedCollarScale (r : ℝ) (hr : 0 < r) :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯
       (sphere (0 : EuclideanSpace ℝ (Fin 3)) 1 × symmetricOpenInterval r) where
   toFun q := (q.1.1, ⟨r / 3 * q.1.2, by
-    obtain ⟨h₁, h₂⟩ := mem_bufferedCylinder_half q
+    obtain ⟨h₁, h₂⟩ := bufferedCylinder_half_coord_bounds q
     constructor <;> nlinarith⟩)
   invFun p := ⟨(p.1, 3 / r * p.2.1), by
     have h : -r < p.2.1 ∧ p.2.1 < r := p.2.2

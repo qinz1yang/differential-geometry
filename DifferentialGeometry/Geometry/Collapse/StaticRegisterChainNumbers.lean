@@ -262,8 +262,8 @@ theorem ClosedStage.chain_scaleConstant_le {K : ℕ}
     (hcw : T.cw = maxCw) (st : ClosedStage (earlyDataShared K)) :
     100 * (gafDerivativeBound + 1) *
         (1 + gafCutoffConstant + 1 * stageCwAt st 0 / st.Sig 0) ≤
-      closedScaleConstantV4 (earlyDataShared K) T st := by
-  unfold closedScaleConstantV4
+      closedStaticScaleConstant (earlyDataShared K) T st := by
+  unfold closedStaticScaleConstant
   rw [hNb, hcw]
   have hS := st.Sig_pos 0
   have hcw0 := stageCwAt_nonneg st 0
@@ -304,8 +304,8 @@ theorem ClosedStage.sig_lt {K : ℕ} (st : ClosedStage (earlyDataShared K)) :
 theorem ClosedStage.smv_le_scaleConstant {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) (st : ClosedStage (earlyDataShared K)) (j : Fin 3) :
-    2 * stageCwAt st j / st.Sig j ≤ closedScaleConstantV4 (earlyDataShared K) T st / 100 := by
-  unfold closedScaleConstantV4
+    2 * stageCwAt st j / st.Sig j ≤ closedStaticScaleConstant (earlyDataShared K) T st / 100 := by
+  unfold closedStaticScaleConstant
   rw [hNb, hcw]
   have hS0 := st.Sig_pos 0
   have hSj := st.Sig_pos j

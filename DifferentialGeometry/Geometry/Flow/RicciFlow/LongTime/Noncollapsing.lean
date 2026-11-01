@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalSupplyG9S
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardSupplyA2B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabMetricTransfer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.IncomingSlabRegularityBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HistoryExtensionTransport
 
 set_option autoImplicit false

@@ -47,7 +47,7 @@ private theorem exists_hasHistoryLInitialVector_of_eq_time (hv : 0 < v)
     ∃ Z : TangentSpace ThreeModel (α ⟨last, hle, le_rfl⟩ 0),
       H.HasHistoryLInitialVector T α (α ⟨last, hle, le_rfl⟩ 0) Z := by
   classical
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hmin hfin
   have hfl : first < last := by
     refine lt_of_le_of_ne hle fun h => ?_
     subst h
@@ -415,7 +415,7 @@ private theorem eqOn_of_truncate_eq (hkl : k ≤ last)
     (hr : r ∈ Icc (H.regularizedStageStart T 0 j.val) (H.regularizedStageEnd T v₂ j.val))
     (hrv : r ≤ v₁) : α j r = β j r := by
   classical
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hαmin hαfin
+  obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hαmin hαfin
   have hv₂ : 0 < v₂ := hv₁.trans h12
   have hkI : T - v₁ ^ 2 ∈ Icc (H.time k) (H.stageEndTime k) :=
     ⟨H.time_le_of_mem_stageDomain hk, H.le_stageEndTime_of_mem_stageDomain hk⟩
@@ -500,7 +500,7 @@ private theorem eqOn_of_truncate_eq (hkl : k ≤ last)
     rcases le_or_gt k i.castSucc with hki | hik
     · have hks := hki.trans_lt i.castSucc_lt_succ
       have hw : Real.sqrt (T - H.time i.succ) ≤ v₁ := by
-        have h1 := lt_stageEndTime_of_lt' hk hks
+        have h1 := lt_stageEndTime_of_mem_stageDomain_of_lt hk hks
         have h2 := stageEndTime_le_time_of_lt hks
         exact ((Real.sqrt_lt' hv₁).2 (by linarith)).le
       rw [hγle ⟨i.castSucc, hf, i.castSucc_lt_succ.le.trans hl⟩ _ hki hw,
@@ -573,7 +573,7 @@ theorem injOn_historyLExp_of_lt_of_mem_Ico (hkl : k ≤ last)
   obtain ⟨β, hβg, hβi, hβac, hβp, hβmin, hβfin⟩ := hZ₂
   rw [← hαp] at hαmin
   rw [← hβp] at hβmin
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hαmin hαfin
+  obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hαmin hαfin
   have hv₂ : 0 < v₂ := hv₁.trans h12
   have hfk := first_le_of_mem_stageDomain hv₁.le h12.le hlower hk
   have hxα : H.historyLExp hkl T v₁ p Z₁ = α ⟨k, hfk, hkl⟩ v₁ :=

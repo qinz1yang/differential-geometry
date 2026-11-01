@@ -59,7 +59,7 @@ open private overlapCastPoint from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 open private overlapCastPoint_heq from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 open private overlap_spatialWitness_transport from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
 open private affine_future_neckRadius_budget from
@@ -421,7 +421,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
               hIJ.1.sliceMetric_heq tOld
             let xOld := overlapCastPoint hstage.symm x
             have hpoint : HEq xOld x := overlapCastPoint_heq hstage.symm x
-            have hscalar := overlap_scalar_eq hstage hmetric hpoint
+            have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
             rw [(hPast (t : ℝ) htE.le).2.1, ← hscalar] at hx
             obtain ⟨W, hW⟩ := L.canonical tOld htE xOld hx
             obtain ⟨W', hW', _⟩ := overlap_spatialWitness_transport hstage hmetric hpoint W hW
@@ -449,7 +449,7 @@ private theorem exists_prepared_spatial_step_with_quality_and_native_certificate
               J.toHistory.restrict_sliceMetric T tO
             let xO := overlapCastPoint hstage.symm x
             have hpoint : HEq xO x := overlapCastPoint_heq hstage.symm x
-            have hscalar := overlap_scalar_eq hstage hmetric hpoint
+            have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
             have hradiusPos := pFinal.neckRadius_pos (t : ℝ) t.property.1
             have hthreshold : L.prepared.Qall ≤ (pFinal.neckRadius t ^ 2)⁻¹ :=
               L.threshold_le.trans (inv_anti₀ (sq_pos_of_pos hradiusPos)

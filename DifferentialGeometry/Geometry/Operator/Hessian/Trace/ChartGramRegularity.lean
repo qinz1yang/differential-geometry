@@ -56,7 +56,7 @@ lemma gradChartCoeffOnE_contDiffOn_interior
   refine ContDiffOn.sum (fun j _ => ?_)
   refine ContDiffOn.mul ?_ ?_
   · exact (chartInvGramOnE_contDiffOn (I := I) g α i j).mono interior_subset
-  · exact partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf j
+  · exact contDiffOn_partialDeriv_scalarOnE_interior (I := I) α hf j
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma partialDeriv_gradChartCoeffOnE
@@ -90,7 +90,7 @@ lemma partialDeriv_gradChartCoeffOnE
     have hcd_int : ContDiffOn ℝ ∞
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f))
         (interior (extChartAt I α).target) :=
-      partialDeriv_scalarOnE_contDiffOn_interior (I := I) α hf j
+      contDiffOn_partialDeriv_scalarOnE_interior (I := I) α hf j
     have hcat : ContDiffAt ℝ ∞
         (DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) j (scalarOnE (I := I) α f)) y :=
       hcd_int.contDiffAt hy_nhd

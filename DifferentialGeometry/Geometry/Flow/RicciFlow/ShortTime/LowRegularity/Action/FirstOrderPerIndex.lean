@@ -140,7 +140,7 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
     le_trans (add_nonneg (hK0_nn i) (hK2_nn i)) (hKt_le i)
   have hH3 : (∑ j ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g 0 2 (1 + j) T‖ ^ 2) ≤ J 4 := by
-    refine le_trans (le_of_eq ?_) (LowerScaleActionCoefficients.iteratedCovGradWinShift (I := I) (M := M) g 0 2 1 2 T)
+    refine le_trans (le_of_eq ?_) (LowerScaleActionCoefficients.sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) (M := M) g 0 2 1 2 T)
     exact Finset.sum_congr rfl (fun l _ => by
       rw [DifferentialGeometry.Integral.Connection.iteratedCovGrad_norm_comp
         (I := I) (M := M) g 0 2 1 l T])
@@ -213,7 +213,7 @@ private theorem a1Term0Background (hDim : Module.finrank ℝ E = 3)
     rw [hwin] at h
     refine h.trans ?_
     exact mul_le_mul_of_nonneg_left
-      (LowerScaleActionCoefficients.iteratedCovGradWinShift (I := I) (M := M) g 0 2 1 2 T) (sq_nonneg _)
+      (LowerScaleActionCoefficients.sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) (M := M) g 0 2 1 2 T) (sq_nonneg _)
   have hsub : Finset.range (q - 1) ⊆ Finset.range (q + 1) := by
     intro i hi
     rw [Finset.mem_range] at hi ⊢
@@ -429,7 +429,7 @@ private theorem a1Term1Background (hDim : Module.finrank ℝ E = 3)
       (∑ p ∈ Finset.range (n + 1),
         ‖iteratedCovGrad (I := I) g 0 3 p
           (iteratedCovGrad (I := I) g 0 2 1 T)‖ ^ 2) ≤ J (n + 2) :=
-    fun n => LowerScaleActionCoefficients.iteratedCovGradWinShift (I := I) (M := M) g 0 2 1 n T
+    fun n => LowerScaleActionCoefficients.sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) (M := M) g 0 2 1 n T
   have hsup : ∀ (i : ℕ) (x : M),
       riemannianFiberNormSq (I := I) (M := M) g 3 (2 + i) x
           ((iteratedCovGrad (I := I) g 3 2 i A.firstOrderCoefficient).toSection x) ≤
@@ -818,7 +818,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
   · refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hSM0_nn htop0) ?_
     refine add_le_add (le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hS0_nn hmid0) ?_) ?_
     · refine add_le_add ?_ ?_
-      · refine le_trans (LowerScaleActionCoefficients.sqrtFinSum (Finset.range (q - 1)) _ hterm0) ?_
+      · refine le_trans (LowerScaleActionCoefficients.sqrt_sum_le_sum_sqrt_finset (Finset.range (q - 1)) _ hterm0) ?_
         refine Finset.sum_le_sum (fun i _ => ?_)
         have h1 : Real.sqrt (K0 i * (1 + J 4) * (1 + J (i + 4)) *
               J (q - i + 1)) =
@@ -873,7 +873,7 @@ theorem firstOrderAction_perIndex_linear_bound_background (hDim : Module.finrank
           (by linarith only [Real.sqrt_nonneg (J 4)])
   · refine le_trans (DifferentialGeometry.Analysis.sqrt_add_le_add_sqrt _ _ hS1_nn htop1) ?_
     refine add_le_add ?_ ?_
-    · refine le_trans (LowerScaleActionCoefficients.sqrtFinSum (Finset.range q) _ hterm1) ?_
+    · refine le_trans (LowerScaleActionCoefficients.sqrt_sum_le_sum_sqrt_finset (Finset.range q) _ hterm1) ?_
       refine Finset.sum_le_sum (fun i _ => ?_)
       have h1 : Real.sqrt (K1 i * (1 + J (i + 4)) * J (q - i + 2)) =
           Real.sqrt (K1 i) * Real.sqrt (1 + J (i + 4)) *

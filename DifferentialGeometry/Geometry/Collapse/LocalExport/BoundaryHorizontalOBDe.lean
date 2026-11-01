@@ -105,7 +105,7 @@ theorem disk_subset_frontier_M₂ {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 100
     exact congrArg P.ιedge this
   have hfib : (z : W.Carrier) ∈ dec.bases.fibre 1 (C.toChain.stageMap 1 (zy : W.Carrier)) :=
     ⟨hx1, hf⟩
-  have hHz := C.horizontalFace_saturated_BG4 dec.fibres dec.zero hrd hrd4 hrdc hprem hθ dec.slim
+  have hHz := C.horizontalFace_saturated_of_wholeFiberSpec dec.fibres dec.zero hrd hrd4 hrdc hprem hθ dec.slim
     (zy : W.Carrier) hH (z : W.Carrier) hfib
   rw [hM2]
   exact hHz.1

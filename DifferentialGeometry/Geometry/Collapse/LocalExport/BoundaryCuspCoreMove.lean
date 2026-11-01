@@ -19,9 +19,9 @@ universe u
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+variable (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
 
 def coreLevelT (u : W.Carrier → ℝ) (τ : ℝ) (x : W.Carrier) : ℝ :=
   P.level b x + τ * P.coreCorrection b u x
@@ -205,7 +205,7 @@ theorem mfderiv_coreLevelT_ne_zero (hε : ε ≤ 1 / 1000) {u : W.Carrier → �
     rw [← mvfderiv_ne_zero_iff, mvfderiv_congr heq, mvfderiv_ne_zero_iff]
     exact P.mfderiv_level_ne_zero b hlev
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 section Interior
 
@@ -249,9 +249,9 @@ theorem mfderiv_comp_val_ne_zero {f : W.Carrier → ℝ}
     exact h0
   exact e3
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+variable {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem exists_level_isotopy (hε : ε ≤ 1 / 1000) {u : W.Carrier → ℝ}
     (hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ u) {εd c₃ : ℝ} (hc₃ : 0 ≤ c₃)
@@ -591,7 +591,7 @@ theorem cuspCore_relative_move (hε : ε ≤ 1 / 1000)
       rw [P.cuspFront_eq hεd hBI hBFM] at hy
       exact ⟨⟨y, mem_pieceInterior_of_isInteriorPoint hint⟩, hy, rfl⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end Interior
 

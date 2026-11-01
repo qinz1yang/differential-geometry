@@ -14,7 +14,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 
 universe u
 
-theorem hnative_of_classFull_C12X {pBase : CutoffParameters} {C : ClosedBirthConstants}
+theorem exists_stronglyCanonicalFull_of_preparedSpatialChain {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)
     (εcut Dcut : ℕ → ℝ) (mcut : ℕ → ℕ)
     (W : ∀ m, PreparedSpatialStepRetention (S.state m) (S.state (m + 1))

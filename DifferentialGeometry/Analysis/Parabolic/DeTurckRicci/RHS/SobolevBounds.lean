@@ -43,7 +43,7 @@ variable
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem rhs_raw_eq
+theorem tensorChartComponentRaw_deTurckRHSSectionBackground
     (gBase g : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (Idx : Fin 0 → Fin (Module.finrank ℝ E))
@@ -57,7 +57,7 @@ theorem rhs_raw_eq
       (I := I) (M := M) gBase g α hb Idx Jdx
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem rhs_raw_sub_eq
+theorem tensorChartComponentRaw_deTurckRHSSectionBackground_sub
     (gBase g₁ g₂ : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb : b ∈ chartLeviCivitaGoodSet (I := I) α)
     (Idx : Fin 0 → Fin (Module.finrank ℝ E))
@@ -72,11 +72,11 @@ theorem rhs_raw_sub_eq
   rw [sub_eq_add_neg, ← neg_one_smul ℝ
       (deTurckRHSSectionBackground (I := I) gBase g₂),
     tensorChartComponentRaw_add, tensorChartComponentRaw_smul,
-    rhs_raw_eq (I := I) (M := M) gBase g₁ α hb,
-    rhs_raw_eq (I := I) (M := M) gBase g₂ α hb]
+    tensorChartComponentRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase g₁ α hb,
+    tensorChartComponentRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase g₂ α hb]
   simp only [smul_eq_mul, neg_one_mul, sub_eq_add_neg]
 
-theorem rhs_pull_eq
+theorem chartPushedRaw_deTurckRHSSectionBackground
     (gBase g : SmoothRiemannianMetric I M) (α : M)
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) :
     Set.EqOn
@@ -100,10 +100,10 @@ theorem rhs_pull_eq
       (I := I) α b).2 hb_source
   have hφ : extChartAt I α b = (toEuclidean (E := E)).symm y :=
     (extChartAt I α).right_inv hy_target
-  rw [rhs_raw_eq (I := I) (M := M) gBase g α hb_good]
+  rw [tensorChartComponentRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase g α hb_good]
   simp only [Function.comp_apply, hφ]
 
-theorem rhs_partial_eq
+theorem euclidPartial_chartPushedRaw_deTurckRHSSectionBackground
     (gBase g : SmoothRiemannianMetric I M) (α : M)
     (d : Fin (Module.finrank ℝ E))
     (Jdx : Fin 2 → Fin (Module.finrank ℝ E)) {y : EuclN}
@@ -118,7 +118,7 @@ theorem rhs_partial_eq
         ((toEuclidean (E := E)).symm y) := by
   have hderiv := euclidPartial_congr_of_eqOn_isOpen (E := E) d
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
-    (rhs_pull_eq (I := I) (M := M) gBase g α Jdx) hy
+    (chartPushedRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase g α Jdx) hy
   calc
     euclidPartial (E := E) d
         (chartPushedRaw I α
@@ -138,7 +138,7 @@ theorem rhs_partial_eq
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M] in
-theorem rawComp_sub
+theorem tensorChartComponentRaw_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -153,7 +153,7 @@ theorem rawComp_sub
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 omit [T2Space M] in
-theorem lowerTerm_sub
+theorem covDerivLowerOrderTerm_sub
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S₁ S₂ : SmoothCcTensor g r s) (α : M)
     (m : Fin (Module.finrank ℝ E))
@@ -166,10 +166,10 @@ theorem lowerTerm_sub
   rw [covDerivLowerOrderTerm_def, covDerivLowerOrderTerm_def,
     covDerivLowerOrderTerm_def, ← Finset.sum_sub_distrib]
   refine Finset.sum_congr rfl fun p _ => ?_
-  rw [rawComp_sub (I := I) (M := M)]
+  rw [tensorChartComponentRaw_sub (I := I) (M := M)]
   ring
 
-theorem rhs_cov_raw_eq
+theorem tensorChartComponentRaw_covGrad_deTurckRHSSectionBackground
     (gBase g : SmoothRiemannianMetric I M) (α : M) {b : M}
     (hb_source : b ∈ (extChartAt I α).source)
     (Kdx : Fin 3 → Fin (Module.finrank ℝ E)) :
@@ -200,7 +200,7 @@ theorem rhs_cov_raw_eq
     (I := I) (M := M) gBase 2
       (deTurckRHSSectionBackground (I := I) gBase g) α d Jdx hy
   rw [hcons, hround] at hinv
-  have hderiv := rhs_partial_eq (I := I) (M := M) gBase g α d Jdx hy
+  have hderiv := euclidPartial_chartPushedRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase g α d Jdx hy
   have hyround : (toEuclidean (E := E)).symm y = extChartAt I α b := by
     dsimp [y]
     simp
@@ -266,7 +266,7 @@ theorem deTurckRHS_raw_lipschitz {ι : Type*}
     rw [hA_def]
     exact hjet'.trans (mul_le_mul_of_nonneg_right (hCjet_le α hα)
       (Finset.sum_nonneg fun _ _ => Real.sqrt_nonneg _))
-  rw [rhs_raw_sub_eq (I := I) (M := M) gBase (gSeq k₁) (gSeq k₂) α hb_good]
+  rw [tensorChartComponentRaw_deTurckRHSSectionBackground_sub (I := I) (M := M) gBase (gSeq k₁) (gSeq k₂) α hb_good]
   calc
     |chartDeTurckRHSComp (I := I) gBase (gSeq k₁) α (Jdx 0) (Jdx 1)
           (extChartAt I α b) -
@@ -439,12 +439,12 @@ theorem deTurckRHS_cov_lipschitz {ι : Type*}
               (deTurckRHSSectionBackground (I := I) gBase (gSeq k₂))) α
             (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Kdx b := by
     rw [covGrad_sub (I := I) (M := M) gBase 0 2]
-    exact rawComp_sub (I := I) (M := M) gBase 0 3 _ _ α _ _ b
-  have hcov₁ := rhs_cov_raw_eq (I := I) (M := M)
+    exact tensorChartComponentRaw_sub (I := I) (M := M) gBase 0 3 _ _ α _ _ b
+  have hcov₁ := tensorChartComponentRaw_covGrad_deTurckRHSSectionBackground (I := I) (M := M)
     gBase (gSeq k₁) α hb_source Kdx
-  have hcov₂ := rhs_cov_raw_eq (I := I) (M := M)
+  have hcov₂ := tensorChartComponentRaw_covGrad_deTurckRHSSectionBackground (I := I) (M := M)
     gBase (gSeq k₂) α hb_source Kdx
-  have hlower_eq := lowerTerm_sub (I := I) (M := M) gBase 0 2
+  have hlower_eq := covDerivLowerOrderTerm_sub (I := I) (M := M) gBase 0 2
     (deTurckRHSSectionBackground (I := I) gBase (gSeq k₁))
     (deTurckRHSSectionBackground (I := I) gBase (gSeq k₂)) α d
     (fun _ : Fin 0 => (0 : Fin (Module.finrank ℝ E))) Jdx y
@@ -510,7 +510,7 @@ theorem deTurckRHS_cov_lipschitz {ι : Type*}
       dsimp [B]
       ring
 
-theorem deTurckRHS_lipschitz_H0 {ι : Type*}
+theorem deTurckRHS_lipschitz_sobolev_zero {ι : Type*}
     (gBase : SmoothRiemannianMetric I M)
     (gSeq : ι → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
     (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D) :
@@ -592,7 +592,7 @@ theorem deTurckRHS_uniform_H1_bound {ι : Type*}
       (mem_chartLeviCivitaGoodSet_iff_mem_extChartAt_source
         (I := I) α b).2 hb_source
     rw [show S k = deTurckRHSSectionBackground (I := I) gBase (gSeq k) from rfl,
-      rhs_raw_eq (I := I) (M := M) gBase (gSeq k) α hb_good]
+      tensorChartComponentRaw_deTurckRHSSectionBackground (I := I) (M := M) gBase (gSeq k) α hb_good]
     exact hD.rhs_bound α hα k b hb (Jdx 0) (Jdx 1)
   obtain ⟨C₀, hC₀, hL2₀⟩ := exists_uniform_l2_bound_of_raw_component_bound
     (I := I) (M := M) gBase 0 2 S D.rhsBound hD.rhsBound_pos.le hraw0
@@ -696,7 +696,7 @@ theorem deTurckRHS_uniform_H1_bound {ι : Type*}
     have hinv := euclidPartial_chartPushedRaw_eq_covGrad_sub_lowerOrder
       (I := I) (M := M) gBase 2 (S k) α d Jdx hy
     rw [hcons, hround] at hinv
-    have hderiv := rhs_partial_eq
+    have hderiv := euclidPartial_chartPushedRaw_deTurckRHSSectionBackground
       (I := I) (M := M) gBase (gSeq k) α d Jdx hy
     have hyround : (toEuclidean (E := E)).symm y = extChartAt I α b := by
       dsimp [y]
@@ -753,7 +753,7 @@ theorem deTurckRHS_uniform_H1_bound {ι : Type*}
     _ ≤ Csp * (C₀ + C₁) :=
       mul_le_mul_of_nonneg_left (add_le_add (hL2₀ k) (hL2₁ k)) hCsp
 
-theorem deTurckRHS_lipschitz_H1 {ι : Type*}
+theorem deTurckRHS_lipschitz_sobolev_one {ι : Type*}
     (gBase : SmoothRiemannianMetric I M)
     (gSeq : ι → SmoothRiemannianMetric I M) (D : LowRegularityCoefficientBounds)
     (hD : HasLowRegularityCoefficientBounds (I := I) gBase gSeq D) :
@@ -860,8 +860,8 @@ theorem deTurckRHS_lipschitz_Hs {ι : Type*}
             metricCcTensor (I := I) (M := M) gBase (gSeq k₂))‖ := by
   rcases hs with rfl | rfl
   · rw [show (0 : ℝ) + 2 = (2 : ℝ) by norm_num]
-    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_H0 (I := I) (M := M) gBase gSeq D hD
+    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_sobolev_zero (I := I) (M := M) gBase gSeq D hD
   · rw [show (1 : ℝ) + 2 = (3 : ℝ) by norm_num]
-    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_H1 (I := I) (M := M) gBase gSeq D hD
+    exact DifferentialGeometry.Analysis.Parabolic.deTurckRHS_lipschitz_sobolev_one (I := I) (M := M) gBase gSeq D hD
 
 end DifferentialGeometry.Analysis.Parabolic

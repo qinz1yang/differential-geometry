@@ -21,7 +21,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem gaf07_row_C14Z_GAFD {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem Gaf02ChainEJA.circle_slim_chart_bounds {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {K : ℕ}
@@ -31,8 +31,8 @@ theorem gaf07_row_C14Z_GAFD {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
     (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hK : 5 ≤ K) :
-    type_of% (Gaf02ChainEJA.gaf07_row_GAFD C hβ hd hK oM) :=
-  by exact C.gaf07_row_GAFD hβ hd hK oM
+    type_of% (Gaf02ChainEJA.circle_and_slim_rows C hβ hd hK oM) :=
+  by exact C.circle_and_slim_rows hβ hd hK oM
 
 theorem exists_closedChainEZRowsSource_tcp01 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
@@ -40,8 +40,8 @@ theorem exists_closedChainEZRowsSource_tcp01 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         (R.β 2 ≤ 1 / 10000000 ∧ R.later.circle.γ + R.β 2 < 1 / 10) ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
@@ -57,19 +57,19 @@ theorem exists_closedChainEZRowsSource_tcp01 (K : ℕ) (hK : 10 ≤ K) (A : ℝ 
   obtain ⟨C, hC, -⟩ := hchain x₀
   exact ⟨⟨F, C⟩, hC⟩
 
-theorem eventually_gaf07_rowsSourceZ_GAFD (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem eventually_exists_chain_with_circle_slim_chart_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ (hβ : R.β 2 ≤ 1 / 10000000) (hd : R.later.circle.γ + R.β 2 < 1 / 10) (h5 : 5 ≤ K),
-              type_of% (Gaf02ChainEJA.gaf07_row_GAFD S.chain hβ hd h5 M.orientation) := by
+              type_of% (Gaf02ChainEJA.circle_and_slim_rows S.chain hβ hd h5 M.orientation) := by
   have key := exists_closedChainEZRowsSource_tcp01 K hK A hA Wseq gseq hf hg
   have h5 : 5 ≤ K := by omega
   refine key.imp fun T hT => ⟨hT.1, hT.2.1, fun R => ?_⟩
@@ -77,6 +77,6 @@ theorem eventually_gaf07_rowsSourceZ_GAFD (K : ℕ) (hK : 10 ≤ K) (A : ℝ →
     eventually_atTop.mpr ⟨R.later.tail, fun m hm => (ht m hm).imp fun M hM =>
       ⟨hM.1, fun x₀ => (hM.2 x₀).imp fun S hS =>
         ⟨hS, (hT.2.2 R).1.1, (hT.2.2 R).1.2, h5,
-          by exact S.chain.gaf07_row_GAFD (hT.2.2 R).1.1 (hT.2.2 R).1.2 h5 M.orientation⟩⟩⟩
+          by exact S.chain.circle_and_slim_rows (hT.2.2 R).1.1 (hT.2.2 R).1.2 h5 M.orientation⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

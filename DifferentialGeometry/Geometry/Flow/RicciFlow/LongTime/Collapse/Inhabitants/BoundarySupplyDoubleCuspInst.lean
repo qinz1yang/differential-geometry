@@ -10,16 +10,16 @@ open DifferentialGeometry DifferentialGeometry.Topology.ThreeManifold
 
 namespace DifferentialGeometry.Geometry.Collapse
 
-theorem exists_boundarySupply_doubleCusp_BQ3 (K : ℕ) (hK : 10 ≤ K) :
+theorem exists_boundary_analytic_supply_double_cusp (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧ ∃ D : BoundaryEarlyData,
       ∃ (W : ℕ → CompactCarrier.{0}) (_ : ∀ n, ConnectedSpace (W n).Carrier)
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
         (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K
           (boundaryCounterexampleRatio D.δStar (n + 1))),
         (∀ n, (B n).count = 2) ∧ ∃ S : BoundaryAnalyticSupply K A D W g B,
-          ∃ R : BoundaryRegisterV2 D S.thresholds, ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
+          ∃ R : BoundaryRegisterWithRefinedErrors D S.thresholds, ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
             letI := (S.models n).connected₀
-            ∃ Pk : BoundaryExportPacket (S.models n).W₀ (S.models n).g₀ K A
+            ∃ Pk : BoundaryCollarWithProductOrSeparation (S.models n).W₀ (S.models n).g₀ K A
                 (boundaryCounterexampleRatio D.δStar (n + 1))
                 (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
                   R.cuspQuality),
@@ -28,7 +28,7 @@ theorem exists_boundarySupply_doubleCusp_BQ3 (K : ℕ) (hK : 10 ≤ K) :
   obtain ⟨D, hD⟩ := boundarySupply_holds.{0} K hK A (fun w _ _ => hA w)
   obtain ⟨W, hW, g, B, hc, hvol, hder⟩ := hseq D.δStar D.δStar_pos
   obtain ⟨S⟩ := hD W g B (fun n => ⟨hvol n, hder n⟩)
-  obtain ⟨R⟩ := exists_boundaryRegisterV2 D S.thresholds
+  obtain ⟨R⟩ := exists_boundaryRegisterWithDetailedErrors D S.thresholds
   obtain ⟨N, hN, hn⟩ := S.exists_packet_rest R
   refine ⟨A, hA, D, W, hW, g, B, hc, S, R, N, hN, fun n hNn => ?_⟩
   obtain ⟨Pk, hPk, -⟩ := hn n hNn

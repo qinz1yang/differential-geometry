@@ -16,7 +16,7 @@ open DifferentialGeometry.Topology.ThreeManifold.Seifert
 section Steps
 variable {M : Type u} [TopologicalSpace M]
 
-theorem incl_iff_CPC (X S : Set M) (h : S ⊆ X) (y : S) :
+theorem injective_inclusionMap_iff_injective_subsetToAmbient (X S : Set M) (h : S ⊆ X) (y : S) :
     Function.Injective (FundamentalGroup.map (inclusionMap h) y) ↔
       Function.Injective (FundamentalGroup.map
         (subsetToAmbient (Subtype.val ⁻¹' S : Set X)) ((preimageValHomeo X S h).symm y)) :=

@@ -239,7 +239,7 @@ private theorem leviCivita_product_realBaseField (b : ℝ)
   exact Prod.ext (leviCivita_realConst b p.1 v.1) rfl
 
 set_option backward.isDefEq.respectTransparency false in
-theorem connectionDifference_exponential (p : ℝ × M)
+theorem connectionDifference_exponentialRealBase (p : ℝ × M)
     (v w : TangentSpace (𝓘(ℝ, ℝ).prod I) p) :
     CovariantDerivative.difference (LeviCivita G)
         (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p w v =
@@ -305,7 +305,7 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
         (fun _ : ℝ × M => -(c / 2)) • Y₀ := by
     funext q
     dsimp only [diffSec]
-    rw [connectionDifference_exponential G h hG]
+    rw [connectionDifference_exponentialRealBase G h hG]
     apply Prod.ext
     · change Real.exp (-q.1) / 2 * h.inner q.2 (Y q.2) (Z q.2) =
         F q * 1 + (-(b / 2)) * 0 + (-(c / 2)) * 0
@@ -365,7 +365,7 @@ private theorem covDerivDiff_exponential (a b c : ℝ)
     mvfderiv_const, ContinuousLinearMap.zero_apply, zero_smul, add_zero]
   rw [hFval]
   simp only [C, A, Y₀, Z₀, covApply, leviCivita_product_realBaseField,
-    connectionDifference_exponential G h hG, realBaseField_apply]
+    connectionDifference_exponentialRealBase G h hG, realBaseField_apply]
   have hz := (LeviCivita h).zero
   have hz0 : ((LeviCivita h) (⇑(0 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯)) p.2) (X p.2) =
       0 := by
@@ -433,7 +433,7 @@ theorem metricRm04StandardAt_of_exponentialRealBase_inner
     rw [← riemannOp_apply_smooth (cov := LeviCivita B) V.contMDiff W.contMDiff W.contMDiff,
       hv, hw]
   rw [hGop, hBop, hcovVWW, hcovWVW] at hr
-  simp only [diffSec, B, connectionDifference_exponential G h hG,
+  simp only [diffSec, B, connectionDifference_exponentialRealBase G h hG,
     realBaseField_apply, hX, hY, hv, hw] at hr
   set R : E := (riemannOp (LeviCivita h) p.2) v.2 w.2 w.2 with hR
   have hB : riemannOp (LeviCivita ((euclideanMetric (E := ℝ)).prod h)) p v w w = (0, R) := by

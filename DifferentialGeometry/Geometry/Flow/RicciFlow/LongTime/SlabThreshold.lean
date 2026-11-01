@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10ScaleSepCXJ10
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarScaleSeparation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -46,7 +46,7 @@ private local instance tensorRSRiemannianNormedAddCommGroup_local
   (h.g.toCore b).toNormedAddCommGroupOfTopology
     (h.g.continuousAt b) (h.g.isVonNBounded b)
 
-lemma eq_of_nonneg_sq_eq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
+lemma eq_of_nonneg_of_sq_eq_sq {a b : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b)
     (h : a ^ 2 = b ^ 2) : a = b := by
   nlinarith only [ha, hb, h]
 
@@ -422,7 +422,7 @@ private lemma norm_covGrad_ccTensor02Symm_le
         Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
     have hnn2 : (0 : ℝ) ≤ ‖((covGrad (I := I) (M := M) g₀ 0 2 T).toSection x :
         Tensor0SBundle.TensorRSSpace 0 3 I x)‖ := norm_nonneg _
-    exact eq_of_nonneg_sq_eq hnn1 hnn2 hfib
+    exact eq_of_nonneg_of_sq_eq_sq hnn1 hnn2 hfib
   rw [htoSec, norm_smul]
   have habs : ‖(1 / 2 : ℝ)‖ = 1 / 2 := by
     rw [Real.norm_eq_abs]; norm_num

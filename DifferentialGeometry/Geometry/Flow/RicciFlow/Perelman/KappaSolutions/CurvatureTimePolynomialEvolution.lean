@@ -41,7 +41,7 @@ theorem eval_curvatureTimeRicciPolynomial {n : ℕ} {x : M}
   let K := metricCurvatureSections (I := I) (M := M) (g t)
   have hLower := rm04LowersRm13At_of_realizes (I := I) (g t) (metricCov (g t))
     (metricRm13 (g t)) (metricRm04 (g t)) K.rm13Realizes K.rm04Realizes x
-  have hTrace := ricciFirstTraceAt_of_rm13_section (I := I) (g t) basis
+  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (g t) basis
     (basisInvMetric (I := I) (g t) x basis) (basisInvMetric_isInverse (I := I) (g t) x basis)
     (metricRicci (g t)) (metricRm13 (g t)) (metricRm04 (g t)) K.ricciRealizes hLower i j
   simpa only [curvatureTimeRicciPolynomial, map_sum, map_mul, MvPolynomial.eval_X,

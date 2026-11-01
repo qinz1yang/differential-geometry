@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.CoreBoundary
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05WithCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyWithCarrier
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic
 
 set_option autoImplicit false

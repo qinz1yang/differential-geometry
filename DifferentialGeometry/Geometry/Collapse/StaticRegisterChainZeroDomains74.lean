@@ -24,7 +24,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem ClosedChainEZRowsSource.zeroDomains_exists_74 {K : ℕ}
+theorem ClosedChainEZRowsSource.exists_zeroDomains {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainEZRowsSource K R M δ εr Λz)

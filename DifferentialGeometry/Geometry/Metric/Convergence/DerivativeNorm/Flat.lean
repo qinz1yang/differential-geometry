@@ -23,7 +23,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 variable [T2Space M] [IsManifold I ∞ M] [SigmaCompactSpace M]
 
 omit [FiniteDimensional ℝ E] [CompleteSpace E] [NeZero (Module.finrank ℝ E)] in
-theorem codRestr_mdiffAt
+theorem codRestr_contMDiffAt
     {A B : Type*} [TopologicalSpace A] [ChartedSpace H A]
     [TopologicalSpace B] [ChartedSpace H B]
     {W : Opens B} {f : A → B} (hmem : ∀ y, f y ∈ W) {x : A}
@@ -55,10 +55,10 @@ noncomputable def flatNestedDiffeo {U V : Opens M} (hVU : V ≤ U) :
   toEquiv := flatNestedEquiv (M := M) hVU
   contMDiff_toFun := by
     intro x
-    exact codRestr_mdiffAt (fun y => y.2) (contMDiff_inclusion hVU).contMDiffAt
+    exact codRestr_contMDiffAt (fun y => y.2) (contMDiff_inclusion hVU).contMDiffAt
   contMDiff_invFun := by
     intro x
-    apply codRestr_mdiffAt (fun y => y.2)
+    apply codRestr_contMDiffAt (fun y => y.2)
     exact ((contMDiff_subtype_val (I := I) (U := U)).comp
       (contMDiff_subtype_val (I := I)
         (U := nestedOpen (M := M) (U := U) (V := V)))).contMDiffAt
@@ -125,7 +125,7 @@ theorem restrictSubset_pull
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] in
-theorem norm_eq_of_pull
+theorem metricDerivNorm_eq_of_pullbackMetric
     {P Q : Type*} [TopologicalSpace P] [ChartedSpace H P]
     [TopologicalSpace Q] [ChartedSpace H Q]
     [IsManifold I ∞ P] [IsManifold I ∞ Q]
@@ -188,7 +188,7 @@ theorem metricDerivNorm_flat
       metricDerivNorm (I := I) a (gk.restrictOpen (I := I) W)
         (gInf.restrictOpen (I := I) W)
         (gRef.restrictOpen (I := I) W) (F x) :=
-      norm_eq_of_pull (E := E) (H := H) (I := I)
+      metricDerivNorm_eq_of_pullbackMetric (E := E) (H := H) (I := I)
         (gk.restrictOpenOfSubset (I := I) hVU)
         (gInf.restrictOpenOfSubset (I := I) hVU)
         (gRef.restrictOpenOfSubset (I := I) hVU)

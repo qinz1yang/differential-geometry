@@ -70,7 +70,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
         ∃ A₀ : ℝ² →L[ℝ] E1, A₀.comp (ContinuousLinearMap.adjoint A₀) = ContinuousLinearMap.id ℝ _ ∧
           ∀ x, dist x i < 1000 * ρ i →
             ‖EuclideanSpace.single 0 ((ρ i)⁻¹ * (dist k x - dist k i)) -
-              A₀ (circleRaw_KA3_BAUGP P.toLocalPacketsOnB i
+              A₀ (circleRawCoord P.toLocalPacketsOnB i
                 x)‖ < E₀ := by
   obtain ⟨σ, hσ, hσ1, h1⟩ := pair_complete hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨η, hη, hk1⟩ := h1 0 le_rfl
@@ -84,7 +84,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
     (P'.circle.centres_subset hi).1
   have hno := CircleFamilyOn.no_three P.circle hi hν3 hβ3
   have hii : i ∈ ball i (10 * ρ i) := mem_ball_self (mul_pos (by norm_num) hri)
-  obtain ⟨h1, h2, -⟩ := tcp01_zero_lc73_inputs_ZERO_BAUGP P hΛ hΔ hLΛ he hT
+  obtain ⟨h1, h2, -⟩ := zero_radius_bounds_of_meeting_ball P hΛ hΔ hLΛ he hT
     (Λz' := 0) (by linarith only [hΔ, hT]) i hk hmeet i hii
   obtain ⟨Zf, mZ, z, F, hF⟩ := P.zero_shell_split k hk i h1 h2
   let Ai := P'.circleAdapted i hi
@@ -98,7 +98,7 @@ theorem zero_raw_supplier {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 :
   rw [hF x, hF i, sub_self, mul_zero, div_self hri.ne', one_smul, one_smul] at hmain
   have hz : WithLp.toLp 2 (Function.const (Fin 1) (0 : ℝ)) = (0 : E1) := rfl
   rw [hz, sub_zero] at hmain
-  rw [circleRaw_KA3_eq_BAUGP P' hi, single_zero_eq_toLp_const]
+  rw [circleRawCoord_eq_of_mem_centres P' hi, single_zero_eq_toLp_const]
   exact hmain
 
 end DifferentialGeometry.Geometry.Collapse

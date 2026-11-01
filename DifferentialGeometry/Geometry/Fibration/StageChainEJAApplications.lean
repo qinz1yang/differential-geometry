@@ -116,7 +116,7 @@ theorem family {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
         4 * Δ * blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl j))) (C.toChain.E p) →
       |P.edge.coord j.1 p| < 401 / 100 * Δ :=
-  gaf06_final_family_G47 (P := P) C.toChain C.c_two_lt p
+  circle_slim_edge_pointwise_bounds (P := P) C.toChain C.c_two_lt p
 
 theorem family_interface {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -143,6 +143,6 @@ theorem family_interface {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈ W₃ →
       (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (C.toChain.E p) ∈
         W₃ ∩ gaf07SlimRatio P.toLocalChartPackets :=
-  gaf07_final_family_interface_G47 (P := P) C.toChain C.c_two_lt W₁ W₃
+  circle_and_slim_ratio_membership (P := P) C.toChain C.c_two_lt W₁ W₃
 
 end DifferentialGeometry.Geometry.Collapse

@@ -9,7 +9,7 @@ noncomputable section
 
 open DifferentialGeometry.RicciFlow.Surgery (event_samePresentation_of_prefix)
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 open Set Filter DifferentialGeometry DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Surgery.Topology
@@ -78,7 +78,7 @@ theorem derivative_bound_on_prefix {j : ℕ}
   have hGerm : (fun v => metricScalarAt (Y.history.toHistory.stageMetric k v) y) =ᶠ[𝓝 s]
       (fun v => metricScalarAt (X.history.toHistory.stageMetric iOld.castSucc v) z) := by
     filter_upwards [Ioo_mem_nhds hs.1 hs.2] with u hu
-    exact overlap_scalar_eq hStage (hMetric u hu) hPoint
+    exact metricScalarAt_eq_of_heq hStage (hMetric u hu) hPoint
   have hscalarX : (X.radius ^ 2)⁻¹ <
       metricScalarAt (X.history.toHistory.stageMetric iOld.castSucc s) z := by
     rw [← hGerm.eq_of_nhds]

@@ -38,7 +38,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ} {dec : BoundaryDecompositionV2b C}
 
-theorem BoundaryGeometricExports74b.faceCounts_OBD (geom : BoundaryGeometricExports74b C dec) :
+theorem BoundaryGeometricExports74b.faceCounts (geom : BoundaryGeometricExports74b C dec) :
     ∀ x ∈ frontier dec.slim.M₂, ∃ P : Surface.EmbeddedFacePartition
         (connectedComponentIn (frontier dec.slim.M₂) x),
       (∀ i, ∃ y ∈ C.stageMap 1 '' dec.slim.horizontalFace,
@@ -52,7 +52,7 @@ theorem BoundaryGeometricExports74b.faceCounts_OBD (geom : BoundaryGeometricExpo
   obtain ⟨P, hdisk, -⟩ := geom.partition x hx
   exact ⟨P, hdisk, dec.slim.counts x hx P⟩
 
-theorem BoundaryGeometricExports74b.cuspCollar_closure_subset_OBD
+theorem BoundaryGeometricExports74b.cuspCollar_closure_subset_core_sdiff_front
     (geom : BoundaryGeometricExports74b C dec) (i : Fin S.packet.cusp.count) :
     ∃ U : Set W.Carrier, IsOpen U ∧ S.packet.cusp.component i ⊆ U ∧
       closure U ⊆ C.cuspCore i \ C.cuspFront i := by
@@ -75,7 +75,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_dec_faceCounts_OBD (Bs : Bases C.toChain)
+theorem exists_decomposition_faceCounts (Bs : Bases C.toChain)
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (hεr : εr < 1 / 2) (he : e ≤ 1 / 1000)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -117,11 +117,11 @@ theorem exists_dec_faceCounts_OBD (Bs : Bases C.toChain)
         P.diskCount = 2) ∧
       (Nonempty (connectedComponentIn (frontier dec.slim.M₂) x ≃ₜ Circle × Circle) →
         P.diskCount = 0) := by
-  obtain ⟨dec, hB, geom⟩ := C.exists_boundaryGeometricExports74b_OBD Bs WF hεr he hrd hrd4 hrdc
+  obtain ⟨dec, hB, geom⟩ := C.exists_boundaryGeometricExports_of_bases Bs WF hεr he hrd hrd4 hrdc
     hprem hθ hΔ hΛ hμ hτ hσc hn hT hσs hσs1 hb hs hβ2 hσL hbη h3b hbH hLΛ hμΔ h3βc hγ hγ34 hC hG4
     hG6 hG6c hG7 hdisk
   refine ⟨dec, hB, fun x hx => ?_⟩
-  obtain ⟨P, -, h2, h0⟩ := geom.faceCounts_OBD x hx
+  obtain ⟨P, -, h2, h0⟩ := geom.faceCounts x hx
   exact ⟨P, h2, h0⟩
 
 end BoundaryGaf02ChainE

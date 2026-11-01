@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalTim
 import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Restriction
 import DifferentialGeometry.Geometry.Metric.Restriction
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Endpoint
+import DifferentialGeometry.Geometry.Metric.Convergence.DerivativeNorm.Continuity
 
 noncomputable section
 open Bundle Manifold Set Filter

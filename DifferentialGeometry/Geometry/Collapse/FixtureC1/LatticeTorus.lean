@@ -148,7 +148,7 @@ def torPi (Λ : TorusPeriods) : E3 → Tor Λ := Quotient.mk''
 theorem torPi_surjective (Λ : TorusPeriods) : Surjective (torPi Λ) :=
   Quotient.mk''_surjective
 
-theorem torPi_eq_iff_FXC1 {Λ : TorusPeriods} {x y : E3} :
+theorem torPi_eq_iff {Λ : TorusPeriods} {x y : E3} :
     torPi Λ x = torPi Λ y ↔ ∃ n : TorusGroup Λ, y = x + latticeVec Λ n := by
   change (Quotient.mk'' x : Tor Λ) = Quotient.mk'' y ↔ _
   rw [Quotient.eq'', MulAction.orbitRel_apply, MulAction.mem_orbit_symm,
@@ -203,7 +203,7 @@ theorem exists_mem_closedBall_torPi_eq (Λ : TorusPeriods) (x : E3) :
     have a1 := sq_le_sq' (abs_le.mp h1).1 (abs_le.mp h1).2
     have a2 := sq_le_sq' (abs_le.mp h2).1 (abs_le.mp h2).2
     nlinarith [mul_pos l0 l1, mul_pos l0 l2, mul_pos l1 l2]
-  · exact (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm
+  · exact (torPi_eq_iff.mpr ⟨n, rfl⟩).symm
 
 instance (Λ : TorusPeriods) : CompactSpace (Tor Λ) := by
   refine ⟨?_⟩

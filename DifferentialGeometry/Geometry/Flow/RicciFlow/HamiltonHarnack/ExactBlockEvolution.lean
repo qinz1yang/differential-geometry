@@ -30,7 +30,7 @@ variable {H : Type*} [TopologicalSpace H]
 variable {I : ModelWithCorners Real E H}
 variable {N : Type*} [TopologicalSpace N] [ChartedSpace H N] [IsManifold I ∞ N]
 
-theorem sum_fin_three_fun {A : Type*} [Fintype A]
+theorem sum_fin_three_eq_nested_sum {A : Type*} [Fintype A]
     {B : Type*} [AddCommMonoid B] (F : (Fin 3 -> A) -> B) :
     (∑ slots : Fin 3 -> A, F slots) =
       ∑ a, ∑ b, ∑ c, F ![a, b, c] := by
@@ -67,7 +67,7 @@ private theorem sum_fin_four_fun {A : Type*} [Fintype A]
   rw [Tensor0SBundle.sum_fin_succ_fun 3]
   apply Finset.sum_congr rfl
   intro a _
-  rw [sum_fin_three_fun]
+  rw [sum_fin_three_eq_nested_sum]
   apply Finset.sum_congr rfl
   intro b _
   apply Finset.sum_congr rfl
@@ -239,8 +239,8 @@ private theorem hamiltonBlockRawPProduct_eq_inner0S
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
   rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
   simp_rw [DifferentialGeometry.Tensor0SBundle.inner0S_identity_eq_sum (I := I) g x 3 basis hinv]
-  rw [sum_fin_three_fun, sum_fin_three_fun]
-  simp_rw [sum_fin_three_fun]
+  rw [sum_fin_three_eq_nested_sum, sum_fin_three_eq_nested_sum]
+  simp_rw [sum_fin_three_eq_nested_sum]
   unfold hamiltonBlockRawPProduct
   simp only [component0S_apply, tensor0S_curry_apply_cons]
   simp_rw [happly3, happlyCons3]

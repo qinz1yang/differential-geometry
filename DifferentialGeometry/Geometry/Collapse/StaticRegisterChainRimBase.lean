@@ -31,7 +31,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
+theorem edge_fibre_eq_circle_fibre (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     (hcw : T.cw = maxCw) {w : S.blockSpace} (hw : w ∈ (S.goodCut B hT hεr).C₂) :
     ∃ w₀ : S.blockSpace, w₀ ∈ range S.circleι ∧
       {y | S.chain.toGaf02ChainE.cutQ 1 y = w ∧
@@ -46,7 +46,7 @@ theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
   obtain ⟨⟨hW, hrat⟩, -⟩ := hx'reg
   let cc : S.chain.toGaf02ChainE.edgeBaseOpens := ⟨⟨_, hW⟩, hrat⟩
   obtain ⟨xs, hxs1, hxs2⟩ := S.chain.toGaf02ChainE.edge_rim_point R.two_le_Δ hE.2.2.1
-    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 cc
   have hq1 : S.chain.toGaf02ChainE.cutQ 1 xs.1 = S.chain.toGaf02ChainE.cutQ 1 x' :=
@@ -67,7 +67,7 @@ theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
       (S.goodCut B hT hεr).K₃_req (S.goodCut B hT hεr).K₃_faces
       (S.goodCut_D₃_reg B hT hεr) (S.goodCut_D₃_bdry B hT hεr) hxE hxT
   have hxX : xs.1 ∈ S.chain.circleDomain :=
-    S.chain.mem_circleDomain_of_EFE (hfacts hx3).1 (hfacts hx3).2
+    S.chain.mem_circleDomain_of_projection_mem_base_and_circleRatio (hfacts hx3).1 (hfacts hx3).2
   have hX₁ : (gafStageQ S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.toLocalChartFamily
       S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero 0).starProjection (S.chain.toChain.E xs.1) ∈
       S.chain.toChain.circleBase := by
@@ -75,8 +75,8 @@ theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     have hq : xs.1 ∈ (S.chain.circleDomain : Set M.X) := hxX
     rw [h] at hq
     exact hq
-  have hrim := S.chain.edp06_rim_eq_whole_fibre_EFE hg7.1 hg7.2 R.two_le_Δ hE.2.2.1
-    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+  have hrim := S.chain.rim_at_height_eq_whole_circle_fibre hg7.1 hg7.2 R.two_le_Δ hE.2.2.1
+    hE.2.2.2.1 hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 (q₀ := xs.1) (S.chain.toGaf02ChainE.edgeSource_mem xs.2).2 hxT hX₁
   refine ⟨S.chain.toGaf02ChainE.cutQ 0 xs.1, ?_, ?_⟩
@@ -90,7 +90,7 @@ theorem rim_whole_fibre_at_JN74 (A : SmoothStageBases74 S) (hNb : T.Nb = maxNb)
     rw [S.height_eq, ClosedStaticRegister.edgeLevel]
     exact hy
 
-theorem exists_rimBase_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem exists_rimBase (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
@@ -106,7 +106,7 @@ theorem exists_rimBase_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExi
           (S.closedStagesAt B hT hεr A zero).cut F).rim c =
         (circleBundle74 (S.closedStagesAt B hT hεr A zero).A
           (S.closedStagesAt B hT hεr A zero).cut G).fibre (rimBase c) := by
-  refine exists_rimBase (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
+  refine Decomposition.exists_rimBase (S.closedStagesAt B hT hεr A zero).cut M.ψ.toEquiv
     (S.chain.toGaf02ChainE.cutQ 1) (S.chain.toGaf02ChainE.cutQ 0)
     (S.closedStagesAt B hT hεr A zero).ιedge (S.closedStagesAt B hT hεr A zero).ιcircle
     S.toE.toRowsSource.height F G
@@ -129,7 +129,7 @@ theorem exists_rimBase_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExi
     have hw : (S.closedStagesAt B hT hεr A zero).ιedge c.1 ∈ (S.goodCut B hT hεr).C₂ := by
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂]
       exact ⟨c.1, hc, rfl⟩
-    obtain ⟨w₀, ⟨b', hb'⟩, hset⟩ := S.rim_whole_fibre_at_JN74 B hT hεr A hNb hcw hw
+    obtain ⟨w₀, ⟨b', hb'⟩, hset⟩ := S.edge_fibre_eq_circle_fibre B hT hεr A hNb hcw hw
     refine ⟨⟨b', trivial⟩, ?_⟩
     have hb'' : (S.closedStagesAt B hT hεr A zero).ιcircle b' = w₀ := hb'
     rw [(S.closedStagesAt B hT hεr A zero).edge_level]

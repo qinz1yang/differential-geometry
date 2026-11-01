@@ -223,7 +223,7 @@ private lemma sharp_memWkp_finset_sum
 
 omit [CompleteSpace E] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma sharp_wkpNorm_sub_le
+lemma iteratedWeakSobolevNorm_sub_le
     {K : ℕ} {Ω : Set EuclN}
     (hΩ : IsOpen Ω) {u v : EuclN → ℝ}
     (hu : MemWkp (d := Module.finrank ℝ E) K 2 u Ω)
@@ -247,7 +247,7 @@ lemma sharp_wkpNorm_sub_le
   rw [h_neg_eq]
 
 omit [CompleteSpace E] in
-lemma sharp_iter_memWkp
+lemma eigenvectorChartIteratedPartial_memWkp
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (i : TensorEigenIdx (I := I) (M := M) g r s)
     (α : M) (P₀ : TensorCompIdx (E := E) r s) (j K : ℕ)
@@ -321,7 +321,7 @@ lemma sharp_invGramDerivCoeff_mul_iteratedPartial_wkpNorm_le
             iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 factor
               (chartTargetEuclid (I := I) (M := M) α) :=
     fun a b => sharp_wkpNorm_coef_mul_factor_le_uniform (I := I) (M := M) α K
-      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
+      (weightedInvGramDerivOnEuclid_fderiv_contDiffOn (I := I) (M := M) g α m l a b)
   let Kab : Fin n → Fin n → ℝ := fun a b => (h_per_pair_exists a b).choose
   have hKab_nn : ∀ a b : Fin n, 0 ≤ Kab a b :=
     fun a b => (h_per_pair_exists a b).choose_spec.1
@@ -355,7 +355,7 @@ lemma sharp_invGramDerivCoeff_mul_iteratedPartial_wkpNorm_le
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
         (chartTargetEuclid (I := I) (M := M) α) := fun a =>
-    sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
+    eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
       (Fin.cons a (Fin.init l))
   have h_iter_ae_zero : ∀ a : Fin n,
       eigenvectorChartIteratedPartial (I := I) (M := M)
@@ -586,7 +586,7 @@ lemma sharp_invGramCoeff_mul_iteratedPartialWeakDeriv_wkpNorm_le
         (eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
         (chartTargetEuclid (I := I) (M := M) α) := fun a =>
-    sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) (K + 1)
+    eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) (K + 1)
       (Fin.cons a (Fin.init l))
   have h_chosen_mem : ∀ a b : Fin n,
       MemWkp (d := Module.finrank ℝ E) K 2
@@ -794,7 +794,7 @@ lemma sharp_densityDeriv_mul_iteratedPartial_wkpNorm_le
       (eigenvectorChartIteratedPartial (I := I) (M := M)
         g r s i α P₀ m (Fin.init l))
       (chartTargetEuclid (I := I) (M := M) α) :=
-    sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ m K (Fin.init l)
+    eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ m K (Fin.init l)
   have h_iter_ae_zero :
       eigenvectorChartIteratedPartial (I := I) (M := M)
           g r s i α P₀ m (Fin.init l)
@@ -1095,8 +1095,8 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
     refine sharp_memWkp_finset_sum (α := α) (K := K) Finset.univ
       (fun b _ => ?_)
     exact hmul_mem
-      (layerA_coeff_contDiffOn (I := I) (M := M) g α m l a b)
-      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
+      (weightedInvGramDerivOnEuclid_fderiv_contDiffOn (I := I) (M := M) g α m l a b)
+      (eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ (m + 1) K
         (Fin.cons a (Fin.init l)))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ (m + 1)
@@ -1114,7 +1114,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
             g r s i α P₀ (m + 1) (Fin.cons a (Fin.init l)))
           (chartTargetEuclid (I := I) (M := M) α))
         (chartTargetEuclid (I := I) (M := M) α) :=
-      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ (m + 1)
+      (eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ (m + 1)
         (K + 1) (Fin.cons a (Fin.init l))).chosenWeakPartial_mem b
     have h_chosen_ae_zero :
         DifferentialGeometry.Analysis.Sobolev.Euclidean.chosenWeakPartialOrZero
@@ -1137,7 +1137,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
       (chartTargetEuclid (I := I) (M := M) α) := by
     exact hmul_mem
       (densityDerivOnEuclid_contDiffOn (I := I) g α (l (Fin.last m)))
-      (sharp_iter_memWkp (I := I) (M := M) g r s i α P₀ m K
+      (eigenvectorChartIteratedPartial_memWkp (I := I) (M := M) g r s i α P₀ m K
         (Fin.init l))
       (eigenvectorChartIteratedPartial_ae_zero_off_chartPouKernel
         (I := I) (M := M) g r s i α P₀ m (Fin.init l))
@@ -1221,7 +1221,7 @@ theorem eigenvectorChartRHSDiffNumerator_wkpNorm_le_chartcpt_sharp
           (chartTargetEuclid (I := I) (M := M) α)
         + iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 layerC
           (chartTargetEuclid (I := I) (M := M) α) :=
-    sharp_wkpNorm_sub_le hΩ_open hAB_mem hC_mem
+    iteratedWeakSobolevNorm_sub_le hΩ_open hAB_mem hC_mem
   have h_sABCD_le : iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABCD
       (chartTargetEuclid (I := I) (M := M) α) ≤
       iteratedWeakSobolevNorm (d := Module.finrank ℝ E) K 2 sABC

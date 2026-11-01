@@ -53,7 +53,7 @@ theorem exists_slimEnd_of_arcEnd (k : Fin (S.chain.slimD₃ hεr).m) (b : Bool) 
   rcases h with ⟨a, ha, -, hsl, -, hiff⟩ | ⟨a, ha, -, hsl, -, hiff⟩
   · have hI := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.slimPieceExit_isInterval ((S.slimExitAt3 B hT hεr A hK).exit jx)
       (Or.inl ⟨a, ha⟩)
-    have hd := slimPieceExit_endData_OCL ((S.slimExitAt3 B hT hεr A hK).exit jx)
+    have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit jx)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inl ⟨a, ha, hsl, hiff⟩) b hI
@@ -61,7 +61,7 @@ theorem exists_slimEnd_of_arcEnd (k : Fin (S.chain.slimD₃ hεr).m) (b : Bool) 
       (((S.slimExitAt3 B hT hεr A hK).exit jx).image_end_eq b hI).trans hd.1, hd.2⟩
   · have hI := DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.slimPieceExit_isInterval ((S.slimExitAt3 B hT hεr A hK).exit jx)
       (Or.inr ⟨a, ha⟩)
-    have hd := slimPieceExit_endData_OCL ((S.slimExitAt3 B hT hεr A hK).exit jx)
+    have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit jx)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inr ⟨a, ha, hsl, hiff⟩) b hI

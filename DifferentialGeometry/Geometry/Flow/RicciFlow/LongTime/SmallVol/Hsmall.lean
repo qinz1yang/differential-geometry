@@ -118,7 +118,7 @@ theorem wideWindow_of_wideLate {P : OrientedThreeStage.{u}} {g : P.Metric}
   intro n H t p r hTt hr hsmall hvol aSeed haT hclock seedTrace v hav hvt hv x hx ρ' hlow hup
     hball
   have hr0 : 0 < r := hsmall.1
-  have hshift := earlier_seed_on_half_depth_P6B haT p r A hr hclock hsmall hvol seedTrace v hav
+  have hshift := hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsmall hvol seedTrace v hav
     hvt hv
   obtain ⟨hseedV, hvolV, htimeV⟩ := hshift
   have hexp : 1 ≤ Real.exp 57 := Real.one_le_exp (by norm_num)
@@ -253,7 +253,7 @@ theorem hsmall_of_wide_window (D : ℝ) (hD : 4 * StandardCap.transitionEnd + 6 
           field_simp
         linarith
       have hup : q ≤ (A + 1) * r := hRe ▸ hqR.le
-      have hshift := earlier_seed_on_half_depth_P6B haT p r A hr hclock hsm hvol seedTrace v hav
+      have hshift := hasSmallParabolicCurvature_at_half_depth haT p r A hr hclock hsm hvol seedTrace v hav
         hvt hv
       have h := seed_volume_of_containment hA hr0 hx hlow hup hshift.2.1
       exact (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right (min_le_right _ _)

@@ -182,7 +182,7 @@ private theorem seam_halfdisk_subset_buffer {r : ℝ} (hr : 0 < r) :
   intro z hz
   exact lt_of_le_of_lt (show dist z (0 : ℂ) ≤ r from hz.2) (by linarith)
 
-theorem inner_cast_seam
+theorem inner_tangentSpaceCast
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (v w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (tangentSpaceCast 𝓘(ℝ, E) y x v)
@@ -190,14 +190,14 @@ theorem inner_cast_seam
   subst y
   rfl
 
-theorem inner_section_cast_seam
+theorem inner_section_tangentSpaceCast
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {x y : M} (h : x = y)
     (Y : ∀ p : M, TangentSpace 𝓘(ℝ, E) p) (w : TangentSpace 𝓘(ℝ, E) y) :
     g.inner x (Y x) (tangentSpaceCast 𝓘(ℝ, E) y x w) = g.inner y (Y y) w := by
   subst y
   rfl
 
-theorem continuousOn_seam_gram
+theorem continuousOn_gramWithin
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) {F : ℂ → M} {H : Set ℂ}
     (hH : UniqueDiffOn ℝ H) (hF : ContMDiffOn 𝓘(ℝ, ℂ) 𝓘(ℝ, E) 1 F H) :
     ContinuousOn (fun z => gramWithin g F H z 1 1) H := by
@@ -291,7 +291,7 @@ private theorem paired_seam_tangent_speed
       g.inner (F₂ (s : ℂ)) (partialWithin F₂ H (s : ℂ) (1 : ℂ))
         (partialWithin F₂ H (s : ℂ) (1 : ℂ))
   rw [ht]
-  exact inner_cast_seam g hbase _ _
+  exact inner_tangentSpaceCast g hbase _ _
 
 variable [FiniteDimensional ℝ E] [T2Space M]
 
@@ -403,9 +403,9 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
       g.inner (F₂ (s : ℂ)) (Y₀ (F₂ (s : ℂ))) (inwardConormalWithin g F₂ H (s : ℂ))
     rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
       (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hs]
-    exact inner_section_cast_seam g (hall s hs).1 (fun x => Y₀ x) _
+    exact inner_section_tangentSpaceCast g (hall s hs).1 (fun x => Y₀ x) _
   have hspeed : ContinuousOn (fun s => g.inner (γ₀ s) (T s) (T s)) J :=
-    (continuousOn_seam_gram g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
+    (continuousOn_gramWithin g huniq hFH₁).comp Complex.continuous_ofReal.continuousOn hreal
   have hcenter : Y₀ (γ₀ 0) = νPlus 0 + νMinus 0 := by
     simpa only [γ₀, νPlus, νMinus, ite_eq_left hzeroJ, Complex.ofReal_zero] using hY₀center
   have hfold₀ : νPlus 0 + νMinus 0 ≠ 0 := by
@@ -554,7 +554,7 @@ theorem exists_compactSupport_vectorField_negative_paired_seam_flux
         change g.inner (F₁ (s : ℂ)) (Y (F₁ (s : ℂ))) (νMinus s) = _
         rw [show νMinus s = tangentSpaceCast 𝓘(ℝ, E) (F₂ (s : ℂ)) (F₁ (s : ℂ))
           (inwardConormalWithin g F₂ H (s : ℂ)) from ite_eq_left hsJ]
-        exact inner_section_cast_seam g (hall s hsJ).1 Y _
+        exact inner_section_tangentSpaceCast g (hall s hsJ).1 Y _
       change Real.sqrt (gramWithin g F₂ H (s : ℂ) 1 1) *
         g.inner (F₂ (s : ℂ)) (Y (F₂ (s : ℂ)))
           (-inwardConormalWithin g F₂ H (s : ℂ)) = -PMinus s

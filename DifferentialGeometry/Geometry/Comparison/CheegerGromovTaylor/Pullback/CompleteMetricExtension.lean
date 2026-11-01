@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Comparison.CheegerGromovTaylor.Core.Geometr
 import DifferentialGeometry.Geometry.Comparison.Convexity.Geodesic
 import DifferentialGeometry.Geometry.Curvature.Naturality.MetricLocality
 import DifferentialGeometry.Geometry.Exponential.ConjugatePoint.CurvatureBound
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 import DifferentialGeometry.Geometry.Geodesic.Naturality.MetricLocality
 import DifferentialGeometry.Geometry.Geodesic.Naturality.OpenSubtype
 import DifferentialGeometry.Geometry.Metric.Construction.CompactPerturbationCompleteness

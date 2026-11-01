@@ -183,7 +183,7 @@ variable {H : RetainedCoreHistory.{u}} (T : ℝ) (hT : H.horizon ≤ T)
   (hS : S.flow.base.metric (H.time (Fin.last H.eventCount)) =
     H.initialMetric (Fin.last H.eventCount))
 
-theorem historyStrongNeckFull_extendHorizon_iff_C12X {k : Fin (H.eventCount + 1)} {s : ℝ}
+theorem historyStrongNeckFull_extendHorizon_iff {k : Fin (H.eventCount + 1)} {s : ℝ}
     {G : (H.stage k).IncomingSlab (H.time k) s} {eps : ℝ} {y : (H.stage k).Carrier} {t : ℝ} :
     (H.extendHorizon T hT S hS).toHistory.HistoryStrongNeckFull k G eps y t ↔
       H.toHistory.HistoryStrongNeckFull k G eps y t := by

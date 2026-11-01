@@ -60,7 +60,7 @@ theorem strongCanonicalSupply_ceiling {pBase : CutoffParameters}
     (hdiag : ∀ t : ℝ, 0 ≤ t → q.neckRadius t = (chainDiagonal S).neckRadius t) :
     strongCanonicalSupply F q.neckRadius C.epsilon (C1ceil.{u} C)
       (C2ceil.{u} C) :=
-  strongCanonicalSupplyV2_of_towerFull_C12X (hfull_of_chain S F hTower q hdiag)
+  strongCanonicalSupply_of_pointwise_full (hfull_of_chain S F hTower q hdiag)
 
 theorem exists_w1_params_ceiling {pBase : CutoffParameters} {C : ClosedBirthConstants}
     {P : OrientedThreeStage.{u}} {g : P.Metric} (S : PreparedSpatialChain pBase C P g)

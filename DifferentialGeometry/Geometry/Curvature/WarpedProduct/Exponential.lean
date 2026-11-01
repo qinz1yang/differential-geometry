@@ -247,7 +247,7 @@ theorem metricRm04StandardAt_exponentialWarpedEnd_mixed
   rw [heq]
   exact ht.trans (halfLineExp_mixed_curvature g κ (p.2, p.1) u z v w)
 
-theorem sectional_zero_four {S : Type*} [AddCommGroup S] [Module ℝ S]
+theorem IsAlgCurvForm.apply_eq_zero_of_last_eq_zero {S : Type*} [AddCommGroup S] [Module ℝ S]
     {R : S → S → S → S → ℝ} (hR : IsAlgCurvForm R) (a b c : S) :
     R a b c 0 = 0 := by
   have hz : R 0 c a b = 0 := by
@@ -270,7 +270,7 @@ private theorem halfLineExp_grad_norm (κ : ℝ) (p : EuclideanHalfSpace 1) :
   rw [← halfLineExp_square κ p]
   ring
 
-theorem exponential_sectional_scalar (κ t a b A B C Q : ℝ) :
+theorem exponentialWarpedEnd_sectionalCurvatureNumerator_identity (κ t a b A B C Q : ℝ) :
     a ^ 2 * (-κ ^ 2 * t * B) - 2 * a * b * (-κ ^ 2 * t * C) +
       b ^ 2 * (-κ ^ 2 * t * A) + t * (Q - κ ^ 2 * t * (A * B - C ^ 2)) =
       t * Q - κ ^ 2 * ((a * a + t * A) * (b * b + t * B) -
@@ -298,7 +298,7 @@ private theorem halfLineWarped_triple (h : SmoothRiemannianMetric J N) (κ : ℝ
     (fun q => Real.exp_pos (-κ * halfLineDepth q)) p a b c 0 (halfLineUnit p.1)
   have ha : h.inner p.2 0 a = 0 := by rw [map_zero]; rfl
   have hb : h.inner p.2 0 b = 0 := by rw [map_zero]; rfl
-  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := sectional_zero_four hRf a b c
+  have hz : metricRm04StandardAt h p.2 a b c 0 = 0 := IsAlgCurvForm.apply_eq_zero_of_last_eq_zero hRf a b c
   erw [hz, ha, hb] at hh
   erw [hh]
   ring
@@ -391,7 +391,7 @@ private theorem halfLineExp_sectional
     κ ^ 2 * ((halfLineWarped h κ).inner p v v * (halfLineWarped h κ).inner p w w -
       (halfLineWarped h κ).inner p v w ^ 2)
   rw [halfLineWarped_pair, halfLineWarped_pair, halfLineWarped_pair]
-  exact exponential_sectional_scalar κ (Real.exp (-2 * κ * p.1.val 0))
+  exact exponentialWarpedEnd_sectionalCurvatureNumerator_identity κ (Real.exp (-2 * κ * p.1.val 0))
     (v.1 0) (w.1 0) (h.inner p.2 v.2 v.2) (h.inner p.2 w.2 w.2)
     (h.inner p.2 v.2 w.2) (metricRm04StandardAt h p.2 v.2 w.2 w.2 v.2)
 

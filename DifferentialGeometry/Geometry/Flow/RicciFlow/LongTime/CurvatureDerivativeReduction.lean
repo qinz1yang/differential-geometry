@@ -24,14 +24,14 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g}
   {δ : ℝ → ℝ}
 
-theorem inv_sqrt_two_div_four_lt_O59 : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
+theorem inv_sqrt_two_div_four_lt_one_div_four : (Real.sqrt 2)⁻¹ / 4 < 1 / 4 := by
   have h1 : 1 < Real.sqrt 2 := by
     rw [show (1 : ℝ) = Real.sqrt 1 by simp]
     exact Real.sqrt_lt_sqrt (by norm_num) (by norm_num)
   have h2 : (Real.sqrt 2)⁻¹ < 1 := inv_lt_one_of_one_lt₀ h1
   linarith
 
-theorem sectional_scaleMetric_O59 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem sectionalBoundedBelowAt_scaleMetric {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M]
     (gM : SmoothRiemannianMetric ThreeModel M) (Q : ℝ) (hQ : 0 < Q) (w : M) {ε : ℝ}
     (h : SectionalBoundedBelowAt gM w (-(ε * Q))) :
@@ -46,7 +46,7 @@ theorem sectional_scaleMetric_O59 {M : Type*} [TopologicalSpace M] [ChartedSpace
   rw [e]
   exact key
 
-theorem hA2_of_sliceShi_O59 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem localCurvatureDerivativeBounds_of_sliceShi (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hShi : ∀ A : ℝ, 0 < A → ∀ (s : ℕ → RegularSlice F.observation)
       (y : ∀ n, (s n).stage.Carrier) (ρ : ℝ),
       Tendsto (fun n => (s n).time) atTop atTop →
@@ -118,7 +118,7 @@ theorem hA2_of_sliceShi_O59 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
     lt_of_lt_of_le (inv_pos.mpr (pow_pos
       (Hp.parameters.neckRadius_pos _ (s n).positive.le) 2)) (h2 n)
   have hRb : 0 < ρ - (Real.sqrt 2)⁻¹ / 4 := by
-    linarith only [h11, inv_sqrt_two_div_four_lt_O59]
+    linarith only [h11, inv_sqrt_two_div_four_lt_one_div_four]
   have hs2 : 0 < (Real.sqrt 2)⁻¹ / 4 := by positivity
   have hcompact : ∀ R : ℝ, 0 < R → R < ρ - (Real.sqrt 2)⁻¹ / 4 → ∀ᶠ n in atTop,
       IsCompact (riemannianClosedBallOf
@@ -196,7 +196,7 @@ theorem hA2_of_sliceShi_O59 (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
         (r / Real.sqrt (metricScalarAt (s n).metric (y n))) := by
       rw [← riemannianBallOf_scaleMetric _ (hpos n) (s n).metric (y n), e1]
       exact hw
-    exact sectional_scaleMetric_O59 _ _ (hpos n) w (hn w hw')
+    exact sectionalBoundedBelowAt_scaleMetric _ _ (hpos n) w (hn w hw')
   obtain ⟨LM, i1, i2, i3, i4, i5, gL, x₀, f, hf, φ, src, hPHI, hbase, hrad0, hcl, -, -, hscal,
       hradial, hpair, hsecL, hscb⟩ :=
     sliceLocalCGv3 (fun n => (s n).stage.Carrier) (fun n => (s n).metric) y

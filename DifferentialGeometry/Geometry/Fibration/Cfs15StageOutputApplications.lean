@@ -42,7 +42,7 @@ local instance instMetricC_C15a
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gafStage_package_of_output_C15
+theorem stageQ_starProjection_properties
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3)
     (sel : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) → X)
@@ -114,7 +114,7 @@ local instance instMetricCC14_C15a
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp01_zrho_of_output_C15
+theorem ambient_scale_marker_mdifferentiable_close_and_deriv_bound
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

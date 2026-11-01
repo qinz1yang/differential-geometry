@@ -39,8 +39,8 @@ def tcpPrunedModel
     (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²)
     (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ) (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ) :
     ℝ² → BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
-  ⇑(blockRestrict (V := fun _ : BlockTag L Z => ℝ²) (firstKeepTags_GAF5_BAUGP L Z (ρ i))) ∘
-    tcpModelGraph_BAUGP L Z i (listedBlockTags L Z i) (listedEdgeTags L i) Ac cc A1 c1
+  ⇑(blockRestrict (V := fun _ : BlockTag L Z => ℝ²) (firstStageKeepTags L Z (ρ i))) ∘
+    blockModelGraph L Z i (listedBlockTags L Z i) (listedEdgeTags L i) Ac cc A1 c1
       Bτ cτ
 
 theorem tcpPrunedModel_marker
@@ -49,8 +49,8 @@ theorem tcpPrunedModel_marker
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X)
     (Ac : BlockTag L Z → ℝ² →L[ℝ] ℝ²) (cc : BlockTag L Z → ℝ²)
     (A1 : BlockTag L Z → ℝ² →L[ℝ] ℝ) (c1 : BlockTag L Z → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
-    (a : CGPMarkerIndex_BAUGP L) (ha : ρ (cgpMarkerCentre_BAUGP L a) ≤ ρ i / 2) (u : ℝ²) :
-    tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u (cgpMarkerTag_BAUGP L Z a) = 0 := by
+    (a : MarkerIndex L) (ha : ρ (markerCentre L a) ≤ ρ i / 2) (u : ℝ²) :
+    tcpPrunedModel L Z i Ac cc A1 c1 Bτ cτ u (markerTag L Z a) = 0 := by
   classical
   unfold tcpPrunedModel
   rw [Function.comp_apply, blockRestrict_apply]
@@ -92,13 +92,13 @@ theorem pruned_point
     (cc : BlockTag P.toLocalPacketsOnB P.zero → ℝ²)
     (A1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ² →L[ℝ] ℝ)
     (c1 : BlockTag P.toLocalPacketsOnB P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
-    (hb : ∀ a, ‖fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero j.1
+    (hb : ∀ a, ‖fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero j.1
           (listedBlockTags P.toLocalPacketsOnB P.zero j.1)
           (listedEdgeTags P.toLocalPacketsOnB j.1) Ac cc A1 c1 Bτ cτ) a‖ ≤ tcpGraphConst ∧
-        ‖fderiv ℝ (fderiv ℝ (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero j.1
+        ‖fderiv ℝ (fderiv ℝ (blockModelGraph P.toLocalPacketsOnB P.zero j.1
           (listedBlockTags P.toLocalPacketsOnB P.zero j.1)
           (listedEdgeTags P.toLocalPacketsOnB j.1) Ac cc A1 c1 Bτ cτ)) a‖ ≤ tcpGraphConst)
-    (hTG : stageGraphComparison P eg (tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero j.1
+    (hTG : stageGraphComparison P eg (blockModelGraph P.toLocalPacketsOnB P.zero j.1
           (listedBlockTags P.toLocalPacketsOnB P.zero j.1)
           (listedEdgeTags P.toLocalPacketsOnB j.1) Ac cc A1 c1 Bτ cτ)
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1) :
@@ -111,18 +111,18 @@ theorem pruned_point
         a‖ ≤ tcpGraphConst) ∧
     stageGraphComparison P eg (tcpPrunedModel P.toLocalPacketsOnB P.zero j.1 Ac cc A1 c1 Bτ cτ)
       (circleCoord P.toLocalPacketsOnB j.1 ((Set.Finite.mem_toFinset _).mp j.2)) j.1 ∧
-    (∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
-      blockMarkerCLM (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a)
+    (∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) ≤ ρ j.1 / 2 → ∀ u v,
+      blockMarkerCLM (markerTag P.toLocalPacketsOnB P.zero a)
         (fderiv ℝ (tcpPrunedModel P.toLocalPacketsOnB P.zero j.1 Ac cc A1 c1 Bτ cτ) u v) = 0) ∧
-    ∀ u v, blockMarkerCLM (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero)
+    ∀ u v, blockMarkerCLM (scaleBlockTag P.toLocalPacketsOnB P.zero)
       (fderiv ℝ (tcpPrunedModel P.toLocalPacketsOnB P.zero j.1 Ac cc A1 c1 Bτ cτ) u v) = 0 := by
   have hsmall : Λ * (1000000 * Δ) ≤ 1 / 4 := by nlinarith
   have hΛ200 : Λ * 200 ≤ 1 / 4 := by nlinarith
-  exact tcp05_pruned_explicit_PLN_BAUGP P hΔ hΛ hsmall hΛ200 j _
-    (contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _)
-    (fun u => tcpModelGraph_own_BAUGP _ _ _ _ _ _ _ _ _ _ _ j rfl u) hb hTG
-    (fun u h => tcpModelGraph_scale_fderiv_GAFS_BAUGP _ _ _ _ _ _ _ _ _ _ _ u h)
+  exact pruned_graph_properties P hΔ hΛ hsmall hΛ200 j _
+    (contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _)
+    (fun u => blockModelGraph_own_apply _ _ _ _ _ _ _ _ _ _ _ j rfl u) hb hTG
+    (fun u h => tcpModelGraph_fderiv_scale_block _ _ _ _ _ _ _ _ _ _ _ u h)
 
 end Packets
 

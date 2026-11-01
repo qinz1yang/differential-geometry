@@ -173,7 +173,7 @@ theorem CuspEmbedding.exists_localized_height (e : CuspEmbedding W g K δ X) {η
     rw [heq] at h3 h97
     exact ⟨p, hpd, by linarith [hb.1], by linarith [hb.2], rfl, heq⟩
 
-theorem collarLevels_hasMFDerivAt_lift {t : ℝ} (ht : 0 < t) :
+theorem hasMFDerivAt_halfSpaceOneLift {t : ℝ} (ht : 0 < t) :
     HasMFDerivAt 𝓘(ℝ, ℝ) (𝓡∂ 1) halfSpaceOneLift t
       ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ))) := by
   let T := PiLp.equivOfUnique 2 ℝ (fun _ : Fin 1 ↦ ℝ)
@@ -221,7 +221,7 @@ theorem CuspEmbedding.hasDerivAt_vertical (e : CuspEmbedding W g K δ X) {f : W.
   have hφ : HasMFDerivAt 𝓘(ℝ, ℝ) halfCollarModel (fun s : ℝ => (x, halfSpaceOneLift s)) s
       ((0 : ℝ →L[ℝ] (EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1))).prod
         ((1 : ℝ →L[ℝ] ℝ).smulRight (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)))) :=
-    (hasMFDerivAt_const x s).prodMk (collarLevels_hasMFDerivAt_lift hs)
+    (hasMFDerivAt_const x s).prodMk (hasMFDerivAt_halfSpaceOneLift hs)
   set D : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × EuclideanSpace ℝ (Fin 1))
       →L[ℝ] ℝ := mfderiv halfCollarModel 𝓘(ℝ, ℝ) (f ∘ e.toFun) (x, halfSpaceOneLift s) with hD
   have hcomp := (hf.comp _ he).hasMFDerivAt.comp s hφ

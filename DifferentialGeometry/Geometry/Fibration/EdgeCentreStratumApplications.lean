@@ -48,7 +48,7 @@ theorem eventually_edge_centre_one_stratum {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
   exact P.edge.mem_stratum_one_of_not_zero hb hs hβ2 hj
     ((hi j (ρY j) (hρY j) (hwin j).1 (hwin j).2).1 (βY 3) hβ3) h0
 
-theorem eventually_fdc01_replacement_index_FDC2 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
+theorem eventually_exists_edge_centre_replacement {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ) (hβ₂ : 0 < β₂)
     (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →

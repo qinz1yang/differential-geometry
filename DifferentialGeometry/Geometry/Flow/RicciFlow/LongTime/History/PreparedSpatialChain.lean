@@ -107,7 +107,7 @@ def tower : RetainedCoreObservationTower P g where
   initial_successor := fun n => (S.observation_successor n).initial_prefix.2.symm
 
 open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem observation_canonical (n : ℕ)
     (t : Icc (0 : ℝ) (S.observation n).history.toHistory.horizon)
@@ -132,7 +132,7 @@ theorem observation_canonical (n : ℕ)
     H.toHistory.restrict_sliceMetric a t
   let xH := overlapCastPoint hstage x
   have hpoint : HEq x xH := (overlapCastPoint_heq hstage x).symm
-  have hscalar := overlap_scalar_eq hstage hmetric hpoint
+  have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
   have hxH : ((S.state (n + 1)).parameters.neckRadius tH ^ 2)⁻¹ <
       metricScalarAt (H.toHistory.stageMetric (H.toHistory.activeStage tH) tH) xH := by
     rw [← hscalar]

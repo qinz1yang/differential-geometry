@@ -89,7 +89,7 @@ theorem eventually_circle_saturation_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
                 type_of% (C.corner_data A hβ hd hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε
                   hμ hτ (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
                   hcpt hc₀ q₀ hq₀c hT hX₁)) := by
-  refine (eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀).imp fun Lc h1 => h1.imp fun η₀ h2 =>
+  refine (eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀).imp fun Lc h1 => h1.imp fun η₀ h2 =>
     ⟨h2.1, h2.2.1, ?_⟩
   have h3 := h2.2.2
   obtain ⟨w₀', hw₀', hrim⟩ := eventually_rim_mem_circle_region hΛ₀
@@ -133,7 +133,7 @@ theorem eventually_circle_saturation_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ �
     obtain ⟨-, hW0, hR0⟩ := hrn ρY hρY hwin Λ βY Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       vs ζ Λz oM hβ3 h3βc (hβ2.trans (by norm_num)) hγ hγ1 hΔ2 P Kj Ξ Γ S eg c cw cadj C hc hϑ hε0
       hε q₀.1 ⟨hR, hV⟩ hT
-    exact C.mem_circleDomain_of_EFE hW0 hR0
+    exact C.mem_circleDomain_of_projection_mem_base_and_circleRatio hW0 hR0
   exact ⟨hX₁, C.corner_data A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc' hb' hγc hγc1 hβc1 K₃ D₃
     hD hKs hKF hDreg hdD hcpt hc₀ q₀ hq₀c hT hX₁⟩
 

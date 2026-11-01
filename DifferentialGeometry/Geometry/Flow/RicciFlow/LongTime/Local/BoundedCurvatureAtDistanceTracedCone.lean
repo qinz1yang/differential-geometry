@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTermina
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedTerminalCompactness2
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorIncomingPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.CanonicalNeighborhood.SpatialCanonicalWitness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NonnegativeLocalFlowTerminalSlabComparison
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Geometry.Compactness.CheegerGromov.Pointed.Convergence.BallContainment
@@ -66,7 +66,7 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [Topol
     riemannianBallOf (scaleMetric b hb g) p r ⊆ riemannianBallOf (scaleMetric a ha g) p r := by
   exact DifferentialGeometry.riemannianBallOf_scaleMetric_subset_of_le g ha hb hab p
 
-theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
+theorem RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ m, ((H m).stage (Fin.last (H m).eventCount)).ClosedSlab
       ((H m).time (Fin.last (H m).eventCount)) (time m))
@@ -161,7 +161,7 @@ theorem RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_
         div_le_div_of_nonneg_right hθθ₀ (zero_le_one.trans (hQ₂ m))
       linarith
 
-theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_P6L
+theorem RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_trace_chains
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -327,7 +327,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_tra
   obtain ⟨W₀, _⟩ := hW _ _ (hyU m₀) hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
   have hbuffer₂ :=
-    RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces_P6L
+    Topology.RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness_of_traces
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => U (f (k m))) (fun m => hW (f (k m))) hqy (Eventually.of_forall hyU)
@@ -372,7 +372,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_tra
         (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_P6L
+    Topology.RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_distance_comparison
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => U (f (k m))) (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim
@@ -385,7 +385,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_tra
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L
+theorem RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_eventual_traces
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -507,13 +507,13 @@ theorem RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eve
     change (M.domain (ψ n)).compSubseq ψ hψ n = _
     rw [hcanonical (ψ n)]
     rfl
-  exact RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_trace_chains_P6L
+  exact Topology.RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_trace_chains
     H time A hinit hs Ctime q hq U hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀
     hσQ htested hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW hR₀ hQW
     hQWlim hcompactW hθ₂ (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).1)
     (fun m n hmn => (hN m (ψ n) (hNψ m n hmn)).2)
 
-theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L
+theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chains
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -669,7 +669,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
     hQW.comp (tendsto_add_atTop_nat N)
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_local_backward_limit_at_final_slab_end_of_eventual_traces_P6L
+    Topology.RetainedCoreHistory.exists_local_backward_limit_at_last_slab_end_of_eventual_traces
       H time A
       hinit hs Ctime q hq U hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW hf Pl F M hcanonical W xW' hR₀ (fun n => (hN' n).1) hQW' hcompactW
@@ -824,7 +824,7 @@ theorem RetainedCoreHistory.eventually_unit_ball_subset_of_radius
   intro n y hy
   exact hU (f n) y hy
 
-theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius_P6L
+theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chains_of_radius
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -919,7 +919,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_cha
       (∃ B : ℝ, ∀ᶠ n in atTop, metricScalarAt Pl.metric (xW n : Pl.M) *
         dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B) → False := by
   intro instPath instPseudo instMetric qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
-  exact RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_of_trace_chains_P6L H time A
+  exact Topology.RetainedCoreHistory.last_slab_punctured_cone_end_exclusion_of_trace_chains H time A
     hinit hs Ctime q hq U hderiv hfinal x hQ hqQ hPhi hpinch hpinchFinal σ hκ hσ₀ hσQ htested hW
     hf Pl F M hcanonical W hWc qW delta hdelta hK hcover hcone xW hx hQW θ₂ hθ₂ htrace
     (fun m => Topology.RetainedCoreHistory.eventually_unit_ball_subset_of_radius H time A U x hQ Rad

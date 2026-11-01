@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceAnchor
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyP6M2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyFromSliceData
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.SlabTimeWindowContinuity
 import DifferentialGeometry.Geometry.Metric.ForwardTransfer
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -236,7 +236,7 @@ theorem ObservedHistory.hbcad_of_slice_dichotomy_open :
     have hτIσ : τI ≤ σ n := hτσ
     let tr₁' := tr₁.restrictFirst ((Kh n).activeStage_mono hvτI) ((Kh n).activeStage_mono hτIσ)
     have hz' : HEq (tr₁'.point ((Kh n).activeStage τI) le_rfl ((Kh n).activeStage_mono hτIσ))
-        zS := (DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
+        zS := (DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq tr₁ (hτact.trans hi) _ _ le_rfl _).trans hzS
     let xm : ((Kh n).stage ((Kh n).activeStage τI)).Carrier :=
       cast (congrArg (fun m => ((Kh n).stage m).Carrier) hτact.symm) x
     have hxm : HEq xm x := cast_heq _ _

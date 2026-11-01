@@ -50,14 +50,14 @@ omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space 
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma smoothAddOfTwoSmooth
+lemma contMDiff_add
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x + v x) :=
   φ.contMDiff.add v.contMDiff
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [CompactSpace M]
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
-lemma smoothSubOfTwoSmooth
+lemma contMDiff_sub
     (φ v : C^∞⟮I, M; ℝ⟯) :
     ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun x : M => φ x - v x) :=
   φ.contMDiff.sub v.contMDiff
@@ -70,9 +70,9 @@ theorem hessPairingChart_continuous
   classical
   unfold hessPairingChart
   have h1 := chartHessFrobeniusSq_continuous (I := I) g
-    (smoothAddOfTwoSmooth (I := I) φ v)
+    (contMDiff_add (I := I) φ v)
   have h2 := chartHessFrobeniusSq_continuous (I := I) g
-    (smoothSubOfTwoSmooth (I := I) φ v)
+    (contMDiff_sub (I := I) φ v)
   exact (h1.sub h2).div_const 4
 
 theorem hessPairingChart_memLp_two

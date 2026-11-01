@@ -189,7 +189,7 @@ section Region
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
     {cores : PersistentHyperbolicCores F K}
 
-theorem mem_region_iff_SG {E : PersistentCuspExterior cores} {r : ℝ} (hr : E.start ≤ r)
+theorem mem_region_iff {E : PersistentCuspExterior cores} {r : ℝ} (hr : E.start ≤ r)
     {p : (postStage F.observation r).Carrier} :
     p ∈ E.region r ↔ ∀ (i : Fin cores.count) (c : (E.truncation i).core.Carrier),
       c ∈ ((E.truncation i).core.interior : Set (E.truncation i).core.Carrier) →
@@ -250,9 +250,9 @@ theorem windowTransport_region (E : PersistentCuspExterior cores)
       windowEmbed F.observation N Fs Ls hFL J hJh hst a ha w ∈ E.region a →
         windowEmbed F.observation N Fs Ls hFL J hJh hst b hb (Φ a b w) ∈ E.region b := by
     intro a b ha hb ha' hb' hΦab w hw
-    rw [mem_region_iff_SG hb']
+    rw [mem_region_iff hb']
     intro i c hc hp
-    rw [mem_region_iff_SG ha'] at hw
+    rw [mem_region_iff ha'] at hw
     apply hw i c hc
     have hmem : (E.truncation i).inclusion c ∈ S i := hSE i ⟨c, rfl⟩
     have h1 := hag i b hb (E.after_cores.trans hb') _ (hSU i hmem)

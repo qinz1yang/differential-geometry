@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProducersFinalLocP6KT2c
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProducersLocP6KT2c
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupplyFromProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParameterizedLocalCanonicalCutoffSupplyFromProducers
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSeedWindow
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -841,7 +841,7 @@ theorem hgapJF_loc_of_producers_fresh {P : OrientedThreeStage.{u}} {g : P.Metric
                     ((Kh n).activeStage_mono (hsT n))) (y n) +
                 ENNReal.ofReal (L n / Real.sqrt (R n)))) :
     hgapJF_loc F q ε C1 C2 Ctime T₀ Qt :=
-  hgapJF_loc_of_producers_P6KT2c hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F
+  local_canonical_cutoff_supply_of_producers hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F
     (ObservedHistory.exists_volume_lower_bound_terminal_of_fresh_window hanti hfresh) hOpenFJ
 
 theorem hgapJF8_loc_of_producers_fresh {P : OrientedThreeStage.{u}} {g : P.Metric}
@@ -1144,7 +1144,7 @@ theorem hgapJF8_loc_of_producers_fresh {P : OrientedThreeStage.{u}} {g : P.Metri
     hgapJF8_loc F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt :=
-  hgapJF8_loc_of_producers_P6KT2c (P := P) (g := g) (F := F) (q := q)
+  two_level_local_canonical_cutoff_supply_of_producers (P := P) (g := g) (F := F) (q := q)
     (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (Ctime₀ := Ctime₀) (a₀ := a₀) (T₀ := T₀) (Qt := Qt)
     hanti hδq records hP5L hTD ha₀ hHI hT₀ hJ11F8

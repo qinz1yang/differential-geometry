@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.CurvatureWeakening
-import DifferentialGeometry.Geometry.Comparison.PairedPacketDimension
+import DifferentialGeometry.Geometry.Comparison.PairedAngleDimension
 
 set_option autoImplicit false
 
@@ -10,7 +10,7 @@ namespace DifferentialGeometry.Geometry.Comparison.Toponogov
 
 variable {X ι : Type*} [MetricSpace X] [Fintype ι] [Nonempty ι]
 
-theorem not_pairedComparisonPacket_of_dimH_le_one
+theorem not_pairedAngleComparison_of_dimH_le_one
     (hcurves : ∀ x y : X, ∀ η : ℝ, 0 < η →
       ∃ c : unitInterval → X, Continuous c ∧ c 0 = x ∧ c 1 = y ∧
         eVariationOn c univ < ENNReal.ofReal (dist x y + η))

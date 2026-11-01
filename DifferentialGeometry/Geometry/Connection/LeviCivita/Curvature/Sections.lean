@@ -1003,7 +1003,7 @@ theorem levi_civita_ricci_section_eq_riemann_trace
     rm04LowersRm13At_of_realizes (I := I) g cov Rm13 Rm04 hRm13 hRm04 y
   have hTrace :
       RicciRealizesRm04FirstTraceAt (I := I) (Ric y) (Rm04 y) gInv basis := by
-    exact ricciFirstTraceAt_of_rm13_section (I := I) g basis gInv hinv
+    exact ricciFirstTraceAt_of_curvatureTensor_section (I := I) g basis gInv hinv
       Ric Rm13 Rm04 hRic13 hLower
   apply ext0S_basis (I := I) basis
   intro slots

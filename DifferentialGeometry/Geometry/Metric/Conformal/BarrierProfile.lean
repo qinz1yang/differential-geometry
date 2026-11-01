@@ -5,7 +5,7 @@ import Mathlib.Analysis.Calculus.Deriv.MeanValue
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import DifferentialGeometry.Geometry.Metric.Conformal.ConnectionOfContDiff
 import DifferentialGeometry.Geometry.Operator.HessianComposition
-import DifferentialGeometry.Geometry.Metric.Conformal.P2AdapterImportedDefs
+import DifferentialGeometry.Geometry.Metric.Conformal.CutoffProfileMetric
 
 set_option autoImplicit false
 noncomputable section
@@ -233,11 +233,11 @@ theorem hess_profileMetric_barrier
     (fun y => barrier a (ρ y)) x v v = _
   rw [conformal_hessian_diagonal g hF hb,
     hessFun_comp_of_contDiffOn g isOpen_Iio (barrier_smoothOn ha) hρ x (hρa x),
-    differential_scalar_comp x hFd hρd, differential_scalar_comp x hbd hρd]
+    mvfderiv_comp_eq_deriv_mul x hFd hρd, mvfderiv_comp_eq_deriv_mul x hbd hρd]
   have hgrad : gradFun g (fun y => logWeight a (ρ y)) x =
       deriv (logWeight a) (ρ x) • gradFun g ρ x :=
     gradientFun_comp g hFd hρd
-  rw [hgrad, map_smul, smul_eq_mul, differential_scalar_comp x hbd hρd]
+  rw [hgrad, map_smul, smul_eq_mul, mvfderiv_comp_eq_deriv_mul x hbd hρd]
   have hnorm : mvfderiv I ρ x (gradFun g ρ x) =
       g.inner x (gradFun g ρ x) (gradFun g ρ x) := (inner_gradFun g ρ x _).symm
   rw [hnorm, second_deriv_barrier ha (hρa x), deriv_barrier ha (hρa x)]

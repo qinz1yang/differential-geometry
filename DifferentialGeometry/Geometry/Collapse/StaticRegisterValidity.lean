@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.ClosedMemberModel
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Collapse.StaticRegister
 import DifferentialGeometry.Geometry.Fibration.AdjustmentChoice
@@ -182,7 +182,7 @@ structure ClosedThresholdValidity (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Co
   P_ge : cgpProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
   Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  lc18_le : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  threshold_le_threeSplittingExclusionThreshold : T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : T.I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   standing : ∀ m (p : (Wseq m).Carrier),
     ENNReal.ofReal (T.H m * firstVolumeScale (gseq m) p (T.H m)⁻¹) ≤ curvatureRadius (gseq m) p ∧
@@ -223,7 +223,7 @@ theorem standing_on_model (hv : ClosedThresholdValidity K A Wseq gseq D T) (m : 
 theorem famβ_three_le (hv : ClosedThresholdValidity K A Wseq gseq D T)
     (R : ClosedRegister D T) : R.famβ 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
   rw [ClosedRegister.famβ_three]
-  exact (R.later.β₃_lt.trans_le hv.lc18_le).le
+  exact (R.later.β₃_lt.trans_le hv.threshold_le_threeSplittingExclusionThreshold).le
 
 end ClosedThresholdValidity
 
@@ -239,7 +239,7 @@ theorem closed_standing_clauses (K : ℕ) (A : ℝ → ℝ) (Wseq : ℕ → Comp
           boundaryDerivativeConstant A K C v * (firstVolumeScale (gseq m) p v ^ (k + 2))⁻¹ := by
   have hcast : ((m + 2 : ℕ) : ℝ) = (m : ℝ) + 2 := by push_cast; ring
   refine ⟨?_, ?_⟩
-  · have h := closed_lc09_standing_of_closedCollapseHypotheses (n := m + 2) (by omega) (hg m) p
+  · have h := closed_curvatureRadius_lower_bound_of_closedCollapseHypotheses (n := m + 2) (by omega) (hg m) p
     rwa [hcast] at h
   · intro v _ hvc hvH C _ hCH k hk y hy
     have hvH' : ((m + 2 : ℕ) : ℝ)⁻¹ ≤ v := by rwa [hcast]

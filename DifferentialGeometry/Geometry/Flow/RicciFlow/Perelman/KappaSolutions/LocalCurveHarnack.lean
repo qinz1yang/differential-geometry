@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff _root_.Topology Interval
 
 universe u uE uH
 
-theorem local_curve_compensated_monotone {a b : ℝ}
+theorem monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg {a b : ℝ}
     {scalar energy derivative : ℝ → ℝ} (hab : a ≤ b)
     (hs : ContinuousOn scalar (Icc a b)) (he : ContinuousOn energy (Icc a b))
     (hd : ∀ t ∈ Ioo a b, HasDerivAt scalar (derivative t) t)
@@ -227,7 +227,7 @@ theorem KLim.compensated_scalar_monotoneOn
     klimit_curve_energy_continuousOn (F := F) gamma hU hgamma hcar hcurve
   have hs : ContinuousOn (fun t => F.S.scalar t (gamma t)) (Icc a b) :=
     klimit_curve_scalar_continuousOn (F := F) gamma hgamma hcar hcurve
-  apply local_curve_compensated_monotone hab hs he
+  apply monotoneOn_add_half_integral_of_deriv_add_half_energy_nonneg hab hs he
     (derivative := fun t => deriv (fun s => F.S.scalar s (gamma t)) t +
       (F.S.base.metric t).inner (gamma t)
         (gradientFun (I := I) (F.S.base.metric t) (F.S.scalar t) (gamma t))

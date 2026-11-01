@@ -100,7 +100,7 @@ private theorem memW01p_ball_of_global_memW1pWitness_of_zero_outside_closedBall_
       (volume.restrict (Metric.ball c R))) atTop (𝓝 0) :=
     tendsto_eLpNorm_comp_add_smul_sub_on_ball hfLp c R (fun n => (hrn n).le) hrlim
   open DifferentialGeometry.Analysis.Sobolev.Euclidean in
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     Metric.isOpen_ball hfnW0 (hfLp.restrict _) hbound hlim).1
 
 omit [NeZero d] in

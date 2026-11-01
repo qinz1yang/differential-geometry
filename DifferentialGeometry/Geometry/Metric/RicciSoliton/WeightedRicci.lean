@@ -940,7 +940,7 @@ private theorem gradientRicciSoliton_roughRicci_component
     exact h
   have hTrace : RicciRealizesRm04FirstTraceAt (I := I)
       (Ric x) (Rm04 x) (identityInvMetric (Idx := Idx)) basis :=
-    ricciFirstTraceAt_of_rm13_section (I := I) g basis
+    ricciFirstTraceAt_of_curvatureTensor_section (I := I) g basis
       (identityInvMetric (Idx := Idx)) hinv Ric Rm13 Rm04 hRicRm13 hLower
   have hRm04LC : rm04RealizesConnection (I := I) g
       (leviCivitaConnectionOfMetric (I := I) g) Rm04 := by

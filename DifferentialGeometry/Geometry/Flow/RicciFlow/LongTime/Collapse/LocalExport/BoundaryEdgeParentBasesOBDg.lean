@@ -51,7 +51,7 @@ theorem exists_boundaryGaf02BasesV2b_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (
     (hC : 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * Δ < 1 / 1000000)
     (hε0 : 0 ≤ ε) (hε : ε < 1) (hγc : 0 < γc) (hγc1 : γc ≤ 1 / 100) (hβc1 : βc ≤ 1 / 100000) :
     ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs ∧
-      Bs.edgeParent = C.edgeParentSet_OWF := by
+      Bs.edgeParent = C.edgeParentSet_near_four_delta := by
   have hσ : σc ≤ 1 / 4 := by linarith
   have hc' : c 2 < 1 / 1000 := by linarith
   obtain ⟨hU, hcut, hsub, hrk⟩ :=
@@ -60,7 +60,7 @@ theorem exists_boundaryGaf02BasesV2b_edgeParent (hβ2 : β 2 ≤ 1 / 10000000) (
     (C.basesCore hβ2 hγ hσ hb) (fun st _ hp => C.baseSource_plateau st hp)
     C.baseSet_eq_later_native
     (C.basesCore_hemb hβ2 hγ hd hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1)
-    C.edgeParentSet_OWF hU hcut hsub hrk
+    C.edgeParentSet_near_four_delta hU hcut hsub hrk
     (fun _ hy => C.circle_chart hc' hβ2 hγ hd hy)
     (fun _ hy => C.slim_chart hc' hK hy)
     (fun _ hy => C.edge_chart hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 hy)

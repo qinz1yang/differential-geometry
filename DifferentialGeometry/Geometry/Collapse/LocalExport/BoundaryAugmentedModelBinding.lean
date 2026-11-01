@@ -24,7 +24,7 @@ attribute [local instance] interiorCharted interiorManifold
 
 theorem mvfderiv_smul_block (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count) (c R : ℝ)
+    (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count) (c R : ℝ)
     (x : W.pieceInterior ⊤)
     (hx : ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = x.val ∧ 2 < q.2.val 0 ∧ q.2.val 0 < 98)
     (u : TangentSpace 𝓘(ℝ, E3) x) :
@@ -49,7 +49,7 @@ theorem mvfderiv_smul_block (W : CompactCarrier.{0})
   set w := mfderiv (𝓡 3) W.model Subtype.val x u with hw
   have hblock : mvfderiv W.model (P.block b) x.val w =
       fderiv ℝ boundaryBlock (P.height b x) (mvfderiv W.model (P.height b) x.val w) := by
-    rw [BoundaryCollarPacket.mvfderiv_congr_of_eventuallyEq hev w]
+    rw [BoundaryCollar.mvfderiv_congr_of_eventuallyEq hev w]
     exact mvfderiv_comp_hasFDerivAt hηd (differentiable_boundaryBlock _).hasFDerivAt w
   have hBdv : MDifferentiableAt (𝓡 3) 𝓘(ℝ, ℝ × ℝ)
       (fun y : W.pieceInterior ⊤ => P.block b y) x :=
@@ -78,7 +78,7 @@ theorem norm_sign_row_le_one {a : ℝ} (ha : a = 1 ∨ a = -1) :
 
 theorem model_errors_sign (W : CompactCarrier.{0})
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+    (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Pst : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ Pst)
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ Pst) (j x : W.pieceInterior ⊤)
@@ -143,7 +143,7 @@ theorem abs_mvfderiv_edge_coord_le {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γ
     {U₁ U₂ : Set X} (E : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) {j : X}
     (hj : j ∈ E.centres) (hσc : 0 ≤ σc) {x : X} (hx : dist x j < 100 * Δ * ρ j)
     (u : TangentSpace 𝓘(ℝ, E3) x) :
-    |mvfderiv 𝓘(ℝ, E3) (E.coord_BCG1 j hj) x u| ≤ (1 + σc) *
+    |mvfderiv 𝓘(ℝ, E3) (E.coordOfMem j hj) x u| ≤ (1 + σc) *
       Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g).inner x u u) := by
   obtain ⟨Y, mY, q, f, -, -, hlipc, hdiffc, -⟩ := E.exists_split_test hj hσc
   have hxb : x ∈ ball j (100 * Δ * ρ j) := mem_ball.mpr hx
@@ -156,7 +156,7 @@ end ChartBounds
 
 theorem model_errors_reference (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
+    (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Λ Δ β₁ C K₀ : ℝ} (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ) (hβ₁ : 0 < β₁)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hcol : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -217,7 +217,7 @@ theorem model_errors_reference (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
 
 theorem model_errors_slim_edge (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
+    (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs K₀ : ℝ} (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ₁ : 0 < β 1)
@@ -266,23 +266,23 @@ theorem model_errors_slim_edge (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
       ∀ a θ : ℝ, (a = 1 ∨ a = -1) →
       (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
         |(P.height bb y - P.height bb j) / ρ j -
-          a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ) →
+          a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ) →
       (∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
         |mvfderiv 𝓘(ℝ, E3)
             (fun y : W.pieceInterior ⊤ => (P.height bb y - P.height bb j) / ρ j) x u -
-          a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord_BCG1 j hj) x u| ≤
+          a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coordOfMem j hj) x u| ≤
           θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner
             x u u)) →
       ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j →
         ‖(ρ j)⁻¹ • P.block bb x - boundaryModel (P.height bb j) (ρ j)
-            (a • ContinuousLinearMap.id ℝ ℝ) (F.edgeB.coord_BCG1 j hj j)
-            (F.edgeB.coord_BCG1 j hj x)‖ ≤ Pst * θ ∧
+            (a • ContinuousLinearMap.id ℝ ℝ) (F.edgeB.coordOfMem j hj j)
+            (F.edgeB.coordOfMem j hj x)‖ ≤ Pst * θ ∧
         ∀ u : TangentSpace 𝓘(ℝ, E3) x,
           ‖mvfderiv 𝓘(ℝ, E3) (fun y : W.pieceInterior ⊤ => (ρ j)⁻¹ • P.block bb y) x u -
             fderiv ℝ (boundaryModel (P.height bb j) (ρ j) (a • ContinuousLinearMap.id ℝ ℝ)
-              (F.edgeB.coord_BCG1 j hj j)) (F.edgeB.coord_BCG1 j hj x)
-              (mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord_BCG1 j hj) x u)‖ ≤
+              (F.edgeB.coordOfMem j hj j)) (F.edgeB.coordOfMem j hj x)
+              (mvfderiv 𝓘(ℝ, E3) (F.edgeB.coordOfMem j hj) x u)‖ ≤
             3 * Pst * θ * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
               (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u) := by
   intro _ U₁ U₂ Ue₁ Ue₂ F
@@ -315,7 +315,7 @@ theorem model_errors_slim_edge (W : CompactCarrier.{0}) [ConnectedSpace W.Carrie
     exact h.trans (mul_le_mul_of_nonneg_right hσs2 hN)
   · refine model_errors_reference W g P hεB ρ hρ hΛ hΔ hβ₁ hlip hcol hΛΔ hreq
       (C := 20 * Δ) (hC20.trans hCslim) (hC20.trans hK₀) hP hP2 ĝ j hcons bb hbb
-      (F.edgeB.coord_BCG1 j hj) a θ ha hval hdiff (fun x hx u => ?_)
+      (F.edgeB.coordOfMem j hj) a θ ha hval hdiff (fun x hx u => ?_)
     have hx' : dist x j < 100 * Δ * ρ j :=
       lt_of_lt_of_le hx (mul_le_mul_of_nonneg_right
         (mul_le_mul_of_nonneg_right (by norm_num : (20 : ℝ) ≤ 100) hΔ0.le) (hρ j).le)

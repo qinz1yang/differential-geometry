@@ -113,7 +113,7 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realOpenUnit_geodesicFlow_domain :
     let U : TopologicalSpace.Opens ℝ := ⟨Ioo (-10) 10, isOpen_Ioo⟩
@@ -132,7 +132,7 @@ theorem realOpenUnit_geodesicFlow_domain :
     rw [real_inner_self_eq_norm_sq]
     norm_num
   have hflow := bufferedOpenLimit_geodesicFlow_domain (euclideanMetric (E := ℝ))
-    realMetricNorm U 0 hbuffer q (by simp [q]) (1 : ℝ) hunit
+    isMetricNorm_euclideanMetric U 0 hbuffer q (by simp [q]) (1 : ℝ) hunit
     (L := 6) (by norm_num) (by norm_num)
   exact fun t ht => (hflow t ht).1
 

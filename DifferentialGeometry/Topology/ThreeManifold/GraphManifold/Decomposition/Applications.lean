@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AssemblyFC42Final
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfRimProduct
 
 set_option autoImplicit false
 

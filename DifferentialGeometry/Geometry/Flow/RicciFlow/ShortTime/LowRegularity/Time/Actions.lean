@@ -232,12 +232,12 @@ theorem lowerScaleFirstOrderAction_lipschitz
       a1LoOp (I := I) (M := M) g :=
     LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore (I := I) (M := M) g hρ.le hδ0 hδ_le hreal
   have hFHi : LipschitzWith ⟨C, hC⟩ FHi :=
-    subtype_norm_lip hC FHi
+    lipschitzWith_of_norm_sub_le hC FHi
       (highCorePair (I := I) (M := M) g FHi _
         (LowerScaleTime.firstOrderActionThirdToSecondOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hHiPair)
   have hFLo : LipschitzWith ⟨C, hC⟩ FLo :=
-    subtype_norm_lip hC FLo
+    lipschitzWith_of_norm_sub_le hC FLo
       (highCorePair (I := I) (M := M) g FLo _
         (LowerScaleTime.firstOrderActionSecondToFirstOrderOnDenseCore_apply (I := I) (M := M)
           g hρ.le hδ0 hδ_le hreal) hLoPair)

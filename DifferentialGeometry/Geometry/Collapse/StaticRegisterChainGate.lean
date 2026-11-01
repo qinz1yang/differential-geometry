@@ -27,13 +27,13 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem closed_rows_gate_final_OCL (A : SmoothStageBases74 S) (hK : 5 ≤ K)
+theorem closed_rows_and_certificate (A : SmoothStageBases74 S) (hK : 5 ≤ K)
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     ∃ Rw : Rows W (BoundaryTori.empty W),
       ClosedRowsLinkAt S B (S.goodCut B hT hεr) Rw ∧
       Nonempty (StrongCertificate W (BoundaryTori.empty W)) :=
-  S.closed_rows_gate7 B hT hεr A hK hNb hcw Htail (S.hprim_at_JN74 B hT hεr A hK hNb hcw Htail)
+  S.closed_rows_gate7 B hT hεr A hK hNb hcw Htail (S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail)
 
 end At
 
@@ -49,7 +49,7 @@ theorem closed_rowsAt_all (K : ℕ) (hK : 5 ≤ K) :
       ∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw := by
   intro T R W g M δ εr Λz S N B Htail
-  obtain ⟨Rw, L, -⟩ := S.closed_rows_gate_final_OCL B N.strategy_below N.eps_lt S.smoothBases74 hK
+  obtain ⟨Rw, L, -⟩ := S.closed_rows_and_certificate B N.strategy_below N.eps_lt S.smoothBases74 hK
     N.nb_eq N.cw_eq Htail
   exact ⟨Rw, L⟩
 

@@ -49,7 +49,7 @@ theorem timeL2Map_coeFn
   (S σ hσ).coeFn_compLpL (p := 2) (μ := timeMeasure T) F
 
 omit [BoundarylessManifold I M] in
-lemma coeFn_smul_sum {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
+lemma coeFn_sum_smul {ι : Type*} {T : ℝ} (s : Finset ι) (c : ι → ℝ)
     (f : ι → timeL2 ℝ T) :
     ⇑(∑ k ∈ s, c k • f k) =ᵐ[timeMeasure T]
       fun t => ∑ k ∈ s, c k * (f k) t := by
@@ -91,7 +91,7 @@ theorem timeModeCoeff_timeL2Map
   filter_upwards [timeModeCoeff_coeFn (I := I) (M := M)
       (timeL2Map (I := I) (M := M) (g := g) S hσ F) i,
     timeL2Map_coeFn (I := I) (M := M) (g := g) S hσ F,
-    coeFn_smul_sum (T := T) (block i) (fun j => A i j)
+    coeFn_sum_smul (T := T) (block i) (fun j => A i j)
       (fun j => timeModeCoeff (I := I) (M := M) F j), h4] with t ht1 ht2 ht3 ht4
   rw [ht1, ht2, ht3, hS σ hσ (F t) i]
   exact Finset.sum_congr rfl (fun j hj => by rw [ht4 j hj])
@@ -120,7 +120,7 @@ private lemma homModeCoeff_coeFn {a T : ℝ}
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma perModeConvolution_congr {lam lam' T : ℝ} (h : lam = lam')
+lemma perModeConvolutionL2_congr {lam lam' T : ℝ} (h : lam = lam')
     (hlam : 0 ≤ lam) (hlam' : 0 ≤ lam') (hT : 0 ≤ T) (f : timeL2 ℝ T) :
     perModeConvolutionL2 lam hlam hT f = perModeConvolutionL2 lam' hlam' hT f := by
   subst h
@@ -157,7 +157,7 @@ theorem homModeCoeff_timeL2Map
       (fun j _ => homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T) u₀ j)
   filter_upwards [homModeCoeff_coeFn (I := I) (M := M) (a := a) (T := T)
       (S (a + 2) h2 u₀) i,
-    coeFn_smul_sum (T := T) (block i) (fun j => A i j)
+    coeFn_sum_smul (T := T) (block i) (fun j => A i j)
       (fun j => homModeCoeff (I := I) (M := M) (a := a) (T := T) u₀ j), h4] with t ht1 ht2 ht3
   rw [ht1, ht2, hS (a + 2) h2 u₀ i, Finset.mul_sum]
   refine Finset.sum_congr rfl (fun j hj => ?_)
@@ -191,7 +191,7 @@ theorem solutionModeCoeff_timeL2Map
   refine Finset.sum_congr rfl (fun j hj => ?_)
   rw [map_smul, solutionModeCoeff]
   refine congrArg (fun z => A i j • z) ?_
-  exact (perModeConvolution_congr
+  exact (perModeConvolutionL2_congr
     (hblock i j hj)
     (tensor_lambda_nonneg (I := I) (M := M) j)
     (tensor_lambda_nonneg (I := I) (M := M) i) hT

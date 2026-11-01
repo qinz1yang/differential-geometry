@@ -266,7 +266,7 @@ theorem edgeLiePair_joint
   simpa only [Fin.sum_univ_three] using hscaled
 
 omit [SigmaCompactSpace M] in
-theorem ricciHalf_joint
+theorem linearizedRicciCovariantJetJointSmoothness_ricciPalatiniHalfCoefficient
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -292,7 +292,7 @@ theorem ricciHalf_joint
   simpa only [ricciPalatiniHalfCoefficient, linearizedRicciConnectionDifferenceOrder0Coeff] using hsum
 
 omit [SigmaCompactSpace M] in
-theorem ricciDecomposition0_joint
+theorem linearizedRicciCovariantJetJointSmoothness_ricciDecomposition0
     (g : SmoothRiemannianMetric I M) (T : SmoothCcTensor g 0 2)
     {delta : Real}
     (hdelta : gFibreOpBound (I := I) (M := M) g
@@ -399,9 +399,9 @@ theorem rhsDecomposition0_joint
     linearizedRicciCovariantJetJointSmoothness (I := I) (M := M) g 2
       (rhsDecomposition0 (I := I) (M := M) g g_bg T hdelta hdeltaZ)
       (δ := delta) (δ' := delta) := by
-  have hRicci := ricciHalf_joint (I := I) (M := M)
+  have hRicci := linearizedRicciCovariantJetJointSmoothness_ricciPalatiniHalfCoefficient (I := I) (M := M)
     g T hdelta hdeltaZ
-  have hDecomposition := ricciDecomposition0_joint (I := I) (M := M)
+  have hDecomposition := linearizedRicciCovariantJetJointSmoothness_ricciDecomposition0 (I := I) (M := M)
     g T hdelta hdeltaZ
   have hLie := lieDecomposition_joint (I := I) (M := M)
     g g_bg T hdelta hdeltaZ

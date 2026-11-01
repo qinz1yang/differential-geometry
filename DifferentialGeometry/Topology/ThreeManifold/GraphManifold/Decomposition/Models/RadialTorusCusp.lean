@@ -12,15 +12,15 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance sphereSecondCountable_X135 : SecondCountableTopology SphereCarrier.{0} :=
+local instance radialTorusCusp_sphereCarrier_secondCountableTopology : SecondCountableTopology SphereCarrier.{0} :=
   secondCountableTopology_sphereCarrier
 
-local instance carrierCharts_CuspX135 :
+local instance radialTorusCuspCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_CuspX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialTorusCusp_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 

@@ -19,7 +19,7 @@ theorem linearChartedSpace_R74_chartAt_apply {ι : Type*} (W : Set H) (κ : ι �
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (y y' : W) :
-    letI := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    letI := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     chartAt E y y' = κ (linearChartIdx_R74 W O hcov y) (y' : H) :=
   rfl
 
@@ -29,7 +29,7 @@ theorem linearChartedSpace_R74_hlin {ι : Type*} (W : Set H) (κ : ι → H →L
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) :
-    letI := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    letI := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ∀ y : W, ∃ κ' : H →L[ℝ] E, ∀ y' ∈ (chartAt E y).source, chartAt E y y' = κ' (y' : H) :=
   fun y => ⟨κ (linearChartIdx_R74 W O hcov y), fun _ _ => rfl⟩
 

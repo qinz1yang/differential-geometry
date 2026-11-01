@@ -160,7 +160,7 @@ theorem strong_clause_full_of_extendAt (H : RetainedCoreHistory.{u})
   rw [hmet]
   intro W hW hneck
   exact ⟨W, hW, fun hn =>
-    (historyStrongNeckFull_extendHorizon_iff_C12X (H := H) t (hend ▸ hat.le)
+    (historyStrongNeckFull_extendHorizon_iff (H := H) t (hend ▸ hat.le)
       (G.closedPrefix t hat hts) hG (k := Fin.last H.eventCount) (G := G) (eps := ε) (y := y)
       (t := t)).mp (hneck hn)⟩
 

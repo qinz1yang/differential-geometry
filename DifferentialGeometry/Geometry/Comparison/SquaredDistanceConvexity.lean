@@ -72,7 +72,7 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
       ring
     · apply Filter.Eventually.of_forall
       intro t
-      have hle := unit_intrinsic_dist_le_abs (I := I) g hEnorm q u hu x t
+      have hle := intrinsicGeodesic_riemannianEDist_toReal_le_abs_sub_of_unit (I := I) g hEnorm q u hu x t
       change (riemannianEDist I (gamma x) (gamma t)).toReal ≤ |t - x| at hle
       change 2 * x * t - x ^ 2 ≤ t ^ 2 - (riemannianEDist I p (gamma t)).toReal ^ 2
       rw [hpx]
@@ -146,7 +146,7 @@ theorem convexOn_sq_sub_sq_of_sectional_nonnegative_on_minimizing_lenses
             linear_combination -(deriv (deriv w) x) * hden
           _ ≤ _ := mul_le_mul_of_nonneg_right
             ((le_div_iff₀ hden_pos).1 hbound) hdelta_two.le
-      rw [second_deriv_sq_sub_sq hw, hvalue]
+      rw [second_deriv_id_sq_sub_sq hw, hvalue]
       nlinarith [mul_nonneg hdelta.le (sq_nonneg (deriv w x))]
 
 end DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood

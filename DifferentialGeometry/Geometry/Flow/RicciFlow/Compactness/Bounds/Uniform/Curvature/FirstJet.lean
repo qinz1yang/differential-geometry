@@ -488,7 +488,7 @@ private theorem curvConn_le_of
     exact sqrt_scaled hΛ0 (hcomp x v).2
   have hB0 : ∀ v : TangentSpace I x, LB v ≤ S * L₀ v := by
     intro v
-    exact sqrt_scaled hΛ0 (gBase_le_scaled (I := I) (M := M)
+    exact sqrt_scaled hΛ0 (inner_le_scaled_inner_of_metricComparison (I := I) (M := M)
       gBase g₀ hΛ hcomp x v)
   have hA : ∀ v w : TangentSpace I x,
       LB (A v w) ≤ C₀ * LB v * LB w := by
@@ -798,7 +798,7 @@ theorem uniformRmOpOne_of
     exact sqrt_scaled hΛ0 (hcomp x v).2
   have hB0 : ∀ v : TangentSpace I x, LB v ≤ S * L₀ v := by
     intro v
-    exact sqrt_scaled hΛ0 (gBase_le_scaled (I := I) (M := M)
+    exact sqrt_scaled hΛ0 (inner_le_scaled_inner_of_metricComparison (I := I) (M := M)
       gBase g₀ hΛ hcomp x v)
   have hc : L₀ Vc ≤ Cc * L₀ D * L₀ X * L₀ Y * L₀ Z := by
     simpa [L₀, Vc] using hCc x D X Y Z

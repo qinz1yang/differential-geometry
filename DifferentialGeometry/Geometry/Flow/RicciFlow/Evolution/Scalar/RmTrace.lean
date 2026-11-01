@@ -39,7 +39,7 @@ def ScalarRmRicciTraceInFrame
       -ricciNormSqInFrame (I := I) S gInv frame (t : Real) x
 
 omit [SigmaCompactSpace M] in
-theorem scalarRmRicciTraceInFrame_of_rm04_first_trace
+theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}
@@ -95,7 +95,7 @@ theorem scalarRmRicciTraceInFrame_of_rm04_first_trace
     IsLocalFrameOn.toBasisAt_coe] using hmain
 
 omit [SigmaCompactSpace M] in
-theorem scalarRmRicciTraceInFrame_of_rm04_first_trace_regular
+theorem scalarRmRicciTraceInFrame_of_metricRm04_first_trace_regular
     [DecidableEq Idx]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     {u : Set M}

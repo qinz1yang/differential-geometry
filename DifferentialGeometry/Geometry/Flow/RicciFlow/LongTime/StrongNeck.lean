@@ -30,7 +30,7 @@ theorem strong_neck_of_strong_neck_on_window (Hp : DifferentialGeometry.RicciFlo
         ∀ nk, W.alternative = SpatialCanonicalAlternative.neck nk →
           ∃ (U : TopologicalSpace.Opens s.stage.Carrier) (hxU : x ∈ U)
             (a : Icc (0 : ℝ) s.history.horizon)
-            (E : RegularOpenBackwardTrace_O31 s.history (s.history.activeStage a) U)
+            (E : RegularOpenBackwardTraceWithCrossings s.history (s.history.activeStage a) U)
             (S : SolutionOn (I := ThreeModel) (M := U)
               (RealTimeInterval.closed (s.time - (metricScalarAt s.metric x)⁻¹) s.time
                 (sub_le_self _ (inv_nonneg.mpr

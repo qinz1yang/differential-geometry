@@ -76,8 +76,8 @@ theorem outward_slice_comparisonAngle_lt (hsmall : epsilon ≤ spatialNeckContro
     rw [sub_zero, hz, abs_of_pos (by positivity), hcmark] at hr
     nlinarith
   have hscale := spatialNeckScale_pos h p W.scalar_pos
-  have hpair := W.slice_edist_upper hsmall x y (band_mem_core W.epsilon_pos hsmall x hxb)
-    (band_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
+  have hpair := W.slice_edist_upper hsmall x y (mem_spatialNeckClosedCore_of_abs_second_le W.epsilon_pos hsmall x hxb)
+    (mem_spatialNeckClosedCore_of_abs_second_le W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
   have hpairReal := ENNReal.toReal_le_of_le_ofReal
     (by positivity : 0 ≤ 13 / 12 * spatialNeckScale h p * Real.pi) hpair
   apply bufferedNeck_comparisonAngle_lt_pi_div_six hscale
@@ -114,8 +114,8 @@ theorem slice_ediam_le (hEnorm : IsMetricNorm (I := I) h)
   have hyb : |y.val.2| ≤ 5 * Real.pi := by rw [hy]; exact hs
   rw [IsRiemannianManifold.out (I := I),
     ← riemannianEDistOf_eq_riemannianEDist h hEnorm]
-  exact W.slice_edist_upper hsmall x y (band_mem_core W.epsilon_pos hsmall x hxb)
-    (band_mem_core W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
+  exact W.slice_edist_upper hsmall x y (mem_spatialNeckClosedCore_of_abs_second_le W.epsilon_pos hsmall x hxb)
+    (mem_spatialNeckClosedCore_of_abs_second_le W.epsilon_pos hsmall y hyb) (hy.trans hx.symm)
 
 end CompatibleMetric
 

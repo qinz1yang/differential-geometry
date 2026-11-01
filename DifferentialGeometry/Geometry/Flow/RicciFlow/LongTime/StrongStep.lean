@@ -227,7 +227,7 @@ theorem strongAt_newWindow {Kp J : RetainedCoreHistory.{u}} {c : ℝ} {offset : 
   let xK : (Kp.toHistory.stage (Kp.toHistory.activeStage t')).Carrier := s16d_castPoint hst xJ
   have hxK : HEq xK xJ := s16d_castPoint_heq hst xJ
   have hqK : q < metricScalarAt (Kp.toHistory.stageMetric (Kp.toHistory.activeStage t') t') xK := by
-    rw [overlap_scalar_eq hst (A.sliceMetric_shift_heq hhor hfinal t') hxK.symm] at hx
+    rw [metricScalarAt_eq_of_heq hst (A.sliceMetric_shift_heq hhor hfinal t') hxK.symm] at hx
     exact hx
   have hK := strongAt_of_slabs Kp hev hfin t' ht'H hreg xK hqK
   have h1 := strongAtIdx_affine A hfinal hC1 hC2 (Kp.toHistory.activeStage t') t' xK hK
@@ -284,7 +284,7 @@ theorem step_strong {H J Kp : RetainedCoreHistory.{u}}
     let xH : (H.toHistory.stage (H.toHistory.activeStage tH)).Carrier :=
       s16d_castPoint hstage.symm x
     have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
-    have hscal := overlap_scalar_eq hstage (hIJ.sliceMetric_heq tH) hxH
+    have hscal := metricScalarAt_eq_of_heq hstage (hIJ.sliceMetric_heq tH) hxH
     have hregH : H.time (H.toHistory.activeStage tH) < (tH : ℝ) :=
       (prefix_activeTime_eq hIJ tH t rfl).trans_lt hreg
     have hxH' : (ρL tH ^ 2)⁻¹ < metricScalarAt

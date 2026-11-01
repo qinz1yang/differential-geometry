@@ -169,7 +169,7 @@ theorem shrinkingCylinder_chartGramBilin_hasFDerivAt (s : ℝ) (hs : s < 1)
   have hysphere : y.1 ∈ interior (extChartAt (𝓡 2) p.1).target := by
     rw [(isOpen_extChartAt_target (I := 𝓡 2) p.1).interior_eq]
     exact hyprod.1
-  have hB := chart_gram_differentiable
+  have hB := chartGramBilin_extChartAt_symm_differentiableAt_of_mem_interior_target
     (roundMetric (E := EuclideanSpace ℝ (Fin 3)) (n := 2)) p.1 hysphere
   apply (hasFDerivAt_lineProductMetricForm (x := y) hB.hasFDerivAt (2 * (1 - s))).congr_of_eventuallyEq
   filter_upwards [(isOpen_extChartAt_target (I := SpatialNeckCylinderModel) p).mem_nhds hy]

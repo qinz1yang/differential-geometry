@@ -71,7 +71,7 @@ theorem hamiltonBlockPolarized_comm
     calc
       (∑ a, ∑ b, ∑ c, ∑ d, K a b c d * U a b * V c d) =
           ∑ c, ∑ d, ∑ a, ∑ b, K a b c d * U a b * V c d :=
-        sum4Swap _
+        sum_four_swap _
       _ = ∑ c, ∑ d, ∑ a, ∑ b, K c d a b * V c d * U a b := by
         refine Finset.sum_congr rfl fun c _ => ?_
         refine Finset.sum_congr rfl fun d _ => ?_
@@ -80,7 +80,7 @@ theorem hamiltonBlockPolarized_comm
         rw [hK c d a b]
         ring
       _ = ∑ a, ∑ b, ∑ c, ∑ d, K a b c d * V a b * U c d := by
-        rw [sum4Swap]
+        rw [sum_four_swap]
   have hMsum :
       (∑ a, ∑ b, M a b * W a * Z b) =
         ∑ a, ∑ b, M a b * Z a * W b := by

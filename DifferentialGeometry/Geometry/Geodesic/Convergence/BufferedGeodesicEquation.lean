@@ -108,15 +108,15 @@ private instance realFinrankPositive : NeZero (Module.finrank ℝ ℝ) := ⟨by 
 
 private instance realRiemannianContinuous :
     IsContinuousRiemannianBundle ℝ (fun x : ℝ => TangentSpace 𝓘(ℝ, ℝ) x) :=
-  realMetricNorm.isContinuousRiemannianBundle
+  isMetricNorm_euclideanMetric.isContinuousRiemannianBundle
 
 theorem realInverse_isGeodesicAt (q : ℝ) (w : TangentSpace 𝓘(ℝ, ℝ) q) (t : ℝ) :
     let g := euclideanMetric (E := ℝ)
     let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-    IsGeodesicAt g (fun s => j.symm (intrinsicGeodesic g realMetricNorm q w s)) t := by
+    IsGeodesicAt g (fun s => j.symm (intrinsicGeodesic g isMetricNorm_euclideanMetric q w s)) t := by
   let g := euclideanMetric (E := ℝ)
   let j := (Diffeomorph.refl 𝓘(ℝ, ℝ) ℝ ∞).toPartialDiffeomorph
-  apply intrinsicGeodesic_inverse_isGeodesicAt g g realMetricNorm j
+  apply intrinsicGeodesic_inverse_isGeodesicAt g g isMetricNorm_euclideanMetric j
   · intro x hx v w'
     change g.inner x v w' = g.inner x (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x v)
       (mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) id x w')

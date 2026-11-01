@@ -37,7 +37,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
     θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ}
   {Kj : ℕ} {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
 
-def BoundaryDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
+def BoundaryDecompositionV2b.exitsData (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut
     bder κ) (dec : BoundaryDecompositionV2b C) :
     BoundaryExitsData W (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))
       S.packet.cusp.count S.ZeroIdx where
@@ -56,7 +56,7 @@ def BoundaryDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg
   slimPiece := dec.slim.piece
   edgePiece := dec.slim.edgePiece
   remainder := dec.slim.remainder
-  M₁ := C.M₁_BIFc
+  M₁ := C.zeroDomainCuspCoreInteriorComplement
   M₂ := dec.slim.M₂
   zdom := C.actualZeroDomain
   zdef := dec.zero.defFn
@@ -64,10 +64,10 @@ def BoundaryDecompositionV2b.exitsData_LND (C : BoundaryGaf02Chain D Kj Ξ Sg eg
   cuspFront := C.cuspFront
   cuspFn := fun i x => chainBoundaryU C.E i x - 40 * chainBoundaryV C.E i x
 
-def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+def BoundaryLandingExits74b.toKernel {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :
-    BoundaryExitsKernel (dec.exitsData_LND C) S.packet.cusp.component where
+    BoundaryExitsKernel (dec.exitsData C) S.packet.cusp.component where
   Et := X.zc.Et
   labels_eq := X.zc.labels
   zero := X.zc.zero
@@ -102,7 +102,7 @@ def BoundaryLandingExits74b.toKernel_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c
   remainder_eq := rfl
   remainder_sat := geom.pieces.2.2.2.2.2.2.1
 
-theorem BoundaryLandingExits74b.rows_link_LND {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+theorem BoundaryLandingExits74b.rows_link {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     {dec : BoundaryDecompositionV2b C} (X : BoundaryLandingExits74b C dec)
     (geom : BoundaryGeometricExports74b C dec) :
     ∃ Rw : Rows W X.zc.Et,
@@ -117,9 +117,9 @@ theorem BoundaryLandingExits74b.rows_link_LND {C : BoundaryGaf02Chain D Kj Ξ Sg
       (Rw.slim.union = dec.slim.piece ∧
         ∃ σ : Fin Rw.slim.count ≃ Component (dec.slim.K₃ ∩ dec.bases.slimBaseDomain),
           ∀ j, range (Rw.slim.piece j).map = dec.bases.source 2 ∩ C.stageMap 2 ⁻¹' (σ j).1) ∧
-      regionM1 Rw.zero Rw.cusp = C.M₁_BIFc ∧ regionM2 Rw.slim = dec.slim.M₂ ∧
+      regionM1 Rw.zero Rw.cusp = C.zeroDomainCuspCoreInteriorComplement ∧ regionM2 Rw.slim = dec.slim.M₂ ∧
         regionM3 Rw.slim Rw.edge = dec.slim.remainder := by
-  obtain ⟨Rw, hz, hc, hs, -, -, h1, h2, h3⟩ := (X.toKernel_LND geom).rows_link
+  obtain ⟨Rw, hz, hc, hs, -, -, h1, h2, h3⟩ := (X.toKernel geom).rows_link
   exact ⟨Rw, hz, hc, hs, h1, h2, h3⟩
 
 end Bridge

@@ -60,7 +60,7 @@ theorem Gaf02ChainE.ZI_row (Ĉ : Gaf02ChainE P Kj Ξ Γ S eg c cw)
   obtain ⟨-, hΔ, -, -, -, -, he, hT, -, -, -, -, hεr⟩ := Ĉ.toChain.std
   have hT0 : 0 < T := by nlinarith
   have hF : cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i)))) = 0 :=
-    zsp01_original_zero_block_ZI P.toLocalChartPacketsR hT0 (by linarith) (by linarith [hεr.1])
+    original_zero_block_of_large_scale P.toLocalChartPacketsR hT0 (by linarith) (by linarith [hεr.1])
       i hp
   obtain ⟨h1, h2, h3⟩ := Ĉ.zeroBlock_stageOutput_eq_zero_of_chain i hp
   have hout : ∀ st : Fin 3, Ĉ.toChain.stageOut st p (.inr (.inr (.inr (.inl i)))) = 0 := by
@@ -136,7 +136,7 @@ section Final
 
 variable {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem zsp01_row_C14Z_ZSP35
+theorem zero_block_eq_zero_and_close_to_global_map
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM}
     (Ĉ : Gaf02ChainE P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw)

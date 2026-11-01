@@ -90,7 +90,7 @@ namespace BoundaryEarlyOverX
 variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
   (E : BoundaryEarlyOverX Θ χ)
 
-theorem Δ_gt_BSTD2 : 100000000 < E.Δ := by
+theorem one_hundred_million_lt_delta : 100000000 < E.Δ := by
   have h : 100000000 < 100 / E.β₂ := by
     rw [lt_div_iff₀ E.β₂_pos]
     linarith [E.β₂_lt6]
@@ -208,7 +208,7 @@ theorem chi_block :
     0 ≤ E.εr := by
   obtain ⟨hΔ2, hΛ, -, hτ, -, -, -, -, hs, hLΛ⟩ :=
     register_given E.toBoundaryEarlyOver
-  have hΔ := E.Δ_gt_BSTD2
+  have hΔ := E.one_hundred_million_lt_delta
   have hεr := E.εr_pos
   have hεrcap := E.εr_lt_cap
   have hβ3 : E.β 3 < 1 := by
@@ -271,7 +271,7 @@ def BoundaryRegisterPremisesX {Θ : BoundaryProducerThresholds}
     0 ≤ E.εr) ∧
   (E.ϑmin < 1 / 100 ∧ E.ϑmin ≤ χ.ϑ₀)
 
-theorem BoundaryRegisterOverX.premises_BSTD2 {Θ : BoundaryProducerThresholds}
+theorem BoundaryRegisterOverX.premises_with_register_bounds {Θ : BoundaryProducerThresholds}
     {χ : BoundaryChainThresholds} {E : BoundaryEarlyOverX Θ χ} {V : ℝ}
     (R : BoundaryRegisterOverX E V) {m : ℕ} (hm : 1140 * E.Δ ≤ 35 * (m : ℝ)) :
     BoundaryRegisterPremisesX E R m :=
@@ -283,7 +283,7 @@ theorem BoundaryMemberOutputX.premises {Θ : BoundaryProducerThresholds}
     {V : ℝ} {S : BoundaryStandingSequence K A Θ.δStar} {n : ℕ}
     {R : BoundaryRegisterOverX E V} (h : BoundaryMemberOutputX S n R) :
     BoundaryRegisterPremisesX E R (n + 1) :=
-  R.premises_BSTD2 h.2
+  R.premises_with_register_bounds h.2
 
 def chiRequests (χ : BoundaryChainThresholds) : C14StagedRequestsSTG where
   γ _ := χ.γ₀

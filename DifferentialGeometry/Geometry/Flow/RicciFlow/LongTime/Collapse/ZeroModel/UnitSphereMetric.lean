@@ -90,7 +90,7 @@ theorem nonempty_unitSphere_diffeomorph_sphere_or_torus [CompactSpace B] [Connec
     Eq.rec (motive := fun m _ => ManifoldOrientation (𝓡 2) {z : TotalSpace F V // ‖z.2‖ = 1} m)
       O h2
   obtain ⟨g, -, hflat | hpos⟩ := exists_unitSphere_metric hp hn k hK
-  · exact Or.inr (ClosedSurface.nonempty_diffeomorph_torus_of_rm04_eq_zero O2 g hflat)
+  · exact Or.inr (ClosedSurface.nonempty_diffeomorph_torus_of_flat O2 g hflat)
   · exact Or.inl (ClosedSurface.nonempty_diffeomorph_sphere_of_scalar_pos O2 g hpos)
 
 end DifferentialGeometry.Geometry.Collapse.ZeroModel

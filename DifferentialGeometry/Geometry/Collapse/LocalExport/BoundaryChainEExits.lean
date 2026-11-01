@@ -181,8 +181,8 @@ theorem input_error (st : Fin 3) (p : W.Carrier) :
     · change (0 : ℝ) ≤ 3 * Sg 0 / 10
       have := (hN.1 0).2.1
       positivity
-  · exact ⟨(C.g₁_error_lt_V2_BAUGD p).le, hN.2.2.2.2.2.1⟩
-  · exact ⟨(C.g₂_error_lt_V2_BAUGD p).le, hN.2.2.2.2.2.2.2.2.2.2.1⟩
+  · exact ⟨(C.g₁_error_lt_of_augmentedPlane p).le, hN.2.2.2.2.2.1⟩
+  · exact ⟨(C.g₂_error_lt_of_augmentedPlane p).le, hN.2.2.2.2.2.2.2.2.2.2.1⟩
 
 end BoundaryGaf02Chain
 
@@ -197,7 +197,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
 theorem stage_smooth :
     ∀ k : Fin 4, ContMDiff W.model
       𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞ (C.toChain.stage k) := by
-  exact C.toChain.stage_smooth_V2_BAUGD C.std.1 C.std.2.1 C.std.2.2.1 C.std.2.2.2.1
+  exact C.toChain.contMDiff_stage C.std.1 C.std.2.1 C.std.2.2.1 C.std.2.2.2.1
     C.std.2.2.2.2.1 C.std.2.2.2.2.2.1 C.std.2.2.2.2.2.2.1 C.std.2.2.2.2.2.2.2.1
     C.std.2.2.2.2.2.2.2.2.1
 
@@ -206,8 +206,8 @@ theorem stage_error_lt :
       ‖C.toChain.stage k.succ p - S.boundaryOriginalMap p‖ < c k * S.rho p := by
   intro k p
   fin_cases k
-  · exact C.toChain.g₁_error_lt_V2_BAUGD p
-  · exact C.toChain.g₂_error_lt_V2_BAUGD p
+  · exact C.toChain.g₁_error_lt_of_augmentedPlane p
+  · exact C.toChain.g₂_error_lt_of_augmentedPlane p
   · exact C.toChain.E_error_lt p
 
 theorem small_marker_zero :

@@ -39,7 +39,7 @@ private def metricPairing0213 : Equiv.Perm (Fin 4) where
   right_inv i := by fin_cases i <;> rfl
 
 omit [I.Boundaryless] [T2Space M] in
-theorem exists_metric_orthonormal_basis_two
+theorem exists_orthonormalBasis_of_finrank_two
     (g : SmoothRiemannianMetric I M) (x : M)
     (hdim : Module.finrank Real E = 2) :
     ∃ basis : Module.Basis (Fin 2) Real (TangentSpace I x),
@@ -249,7 +249,7 @@ theorem metricRicciAt_eq_half_metricScalarAt_smul_metric_of_finrank_eq_two
     (n := (∞ : WithTop ℕ∞))
       (by decide : (3 : WithTop ℕ∞) ≤ (∞ : WithTop ℕ∞))
   classical
-  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two
     (I := I) g x hdim
   let Rm := fun X Y Z W : TangentSpace I x =>
     metricRm04StandardAt (I := I) (M := M) g x X Y Z W
@@ -406,7 +406,7 @@ theorem metricRm04StdAt_eq_scalar_div_two_of_finrank_eq_two
       D.toCore
   let : InnerProductSpace Real (TangentSpace I x) :=
     @InnerProductSpace.ofCore Real (TangentSpace I x) _ _ _ D.toCore.toCore
-  obtain ⟨basis, horth⟩ := exists_metric_orthonormal_basis_two (I := I) g x hdim
+  obtain ⟨basis, horth⟩ := exists_orthonormalBasis_of_finrank_two (I := I) g x hdim
   have hinner (a b : TangentSpace I x) : inner Real a b = g.inner x a b := by
     change D.inner a b = g.inner x a b
     exact TangentMetricData.inner_eq (tangentMetricData (I := I) g x) a b

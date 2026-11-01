@@ -76,7 +76,7 @@ theorem M₁_subset_closure_interior {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    C.toChain.M₁_BIFc ⊆ closure (interior C.toChain.M₁_BIFc) :=
+    C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ closure (interior C.toChain.zeroDomainCuspCoreInteriorComplement) :=
   compl_interior_subset_closure_interior (C.isClosed_zeroCuspUnion hrd hrd4 hrdc hprem hθ)
 
 theorem slimBaseDomain_regular {Bs : Bases C.toChain}
@@ -109,7 +109,7 @@ theorem exists_slimChartIntervals {Bs : Bases C.toChain}
   have hmaps : MapsTo (C.toChain.stageMap 2) (Bs.source 2) (Bs.base 2) :=
     fun p hp => Bs.image_eq 2 ▸ mem_image_of_mem _ hp
   have hKB : C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs) ∪
-      C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ⊆ Bs.base 2 := by
+      C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ⊆ Bs.base 2 := by
     refine union_subset ?_ ?_
     · rintro _ ⟨_, ⟨q, ⟨j, hj, h1, h2⟩, rfl⟩, rfl⟩
       exact hmaps (Bs.slim_original_subset q j hj h1 h2)
@@ -117,7 +117,7 @@ theorem exists_slimChartIntervals {Bs : Bases C.toChain}
       exact hmaps hp.2
   have hKfront : Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
       C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs) ∪
-        C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) :=
+        C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) :=
     Z.relFrontier_slimBaseDomain_subset.trans subset_union_right
   obtain ⟨m, ch, lo, hi, hab, hdist, hdisj, hcpt, hsub, hKint, hreg⟩ :=
     At.exists_cover_union_generic_inline hKc hKB finite_empty

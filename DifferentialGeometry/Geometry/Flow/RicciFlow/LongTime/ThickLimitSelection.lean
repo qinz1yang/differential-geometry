@@ -17,7 +17,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_dyadic_approximation_of_error_control {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (β : ℝ → ℝ)
     (hreq :
@@ -229,7 +229,7 @@ theorem hpi03_discrete_from_beta_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
   · intro h0 p hp
     exact ((hSj 0).2.1 h0 p hp).trans (congrFun hst0 p)
 
-theorem hpi03_discrete_from_endS_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_dyadic_approximation_of_end_sequence {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar a : ℝ)
     (S : LatePointSequence F)
     (Φ : PointedRiemannianConvergenceMaps S.pointedSeq (modelPointed H) id)
@@ -372,7 +372,7 @@ theorem hpi03_discrete_from_endS_O54 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ (h0 : 2 ^ 0 * T ∈ Icc (2 ^ 0 * T) (2 ^ (0 + 1) * T)),
           ∀ p ∈ riemannianBallOf H.metric H.basepoint (4 * ρ 0), HEq (f 0 _ h0 p) (sliceApprox S H Φ i p) := by
   obtain ⟨β, hβ, hβ0, ⟨I, hI⟩, hstep⟩ := hEndS
-  obtain ⟨βη, hβη, hβη0, Tth, hTth⟩ := hpi03_discrete_from_beta_O54 F H wstar a β
+  obtain ⟨βη, hβη, hβη0, Tth, hTth⟩ := exists_dyadic_approximation_of_error_control F H wstar a β
     (hstep_of_window_beta F H wstar a hLTF04 β hβ hβ0 hstep)
   refine ⟨βη, hβη, hβη0, Tth, I, fun i hi T hT hTpos hTth' => ?_⟩
   subst hT

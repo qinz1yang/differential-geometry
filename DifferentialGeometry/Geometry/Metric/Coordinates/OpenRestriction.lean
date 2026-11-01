@@ -16,7 +16,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem chartBasisVec_open
+theorem chartBasisVecFiber_open
     (U : Opens M) (a x : U)
     (hx : (x : M) ∈ (chartAt H (a : M)).source)
     (i : Fin (Module.finrank ℝ E)) :
@@ -38,7 +38,7 @@ theorem chartGramMatrix_restrictOpen
     (i j : Fin (Module.finrank ℝ E)) :
     chartGramMatrix (g.restrictOpen U) a x i j = chartGramMatrix g (a : M) (x : M) i j := by
   rw [chartGramMatrix_apply, chartGramMatrix_apply, SmoothRiemannianMetric.restrictOpen_inner,
-    chartBasisVec_open U a x hx i, chartBasisVec_open U a x hx j]
+    chartBasisVecFiber_open U a x hx i, chartBasisVecFiber_open U a x hx j]
 
 end DifferentialGeometry.Tensor.Coordinates
 

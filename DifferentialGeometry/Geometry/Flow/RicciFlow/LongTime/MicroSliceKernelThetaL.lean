@@ -25,7 +25,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {δ : ℝ → ℝ}
 
 theorem micro_slice_scalar_bound_thetaL (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
-    (hP4 : hasExplicitConeToleranceBound Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : P5Linked_O13 Hp)
+    (hP4 : hasExplicitConeToleranceBound Hp) (Ctime : ℝ≥0) (hP2 : hasUniformScalarTimeDerivativeBound Hp Ctime) (hP5 : hasEventuallyLinkedCanonicalWindows Hp)
     (w : ℝ) (hw : 0 < w) (A : ℝ) (hA : 0 < A) (Cq θ : ℝ) (hθ : 0 < θ) :
     ∃ Q Λ Dcap T : ℝ, 1 ≤ Q ∧ 1 ≤ Λ ∧ StandardCap.transitionEnd < Dcap ∧
     ∀ s : RegularSlice F.observation, T ≤ s.time →
@@ -80,7 +80,7 @@ theorem micro_slice_scalar_bound_thetaL (Hp : DifferentialGeometry.RicciFlow.Lon
         rw [this] at hi; exact hi))
   refine ⟨p, records, hpd, hpn, hpf, hpc, (le_max_right _ _).trans hRp', fun i hi b => hlink _ _ b, ?_⟩
   intro p₀ y r hr hsec hvol hy hqy hΛy hΛt hρ hnot z hz
-  have hm := sliceSlabR_metric_time_O3 F s
+  have hm := sliceSlab_metric_time F s
   have hrad := Hp.parameters.neckRadius_pos s.time s.positive.le
   have hq : 0 < (Hp.parameters.neckRadius s.time ^ 2)⁻¹ := by positivity
   have hloc := hvolκ s.stage.Carrier s.metric p₀ r hr hsec hvol y hy

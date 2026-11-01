@@ -27,10 +27,10 @@ include hL0 hL1 in
 theorem torCentres_ncard_le (hR : 0 < R) (x : Tor Λ) :
     (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 * 401 := by
   have h := DifferentialGeometry.FlatTorus.TorusPeriods.ncard_le
-    (torusPeriods_FXC1 Λ) hR N hL0 hL1 x
-  dsimp only [torusPeriods_FXC1, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
+    (toFlatTorusPeriods Λ) hR N hL0 hL1 x
+  dsimp only [toFlatTorusPeriods, DifferentialGeometry.FlatTorus.TorusPeriods.centres,
     DifferentialGeometry.FlatTorus.TorusPeriods.dist] at h ⊢
-  rw [centres_image_FXC1 Λ R N] at h
+  rw [torCentres_eq_image Λ R N] at h
   change (torCentres Λ R N ∩ {j | dist x j < 200 * R}).ncard ≤ 401 ^ 2 at h
   simpa only [pow_two] using h
 

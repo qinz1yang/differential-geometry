@@ -38,7 +38,7 @@ private theorem mappedMetricQuadratic_continuousOn
   exact ((X.term (L.subseq (k i))).isSolution.smoothMetric.coeff_cont _ _ _).mono
     (hsub.trans (L.window_subset_carrier hle _))
 
-theorem symmetricBilin_polarization {V : Type*}
+theorem symmetric_bilinear_polarization {V : Type*}
     [NormedAddCommGroup V] [NormedSpace ℝ V] (B : V →L[ℝ] V →L[ℝ] ℝ)
     (hB : ∀ v w, B v w = B w v) (v w : V) :
     B v w = (B (v + w) (v + w) - B v v - B w w) / 2 := by
@@ -120,10 +120,10 @@ theorem slabComparison_metricCoeff_tendsto
     change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
       B (F w) (F w)) / 2
     rw [F.map_add]
-    exact symmetricBilin_polarization B
+    exact symmetric_bilinear_polarization B
       (((X.term (L.subseq (k i))).S.base.metric t).symm (L.maps.partialDiffeomorph (k i) x))
       (F v) (F w)
-  have hlimit := symmetricBilin_polarization ((g t).inner x) ((g t).symm x) v w
+  have hlimit := symmetric_bilinear_polarization ((g t).inner x) ((g t).symm x) v w
   have h := (((hquad (v + w)).sub (hquad v)).sub (hquad w)).div_const 2
   rw [funext hpolar, hlimit]
   exact h
@@ -141,7 +141,7 @@ theorem slabComparison_metricCoeff_continuousOn
     (slabComparison_metricQuadratic_tendstoUniformlyOn L hle hcomp hab hsub x u).continuousOn
       (Filter.Eventually.of_forall (mappedMetricQuadratic_continuousOn L k hle hsub x u)).frequently
   exact (((hquad (v + w)).sub (hquad v)).sub (hquad w)).div_const 2 |>.congr
-    (fun t _ => symmetricBilin_polarization ((g t).inner x) ((g t).symm x) v w)
+    (fun t _ => symmetric_bilinear_polarization ((g t).inner x) ((g t).symm x) v w)
 
 theorem IsSlabLimit.metricCoeff_continuousOn
     (L : StaticTerminalLimit X depthBound) {delta : ℝ} {hd : 0 < delta}

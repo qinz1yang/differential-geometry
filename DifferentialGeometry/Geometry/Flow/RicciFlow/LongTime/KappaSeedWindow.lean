@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ClosedTermCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ParabolicRescale
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J10WireStayProdP6JW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6J11HgapWireJ11S
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstExitStayEstimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FreshSeedKappa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

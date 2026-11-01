@@ -77,7 +77,7 @@ theorem sphere_globalFaces_zero_subset_frontier (f : (sphereGlobalFacesW sphereJ
   rw [(sphereGlobalFacesW sphereJunctions).face_eq f]
   exact Rows.baseTrace_subset_frontier _ _
 
-theorem sphere_globalFaces_zero_iff_GTR {c : (sphereRowsW sphereJunctions).circle.Base}
+theorem sphere_globalFaces_fn_eq_zero_iff_mem_baseTrace {c : (sphereRowsW sphereJunctions).circle.Base}
     (hc : c ∈ (sphereRowsW sphereJunctions).circle.cbase)
     {f : (sphereGlobalFacesW sphereJunctions).Face} :
     (sphereGlobalFacesW sphereJunctions).fn f c = 0 ↔

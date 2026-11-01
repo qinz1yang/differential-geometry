@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BoundaryCasesP6S
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundaryTimeControl
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceBridge
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GapTopAdapter

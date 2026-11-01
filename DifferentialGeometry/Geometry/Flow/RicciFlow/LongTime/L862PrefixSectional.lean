@@ -32,7 +32,7 @@ theorem fixedHI_prefix
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
       (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + v1) x)
     (slice_history_fixedHI Hp s v')
 

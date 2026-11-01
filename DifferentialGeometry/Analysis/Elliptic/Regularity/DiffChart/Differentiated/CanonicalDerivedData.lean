@@ -79,7 +79,7 @@ private lemma chartTarget_diff_K_α_subset_target (α : M) :
       chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma weakPartial_ae_zero_on_open_of_ae_zero_on_open
+lemma weakPartial_ae_zero_of_ae_eq_zero_on_open
     {Ω U : Set EuclN} (hΩ_open : IsOpen Ω) (hU_open : IsOpen U)
     (hU_sub : U ⊆ Ω)
     {f w : EuclN → ℝ}
@@ -143,7 +143,7 @@ private lemma vol_restrict_complement_absCont_chartTarget (α : M) :
     (MeasureTheory.Measure.restrict_mono
       (chartTarget_diff_K_α_subset_target (I := I) (M := M) α) le_rfl)
 
-lemma base_u_chart_aeEq_chartPushed
+lemma uChart_ae_eq_chartPushed
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g) :
@@ -199,7 +199,7 @@ private lemma base_u_chart_ae_zero_off_K_α
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).uChart y = 0 := by
   classical
-  have h_aeEq := base_u_chart_aeEq_chartPushed (I := I) (M := M) g α hu_h
+  have h_aeEq := uChart_ae_eq_chartPushed (I := I) (M := M) g α hu_h
   have h_abs := vol_restrict_complement_absCont_chartTarget
     (I := I) (M := M) (α := α)
   have h_aeEq_restrict := h_abs.ae_le h_aeEq
@@ -313,7 +313,7 @@ lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     locallyIntegrableOn_of_locally_memLp_two (α := α) (f := D.weakPartial i)
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
   have hf_ae := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α hu_h
-  exact weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  exact weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := i) h_isWeak hw_li hf_ae
 
 private lemma chartPushed_first_weak_partial_ae_zero_off_K_α
@@ -359,7 +359,7 @@ private lemma chartPushed_first_weak_partial_ae_zero_off_K_α
       h_w1p i
   have hw_li := locallyIntegrableOn_of_memLp_two_global (α := α)
     h_chosen_memLp
-  exact weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  exact weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := i) h_isWeak hw_li h_pushed_zero
 
 private lemma chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement_support
@@ -404,11 +404,11 @@ private lemma chosenSecondPartialChartPushedU_ae_zero_on_chart_target_complement
       h_g_i_memW1p j
   have hw_li := locallyIntegrableOn_of_memLp_two_global (α := α)
     h_chosen_second_memLp
-  exact weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  exact weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li h_g_i_ae_zero
 
 omit [SigmaCompactSpace M] in
-lemma base_f_chart_locally_memLp
+lemma fChart_memLp_on_compact
     (g : SmoothRiemannianMetric I M) (α : M)
     {u_h : H1Compl (I := I) (M := M) g}
     (hu_h : u_h ∈ laplacianDomain (I := I) (M := M) g)
@@ -451,7 +451,7 @@ lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
   have h_fc_li : LocallyIntegrableOn D.fChart U
       (volume : Measure EuclN) :=
     locallyIntegrableOn_of_locally_memLp_two (α := α) (f := D.fChart)
-      (fun K' hK' hK'_in => base_f_chart_locally_memLp (I := I) (M := M) g α
+      (fun K' hK' hK'_in => fChart_memLp_on_compact (I := I) (M := M) g α
         hu_h hK' hK'_in)
   have h_density_contOn : ContinuousOn (densityOnEuclid (I := I) g α) Ω :=
     densityOnEuclid_continuousOn (I := I) g α
@@ -466,7 +466,7 @@ lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
       intro y hy; apply hr_subset
       rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
     have hB_subset_Ω : B ⊆ Ω := fun y hy => hU_sub (hB_subset_U hy)
-    have h_fchart_K_memLp := base_f_chart_locally_memLp (I := I) (M := M) g α
+    have h_fchart_K_memLp := fChart_memLp_on_compact (I := I) (M := M) g α
       hu_h hB_compact hB_subset_Ω
     have hB_meas : MeasurableSet B := hB_compact.isClosed.measurableSet
     have h_density_memLp_top := (h_density_contOn.mono hB_subset_Ω).memLp_top_of_isCompact (μ := volume)
@@ -628,7 +628,7 @@ private lemma chosenFChartDeriv_ae_zero_off_K_α
   have hw_li := locallyIntegrableOn_of_memLp_two_global (α := α) h_global
   have h_base_fc_ae := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
     (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
-  exact weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  exact weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := l) h_isWeak hw_li h_base_fc_ae
 
 private lemma fChartEffectiveNumerator_ae_zero_off_K_α
@@ -1018,7 +1018,7 @@ theorem derived_chart_variational_identity
         D_base.fChart y * ψ y) ((volume : Measure EuclN).restrict Ω) := by
       apply integrable_mul_compact_local
       intro K' hK' hK'_in
-      have h_fc_K := base_f_chart_locally_memLp (I := I) (M := M) g α
+      have h_fc_K := fChart_memLp_on_compact (I := I) (M := M) g α
         (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
         hK' hK'_in
       have h_coef_memLp_top := ((densityDerivOnEuclid_continuousOn (I := I) g α l).mono

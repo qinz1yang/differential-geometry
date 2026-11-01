@@ -45,7 +45,7 @@ theorem conformalBasisAt_orthonormal (g : SmoothRiemannianMetric I M)
   intro i j
   rw [conformalBasisAt_apply, conformalBasisAt_apply, conformalMetricOfContDiff_inner]
   simp only [map_smul, smul_apply, smul_eq_mul, hBij]
-  have he := conformal_exp_cancel (F x)
+  have he := exp_two_mul_mul_exp_neg_sq (F x)
   by_cases hij : i = j
   · simp only [hij, delta3, ↓reduceIte, mul_one]
     nlinarith [he]

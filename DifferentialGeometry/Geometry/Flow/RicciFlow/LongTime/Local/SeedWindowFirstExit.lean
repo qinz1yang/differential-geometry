@@ -33,7 +33,7 @@ theorem ObservedHistory.firstExit_distance_closed (H : ObservedHistory.{u})
         riemannianEDistOf ((H.event e).incoming.flow.base.metric t) p q +
           ENNReal.ofReal ((8 / ℓ) * (t - s)) := by
     intro s has hst hgood
-    exact edist_le_add_of_endpoint_ricci_solution_C11D (H.event e).incoming.flow
+    exact edist_le_add_of_local_ricci_upper_bound (H.event e).incoming.flow
       (H.event e).incoming.equation hst hℓ
       (fun _ hr => ⟨(ha.trans has).trans hr.1, lt_of_le_of_lt hr.2 ht⟩)
       (fun _ hr => ⟨(ha.trans has).trans_lt hr.1, hr.2.trans ht⟩) p q

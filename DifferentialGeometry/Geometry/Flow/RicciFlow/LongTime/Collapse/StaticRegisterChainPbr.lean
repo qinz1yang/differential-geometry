@@ -6,9 +6,9 @@ import DifferentialGeometry.Geometry.Fibration.StageFirstScale
 import DifferentialGeometry.Geometry.Fibration.StageNearApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
 import DifferentialGeometry.Geometry.Fibration.StageChainEdp01
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainComplete
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainInstance
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4ChainComplete
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
 
 set_option autoImplicit false
 
@@ -36,7 +36,7 @@ theorem static (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
         ∃ M : ClosedModel (Wseq m) (gseq m),
@@ -52,14 +52,14 @@ theorem static (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
                   R.stage.e R.stage.c (stageCwAt R.stage),
                 C.sel = sel ∧ ∀ p : M.X,
                   |C.scale p - F.ρ p| ≤
-                    closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+                    closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
                       F.ρ p ∧
                   (∀ v : TangentSpace 𝓘(ℝ, E3) p, |mvfderiv 𝓘(ℝ, E3) C.scale p v| ≤
-                    closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.scale.Λ *
+                    closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.scale.Λ *
                       Real.sqrt (M.gX.inner p v v)) ∧
                   0 < C.scale p := by
   obtain ⟨T, hT⟩ := register_yields_chain K hK A hA Wseq gseq hf hg
-  refine ⟨T, hT.1, exists_closedRegisterV4 (earlyDataShared K) T, fun R => ?_⟩
+  refine ⟨T, hT.1, exists_closedStaticRegister (earlyDataShared K) T, fun R => ?_⟩
   obtain ⟨εr, δ', Λz, δc, hδ⟩ := (hT.2.2.2.2.2 R).2
   refine ⟨εr, δc, Λz, fun m hm => ?_⟩
   obtain ⟨M, F, hF⟩ := hδ.2.2 m hm
@@ -81,7 +81,7 @@ theorem reduction (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x
         closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)) ∧
         ¬ Good (Wseq m)) ∧
       ∃ T : ClosedStaticThresholds (earlyDataShared K),
-        PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+        PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
         Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),

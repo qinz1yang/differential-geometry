@@ -140,7 +140,7 @@ theorem injective_mfderiv_extChartAt {p y : M} (hy : y ∈ (extChartAt 𝓘(ℝ,
   exact e.injective
 
 omit [FiniteDimensional ℝ E] in
-theorem mdifferentiableAt_extChartAt_R8 {p y : M} (hy : y ∈ (extChartAt 𝓘(ℝ, E) p).source) :
+theorem mdifferentiableAt_extChartAt {p y : M} (hy : y ∈ (extChartAt 𝓘(ℝ, E) p).source) :
     MDifferentiableAt 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) p) y :=
   ((contMDiffOn_extChartAt (I := 𝓘(ℝ, E)) (x := p) (n := ∞)).mdifferentiableOn
     (by simp)).mdifferentiableAt (by
@@ -154,7 +154,7 @@ theorem fderiv_chart_comp {p : M} {f : ℂ → M} {z : ℂ}
     fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (f w)) z =
       (show E →L[ℝ] E from mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) p) (f z)).comp
         (show ℂ →L[ℝ] E from mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) f z) := by
-  have h := mfderiv_comp z (mdifferentiableAt_extChartAt_R8 hz) hf
+  have h := mfderiv_comp z (mdifferentiableAt_extChartAt hz) hf
   have h2 : mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (extChartAt 𝓘(ℝ, E) p ∘ f) z =
       fderiv ℝ (fun w => extChartAt 𝓘(ℝ, E) p (f w)) z := mfderiv_eq_fderiv
   exact h2.symm.trans h

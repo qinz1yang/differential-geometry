@@ -43,18 +43,18 @@ variable {D : BoundaryAugmentedData S S.emptySlots} {Kj : ℕ} {Ξ Sg eg c cw : 
     letI := S.family.instMetricC
     S.family.zero.centres = ∅)
 
-theorem emptyDecomposition_five_domains_BCF03 :
+theorem emptyDecomposition_five_domains_cover_and_disjoint :
     (C.emptyInitialCores hz0).union ∪ C.cuspCores ∪
-        (C.emptySlimChoice_BIF hc hF hz0).piece ∪ (C.emptySlimChoice_BIF hc hF hz0).edgePiece ∪
-        (C.emptySlimChoice_BIF hc hF hz0).remainder = univ ∧
+        (C.emptyBoundarySlimChoice hc hF hz0).piece ∪ (C.emptyBoundarySlimChoice hc hF hz0).edgePiece ∪
+        (C.emptyBoundarySlimChoice hc hF hz0).remainder = univ ∧
       Disjoint (interior ((C.emptyInitialCores hz0).union ∪ C.cuspCores))
-        (interior (C.emptySlimChoice_BIF hc hF hz0).piece) ∧
-      Disjoint (interior (C.emptySlimChoice_BIF hc hF hz0).edgePiece)
-        (interior (C.emptySlimChoice_BIF hc hF hz0).remainder) :=
-  ⟨(C.emptySlimChoice_BIF hc hF hz0).five_domains_cover_BCF03,
-    (BoundaryCompactSlimChoice.five_domains_interiors_BCF03
-      (Z := C.emptyInitialCoresSat hc hF hz0) (C.emptySlimChoice_BIF hc hF hz0)).1,
-    (C.emptySlimChoice_BIF hc hF hz0).disjoint_interior_edgePiece_remainder_BCF03⟩
+        (interior (C.emptyBoundarySlimChoice hc hF hz0).piece) ∧
+      Disjoint (interior (C.emptyBoundarySlimChoice hc hF hz0).edgePiece)
+        (interior (C.emptyBoundarySlimChoice hc hF hz0).remainder) :=
+  ⟨(C.emptyBoundarySlimChoice hc hF hz0).five_domains_cover,
+    (BoundaryCompactSlimChoice.five_domains_interiors_pairwise_disjoint
+      (Z := C.emptyInitialCoresSat hc hF hz0) (C.emptyBoundarySlimChoice hc hF hz0)).1,
+    (C.emptyBoundarySlimChoice hc hF hz0).disjoint_interior_edgePiece_remainder⟩
 
 end BoundaryGaf02Chain
 

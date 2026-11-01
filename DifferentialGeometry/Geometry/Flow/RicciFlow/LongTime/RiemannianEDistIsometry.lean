@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkErrNaturalitySource
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HPS02CkIsometry_O19
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CkIsometry
 import DifferentialGeometry.Geometry.Metric.PullbackCompleteness
 
 set_option autoImplicit false

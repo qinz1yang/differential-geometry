@@ -42,7 +42,7 @@ theorem cfs15ModulusAt_congr {k K : ℕ} {B Γ : ℝ} {Ξ Ξ' : ℝ → ℝ} (h 
   rw [h] at e
   exact e
 
-theorem closedModulusV3_atV2_VAL3 (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
+theorem closedModulus_spec (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ)
     (hΓ1 : Γ < cfs15Range (gafStageDim j) K) :
     Cfs15ModulusAt (gafStageDim j) K (5 / 3) (closedModulus K j) Γ :=
   cfs15ModulusAt_congr (by simp only [closedModulus, hΓ1, ↓reduceIte])
@@ -51,7 +51,7 @@ theorem closedModulusV3_atV2_VAL3 (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ
 theorem closedModulus_pos (K : ℕ) (j : Fin 3) {Γ : ℝ} (hΓ : 0 < Γ) :
     0 < closedModulus K j Γ := by
   by_cases h : Γ < cfs15Range (gafStageDim j) K
-  · obtain ⟨m, hm⟩ := (closedModulusV3_atV2_VAL3 K j hΓ h).1
+  · obtain ⟨m, hm⟩ := (closedModulus_spec K j hΓ h).1
     rw [hm]
     positivity
   · simp only [closedModulus, h, ↓reduceIte]
@@ -105,11 +105,11 @@ theorem closedEarlyData_fields (K : ℕ) :
   refine ⟨le_rfl, (le_max_left _ _).trans (le_max_right _ _),
     ((le_max_left _ _).trans (le_max_right _ _)).trans (le_max_right _ _),
     ((le_max_right _ _).trans (le_max_right _ _)).trans (le_max_right _ _), le_max_right _ _,
-    fun j => ?_, fun st j => closedModulusV3_atV2_VAL3 K j (st.Γ_pos j)
+    fun j => ?_, fun st j => closedModulus_spec K j (st.Γ_pos j)
       (st.Γ_lt_cfs15Range j), fun j => le_rfl⟩
   obtain ⟨hθ, -, -⟩ := cfs15Range_spec (gafStageDim j) K
   exact ⟨_, hθ, closedModulus_tendsto K j,
-    fun Γ hΓ hΓ1 => closedModulusV3_atV2_VAL3 K j hΓ hΓ1⟩
+    fun Γ hΓ hΓ1 => closedModulus_spec K j hΓ hΓ1⟩
 
 theorem closedEarlyData_stage_ranges {K : ℕ} (st : ClosedStage (closedEarlyData K)) :
     (0 < st.Γ 0 ∧ st.Γ 0 < 1 ∧ 0 < st.Sig 0 ∧ st.Sig 0 < st.Γ 0 / 200 ∧
@@ -121,8 +121,8 @@ theorem closedEarlyData_stage_ranges {K : ℕ} (st : ClosedStage (closedEarlyDat
     (0 < st.Γ 2 ∧ st.Γ 2 < 1 ∧ 0 < st.Sig 2 ∧ st.Sig 2 < st.Γ 2 / 200 ∧
       st.Sig 2 < st.Γ 2 ^ 3 / (100 * sgpGraphBound) ∧ 0 < st.e 2 ∧ st.e 2 < 1 / 100 ∧
       st.e 2 < st.Γ 2 * st.Sig 2 / 100) :=
-  ⟨st.tcp06_range_VAL3 (fun _ => le_rfl), st.range (fun _ => le_rfl),
-    st.sgp06_range_VAL3 (fun _ => le_rfl)⟩
+  ⟨st.stage_zero_range (fun _ => le_rfl), st.range (fun _ => le_rfl),
+    st.stage_two_range (fun _ => le_rfl)⟩
 
 theorem ClosedModel.nonempty_orientation {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) :

@@ -97,7 +97,7 @@ private lemma two_product_sum_le
 
 omit [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] in
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma u_contDiffOn_goodSet
+lemma contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet
     (α : M) (B : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) :
     ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
@@ -142,7 +142,7 @@ private lemma u_and_fderiv_u_bound
   have hU_open : IsOpen G :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞ u G :=
-    u_contDiffOn_goodSet (I := I) α B
+    contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B
   have hfd_cd : ContDiffOn ℝ ∞ (fderiv ℝ u) G := by
     have h_le : (∞ : WithTop ℕ∞) + 1 ≤ ∞ := by rw [ENat.coe_top_add_one]
     exact hu_cd.fderiv_of_isOpen hU_open h_le
@@ -220,7 +220,7 @@ theorem intrinsic_piece_fderiv_bound
   have hU_open : IsOpen G :=
     chartLeviCivitaGoodSet_image_isOpen (I := I) α
   have hu_cd : ContDiffOn ℝ ∞ u G :=
-    u_contDiffOn_goodSet (I := I) α B
+    contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B
   have hu_diff : DifferentiableAt ℝ u x :=
     ((hu_cd.differentiableOn (by simp)) x hx_mem).differentiableAt
       (hU_open.mem_nhds hx_mem)

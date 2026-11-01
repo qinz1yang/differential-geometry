@@ -32,8 +32,8 @@ section At
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
-  (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 abbrev rows3 :
     StageCutRows74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut :=
@@ -41,7 +41,7 @@ abbrev rows3 :
     (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr) (S.slimExitAt3 B hT hεr A hK))
     edge final
 
-theorem label_at_JN74 (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+theorem edge_disk_subset_residual_face (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (e : (S.rows3 B hT hεr A hK edge final).edge.EdgeEnd) :
     ∃ Fl : (S.rows3 B hT hεr A hK edge final).slimPieces.ResidualFace,
@@ -69,7 +69,7 @@ theorem label_at_JN74 (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     obtain ⟨y, ⟨h1, h2⟩, hy⟩ := hz'
     exact ⟨y, h1, h2, hy⟩
   rcases hcases with ⟨k, hk⟩ | ⟨k, b, hyC, hfree⟩
-  · obtain ⟨i, Fm, hdiskF, hunsh⟩ := S.zero_label_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)
+  · obtain ⟨i, Fm, hdiskF, hunsh⟩ := S.exists_unmatched_zero_boundary_face_of_edge_disk B hT hεr A (S.zsp02SmoothExit74 hεr)
       (S.rows3 B hT hεr A hK edge final) e k hk
     exact ⟨Sum.inl ⟨Sum.inl ⟨i, Fm⟩, hunsh⟩, hdiskF⟩
   · have hF3 : (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints := by

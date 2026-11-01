@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OfNarrowTuple
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedProfileDefs
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SurgeryNoShortcutDisjC11SP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceLeftWindowCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SurgeryNoShortcutDisjoint
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceLeftWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.ODE.CrossingComparison

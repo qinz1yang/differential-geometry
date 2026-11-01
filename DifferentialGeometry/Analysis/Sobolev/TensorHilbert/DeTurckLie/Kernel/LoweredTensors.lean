@@ -220,7 +220,7 @@ omit [SigmaCompactSpace M] in
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma contMDiff_deTurckLieConnectionDifferenceDerivativeLoweredScalar (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     {V0 W p q : Π b : M, TangentSpace I b}
     (hV0 : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% V0))
     (hW : ContMDiff I (I.prod 𝓘(ℝ, E)) ∞ (T% W))
@@ -245,12 +245,12 @@ lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (g₀ g₁ g_
 omit [CompactSpace M] [I.Boundaryless] in
 omit [NeZero (Module.finrank ℝ E)] in
 omit [SigmaCompactSpace M] in
-lemma deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma contMDiffAt_deTurckLieConnectionDifferenceDerivativeLoweredScalar (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (V0 V1 V2 V3 : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) (x₀ : M) :
     ContMDiffAt I 𝓘(ℝ, ℝ) ∞
       (fun x : M =>
         g₀.inner x (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (V1 x) (V2 x) (V3 x)) (V0 x)) x₀ := by
-  have hglob := deTurckLieConnectionDifferenceDerivativeLoweredScalar_global (I := I) (M := M) g₀ g₁ g_bg
+  have hglob := contMDiff_deTurckLieConnectionDifferenceDerivativeLoweredScalar (I := I) (M := M) g₀ g₁ g_bg
     (V0 := fun b => V1 b) (W := fun b => V0 b) (p := fun b => V2 b) (q := fun b => V3 b)
     V1.contMDiff V0.contMDiff V2.contMDiff V3.contMDiff
   exact hglob.contMDiffAt
@@ -278,7 +278,7 @@ private theorem deTurckLieConnectionDifferenceDerivativeLoweredCovec_section_con
       (fun x : M => g₀.inner x
         (connectionDifferenceCovDerivOp (I := I) g₁ g_bg x (Y (σ 1) x) (Y (σ 2) x) (Y (σ 3) x))
         (Y (σ 0) x)) x₀ :=
-    deTurckLieConnectionDifferenceDerivativeLoweredScalar_contMDiffAt (I := I) (M := M) g₀ g₁ g_bg
+    contMDiffAt_deTurckLieConnectionDifferenceDerivativeLoweredScalar (I := I) (M := M) g₀ g₁ g_bg
       (Y (σ 0)) (Y (σ 1)) (Y (σ 2)) (Y (σ 3)) x₀
   refine hscalar.congr_of_eventuallyEq ?_
   have h_base₁ : ∀ᶠ x in 𝓝 x₀, x ∈ e₁.baseSet := e₁.open_baseSet.mem_nhds he₁

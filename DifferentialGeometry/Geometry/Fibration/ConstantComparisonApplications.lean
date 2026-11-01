@@ -18,7 +18,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem opNorm_lt_of_pointwise_KA4 {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+theorem opNorm_lt_of_pointwise {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X) {R : ℝ} (hR : 0 < R)
     {x : X} {k : ℕ} (F : TangentSpace 𝓘(ℝ, E3) x →L[ℝ] EuclideanSpace ℝ (Fin k)) {c θ : ℝ}
     (hc : 0 ≤ c) (hcθ : c < θ) (hF : ∀ w, ‖F w‖ ≤ c * Real.sqrt (R⁻¹ ^ 2 * g.inner x w w)) :
@@ -34,7 +34,7 @@ theorem opNorm_lt_of_pointwise_KA4 {X : Type} [MetricSpace X] [ChartedSpace E3 X
     exact hF w
   exact hle.trans_lt hcθ
 
-theorem tcp03_circle_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_chart_comparison_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -63,6 +63,6 @@ theorem tcp03_circle_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
   obtain ⟨A, hA, -, htc⟩ := hrow P hΛ hΔ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hβ2 hγ hσL i hi j hj
     hmeet
   refine ⟨A, hA, fun x hx => ⟨(htc x hx).1.trans_lt (by linarith), ?_⟩⟩
-  exact opNorm_lt_of_pointwise_KA4 g (hρ i) _ (by linarith) (by linarith) (htc x hx).2
+  exact opNorm_lt_of_pointwise g (hρ i) _ (by linarith) (by linarith) (htc x hx).2
 
 end DifferentialGeometry.Geometry.Collapse

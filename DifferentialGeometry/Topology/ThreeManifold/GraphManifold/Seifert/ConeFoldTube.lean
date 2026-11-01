@@ -430,7 +430,7 @@ theorem tubeOf_discMap_eq [Fact ((0 : ℝ) < 1)] (x : ModelCoordinates) :
   refine Prod.ext (ULift.ext ?_) rfl
   change 3 * discMap (planeOf x) * (Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) =
     3 * discMap ((Circle.exp (2 * Real.pi * c.a * x 2) : ℂ) * planeOf x)
-  rw [screwLiftDisc_phase]
+  rw [discMap_circle_mul]
   ring
 
 end ConeFilling

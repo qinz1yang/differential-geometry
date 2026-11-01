@@ -190,7 +190,7 @@ private theorem boundaryPortMatchedCollar_source {S : CompactCarrier.{u}}
   simp only [mem_univ, true_and]
   rfl
 
-theorem boundaryPortPullback {S : CompactCarrier.{u}}
+theorem boundaryPort_orientation_symm {S : CompactCarrier.{u}}
     (c : PartialDiffeomorph halfCollarModel S.model
       (Torus × EuclideanHalfSpace 1) S.Carrier ∞)
     (hc : c.source = halfCollarSource)
@@ -226,7 +226,7 @@ private theorem boundaryPortOpposite_reversing {S : CompactCarrier.{u}}
   refine ⟨L, R, fun v => rfl, fun v => rfl, ?_⟩
   change Orientation.map (Fin 3) L.symm (S.orientation.orientation (l p.val)) =
     -Orientation.map (Fin 3) R.symm (S.orientation.orientation (r p.val))
-  rw [boundaryPortPullback l hl OL hOL p, boundaryPortPullback r hr OR hOR p, he]
+  rw [boundaryPort_orientation_symm l hl OL hOL p, boundaryPort_orientation_symm r hr OR hOR p, he]
   rfl
 
 private theorem boundaryPortNegative_map {E F H : Type*}
@@ -308,12 +308,12 @@ private theorem exists_boundaryPortCollarMatching {S : CompactCarrier.{u}}
         -Orientation.map (Fin 3) (A.trans R).symm (S.orientation.orientation (r1 p.val))
       have hLo : Orientation.map (Fin 3) L.symm
           (S.orientation.orientation (l p.val)) = OR.orientation p := by
-        exact (boundaryPortPullback l hl OL hOL p).trans
+        exact (boundaryPort_orientation_symm l hl OL hOL p).trans
           (congrArg (fun o : ManifoldOrientation halfCollarModel surgeryHalfDomain 3 =>
             o.orientation p) hsame)
       have hRo : Orientation.map (Fin 3) R.symm
           (S.orientation.orientation (r0 q.val)) = OR.orientation q :=
-        boundaryPortPullback r0 hr0 OR hOR q
+        boundaryPort_orientation_symm r0 hr0 OR hOR q
       have hn : Orientation.map (Fin 3) A (OR.orientation p) = -OR.orientation q := ha p
       exact hLo.trans ((boundaryPortNegative_map A R (OR.orientation p) (OR.orientation q)
         (S.orientation.orientation (r0 q.val)) hRo hn).trans

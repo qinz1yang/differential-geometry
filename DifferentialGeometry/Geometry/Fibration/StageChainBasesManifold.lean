@@ -76,7 +76,7 @@ theorem linearChartedSpace_chartAt_apply {H E : Type*} [NormedAddCommGroup H]
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ∀ y : W, ∃ k : H →L[ℝ] E, ∀ z : W, chartAt E y z = k z.1 :=
   fun y => ⟨κ (linearChartIdx_R74 W O hcov y), fun _ => rfl⟩
 
@@ -113,7 +113,7 @@ open scoped Classical in
 def finalCorestrict (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st)) :
     X → ↥(C.finalBase st) := fun p =>
   if h : p ∈ gafStageDomain5 P.toLocalChartPackets st then
-    ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p), B.later.mapsTo_final st h⟩
+    ⟨(gafStageQ P.toLocalChartFamily P.zero st).starProjection (C.E p), B.later.mapsTo_base st h⟩
   else y₀
 
 theorem finalCorestrict_val (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.finalBase st))
@@ -138,7 +138,7 @@ theorem finalCorestrict_cont (B : Gaf02Bases C R) (st : Fin 3) (y₀ : ↥(C.fin
       ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) ∞
         (fun q => (B.finalCorestrict st y₀ q : BlockSpace
           (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²))) p := by
-  have hv := ((B.later.final_smooth st).contMDiffAt (x := p)).congr_of_eventuallyEq
+  have hv := ((B.later.contMDiff_projection st).contMDiffAt (x := p)).congr_of_eventuallyEq
     (B.finalCorestrict_eventuallyEq st y₀ hp)
   refine ⟨Topology.IsInducing.subtypeVal.continuousAt_iff.mpr hv.continuousAt, hv⟩
 

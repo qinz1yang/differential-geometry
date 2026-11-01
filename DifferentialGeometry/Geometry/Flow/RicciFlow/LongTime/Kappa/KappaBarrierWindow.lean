@@ -145,7 +145,7 @@ theorem windowBarrier_slice {P : OrientedThreeStage.{u}} {g : P.Metric}
     (s : Icc (0 : ℝ) R.toHistory.horizon) (q : (R.toHistory.stageAt s).Carrier)
     (hvE : Real.sqrt ((t : ℝ) - s) ≤ E)
     (hcost : sliceCost R Bf t s x q < (A : WithTop ℝ)) :
-    IsRegularMinimizerEndpoint_C11Q R Bf t s x q := by
+    IsRegularMinimizerEnd R Bf t s x q := by
   have hΛ : 0 < params.recenterConstant :=
     lt_of_lt_of_le (by norm_num) params.recenterConstant_ge_four
   obtain ⟨ha₀, hinit, -⟩ := windowBarrierA₀_spec P g

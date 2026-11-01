@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ScalarBadSequenceCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SpineInterfacesC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBadSequence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpineInterfaces
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -121,8 +121,8 @@ theorem fine_constants_for_spine {Γ Γf : ClosedBirthConstants}
     C1ceil.{u} Γf ≤ C1P6.{u} p6X1std.{u} Γ ∧
       C2ceil.{u} Γf ≤ C2P6.{u} p6X2std.{u} Γ ∧
       Γf.Ctime ≤ p6Ctime.{u} Γ ∧ Γ.epsilon ≤ coneAccuracy :=
-  ⟨hfine.2.1.trans (C1ceil_le_C1P6_C11GT6 p6X1std.{u} Γ),
-    hfine.2.2.1.trans (C2ceil_le_C2P6_C11GT6 p6X2std.{u} Γ),
+  ⟨hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling p6X1std.{u} Γ),
+    hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling p6X2std.{u} Γ),
     hfine.2.2.2.trans (Ctime_le_p6Ctime Γ), Γ.epsilon_cone⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

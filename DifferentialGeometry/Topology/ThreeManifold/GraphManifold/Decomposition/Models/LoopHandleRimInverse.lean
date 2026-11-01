@@ -27,7 +27,7 @@ private theorem handleScale_pos : (0 : ℝ) < 1 / 16 := by norm_num
 
 private theorem handleScale_le : (1 / 16 : ℝ) ≤ 1 / 8 := by norm_num
 
-theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
+theorem neckRim_mem_neckDomain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     neckRim (1 / 16) (θ, v) ∈ neckDomain (1 / 16) := by
   have hθ := norm_planeOfCircle_eq_one θ
   have hx := abs_lt.mp hv.1
@@ -44,7 +44,7 @@ theorem handleRim_neck_domain (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 
 private theorem handleRim_neckFlip_mem (b : Bool) (θ : Circle) {v : ℝ × ℝ} (hv : v ∈ rimBox 2) :
     neckFlip b (neckRim (1 / 16) (θ, v)) ∈ loopHandleChart.source := by
   rw [loopHandleChart_source]
-  exact neckFlip_mapsTo handleScale_pos handleScale_le b (handleRim_neck_domain θ hv)
+  exact neckFlip_mapsTo handleScale_pos handleScale_le b (neckRim_mem_neckDomain θ hv)
 
 private theorem handleRim_point (b : Bool) (θ : Circle) (v : ℝ × ℝ) :
     loopHandleChart (neckFlip b (neckRim (1 / 16) (θ, v))) =

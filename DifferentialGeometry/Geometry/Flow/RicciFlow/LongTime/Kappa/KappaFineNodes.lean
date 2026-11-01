@@ -444,7 +444,7 @@ theorem nonempty_pre841Data_of_retention {P : OrientedThreeStage.{u}} {g : P.Met
     (weightedMinBoundEndScaled_of_nodeData N.params N.records N.Ctime hnode) hK3
     (fun _ _ => le_rfl)
   have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)
   have hloc : LocalKappaSupply F N.params.delta (diagonalAccuracy N.params.delta)
       N.params.neckRadius :=
     localKappaP6B_of_reducedVolumeScaled hK5

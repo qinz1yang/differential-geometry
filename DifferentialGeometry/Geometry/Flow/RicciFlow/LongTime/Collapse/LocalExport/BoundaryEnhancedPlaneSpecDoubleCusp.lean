@@ -119,6 +119,6 @@ theorem doubleCusp_boundaryEnhancedPlaneSpec
     ?_⟩
   refine (h10 Lmax y1 y2 y3 y4 βd εN z1 z2 z3).mono fun n hn => ?_
   obtain ⟨oM, ⟨S⟩⟩ := hn
-  exact ⟨oM, S, exists_boundaryEnhancedPlaneSpec_stored_BAUGC S Γ sg eg⟩
+  exact ⟨oM, S, exists_boundaryEnhancedPlaneSpec_withScaleKept_all_stages S Γ sg eg⟩
 
 end DifferentialGeometry.Geometry.Collapse

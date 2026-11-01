@@ -46,7 +46,7 @@ theorem sqDist_zero_eq (r : ℝ) (z : ℂ) : sqDist 0 r z = (‖z‖ - r) * (‖
   ring
 
 variable {B} in
-theorem bandProfile_eq_zero_iff_XPI {z : ℂ} :
+theorem bandProfile_eq_zero_iff {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z = 0 ↔ ‖z‖ = B.r0 ∨ ‖z‖ = B.r1 := by
   rw [sqDist_zero_eq, sqDist_zero_eq]
   have h0 : ‖z‖ + B.r0 ≠ 0 := by linarith [norm_nonneg z, B.r0_pos]
@@ -59,7 +59,7 @@ theorem bandProfile_eq_zero_iff_XPI {z : ℂ} :
   · rintro (h | h) <;> simp [h]
 
 variable {B} in
-theorem bandProfile_nonpos_iff_XPI {z : ℂ} :
+theorem bandProfile_nonpos_iff {z : ℂ} :
     sqDist 0 B.r0 z * sqDist 0 B.r1 z ≤ 0 ↔ (‖z‖ - B.r0) * (‖z‖ - B.r1) ≤ 0 := by
   rw [sqDist_zero_eq, sqDist_zero_eq]
   have h0 : 0 < ‖z‖ + B.r0 := by linarith [norm_nonneg z, B.r0_pos]
@@ -70,9 +70,9 @@ theorem bandProfile_nonpos_iff_XPI {z : ℂ} :
   exact ⟨fun h => nonpos_of_mul_nonpos_left h hp, fun h => mul_nonpos_of_nonpos_of_nonneg h hp.le⟩
 
 variable {B} in
-theorem mem_bandSet_iff_XPI {p : PlaneLift.{0} × Circle} :
+theorem mem_bandSet_iff {p : PlaneLift.{0} × Circle} :
     p ∈ bandSet B ↔ (‖p.1.down‖ - B.r0) * (‖p.1.down‖ - B.r1) ≤ 0 :=
-  bandProfile_nonpos_iff_XPI
+  bandProfile_nonpos_iff
 
 theorem between_bounds {ρ : ℝ} (h : (ρ - B.r0) * (ρ - B.r1) ≤ 0) : 1 / 2 ≤ ρ ∧ ρ ≤ 3 := by
   rcases le_total B.r0 B.r1 with hle | hle
@@ -132,7 +132,7 @@ instance bandSecondCountable : SecondCountableTopology (BandPiece B) :=
 
 theorem bandSet_subset : bandSet B ⊆ productSet.{0} 2 := by
   intro p hp
-  have hb := between_bounds B (mem_bandSet_iff_XPI.mp hp)
+  have hb := between_bounds B (mem_bandSet_iff.mp hp)
   exact (mem_planarSet_iff (Or.inl rfl) p.1).mpr ((mem_planarModel_two _).mpr ⟨hb.2, hb.1⟩)
 
 instance bandCompact : CompactSpace (BandPiece B) := by
@@ -173,7 +173,7 @@ theorem norm_bandPoint (s : Icc (0 : ℝ) 1) (u : Circle) :
 
 def bandProductMap (q : Torus × Icc (0 : ℝ) 1) : BandPiece B :=
   ⟨(ULift.up ((bandRadius B q.2) • planarTwist B.twist (q.1.1 : ℂ)), q.1.2), by
-    apply (mem_bandSet_iff_XPI (B := B)).mpr
+    apply (mem_bandSet_iff (B := B)).mpr
     change (‖(bandRadius B q.2) • planarTwist B.twist (q.1.1 : ℂ)‖ - B.r0) *
       (‖(bandRadius B q.2) • planarTwist B.twist (q.1.1 : ℂ)‖ - B.r1) ≤ 0
     rw [norm_bandPoint]
@@ -190,7 +190,7 @@ theorem norm_bandProductMap (q : Torus × Icc (0 : ℝ) 1) :
 
 theorem bandPiece_norm_between (p : BandPiece B) :
     (‖p.val.1.down‖ - B.r0) * (‖p.val.1.down‖ - B.r1) ≤ 0 :=
-  (mem_bandSet_iff_XPI (B := B) (p := p.val)).mp (Subtype.property (p : bandSet B))
+  (mem_bandSet_iff (B := B) (p := p.val)).mp (Subtype.property (p : bandSet B))
 
 theorem bandPiece_norm_bounds (p : BandPiece B) :
     1 / 2 ≤ ‖p.val.1.down‖ ∧ ‖p.val.1.down‖ ≤ 3 :=
@@ -380,15 +380,15 @@ theorem range_bandPiece :
   · rintro ⟨p, rfl⟩
     exact bandPiece_norm_between B p
   · intro hx
-    refine ⟨(⟨x.val, (mem_bandSet_iff_XPI (B := B) (p := x.val)).mpr hx⟩ : bandSet B), ?_⟩
+    refine ⟨(⟨x.val, (mem_bandSet_iff (B := B) (p := x.val)).mpr hx⟩ : bandSet B), ?_⟩
     exact Subtype.ext rfl
 
 variable {B} in
-theorem band_boundary_iff_XPI {p : BandPiece B} :
+theorem bandPiece_isBoundaryPoint_iff {p : BandPiece B} :
     (𝓡∂ 3).IsBoundaryPoint p ↔ ‖p.val.1.down‖ = B.r0 ∨ ‖p.val.1.down‖ = B.r1 := by
   erw [SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓘(ℝ, ℂ).prod (𝓡 1)) (n := 2)
     finrank_planeCircleModel (contMDiff_bandFn B) 0 (bandFn_regular B)]
-  exact bandProfile_eq_zero_iff_XPI
+  exact bandProfile_eq_zero_iff
 
 def bandEndRadius (b : Bool) : ℝ := if b then B.r1 else B.r0
 
@@ -430,7 +430,7 @@ theorem band_boundary_eq :
       range (bandEnd B false) ∪ range (bandEnd B true) := by
   rw [bandEnd_range B false, bandEnd_range B true]
   ext p
-  exact band_boundary_iff_XPI
+  exact bandPiece_isBoundaryPoint_iff
 
 theorem bandEnd_in_boundary (b : Bool) :
     range (bandEnd B b) ⊆ (𝓡∂ 3).boundary (BandPiece B) := by
@@ -449,7 +449,7 @@ theorem continuous_bandCoord : Continuous (bandCoord B) :=
 
 theorem bandCoord_of_boundary {p : BandPiece B} (hp : (𝓡∂ 3).IsBoundaryPoint p) :
     bandCoord B p = 0 ∨ bandCoord B p = 1 := by
-  rcases band_boundary_iff_XPI.mp hp with h | h
+  rcases bandPiece_isBoundaryPoint_iff.mp hp with h | h
   · left
     simp [bandCoord, h]
   · right
@@ -463,7 +463,7 @@ theorem bandCoord_bandEnd (b : Bool) (t : Torus) :
   · simp [bandEndRadius, div_self B.sub_ne]
 
 variable {B} in
-theorem bandCoord_eq_iff_XPI {p : BandPiece B} {b : Bool} :
+theorem bandCoord_eq_iff {p : BandPiece B} {b : Bool} :
     bandCoord B p = (if b then 1 else 0) ↔ ‖p.val.1.down‖ = bandEndRadius B b := by
   rw [bandCoord]
   cases b
@@ -524,7 +524,7 @@ theorem bandEnd_component (b : Bool) :
   apply Set.Subset.antisymm
   · intro p hp
     rw [bandEnd_range]
-    apply (bandCoord_eq_iff_XPI (B := B) (b := b)).mp
+    apply (bandCoord_eq_iff (B := B) (b := b)).mp
     exact (bandEnd_coord_const_XPI (bandCoord B) (continuous_bandCoord B)
       isPreconnected_connectedComponentIn (fun q hq => bandCoord_of_boundary B (hsub hq))
       hp hmem).trans (bandCoord_bandEnd B b (1, 1))
@@ -571,7 +571,7 @@ theorem range_bandEnd_map (b : Bool) :
       have hx2 : ‖x.val.1.down‖ = bandEndRadius B b := hx
       rw [hx2]
       cases b <;> simp [bandEndRadius]
-    let q : BandPiece B := (⟨x.val, (mem_bandSet_iff_XPI (B := B) (p := x.val)).mpr hx'⟩ : bandSet B)
+    let q : BandPiece B := (⟨x.val, (mem_bandSet_iff (B := B) (p := x.val)).mpr hx'⟩ : bandSet B)
     have hq : q ∈ range (bandEnd B b) := by
       rw [bandEnd_range]
       exact hx

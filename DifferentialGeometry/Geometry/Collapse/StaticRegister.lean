@@ -141,7 +141,7 @@ structure ClosedThresholds (D : ClosedEarlyData) where
   circleUp : ClosedStage D → ℝ → ℝ → ℝ → ℝ
   circleUp_pos : ∀ st θs θe θ₂, 0 < circleUp st θs θe θ₂
   lc18 : ℝ
-  lc18_pos : 0 < lc18
+  beta3UpperBound_pos : 0 < lc18
   β₂Up : ClosedStage D → ClosedCircleRequests → ℝ → ℝ
   β₂Up_pos : ∀ st ci β₃, 0 < β₂Up st ci β₃
   ΔLow : ClosedStage D → ClosedCircleRequests → ℝ → ℝ → ℝ
@@ -242,11 +242,11 @@ structure ClosedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : Close
   Λ_pos : 0 < scale.Λ
   Λ_lt : scale.Λ < T.scaleUp st circle excl err
   regScale_L : closedLongLength excl * scale.Λ < 1 / 10 ^ 5
-  regScale_100 : 100 * excl.Δ * scale.Λ < 1 / 10 ^ 8
+  regScale_delta : 100 * excl.Δ * scale.Λ < 1 / 10 ^ 8
   regScale_Cρ : closedScaleConstant D T st * excl.Δ * scale.Λ < 1 / 10 ^ 6
   regScale_e : excl.Δ * scale.Λ < st.e 0 / (1000 * D.C 0)
   regScale_two : 100 * (2 * 10 ^ 6) * excl.Δ * scale.Λ < 1
-  lfr29_Λ : scale.Λ < err.s' / (10 ^ 8 * excl.Δ ^ 2)
+  scale_lt_errorBound_div_exclusionScale_sq : scale.Λ < err.s' / (10 ^ 8 * excl.Δ ^ 2)
   w_pos : 0 < scale.w
   w_lt : scale.w < min (T.wUp st circle excl err scale.Λ) euclideanThreeUnitBallVolume
   b_pos : 0 < split.b
@@ -343,7 +343,7 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
   obtain ⟨E, hE, hEl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   obtain ⟨δ, hδ, hδl⟩ := exists_pos_lt (lt_min (show 0 < θ₂ ^ 2 / 10 ^ 8 by positivity) hcu)
   let ci : ClosedCircleRequests := ⟨θs, θe, θ₂, γ, E, δ⟩
-  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.lc18_pos
+  obtain ⟨β₃, hβ₃, hβ₃l⟩ := exists_pos_lt T.beta3UpperBound_pos
   obtain ⟨β₂, hβ₂, hβ₂l⟩ := exists_pos_lt
     (lt_min (T.β₂Up_pos st ci β₃) (show (0 : ℝ) < 1 / 10 ^ 6 by norm_num))
   obtain ⟨Δ, hΔ⟩ := exists_gt_max (max (10 ^ 6) (max (100 / β₂) (T.ΔLow st ci β₃ β₂)))
@@ -408,8 +408,8 @@ theorem exists_closedLater (D : ClosedEarlyData) (T : ClosedThresholds D) (st : 
     ε₀_pos := hε₀, ε₀_lt := hε₀l, τ_pos := hτ, τ_lt := (lt_min_iff.mp hτl).1
     τ_Δ := ?_, μ_pos := hμ, μ_lt := hμl, b'_pos := hb', b'_lt := hb'l
     s'_pos := hs', s'_lt := hs'l, s_pos := hs, s_lt := hsl
-    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, regScale_100 := ?_, regScale_Cρ := ?_
-    regScale_e := ?_, regScale_two := ?_, lfr29_Λ := hΛ7
+    Λ_pos := hΛ, Λ_lt := hΛ1, regScale_L := ?_, regScale_delta := ?_, regScale_Cρ := ?_
+    regScale_e := ?_, regScale_two := ?_, scale_lt_errorBound_div_exclusionScale_sq := hΛ7
     w_pos := hw, w_lt := hwl, b_pos := hb, b_lt := hbl, β₁_pos := hβ₁, β₁_lt := hβ₁l
     T₀_ge := le_rfl, V_eq := rfl, tail_ge := le_max_left _ _
     H_gt := ?_

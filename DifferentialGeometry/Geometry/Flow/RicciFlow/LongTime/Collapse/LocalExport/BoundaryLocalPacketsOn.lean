@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsFinal
+import DifferentialGeometry.Geometry.Collapse.SelectedZeroCoresWithCircleCharts
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryLocalPacketsOn
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsFinal
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.LocalChartPacketsExistence
 
 set_option autoImplicit false
 

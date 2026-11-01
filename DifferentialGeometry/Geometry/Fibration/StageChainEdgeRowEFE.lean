@@ -66,7 +66,7 @@ theorem continuous_edgeBlockProj (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) :
 theorem contMDiff_edgeBlockProj (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²)) ∞
-      Ĉ.edgeBlockProj := A.proj.final_smooth 1
+      Ĉ.edgeBlockProj := A.proj.contMDiff_stageProjection 1
 
 theorem contMDiff_edgeValB (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
     (A : SmoothStageBasesOn74 Ĉ.toChain) :

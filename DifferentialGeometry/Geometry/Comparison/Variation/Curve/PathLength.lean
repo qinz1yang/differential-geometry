@@ -76,7 +76,7 @@ private lemma continuousOn_g_speedSq_velocityWithin
   intro t _ht
   rfl
 
-lemma speedSqrt_integrableOn_Icc_of_C1
+lemma integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
     (g : SmoothRiemannianMetric I M) {η : ℝ → M} {a b : ℝ} (hab : a ≤ b)
     (hη : ContMDiffOn 𝓘(ℝ, ℝ) I 1 η (Set.Icc a b)) :
     MeasureTheory.IntegrableOn
@@ -167,7 +167,7 @@ theorem riemannianEDist_le_arcLength_of_enorm_eq
     riemannianEDist I (γ a) (γ b) ≤ ENNReal.ofReal (Variation.arcLength (I := I) g γ a b) := by
   exact (riemannianEDist_le_pathELength hγ rfl rfl hab).trans_eq
     (pathELength_eq_arcLength_of_enorm_eq (I := I) g hab
-      ((speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ).mono_set Ioo_subset_Icc_self)
+      ((integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ).mono_set Ioo_subset_Icc_self)
       hEnorm)
 
 end ENorm

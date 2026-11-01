@@ -1,6 +1,6 @@
 import Mathlib.LinearAlgebra.Dimension.Finrank
 import DifferentialGeometry.Analysis.Convex.Tensor02PositiveSemidefiniteCone
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Metric.QuadraticBounds.Nullspace
 
 set_option autoImplicit false

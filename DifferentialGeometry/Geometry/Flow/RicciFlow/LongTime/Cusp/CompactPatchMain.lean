@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.CompactPatchKernel
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.CompactPatchPatch
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -22,7 +22,7 @@ variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.R
   {f : (t : ℝ) → T₀ ≤ t → Hm.Carrier → (postStage F.observation t).Carrier}
   {X : Type v} [TopologicalSpace X]
 
-theorem exists_window_CPD6 [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ₀ : ℝ}
+theorem exists_event_window [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ₀ : ℝ}
     (hτ₀ : T₀ ≤ τ₀)
     (hpt : ∀ y : X, ∃ (x₀ : Hm.Carrier) (p : PersistentModelPatch F Hm T₀ α domain f τ₀ x₀),
       ι y ∈ p.neighborhood) :
@@ -86,7 +86,7 @@ theorem exists_window_CPD6 [CompactSpace X] (ι : C(X, Hm.Carrier)) (x : X) {τ�
   · intro t ht
     exact mem_iInter.mpr fun k => ⟨mem_iInter.mp ht.1 k, ht.2⟩
 
-theorem kernel_const_Ici_pointwise_CPD6 [CompactSpace X] [PreconnectedSpace X]
+theorem kernel_const_Ici_pointwise [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, Hm.Carrier))
     (hpt : ∀ τ : ℝ, T₀ ≤ τ → ∀ y : X, ∃ (x₀ : Hm.Carrier)
       (p : PersistentModelPatch F Hm T₀ α domain f τ x₀), ι y ∈ p.neighborhood)
@@ -99,7 +99,7 @@ theorem kernel_const_Ici_pointwise_CPD6 [CompactSpace X] [PreconnectedSpace X]
     rw [IsLocallyConstant.iff_eventually_eq]
     intro τ0
     obtain ⟨W, J, N, F', L', hFL, D, hWo, hτW, hτJ, hJord, hWJ⟩ :=
-      exists_window_CPD6 (f := f) (α := α) (domain := domain) ι x τ0.2 (hpt τ0.1 τ0.2)
+      exists_event_window (f := f) (α := α) (domain := domain) ι x τ0.2 (hpt τ0.1 τ0.2)
     filter_upwards [(hWo.preimage continuous_subtype_val).mem_nhds hτW] with τ hτ
     exact D.kernel_const hJord mc hm x (hWJ ⟨hτ, τ.2⟩) hτJ
   have : PreconnectedSpace (Ici T₀) := isPreconnected_iff_preconnectedSpace.mp isPreconnected_Ici
@@ -112,7 +112,7 @@ section Cores
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {X : Type v} [TopologicalSpace X]
 
-theorem kernel_const_Ici_compact_CPD6 (cores : PersistentHyperbolicCores F K)
+theorem kernel_const_Ici_compact (cores : PersistentHyperbolicCores F K)
     (i : Fin cores.count) [CompactSpace X] [PreconnectedSpace X]
     (ι : C(X, (cores.model i).Carrier))
     (hdom : ∀ t (ht : cores.start ≤ t) (y : X), ι y ∈ cores.domain i t)
@@ -120,7 +120,7 @@ theorem kernel_const_Ici_compact_CPD6 (cores : PersistentHyperbolicCores F K)
     (hm : ∀ t ht y, mc t ht y = cores.map i t ht (ι y)) (x : X) {s t : ℝ}
     (hs : cores.start ≤ s) (ht : cores.start ≤ t) :
     (FundamentalGroup.map (mc s hs) x).ker = (FundamentalGroup.map (mc t ht) x).ker :=
-  kernel_const_Ici_pointwise_CPD6 (F := F) (domain := cores.domain i) (f := cores.map i)
+  kernel_const_Ici_pointwise (F := F) (domain := cores.domain i) (f := cores.map i)
     (α := cores.accuracy) ι
     (fun τ hτ y => ⟨ι y, (cores.static_patches i τ hτ (ι y) (hdom τ hτ y)).some,
       (cores.static_patches i τ hτ (ι y) (hdom τ hτ y)).some.mem_neighborhood⟩) mc hm x hs ht

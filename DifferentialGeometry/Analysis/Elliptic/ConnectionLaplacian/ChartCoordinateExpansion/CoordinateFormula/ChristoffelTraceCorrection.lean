@@ -549,7 +549,7 @@ theorem christoffelTrace_correction_eq_T₀_linear
     let q : Fin (Module.finrank ℝ E) → ℝ :=
       fun m => covDerivLowerOrderTerm (I := I) (M := M) g r s T₀ α m Idx Jdx y
     have hCov : ∀ m, v m = p Idx Jdx m + q m :=
-      fun m => chart_α_proj_covRS_T₀_at_chartBasisVec_eq_euclidPartial_plus_lower
+      fun m => tensorChartComponentProjection_covariantDerivative_chartBasisVec_eq_euclidPartial_add_lowerOrder
         (I := I) (M := M) g r s α T₀ m Idx Jdx hb
     have hLower : ∀ m,
         q m = ∑ I' : Fin r → Fin (Module.finrank ℝ E),

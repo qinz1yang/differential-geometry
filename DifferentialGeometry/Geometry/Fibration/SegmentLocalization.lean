@@ -78,7 +78,7 @@ theorem cgpMarkerCutoff_scale
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
     (i : CGPMarkerIndex L) (p : X) (hp : 0 < cgpMarkerCutoff L i p) :
     3 * ρ (cgpMarkerCentre L i) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre L i) / 4 := by
-  refine (fc26_row L Z hΔ hσs hσs1 hΛ hsmall).1 i p ?_
+  refine (retained_cloud_marker_radius_bounds L Z hΔ hσs hσs1 hΛ hsmall).1 i p ?_
   rw [cgpMarker, ← blockMarkerCLM_apply, (cgpGlobalMap_markerBlock L Z i p).2]
   exact mul_pos (hρ _) hp
 

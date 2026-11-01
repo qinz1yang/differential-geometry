@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.P2AdapterImportedMorreyHC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.ConfinedMorreyDiskExistence
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.Regularity.ProfileInteriorRank
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Topology.LoopSpace.WeaklyMonotone.Fibers
@@ -18,11 +18,11 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem cutoff_P2A_eq_cutoff_KP (a r : ℝ) :
+theorem smoothCutoff_eq_barrierProfile_cutoff (a r : ℝ) :
     cutoff_P2A a r = DifferentialGeometry.Geometry.Metric.BarrierProfile.cutoff a r :=
   rfl
 
-theorem canonicalPositiveDomainMetric_P2A_eq_KP
+theorem canonicalPositiveDomainMetric_eq
     {E M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     [TopologicalSpace M] [ChartedSpace E M] [IsManifold 𝓘(ℝ, E) ∞ M] [T2Space M]
     (g : SmoothRiemannianMetric 𝓘(ℝ, E) M) (a : ℝ) (ha : 0 < a) (ρ : M → ℝ)

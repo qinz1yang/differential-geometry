@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ShallowPointPickC11PT
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PickedCenterNeighborhoodBounds
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

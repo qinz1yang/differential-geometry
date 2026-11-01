@@ -62,7 +62,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       rw [hab] at hs
       exact (hs.1.trans hs.2).false
   | succ n =>
-      obtain ⟨i, hi⟩ := exists_fin_segment (Nat.succ_pos n) t ht.monotone
+      obtain ⟨i, hi⟩ := exists_mem_Icc_of_monotone (Nat.succ_pos n) t ht.monotone
         ht0 htlast ⟨hs.1.le, hs.2.le⟩
       by_cases hleft : s = t i.castSucc
       · have hi0 : i ≠ 0 := by
@@ -188,7 +188,7 @@ theorem lRegularizedAction_minimizer_differentiable_and_acceleration_eq_on_inter
       rw [hab] at hs
       exact (hs.1.trans hs.2).false
   | succ n =>
-      obtain ⟨i, hi⟩ := exists_fin_segment (Nat.succ_pos n) t ht.monotone
+      obtain ⟨i, hi⟩ := exists_mem_Icc_of_monotone (Nat.succ_pos n) t ht.monotone
         ht0 htlast ⟨hs.1.le, hs.2.le⟩
       by_cases hleft : s = t i.castSucc
       · have hi0 : i ≠ 0 := by

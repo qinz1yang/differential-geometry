@@ -156,7 +156,7 @@ theorem tensorChartComponent_wkpNormChart_le
               (‖S‖₊ : ℝ≥0∞) :=
       mul_le_mul_of_nonneg_right h_const_le (by exact zero_le)
     exact h_per.trans h_envelope_le
-  · rw [wkpNormChart_tensorChartComponentScalar_eq_zero_of_inactive
+  · rw [wkpNormChart_tensorChartComponentScalar_eq_zero_of_notMem_activeFinset
       (I := I) (M := M) g r s hα S.toCcTensor Idx Jdx]
     exact zero_le
 

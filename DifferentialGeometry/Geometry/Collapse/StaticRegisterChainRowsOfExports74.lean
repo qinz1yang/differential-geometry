@@ -20,7 +20,7 @@ local notation "ℝ²" => EuclideanSpace ℝ (Fin 2)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
+theorem exists_rows_link_of_geometricExports_of_stageRowsLink {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
@@ -31,7 +31,7 @@ theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
     (G : ClosedGeometricExports74 S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLinkAt74 S B G.choice Rw := by
   obtain ⟨Rw, L⟩ := hJ1 G.stages.A G.stages.cut
-    (G.stages.geometry G.slim G.edge G.final G.faces G.rims)
+    (G.stages.geometry G.slim G.edge G.remainder G.faces G.rims)
   have hz : ZeroLink M.ψ.toEquiv Rw.zero S.zeroDom74 S.zeroInner74 S.zeroOuter74
       S.zero :=
     L.zeroSlim.zero_eq.symm ▸ G.zero.link
@@ -59,7 +59,7 @@ theorem closed_rows_of_geometric_exports_at74_of_assembler {K : ℕ}
         (stageSet G.stages.circle_ident G.stages.cut.C₁).trans
           (congrArg (fun C => M.ψ '' (S.chain.toGaf02ChainE.cutQ 0 ⁻¹' C))
             G.stages.cut_C₁)
-      exact hD3.symm.trans (G.final.facts.saturation.trans hcr)
+      exact hD3.symm.trans (G.remainder.facts.saturation.trans hcr)
     exact M.ψ.toEquiv.injective.image_injective h1
   exact ⟨Rw, ⟨hz, hslim, hedge,
     circleLink_of_stage L.circle G.stages.circle_ident G.stages.cut_circleOpen
@@ -75,7 +75,7 @@ theorem closed_rows_of_chain_outputs74_of_assembler {K : ℕ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (G : ClosedGeometricExports74 S B) :
     ∃ Rw : Rows W (BoundaryTori.empty W), ClosedRowsLink S B Rw := by
-  obtain ⟨Rw, L⟩ := closed_rows_of_geometric_exports_at74_of_assembler hJ1 S B G
+  obtain ⟨Rw, L⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S B G
   exact ⟨Rw, L.link⟩
 
 theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
@@ -88,7 +88,7 @@ theorem closed_strongCertificate_of_exports74_of_assembler {K : ℕ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
     (G : ClosedGeometricExports74 S B) :
     Nonempty (StrongCertificate W (BoundaryTori.empty W)) := by
-  obtain ⟨Rw, -⟩ := closed_rows_of_geometric_exports_at74_of_assembler hJ1 S B G
+  obtain ⟨Rw, -⟩ := exists_rows_link_of_geometricExports_of_stageRowsLink hJ1 S B G
   exact exists_strongCertificate_of_rows Rw
 
 end DifferentialGeometry.Geometry.Collapse

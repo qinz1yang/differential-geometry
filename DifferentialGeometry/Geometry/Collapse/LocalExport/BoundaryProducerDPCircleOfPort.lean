@@ -95,27 +95,27 @@ theorem exists_boundaryCircleTable_of_port
         (∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
         (∀ x, ref x ∈ S.stageCentres 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧
           ‖S.circleEta (ref x) (pre x)‖ ≤ 7) ∧
-          dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
+          dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x) ∧
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0),
           ∀ y ∈ (actualSlots S).stageCloudEnlarged 0,
             ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
             ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
               ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-              dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+              dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
               (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ u : ℝ²,
           ‖u - S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
             ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = u ∧
             (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
               (actualSlots S).stageCloudEnlarged 0) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤
-            8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            8) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
@@ -181,7 +181,7 @@ theorem exists_boundaryCircleTable_of_port
       0 ≤ θ → 16 * bmConst * θ ≤ eg →
       S.SeparatedCollarZero →
       ∃ R : BoundaryStageReferences (actualSlots S) 0 ℝ² S.circleEta
-        S.circleRow, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+        S.circleRow, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   have hC1 : 0 < tcpGraphConst := lt_of_lt_of_le one_pos one_le_tcpGraphConst
   obtain ⟨hsgΓ', hsgC', hegΓ', -⟩ := transfer_numbers (θ := 0) hΓ hC1 hsgΓ hsgC heg hegΓ
     (by simpa using heg.le)

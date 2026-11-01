@@ -41,7 +41,7 @@ theorem IsAncientKappaSolution.absolutelyContinuousOnInterval_moving_distance
       Tensor0SBundle.normSq0S (F.S.base.metric t) z 4 (F.S.base.rm04 t z) ≤ K :=
     hK t (ancientTimeInterval.regular_subset (hreg ht)) z
   simpa only [zero_sub] using
-    absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_rm04_le
+    absolutelyContinuousOnInterval_riemannianEDistOf_toReal_of_normSq0S_metricRm04_le
       F.S F.isSolution hab hreg hRm x y hx hy
 
 end DifferentialGeometry.RicciFlow.Perelman.KappaSolutions

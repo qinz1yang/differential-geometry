@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.Assembly
+import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.Finite.FiniteOrderSmoothing
 import DifferentialGeometry.Geometry.Comparison.Distance.GradientEstimate
 
 set_option autoImplicit false

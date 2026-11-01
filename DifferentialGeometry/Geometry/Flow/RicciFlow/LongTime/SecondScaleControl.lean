@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.HdistCondAnySeed
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AlphaHalfMarginC11AL
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BadSequenceRetainedHalfSelection
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ShallowContracts
 import DifferentialGeometry.Analysis.Order.ENNRealMargin
 
@@ -94,7 +94,7 @@ open Set Filter Function
 open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood
 
-theorem hgood_secondScale_Cg8_C11SW (Kh : ℕ → ObservedHistory.{u})
+theorem hasSpatialCanonicalTimeControl_of_secondScale_eight_mul_scalar (Kh : ℕ → ObservedHistory.{u})
     (Tn aSeed σ : ∀ n, Icc (0 : ℝ) (Kh n).horizon)
     (haT : ∀ n, aSeed n ≤ Tn n) (hsT : ∀ n, σ n ≤ Tn n) (has : ∀ n, aSeed n ≤ σ n)
     (pT : ∀ n, ((Kh n).stageAt (Tn n)).Carrier)

@@ -1965,7 +1965,7 @@ theorem hess_pos
   have hnorm : 0 < ‖u‖ ^ 2 := sq_pos_of_pos (norm_pos_iff.mpr hu)
   have hgpos : 0 < normalCoordMetric (I := I) (X.obj k) x z u u :=
     (mul_pos (by norm_num : (0 : Real) < 1 / 2) hnorm).trans_le hmetric.1
-  have hhess := IsNormalDiag.hess_inv_sixth_aux (I := I) hb k hcomplete hconn x
+  have hhess := IsNormalDiag.halfSqDist_hess_lower_bound_one_sixth (I := I) hb k hcomplete hconn x
     hq he hf happrox heta hqAcc hw hzQ hzMetric u hρ hρq hρmetric hρexp hpairs
   rw [hdExp] at hhess
   exact (mul_pos (by norm_num : (0 : Real) < 1 / 6) hgpos).trans_le hhess

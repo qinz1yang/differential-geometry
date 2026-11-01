@@ -63,13 +63,13 @@ theorem exists_c14z_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
               Lpa02WitnessAt (g i) K P.εr P.e δ c (ρ c) t (hρpos c) ht := by
   obtain ⟨a₂, ha₂, h⟩ := eventually_nonempty_chartPackets_withZeroSublevelTypes K hK A hA
   obtain ⟨p1, rfl, rfl, h1γ, h⟩ := c14_stage_circ t ha₂ (Rq.γ_pos t) h
-  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := c14_stage_collar_STG p1
+  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := exists_collar_parameter_refinement p1
     (fun g => min (Rq.βc g.toC14PreCirc) (c14β₂Value Rq g / 3))
     (fun g => lt_min (Rq.βc_pos _) (div_pos (c14β₂Value_pos Rq g) zero_lt_three))
     (Rq.γc_pos p1) h
   have h2 : p2.βc ≤ min p2.β₀ (min (Rq.β₂ p2.toGc) (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
-  obtain ⟨p3, rfl, h3β₂, h3v, h⟩ := c14_stage_excl_STG p2 (Rq.β₂_pos p2.toGc) h
+  obtain ⟨p3, rfl, h3β₂, h3v, h⟩ := exists_exclusion_parameter_refinement p2 (Rq.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith

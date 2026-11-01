@@ -171,7 +171,7 @@ theorem isInteriorPoint_of_mem_range (hext : ∀ i, T.externalPiece i ∉ S) {x 
       zero_mem_halfCollarSource t)
   exact (T.external_seam_disjoint i k).le_bot ⟨hxt, T.seamSurface_subset_seamCollar k hk⟩
 
-theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
+theorem exists_chart_coord_pos_of_isInteriorPoint {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
     {U : Set W.Carrier} (hU : IsOpen U) (hxU : x ∈ U) :
     ∃ φ : PartialDiffeomorph W.model (𝓡 3) W.Carrier (EuclideanSpace ℝ (Fin 3)) ∞,
       x ∈ φ.source ∧ φ.source ⊆ U ∧ ∀ y ∈ φ.source, 0 < φ y 0 := by
@@ -192,7 +192,7 @@ theorem exists_positive_chart {x : W.Carrier} (hx : W.model.IsInteriorPoint x)
   let φ := DifferentialGeometry.Topology.PartialDiffeomorph.restrict ψ V hV
   exact ⟨φ, ⟨hxψ, ⟨hxψ, by simp [hψx]⟩, hxU⟩, fun y hy => hy.2.2, fun y hy => hy.2.1.2⟩
 
-theorem finrank_signedCollar :
+theorem finrank_signedCollarModel_eq_three :
     Module.finrank ℝ ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) = 2 + 1 := by
   rw [Module.finrank_prod, Module.finrank_prod, finrank_euclideanSpace_fin, Module.finrank_self]
 
@@ -213,7 +213,7 @@ private theorem exists_seam_chart (k : Fin T.pairing.count) {f : Torus × ℝ �
       x ∈ φ.source ∧ φ.source ⊆ (T.seam k).target ∧
         ∀ y ∈ φ.source, φ y 0 = -f ((T.seam k).symm y) := by
   obtain ⟨ψ, hψ, hψf⟩ := SmoothBoundaryAtlas.exists_partialDiffeomorph_coord_eq_sub
-    signedCollarModel finrank_signedCollar hf (hreg ((T.seam k).symm x)) 0
+    signedCollarModel finrank_signedCollarModel_eq_three hf (hreg ((T.seam k).symm x)) 0
   refine ⟨(T.seam k).symm.trans ψ, ⟨hx, hψ⟩, fun y hy => hy.1, fun y hy => ?_⟩
   have h := hψf ((T.seam k).symm y) hy.2
   rw [zero_sub] at h
@@ -257,7 +257,7 @@ theorem exists_restrict_chart (hext : ∀ i, T.externalPiece i ∉ S) {x : W.Car
         rw [hφ y hy, key, Pi.neg_apply, neg_neg]
       · rw [hφ _ hφx, hsymm, Pi.neg_apply, neg_neg]
         exact iff_of_true rfl hcx
-  · obtain ⟨φ, hφx, hφU, hφ⟩ := exists_positive_chart (W := W)
+  · obtain ⟨φ, hφx, hφU, hφ⟩ := exists_chart_coord_pos_of_isInteriorPoint (W := W)
       (T.isInteriorPoint_of_mem_range S hext hx) (T.isOpen_range_diff_crossingSurface S)
       ⟨hx, hcx⟩
     refine ⟨φ, hφx, fun y hy => iff_of_true (hφU hy).1 (hφ y hy).le, ?_⟩
@@ -334,7 +334,7 @@ private theorem neg_mem_signedCollarSource' {p : Torus × EuclideanHalfSpace 1}
   have h0 : 0 ≤ p.2.val 0 := p.2.2
   exact ⟨by simp only; linarith, by simp only; linarith⟩
 
-theorem contMDiff_halfCollar_neg :
+theorem contMDiff_halfCollar_negCoord :
     ContMDiff halfCollarModel signedCollarModel ∞
       (fun q : Torus × EuclideanHalfSpace 1 => (q.1, -q.2.val 0)) :=
   contMDiff_fst.prodMk (Manifold.contMDiff_halfSpaceOneCoordinate.comp contMDiff_snd).neg
@@ -429,7 +429,7 @@ def leftCrossCollar (hext : ∀ i, T.externalPiece i ∉ S) (k : Fin T.pairing.c
   open_target := (T.seam k).open_target.preimage continuous_subtype_val
   contMDiffOn_toFun := by
     refine (T.contMDiffOn_restrictCarrier_iff S hext _ _).mpr ?_
-    have h := (T.seam k).contMDiffOn.comp contMDiff_halfCollar_neg.contMDiffOn
+    have h := (T.seam k).contMDiffOn.comp contMDiff_halfCollar_negCoord.contMDiffOn
       (fun q hq => T.mem_seam_source k (neg_mem_signedCollarSource' hq))
     exact h.congr fun q hq => T.restrictMap_subCollar_left S k hl hq
   contMDiffOn_invFun := by

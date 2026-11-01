@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Collapse.ThresholdDisjunctive
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Certificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Theorem
-import DifferentialGeometry.Geometry.Collapse.AssemblyBindingThresholds
+import DifferentialGeometry.Geometry.Collapse.BindingThresholds
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ThresholdDisjunctive
 

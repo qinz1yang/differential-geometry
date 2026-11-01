@@ -14,7 +14,7 @@ namespace DifferentialGeometry.Topology
 
 universe u
 
-theorem interior_maximal_chart {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem mem_interior_extend_target_of_mem_interior_extend_target {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
     {e e' : OpenPartialHomeomorph M H} {x : M}
@@ -69,7 +69,7 @@ theorem immersion_image_mem_nhds {E : Type*} [NormedAddCommGroup E] [NormedSpace
   let A : E ≃L[ℝ] E' := (ContinuousLinearEquiv.prodUnique ℝ E F).symm.trans h.equiv
   have hA (z : E) : A z = h.equiv (z, 0) := rfl
   have hxi : h.domChart.extend I x ∈ interior (h.domChart.extend I).target :=
-    interior_maximal_chart (IsManifold.subset_maximalAtlas (chart_mem_atlas H x))
+    mem_interior_extend_target_of_mem_interior_extend_target (IsManifold.subset_maximalAtlas (chart_mem_atlas H x))
       h.domChart_mem_maximalAtlas (mem_chart_source H x) h.mem_domChart_source
       ((I.isInteriorPoint_iff).mp hx)
   have hxrange : h.domChart.extend I x ∈ interior (range I) :=

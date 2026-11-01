@@ -78,7 +78,7 @@ private def restrictTrace_C11RO (H : ObservedHistory.{u}) (a : Icc (0 : ℝ) H.h
     point := fun j hf hl => A.point (cast j) (hfirst j hf) (hlast j hl)
     endpoint_eq := ?_
     crossing := ?_ }
-  · exact eq_of_heq ((trace_point_heq_of_index_eq A ht
+  · exact eq_of_heq ((backwardPointTrace_point_heq_of_index_eq A ht
       (hfirst _ ((H.restrict a).activeStage_mono hst)) (hlast _ le_rfl)
       (H.activeStage_mono (by exact hst)) le_rfl).trans
       ((heq_of_eq A.endpoint_eq).trans hx.symm))
@@ -107,11 +107,11 @@ private theorem restrictTrace_controlled_C11RO (H : ObservedHistory.{u})
           ((H.restrict a).activeStage_mono hsv) ((H.restrict a).activeStage_mono hvt))
         (A.point (H.activeStage (liftRestrictedTime_C11RO H a v))
           (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))) :=
-      trace_point_heq_of_index_eq A (H.restrict_activeStage a v)
+      backwardPointTrace_point_heq_of_index_eq A (H.restrict_activeStage a v)
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hsv))
         (by rw [H.restrict_activeStage a v]; exact H.activeStage_mono (by exact hvt))
         (H.activeStage_mono (by exact hsv)) (H.activeStage_mono (by exact hvt))
-    have hm := curvature_sq_eq_of_metric_heq (H.restrict_stageAt a v)
+    have hm := curvature_normSq_eq_of_metric_heq (H.restrict_stageAt a v)
       ((H.restrict a).stageMetric ((H.restrict a).activeStage v) v)
       (H.stageMetric (H.activeStage (liftRestrictedTime_C11RO H a v)) v)
       (H.restrict_sliceMetric a v) hp

@@ -20,9 +20,9 @@ section Kernel
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+variable {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem marker_eq_one_on_front {u v : Fin P.cusp.count → W.Carrier → ℝ} {εd : ℝ}
     (hεd : εd < 1 / 1000000)
@@ -177,7 +177,7 @@ theorem cuspCore_row (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carri
   ⟨fun b => boundaryCuspCoreComponent hε (hu b) hεd hc₃0 hc₃ (hBI b) (hBFM b) (hBD b),
     P.boundaryGeometricOutput hε hu hεd hc₃0 hc₃ hBI hBFM hBD Zb halt⟩
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end Kernel
 
@@ -213,10 +213,10 @@ theorem row_supply {u v : Fin S.packet.cusp.count → W.Carrier → ℝ}
       S.packet.height i x ≤ 42 →
       ∀ y : TangentSpace W.model x, |mvfderiv W.model (fun z => u i z - S.packet.height i z) x y| ≤
         c₃ * Real.sqrt (g.inner x y y)) :
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent u v i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket u v
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent u v i) ∧
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar u v
         S.zeroBall :=
-  S.packet.toBoundaryCollarPacket.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
+  S.packet.toBoundaryCollar.cuspCore_row (cuspTolerance_le_thousandth _ _ _) hu
     hεd hc₃0 hc₃ hBI hBFM hBD S.zeroBall S.geometric_alternative
 
 end BoundarySupplyCore

@@ -43,7 +43,7 @@ local instance instMetricC'_ZERO_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp01_zero_lc73_inputs_ZERO_BAUGP
+theorem zero_radius_bounds_of_meeting_ball
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (he : e < 1 / 40)

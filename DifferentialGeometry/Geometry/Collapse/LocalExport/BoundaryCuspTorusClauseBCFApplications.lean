@@ -40,21 +40,21 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem exists_boundaryCompactSlimChoiceV2_clauses_BCF01 {Bs : Bases C.toChain}
+theorem exists_boundaryCompactSlimChoice_with_faces_and_cuspFront {Bs : Bases C.toChain}
     (WF : WholeFiberSpec C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
     ∃ Kc : CompactSlimChoice Bs,
-      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc ∧
-        frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) ∧
-        Disjoint (frontier C.toChain.M₁_BIFc \ Kc.piece)
-          (frontier Kc.piece \ frontier C.toChain.M₁_BIFc)) ∧
+      (Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) ∧
+        Disjoint (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece)
+          (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)) ∧
       (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
         ∃ y ∈ Kc.K₃ ∩ Bs.slimBaseDomain, C.toChain.cuspFront i = Bs.fibre 2 y ∧
           C.toChain.cuspFront i ⊆ Kc.piece ∧
-          C.toChain.cuspFront i ⊆ relInterior C.toChain.M₁_BIFc Kc.piece ∧
+          C.toChain.cuspFront i ⊆ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece ∧
           Disjoint (C.toChain.cuspFront i) Kc.M₂) ∧
       Kc.M₂ ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} := by
   obtain ⟨At⟩ := WF.slimBase_graphAtlas

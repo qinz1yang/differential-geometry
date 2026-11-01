@@ -30,7 +30,7 @@ variable {X : Type} [MetricSpace X] [ChartedSpace E3 X]
   {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
     V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem cfs27_deleted_CFSB (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
+theorem pruned_plane_marker_eq_zero_of_radius_le_half (C : Gaf02ChainE P Kj Ξ Γ S eg c cw)
     {x : BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)}
     (hx : x ∈ gafCloud P.toLocalChartFamily P.zero 1) (i : CGPMarkerIndex P.toLocalChartFamily)
     (hi : ρ (cgpMarkerCentre P.toLocalChartFamily i) ≤ ρ (C.planes₁.ref ⟨x, hx⟩).1 / 2) :

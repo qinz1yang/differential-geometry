@@ -1109,7 +1109,7 @@ private theorem GfunSupport_parabolic_le
     rw [hF]
     exact parabolic_sum_nhds (I := I) (Finset.range (m + 1)) B.T
       (fun _ y ↦ (0 : TangentSpace I y)) term t x htime hspace hgradTerm
-  have hreg := sum_regularity_nhds (I := I) (G := G)
+  have hreg := finset_sum_regularity (I := I) (G := G)
     (Finset.range (m + 1)) term B.T t x htime hspace hgradTerm
   refine ⟨?_, ?_, ?_, ?_⟩
   · rw [hF]

@@ -333,7 +333,7 @@ theorem exists_flow_on
           ((hετ p hp).trans (min_le_left _ _ |>.trans (half_le_self (hδ p).le)))
     exact hLΩ (interior_subset (hball p hpair))
 
-theorem flow_slice_right_on_core
+theorem flow_slice_right_on_autonomous
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -465,7 +465,7 @@ theorem flow_slice_right_on_core
   rw [hgrid_N] at htargetSmooth
   exact htargetSmooth.contDiffWithinAt
 
-theorem flow_joint_right_on_core
+theorem flow_joint_right_on_autonomous
     {P : Type*} [NormedAddCommGroup P] [NormedSpace ℝ P]
     {Ω : Set E} (hΩ : IsOpen Ω)
     {v : E → E} (hv : ContDiffOn ℝ ∞ v Ω)
@@ -502,7 +502,7 @@ theorem flow_joint_right_on_core
   have hp_mem : (γ x s₀, t - s₀) ∈ U ×ˢ Ioo (-ε) ε := ⟨hyU, htτ⟩
   have hΨat : ContDiffAt ℝ ∞ Ψ (γ x s₀, t - s₀) :=
     (hΨsm _ hp_mem).contDiffAt ((hU.prod isOpen_Ioo).mem_nhds hp_mem)
-  have hslice := flow_slice_right_on_core hΩ hv hA ha₀ hγ hstay s₀ hs₀
+  have hslice := flow_slice_right_on_autonomous hΩ hv hA ha₀ hγ hstay s₀ hs₀
   have hsliceAt : ContDiffAt ℝ ∞ (fun p => γ p s₀) x :=
     hslice.contDiffAt (hA.mem_nhds hx)
   have hpair : ContDiffAt ℝ ∞
@@ -595,7 +595,7 @@ theorem contDiffOn_solutionFamily_of_stays
   have hstayAug : ∀ p ∈ A, MapsTo (γAug p) (Icc a b) (J ×ˢ V) := by
     intro p hp t ht
     exact ⟨hI ht, hstay p hp ht⟩
-  have haug := flow_joint_right_on_core (E := ℝ × E) (hJ.prod hV) hw hA haAug
+  have haug := flow_joint_right_on_autonomous (E := ℝ × E) (hJ.prod hV) hw hA haAug
     hγAug hstayAug
   let h : ContDiffOn ℝ ∞ (uncurry γ) (A ×ˢ Icc a b) := haug.snd
   exact h
@@ -611,7 +611,7 @@ theorem flow_slice_right
       γ p a = a₀ p ∧
       IsIntegralCurveOn (γ p) (fun _ => v) (Icc a b)) :
     ∀ t ∈ Icc a b, ContDiffOn ℝ ∞ (fun p => γ p t) A := by
-  exact flow_slice_right_on_core isOpen_univ hv.contDiffOn hA ha₀ hγ
+  exact flow_slice_right_on_autonomous isOpen_univ hv.contDiffOn hA ha₀ hγ
     (fun _ _ _ _ => mem_univ _)
 
 theorem ode_slice_right_on
@@ -673,7 +673,7 @@ theorem flow_slice_smooth
       linarith
     let G : E → ℝ → E := fun x s => F x (t₀ - s)
     have hGsmooth : ContDiffOn ℝ ∞ (fun x => G x sEnd) D :=
-      flow_slice_right_on_core (Ω := univ) (v := fun y => -v y)
+      flow_slice_right_on_autonomous (Ω := univ) (v := fun y => -v y)
         isOpen_univ hv.neg.contDiffOn hD (a := 0) (b := sEnd)
         (a₀ := fun x => x) contDiffOn_id
         (by
@@ -688,7 +688,7 @@ theorem flow_slice_smooth
         (fun y hy s hs => mem_univ _) sEnd ⟨hsEnd.le, le_rfl⟩
     simpa only [G, sEnd, sub_sub_cancel] using hGsmooth x hx
   · have hFsmooth : ContDiffOn ℝ ∞ (fun x => F x target) D :=
-      flow_slice_right_on_core (Ω := univ) (v := v)
+      flow_slice_right_on_autonomous (Ω := univ) (v := v)
         isOpen_univ hv.contDiffOn hD (a := t₀) (b := target)
         (a₀ := fun x => x) contDiffOn_id
         (by

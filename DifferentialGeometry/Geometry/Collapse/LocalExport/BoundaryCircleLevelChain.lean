@@ -112,7 +112,7 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
     exact (congrArg (fun t => ‖mvfderiv (𝓡 3) (fun x : W.pieceInterior ⊤ =>
       S.circleKappa j (C.toChain.stageMap 0 x.val)) y v - t‖) e4).symm.trans_le hD'
   have hQ : IsCompact {y | y ∈ S.circleY j ∧ ‖η' y‖ ≤ 401 / 100 * 1} := by
-    convert isCompact_circleSlab_OWF S.family.toLocalPacketsOnB hj (a := 401 / 100)
+    convert isCompact_circleSlab_of_localPackets S.family.toLocalPacketsOnB hj (a := 401 / 100)
       (by norm_num) using 1
     ext x
     constructor
@@ -121,7 +121,7 @@ theorem circle_level_connected (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 1000000
     · rintro ⟨hx, hxa⟩
       exact ⟨⟨hx, lt_of_eq_of_lt (congrArg norm (eq x)) (by linarith)⟩, by linarith⟩
   have hconn : IsConnected {y | y ∈ S.circleY j ∧ η' y = a} := by
-    convert isConnected_circleLevel_OWF S.family.toLocalPacketsOnB hj (a := a) (by linarith)
+    convert isConnected_circleLevel_of_localPackets S.family.toLocalPacketsOnB hj (a := a) (by linarith)
       using 1
     ext x
     constructor

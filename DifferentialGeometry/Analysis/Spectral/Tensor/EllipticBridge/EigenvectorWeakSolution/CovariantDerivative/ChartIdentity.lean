@@ -83,7 +83,7 @@ private lemma tensorChartComponentRaw_covGrad_at_chart
   rw [covGradBundleEquiv_trivializationAt_eq (I := I) (M := M) r s α hb_chart Φ]
   rw [tensorChartComponentProjection_apply,
     covGradModelEquiv_apply (E := E) r s]
-  rw [covGradBundle_trivFibre_eq (I := I) (M := M) r s α b Φ]
+  rw [covGradBundle_trivializationAt_snd (I := I) (M := M) r s α b Φ]
   rw [ContinuousLinearMap.comp_apply, ContinuousLinearMap.comp_apply]
   have hsymmL : (trivializationAt E (TangentSpace I) α).symmL ℝ b
       ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (Jdx 0)) =

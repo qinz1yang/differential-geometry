@@ -82,7 +82,7 @@ private lemma basis_sum_sq_le_opNorm_sq_E
   have hBeq : B =
       A.compContinuousLinearMap (fun _ : Fin j => Lsymm) := by
     rw [hB_def, hA_def, hLsymm_def]
-    exact iteratedFDeriv_chain_rule
+    exact iteratedFDeriv_tensorChartComponentRaw_comp_toEuclidean_symm
       (I := I) (M := M) g r s T α Idx Jdx j hy
   have hB_norm_le : ‖B‖ ≤ ‖A‖ * (‖Lsymm‖ ^ j) := by
     calc ‖B‖
@@ -220,10 +220,10 @@ private lemma per_alpha_j_basis_integral_bound
   have h_meas_set : MeasurableSet (chartTargetEuclid (I := I) (M := M) α) :=
     h_open.measurableSet
   have h_pou : ContinuousOn ρ (chartTargetEuclid (I := I) (M := M) α) :=
-    pouPull_contOn (I := I) (M := M) α
+    continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (I := I) (M := M) α
   have h_cdOn : ContDiffOn ℝ ∞ (f ∘ L)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    tensorChartComponentRawEuclidPull_contDiffOn (I := I) (M := M) g r s T α Idx Jdx
+    contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm (I := I) (M := M) g r s T α Idx Jdx
   have h_iter_contOn : ContinuousOn (iteratedFDeriv ℝ j (f ∘ L))
       (chartTargetEuclid (I := I) (M := M) α) := by
     intro y hy
@@ -260,7 +260,7 @@ private lemma per_alpha_j_basis_integral_bound
 
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem hs_le_pou_uniform
+theorem exists_tensorPouSobolevHsNorm_le_mul_tensorPouSobolevNorm
     (g : SmoothRiemannianMetric I M) (r s k : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
       ∀ T : SmoothCcTensor g r s,

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.UniformRayEndpoint
+import DifferentialGeometry.Geometry.Comparison.UniformRayComparison
 import DifferentialGeometry.Geometry.Metric.Approximation.PointedConvergence
 import DifferentialGeometry.Geometry.Metric.Approximation.Transport
 import DifferentialGeometry.Geometry.Metric.CompactDirections

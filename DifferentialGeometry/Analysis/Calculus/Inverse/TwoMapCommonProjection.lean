@@ -30,7 +30,7 @@ theorem exists_two_map_common_projection_inverse_germs
       ContDiffOn ℝ ∞ e₁.symm e₁.target ∧
       ContDiffOn ℝ ∞ e₂.symm e₂.target ∧
       P (X₁ a) ∈ e₁.target ∩ e₂.target := by
-  have hPb := invertible_comp_of_range_le P _ _ hPa hDb hrange
+  have hPb := isInvertible_comp_of_range_le P _ _ hPa hDb hrange
   let F₁ : V → V := P ∘ X₁
   let F₂ : V → V := P ∘ X₂
   have hF₁ : ContDiffOn ℝ ∞ F₁ s₁ := P.contDiff.comp_contDiffOn hX₁

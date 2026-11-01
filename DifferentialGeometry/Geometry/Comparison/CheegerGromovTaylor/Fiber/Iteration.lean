@@ -479,7 +479,7 @@ private theorem length_eq_metric
     c.riemannianELength (I := I) =
       (let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩;
         c.riemannianELength (I := I)) := by
-  have hint := Geodesic.speedSqrt_integrableOn_Icc_of_C1 g zero_le_one hc.contMDiff.contMDiffOn
+  have hint := Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn g zero_le_one hc.contMDiff.contMDiffOn
   have hOld := Geodesic.pathELength_eq_arcLength_of_enorm_eq g zero_le_one
     (hint.mono_set Ioo_subset_Icc_self) (fun t _ => hEnorm (c.extend t) _)
   let : RiemannianBundle (TangentSpace I : M → Type _) := ⟨g.toRiemannianMetric⟩

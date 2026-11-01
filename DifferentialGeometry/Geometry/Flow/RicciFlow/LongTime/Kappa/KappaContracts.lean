@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalKappaP6B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKappa
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.PhysicalWeightedMinimumPort
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Integration.Measure.MonotoneVolumeBound
@@ -40,17 +40,17 @@ def sliceCost (R : RetainedCoreHistory.{u}) (Bf : ℝ)
       0 (Real.sqrt ((t : ℝ) - s)) x q
   else ⊤
 
-def IsRegularMinimizerEndpoint_C11Q (R : RetainedCoreHistory.{u}) (Bf : ℝ)
+def IsRegularMinimizerEnd (R : RetainedCoreHistory.{u}) (Bf : ℝ)
     (t s : Icc (0 : ℝ) R.toHistory.horizon) (x : (R.toHistory.stageAt t).Carrier)
     (q : (R.toHistory.stageAt s).Carrier) : Prop :=
   ∃ hle : R.toHistory.activeStage s ≤ R.toHistory.activeStage t,
     q ∈ R.toHistory.regularMinimizerEndpoints (R.toHistory.activeStage s)
       (R.toHistory.activeStage t) hle t Bf (Real.sqrt ((t : ℝ) - s)) x
 
-def IsLowActionEndpoint_C11Q (R : RetainedCoreHistory.{u}) (Bf : ℝ)
+def IsLowActionRegularMinimizerEnd (R : RetainedCoreHistory.{u}) (Bf : ℝ)
     (t s : Icc (0 : ℝ) R.toHistory.horizon) (x : (R.toHistory.stageAt t).Carrier) (C : ℝ)
     (q : (R.toHistory.stageAt s).Carrier) : Prop :=
-  IsRegularMinimizerEndpoint_C11Q R Bf t s x q ∧
+  IsRegularMinimizerEnd R Bf t s x q ∧
     sliceCost R Bf t s x q ≤ ((2 * C * Real.sqrt ((t : ℝ) - s) : ℝ) : WithTop ℝ)
 
 def cutoffValue (R : RetainedCoreHistory.{u}) (Bf r A : ℝ)
@@ -167,7 +167,7 @@ def LocalizedLCutoffInequality {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∀ v ∈ Ioo 0 (r / Real.sqrt 2),
         (∃ q, cutoffValue R Bf r A hbt seedTrace x v q =
             cutoffMin R Bf r A hbt seedTrace x v ∧
-          IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q) →
+          IsRegularMinimizerEnd R Bf t (clockSlice R t v) x q) →
         ∀ ε : ℝ, 0 < ε → ∃ ψ : ℝ → ℝ, ∃ d : ℝ,
           ψ v = cutoffMinNormalized R Bf r A (C₂ A) hbt seedTrace x v ∧
           cutoffMinNormalized R Bf r A (C₂ A) hbt seedTrace x ≤ᶠ[𝓝[>] v] ψ ∧
@@ -190,7 +190,7 @@ def SurgeryActionBarrier {P : OrientedThreeStage.{u}} {g : P.Metric}
     ∀ v ∈ Ioc 0 (r / Real.sqrt 2),
       (∀ q : (H.stageAt (clockSlice R t v)).Carrier,
         sliceCost R Bf t (clockSlice R t v) x q ≤ (((Λ A - 1) * r : ℝ) : WithTop ℝ) →
-        IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v) x q) ∧
+        IsRegularMinimizerEnd R Bf t (clockSlice R t v) x q) ∧
       (cutoffMin R Bf r A hbt seedTrace x v < ((Λ A * (2 * r * v) : ℝ) : WithTop ℝ) →
         ∃ q, cutoffValue R Bf r A hbt seedTrace x v q =
           cutoffMin R Bf r A hbt seedTrace x v)
@@ -214,7 +214,7 @@ def BoundedReducedLengthNearSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
       ∃ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s₁) s₁)
           (seedTrace.point (H.activeStage s₁) (H.activeStage_mono hbs₁)
             (H.activeStage_mono hs₁t)) (r / 10),
-        IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q
+        IsLowActionRegularMinimizerEnd R Bf t s₁ x (C₄ A) q
 
 def SeedPatchLowAction {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ)
@@ -238,11 +238,11 @@ def SeedPatchLowAction {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∃ q₁ ∈ riemannianBallOf (H.stageMetric (H.activeStage s₁) s₁)
           (seedTrace.point (H.activeStage s₁) (H.activeStage_mono hbs₁)
             (H.activeStage_mono hs₁t)) (r / 10),
-        IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q₁) →
+        IsLowActionRegularMinimizerEnd R Bf t s₁ x (C₄ A) q₁) →
       ∀ q ∈ riemannianBallOf (H.stageMetric (H.activeStage s) s)
           (seedTrace.point (H.activeStage s) (H.activeStage_mono hbs) (H.activeStage_mono hst))
           (r / 20),
-        IsLowActionEndpoint_C11Q R Bf t s x (C₅ A) q
+        IsLowActionRegularMinimizerEnd R Bf t s x (C₅ A) q
 
 def SeedReducedVolumeLower {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (δ : ℝ → ℝ) (α : ℝ → ℝ → ℝ) (nr : ℝ → ℝ) (v : ℝ → ℝ) :
@@ -343,7 +343,7 @@ theorem localKappa_of_reducedVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     LocalKappaSupply F δ α nr :=
   (localKappaWide_of_reducedVolume hK5 hK6).toLocalKappaSupply
 
-theorem localKappa_of_K0_to_K6_C11Q {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localKappa_of_reducedVolumeChain_of_controlledBallVolume {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} {α : ℝ → ℝ → ℝ} {nr C₂ Λ C₄ v : ℝ → ℝ}
     (hK0 : SeedPatchTransport.{u})
     (hK1 : ∀ n, AdmissibleLCalculus (F.tower.history n))

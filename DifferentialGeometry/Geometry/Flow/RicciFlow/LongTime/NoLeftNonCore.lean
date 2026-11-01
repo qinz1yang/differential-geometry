@@ -39,21 +39,21 @@ theorem collar_eq_zero {k i : Fin F.count} {p t' : Torus} {s : ℝ} (h1 : -1 < s
 
 theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
     {U : Set (cutCarrier F).Carrier} (hU : IsOpen U)
-    (hx : sideTorus F i hL_C2a t ∈ U) :
+    (hx : sideTorus F i neg_one_eq_one_or_eq_neg_one t ∈ U) :
     ∃ y : ℝ, 0 < y ∧ y < 1 ∧ ∃ z ∈ U, z ∈ (cutCarrier F).interior ∧
       rmapK F z = F.collar i (t, -y) := by
   have hcoord : ∀ y : ℝ, 0 ≤ y → (halfSpaceOneLift y).val 0 = y := fun y hy => DifferentialGeometry.Topology.Manifold.lift_val_of_nonneg hy
   have hcont : ContinuousOn
-      (fun y : ℝ => sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)) (Iio 1) := by
-    refine (sideCollar_S12 F i hL_C2a).contMDiffOn.continuousOn.comp
+      (fun y : ℝ => smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift y)) (Iio 1) := by
+    refine (smoothSideCollar F i neg_one_eq_one_or_eq_neg_one).contMDiffOn.continuousOn.comp
       (Continuous.continuousOn (continuous_const.prodMk DifferentialGeometry.Topology.Manifold.continuous_lift)) ?_
     intro y hy
     change max y 0 < 1
     exact max_lt hy one_pos
   have hzero : halfSpaceOneLift 0 = halfZero := Geometry.Collapse.halfSpaceOneLift_val_zero_self halfZero
-  have hg0 : sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift 0) ∈ U := by
-    rw [hzero, sideCollar_zero_S12]; exact hx
-  have hca : ContinuousAt (fun y : ℝ => sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)) 0 :=
+  have hg0 : smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift 0) ∈ U := by
+    rw [hzero, smoothSideCollar_zero]; exact hx
+  have hca : ContinuousAt (fun y : ℝ => smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift y)) 0 :=
     hcont.continuousAt (Iio_mem_nhds one_pos)
   obtain ⟨ε, hε, hball⟩ := Metric.mem_nhds_iff.mp (hca.preimage_mem_nhds (hU.mem_nhds hg0))
   set y : ℝ := min (ε / 2) (1 / 2) with hy
@@ -65,15 +65,15 @@ theorem exists_left_interior_pt (i : Fin F.count) (t : Torus)
   have hsrc : ((t, halfSpaceOneLift y) : Torus × EuclideanHalfSpace 1) ∈ halfCollarSource := by
     change (halfSpaceOneLift y).val 0 < 1
     rw [hcoord y hy0.le]; exact hy1
-  have hval := sideCollar_val_S12 F i hL_C2a hsrc
+  have hval := smoothSideCollar_val F i neg_one_eq_one_or_eq_neg_one hsrc
   have hpsi : 1 / 2 < collarStretch y := by
     have := strictMono_psi hy0
     rwa [psi_zero] at this
   have hpsi1 : collarStretch y < 1 := psi_lt_one hy1
   refine ⟨y, hy0, hy1, _, hball hyb, ?_, ?_⟩
-  · rw [mem_interior_iff_S12]
+  · rw [mem_cutCarrier_interior_iff]
     intro k
-    have hz : (sideCollar_S12 F i hL_C2a (t, halfSpaceOneLift y)).1 =
+    have hz : (smoothSideCollar F i neg_one_eq_one_or_eq_neg_one (t, halfSpaceOneLift y)).1 =
         F.collar i (t, -1 * collarStretch y) := by
       rw [hval]; simp only [hcoord y hy0.le]
     have hne : ∀ (s : ℝ) (t'' : Torus), |s| = 1 / 2 → F.collar k (t'', s) ≠ F.collar i (t, -1 * collarStretch y) := by
@@ -134,9 +134,9 @@ theorem noleft_of_noncore
       ∀ (i : Fin (componentFamily D ht C).count) (t' : Torus),
         x.val.1 ≠ (componentFamily D ht C).collar i (t', -1 / 2) := by
   intro x i t' hx
-  have hxs : x.val = sideTorus (componentFamily D ht C) i hL_C2a t' :=
+  have hxs : x.val = sideTorus (componentFamily D ht C) i neg_one_eq_one_or_eq_neg_one t' :=
     Subtype.ext (hx.trans (sideTorus_val_left _ i t').symm)
-  have hxU : sideTorus (componentFamily D ht C) i hL_C2a t' ∈
+  have hxU : sideTorus (componentFamily D ht C) i neg_one_eq_one_or_eq_neg_one t' ∈
       (sliceDec D ht C).components.piece j := hxs ▸ x.2
   obtain ⟨y, hy0, hy1, z, hzU, hzint, hzr⟩ := exists_left_interior_pt
     (componentFamily D ht C) i t' ((sliceDec D ht C).components.piece j).isOpen hxU

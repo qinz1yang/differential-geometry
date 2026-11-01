@@ -26,7 +26,7 @@ def hamiltonIveyMatrixReactionEuclidean
     EuclideanSpace ℝ (Fin 3 × Fin 3) :=
   matrixToEuclidean (hamiltonIveyMatrixReaction (euclideanToMatrix A))
 
-lemma diagProduct_erase (l1 l2 l3 : ℝ) (i : Fin 3) :
+lemma prod_erase_eq_ite (l1 l2 l3 : ℝ) (i : Fin 3) :
     (∏ j ∈ (Finset.univ : Finset (Fin 3)).erase i, ![l1, l2, l3] j) =
       (if i = 0 then l2 * l3 else if i = 1 then l1 * l3 else l1 * l2) := by
   fin_cases i
@@ -53,7 +53,7 @@ theorem hamiltonIveyMatrixReaction_diagonal
   ext i j
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.diagonal, Matrix.mul_apply] <;>
-    simp [diagProduct_erase, Fin.reduceEq, ↓reduceIte] <;> ring
+    simp [prod_erase_eq_ite, Fin.reduceEq, ↓reduceIte] <;> ring
 
 private lemma small_order_ge
     (a b a' b' : Real) (hab : b ≤ a)

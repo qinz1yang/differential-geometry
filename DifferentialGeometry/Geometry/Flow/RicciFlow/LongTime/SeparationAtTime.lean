@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepNeckP6CD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckSeparation
 
 set_option autoImplicit false
 

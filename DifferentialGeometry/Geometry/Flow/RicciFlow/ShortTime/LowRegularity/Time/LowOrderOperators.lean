@@ -59,7 +59,7 @@ private theorem ccToHs_neg
   rw [show -T = (-1 : ℝ) • T by simp, ccTensorToHs_smul]
   simp
 
-theorem ccToHs_sub
+theorem ccTensorToHs_sub
     (g : SmoothRiemannianMetric I M) (σ : ℝ)
     (T U : SmoothCcTensor g 0 2) :
     ccTensorToHs (I := I) (M := M) g 2 σ (T - U) =
@@ -121,7 +121,7 @@ private theorem symmCore_lip
             (symmRep (I := I) (M := M) g σ y))‖ ≤
       ‖(x : TensorHs (I := I) (M := M) g 0 2 σ) -
         (y : TensorHs (I := I) (M := M) g 0 2 σ)‖
-  rw [← ccToHs_sub, ← ccTensor02Symm_sub, ← hx, ← hy, ← ccToHs_sub]
+  rw [← ccTensorToHs_sub, ← ccTensor02Symm_sub, ← hx, ← hy, ← ccTensorToHs_sub]
   exact norm_smoothCcToTensorHs_ccTensor02Symm_le
     (I := I) (M := M) g σ
       (symmRep (I := I) (M := M) g σ x -
@@ -541,7 +541,7 @@ theorem lowRadial_lip
     _ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ := by
-      rw [ccTensor02Symm_sub, ccToHs_sub]
+      rw [ccTensor02Symm_sub, ccTensorToHs_sub]
     _ ≤
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) (T - U)‖ := by
       exact norm_smoothCcToTensorHs_ccTensor02Symm_le
@@ -549,7 +549,7 @@ theorem lowRadial_lip
     _ =
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-      rw [ccToHs_sub]
+      rw [ccTensorToHs_sub]
 
 private abbrev metricThirdOrderSobolev (g : SmoothRiemannianMetric I M) :=
   DifferentialGeometry.Analysis.Spectral.metricThirdOrderSobolev (I := I) (M := M) g
@@ -613,7 +613,7 @@ theorem lowRadial_h3_sub
     rw [show T3 - U3 =
         ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U)) by
-      simp only [T3, U3, ccTensor02Symm_sub, ccToHs_sub]]
+      simp only [T3, U3, ccTensor02Symm_sub, ccTensorToHs_sub]]
     calc
       ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
@@ -622,7 +622,7 @@ theorem lowRadial_h3_sub
           (I := I) (M := M) g (3 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) U‖ := by
-        rw [ccToHs_sub]
+        rw [ccTensorToHs_sub]
   have hT3 :
       ‖T3‖ ≤ ‖ccTensorToHs (I := I) (M := M) g 2 (3 : ℝ) T‖ :=
     norm_smoothCcToTensorHs_ccTensor02Symm_le
@@ -640,7 +640,7 @@ theorem lowRadial_h3_sub
         incl32 (I := I) (M := M) g U3 =
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
             (ccTensor02Symm (I := I) (M := M) g (T - U)) by
-      simp only [T3, U3, incl32_ccToHs, ccTensor02Symm_sub, ccToHs_sub]]
+      simp only [T3, U3, incl32_ccToHs, ccTensor02Symm_sub, ccTensorToHs_sub]]
     calc
       ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ)
           (ccTensor02Symm (I := I) (M := M) g (T - U))‖ ≤
@@ -649,7 +649,7 @@ theorem lowRadial_h3_sub
           (I := I) (M := M) g (2 : ℝ) (T - U)
       _ = ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) T -
           ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) U‖ := by
-        rw [ccToHs_sub]
+        rw [ccTensorToHs_sub]
   have hmax :
       max ‖T3‖ ‖U3‖ ≤
         max

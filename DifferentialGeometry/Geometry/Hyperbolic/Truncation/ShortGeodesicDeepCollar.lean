@@ -25,7 +25,7 @@ variable {H : FiniteVolumeHyperbolicModel.{u}} (T : HyperbolicTruncation H)
 theorem mem_deepSet_cuspMap {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count) {q : CuspHalfSpace}
     (h0 : 0 < q.2.val 0) (h1 : q.2.val 0 ≤ b) : T.cuspMap i q ∈ deepSet T b := by
   change deepHeight T b _ ≤ 0
-  rw [deepHeight_le_zero_iff_CPA2 T hb]
+  rw [deepHeight_le_zero_iff T hb]
   intro j q' hq' hqq
   by_cases hij : j = i
   · subst hij
@@ -40,7 +40,7 @@ theorem cuspHeight_le_of_mem_deepSet {b : ℝ} (hb : 1 ≤ b) (i : Fin T.count)
     cuspHeight T i p ≤ b := by
   obtain ⟨q, hq, rfl⟩ := hW
   rw [cuspHeight_apply T i hq]
-  exact (deepHeight_le_zero_iff_CPA2 T hb _).mp hp i q hq rfl
+  exact (deepHeight_le_zero_iff T hb _).mp hp i q hq rfl
 
 open DifferentialGeometry.Topology.Manifold in
 theorem contMDiffOn_reflect {b : ℝ} (hb : 2 ≤ b) :
@@ -79,7 +79,7 @@ def collarPoint (i : Fin T.count) (q : Torus × EuclideanHalfSpace 1) : deepSet 
       linarith⟩
 
 def collarInv (i : Fin T.count) (p : deepSet T b) : Torus × EuclideanHalfSpace 1 :=
-  (((cuspChart_CPA2 T i).symm p.val).1,
+  (((cuspChartOfTruncation T i).symm p.val).1,
     DifferentialGeometry.Topology.Manifold.halfSpaceOneLift (b - cuspHeight T i p.val))
 
 def collarTarget (i : Fin T.count) : Set (deepSet T b) :=
@@ -117,15 +117,15 @@ theorem collarInv_collarPoint (i : Fin T.count) {q : Torus × EuclideanHalfSpace
   have hh : 0 < (reflect b q).2.val 0 := by
     rw [reflect_height b hb]
     exact lt_of_lt_of_le (by linarith) (le_max_right _ _)
-  have hs : reflect b q ∈ (cuspChart_CPA2 T i).source := by
+  have hs : reflect b q ∈ (cuspChartOfTruncation T i).source := by
     rw [cuspChart_source]; exact hh
-  have hinv : (cuspChart_CPA2 T i).symm (T.cuspMap i (reflect b q)) = reflect b q := by
-    have := (cuspChart_CPA2 T i).left_inv hs
+  have hinv : (cuspChartOfTruncation T i).symm (T.cuspMap i (reflect b q)) = reflect b q := by
+    have := (cuspChartOfTruncation T i).left_inv hs
     rwa [cuspChart_apply] at this
   have hheight : cuspHeight T i (T.cuspMap i (reflect b q)) = b - q.2.val 0 := by
     rw [cuspHeight_apply T i hh, reflect_height b hb, max_eq_left (by linarith)]
   apply Prod.ext
-  · change ((cuspChart_CPA2 T i).symm (T.cuspMap i (reflect b q))).1 = q.1
+  · change ((cuspChartOfTruncation T i).symm (T.cuspMap i (reflect b q))).1 = q.1
     rw [hinv]; rfl
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
       (b - cuspHeight T i (T.cuspMap i (reflect b q))) = q.2
@@ -135,19 +135,19 @@ theorem collarInv_collarPoint (i : Fin T.count) {q : Torus × EuclideanHalfSpace
 include hb in
 theorem collarPoint_collarInv (i : Fin T.count) {p : deepSet T b}
     (hp : p ∈ collarTarget T i) : collarPoint T hb i (collarInv T i p) = p := by
-  have hpt : p.val ∈ (cuspChart_CPA2 T i).target := by
+  have hpt : p.val ∈ (cuspChartOfTruncation T i).target := by
     rw [cuspChart_target]; exact hp.1
   have hle := cuspHeight_le_of_mem_deepSet T (by linarith) i p.2 hp.1
   apply Subtype.ext
   change T.cuspMap i (reflect b (collarInv T i p)) = p.val
-  have hdr := (cuspChart_CPA2 T i).right_inv hpt
+  have hdr := (cuspChartOfTruncation T i).right_inv hpt
   rw [← cuspChart_apply] at *
   conv_rhs => rw [← hdr]
   congr 1
   apply Prod.ext
   · rfl
   · change DifferentialGeometry.Topology.Manifold.halfSpaceOneLift
-        (max (b - (collarInv T i p).2.val 0) (b - 1)) = ((cuspChart_CPA2 T i).symm p.val).2
+        (max (b - (collarInv T i p).2.val 0) (b - 1)) = ((cuspChartOfTruncation T i).symm p.val).2
     rw [collarInv_apply T hb i hp, sub_sub_cancel, max_eq_left (le_of_lt hp.2)]
     exact DifferentialGeometry.Geometry.Collapse.halfSpaceOneLift_val_zero_self _
 
@@ -171,13 +171,13 @@ theorem contMDiffOn_collarInv (i : Fin T.count) :
   have hval : ContMDiff (𝓡∂ 3) (𝓡 3) ∞ (Subtype.val : deepSet T b → H.Carrier) :=
     C.contMDiff_subtype_val
   have hmaps : MapsTo (Subtype.val : deepSet T b → H.Carrier) (collarTarget T i)
-      (cuspChart_CPA2 T i).target := by
+      (cuspChartOfTruncation T i).target := by
     intro p hp
     rw [cuspChart_target]; exact hp.1
   have h1 : ContMDiffOn (𝓡∂ 3) torusModel ∞
-      (fun p : deepSet T b => ((cuspChart_CPA2 T i).symm p.val).1) (collarTarget T i) := by
-    have hs : ContMDiffOn (𝓡 3) halfCollarModel ∞ (cuspChart_CPA2 T i).symm
-        (cuspChart_CPA2 T i).target := (cuspChart_CPA2 T i).symm.contMDiffOn
+      (fun p : deepSet T b => ((cuspChartOfTruncation T i).symm p.val).1) (collarTarget T i) := by
+    have hs : ContMDiffOn (𝓡 3) halfCollarModel ∞ (cuspChartOfTruncation T i).symm
+        (cuspChartOfTruncation T i).target := (cuspChartOfTruncation T i).symm.contMDiffOn
     exact contMDiff_fst.comp_contMDiffOn (hs.comp hval.contMDiffOn hmaps)
   have h2 : ContMDiffOn (𝓡∂ 3) 𝓘(ℝ, ℝ) ∞
       (fun p : deepSet T b => b - cuspHeight T i p.val) (collarTarget T i) := by

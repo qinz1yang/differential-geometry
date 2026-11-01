@@ -262,7 +262,7 @@ theorem baseTrace_horizontal {F : extportSlim.ResidualFace} {ρ : ℝ}
   · intro hc
     have hc' : extportCircle.fibre c ⊆ extportSlim.residualSet F := hc.2
     rw [hF] at hc'
-    exact fibre_subset_iff_XPI.mp hc'
+    exact fibre_subset_rad_eq_iff.mp hc'
   · intro h
     have h' : ‖c.val‖ = ρ := h
     refine ⟨?_, ?_⟩
@@ -271,7 +271,7 @@ theorem baseTrace_horizontal {F : extportSlim.ResidualFace} {ρ : ℝ}
       exact ⟨h1, h2⟩
     · change extportCircle.fibre c ⊆ extportSlim.residualSet F
       rw [hF]
-      exact fibre_subset_iff_XPI.mpr h'
+      exact fibre_subset_rad_eq_iff.mpr h'
 
 theorem baseTrace_newEnd :
     extportRowsW.baseTrace (.horizontal newEndFace) = {c | ‖c.val‖ = 3 / 2} :=
@@ -329,19 +329,19 @@ theorem baseTrace_atlas_one_label {c : extportRowsW.circle.Base}
         norm_num at hf
       · rfl
 
-theorem exists_globalFaces : Nonempty (GlobalFaceFunctionsV2 extportRowsW) :=
+theorem exists_globalFaces : Nonempty (GlobalFaceFunctionsWithLocalCorners extportRowsW) :=
   exists_globalFaceFunctions extportRowsW
 
-theorem globalFaces_card (GF : GlobalFaceFunctionsV2 extportRowsW) : Nat.card GF.Face = 2 :=
+theorem globalFaces_card (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW) : Nat.card GF.Face = 2 :=
   (Nat.card_congr GF.actualFace).trans nat_card_circleFace
 
-theorem globalFaces_no_double_zero (GF : GlobalFaceFunctionsV2 extportRowsW)
+theorem globalFaces_no_double_zero (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW)
     {c : extportRowsW.circle.Base} (hc : c ∈ GF.base) {f f' : GF.Face} (hne : f ≠ f')
     (h0 : GF.fn f c = 0) (h0' : GF.fn f' c = 0) : False := by
   obtain ⟨e, -⟩ := GF.double_registered c hc f f' hne h0 h0'
   exact isEmptyElim e
 
-theorem globalFaces_zero (GF : GlobalFaceFunctionsV2 extportRowsW) (i : Fin 2) :
+theorem globalFaces_zero (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW) (i : Fin 2) :
     {c | c ∈ extportRowsW.circle.cbase ∧
         GF.fn (GF.actualFace.symm (circleFaceEquiv i)) c = 0} =
       {c | ‖c.val‖ = ![3 / 2, 2] i} := by

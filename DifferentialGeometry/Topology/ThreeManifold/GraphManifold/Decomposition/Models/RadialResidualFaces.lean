@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.BoundaryTangentFlow.CircleLiftField
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Faces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCoreFace
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopVertical

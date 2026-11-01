@@ -26,7 +26,7 @@ theorem exists_isometryInvariant_roundMetric_of_a5
     (ha5 : ∀ {Tm : ℝ} (hTm : 0 < Tm)
       (S : SolutionOn (I := surfaceModel) (M := N) (RealTimeInterval.closedOpen 0 Tm hTm)),
       IsSolutionOn S → (∀ x, 0 < S.scalar 0 x) →
-      IsMaximalAtEndpoint (I := surfaceModel) hTm S →
+      isMaximalAtTerminalTime (I := surfaceModel) hTm S →
       (∃ t₀ < Tm, (∀ q : ℕ, ∃ C : ℝ, ∀ t (ht : t ∈ Ico t₀ Tm), ∀ z,
           metricCovDerivNorm q
             (scaleMetric (1 / (2 * (Tm - t))) (normalizedSurfaceMetric_pos ht.2)

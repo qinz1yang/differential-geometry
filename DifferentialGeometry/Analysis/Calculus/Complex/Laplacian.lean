@@ -14,7 +14,7 @@ theorem complex_mul_I_decompose (z : ℂ) :
     z * Complex.I = -z.im • (1 : ℂ) + z.re • Complex.I := by
   apply Complex.ext <;> simp [Complex.real_smul]
 
-theorem bilin_trace_mul {V : Type*} [AddCommGroup V] [Module ℝ V]
+theorem bilinear_trace_complex_eq_normSq_smul {V : Type*} [AddCommGroup V] [Module ℝ V]
     (B : ℂ →ₗ[ℝ] ℂ →ₗ[ℝ] V) (d : ℂ) :
     B d d + B (d * Complex.I) (d * Complex.I) =
       ‖d‖ ^ 2 • (B 1 1 + B Complex.I Complex.I) := by
@@ -23,7 +23,7 @@ theorem bilin_trace_mul {V : Type*} [AddCommGroup V] [Module ℝ V]
   simp only [← complex_eq_real_smul_add d, Complex.sq_norm, Complex.normSq_apply]
   module
 
-theorem real_deriv_apply {ψ : ℂ → ℂ} {z : ℂ}
+theorem fderiv_apply_eq_deriv_mul {ψ : ℂ → ℂ} {z : ℂ}
     (hψ : DifferentiableAt ℂ ψ z) (v : ℂ) :
     fderiv ℝ ψ z v = deriv ψ z * v := by
   rw [(hψ.hasDerivAt.hasFDerivAt.restrictScalars ℝ).fderiv]
@@ -51,7 +51,7 @@ theorem laplacian_comp_holomorphic {V : Type*}
     (by intros; simp only [map_smul, _root_.smul_apply])
     (by intros; simp only [map_add]) (by intros; simp only [map_smul])
   have hsum := bilin_trace_std B
-  have hrot := bilin_trace_mul (LinearMap.mk₂ ℝ
+  have hrot := bilinear_trace_complex_eq_normSq_smul (LinearMap.mk₂ ℝ
     (fun v w => fderiv ℝ (fderiv ℝ Y) (ψ z) v w)
     (by intros; simp only [map_add, _root_.add_apply])
     (by intros; simp only [map_smul, _root_.smul_apply])
@@ -59,7 +59,7 @@ theorem laplacian_comp_holomorphic {V : Type*}
   dsimp only [B, LinearMap.mk₂_apply] at hsum hrot
   rw [(hψ.restrict_scalars ℝ).laplacian_comp hY,
     hψ.harmonicAt.2.eq_of_nhds, Pi.zero_apply, map_zero, zero_add, hsum]
-  simp only [real_deriv_apply (hψ.differentiableAt (by norm_num)), mul_one]
+  simp only [fderiv_apply_eq_deriv_mul (hψ.differentiableAt (by norm_num)), mul_one]
   rw [hrot, laplacian_eq_iteratedFDeriv_complexPlane]
   simp only [iteratedFDeriv_two_apply]
   rfl

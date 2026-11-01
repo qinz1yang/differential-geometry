@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapProducersFinalLocKFP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosGFCDextJ16
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelSlabKSupplyP6KS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureRadiusGapFromCanonicalRadiusProducers
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabConditionalPersistence
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaSlabDerivativeSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -464,7 +464,7 @@ theorem canonicalNeighborhoodContract_of_producers {P : OrientedThreeStage.{u}} 
     hCWS, ⟨κd, hκd, hvolK_of_orig (Ho := Ho) (c := c) hc σ y R hRpos hvolO⟩,
     ⟨1, one_pos, hpinL⟩, hdistC, ⟨κ, ρV, hκ, hρV, hκR, hκRF⟩, hclosG, hclosGF⟩
 
-theorem hgapJF8_locCR_of_producers_J16_V11 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem localCurvatureRadiusGap_of_producers {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters} {ε C1 C2 : ℝ} {Ctime : ℝ≥0}
     (hanti : AntitoneOn q.neckRadius (Ici 0))
     (hδq : Tendsto q.delta atTop (𝓝 0))
@@ -802,7 +802,7 @@ theorem hgapJF8_locCR_of_producers_J16_V11 {P : OrientedThreeStage.{u}} {g : P.M
     hgapJF8_locCR F q (LongTime.p6FineEta ε) (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε))
       (LongTime.p6CoarseC.{u} (LongTime.p6FineEta ε)).toNNReal ε C1 C2 Ctime T₀ Qt := by
-  refine hgapJF8_locCR_of_producers_KFP hanti hδq records hP5L hTD hCt0 ha₀ hHI hT₀
+  refine two_level_local_curvature_radius_gap_of_canonical_radius_producers hanti hδq records hP5L hTD hCt0 ha₀ hHI hT₀
     hJ11F8 hJ15F8 ?_
   have hpack := diagonalPack_nom (H := F.tower.history) records
       (fun n => 1 / ((n : ℝ) + 1) ^ 2) (fun n => (n : ℝ) + 1) (fun n => 1 / ((n : ℝ) + 1))

@@ -41,7 +41,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.ReducedVo
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.PoleEndpointHamiltonJacobiAE
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.ReducedCostDistanceSlope
 import DifferentialGeometry.Geometry.Neck.SpatialNeckBusemannDiameter
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndpointSecondVariation
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Action.Regularized.MovingEndsSecondVariation
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.Integrability
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Index.JacobiMinimality
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.LGeometry.Jacobi.Uniqueness
@@ -453,7 +453,7 @@ theorem c_nonneg {k : ℕ} (hk : k < ch.n) : 0 ≤ ch.c k :=
 theorem stage_succ_le {k : ℕ} (hk : k < ch.n) : ch.stage (k + 1) ≤ ch.stage k := by
   have h0 := ch.c_nonneg hk
   have h1 := ch.lt k hk
-  exact le_of_mem_stageDomain (ch.mem_stageDomain (k + 1) hk) (ch.mem_stageDomain k hk.le)
+  exact stageIndex_le_of_mem_stageDomain_of_le (ch.mem_stageDomain (k + 1) hk) (ch.mem_stageDomain k hk.le)
     (by nlinarith)
 
 def bottom {k : ℕ} (hk : k < ch.n) : H.StageInterval (ch.lo k) (ch.hi k) :=
@@ -520,7 +520,7 @@ theorem historyLIndex_add {Y Z Y' : ch.Field} (hY : ch.IsRegularField Y)
 def boundaryForm (J : ch.Field) (k : ℕ) (s : ℝ) : TangentSpace ThreeModel (ch.γ k s) →ₗ[ℝ] ℝ :=
   ((ch.W k).S.base.metric (T - s ^ 2)).inner (ch.γ k s) (ch.covDerivField J k s) |>.toLinearMap
 
-theorem inner_congr_point {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
+theorem inner_eq_of_eq_point_and_coe_eq {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] (g : SmoothRiemannianMetric ThreeModel N) {p q : N} (h : p = q)
     (a b : TangentSpace ThreeModel p) (a' b' : TangentSpace ThreeModel q)
     (ha : (a : ThreeSpace) = a') (hb : (b : ThreeSpace) = b') :
@@ -536,7 +536,7 @@ theorem boundaryForm_node {J X : ch.Field} {k : ℕ} (hk : k + 1 < ch.n)
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
     localPullMetric_inner]
-  exact inner_congr_point _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
+  exact inner_eq_of_eq_point_and_coe_eq _ (ch.bottom_eq_top hk) _ _ _ _ hJ hX
 
 theorem lRegularizedIndex_piece_eq_half_boundary {J X : ch.Field} {k : ℕ} (hk : k < ch.n)
     (hJ : IsLRegularizedJacobi (ch.W k).S T (ch.γ k) (J k) (uIcc (ch.c k) (ch.c (k + 1))))
@@ -1106,7 +1106,7 @@ theorem boundaryAccel_node (f : (k : ℕ) → ℝ → ℝ → (ch.W k).X)
     ((hf (k + 1) hk).contMDiff_slice 0 c).mdifferentiableAt (by norm_num)
   simp only [boundaryAccel]
   rw [hm₁, hm₂, localPullMetric_inner, localPullMetric_inner]
-  refine inner_congr_point _ ?_ _ _ _ _ ?_ ?_
+  refine inner_eq_of_eq_point_and_coe_eq _ ?_ _ _ _ _ ?_ ?_
   · exact hγeq.eq_of_nhds
   · rw [hacc₁, hacc₂]
     exact DifferentialGeometry.Geometry.Riemannian.covDerivAlong_congr_curve _ _ _ hcurve hvel
@@ -1754,7 +1754,7 @@ theorem covDerivField_eq_zero_of_conjugate (hle : first ≤ last)
     rfl
   have hPpos : 0 < ((ch.W k₀).S.base.metric (T - ch.c (k₀ + 1) ^ 2)).inner
       (ch.γ k₀ (ch.c (k₀ + 1))) P P := ((ch.W k₀).S.base.metric _).pos _ P hP
-  obtain ⟨ε, hε⟩ := Analysis.ODE.exists_quad_neg (κ := ch.historyLIndex X Wt) (Q := ch.historyLIndex Wt Wt)
+  obtain ⟨ε, hε⟩ := Analysis.ODE.exists_quadratic_neg_of_pos_linear_term (κ := ch.historyLIndex X Wt) (Q := ch.historyLIndex Wt Wt)
     (by rw [hXW]; positivity)
   have hnn := ch.historyLIndex_nonneg hn hle hfloor hα hmin (X + ε • Wt)
     (fun k _ => ((hXs k).add_bundle (contMDiff_const.smul_bundle (hWs k))).of_le (by decide))

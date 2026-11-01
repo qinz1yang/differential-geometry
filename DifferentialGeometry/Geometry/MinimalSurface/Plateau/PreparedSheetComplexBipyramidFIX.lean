@@ -311,13 +311,13 @@ theorem apex_combo (ε s x y : ℝ) :
   ext i
   fin_cases i <;> simp [mk3]
 
-theorem proj12_mk3_FIX (x y z : ℝ) : proj12 (mk3 x y z) = ⟨x, y⟩ := by
+theorem planarProjection_mk3 (x y z : ℝ) : proj12 (mk3 x y z) = ⟨x, y⟩ := by
   simp [proj12, coord_mk3]
 
 theorem mk3_mem_cone_space {ε : ℝ} (hε0 : ε ≠ 0) (hε : ε = 1 ∨ ε = -1) (x y z : ℝ)
     (hp : mk3 x y z ∈ bipyramidSet) (hpz : 0 ≤ ε * z) :
     mk3 x y z ∈ (coneKflat ε hε0).space := by
-  rw [bipyramidSet, mem_ofPred_eq, proj12_mk3_FIX, pz_mk3] at hp
+  rw [bipyramidSet, mem_ofPred_eq, planarProjection_mk3, pz_mk3] at hp
   rw [coneKflat, mem_coneComplex_space_iff]
   have habs : |z| = ε * z := by
     rcases hε with rfl | rfl
@@ -498,7 +498,7 @@ theorem realization_eq {p : Euclidean3} (hp : p ∈ bipyramidSet) :
 
 def realizationImage : Set Euclidean3 := {q | ‖proj12 q‖ + |pzCLM q| ≤ 1}
 
-theorem proj12_eq_FIX (q : Euclidean3) : proj12 q = ⟨coord q 0, coord q 1⟩ := rfl
+theorem planarProjection_apply (q : Euclidean3) : proj12 q = ⟨coord q 0, coord q 1⟩ := rfl
 
 theorem realization_image :
     bipyramidRealization '' bipyramid.space = realizationImage := by
@@ -508,7 +508,7 @@ theorem realization_image :
   · rintro ⟨p, hp, rfl⟩
     have hp' := hp
     rw [bipyramidSet, mem_ofPred_eq] at hp'
-    rw [realizationImage, mem_ofPred_eq, realization_eq hp, proj12_mk3_FIX, pz_mk3]
+    rw [realizationImage, mem_ofPred_eq, realization_eq hp, planarProjection_mk3, pz_mk3]
     have : ‖(⟨(radialGrid (proj12 p)).re, (radialGrid (proj12 p)).im⟩ : ℂ)‖ =
         triGauge (proj12 p) := by
       rw [← norm_radialGrid]
@@ -522,12 +522,12 @@ theorem realization_image :
     obtain ⟨z₀, hz₀, hαz⟩ := radialGrid_surjOn hu
     rw [mem_ofPred_eq] at hz₀
     have hpmem : mk3 z₀.re z₀.im (pzCLM q) ∈ bipyramidSet := by
-      rw [bipyramidSet, mem_ofPred_eq, proj12_mk3_FIX, pz_mk3]
+      rw [bipyramidSet, mem_ofPred_eq, planarProjection_mk3, pz_mk3]
       have : (⟨z₀.re, z₀.im⟩ : ℂ) = z₀ := rfl
       rw [this, ← norm_radialGrid, hαz]
       exact hq
     refine ⟨_, hpmem, ?_⟩
-    rw [realization_eq hpmem, proj12_mk3_FIX, pz_mk3]
+    rw [realization_eq hpmem, planarProjection_mk3, pz_mk3]
     have : (⟨z₀.re, z₀.im⟩ : ℂ) = z₀ := rfl
     rw [this, hαz]
     exact (mk3_coord q).symm

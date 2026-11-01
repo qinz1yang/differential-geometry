@@ -107,7 +107,7 @@ theorem exists_isometry_of_opposite_minimizing_rays {alpha beta : ℝ → X} {p 
   · intro t ht
     exact oppositeRayLine_neg_of_nonneg hcenter ht
 
-theorem isometry_oppositeRayLine_of_endpoint_limits {ι : Type*} {l : Filter ι} [l.NeBot]
+theorem isometry_oppositeRayLine_of_pointwise_limits {ι : Type*} {l : Filter ι} [l.NeBot]
     {alpha beta : ℝ → X} {a b : ι → ℝ → X}
     (halpha : ∀ s t, 0 ≤ s → 0 ≤ t → dist (alpha s) (alpha t) = |s - t|)
     (hbeta : ∀ s t, 0 ≤ s → 0 ≤ t → dist (beta s) (beta t) = |s - t|)

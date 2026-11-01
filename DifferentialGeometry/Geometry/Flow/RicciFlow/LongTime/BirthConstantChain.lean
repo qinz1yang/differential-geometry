@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilingDomC11CL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FineMarginImproveCXCC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RoundTransferP6SF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FineMarginOfCap
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RoundComponentTransfer
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -46,17 +46,17 @@ theorem chain01_coarse (Γ : ClosedBirthConstants) :
     1 ≤ p6CoarseC.{u} Γ.epsilon ∧
       p6CoarseC.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
       p6CoarseC.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨one_le_p6CoarseC _, DifferentialGeometry.RicciFlow.LongTime.coarse_le_C1P6std_C11GT6 Γ, DifferentialGeometry.RicciFlow.LongTime.coarse_le_C2P6std_C11GT6 Γ⟩
+  ⟨one_le_p6CoarseC _, DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_firstClosedTermCeiling_at_standard Γ, DifferentialGeometry.RicciFlow.LongTime.coarseCanonicalConstant_le_secondClosedTermCeiling_at_standard Γ⟩
 
 theorem chain02_capGood (Γ : ClosedBirthConstants) :
     p6CapCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
       p6CapCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨DifferentialGeometry.RicciFlow.LongTime.capCs_le_C1P6std_C11GT6 Γ, DifferentialGeometry.RicciFlow.LongTime.capCs_le_C2P6std_C11GT6 Γ⟩
+  ⟨DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_firstClosedTermCeiling_at_standard Γ, DifferentialGeometry.RicciFlow.LongTime.capWitnessConstant_le_secondClosedTermCeiling_at_standard Γ⟩
 
 theorem chain03_ceil (Γ : ClosedBirthConstants) :
     C1ceil.{u} Γ ≤ C1P6.{u} p6X1std.{u} Γ ∧
       C2ceil.{u} Γ ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨C1ceil_le_C1P6_C11CL2 Γ, C2ceil_le_C2P6_C11CL2 Γ⟩
+  ⟨surgeryFirstCeiling_le_firstCeiling Γ, surgerySecondCeiling_le_secondCeiling Γ⟩
 
 theorem chain04_etaFine (Γ : ClosedBirthConstants) :
     p6EtaN Γ ≤ neckModelTolerance (Γ.epsilon / 2) ∧ 0 < p6EtaN Γ ∧
@@ -223,9 +223,9 @@ theorem chain20_capFine (Γ : ClosedBirthConstants) :
       p6CapCs.{u} (p6FineEta Γ.epsilon) ≤ C2P6.{u} p6X2std.{u} Γ ∧
       capCollarCs.{u} Γ.epsilon ≤ C1P6.{u} p6X1std.{u} Γ ∧
       capCollarCs.{u} Γ.epsilon ≤ C2P6.{u} p6X2std.{u} Γ :=
-  ⟨capFine_le_fineC Γ.epsilon, fineC_le Γ, fineC_le_C2P6_C11CL3 Γ,
-    capFine_le Γ, capFine_le_C2P6_C11CL3 Γ, cap_collar_constant_le_first_ceiling Γ,
-    capCollar_le_C2P6_C11CL3 Γ⟩
+  ⟨capFine_le_fineC Γ.epsilon, fineC_le Γ, fineConstant_le_secondCeiling Γ,
+    capFine_le Γ, capFineConstant_le_secondCeiling Γ, cap_collar_constant_le_first_ceiling Γ,
+    capCollarCeiling_le_secondCeiling Γ⟩
 
 def CutTubeDisjoint {P Q : OrientedThreeStage.{u}} {a s : ℝ} (E : Topology.MetricCutCapEvent P Q a s)
     (p : P.Carrier) : Prop :=

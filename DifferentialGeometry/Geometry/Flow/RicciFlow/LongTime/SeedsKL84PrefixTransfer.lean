@@ -41,7 +41,7 @@ theorem canonical_prefix_core {F : DifferentialGeometry.RicciFlow.Surgery.RawSur
   have hm : HEq (s.history.stageMetric (s.history.activeStage v) v)
       (N.stageMetric (N.activeStage (restrictTime N cut v)) (restrictTime N cut v)) :=
     N.restrict_sliceMetric cut v
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
       Nonempty (SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x))
     (slice_canonical Hp s v)
@@ -81,7 +81,7 @@ theorem rm_bound_prefix {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P
   have hm : HEq (s.history.stageMetric (s.history.activeStage v') v')
       (N.stageMetric (N.activeStage (restrictTime N cut v')) (restrictTime N cut v')) :=
     N.restrict_sliceMetric cut v'
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ (x : Q.Carrier) (Mb : ℝ), 1 ≤ Mb → metricScalarAt m x ≤ Mb →
       Real.sqrt (normSq0S m x 4 (metricRm04At m x)) ≤ C * Mb)
     (hb s v' hvs)

@@ -132,7 +132,7 @@ theorem goodCutOn_facts
 theorem goodCutOn_edgeBaseOpen
     (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4) :
-    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen ⊆ C.toGaf02ChainE.edgeBase_EDP23 := by
+    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen ⊆ C.toGaf02ChainE.edgeMarkedBase := by
   intro w hw
   change w ∈ (if C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier = ∅ then ∅ else
     edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections ∩
@@ -145,7 +145,7 @@ theorem goodCutOn_edgeBaseOpen_eq
     (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hεr : εr < 1 / 2) (hσc : σc ≤ 1 / 2) (hγ : 0 ≤ γ) (hγ1 : γ ≤ 3 / 4)
     (hC₂ : (C.goodCutOn hεr hσc hγ hγ1).C₂ ≠ ∅) :
-    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen = C.toGaf02ChainE.edgeBase_EDP23 := by
+    (C.goodCutOn hεr hσc hγ hγ1).edgeBaseOpen = C.toGaf02ChainE.edgeMarkedBase := by
   refine (C.goodCutOn_edgeBaseOpen hεr hσc hγ hγ1).antisymm fun w hw => ?_
   change w ∈ (if C.toGaf02ChainE.cutC2 (C.slimK₃ hεr).carrier = ∅ then ∅ else
     edgeRatio P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections ∩ C.toChain.finalBase 1)

@@ -27,7 +27,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem stageDomain_zero (Δ : ℝ) : stageDomain_BIF Δ 0 = 10 :=
+theorem stageDomain_zero (Δ : ℝ) : boundaryStageDomain Δ 0 = 10 :=
   rfl
 
 variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -122,10 +122,10 @@ theorem circle_dist_lt_ten (j : S.CircleIdx) {q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (hη : ‖S.circleEta j.1 q‖ ≤ 8) :
     letI := inducedMetricSpace S.completion.metric
-    dist q j.1 < stageDomain_BIF Δ 0 * S.rho j.1 := by
+    dist q j.1 < boundaryStageDomain Δ 0 * S.rho j.1 := by
   rw [stageDomain_zero]
   rw [S.circleEta_eq_circleCoordW j q] at hη
-  exact S.circle_dist_lt_ten_BAUGD j q hd hη
+  exact S.toBoundarySupplyCore.circle_dist_lt_ten j q hd hη
 
 theorem circle_preimage_core (j : S.CircleIdx) {p q : W.pieceInterior ⊤}
     (hd : letI := inducedMetricSpace S.completion.metric; dist p j.1 < 200 * S.rho j.1)
@@ -134,7 +134,7 @@ theorem circle_preimage_core (j : S.CircleIdx) {p q : W.pieceInterior ⊤}
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap p.val)) :
     letI := inducedMetricSpace S.completion.metric
     (dist q j.1 < 200 * S.rho j.1 ∧ ‖S.circleEta j.1 q‖ ≤ 8) ∧
-      dist q j.1 < stageDomain_BIF Δ 0 * S.rho j.1 ∧
+      dist q j.1 < boundaryStageDomain Δ 0 * S.rho j.1 ∧
       S.circleEta j.1 q = S.circleEta j.1 p := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
@@ -164,7 +164,7 @@ theorem circle_localization (j : S.CircleIdx) {p q : W.pieceInterior ⊤}
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap p.val))‖ ≤ R * S.rho j.1) :
     letI := inducedMetricSpace S.completion.metric
     (dist q j.1 < 200 * S.rho j.1 ∧ ‖S.circleEta j.1 q‖ ≤ 8) ∧
-      dist q j.1 < stageDomain_BIF Δ 0 * S.rho j.1 := by
+      dist q j.1 < boundaryStageDomain Δ 0 * S.rho j.1 := by
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   let _ := S.family.instMetricN
@@ -187,7 +187,7 @@ theorem circle_coverage (j : S.CircleIdx) {p : W.pieceInterior ⊤}
     (hη : ‖S.circleEta j.1 p‖ ≤ 7) {u : ℝ²} (hu : ‖u - S.circleEta j.1 p‖ ≤ 1) :
     letI := inducedMetricSpace S.completion.metric
     ∃ q : W.pieceInterior ⊤, (dist q j.1 < 200 * S.rho j.1 ∧ ‖S.circleEta j.1 q‖ ≤ 8) ∧
-      dist q j.1 < stageDomain_BIF Δ 0 * S.rho j.1 ∧ S.circleEta j.1 q = u ∧
+      dist q j.1 < boundaryStageDomain Δ 0 * S.rho j.1 ∧ S.circleEta j.1 q = u ∧
       (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
         (actualSlots S).stageCloudEnlarged 0 := by
   let _ := inducedMetricSpace S.completion.metric
@@ -200,7 +200,7 @@ theorem circle_coverage (j : S.CircleIdx) {p : W.pieceInterior ⊤}
     have := norm_le_norm_add_norm_sub' u (S.circleEta j.1 p)
     linarith
   obtain ⟨q, hqd, hqu⟩ :=
-    circle_coord_cover_KA8_BAUGP S.family.toLocalPacketsOnB hj (lt_of_le_of_lt hu8 (by norm_num))
+    circleCoord_exists_eq_of_norm_lt S.family.toLocalPacketsOnB hj (lt_of_le_of_lt hu8 (by norm_num))
   have hc := S.circleEta_eq_cgpCircleCoord j
   have hqe : S.circleEta j.1 q = u := by
     rw [hc]

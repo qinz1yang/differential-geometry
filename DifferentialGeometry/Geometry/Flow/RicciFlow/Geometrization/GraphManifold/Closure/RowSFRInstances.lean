@@ -29,7 +29,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.Geometrization.GraphManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRimCharts
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawConnectedSumConsumers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawFibreExcision
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -59,7 +59,7 @@ theorem row_configuration_closedGeometric (b : Bool) :
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure (configurationW b).model
             (configurationW b).Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_rawGraphPresentation_or_closedGeometric_of_fc41_row_SFR.{0} (configurationW b)
+  exists_rawGraphPresentation_or_closedGeometric_of_rimProduct.{0} (configurationW b)
     (configurationStrong b).1 (configurationStrong b).2
 
 theorem row_zero_closedGeometric :
@@ -67,7 +67,7 @@ theorem row_zero_closedGeometric :
       (zeroW.model.boundary zeroW.Carrier = ∅ ∧
         ∃ G : DifferentialGeometry.Geometry.GeometricStructure zeroW.model zeroW.Carrier,
           G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  exists_rawGraphPresentation_or_closedGeometric_of_fc41_row_SFR.{0} zeroW zeroStrong.1
+  exists_rawGraphPresentation_or_closedGeometric_of_rimProduct.{0} zeroW zeroStrong.1
     zeroStrong.2
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

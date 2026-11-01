@@ -27,8 +27,8 @@ theorem exists_closed_threshold_and_static_data (hK : 10 ≤ K) (A : ℝ → ℝ
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
@@ -70,8 +70,8 @@ theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
@@ -103,10 +103,10 @@ theorem exists_rim_product_decomposition (hK : 10 ≤ K) (A : ℝ → ℝ)
               R.stage.e 2 + 2 * R.stage.c 1) < R.stage.c 2) ∧
         100 * (gafDerivativeBound + 1) *
             (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage ∧
         (∀ j, 2 * stageCwAt R.stage j / R.stage.Sig j ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage / 100) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage / 100) ∧
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
           ∃ n : ℕ, R.later.tail ≤ n ∧ ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),

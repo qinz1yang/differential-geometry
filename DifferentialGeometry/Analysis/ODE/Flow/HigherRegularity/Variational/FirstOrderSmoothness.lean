@@ -18,7 +18,7 @@ section LevelOneSmoothnessClause
 
 variable {f : ℝ → E → E} {t₀ : ℝ} {x₀ : E}
 
-theorem exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_C2
+theorem exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_contDiffOn_two
     [FiniteDimensional ℝ E]
     (hf_C2 : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (t₀ : ℝ) (x₀ : E) :
@@ -31,7 +31,7 @@ theorem exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow
           ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   set p₀ : E × (E →L[ℝ] E) := (x₀, ContinuousLinearMap.id ℝ E) with hp₀_def
   obtain ⟨R_aug, ε_aug, hR_aug_pos, hε_aug_pos, aΦ, haΦ⟩ :=
-    exists_isLocalFlow_augmentedVectorField_of_C2 hf_C2 t₀ p₀
+    exists_isLocalFlow_augmentedVectorField_of_contDiffOn_two hf_C2 t₀ p₀
   have hf_succ : ContDiffOn ℝ ((1 : ℕ∞) + 1) (uncurry f) (Set.univ : Set (ℝ × E)) := by
     norm_num
     exact hf_C2
@@ -173,7 +173,7 @@ theorem exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow
   exact contDiffOn_fromAugmentedFlow_inherits (ρ_a := R_aN) (ρ := ρN) (T_a := T_a) (T := T)
     hρN_le_R_aN hT_le_T_a h_aug_C1
 
-theorem exists_contDiffOn_fromAugmentedFlow_one_of_C2
+theorem exists_contDiffOn_fromAugmentedFlow_one_of_contDiffOn_two
     [FiniteDimensional ℝ E]
     (hf_C2 : ContDiffOn ℝ 2 (uncurry f) (Set.univ : Set (ℝ × E)))
     (t₀ : ℝ) (x₀ : E) :
@@ -182,7 +182,7 @@ theorem exists_contDiffOn_fromAugmentedFlow_one_of_C2
       ContDiffOn ℝ 1 (fromAugmentedFlow aΦ)
         ((ball x₀ (ρ : ℝ)) ×ˢ Ioo (t₀ - T) (t₀ + T)) := by
   obtain ⟨_, _, _, _, aΦ, T, ρ, hT, hρ, _, h_smooth⟩ :=
-    exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_C2
+    exists_isLocalFlow_augmentedVectorField_and_contDiffOn_fromAugmentedFlow_one_of_contDiffOn_two
       hf_C2 t₀ x₀
   exact ⟨T, ρ, hT, hρ, aΦ, h_smooth⟩
 

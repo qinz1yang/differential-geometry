@@ -340,7 +340,7 @@ theorem edge_edgeSet_frontier
   · rintro ⟨c, hcf, x, ⟨hxc, hxT⟩, rfl⟩
     exact ⟨x, ⟨hxT, hxc ▸ hcf⟩, rfl⟩
 
-theorem edp05_row_EFE
+theorem edge_compact_domain_and_corner_properties
     (C : Gaf02ChainEJA P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (A : SmoothStageBasesOn74 C.toChain)
     (hεr : εr < 1 / 2) (hΔ2 : 2 ≤ Δ)

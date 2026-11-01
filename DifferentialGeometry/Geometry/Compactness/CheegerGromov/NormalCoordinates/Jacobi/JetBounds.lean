@@ -91,7 +91,7 @@ theorem jacobi_jet_bound_step_le
   exact le_max_right _ _
 
 omit [CompleteSpace E] [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem launch_speed_le
+theorem sqrt_inner_add_smul_le
     (P : PointedRiemannianManifold.{u, uE, uH} (I := I))
     (p : P.M) (u a : E) {r R U D : Real} :
     letI : TopologicalSpace P.M := P.topology
@@ -1167,7 +1167,7 @@ theorem intrinsic_jacobi_jets_le
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        launch_speed_le (I := I) P p u a ha hr hD hu
+        sqrt_inner_add_smul_le (I := I) P p u a ha hr hD hu
       have hpair :=
         intrinsic_jacobi_jet_pair_le_of (I := I) P hcomplete hconn
           (C0 := hP.C 0) (U := U) (eps := 0) (delta := D)
@@ -1281,7 +1281,7 @@ theorem intrinsic_jacobi_jets_le
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        launch_speed_le (I := I) P p u a ha hr hD hu
+        sqrt_inner_add_smul_le (I := I) P p u a ha hr hD hu
       have hprev := ih a b ha hb r hr
       have hself := ih a a ha ha r hr
       have hcap : 0 <= jacobiJetBound hP.C U D n :=

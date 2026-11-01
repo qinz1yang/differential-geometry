@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecV3
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEnhancedPlaneSpecWithComparableRadii
 
 set_option autoImplicit false
 
@@ -34,9 +34,9 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 structure BoundaryAugmentedPlaneModel (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM) (Φ : BoundaryInteriorSlots S)
     (Γ Sg eg : Fin 3 → ℝ) extends BoundaryAugmentedData S Φ where
-  circle_spec : BoundaryEnhancedPlaneSpecV3 circle (Γ 0) (Sg 0) (eg 0)
-  edge_spec : BoundaryEnhancedPlaneSpecV3 edge (Γ 1) (Sg 1) (eg 1)
-  slim_spec : BoundaryEnhancedPlaneSpecV3 slim (Γ 2) (Sg 2) (eg 2)
+  circle_spec : BoundaryEnhancedPlaneSpecWithComparableRadii circle (Γ 0) (Sg 0) (eg 0)
+  edge_spec : BoundaryEnhancedPlaneSpecWithComparableRadii edge (Γ 1) (Sg 1) (eg 1)
+  slim_spec : BoundaryEnhancedPlaneSpecWithComparableRadii slim (Γ 2) (Sg 2) (eg 2)
 
 namespace BoundaryAugmentedPlaneModel
 
@@ -44,7 +44,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   Λz θ W g δn n B oM} {Φ : BoundaryInteriorSlots S} {Γ Sg eg : Fin 3 → ℝ}
 
 theorem spec (DP : BoundaryAugmentedPlaneModel S Φ Γ Sg eg) (st : Fin 3) :
-    DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st := by
+    DP.toBoundaryAugmentedData.EnhancedPlaneSpecWithComparableRadii Γ Sg eg st := by
   exact Fin.cases DP.circle_spec
     (Fin.cases DP.edge_spec (Fin.cases DP.slim_spec (fun i => Fin.elim0 i))) st
 
@@ -72,7 +72,7 @@ theorem exists_boundaryStageTable_of_empty (Φ : BoundaryInteriorSlots S) (st : 
     {E : Type} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (eta : W.pieceInterior ⊤ → W.pieceInterior ⊤ → E)
     (row : W.pieceInterior ⊤ → Fin S.packet.cusp.count → E →L[ℝ] ℝ) (Γ sg eg : ℝ) :
-    ∃ R : BoundaryStageReferences Φ st E eta row, BoundaryEnhancedPlaneSpecV3 R Γ sg eg := by
+    ∃ R : BoundaryStageReferences Φ st E eta row, BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg := by
   have hE : ∀ x, x ∉ Φ.stageCloud st := fun x ⟨p, hp, _⟩ => by
     rw [hc] at hp; exact Set.notMem_empty p hp
   have hE' : ∀ x, x ∉ Φ.stageCloudEnlarged st := fun x ⟨p, hp, _⟩ => by
@@ -80,7 +80,7 @@ theorem exists_boundaryStageTable_of_empty (Φ : BoundaryInteriorSlots S) (st : 
   have hspec (R : BoundaryStageReferences Φ st E eta row)
       (hprune : ∀ a v (i : Fin S.packet.cusp.count),
         R.planes.prune a v (Sum.inr i) = v (Sum.inr i)) :
-      BoundaryEnhancedPlaneSpecV3 R Γ sg eg :=
+      BoundaryEnhancedPlaneSpecWithComparableRadii R Γ sg eg :=
     { prune_slot := hprune
       cloud_subset := by rw [hc]; exact Set.empty_subset _
       radius_mcb := fun _ _ _ _ _ x hx => (hE' x hx).elim

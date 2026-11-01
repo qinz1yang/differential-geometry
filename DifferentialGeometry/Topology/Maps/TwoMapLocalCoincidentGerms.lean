@@ -9,7 +9,7 @@ open Set Filter Topology
 
 namespace DifferentialGeometry.Topology
 
-theorem exists_embedded_open_subset_of_locallyCompact
+theorem exists_isOpen_isEmbedding_of_isLocallyInjective
     {X Y : Type*} [TopologicalSpace X] [LocallyCompactSpace X]
     [TopologicalSpace Y] [T2Space Y]
     {f : X → Y} (hf : Continuous f) (hloc : IsLocallyInjective f)
@@ -26,7 +26,7 @@ theorem exists_embedded_open_subset_of_locallyCompact
   simpa only [Set.domRestrict_eq, Function.comp_def] using
     hemb.comp (IsEmbedding.inclusion (show interior K ⊆ K from interior_subset))
 
-theorem map_nhds_eq_image_nhdsWithin_of_embedded_open
+theorem map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding
     {X Y : Type*} [TopologicalSpace X] [TopologicalSpace Y]
     {f : X → Y} {U : Set X} (hU : IsOpen U)
     (hemb : IsEmbedding (U.domRestrict f)) {x : X} (hx : x ∈ U) :
@@ -54,13 +54,13 @@ theorem isOpen_fst_image_twoMapCoincidentGerms
   rw [isOpen_iff_mem_nhds]
   rintro x ⟨⟨a, b⟩, hab, rfl⟩
   obtain ⟨U, hU, haU, _, hembU⟩ :=
-    exists_embedded_open_subset_of_locallyCompact hf hlocf isOpen_univ (mem_univ a)
+    exists_isOpen_isEmbedding_of_isLocallyInjective hf hlocf isOpen_univ (mem_univ a)
   obtain ⟨V, hV, hbV, _, hembV⟩ :=
-    exists_embedded_open_subset_of_locallyCompact hg hlocg isOpen_univ (mem_univ b)
+    exists_isOpen_isEmbedding_of_isLocallyInjective hg hlocg isOpen_univ (mem_univ b)
   have hmapA : Filter.map f (𝓝 a) = 𝓝[f '' U] (f a) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hU hembU haU
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hU hembU haU
   have hmapB : Filter.map g (𝓝 b) = 𝓝[g '' V] (g b) :=
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hV hembV hbV
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hV hembV hbV
   have hrelative : 𝓝[f '' U] (f a) = 𝓝[g '' V] (f a) := by
     have hh := hmapA.symm.trans (hab.2.trans hmapB)
     rwa [← hab.1] at hh
@@ -74,8 +74,8 @@ theorem isOpen_fst_image_twoMapCoincidentGerms
   have hzV : f z ∈ g '' V := (hWsub hzW).mp ⟨z, hzU, rfl⟩
   obtain ⟨w, hwV, hgw⟩ := hzV
   refine ⟨(z, w), ⟨hgw.symm, ?_⟩, rfl⟩
-  rw [map_nhds_eq_image_nhdsWithin_of_embedded_open hU hembU hzU,
-    map_nhds_eq_image_nhdsWithin_of_embedded_open hV hembV hwV, hgw]
+  rw [map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hU hembU hzU,
+    map_nhds_eq_nhdsWithin_of_isOpen_of_isEmbedding hV hembV hwV, hgw]
   apply nhdsWithin_eq_iff_eventuallyEqSet.mpr
   apply eventuallyEqSet_iff.mpr
   exact Filter.mem_of_superset (hWopen.mem_nhds hzW) hWsub

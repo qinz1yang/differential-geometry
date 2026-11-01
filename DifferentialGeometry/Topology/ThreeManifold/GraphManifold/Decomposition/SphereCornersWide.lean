@@ -400,7 +400,7 @@ theorem circTube_edge_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
   have hx' := circTube_targetW hx
   have hcomp : e.component.1 = range (edgeInterval (circEndSide e)) :=
     connectedComponentIn_edgeCbase ⟨iccEnd (circEndEnd e), (circEnd_val e).symm⟩
-  rw [EdgeBundle.mem_wholeComponent_iff_CIRCC (circTube_mem_edgeSourceW hx'), hcomp,
+  rw [EdgeBundle.mem_wholeComponent_iff (circTube_mem_edgeSourceW hx'), hcomp,
     circTubeChartW_eq, circTubeChart_apply]
   apply and_congr
   · change edgeProj ⟨x.val, circTube_mem_edgeSourceW hx'⟩ ∈ range (edgeInterval (circEndSide e)) ↔ _
@@ -409,7 +409,7 @@ theorem circTube_edge_sideW (hx : sphereCircleProj x ∈ circTubeBaseW e) :
     rw [circTube_projEW hx', ContinuousLinearEquiv.symm_apply_apply,
       ← circHandleS_mem_Icc_iffW (r := circCoordL true (sphereCircleProj x).val)
         (circCoordL_pos true _) hx'.2.2.2,
-      ← handleRadiusParam_mem_Icc_iff_CIRCC (circEndSide e)]
+      ← handleRadiusParam_mem_Icc_iff (circEndSide e)]
     simp only [mem_Icc]
     constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
   · change edgeHeightR x.val ≤ 1 ↔ _

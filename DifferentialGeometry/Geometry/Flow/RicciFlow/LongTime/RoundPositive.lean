@@ -25,7 +25,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   {g : SmoothRiemannianMetric I3 M} {eps C1 C2 : ℝ} {x : M} {U : Set M}
 
 omit [T2Space M] [SigmaCompactSpace M] in
-theorem sectionalBoundedBelowAt_of_secLower_CX10 {c : ℝ} (h : SecLower g c U)
+theorem sectionalBoundedBelowAt_of_secLower {c : ℝ} (h : SecLower g c U)
     {y : M} (hy : y ∈ U) : SectionalBoundedBelowAt g y c := by
   intro v w
   have hv : vec4 (I := I3) v w w v = (fun i : Fin 4 => ![v, w, w, v] i) := by
@@ -34,7 +34,7 @@ theorem sectionalBoundedBelowAt_of_secLower_CX10 {c : ℝ} (h : SecLower g c U)
   simpa only [metricRm04StandardAt_apply, hv] using h y hy v w
 
 omit [SigmaCompactSpace M] in
-theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
+theorem spatialRound_secLower (D : SpatialRoundComponent g eps x U)
     (heps : 0 < eps) (hsmall : eps ≤ 1 / 100) :
     SecLower g ((1 / 12 : ℝ) * metricScalarAt g x) U := by
   let _ := D.topology
@@ -82,7 +82,7 @@ theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
       dsimp only [G]
       rw [metricRm04StandardAt_restrictOpen]
       simp only [mfderiv_subtype_val_apply]
-      exact sectionalBoundedBelowAt_of_secLower_CX10 hsec (mem_univ _) a b
+      exact sectionalBoundedBelowAt_of_secLower hsec (mem_univ _) a b
     have hrm' : normSq0S G y 4 (metricRm04At G y) ≤ 1 := by
       simpa only [G, rmNormSq_restrictOpen, one_pow] using hrm y (mem_univ _)
     have h := metricRm04_lower_bound gp G y hsmall hsmall' hsec' hrm' v w
@@ -98,25 +98,25 @@ theorem spatialRound_secLower_CX10 (D : SpatialRoundComponent g eps x U)
   rw [himage] at h
   exact (secLower_scaleMetric_iff D.Q_pos g U).mp h
 
-theorem canonical_positive_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C2 x)
+theorem false_of_spatialCanonicalWitness_and_secLower (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
     (whole : W.domain.carrier = connectedComponent x)
     (hsec : SecLower g (C2⁻¹ * metricScalarAt g x) W.domain.carrier) : False := by
   obtain ⟨y, hy, hbad⟩ := hneg
   have hC2 : 0 < C2 := zero_lt_one.trans_le W.one_le_comparison_constant
   apply hbad
-  exact sectionalBoundedBelowAt_of_secLower_CX10
+  exact sectionalBoundedBelowAt_of_secLower
     (hsec.mono (mul_nonneg (inv_nonneg.mpr hC2.le) W.Q_pos.le)) (whole.symm ▸ hy)
 
-theorem canonical_round_excluded_CX10 (W : SpatialCanonicalWitness g eps C1 C2 x)
+theorem false_of_spatialCanonicalWitness_and_spatialRoundComponent (W : SpatialCanonicalWitness g eps C1 C2 x)
     (hsmall : eps ≤ 1 / 100)
     (hneg : ∃ y ∈ connectedComponent x, ¬ SectionalBoundedBelowAt g y 0)
     (whole : W.domain.carrier = connectedComponent x)
     (D : SpatialRoundComponent g eps x W.domain.carrier) : False := by
   obtain ⟨y, hy, hbad⟩ := hneg
   apply hbad
-  exact sectionalBoundedBelowAt_of_secLower_CX10
-    ((spatialRound_secLower_CX10 D W.eps_pos hsmall).mono
+  exact sectionalBoundedBelowAt_of_secLower
+    ((spatialRound_secLower D W.eps_pos hsmall).mono
       (mul_nonneg (by norm_num) W.Q_pos.le)) (whole.symm ▸ hy)
 
 end DifferentialGeometry.RicciFlow.LongTime

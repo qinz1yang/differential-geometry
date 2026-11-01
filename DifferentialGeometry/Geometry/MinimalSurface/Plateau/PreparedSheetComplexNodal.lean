@@ -17,7 +17,7 @@ section Generic
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace E M]
 
-def IsCollisionNodal_FIX2 (F : ℂ → M) (z w : ℂ) : Prop :=
+def IsCollisionNodalHalfOpen (F : ℂ → M) (z w : ℂ) : Prop :=
   ∃ (ρ : ℝ) (k : ℕ) (Γ : Fin (2 * k) → ℝ → ℂ) (v : Fin (2 * k) → ℂ), 0 < ρ ∧ 1 ≤ k ∧
     Disjoint (Metric.ball z ρ) (Metric.ball w ρ) ∧
     Metric.ball z ρ ⊆ Metric.ball 0 1 ∧ Metric.ball w ρ ⊆ Metric.ball 0 1 ∧

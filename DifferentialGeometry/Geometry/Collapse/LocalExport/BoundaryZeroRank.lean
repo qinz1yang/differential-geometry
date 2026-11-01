@@ -19,9 +19,9 @@ section Packet
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem exists_boundaryCollarPacket_premises_eq_BDRY3 (P : BoundaryCollapsePremises W g K A w₀)
+theorem exists_boundaryCollar_of_boundaryCollapsePremises (P : BoundaryCollapsePremises W g K A w₀)
     (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hε1 : ε ≤ 1) :
-    ∃ Q : BoundaryCollarPacket W g K A w₀ ε, Q.toBoundaryCollapsePremises = P := by
+    ∃ Q : BoundaryCollar W g K A w₀ ε, Q.toBoundaryCollapsePremises = P := by
   have h := fun i => (P.cusp.collar i).exists_innerCollar_diffeomorph_torus_Icc
     (by omega) hε
   choose η F a har hη hF hZ hmid hchar hret using h
@@ -57,14 +57,14 @@ theorem exists_boundaryCollarPacket_premises_eq_BDRY3 (P : BoundaryCollapsePremi
   · intro i q hq u w
     exact (P.cusp.collar i).sectional_pinching hK (P.cusp.collar i).delta_nonneg hw hq u w
 
-theorem exists_boundaryExportPacket_cusp_eq_BDRY3 [ConnectedSpace W.Carrier]
+theorem exists_adaptedBoundaryCollar_of_nearlyCuspidalBoundary [ConnectedSpace W.Carrier]
     (B : NearlyCuspidalBoundary W g K w₀) (hv : boundaryVolumeCollapsed W g w₀)
     (hd : curvatureDerivativesControlled g K A w₀) (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408)
     (hε : 0 < ε) (hε1 : ε ≤ 1 / 1000) :
-    ∃ P : BoundaryExportPacket W g K A w₀ ε, P.cusp = B := by
-  obtain ⟨Q, hQ⟩ := exists_boundaryCollarPacket_premises_eq_BDRY3 ⟨B, hv, hd⟩ hK hw hε
+    ∃ P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε, P.cusp = B := by
+  obtain ⟨Q, hQ⟩ := exists_boundaryCollar_of_boundaryCollapsePremises ⟨B, hv, hd⟩ hK hw hε
     (by linarith)
-  refine ⟨BoundaryExportPacket.ofCollarPacket Q (by omega) hε1, ?_⟩
+  refine ⟨BoundaryCollarWithProductOrSeparation.ofCollar Q (by omega) hε1, ?_⟩
   change Q.toBoundaryCollapsePremises.cusp = B
   rw [hQ]
 
@@ -75,7 +75,7 @@ section Kernel
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem one_le_rank_of_distance_band (P : BoundaryExportPacket W g K A w₀ ε)
+theorem one_le_rank_of_distance_band (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -112,7 +112,7 @@ theorem one_le_rank_of_distance_band (P : BoundaryExportPacket W g K A w₀ ε)
     (by simpa only [hqy] using hη5.le) (by simpa only [hqy] using hη95.le)
   rwa [hqy] at hrank
 
-theorem ofReal_eightyFive_lt_of_rank_eq_zero (P : BoundaryExportPacket W g K A w₀ ε)
+theorem ofReal_eightyFive_lt_of_rank_eq_zero (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ) (hβ : 0 < βs 1) (hβ1 : βs 1 < 1)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →

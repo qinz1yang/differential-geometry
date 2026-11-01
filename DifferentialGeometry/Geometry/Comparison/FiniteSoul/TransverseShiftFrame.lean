@@ -78,13 +78,13 @@ theorem apply_eq_sum_of_orthonormal (B : E →L[ℝ] E →L[ℝ] ℝ) {n : ℕ}
   simp only [map_sum, map_smul, smul_eq_mul]
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
-local instance continuousDualEquiv_CMS3SHIFTf : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseFrame : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroup_CMS3SHIFTf : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedGroupTransverseFrame : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpace_CMS3SHIFTf : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedSpaceTransverseFrame : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 theorem exists_clm_coefficientRm04 {b : E → E →L[ℝ] E →L[ℝ] ℝ} {x : E} (hb : ContDiffAt ℝ 2 b x)
@@ -154,7 +154,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {r : ℕ∞}
 
-local instance continuousDualEquiv_CMS3SHIFTm : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseFrameManifold : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem two_le_coe_add_one {r : ℕ∞} (hr : 1 ≤ r) : (2 : ℕ∞ω) ≤ (r : ℕ∞ω) + 1 := by

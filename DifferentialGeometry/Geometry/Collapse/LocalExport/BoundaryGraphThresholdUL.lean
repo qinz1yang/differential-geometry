@@ -62,8 +62,8 @@ theorem a01_boundary_lift (K : ℕ) (A : ℝ → ℝ)
   refine ⟨w₀, hw₀, hwu, fun W _ g B hvc hcd => ?_⟩
   obtain ⟨M, hψ⟩ := nonempty_boundaryModel_oriented W g B
   have := M.connected₀
-  obtain ⟨G₀, e₀, he₀⟩ := H M.W₀ M.g₀ M.B₀ (BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr hvc)
-    (BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr hcd)
+  obtain ⟨G₀, e₀, he₀⟩ := H M.W₀ M.g₀ M.B₀ (BoundaryModel.boundaryVolumeCollapsed_iff.mpr hvc)
+    (BoundaryModel.curvatureDerivativesControlled_iff.mpr hcd)
   refine ⟨G₀.liftAlong M.ψ hψ, (finCongr M.count_eq.symm).trans e₀, fun i => ?_⟩
   refine (RawGraphPresentation.liftAlong_UL_range G₀ M.ψ hψ
     (e₀ (finCongr M.count_eq.symm i))).trans ?_

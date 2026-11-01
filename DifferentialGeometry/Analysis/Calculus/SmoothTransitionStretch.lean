@@ -7,21 +7,21 @@ open Set Function Filter
 open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-def nuS12 (s : ℝ) : ℝ := Real.smoothTransition (4 * (s - 1/8))
+def stretchCorrection (s : ℝ) : ℝ := Real.smoothTransition (4 * (s - 1/8))
 
-def stretchH (s : ℝ) : ℝ := s + nuS12 s / 2
+def stretchH (s : ℝ) : ℝ := s + stretchCorrection s / 2
 
 theorem contDiff_stretchH : ContDiff ℝ ∞ stretchH := by
-  unfold stretchH nuS12
+  unfold stretchH stretchCorrection
   exact contDiff_id.add (((Real.smoothTransition.contDiff (n := ⊤)).comp
     (contDiff_const.mul (contDiff_id.sub contDiff_const))).div_const 2)
 
 theorem stretchH_of_le {s : ℝ} (hs : s ≤ 1/8) : stretchH s = s := by
-  unfold stretchH nuS12
+  unfold stretchH stretchCorrection
   rw [Real.smoothTransition.zero_of_nonpos (by linarith)]; ring
 
 theorem stretchH_of_ge {s : ℝ} (hs : 3/8 ≤ s) : stretchH s = s + 1/2 := by
-  unfold stretchH nuS12
+  unfold stretchH stretchCorrection
   rw [Real.smoothTransition.one_of_one_le (by linarith)]
 
 theorem stretchH_zero : stretchH 0 = 0 := stretchH_of_le (by norm_num)
@@ -32,7 +32,7 @@ theorem stretchH_half : stretchH (1/2) = 1 := by
 theorem strictMono_stretchH : StrictMono stretchH := by
   intro s t hst
   have h := Real.smoothTransition.monotone (show 4 * (s - 1/8) ≤ 4 * (t - 1/8) by linarith)
-  unfold stretchH nuS12
+  unfold stretchH stretchCorrection
   linarith
 
 theorem hasDerivAt_stretchH (s : ℝ) :
@@ -55,12 +55,12 @@ theorem surjective_stretchH : Surjective stretchH := by
   refine contDiff_stretchH.continuous.surjective ?_ ?_
   · refine tendsto_atTop_mono (fun s => ?_) tendsto_id
     have h := Real.smoothTransition.nonneg (4 * (s - 1/8))
-    change s ≤ s + nuS12 s / 2
-    unfold nuS12; linarith
+    change s ≤ s + stretchCorrection s / 2
+    unfold stretchCorrection; linarith
   · refine tendsto_atBot_mono (fun s => ?_) (tendsto_atBot_add_const_right _ (1/2 : ℝ) tendsto_id)
     have h := Real.smoothTransition.le_one (4 * (s - 1/8))
-    change s + nuS12 s / 2 ≤ id s + 1/2
-    unfold nuS12; simp only [id]; linarith
+    change s + stretchCorrection s / 2 ≤ id s + 1/2
+    unfold stretchCorrection; simp only [id]; linarith
 
 def stretchHIso : ℝ ≃o ℝ :=
   StrictMono.orderIsoOfSurjective stretchH strictMono_stretchH surjective_stretchH

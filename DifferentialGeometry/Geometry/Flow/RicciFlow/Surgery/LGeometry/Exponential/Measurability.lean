@@ -67,7 +67,7 @@ private theorem continuousAt_pieceLagrangian (hv : 0 < v) {Z₀ : ThreeSpace}
     exists_contMDiffOn_window_family_historyLCurve hv hZ₀ hr0v
   have hIoo := mem_Ioo_of_mem_regularizedStage_Ioo' hr
   have hjW : lo ≤ j.val ∧ j.val ≤ hi :=
-    LWindow.mem_range_of_mem_Icc W (hKW hrK) ⟨hIoo.1.le, hIoo.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W (hKW hrK) ⟨hIoo.1.le, hIoo.2.le⟩
   have hopen : IsOpen (V ×ˢ K) := hV.prod hK
   have hG := continuousOn_lRegularizedLagrangian_family_of_contMDiffOn_one W.S W.solution T hV hK
     (hβ.of_le (by decide)) subset_rfl fun s hs => W.mem_carrier (Ioo_subset_Icc_self (hKW hs))

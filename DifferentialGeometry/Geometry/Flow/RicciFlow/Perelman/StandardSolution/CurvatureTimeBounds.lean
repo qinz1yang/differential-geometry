@@ -93,7 +93,7 @@ theorem curvature_time_derivative_bound {D : RealTimeInterval}
   let L := metricTrace0S2TensorInBasis basis (identityInvMetric (Idx := Idx))
     (nablaKRm04Field S (t : ℝ) (k + 2) x)
   let U := covariantTimeDerivWithin S.base.metric T D.carrier (t : ℝ)
-  have hderiv := tensor_deriv_of_basis basis T (L + R x) D.carrier (t : ℝ) hdt
+  have hderiv := hasDerivWithinAt_of_forall_component0S_hasDerivWithinAt basis T (L + R x) D.carrier (t : ℝ) hdt
   have hJ : UniqueDiffWithinAt ℝ D.carrier (t : ℝ) := uniqueDiffWithinAt_of_mem_nhds (D.regular_mem_nhds t.2)
   have hU : U = (L + R x) + ricciTimeCorrection g (T (t : ℝ)) := by
     have he : derivWithin T D.carrier (t : ℝ) = L + R x := hderiv.derivWithin hJ

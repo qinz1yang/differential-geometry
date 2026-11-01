@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBound2_P6L2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroScalarBound_P6L2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.CrossingWindowAnchorBoundTracedRegion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.TracedRegionTimeZeroBlockDepthScalarBound
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -19,7 +19,7 @@ open Perelman.CanonicalNeighborhood.FiniteHorn
 
 namespace ObservedHistory
 
-theorem exists_subseq_forall_depthExtendable_P6L2
+theorem exists_subseq_forall_depthExtendable_of_traced_region
     (Hs : ℕ → ObservedHistory.{u}) (ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon)
     (ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier) (R : ℕ → ℝ) (hR : ∀ n, 0 < R n)
     (hRlim : Tendsto R atTop atTop) {Cst : ℝ≥0}
@@ -213,7 +213,7 @@ theorem exists_subseq_forall_depthExtendable_P6L2
   rcases hdich with hall | ⟨Tstar, hT, hall, hmax⟩
   · exact ⟨id ∘ ψ', strictMono_id.comp hψ', hall⟩
   · exfalso
-    obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ := exists_subseq_windowAnchorBound_of_depthExtendable_P6L2
+    obtain ⟨ψ₂, hψ₂, M, hM, hanc⟩ := exists_subseq_windowAnchorBound_of_depthExtendable_of_traced_region
       Hs ts ys R hR hRlim (strictMono_id.comp hψ') hT hall hr₀ hw hseed hκ ρnc hradii hkappa hPhi
       hpinch hε hεX hqs hwitC hqcan hderivC hbcad
     refine hmax ψ₂ hψ₂ (Tstar + 1 / (32 * ((Cst : ℝ) + 1) * (M + 1)))

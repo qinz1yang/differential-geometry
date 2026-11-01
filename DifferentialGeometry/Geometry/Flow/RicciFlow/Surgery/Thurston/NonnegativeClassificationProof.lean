@@ -335,7 +335,7 @@ theorem exists_geometricStructure_of_boundaryless {H : Type*} [TopologicalSpace 
   rcases hG' with h' | h' | h' <;> rw [h'] at h <;> cases h
 
 open DifferentialGeometry.Topology.ThreeManifold in
-theorem closed_nonnegative_sectional_classification_proved
+theorem closed_nonnegative_sectional_classification
     (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (hboundary : W.model.boundary W.Carrier = ∅)
@@ -346,7 +346,7 @@ theorem closed_nonnegative_sectional_classification_proved
   exact DifferentialGeometry.Geometry.exists_geometricStructure_of_boundaryless g hsec
 
 theorem closedNonnegativeClassification : DifferentialGeometry.Topology.ThreeManifold.ClosedNonnegativeClassification.{u} :=
-  fun W _ g hboundary hsec => DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification_proved W g hboundary hsec
+  fun W _ g hboundary hsec => DifferentialGeometry.Geometry.closed_nonnegative_sectional_classification W g hboundary hsec
 
 theorem geometrizes_of_sectional_nonneg
     (P : DifferentialGeometry.Topology.ConnectedClosedOrientedManifold.{u} 3)

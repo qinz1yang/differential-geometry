@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.TrimCollarHC
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.NoTransverseTransport
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.OpenTargetAdaptersADP
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrimR8
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CuspP1.NoTransverseTransportHC_R15T
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Cusp.NoTransverseTransport
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Geometry.MinimalSurface.Plateau.SecondTrim
 

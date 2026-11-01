@@ -40,34 +40,34 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem bcg04_row_BGR {rd : ℝ} (hrd : 0 < rd)
+theorem augmentedBoundaryCoord_close_to_block {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       |(augmentedBoundaryCoord i (C.toChain.stage k p)).1 -
-          (S.packet.toBoundaryCollarPacket.block i p).1| < 20 * c 2 * rd ∧
+          (S.packet.toBoundaryCollar.block i p).1| < 20 * c 2 * rd ∧
       |(augmentedBoundaryCoord i (C.toChain.stage k p)).2 -
-          (S.packet.toBoundaryCollarPacket.block i p).2| < 20 * c 2 * rd) ∧
+          (S.packet.toBoundaryCollar.block i p).2| < 20 * c 2 * rd) ∧
     ∀ (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
-      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollarPacket.block i p).1| <
+      |(augmentedBoundaryCoord i z).1 - (S.packet.toBoundaryCollar.block i p).1| <
           20 * c 2 * rd ∧
-      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollarPacket.block i p).2| <
+      |(augmentedBoundaryCoord i z).2 - (S.packet.toBoundaryCollar.block i p).2| <
           20 * c 2 * rd := by
   have hstd := C.std
   exact C.toChain.actualSlots hrd hprem hstd.1 hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.1
 
-theorem bcg05_row_BGR (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
+theorem augmentedBoundaryCoord_snd_eq_one_on_safeBand (hθ : θ < 1 / 100) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.toChain.stage k p)).2 = 1) ∧
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      p ∈ S.packet.toBoundaryCollarPacket.collarBand i →
-      32 < S.packet.toBoundaryCollarPacket.height i p →
-      S.packet.toBoundaryCollarPacket.height i p < 78 →
+      p ∈ S.packet.toBoundaryCollar.collarBand i →
+      32 < S.packet.toBoundaryCollar.height i p →
+      S.packet.toBoundaryCollar.height i p < 78 →
         ∀ᶠ q in 𝓝 p, (augmentedBoundaryCoord i (C.toChain.stage k q)).2 = 1 := by
   have hstd := C.std
   exact C.toChain.row hθ hrd hrd4 hprem hstd.1 hstd.2.2.2.2.2.2.2.2.2.1 hstd.2.2.2.2.2.2.2.2.2.2.1
@@ -77,7 +77,7 @@ theorem T_pos : 0 < T := by
   obtain ⟨-, -, -, -, -, -, -, -, -, hΔ, -, -, -, hT, -⟩ := C.std
   nlinarith only [hΔ, hT]
 
-theorem zsp01_ZI_BGR (k : S.ZeroIdx) {p : W.Carrier}
+theorem zeroBlock_eq_zero_of_rho_gt (k : S.ZeroIdx) {p : W.Carrier}
     (hρ : 200 * S.zeroRadius k / T < S.rho p) :
     S.zeroBlockCLM k (S.boundaryOriginalMap p) = 0 ∧
       S.zeroBlockCLM k (C.toChain.g₁ p) = 0 ∧
@@ -86,7 +86,7 @@ theorem zsp01_ZI_BGR (k : S.ZeroIdx) {p : W.Carrier}
   have hstd := C.std
   exact C.toChain.ZI_actualSlots C.T_pos hstd.2.2.2.2.2.2.2.2.2.2.2.2.1 k hρ
 
-theorem zsp01_ZE_BGR (k : S.ZeroIdx) (p : W.Carrier) :
+theorem zeroBlock_stage_error_lt (k : S.ZeroIdx) (p : W.Carrier) :
     (∀ j : Fin 4, ‖S.zeroBlockCLM k (C.toChain.stage j p - S.boundaryOriginalMap p)‖ <
       200 * c 2 / T * S.zeroRadius k) ∧
     ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),

@@ -28,7 +28,7 @@ attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instC
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem eventually_fdc04_row_C14Z_FD4 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
+theorem eventually_zero_slim_edge_pieces {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
     (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) (hΛ₀ : 0 < Λ₀) :
     ∃ Lc η₀ : ℝ, 0 < Lc ∧ 0 < η₀ ∧ ∃ w₀ : ℝ, 0 < w₀ ∧
       ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
@@ -76,9 +76,9 @@ theorem eventually_fdc04_row_C14Z_FD4 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
               (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
                 C.slimFacePoints)) →
           ∃ hcpt : IsCompact (C.edgeA K₃ Δ),
-            type_of% (C.fdc04_row_FD4 A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
+            type_of% (C.zero_slim_edge_pieces A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
               (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hK hcpt) := by
-  refine (eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀).elim ?_
+  refine (eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀).elim ?_
   intro Lc h₁
   refine h₁.elim ?_
   intro η₀ h₂
@@ -107,7 +107,7 @@ theorem eventually_fdc04_row_C14Z_FD4 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}) := by
     rw [C.toGaf02ChainE.edgePiece_eq hΔ2, hM.1]
     exact hM.2.1
-  exact ⟨hcpt, C.fdc04_row_FD4 A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb' hγc
+  exact ⟨hcpt, C.zero_slim_edge_pieces A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb' hγc
     hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hK hcpt⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -118,10 +118,10 @@ theorem exists_linearizedRicci_orderZero_topTerm_bound
       have h1 : Module.finrank ℝ E ≠ 0 := NeZero.ne _
       omega
     obtain ⟨KC, hKC_nn, hKC⟩ :=
-      linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSeparated_bound
+      linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le
       (I := I) (M := M) g₀ hδ₀ hδ₀half
     obtain ⟨KR, hKR_nn, hKR⟩ :=
-      decompositionKernelContractionField_topOrderSeparated_bound
+      riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le
       (I := I) (M := M) g₀ hδ₀ hδ₀half
     obtain ⟨KA, hKA_nn, hKA⟩ :=
       exists_riemannianFiberNormSq_iteratedCovGrad_ricciOrderZeroAACommCoeffField_window

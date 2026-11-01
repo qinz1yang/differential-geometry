@@ -130,8 +130,8 @@ lemma riemannianFiberNormSq_iteratedCovGrad_bdKRaw_le (g₀ : SmoothRiemannianMe
     have h2 := riemannianFiberNormSq_add_le (I := I) (M := M) g₀ 0 (3 + i) x PA PB
     rw [hnegC] at h1
     rw [show PA + PB - PC = (PA + PB) + (-PC) from sub_eq_add_neg _ _]
-    exact real_ten_R2_bound h1 h2 hbA hbB hbC
-  exact real_quarter_ten_bound hsum
+    exact le_ten_mul_of_le_two_mul_add_two_mul h1 h2 hbA hbB hbC
+  exact quarter_mul_le_ten_mul_of_le_ten_mul hsum
     (riemannianFiberNormSq_nonneg (I := I) (M := M) g₀ 0 (3 + i) x (PA + PB - PC))
 
 private lemma koszulResidual_comp_normSq_le

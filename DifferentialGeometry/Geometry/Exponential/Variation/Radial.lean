@@ -198,7 +198,7 @@ theorem isJacobiAt_radialJacobiField
         (fun r : ℝ => (s, r)) := contMDiff_const.prodMk contMDiff_id
     have hsliceC2 : ContMDiffAt 𝓘(ℝ, ℝ) I 2 (fun r : ℝ => F s r) t :=
       ((hFsmooth : ContMDiff _ _ _ _).comp hincl).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g _ t hsliceC2 hgeo_F
   have hjac_clamped := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     (I := I) g F hFsmooth t hzero
@@ -529,7 +529,7 @@ theorem inner_curveVelocity_covDerivAlong_radialJacobiField
   have hd := inner_deriv_at (I := I) (n := 2) (by norm_num) g γ
     (curveVelocity (I := I) γ) J t hγ (differentiableAt_chartRepAt_curveVelocity hγ)
     (differentiableAt_chartRep_radialJacobiField (I := I) g p x w ht)
-  have hpar := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t hγ
+  have hpar := covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t hγ
     (hasGeodesicEquationAt_expMap_smul (I := I) g p x ht)
   change covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 at hpar
   rw [hpar, map_zero, zero_apply, zero_add] at hd

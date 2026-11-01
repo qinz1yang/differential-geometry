@@ -670,7 +670,7 @@ theorem rm04Comp_einstein3_at
   fin_cases i <;> fin_cases j <;> fin_cases k <;> fin_cases l <;>
     simp [delta3] <;> ring
 
-theorem rm04_einstein3_at
+theorem riemannTensor_apply_eq_neg_scalar_div_six_of_einstein
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}
@@ -713,7 +713,7 @@ theorem rm04_einstein3_at
     Fin.prod_univ_four]
   ring
 
-theorem rm04_firstTrace_einstein3_at
+theorem riemannTensor_apply_eq_scalar_div_six_of_einstein
     {g : SmoothRiemannianMetric I M}
     {Ric : Tensor02At (I := I) (M := M) x}
     {scalar : Real}
@@ -746,7 +746,7 @@ theorem rm04_firstTrace_einstein3_at
     rw [hij]
     ring
   have hRm :=
-    rm04_einstein3_at (I := I) htrace hEinNeg X Y
+    riemannTensor_apply_eq_neg_scalar_div_six_of_einstein (I := I) htrace hEinNeg X Y
   rw [hRm]
   ring
 
@@ -768,7 +768,7 @@ theorem rm04Standard_ein3_at
       (scalar / 6) *
         (g.inner x X X * g.inner x Y Y -
           g.inner x X Y * g.inner x X Y) :=
-  rm04_firstTrace_einstein3_at (I := I) horth hcurv hRic hScalar hEin X Y
+  riemannTensor_apply_eq_scalar_div_six_of_einstein (I := I) horth hcurv hRic hScalar hEin X Y
 
 theorem rm04Comp_displayedRiemannFromRicci3D_frame
     {g : SmoothRiemannianMetric I M}

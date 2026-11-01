@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A12GapTopV7C11G7
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedSurgeryProfileFullOfFineSpineAndCore
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -55,7 +55,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem strongCanonicalSupplyV2_monoEps_C11G7B {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_monoEps_and_constants {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε ε' C1 C2 C1' C2' : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) (hε : ε ≤ ε') (hsmall : ε' < 1 / 11)
     (h1 : C1 ≤ C1') (h2 : C2 ≤ C2') :

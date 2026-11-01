@@ -457,12 +457,12 @@ private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
   have hσ : ∀ k, MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (σ k z)) b :=
-    fun k => covApply_chartBasisVecFiber_T₀_mdiffAt
+    fun k => mdifferentiableAt_covApply_chartBasisVecFiber_of_mem_trivialization_baseSet
       (I := I) (M := M) g r s α T₀ k hb_base
   have hS : MDifferentiableAt I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E))
       (fun z => TotalSpace.mk' (TensorRSModel r s ℝ E)
         (E := fun w : M => TensorRSSpace r s I w) z (S z)) b :=
-    finsum_smul_section_mdiffAt (I := I) (M := M)
+    mdifferentiableAt_finset_sum_smul_section (I := I) (M := M)
       (s_finset := Finset.univ) r s C σ (fun k _ => hC k) (fun k _ => hσ k)
   have hEvent : ∀ᶠ z in 𝓝 b, τ z = S z := by
     filter_upwards [(chartLeviCivitaGoodSet_isOpen (I := I) α).mem_nhds hb] with z hz
@@ -478,7 +478,7 @@ private lemma centred_cov_RS_covApply_frameVec_eq_coord_expansion
       hz
   have hReplace : cov_RS.toFun τ b = cov_RS.toFun S b :=
     cov_RS.isCovariantDerivativeOnUniv.congr_of_eventuallyEq hτ hS (Filter.univ_mem) hEvent
-  have hLeibniz := cov_RS_finsum_smul_section_leibniz_apply
+  have hLeibniz := tensorRSCovariantDerivative_finset_sum_smul_section_apply
     (I := I) (M := M) (s_finset := Finset.univ) (g := g) (r := r) (s := s)
     (f := C) (σ := σ) (b := b) (hf := fun k _ => hC k) (hσ := fun k _ => hσ k) (v := v)
   change cov_RS.toFun τ b v =

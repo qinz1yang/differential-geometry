@@ -259,7 +259,7 @@ theorem nonempty_pre841Data_of_nodes_and_barrier {P : OrientedThreeStage.{u}} {g
     Nonempty (Pre841Data (fun n => (F.tower.history (ind n)).toHistory) s y R hR) :=
   nonempty_pre841Data_of_native_end_and_barrier N
     (weightedMinBoundEnd_of_nodeData N.params N.records Cderiv hnode)
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records Cderiv hure)
     (fun A _ => ureBlockKappa_pos A) hK3 hΛ hacc hA hκ' hsmallScale ind t p r hlate htime
       hsmall hvol aSeed haT hclock seedTrace s hst y R hR hradii hwin hdist
 
@@ -358,7 +358,7 @@ theorem nonempty_pre841Data_of_nodesScaled_and_barrier {P : OrientedThreeStage.{
   have hK4 := boundedReducedLengthScaled_of_end
     (weightedMinBoundEndScaled_of_nodeData N.params N.records Cderiv hnode) hK3 hΛ
   have hK5 := seedReducedVolumeScaled_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records Cderiv hure)
   have hloc : LocalKappaSupply F δ α N.params.neckRadius :=
     localKappaP6B_of_reducedVolumeScaled hK5
   have hlate' := localKappaWindow_of_late (localKappaLateSupply_of_envelope hacc hloc) A hA

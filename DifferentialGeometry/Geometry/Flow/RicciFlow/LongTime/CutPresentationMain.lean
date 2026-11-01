@@ -18,7 +18,7 @@ theorem cutCarrier_nonempty : Nonempty (cutCarrier F).Carrier := by
     intro hy
     obtain ⟨i, -⟩ := mem_iUnion.mp hy
     exact absurd i.2 (by omega)
-  · exact ⟨sideTorus F ⟨0, Nat.pos_of_ne_zero hc⟩ hR_C2a 1⟩
+  · exact ⟨sideTorus F ⟨0, Nat.pos_of_ne_zero hc⟩ one_eq_one_or_eq_neg_one 1⟩
 
 theorem exists_owner (D : (cutCarrier F).Components) {S : Set (cutCarrier F).Carrier}
     (hS : IsPreconnected S) (hne : S.Nonempty) : ∃ j, S ⊆ (D.piece j : Set _) := by
@@ -33,10 +33,10 @@ def cutPresentation (M : ConnectedClosedOrientedManifold.{u} 3)
   let D : (cutCarrier F).Components :=
     (DifferentialGeometry.Topology.ThreeManifold.GraphManifold.nonempty_components_of_nonempty (cutCarrier F)).some
   have hleft : ∀ i : Fin F.count, ∃ j, (cutPairing F).gluing.left i ⊆ (D.piece j : Set _) :=
-    fun i => exists_owner F D (isPreconnected_range (continuous_sideTorus F i hL_C2a))
+    fun i => exists_owner F D (isPreconnected_range (continuous_sideTorus F i neg_one_eq_one_or_eq_neg_one))
       ⟨_, ⟨1, rfl⟩⟩
   have hright : ∀ i : Fin F.count, ∃ j, (cutPairing F).gluing.right i ⊆ (D.piece j : Set _) :=
-    fun i => exists_owner F D (isPreconnected_range (continuous_sideTorus F i hR_C2a))
+    fun i => exists_owner F D (isPreconnected_range (continuous_sideTorus F i one_eq_one_or_eq_neg_one))
       ⟨_, ⟨1, rfl⟩⟩
   { cutCarrier := cutCarrier F
     components := D

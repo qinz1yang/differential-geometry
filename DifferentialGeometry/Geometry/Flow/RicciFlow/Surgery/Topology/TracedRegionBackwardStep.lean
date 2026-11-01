@@ -232,7 +232,7 @@ theorem normSq_rm_le_of_backwardPointTrace_of_scalar_le_two_mul
     have hs := H.sqrt_rmNormSq_stageMetric_le_of_pinched hphi hpinch v hv
       (A.point (H.toHistory.activeStage v) (H.toHistory.activeStage_mono hav)
         (H.toHistory.activeStage_mono hvt))
-    have hN := normSq_le_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs
+    have hN := normSq_le_sq_of_sqrt_le (normSq0S_nonneg _ _ _ _) hC hs
       (hscal v hav hvt) hM
     calc _ ≤ (2 * (4 * Real.sqrt 3 * (1 + phi 1 + phi 0)) * M) ^ 2 := hN
       _ = (8 * Real.sqrt 3 * (1 + phi 1 + phi 0) * M) ^ 2 := by ring

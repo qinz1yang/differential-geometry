@@ -864,7 +864,7 @@ theorem hsCovsum_uniform
         (SmoothCcTensor.toL2 S) m) ^ 2 with hterm_def
   set mass : ℕ → ℝ := fun j => ∑' m, term j m with hmass_def
   have hterm_sum (j : ℕ) : Summable (term j) := by
-    simpa only [hterm_def] using mode_summable (I := I) (M := M) g₀ s j S
+    simpa only [hterm_def] using summable_lambda_pow_mul_tensorL2Coeff_sq (I := I) (M := M) g₀ s j S
   have hsum₀ : ∑ a ∈ Finset.range (0 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤ Sall := by
     rw [hSall_def]
@@ -2564,7 +2564,7 @@ theorem hsCovsum_uniform_const
         (SmoothCcTensor.toL2 S) m) ^ 2 with hterm_def
   set mass : ℕ → ℝ := fun j => ∑' m, term j m with hmass_def
   have hterm_sum (j : ℕ) : Summable (term j) := by
-    simpa only [hterm_def] using mode_summable (I := I) (M := M) g₀ s j S
+    simpa only [hterm_def] using summable_lambda_pow_mul_tensorL2Coeff_sq (I := I) (M := M) g₀ s j S
   have hsum₀ : ∑ a ∈ Finset.range (0 + 1),
         ‖iteratedCovGrad (I := I) g₀ 0 s a S‖ ≤ Sall := by
     rw [hSall_def]
@@ -2948,7 +2948,7 @@ theorem jetOdd_const
           iteratedCovGrad (I := I) g₀ 0 s 1 S := rfl
       have horder : ‖iteratedCovGrad (I := I) g₀ 0 s (2 * k + 1) S‖ =
           ‖iteratedCovGrad (I := I) g₀ 0 s (1 + 2 * k) S‖ :=
-        norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) S
+        norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) S
       rw [horder, ← h, hcov]
     rw [hbridge]
     have hgard' := ellipticLapSum_const (I := I) (M := M) g₀ Fc hFc hcurv (s + 1) k

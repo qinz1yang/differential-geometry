@@ -48,10 +48,10 @@ def torBetaC1 : ℕ → ℝ := fun k => if k = 3 then 3 / 20 else 1 / 10 ^ 7
 theorem torC1 : torPeriodsC1.L 0 = ((80000000 : ℕ) : ℝ) * 1 := by
   simp [torPeriodsC1]
 
-theorem torC1_L1_FXC1 : torPeriodsC1.L 1 = ((80000000 : ℕ) : ℝ) * 1 := by
+theorem torus_circle_periods_second_axis_eq_eighty_million : torPeriodsC1.L 1 = ((80000000 : ℕ) : ℝ) * 1 := by
   simp [torPeriodsC1]
 
-theorem torC1_L2_FXC1 : torPeriodsC1.L 2 = 1 / 10 ^ 7 := by simp [torPeriodsC1]
+theorem torus_circle_periods_third_axis_eq_ten_millionth : torPeriodsC1.L 2 = 1 / 10 ^ 7 := by simp [torPeriodsC1]
 
 theorem torC1_planePeriod : planePeriod torPeriodsC1 = 80000000 := by
   simp [planePeriod, torPeriodsC1]
@@ -60,20 +60,20 @@ theorem torC1_chart :
     letI := (torMS torPeriodsC1).rescale (1 : ℝ)⁻¹ (inv_pos.mpr one_pos)
     (torChart torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
       (by simp [torBetaC1]) (by simp [torBetaC1])
-      (by rw [torC1_L2_FXC1]; simp [torBetaC1])
+      (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; simp [torBetaC1])
       (by rw [torC1_planePeriod]; simp [torBetaC1]; norm_num)
       (torPi torPeriodsC1 0)).center = torPi torPeriodsC1 0 :=
   rfl
 
 theorem torC1_cover (p : Tor torPeriodsC1) :
     ∃ j ∈ torCentres torPeriodsC1 1 80000000, dist p j ≤ 1 :=
-  torCentres_cover torPeriodsC1 80000000 torC1 torC1_L1_FXC1 one_pos
-    (by norm_num) (by rw [torC1_L2_FXC1]; norm_num) p
+  torCentres_cover torPeriodsC1 80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million one_pos
+    (by norm_num) (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; norm_num) p
 
 theorem torC1_sep :
     1 ≤ dist (torPi torPeriodsC1 (torNode 1 0 0))
       (torPi torPeriodsC1 (torNode 1 1 0)) :=
-  torCentres_sep torPeriodsC1 80000000 torC1 torC1_L1_FXC1 one_pos
+  torCentres_sep torPeriodsC1 80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million one_pos
     (a := 0) (b := 0) (a' := 1) (b' := 0)
     (by simp) (by simp) (by simp) (by simp) (by simp)
 

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Fibration.WholeSupportCount
 
 set_option autoImplicit false
@@ -27,10 +27,10 @@ theorem early_N_dominates_tcp01 {N : ℕ} (hN : gafMultiplicity ≤ N) :
   rw [tcp01SupportBound_add_one]
   exact hN
 
-theorem PartialClosedThresholdValidityV4.tcp01SupportBound_lt_N {K : ℕ} {A : ℝ → ℝ}
+theorem PartialClosedStaticThresholdValidity.supportBound_add_one_le_N {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T) :
+    {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T) :
     tcp01SupportBound + 1 ≤ D.N :=
   early_N_dominates_tcp01 hv.N_ge
 
@@ -38,10 +38,10 @@ theorem earlyDataShared_N_eq (K : ℕ) : (earlyDataShared K).N = tcp01SupportBou
   tcp01SupportBound_add_one.symm
 
 theorem lmax_of_below {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
-    (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D)) (R : ClosedStaticRegister D T) :
+    (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) (R : ClosedStaticRegister D T) :
     4 * (10 + 2 * (2000000 * R.later.excl.Δ) + R.later.excl.Δ / 3) < R.later.Lmax := by
   have hLU := (hTU.LmaxLow_ge _ _ _ _ _ _).trans_lt ((le_max_right _ _).trans_lt R.later.Lmax_gt)
-  simp only [partialRowsStrategyV4, max_lt_iff] at hLU
+  simp only [staticPartialRowsStrategy, max_lt_iff] at hLU
   exact hLU.1
 
 local instance instMetricNC14R_CNT {X : Type} [MetricSpace X] [ChartedSpace E3 X]
@@ -72,7 +72,7 @@ local instance instMetricCC14R_CNT {X : Type} [MetricSpace X] [ChartedSpace E3 X
   P.instMetricC a
 
 theorem wholeSupportCounts_of_below {D : ClosedEarlyData} (hN : gafMultiplicity ≤ D.N)
-    {T : ClosedStaticThresholds D} (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D))
+    {T : ClosedStaticThresholds D} (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D))
     (R : ClosedStaticRegister D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
@@ -109,7 +109,7 @@ theorem wholeSupportCounts_of_below {D : ClosedEarlyData} (hN : gafMultiplicity 
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL6
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
   have hL := (lmax_of_below hTU R).le
   have hNT := early_N_dominates_tcp01 hN
   refine ⟨hNT, fun i => ?_, fun i => ?_, fun i => ?_, fun x => ?_⟩

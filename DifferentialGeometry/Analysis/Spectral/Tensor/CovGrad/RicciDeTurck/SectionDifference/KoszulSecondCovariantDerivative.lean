@@ -717,11 +717,11 @@ private theorem tensor0SCovariantDerivative03_consEval_leibnizDefect
   set W₂ : Π b : M, Tensor0SSpace 2 I b :=
     fun b => Tensor0SNabla.curriedSection I M V b (A b) with hW₂
   have hW₂_mdiff : TensorSectionMDiffAt (I := I) 2 W₂ x :=
-    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 2 V hV A
+    tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 2 V hV A
   set W₁ : Π b : M, Tensor0SSpace 1 I b :=
     fun b => Tensor0SNabla.curriedSection I M W₂ b (B b) with hW₁
   have hW₁_mdiff : TensorSectionMDiffAt (I := I) 1 W₁ x :=
-    tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1 W₂ hW₂_mdiff B
+    tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 1 W₂ hW₂_mdiff B
   have hpeel1 := tensor0SCovariantDerivative_succ_consEval_peel_natural
     (I := I) (M := M) g₀ 2 V hV A v (Fin.cons (B x) ![C x])
   have hpeel2 := tensor0SCovariantDerivative_succ_consEval_peel_natural
@@ -872,13 +872,13 @@ private lemma covGradEval_mdifferentiableAt
       (fun b : M => covGradEval (I := I) (M := M) g₀ S A B C b) x := by
   classical
   have h3 := covGrad2UnitV_mdiff (I := I) (M := M) g₀ S x
-  have h2 := tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 2 (covGradUnitEvalSection (I := I) (M := M) g₀ S)
+  have h2 := tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 2 (covGradUnitEvalSection (I := I) (M := M) g₀ S)
     h3 A
-  have h1 := tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 1
+  have h1 := tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 1
     (fun y : M => Tensor0SNabla.curriedSection I M (covGradUnitEvalSection (I := I) (M := M) g₀ S) y
       (A y))
     h2 B
-  have h0 := tensorSectionMDiffAt_curriedSection_applyVF (I := I) (M := M) 0
+  have h0 := tensorSectionMDiffAt_curriedSection_apply (I := I) (M := M) 0
     (fun y : M => Tensor0SNabla.curriedSection I M
       (fun z : M => Tensor0SNabla.curriedSection I M (covGradUnitEvalSection (I := I) (M := M) g₀ S)
         z (A z))

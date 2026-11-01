@@ -90,7 +90,7 @@ theorem simplexBoundaryChain_comp_projection_face_zero (n : ℕ) :
   rw [Preadditive.sum_comp, Finset.sum_eq_single (0 : Fin (n + 3))]
   · simp
   · intro i _ hi
-    rw [Linear.smul_comp, singularSimplexChain_comp_projection_of_mem]
+    rw [Linear.smul_comp, integralSimplexChain_comp_relativeProjection_eq_zero_of_mem]
     · exact smul_zero _
     · exact fun q => simplexBoundaryFace_ne_face_zero_barycenter n i hi
         ((coordinateHomeomorph ℝ _).symm q)

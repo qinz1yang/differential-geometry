@@ -178,8 +178,8 @@ theorem M₁_saturated_edge {Bs : Bases C.toChain}
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    C.toChain.M₁_BIFc ∩ Bs.source 1 =
-      Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' (C.toChain.stageMap 1 '' (C.toChain.M₁_BIFc ∩
+    C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 1 =
+      Bs.source 1 ∩ C.toChain.stageMap 1 ⁻¹' (C.toChain.stageMap 1 '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
         Bs.source 1)) := by
   ext q
   constructor
@@ -207,9 +207,9 @@ theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p q : W.Carrier}
-    (hpM : p ∈ C.toChain.M₁_BIFc) (hpq : C.toChain.stageMap 2 p = C.toChain.stageMap 2 q)
-    (hq : q ∈ relInterior C.toChain.M₁_BIFc Kc.piece) :
-    p ∈ relInterior C.toChain.M₁_BIFc Kc.piece := by
+    (hpM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement) (hpq : C.toChain.stageMap 2 p = C.toChain.stageMap 2 q)
+    (hq : q ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) :
+    p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece := by
   obtain ⟨hqM, U, hU, hqU, hUS⟩ := mem_relInterior_iff.mp hq
   have hqS : q ∈ Kc.piece := hUS ⟨hqU, hqM⟩
   have hqX : q ∈ Bs.source 2 := hqS.1
@@ -223,12 +223,12 @@ theorem relInterior_piece_of_stageMap_two_eq {Bs : Bases C.toChain}
     change C.toChain.stageMap 2 p ∈ Bs.base 2
     rw [hpq]
     exact this
-  have hclaim : ∀ r ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' V, r ∈ C.toChain.M₁_BIFc →
+  have hclaim : ∀ r ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' V, r ∈ C.toChain.zeroDomainCuspCoreInteriorComplement →
       r ∈ Kc.piece := by
     rintro r ⟨hrX, hrV⟩ hrM
     have hrB : C.toChain.stageMap 2 r ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hrX
     obtain ⟨r', ⟨hr'X, hr'U⟩, hr'r⟩ := hVimg ⟨hrV, hrB⟩
-    have hr'M : r' ∈ C.toChain.M₁_BIFc ∩ Bs.source 2 := by
+    have hr'M : r' ∈ C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2 := by
       rw [hsat]
       exact ⟨hr'X, r, ⟨hrM, hrX⟩, hr'r.symm⟩
     have hr'S : r' ∈ Kc.piece := hUS ⟨hr'U, hr'M.1⟩
@@ -253,14 +253,14 @@ theorem edgePiece_saturated {Bs : Bases C.toChain}
   · rintro ⟨hqM, hqX⟩
     exact ⟨hqX, q, ⟨hqM, hqX⟩, rfl⟩
   · rintro ⟨hqX, p, ⟨hpM, hpX⟩, hpq⟩
-    have hq1 : q ∈ C.toChain.M₁_BIFc :=
+    have hq1 : q ∈ C.toChain.zeroDomainCuspCoreInteriorComplement :=
       C.face_saturated_edge WF Z.toBoundaryZeroDefining hrd hrd4 hrdc hprem hθ p hpX q hqX
         hpq.symm hpM.1
     refine ⟨⟨hq1, fun hrel => hpM.2 ?_⟩, hqX⟩
     exact C.relInterior_piece_of_stageMap_two_eq WF Z.toBoundaryZeroDefining hrd hrd4 hrdc
       hprem hθ Kc hpM.1 (C.stageMap_two_eq_of_one hpq.symm).symm hrel
 
-theorem horizontalFace_saturated_BG4 {Bs : Bases C.toChain}
+theorem horizontalFace_saturated_of_wholeFiberSpec {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)

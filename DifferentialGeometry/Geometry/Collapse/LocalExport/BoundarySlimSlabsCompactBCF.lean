@@ -40,7 +40,7 @@ theorem SlimCentreOn.isCompact_closedSlab (c : SlimCentreOn X g hmetric ρ hρ �
       {x | x ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hr)).toPseudoMetricSpace j (10 ^ 6 * Δ) ∧
         |c.coord x| ≤ a} := by
     ext x
-    exact and_congr_left' (DifferentialGeometry.Geometry.Collapse.mem_ball_rescale_iff_FPRE (m := mX) hr (k := (10 ^ 6 * Δ))).symm
+    exact and_congr_left' (DifferentialGeometry.Geometry.Collapse.mem_ball_rescale_iff (m := mX) hr (k := (10 ^ 6 * Δ))).symm
   rw [hS]
   let Pk := c.packet
   let iZ := c.instZ

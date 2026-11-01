@@ -29,7 +29,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma hasDerivAt_partialDeriv_comm_at
+lemma hasDerivAt_partialDeriv_comm
     (Φ : ℝ × E → ℝ) (p : Fin (Module.finrank ℝ E)) (s₀ : ℝ) (y₀ : E)
     (hΦ : ContDiffAt ℝ ∞ Φ (s₀, y₀)) :
     HasDerivAt
@@ -249,7 +249,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartGramOnE (g₀ : SmoothRie
   have hjoint : ContDiffAt ℝ ∞
       (fun r : ℝ × E => chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) x i j r.2)
       (s₀, y) := hG i j hs₀ hy
-  have hcomm := hasDerivAt_partialDeriv_comm_at
+  have hcomm := hasDerivAt_partialDeriv_comm
     (fun r : ℝ × E => chartGramOnE (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) x i j r.2)
     p s₀ y hjoint
   refine hcomm.congr_deriv ?_
@@ -357,7 +357,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartChristoffel (g₀ : Smoot
       (fun r : ℝ × E =>
         chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) x i j k r.2) (s₀, y) :=
     chartChristoffel_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ') x hG i j k hs₀ hy
-  exact hasDerivAt_partialDeriv_comm_at
+  exact hasDerivAt_partialDeriv_comm
     (fun r : ℝ × E =>
       chartChristoffel (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) x i j k r.2) m s₀ y hjoint
 

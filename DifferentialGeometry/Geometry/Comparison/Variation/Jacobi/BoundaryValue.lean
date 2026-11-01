@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.EndpointPositivity
+import DifferentialGeometry.Geometry.Comparison.Variation.Jacobi.PairPositivity
 
 open Set Manifold
 open scoped Manifold ContDiff RealInnerProductSpace

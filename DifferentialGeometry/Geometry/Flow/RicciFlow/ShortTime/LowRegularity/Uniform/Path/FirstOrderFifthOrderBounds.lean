@@ -472,8 +472,8 @@ theorem low1_pair_h5_uniform
       _ = 2 * z * (C * q + D * P) := by ring
   have hsplit : 2 * z * (C * q + D * P) =
       2 * z * (C * q) + 2 * z * (D * P) := by ring
-  have hY1 := two_mul_le_eps (η := e) (x := z) (y := C * q) he
-  have hY2 := two_mul_le_eps (η := e) (x := z) (y := D * P) he
+  have hY1 := two_mul_le_eta_mul_sq_add_inv_mul_sq (η := e) (x := z) (y := C * q) he
+  have hY2 := two_mul_le_eta_mul_sq_add_inv_mul_sq (η := e) (x := z) (y := D * P) he
   have heinv : e⁻¹ = 2 * eta⁻¹ := by
     dsimp only [e]
     field_simp [ne_of_gt heta]

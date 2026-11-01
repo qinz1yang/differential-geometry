@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.AnalyticAdmissibility
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Footprint
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LocalizedTransferP6ST2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedStageTransfer
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

@@ -70,7 +70,7 @@ theorem FlowMetricConvergenceData.exists_eventually_source_index_norm_bounds_on_
   have hk₀ : k₀ ≤ k := (le_max_left _ _).trans hk
   have hk₁ : k₁ ≤ k := (le_trans (le_max_left _ _) (le_max_right _ _)).trans hk
   have hk₂ : k₂ ≤ k := (le_trans (le_max_right _ _) (le_max_right _ _)).trans hk
-  refine ⟨sqrt_rm04_le_of_curvDerivNorm _ _ _ B₀ (hzero k hk₀ t ht y hy), ?_, ?_⟩
+  refine ⟨sqrt_riemannTensorNormSq_le_of_curvDerivNorm _ _ _ B₀ (hzero k hk₀ t ht y hy), ?_, ?_⟩
   · exact sqrt_scalarHess_le_of_curvDerivNorm _ _ _ B₂ (htwo k hk₂ t ht y hy)
   · exact sqrt_nablaRicci_le_of_curvDerivNorm _ _ _ B₁ (hone k hk₁ t ht y hy)
 

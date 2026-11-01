@@ -45,7 +45,7 @@ theorem metricRicciAt_eq_half_scalar_smul_metric_of_finrank_two
     rm04LowersRm13At_of_realizes (I := I) g (metricCov (I := I) g)
       (metricRm13 (I := I) g) (metricRm04 (I := I) g)
       curvature.rm13Realizes curvature.rm04Realizes x
-  have hTrace := ricci_diag_eq_sum_rm04_diag_of_orthonormal
+  have hTrace := ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
     (I := I) g basis (metricRicci (I := I) g) (metricRm13 (I := I) g)
       (metricRm04 (I := I) g) curvature.ricciRealizes hLower hON
   have hInput : ∀ X Y Z W : TangentSpace I x,

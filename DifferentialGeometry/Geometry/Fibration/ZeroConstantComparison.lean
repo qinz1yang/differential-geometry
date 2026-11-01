@@ -132,7 +132,7 @@ theorem zero_component_saturation
   have hown := saturation_scalar hq hβ0 hβ hE0 hE hg hown0.le
   exact ⟨w₀, hw₀, by linarith, by linarith⟩
 
-theorem zero_derivative_comparison_KA5
+theorem circle_zero_derivative_comparison
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (h1 : (P.zero.zero k hk).radius / 10 ≤ dist k x)
@@ -309,7 +309,7 @@ theorem zero_value_lc67
         mul_le_mul_of_nonneg_left h hlam.le
     _ = εr * (r⁻¹ * dist x y) := by field_simp
 
-theorem zero_value_comparison_KA5
+theorem circle_zero_value_comparison
     (P : LocalChartPacketsZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
       ζ Λz) (hγ : 0 ≤ γ) {i k : X} (hi : i ∈ P.circle.centres) (hk : k ∈ P.zero.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
@@ -358,7 +358,7 @@ theorem zero_value_comparison_KA5
         gcongr; exact norm_add_le _ _
     _ < εr * ((ρ i)⁻¹ * dist x i) + E₀ + γ := by linarith
 
-theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_coisometric_zero_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -405,7 +405,7 @@ theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
   have hin := circle_zero_shell_inputs P.toLocalChartPacketsR hΛ hΔ hLΛ he hT hΛz i hk hmeet
   obtain ⟨-, -, hΛi⟩ := hin i (mem_ball_self (by positivity))
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
-  · have hv := zero_value_comparison_KA5 P hγ0 hi hk hx A hA
+  · have hv := circle_zero_value_comparison P hγ0 hi hk hx A hA
       (hTR x ((mem_ball.mp hx).trans (mul_lt_mul_of_pos_right (by norm_num) hri)))
     have hxi : (ρ i)⁻¹ * dist x i < 10 := inv_mul_dist_lt_of_mem_ball hri hx
     have hxi0 : 0 ≤ (ρ i)⁻¹ * dist x i := by positivity
@@ -417,7 +417,7 @@ theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
         _ = θ / 10 := by ring
     linarith only [hv, hεt, hγ, hθ2, hθ]
   · obtain ⟨h1, h2, -⟩ := hin x hx
-    have hd := zero_derivative_comparison_KA5 P hi hk hx h1 h2 hΛi hζ hζ1 hβ1000 hE1 A hA hTR w
+    have hd := circle_zero_derivative_comparison P hi hk hx h1 h2 hΛi hζ hζ1 hβ1000 hE1 A hA hTR w
     have hβ0 : 0 ≤ β 2 := by
       let Ai := P'.circleAdapted i hi
       let _ := Ai.instY
@@ -425,7 +425,7 @@ theorem tcp03_zero_row {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < �
         Ai.split).le
     set ε' := γ + ζ + θ ^ 2 / 2000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0
+    have hbud := riesz_sqrt_two_budget hθ hθ1 (ε := ε') hε0
       (by dsimp [ε']; linarith only [hγ, hζθ, hβ2, sq_nonneg θ])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
       have hbase : 0 ≤ 4 * ε' + ε' ^ 2 :=

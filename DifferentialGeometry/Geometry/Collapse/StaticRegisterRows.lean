@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryScale.VolumeLowerEverywhere
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsCircle
 
 set_option autoImplicit false
@@ -28,7 +28,7 @@ def scaleStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D where
   cw := fun _ => 0
   cw_nonneg := fun _ => le_rfl
   lc18 := 1
-  lc18_pos := one_pos
+  threeSplittingExclusionBound_pos := one_pos
   circleUp := fun _ _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ _ => one_pos
   β₂Up := fun _ _ _ => 1
@@ -83,15 +83,15 @@ theorem closedScaleBudget_of_below {D : ClosedEarlyData} {T : ClosedStaticThresh
   have hL := R.later.regScale_L
   unfold closedLongLength at hL
   have h2 := R.later.regScale_two
-  have h100 := R.later.regScale_100
+  have h100 := R.later.hundred_mul_Δ_mul_scale_lt
   refine ⟨by linarith only [h2], ?_, (h100.trans (by norm_num)).le,
     c14_staged_budget hγc0 hε hroot hΛ hτ0.le hτ,
-    R.later.lfr29_Λ.trans_eq (by norm_num), h100.le⟩
+    R.later.scale_lt_s'.trans_eq (by norm_num), h100.le⟩
   rw [lt_div_iff₀ (by positivity)]
   linarith only [hL]
 
 def rowsStrategy (D : ClosedEarlyData) : ClosedStaticThresholds D :=
-  ((scaleStrategy D).inf (partialRowsStrategyV4 D)).inf (circleRowsStrategy D)
+  ((scaleStrategy D).inf (staticPartialRowsStrategy D)).inf (circleRowsStrategy D)
 
 theorem rowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
     {T : ClosedStaticThresholds D} (hTU : ClosedStrategyBelow T (rowsStrategy D))
@@ -121,7 +121,7 @@ theorem rowOuts_of_below {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ 
       (R.later.circle.θs ^ 2 / (2 * 10 ^ 6)) ∧
     Sgp04Out P.toLocalChartPacketsRVZ (R.stage.e 2) ∧
     Sgp06Out P (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2) := by
-  have h11 : ClosedStrategyBelow T (partialRowsStrategyV4 D) :=
+  have h11 : ClosedStrategyBelow T (staticPartialRowsStrategy D) :=
     hTU.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
       (ClosedStaticThresholds.inf_below_right _ _))
   have h4 : ClosedStrategyBelow T (circleRowsStrategy D) :=

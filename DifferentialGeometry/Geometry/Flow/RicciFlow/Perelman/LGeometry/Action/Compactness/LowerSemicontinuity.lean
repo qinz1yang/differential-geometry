@@ -27,7 +27,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M]
 variable {D : RealTimeInterval}
 
-theorem liminf_add_tendsto
+theorem add_le_liminf_add_of_tendsto
     {q r : ℕ → ℝ} {q₀ r₀ : ℝ}
     (hq : q₀ ≤ liminf q atTop)
     (hq_lo : IsBoundedUnder (· ≥ ·) atTop q)
@@ -223,7 +223,7 @@ theorem lRegularizedAction_lim_compact
     filter_upwards [hA, hB] with n hn hpn
     rw [hsplit n] at hn
     linarith
-  have hsum := liminf_add_tendsto hkin hkin_lo hkin_hi hpot
+  have hsum := add_le_liminf_add_of_tendsto hkin hkin_lo hkin_hi hpot
   have hseq : (fun n ↦ kin n + pot n) =
       (fun n ↦ lRegularizedAction S T (alpha n) a b) := by
     funext n

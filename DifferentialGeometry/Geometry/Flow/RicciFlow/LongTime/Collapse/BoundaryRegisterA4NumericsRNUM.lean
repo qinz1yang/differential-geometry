@@ -84,7 +84,7 @@ theorem basesCore_register {P : C14Pre}
   obtain ⟨hβ, hγ, -, hσ, hb⟩ := EW.early.toBoundaryEarlyOver.a4_numerics hEP
   exact ⟨C.basesCore hβ hγ hσ hb⟩
 
-theorem fc43_row_register_RNUM
+theorem fibration_row_register
     (hA4 : ∃ Bs : Bases C.toChain, BoundaryWholeFiberSpecV2b C.toChain Bs)
     (hrd : R.rd ≤ (bdryRdRequest (c 2)).rd V R.δlocal R.Lmax R.βd R.εN R.Hd)
     (hmem : BoundaryMemberOutputXBA Sq m R) :

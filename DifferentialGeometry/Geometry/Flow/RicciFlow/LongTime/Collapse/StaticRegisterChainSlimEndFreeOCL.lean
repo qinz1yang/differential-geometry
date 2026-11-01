@@ -34,7 +34,7 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-theorem slimEnd_free_iff_OCL
+theorem slim_end_free_iff_not_mem_face_points
     (e : (slimPiecesOfExits74 (S.slimExitAt3 B hT hεr A hK).exit
       (S.slimExitAt3 B hT hεr A hK).disjoint).End) :
     ∃ k : Fin (S.chain.slimD₃ hεr).m,
@@ -54,13 +54,13 @@ theorem slimEnd_free_iff_OCL
     (S.stagesAtZ B hT hεr A).comp (S.slimExitAt3 B hT hεr A hK) _ _ harc hloop e.1.1
   rcases hcov with ⟨k, hkc, ⟨a, ha, -, hsl, -, hiff⟩ | ⟨a, ha, -, hsl, -, hiff⟩⟩ |
     ⟨j, -, ⟨l, hl, -⟩ | ⟨l, hl, -⟩⟩
-  · have hd := slimPieceExit_endData_OCL ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
+  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inl ⟨a, ha, hsl, hiff⟩) e.1.2 e.2
     exact ⟨k, hkc, ((S.slimExitAt3 B hT hεr A hK).exit e.1.1).image_end_eq e.1.2 e.2 |>.trans
       hd.1, hd.2⟩
-  · have hd := slimPieceExit_endData_OCL ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
+  · have hd := slimPieceExit_slice_endKind ((S.slimExitAt3 B hT hεr A hK).exit e.1.1)
       (fun b => M.ψ '' (S.chain.slimMap ⁻¹' {(S.chain.slimD₃ hεr).arc k (iccEnd b)}))
       (fun b => (S.chain.slimD₃ hεr).arc k (iccEnd b) ∉ S.chain.slimFacePoints)
       (Or.inr ⟨a, ha, hsl, hiff⟩) e.1.2 e.2

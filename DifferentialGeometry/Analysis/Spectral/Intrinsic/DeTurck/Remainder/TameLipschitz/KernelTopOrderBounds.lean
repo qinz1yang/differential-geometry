@@ -534,7 +534,7 @@ private def slotPermutationCc0 (g₀ : SmoothRiemannianMetric I M) {d : ℕ} (ρ
     { toFun := fun x : M =>
         (show Tensor0SBundle.TensorRSSpace d d I x from
           DifferentialGeometry.Analysis.Parabolic.TensorSpectral.slotPermCLM (I := I) ρ x)
-      contMDiff_toFun := slotPermCcFib_contMDiff (I := I) (M := M) g₀ ρ }
+      contMDiff_toFun := contMDiff_slotPermCLM_section (I := I) (M := M) g₀ ρ }
   hasCompactSupport := HasCompactSupport.of_compactSpace _
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
@@ -1039,7 +1039,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_sharpFlatEndoCc_contravar
               ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sharpFlatEndoCc (I := I) g₀
                 g₁).toSection x) n e K Pf *
             fiberNormSqComponent (I := I) (M := M) g₀ x 1 c (D.toSection x) n e Pf J :=
-    fun K J => fiberNormSqComponent_comp_anyRank_eq (I := I) (M := M) g₀ 1 1 c x
+    fun K J => fiberNormSqComponent_comp (I := I) (M := M) g₀ 1 1 c x
       (D.toSection x) ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.sharpFlatEndoCc
         (I := I) g₀ g₁).toSection x)
       e bse hbse horth K J
@@ -1115,7 +1115,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_sharpFlatEndoCc_contravar
     (DifferentialGeometry.Analysis.Sobolev.TensorHilbert.metricComparisonEndomorphism (I := I) g₀ g₁ x)
       ((1 / (1 - δ₀)) ^ 2) (by positivity)
     hWop e hpars u) ?_
-  rw [hu_def, TensorMetric.gFrame_gram_sum_sq (I := I) (M := M) g₀ x e y horth]
+  rw [hu_def, TensorMetric.inner_sum_smul_eq_sum_sq_of_orthonormal (I := I) (M := M) g₀ x e y horth]
   refine mul_le_mul_of_nonneg_left (le_of_eq ?_) (by positivity)
   rw [sum_fin_one_function (fun K : Fin 1 → Fin n =>
     (fiberNormSqComponent (I := I) (M := M) g₀ x 1 c (D.toSection x) n e K J) ^ 2)]
@@ -1848,7 +1848,7 @@ private lemma sum_sq_component_slotExtendIterFib_operator_le (g : SmoothRiemanni
                 slotExtendIterFib (I := I) (M := M) g b c x A (w + 1)) n e P J =
             (if J 0 = P 0 then (1 : ℝ) else 0) *
               cw (fun k => P (Fin.succ k)) (fun k => J (Fin.succ k)) := fun P J =>
-        fiberNormSqComponent_slotExtendFib_eq (I := I) (M := M) g (b + w) (c + w) x
+        fiberNormSqComponent_slotExtendPointwise_eq (I := I) (M := M) g (b + w) (c + w) x
           (slotExtendIterFib (I := I) (M := M) g b c x A w) e horth P J
       have hstep : ∀ J : Fin (c + (w + 1)) → Fin n,
           (∑ P : Fin (b + (w + 1)) → Fin n,
@@ -1961,7 +1961,7 @@ private theorem riemannianFiberNormSq_comp_slotExtendIterFib_operator_le (g : Sm
             fiberNormSqComponent (I := I) (M := M) g x (b + w) (c + w)
               (show TensorRSSpace (b + w) (c + w) I x from
                 slotExtendIterFib (I := I) (M := M) g b c x A w) n e P J :=
-    fun K J => fiberNormSqComponent_comp_anyRank_eq (I := I) (M := M) g p (b + w) (c + w) x
+    fun K J => fiberNormSqComponent_comp (I := I) (M := M) g p (b + w) (c + w) x
       (show TensorRSSpace (b + w) (c + w) I x from
         slotExtendIterFib (I := I) (M := M) g b c x A w)
       (show TensorRSSpace p (b + w) I x from U) e bse hbse horth K J
@@ -2114,7 +2114,7 @@ theorem riemannianFiberNormSq_operatorFieldComposition_ricciCometricFourTraceCas
     hA
     (show Tensor0SSpace 2 I x →L[ℝ] Tensor0SSpace (4 + i) I x from U.toSection x)
 
-theorem linearizedRicciConnectionDifferenceOrder0CoeffField_topOrderSeparated_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
+theorem linearizedRicciConnectionDifferenceOrder0CoeffField_fiberNormSq_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -2925,7 +2925,7 @@ theorem decompositionKernelContractionMonomialField_eq_of_finrank_one (h1 : Modu
               (I := I) (M := M) g₀ G x)) ρ]
   rw [hperm σ, hperm σ']
 
-theorem decompositionKernelContractionField_topOrderSeparated_bound (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
+theorem riemannianFiberNormSq_iteratedCovGrad_decompositionKernelContractionField_le (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ}
     (hδ₀ : δ₀ < 1) (_hδ₀half : δ₀ ≤ 1 / 2) :
     ∃ K : ℕ → ℝ, (∀ i, 0 ≤ K i) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)

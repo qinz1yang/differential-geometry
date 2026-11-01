@@ -37,7 +37,7 @@ variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
 end BlockedPresentation
 
-theorem goodBlockUnionGeometry_unconditional (hA : FilledPantsBlockGeometry.{u})
+theorem goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock (hA : FilledPantsBlockGeometry.{u})
     (hC : ClosedTriangleBlockGeometry.{u}) : GoodBlockUnionGeometry.{u} :=
   goodBlockUnionGeometry torusMappingClassLinear_holds hA hC
 

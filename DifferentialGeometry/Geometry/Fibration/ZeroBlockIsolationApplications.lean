@@ -40,7 +40,7 @@ local instance instMetricCZA
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zsp01_original_zero_block_ZI
+theorem original_zero_block_of_large_scale
     (P : LocalChartPacketsR X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
@@ -55,7 +55,7 @@ theorem original_zero_marker
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 200 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
     (cgpGlobalMap P.toLocalChartFamily P.zero p (.inr (.inr (.inr (.inl i))))).snd = 0 := by
-  rw [zsp01_original_zero_block_ZI P hT he hεr i hρp]
+  rw [original_zero_block_of_large_scale P hT he hεr i hρp]
   rfl
 
 end DifferentialGeometry.Geometry.Collapse

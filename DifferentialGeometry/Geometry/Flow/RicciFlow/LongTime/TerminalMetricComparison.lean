@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BufferedTransferP6ST2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BufferedTransfer
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.TerminalScalarDerivativeBounds
 import DifferentialGeometry.Topology.Manifold.CurveTransversality
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry

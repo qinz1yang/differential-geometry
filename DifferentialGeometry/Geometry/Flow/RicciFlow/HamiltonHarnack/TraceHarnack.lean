@@ -252,7 +252,7 @@ theorem hamilton_trace_harnack
       (metricRm04 (I := I) (M := M) g x)
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
       basis := by
-    exact ricciFirstTraceAt_of_rm13_section (I := I) g basis
+    exact ricciFirstTraceAt_of_curvatureTensor_section (I := I) g basis
       (identityInvMetric (Idx := Fin (Module.finrank Real (TangentSpace I x))))
       hinv (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g)

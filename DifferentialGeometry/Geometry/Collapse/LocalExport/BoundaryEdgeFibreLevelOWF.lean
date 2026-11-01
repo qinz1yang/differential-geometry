@@ -27,7 +27,7 @@ attribute [local instance] interiorCharted interiorManifold
 open DifferentialGeometry.Topology.Handle in
 attribute [local instance] closedCellChartedSpaceSucc closedCellIsManifold
 
-theorem isPreconnected_range_closedCell_OWF {X : Type*} [TopologicalSpace X] {m : ℕ}
+theorem isPreconnected_range_closedCell_of_continuous {X : Type*} [TopologicalSpace X] {m : ℕ}
     {f : ClosedCell m → X} (hf : Continuous f) : IsPreconnected (range f) := by
   have h : IsPreconnected {x : EuclideanSpace ℝ (Fin m) | ‖x‖ ≤ 1} := by
     have := (convex_closedBall (0 : EuclideanSpace ℝ (Fin m)) 1).isPreconnected
@@ -92,7 +92,7 @@ theorem edgeDisk_preconnected_nonempty (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1
   obtain ⟨φ, hφ, hr, -⟩ := C.edge_wholeDisk hμ hτ hσc hb hc hC hε0 hε hγc hγc1 hβc1 j ha
     hδ0 hδ
   rw [← hr]
-  exact ⟨isPreconnected_range_closedCell_OWF hφ.isEmbedding.continuous,
+  exact ⟨isPreconnected_range_closedCell_of_continuous hφ.isEmbedding.continuous,
     ⟨φ (closedCellCenter 2), mem_range_self _⟩⟩
 
 theorem edge_native_const (hσ : σc ≤ 1 / 4) (hb : b ≤ 1 / (1000 * Δ))

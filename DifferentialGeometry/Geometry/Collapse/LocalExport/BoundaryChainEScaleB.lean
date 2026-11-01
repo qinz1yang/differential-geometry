@@ -136,7 +136,7 @@ theorem rho_sub_le_circle (hΛ : 0 ≤ Λ) (hΔ : 0 < Δ) (hV : 0 ≤ V) (hβ1 :
     rw [hdist, ENNReal.ofReal_mul hΛ, edist_dist]
   exact (ENNReal.ofReal_le_ofReal_iff (mul_nonneg hΛ dist_nonneg)).mp h1
 
-theorem circle_dist_lt_ten_BAUGD (j : S.CircleIdx) (q : W.pieceInterior ⊤)
+theorem circle_dist_lt_ten (j : S.CircleIdx) (q : W.pieceInterior ⊤)
     (hq : letI := inducedMetricSpace S.completion.metric; dist q j.1 < 200 * S.rho j.1)
     (h8 : ‖S.circleCoordW j q.val‖ ≤ 8) :
     letI := inducedMetricSpace S.completion.metric; dist q j.1 < 10 * S.rho j.1 := by
@@ -349,8 +349,8 @@ theorem circle_contributor_scale
     rw [← S.circleEta_eq_circleCoordW]; exact hqη
   have hηi : ‖S.circleCoordW j qi.val‖ ≤ 8 :=
     contributor_norm_bound_BAUGD _ _ hη hηq
-  have hdi := S.circle_dist_lt_ten_BAUGD j qi hqid hηi
-  have hdq := S.circle_dist_lt_ten_BAUGD j q hqd (hηq.trans (by norm_num))
+  have hdi := S.circle_dist_lt_ten j qi hqid hηi
+  have hdq := S.circle_dist_lt_ten j q hqd (hηq.trans (by norm_num))
   have hρdiff := contributor_rho_pair_bound_BAUGD (S := S) hΛ hΔ hV hβ1 hb j qi q hqid hqd
   have htri : dist qi q ≤ dist qi j.1 + dist q j.1 := by
     have ht := dist_triangle qi j.1 q
@@ -452,7 +452,7 @@ theorem scale_eq_blend :
     C.scale = (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
       (S.scaleMarker ((C.slot 0).map z) - S.scaleMarker z)) ∘ S.boundaryOriginalMap := by
   funext p
-  rw [Function.comp_apply, C.scale_eq_g₁, C.g₁_apply_V2_BAUGD,
+  rw [Function.comp_apply, C.scale_eq_g₁, C.g₁_apply_of_augmentedPlane,
     scaleMarker_adjust_zero]
 
 theorem scaleBlend_eq_of_notMem
@@ -497,7 +497,7 @@ theorem mdifferentiableAt_boundaryOriginalMap (p : W.Carrier) :
       S.boundaryOriginalMap p :=
   ((C.stage_smooth 0) p).mdifferentiableAt (by simp)
 
-theorem scale_edp01_support_BAUGD {p : W.Carrier}
+theorem scale_error_lt_of_mem_tsupport {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0)) :
     DifferentiableAt ℝ (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
         (S.scaleMarker ((C.toChain.slot 0).map z) - S.scaleMarker z))
@@ -559,7 +559,7 @@ theorem scale_edp01_support_BAUGD {p : W.Carrier}
       hLa hDψ hval'
     exact hb.trans (scaleEdp01_arith hΛ hG hbder hbcut (div_nonneg hcw hsg.le) hρ)
 
-theorem scale_edp01_off_BAUGD {p : W.Carrier}
+theorem scale_eq_rho_of_not_mem_tsupport {p : W.Carrier}
     (hy : S.boundaryOriginalMap p ∉ tsupport ((actualSlots S).cutoff 0)) :
     DifferentiableAt ℝ (fun z => S.scaleMarker z + (actualSlots S).cutoff 0 z *
         (S.scaleMarker ((C.toChain.slot 0).map z) - S.scaleMarker z))
@@ -599,7 +599,7 @@ theorem scale_edp01 :
   have hΛρ : 0 ≤ Λ * S.rho p := mul_nonneg hΛ hρ.le
   have hpos := (C.scale_pos p).2.2
   by_cases hy : S.boundaryOriginalMap p ∈ tsupport ((actualSlots S).cutoff 0)
-  · obtain ⟨hφd, hval, hder⟩ := C.scale_edp01_support_BAUGD hy
+  · obtain ⟨hφd, hval, hder⟩ := C.scale_error_lt_of_mem_tsupport hy
     refine ⟨?_, ?_, hder, hpos⟩
     · rw [hs]; exact hφd.comp_mdifferentiableAt hF
     · have : 80 / 3 * Λ * S.rho p ≤ 100 * (bder + 1) * (1 + bcut + cw 0 / Sg 0) * Λ * S.rho p := by
@@ -607,7 +607,7 @@ theorem scale_edp01 :
           (by norm_num : (80 / 3 : ℝ) ≤ 100).trans h100
         simpa only [mul_assoc] using mul_le_mul_of_nonneg_right hC hΛρ
       exact hval.trans this
-  · obtain ⟨hφd, hval, hder⟩ := C.scale_edp01_off_BAUGD hy
+  · obtain ⟨hφd, hval, hder⟩ := C.scale_eq_rho_of_not_mem_tsupport hy
     refine ⟨?_, ?_, fun v => ?_, hpos⟩
     · rw [hs]; exact hφd.comp_mdifferentiableAt hF
     · rw [hval, sub_self, abs_zero]

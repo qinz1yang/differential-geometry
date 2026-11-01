@@ -18,7 +18,7 @@ universe u
 
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem newLimReg_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_thick_limit_with_ck_close_embedding_of_ck_approximations {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -90,7 +90,7 @@ theorem newLimReg_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
       (min_le_right _ _)) hU' hψs hψe hψck (hψbp I)
   exact ⟨σ, hσ, H', S', hthS, hconvS, hescS, ψ, hψbp, hψ, U, f, hU, hfs, hfe, hfck⟩
 
-theorem hNewLim_of_parts_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_thick_limit_with_ck_close_embedding_of_sequential_compactness {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (H : FiniteVolumeHyperbolicModel.{u}) (wstar : ℝ)
     (old : ℕ) (Hold : Fin old → FiniteVolumeHyperbolicModel.{u}) (sold : Fin old → ℝ)
     (mold : ∀ i (t : ℝ), sold i ≤ t → (Hold i).Carrier → (postStage F.observation t).Carrier)
@@ -205,6 +205,6 @@ theorem hNewLim_of_parts_O73 {P : OrientedThreeStage.{u}} {g : P.Metric}
             ∀ k : ℕ, k ≤ n' + 1 → ∀ p ∈ riemannianClosedBallOf H.metric H.basepoint ξ⁻¹,
               ckErr H H'.metric 1 f k p < ξ / 3 :=
   hNewLim F H wstar old Hold sold mold hEvt
-    (newLimReg_O73 F H wstar old Hold sold mold hw hcpt hthickW)
+    (exists_thick_limit_with_ck_close_embedding_of_ck_approximations F H wstar old Hold sold mold hw hcpt hthickW)
 
 end DifferentialGeometry.RicciFlow.LongTime

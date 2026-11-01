@@ -131,7 +131,7 @@ theorem exists_CkSmall_transfer_field_edistOf (g : SmoothRiemannianMetric I M)
 
 end Generic
 
-theorem transfer_isotopy_of_Ck_close_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
+theorem transfer_isotopy_of_Ck_close_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D D1 D2 : Set Hm.Carrier}
     (hD : IsCompact D) (hD1 : IsCompact D1) (hD2 : IsCompact D2)
     (hDD1 : D ⊆ D1) (hD12 : D1 ⊆ interior D2) (hD2A : D2 ⊆ A.cover) (k : ℕ) (hk : 1 ≤ k) :
@@ -173,7 +173,7 @@ theorem transfer_isotopy_of_Ck_close_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_of_Ck_close_edistOf Hm.metric hE A hD hD1 hD2 hDD1 hD12 hD2A k hk
 
-theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
+theorem transfer_isotopy_of_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D : Set Hm.Carrier} (hD : IsCompact D)
     (hDA : D ⊆ A.cover) :
     withS99% Hm as hE,
@@ -208,7 +208,7 @@ theorem transfer_isotopy_of_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_of_field_edistOf Hm.metric hE A hD hDA
 
-theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
+theorem transfer_isotopy_Ck_bound_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) (k : ℕ) :
     withS99% Hm as hE,
     ∃ δ C : ℝ, 0 < δ ∧ 0 < C ∧
@@ -240,7 +240,7 @@ theorem transfer_isotopy_Ck_bound_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
     fun x v ↦ tensor0SBundle_enorm_eq_riemannianBundle_enorm (I := 𝓡 3) Hm.metric x v
   transfer_isotopy_Ck_bound Hm.metric hE A k
 
-theorem exists_CkSmall_transfer_field_S99 (Hm : FiniteVolumeHyperbolicModel.{u})
+theorem exists_CkSmall_transfer_field_finiteVolumeHyperbolic (Hm : FiniteVolumeHyperbolicModel.{u})
     (A : CkAtlas (𝓡 3) Hm.Carrier) {D1 D2 : Set Hm.Carrier} (hD1 : IsCompact D1)
     (hD2 : IsCompact D2) (hD12 : D1 ⊆ interior D2) (k : ℕ) :
     withS99% Hm as hE,

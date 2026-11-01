@@ -209,12 +209,12 @@ theorem hasEnhancedAdmissibilityFull_of_enhanced {P : OrientedThreeStage.{u}}
   let ⟨E⟩ := h
   ⟨E.toFull (rfcaFull _)⟩
 
-theorem hasEnhancedAdmissibilityFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem hasEnhancedAdmissibilityFull_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} :
     hasEnhancedAdmissibilityFull F δ ↔ hasEnhancedAdmissibility F δ :=
   ⟨hasEnhancedAdmissibility_of_full, hasEnhancedAdmissibilityFull_of_enhanced⟩
 
-theorem a12EnhancedFull_iff_C12X {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem a12EnhancedFull_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
     A12EnhancedFullConclusion P g ↔ A12EnhancedConclusion P g :=
   ⟨a12EnhancedConclusion_of_full, fun ⟨δ, F, ha, hd, hE⟩ =>
     ⟨δ, F, ha, hd, hasEnhancedAdmissibilityFull_of_enhanced hE⟩⟩

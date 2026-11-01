@@ -64,7 +64,7 @@ lemma exists_intrFrame
     DifferentialGeometry.Tensor0SBundle.exists_orthonormal_basis
       (I := I) g (intrinsicGeodesic (I := I) g hEnorm p v 0)
   obtain ⟨F, _hF0, hFdiff, hFpar, hFON⟩ :=
-    exists_parallel_frame_of_contMDiff (I := I) g (intrinsicGeodesic (I := I) g hEnorm p v)
+    exists_parallel_orthonormal_frame_of_contMDiff (I := I) g (intrinsicGeodesic (I := I) g hEnorm p v)
       (N := 2) (by norm_num) hsm hb basis hON0
   refine ⟨F, ?_, hFdiff, hFpar, hFON⟩
   intro t ht

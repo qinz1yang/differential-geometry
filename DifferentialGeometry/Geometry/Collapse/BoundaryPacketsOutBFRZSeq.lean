@@ -31,7 +31,7 @@ def BoundaryPacketsOutBFRZ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (idx : ℝ) (Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ' βd εN : ℝ) : Prop :=
-  ∃ P : BoundaryExportPacket W g K A δn
+  ∃ P : BoundaryCollarWithProductOrSeparation W g K A δn
     (cuspTolerance (β 1) βd εN),
   P.cusp = B ∧ δn ≤ βd ^ 2 / 1000 ∧
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -106,7 +106,7 @@ def BoundaryPacketsOutBFRZ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
         20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
       ∀ (C : ℝ) (p : W.Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
         Λ * C ≤ 1 / 2 →
-        (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+        (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
           riemannianEDistOf g p x < ENNReal.ofReal (C * ρ p)) →
         ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
         ∀ y, riemannianEDistOf g p y < ENNReal.ofReal (C * ρ p) →
@@ -218,7 +218,7 @@ def BoundaryPacketsOutBFRZ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
             ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
         Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
-          (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))
+          (⋃ i, tsupport (P.toBoundaryCollar.block i))))
 
 theorem BoundaryPacketsOutBFRZ.mono_index {W : CompactCarrier.{0}}
     [ConnectedSpace W.Carrier] {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}

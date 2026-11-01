@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.Inhabitants.DoubleCuspStandingSequenceInstApplications
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacketIdx
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseIndexedEstimates
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapsePacketIdx
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryCollapseLocalPacketsSuccessor
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryPacketsBFRProducerT3Idx
 
 set_option autoImplicit false
@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem lc88_boundary_collapse_packet_doubleCusp_INST2
+theorem exists_doubleCusp_boundary_collapse_sequence
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -67,7 +67,7 @@ theorem lc88_boundary_collapse_packet_doubleCusp_INST2
         (∀ n, boundaryVolumeCollapsed (W n) (g n) (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) εB,
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) εB,
         P.cusp = B n ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
           ContMDiff (W n).model 𝓘(ℝ, ℝ) ∞ ρ ∧
@@ -119,7 +119,7 @@ theorem lc88_boundary_collapse_packet_doubleCusp_INST2
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i))))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i))))) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio K
   refine ⟨A, hApos, ?_⟩
   obtain ⟨δS, hδS, a₂, ha₂, hP⟩ := boundaryCollapse_packet_succ hσs hσs1 K hK A
@@ -159,7 +159,7 @@ private theorem extendStandingSequenceConclusion_INST2.{u, v, w, x}
   obtain ⟨a, b, c, d, hp, hq, hr⟩ := h
   exact ⟨a, b, c, d, hp, hq, hr, f a b c d hq hr⟩
 
-theorem lc88_boundary_packets_BFR_doubleCusp_INST2
+theorem exists_doubleCusp_boundaryPackets
     (K : ℕ) (hK : 10 ≤ K) :
     ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -195,7 +195,7 @@ theorem lc88_boundary_packets_BFR_doubleCusp_INST2
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) ∧
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax →
       ∀ βd εN : ℝ, 0 < βd → 0 < εN → ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -270,7 +270,7 @@ theorem lc88_boundary_packets_BFR_doubleCusp_INST2
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -381,10 +381,10 @@ theorem lc88_boundary_packets_BFR_doubleCusp_INST2
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) := by
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) := by
   obtain ⟨A, hApos, hseq⟩ := exists_doubleCusp_standing_sequence_ratio K
   refine ⟨A, hApos, ?_⟩
-  refine (lc88_boundary_packets_BFR_BCG5_IDX2 K hK A (fun w _ _ => hApos w)).elim
+  refine (exists_boundary_packets_rank_le_two_successor K hK A (fun w _ _ => hApos w)).elim
     fun δ2 t1 => ?_
   refine t1.2.elim fun a₂ t2 => ?_
   refine ⟨δ2, t1.1, a₂, t2.1, fun γ hγ hγ1 => ?_⟩

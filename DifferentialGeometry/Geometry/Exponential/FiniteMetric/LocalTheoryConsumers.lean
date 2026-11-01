@@ -40,7 +40,7 @@ theorem inner_mfderiv_expMap_radial_of_smooth
       g.inner x v w :=
   inner_mfderiv_expMap_radial (r := ⊤) g (by exact_mod_cast le_top) x hv w
 
-theorem inner_mfderiv_expMap_radial_of_C3
+theorem inner_mfderiv_expMap_radial_of_contMDiff_three
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _)) (x : M) {v : E}
     (hv : (⟨x, v⟩ : TangentBundle I M) ∈ g.expDomain) (w : E) :
     g.inner (g.expMap (⟨x, v⟩ : TangentBundle I M))

@@ -22,7 +22,7 @@ theorem centralVariationAcceleration_eq_zero_of_geodesic_germ
     (hbeta : HasGeodesicEquationAt (I := I) g beta 0)
     (heq : (fun u ↦ f u b) =ᶠ[𝓝 (0 : ℝ)] beta) :
     centralVariationAcceleration (I := I) g f b = 0 := by
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
     (I := I) g (fun u ↦ f u b) 0 hf
     (HasGeodesicEquationAt.congr_of_eventuallyEq_at heq.eq_of_nhds heq hbeta)
 

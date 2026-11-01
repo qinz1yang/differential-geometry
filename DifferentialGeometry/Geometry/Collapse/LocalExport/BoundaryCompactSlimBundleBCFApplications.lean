@@ -33,7 +33,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}
   {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
 
-theorem BoundaryDecomposition.slim_piece_bundle_BCF (dec : BoundaryDecomposition C) :
+theorem BoundaryDecomposition.slim_piece_eq_iUnion_fibre_and_isCompact (dec : BoundaryDecomposition C) :
     dec.slim.piece = ⋃ y ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain dec.zero,
         dec.bases.fibre 2 y ∧
       C.stageMap 2 '' dec.slim.piece = dec.slim.K₃ ∩ dec.bases.slimBaseDomain dec.zero ∧

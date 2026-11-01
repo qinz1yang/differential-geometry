@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.CutoffAdjustment
 import DifferentialGeometry.Analysis.InnerProductSpace.AdjustmentFactorization
-import DifferentialGeometry.Geometry.Fibration.FinitePacketCalculus
+import DifferentialGeometry.Geometry.Fibration.JointCutoffCalculus
 
 set_option autoImplicit false
 
@@ -94,7 +94,7 @@ section FC10
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-theorem fc10_row {n : ℕ} {f g h χ : ℝ → ℝ}
+theorem jointCutoffNetwork_bounds_and_c1_comp_sub_le {n : ℕ} {f g h χ : ℝ → ℝ}
     (hf : ContDiff ℝ 2 f) (hg : ContDiff ℝ 2 g) (hh : ContDiff ℝ 2 h) (hχ : ContDiff ℝ 2 χ)
     {Δ P : ℝ} (hΔ : 1 ≤ Δ) (hP : 1 ≤ P)
     (hfv : ∀ x, f x ∈ Icc 0 1) (hgv : ∀ x, g x ∈ Icc 0 1)
@@ -140,7 +140,7 @@ section FC31FC32
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H]
 
-theorem fc31_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem adjustmentMap_value_derivative_le {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] {P : H → H} {ψ : H → ℝ} {f : E → H} {x : E}
     (A : H →L[ℝ] H) (hf : DifferentiableAt ℝ f x) (hψ : DifferentiableAt ℝ ψ (f x))
     (hP : DifferentiableAt ℝ P (Q.starProjection (f x))) {a b L d e ρ : ℝ}
@@ -177,7 +177,7 @@ theorem row_plateau {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   filter_upwards [hone] with y hy
   exact starProjection_adjustmentMap_of_eq_one Q hPQ hy
 
-theorem fc32_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
+theorem adjustmentMap_comp_starProjection_eq_fiber_and_projection {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (Q : Submodule ℝ H) [Q.HasOrthogonalProjection] [Qᗮ.HasOrthogonalProjection]
     {P : H → H} (hPQ : ∀ z, P z ∈ Q) (Q₂ : Submodule ℝ H) [Q₂.HasOrthogonalProjection]
     (h32 : Q ≤ Q₂) (ψ' : H → ℝ) (f : E → H) :

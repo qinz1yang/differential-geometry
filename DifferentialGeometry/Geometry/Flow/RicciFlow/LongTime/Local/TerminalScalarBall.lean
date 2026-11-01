@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.Inc
 
 universe u
 
-theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L
+theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_window_local
     {P : OrientedThreeStage.{u}} {a s c : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (hcs : c < s) (U : Set P.Carrier)
@@ -88,7 +88,7 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_on_time_wi
   change G.flow.scalar t y.val ≤ 6 * Q
   simpa only [show (3 : ℝ) * (2 * Q) = 6 * Q by ring] using hh
 
-theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_P6L
+theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_local
     {P : OrientedThreeStage.{u}} {a s : ℝ} {G : P.IncomingSlab a s}
     (L : G.TerminalLimitMetric) {q Q : ℝ} (C : ℝ≥0)
     (hQ : 0 < Q) (hqQ : q ≤ Q) (U : Set P.Carrier)
@@ -104,7 +104,7 @@ theorem TerminalLimitMetric.scalar_le_on_small_ball_of_gradient_bound_P6L
     (hy : y ∈ riemannianClosedBallOf L.metric x
       (localPropagationRadius C / (2 * Real.sqrt (2 * Q)))) :
     metricScalarAt L.metric y ≤ 6 * Q :=
-  L.scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L C hQ hqQ G.lt U
+  L.scalar_le_on_small_ball_of_gradient_bound_on_time_window_local C hQ hqQ G.lt U
     (fun x hx t ht _ => hgradient x hx t ht) x hU hx y hy
 
 end DifferentialGeometry.RicciFlow.Surgery.Topology.OrientedThreeStage.IncomingSlab

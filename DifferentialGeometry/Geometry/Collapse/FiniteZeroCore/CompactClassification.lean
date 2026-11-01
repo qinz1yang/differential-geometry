@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Metric.Approximation.NonnegativeSectional
-import DifferentialGeometry.Geometry.Thurston.NonnegativeClassificationUnconditional
+import DifferentialGeometry.Geometry.Thurston.ClosedNonnegativeClassification
 
 set_option autoImplicit false
 

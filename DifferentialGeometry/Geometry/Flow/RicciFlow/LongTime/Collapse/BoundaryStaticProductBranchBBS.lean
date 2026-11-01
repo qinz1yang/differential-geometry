@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Collapse.BoundaryRestrictedPacketsRowBBS
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CarrierDiffeomorphTransport
 import DifferentialGeometry.Geometry.Collapse.BoundaryStaticProductBranchBBS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRestrictedPacketsRowBBS
 
 set_option autoImplicit false
@@ -37,14 +37,14 @@ attribute [local instance] interiorCharted interiorManifold
 
 attribute [local instance] BoundaryStandingSequence.conn
 
-theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
+theorem graph_presentation_or_separated_export {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     {hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w}
     (E : BoundaryEarlyChoices K hK A hA)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, ∃ R : BoundaryRegisterOver E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
     (∃ G : RawGraphPresentation (S.W n), ∃ e : Fin (S.B n).count ≃ Fin G.externalCount,
       ∀ i, Set.range (G.external.torusMap (e i)) = (S.B n).component i) ∨
-    ∃ P : BoundaryExportPacket (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+    ∃ P : BoundaryCollarWithProductOrSeparation (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
       (cuspTolerance (E.β 1) R.βd R.εN),
     P.cusp = S.B n ∧
     ∃ ρ : (S.W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -108,7 +108,7 @@ theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
   by_cases hprod : Nonempty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model
       (Topology.Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞)
   · obtain ⟨D⟩ := hprod
-    exact Or.inl (exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n) D)
+    exact Or.inl (exists_labelled_raw_graph_presentation_of_torus_product (S.B n) D)
   · right
     obtain ⟨P, hPB, ρ, hρpos, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, hF⟩ := hR n hn
     refine ⟨P, hPB, ρ, hρpos, ha, hconn, ĝ, O, hO, hOsub, hOeq, hle, hcomp, fun oM => ?_⟩
@@ -118,7 +118,7 @@ theorem bbr02_graph_or_separated_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     · exact (hprod ⟨D⟩).elim
     · exact hsep
 
-theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem graph_threshold_or_counterexample_separated (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     (∃ w₀ : ℝ, 0 < w₀ ∧ w₀ < euclideanThreeUnitBallVolume ∧
       ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
@@ -134,7 +134,7 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       ∃ V : ℝ, ∃ R : BoundaryRegisterOver E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
       IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model (Topology.Torus × Icc (0 : ℝ) 1)
         (S.W n).Carrier ∞) ∧
-      ∃ P : BoundaryExportPacket (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+      ∃ P : BoundaryCollarWithProductOrSeparation (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
         (cuspTolerance (E.β 1) R.βd R.εN),
       P.cusp = S.B n ∧
       ∃ ρ : (S.W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -219,7 +219,7 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
     obtain ⟨S, hSδ, hSng⟩ := hS
     refine ⟨S, hSδ, hSng, fun E => ?_⟩
     obtain ⟨V, R, n₀, hR⟩ :=
-      bbr02_graph_or_separated_BBS (K := K) (hK := hK) (A := A) (hA := hA) E S
+      graph_presentation_or_separated_export (K := K) (hK := hK) (A := A) (hA := hA) E S
     refine ⟨V, R, n₀, fun n hn => ?_⟩
     have hng : ¬ ∃ G : RawGraphPresentation (S.W n),
         ∃ e : Fin (S.B n).count ≃ Fin G.externalCount,
@@ -227,7 +227,7 @@ theorem bbr03_reduction_separated_BBS (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       hSng n
     have hempty : IsEmpty (Diffeomorph (torusModel.prod (𝓡∂ 1)) (S.W n).model
         (Topology.Torus × Icc (0 : ℝ) 1) (S.W n).Carrier ∞) :=
-      ⟨fun D => hng (exists_labelledRawGraphPresentation_of_torusProduct_BBS (S.B n) D)⟩
+      ⟨fun D => hng (exists_labelled_raw_graph_presentation_of_torus_product (S.B n) D)⟩
     exact ⟨hempty, Or.resolve_left (hR n hn) hng⟩
 
 end DifferentialGeometry.Geometry.Collapse

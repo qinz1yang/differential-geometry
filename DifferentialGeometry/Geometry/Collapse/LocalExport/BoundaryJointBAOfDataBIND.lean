@@ -37,7 +37,7 @@ theorem joint_BA_of_data {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
     ∃ σE : ℝ, 0 < σE ∧ ∃ ηE : ℝ, 0 < ηE ∧ ∃ σS : ℝ, 0 < σS ∧ ∃ ηS : ℝ, 0 < ηS ∧
     ∀ (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
       (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-      (P : BoundaryCollarPacket W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
+      (P : BoundaryCollar W g K A w₀ εB) (ρ : W.Carrier → ℝ) (hρ : ∀ p, 0 < ρ p)
       {Λ : ℝ} {β : ℕ → ℝ} {σs : ℝ} {Kf : ℕ}
       {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz n : ℝ}
       (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)),
@@ -97,13 +97,13 @@ theorem joint_BA_of_data {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
         ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
           (∀ y : W.pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
             |(P.height bb y - P.height bb j) / ρ j -
-              a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ) ∧
+              a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ) ∧
           ∀ x : W.pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
             ∀ u : TangentSpace 𝓘(ℝ, E3) x,
             |mvfderiv 𝓘(ℝ, E3)
                 (fun y : W.pieceInterior ⊤ =>
                   (P.height bb y - P.height bb j) / ρ j) x u -
-              a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coord_BCG1 j hj) x u| ≤
+              a * mvfderiv 𝓘(ℝ, E3) (F.edgeB.coordOfMem j hj) x u| ≤
               θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                 (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ).inner x u u)) ∧
       ∀ (j : W.pieceInterior ⊤) (hj : j ∈ F.slim.centres) (bb : Fin P.cusp.count),
@@ -125,7 +125,7 @@ theorem joint_BA_of_data {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
   refine (circle_differential hθ hθ1 hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine ⟨σC, c1.1, ηC, c2.1, fun Δ νS hΔ1 hνS hνS1 => ?_⟩
-  refine (bcg02_edge_differential_on_BCG7 hθ hθ1 hν hν1 hΔ1).elim fun σE e1 => ?_
+  refine (boundary_height_differential_eq_edge_coord hθ hθ1 hν hν1 hΔ1).elim fun σE e1 => ?_
   refine e1.2.2.elim fun ηE e2 => ?_
   refine (slim_differential hθ hθ1 hνS hνS1 hΔ1).elim fun σS s1 => ?_
   refine s1.2.2.elim fun ηS s2 => ?_

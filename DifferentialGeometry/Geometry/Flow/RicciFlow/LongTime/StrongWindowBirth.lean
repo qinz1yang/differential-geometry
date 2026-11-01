@@ -273,7 +273,7 @@ theorem exists_birth {ε : ℝ} (hε : 0 < ε) (hε' : ε < 1 / 11) :
       rw [inv_le_iff_one_le_mul₀ hRpos, mul_comm]
       exact h1
     linarith only [h2]
-  obtain ⟨o⟩ := nonempty_window_tangentOrientation D
+  obtain ⟨o⟩ := nonempty_tangentOrientationSection_standardCapWindow D
   have hOW : OrientedWitness S' o δ0 standardModelKappa z T :=
     hwit Q T hT0 (hTθ.trans hθΘ) S' hS'sol
       (fun τ hτ' i hi v => by rw [← hSS' τ hτ']; exact (hclose τ hτ').1 i hi v) o z

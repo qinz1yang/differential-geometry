@@ -77,7 +77,7 @@ theorem exists_chainThresholds_chainE (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj)
       θs_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hθs β₂ Δ) one_pos
       η₀₂_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀₂ β₂ Δ) one_pos }
   refine ⟨Ξ, c, Γ, Sg, cw, χ, hc2, fun {Θ} E {V} R {X} _ _ _ _ {g hmetric ρ hρ K} P x₀ => ?_⟩
-  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith [E.Δ_gt_BSTD2]⟩
+  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith [E.one_hundred_million_lt_delta]⟩
   have e1 : χ.η₁ E.β₂ E.Δ = η₁ E.β₂ E.Δ hC := dite_eq_left hC
   have e2 : χ.Lc₁ E.β₂ E.Δ = Lc₁ E.β₂ E.Δ hC := dite_eq_left hC
   have e3 : χ.η₀₁ E.β₂ E.Δ = η₀₁ E.β₂ E.Δ hC := dite_eq_left hC

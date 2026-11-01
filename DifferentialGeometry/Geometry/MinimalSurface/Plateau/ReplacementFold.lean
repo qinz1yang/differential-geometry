@@ -120,8 +120,8 @@ theorem IsMorreyDisk.sourceChart_replacement_conormal_sum_eq_zero
     change (fun a b : E => a + b)
       (inwardConormalWithin g (diskExtension vχ) (closedHalfDisk 0 R) 0)
       (inwardConormalWithin g (diskExtension vχ ∘ conj) (closedHalfDisk 0 R) 0) ≠ 0
-    rw [slit_fold_conormal_congr g heq₁ hzero,
-      slit_fold_conormal_congr g heq₂ hzero]
+    rw [inwardConormalWithin_congr g heq₁ hzero,
+      inwardConormalWithin_congr g heq₂ hzero]
     exact hnonzero
   have hvχW : diskExtension vχ 0 ∈ interior W := by
     rw [heq₁ hzero]

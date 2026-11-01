@@ -189,7 +189,7 @@ lemma fiberNormSqComponent_cometricRaiseSlot0Field_eq
             (cometricRaiseSlot0Field (I := I) (M := M) g₀ s S).toSection x)
           (coframeS (I := I) (M := M) g₀ x 1 e K)
           (fun k => e (J k)) from rfl]
-    rw [coframe_arity_one_eq_metric_flat_apply (I := I) (M := M) g₀ x e K]
+    rw [coframeS_one_eq_g0FlatCLM (I := I) (M := M) g₀ x e K]
     rw [cometricRaiseSlot0Field_toSection]
     rw [cometricRaiseSlot0Fib_clm_apply (I := I) g₀ s x D (g0FlatCLM (I := I) g₀ x (e (K 0)))]
     rw [inverseMetricSharpFib_g0FlatCLM (I := I) g₀ x (e (K 0))]
@@ -479,7 +479,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_koszul_eq
         ((iteratedCovGrad (I := I) g₀ 0 3 i (koszulCovecCc (I := I) g₀ T)).toSection x) := by
   obtain ⟨σ, hσ⟩ :=
     iteratedCovGrad_cometricRaise_koszul_heq (I := I) (M := M) g₀ (koszulCovecCc (I := I) g₀ T) i
-  rw [riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g₀ 1 (by omega : 2 + i = (1 + i) + 1) hσ x]
+  rw [Spectral.riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g₀ 1 (by omega : 2 + i = (1 + i) + 1) hσ x]
   rw [riemannianFiberNormSq_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ (1 + i) x]
   rw [riemannianFiberNormSq_domDomCongrSection_eq]
   rw [riemannianFiberNormSq_castRankCc_rk]

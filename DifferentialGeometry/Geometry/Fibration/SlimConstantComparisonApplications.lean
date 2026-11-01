@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem tcp03_slim_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_slim_circle_first_derivative_approximation_parameters {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∀ Δ : ℝ, 1 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -39,7 +39,7 @@ theorem tcp03_slim_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
                 A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ < θ ∧
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ < θ ∧
             letI := radialScaledBundle g (ρ i)⁻¹ (inv_pos.mpr (hρ i))
             ‖(ρ j / ρ i) • (mvfderiv 𝓘(ℝ, E3) (P.slim.centre j hj).coord x).smulRight
                   (EuclideanSpace.single (0 : Fin 1) (1 : ℝ)) -
@@ -53,7 +53,7 @@ theorem tcp03_slim_c1_lt {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 <
   obtain ⟨A, hA, -, htc⟩ := hrow' P hΛ hμ hτ hLΛ hLmax he hT hν3 hβ3 hβ2σ hγ hb hσs hσsθ hvs hσL
     i hi j hj hmeet
   refine ⟨A, hA, fun x hx => ⟨(htc x hx).1.trans_lt (by linarith), ?_⟩⟩
-  refine opNorm_lt_of_pointwise_KA4 g (hρ i) _ (c := θ / 2) (by linarith) (by linarith) fun w => ?_
+  refine opNorm_lt_of_pointwise g (hρ i) _ (c := θ / 2) (by linarith) (by linarith) fun w => ?_
   have h := (htc x hx).2 w
   rw [sub_apply, smul_apply]
   convert h using 4

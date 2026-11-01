@@ -39,7 +39,7 @@ private local instance universalCoverNoncollapseLiftC1 :
 
 omit [T2Space M] [ConnectedSpace M] [LocallyPathConnectedSpace M]
   [SemilocallySimplyConnectedSpace M] [Inhabited M] in
-theorem universalCoverNoncollapseSecondCountable
+theorem secondCountableTopology_of_sigmaCompact
     (I : ModelWithCorners ℝ E H) : SecondCountableTopology M := by
   let _ : SecondCountableTopology H := I.secondCountableTopology
   exact ChartedSpace.secondCountable_of_sigmaCompact H M
@@ -164,7 +164,7 @@ theorem universalCover_volume_image_le_geometry
       intro x _ v w
       have hd : mfderiv I I Φ₁ x = ContinuousLinearMap.id ℝ E := by
         rw [show (Φ₁ : UniversalCover M → M) = proj from hcoe₁]
-        exact (UniversalCover.proj_deriv_id (I := I) (M := M) x).mfderiv
+        exact (UniversalCover.proj_hasMFDerivAt_id (I := I) (M := M) x).mfderiv
       have hcoe_x : Φ₁ x = proj x := congrFun hcoe₁ x
       change g.inner (proj x) v w =
         g.inner (Φ₁ x) (mfderiv I I Φ₁ x v) (mfderiv I I Φ₁ x w)
@@ -229,7 +229,7 @@ theorem noncollapsed_universalCover
       riemannianBallOf (I := I) (UniversalCover.liftedMetric (I := I) g) x r,
       r ^ 4 * normSq0S (I := I) (UniversalCover.liftedMetric (I := I) g) y 4
         (metricRm04At (I := I) (UniversalCover.liftedMetric (I := I) g) y) ≤ 1) :
-    let _ : SecondCountableTopology M := universalCoverNoncollapseSecondCountable (M := M) I
+    let _ : SecondCountableTopology M := secondCountableTopology_of_sigmaCompact (M := M) I
     ENNReal.ofReal kappa * ENNReal.ofReal r ^ Module.finrank ℝ E ≤
       riemannianVolumeMeasure (I := I) (M := UniversalCover M)
         (UniversalCover.liftedMetric (I := I) g)

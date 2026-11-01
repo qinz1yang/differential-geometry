@@ -52,12 +52,12 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem cgp03_budgets_PKG {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
+theorem lambda_budget_le_quarter {Δ Λ : ℝ} (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (h : Δ * Λ * 2000000 ≤ 1 / 100) :
     Λ * 102 ≤ 1 / 4 ∧ Λ * (10 ^ 6 * Δ) ≤ 1 / 4 ∧ Λ * (10 * Δ) ≤ 1 / 4 := by
   have h1 : Λ ≤ Δ * Λ := by nlinarith
   refine ⟨by nlinarith, by nlinarith, by nlinarith⟩
 
-theorem cgp03_row_C14Z_PKG
+theorem exists_continuous_coordinate_section_circle_slim_edge
     (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hΛΔ : Δ * Λ * 2000000 ≤ 1 / 100) :
     (∀ j (hj : j ∈ P.circle.centres), ∃ sec : ball (0 : ℝ²) (23 / 4) → X, Continuous sec ∧
@@ -91,7 +91,7 @@ theorem cgp03_row_C14Z_PKG
             (.inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))) →
           P.edge.cutoff j x = 1 ∧ P.edge.coord j x = a := by
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨hb102, hbslim, hbedge⟩ := cgp03_budgets_PKG hΔ hΛ hΛΔ
+  obtain ⟨hb102, hbslim, hbedge⟩ := lambda_budget_le_quarter hΔ hΛ hΛΔ
   refine ⟨fun j hj => ?_, fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨sec, hsc, hsec⟩ := circle_section P.toLocalChartFamily hΛ hb102 hj
     refine ⟨sec, hsc, fun a => ?_⟩
@@ -114,7 +114,7 @@ theorem cgp03_row_C14Z_PKG
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
-    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective_SGP3 h2).trans hco⟩
+    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective h2).trans hco⟩
   · obtain ⟨sec, hsc, hsec⟩ := P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.exists_edge_section hj
     let ι : ball (0 : ℝ) (23 / 4 * Δ) → Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) := fun a =>
       ⟨a, by
@@ -135,7 +135,7 @@ theorem cgp03_row_C14Z_PKG
       (cgpCutoff P.toLocalChartFamily P.zero) (cgpCoord P.toLocalChartFamily P.zero)
       (i := .inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩))) (x := x) (y := sec _) rfl
       (hρ j).ne' hcut hx
-    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective_SGP3 h2).trans hco'⟩
+    exact ⟨h1, (DifferentialGeometry.Geometry.Collapse.planeAxis_injective h2).trans hco'⟩
 
 theorem edge_height
     (P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -145,7 +145,7 @@ theorem edge_height
       cgpHeight P.toLocalChartFamily (sec a) ∈ Ico 0 (Δ / 100) ∧
       (cgpGlobalMap P.toLocalChartFamily P.zero (sec a)
         (.inr (.inr (.inl ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩)))).snd = ρ j := by
-  obtain ⟨sec, hsc, hsec⟩ := (cgp03_row_C14Z_PKG P hΔ hΛ hΛΔ).2.2 j hj
+  obtain ⟨sec, hsc, hsec⟩ := (exists_continuous_coordinate_section_circle_slim_edge P hΔ hΛ hΛΔ).2.2 j hj
   refine ⟨sec, hsc, fun a => ?_⟩
   obtain ⟨-, -, -, -, ht0, ht, hcut, -⟩ := hsec a
   refine ⟨⟨ht0, ht⟩, ?_⟩

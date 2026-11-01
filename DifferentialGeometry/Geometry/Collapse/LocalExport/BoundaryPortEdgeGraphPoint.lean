@@ -65,7 +65,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {N C : X → Type} [∀ a, MetricSpace (N a)] [∀ a, ChartedSpace E3 (N a)]
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
 
-def egpTagSign_KC4_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeModelBlockSign (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (aS aE aZ : X → ℝ) :
     BlockTag L Z → ℝ
@@ -75,29 +75,29 @@ def egpTagSign_KC4_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K 
   | .inr (.inr (.inr (.inl k))) => signClamp (aZ k.1)
   | .inr (.inr (.inr (.inr _))) => 1
 
-def egpTagShift_KC4_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def edgeModelBlockShift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : X) : BlockTag L Z →
         ℝ
   | .inl _ => 0
   | .inr (.inl j) => ρ j.1 / ρ i * slimRaw L.slim j.1 i
-  | .inr (.inr (.inl j)) => ρ j.1 / ρ i * egpRaw_BAUGP L.edgeB j.1 i
+  | .inr (.inr (.inl j)) => ρ j.1 / ρ i * edgeGraphCoordinate L.edgeB j.1 i
   | .inr (.inr (.inr (.inl k))) =>
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i *
         (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial i
   | .inr (.inr (.inr (.inr _))) => 0
 
-theorem abs_egpTagSign_le_KC4_BAUGP
+theorem abs_edgeModelBlockSign_le_one
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (aS aE aZ : X → ℝ)
-    (t : BlockTag L Z) : |egpTagSign_KC4_BAUGP L Z aS aE aZ t| ≤ 1 := by
+    (t : BlockTag L Z) : |edgeModelBlockSign L Z aS aE aZ t| ≤ 1 := by
   rcases t with j | j | j | k | q
-  · simp [egpTagSign_KC4_BAUGP]
+  · simp [edgeModelBlockSign]
   · exact abs_signClamp_le _
   · exact abs_signClamp_le _
   · exact abs_signClamp_le _
-  · simp [egpTagSign_KC4_BAUGP]
+  · simp [edgeModelBlockSign]
 
 end Defs
 
@@ -119,7 +119,7 @@ theorem edge_model_tag_comparison
     (hEe : ∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, (aE j = 1 ∨ aE j = -1) ∧
       ∀ y ∈ ball i (20 * Δ * ρ i),
         |ρ j / ρ i * P.edgeB.coord j y - (aE j * P.edgeB.coord i y + ρ j / ρ i *
-            egpRaw_BAUGP P.edgeB j i)| <
+            edgeGraphCoordinate P.edgeB j i)| <
             θ ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) y, (ρ i)⁻¹ ^ 2 * g.inner y w w = 1 →
             |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) y w -
@@ -148,20 +148,20 @@ theorem edge_model_tag_comparison
     (edgeModelListed P.toLocalPacketsOnB P.zero i t →
       ‖(ρ i)⁻¹ • globalBlockMap P.toLocalPacketsOnB P.zero x t -
           edgeModelComponent P.toLocalPacketsOnB P.zero i
-            (egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ)
-            (egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i) t (P.edgeB.coord i x)‖ ≤
+            (edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ)
+            (edgeModelBlockShift P.toLocalPacketsOnB P.zero i) t (P.edgeB.coord i x)‖ ≤
           4 * (50 * (egpProfileConst + 1)) * θ ∧
         ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
           ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
               (fun y => globalBlockMap P.toLocalPacketsOnB P.zero y t) x w -
             fderiv ℝ (edgeModelComponent P.toLocalPacketsOnB P.zero i
-              (egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ)
-              (egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i) t) (P.edgeB.coord i x)
+              (edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ)
+              (edgeModelBlockShift P.toLocalPacketsOnB P.zero i) t) (P.edgeB.coord i x)
               (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ ≤
             4 * (50 * (egpProfileConst + 1)) * θ) ∧
       (¬ edgeModelListed P.toLocalPacketsOnB P.zero i t →
         x ∉ tsupport (blockCutoff P.toLocalPacketsOnB P.zero t) ∨
-          t ∉ cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) := by
+          t ∉ edgeModelBlockTags P.toLocalPacketsOnB P.zero) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hri := hρ i
   have hρL : LipschitzWith (Real.toNNReal Λ) ρ := P.lipschitz_scale
@@ -194,15 +194,15 @@ theorem edge_model_tag_comparison
       linarith only [hT, hΔ0]
     have h2 : 20 * Δ * Λ ≤ 1 / 5000000 := by nlinarith only [hLΛ]
     linarith only [h1, h2]
-  obtain ⟨-, hcl⟩ := zero_meeting_clauses_ZERO_BAUGP P hΛ he hT0 i (by positivity) hsmall
+  obtain ⟨-, hcl⟩ := zero_centres_unique_and_shell_of_meeting_ball P hΛ he hT0 i (by positivity) hsmall
   have hT20 : 1 ≤ T / 20 := by
     rw [le_div_iff₀ (by norm_num)]
     have : (20 : ℝ) ≤ 1600 * (1000000 * Δ) := by linarith only [hΔ]
     linarith only [this, hT]
   obtain ⟨sgn, hsgn⟩ : ∃ f : BlockTag P.toLocalPacketsOnB P.zero → ℝ,
-      f = egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ := ⟨_, rfl⟩
+      f = edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ := ⟨_, rfl⟩
   obtain ⟨c, hcdef⟩ : ∃ f : BlockTag P.toLocalPacketsOnB P.zero → ℝ,
-      f = egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i := ⟨_, rfl⟩
+      f = edgeModelBlockShift P.toLocalPacketsOnB P.zero i := ⟨_, rfl⟩
   rw [← hsgn, ← hcdef]
   rcases t with j | j | j | k | q
   · exact ⟨fun hl => hl.elim, fun _ => Or.inr fun h =>
@@ -210,7 +210,7 @@ theorem edge_model_tag_comparison
   · have hjc : j.1 ∈ P.slim.centres := (Set.Finite.mem_toFinset _).mp j.2
     refine ⟨fun hl => ?_, fun hl => Or.inl fun hxs => hl ⟨hjc, x, hxs, hxD⟩⟩
     have hjl : j.1 ∈ slimComparisonList P.toLocalPacketsOnB i := hl
-    obtain ⟨hr1, hball⟩ := slim_meeting_ball_KC3_BAUGP P.toLocalPacketsOnB hΔ hΛ hLΛ hjc hjl.2
+    obtain ⟨hr1, hball⟩ := slim_centre_meeting_ball_scale_and_subset P.toLocalPacketsOnB hΔ hΛ hLΛ hjc hjl.2
     have hs : 99 / 100 ≤ ρ j.1 / ρ i := by
       obtain ⟨y₀, hy1, hy2⟩ := hjl.2
       have hsl := slim_support P.toLocalPacketsOnB hΔ0 hjc
@@ -228,7 +228,7 @@ theorem edge_model_tag_comparison
     have hsg : sgn (.inr (.inl j)) = aS j.1 := by
       rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inl j))| ≤ 1 := by
-      rw [hsgn]; exact abs_egpTagSign_le_KC4_BAUGP _ P.zero aS aE aZ _
+      rw [hsgn]; exact abs_edgeModelBlockSign_le_one _ P.zero aS aE aZ _
     have hval := (edge_graph_slim_block P.toLocalPacketsOnB P.zero hΔ sgn c j hjl hs hθ1 hσ
       (hball hxD) 0 (by rw [hsg, hcdef]; exact (hEC x hxD).1)
       (by rw [map_zero, map_zero, mul_zero, mul_zero, sub_zero, abs_zero]; exact hθ0)
@@ -266,7 +266,7 @@ theorem edge_model_tag_comparison
     have hsg : sgn (.inr (.inr (.inl j))) = aE j.1 := by
       rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inl j)))| ≤ 1 := by
-      rw [hsgn]; exact abs_egpTagSign_le_KC4_BAUGP _ P.zero aS aE aZ _
+      rw [hsgn]; exact abs_edgeModelBlockSign_le_one _ P.zero aS aE aZ _
     have hval := (edge_graph_edge_block P.toLocalPacketsOnB P.zero hΔ hmargin sgn c j hji hjl'
       hs1.le hθ1 hσ hxj ht 0
       (by rw [hsg, hcdef]; exact (hEC x hxD).1)
@@ -292,7 +292,7 @@ theorem edge_model_tag_comparison
       rw [hsgn]; exact signClamp_of_sign ha
     have hσ : |sgn (.inr (.inr (.inr (.inl k))))| ≤ 1 :=
       by
-      rw [hsgn]; exact abs_egpTagSign_le_KC4_BAUGP _ P.zero aS aE aZ _
+      rw [hsgn]; exact abs_edgeModelBlockSign_le_one _ P.zero aS aE aZ _
     have hval := (edge_graph_zero_block P.toLocalPacketsOnB P.zero sgn c k hl hs hθ1 hσ hrad 0
       (by rw [hsg, hcdef]; exact (hEC x hxD).1)
       (by rw [map_zero, map_zero, mul_zero, mul_zero, sub_zero, abs_zero]; exact hθ0)
@@ -315,7 +315,7 @@ theorem edge_model_comparison
     (hEe : ∀ j ∈ edgeComparisonList P.toLocalPacketsOnB i, (aE j = 1 ∨ aE j = -1) ∧
       ∀ y ∈ ball i (20 * Δ * ρ i),
         |ρ j / ρ i * P.edgeB.coord j y - (aE j * P.edgeB.coord i y + ρ j / ρ i *
-            egpRaw_BAUGP P.edgeB j i)| <
+            edgeGraphCoordinate P.edgeB j i)| <
             θ ∧
           ∀ w : TangentSpace 𝓘(ℝ, E3) y, (ρ i)⁻¹ ^ 2 * g.inner y w w = 1 →
             |ρ j / ρ i * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) y w -
@@ -340,19 +340,19 @@ theorem edge_model_comparison
               aZ k * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) y w| < θ)
     {x : X} (hx : x ∈ ball i (100 * Δ * ρ i)) (hη : |P.edgeB.coord i x| ≤ 8 * Δ)
     (ht : edgeHeight P.toLocalPacketsOnB x ≤ 8 * Δ) :
-    ‖(ρ i)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+    ‖(ρ i)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
         x -
         edgeModelGraph P.toLocalPacketsOnB P.zero i
-          (egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ)
-          (egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i) (P.edgeB.coord i x)‖ ≤
+          (edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ)
+          (edgeModelBlockShift P.toLocalPacketsOnB P.zero i) (P.edgeB.coord i x)‖ ≤
         (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-            (cgpProjMap_BPS P.toLocalPacketsOnB P.zero (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero))
+            (blockProjection P.toLocalPacketsOnB P.zero (edgeModelBlockTags P.toLocalPacketsOnB P.zero))
                 x w -
           fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i
-            (egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ)
-            (egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i)) (P.edgeB.coord i x)
+            (edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ)
+            (edgeModelBlockShift P.toLocalPacketsOnB P.zero i)) (P.edgeB.coord i x)
             (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ ≤
           (egp02ListBound + 2) * (4 * (50 * (egpProfileConst + 1)) * θ) := by
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
@@ -361,26 +361,26 @@ theorem edge_model_comparison
   have hF : MDifferentiableAt 𝓘(ℝ, E3)
       𝓘(ℝ, BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²))
       (globalBlockMap P.toLocalPacketsOnB P.zero) x :=
-    (contMDiff_cgpGlobalMap_BAUGP P.toLocalPacketsOnB P.zero hΔ0 (by linarith only [he])
+    (contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball P.toLocalPacketsOnB P.zero hΔ0 (by linarith only [he])
       (fun j hj => (LocalPacketsOnB.tsupport_edgeB_cutoff_subset P.toLocalPacketsOnB hΛ hΔ0
           hμ hτ hΔΛ hj).2.2) x).mdifferentiableAt (by simp)
   have htag := fun t => edge_model_tag_comparison P hΛ hΔ hLΛ hμ hτ he hT hσc hθ0 hθ1 hi aS aE aZ hEe hEs
     hEz hx hη ht t
   obtain ⟨sgn, hsgn⟩ : ∃ f : BlockTag P.toLocalPacketsOnB P.zero → ℝ,
-      f = egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ := ⟨_, rfl⟩
+      f = edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ := ⟨_, rfl⟩
   obtain ⟨c, hcdef⟩ : ∃ f : BlockTag P.toLocalPacketsOnB P.zero → ℝ,
-      f = egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i := ⟨_, rfl⟩
+      f = edgeModelBlockShift P.toLocalPacketsOnB P.zero i := ⟨_, rfl⟩
   rw [← hsgn, ← hcdef] at htag ⊢
   obtain ⟨hB0, -, -, -⟩ := block_bounds
   have hδ : 0 ≤ 4 * (50 * (egpProfileConst + 1)) * θ := by positivity
-  have hcard := egpModelListed_card_le_BAUGP P hΛ hΔ hLΛ he hT i
-  have hcomp0 := egpModelComponent_eq_zero_BAUGP P.toLocalPacketsOnB P.zero i sgn c
+  have hcard := edgeModelListed_card_le P hΛ hΔ hLΛ he hT i
+  have hcomp0 := edgeModelComponent_eq_zero_of_not_listed P.toLocalPacketsOnB P.zero i sgn c
   have hdiff : ∀ t, Differentiable ℝ (edgeModelComponent P.toLocalPacketsOnB P.zero i sgn c
       t) :=
-    fun t => (contDiff_egpModelComponent_BAUGP P.toLocalPacketsOnB P.zero i sgn c t).differentiable
+    fun t => (contDiff_edgeModelComponent P.toLocalPacketsOnB P.zero i sgn c t).differentiable
       (by simp)
   have hQ : ∀ t, edgeModelListed P.toLocalPacketsOnB P.zero i t →
-      t ∈ cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero := by
+      t ∈ edgeModelBlockTags P.toLocalPacketsOnB P.zero := by
     intro t hl
     refine Finset.mem_filter.mpr ⟨Finset.mem_univ _, ?_⟩
     rcases t with j | j | j | k | q
@@ -399,7 +399,7 @@ theorem edge_model_comparison
     · intro t htS
       have hl := (Finset.mem_filter.mp htS).2
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change ‖(ρ i)⁻¹ • blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+      change ‖(ρ i)⁻¹ • blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
           (globalBlockMap P.toLocalPacketsOnB P.zero x) t -
         edgeModelComponent P.toLocalPacketsOnB P.zero i sgn c t (P.edgeB.coord i x)‖ ≤ _
       rw [blockRestrict_apply]
@@ -409,11 +409,11 @@ theorem edge_model_comparison
       have hl : ¬ edgeModelListed P.toLocalPacketsOnB P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply]
-      change (ρ i)⁻¹ • blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+      change (ρ i)⁻¹ • blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
           (globalBlockMap P.toLocalPacketsOnB P.zero x) t -
         edgeModelComponent P.toLocalPacketsOnB P.zero i sgn c t (P.edgeB.coord i x) = 0
       rw [blockRestrict_apply]
-      by_cases hQt : t ∈ cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero
+      by_cases hQt : t ∈ edgeModelBlockTags P.toLocalPacketsOnB P.zero
       · simp only [hQt, ↓reduceIte]
         rcases (htag t).2 hl with hxs | hQ'
         · exact (edge_graph_unlisted_block P.toLocalPacketsOnB P.zero i sgn c t hl hxs 0).1
@@ -421,12 +421,12 @@ theorem edge_model_comparison
       · simp only [hQt, ↓reduceIte, smul_zero, hcomp0 t hl]
         simp
   · intro w hw
-    have hfun : cgpProjMap_BPS P.toLocalPacketsOnB P.zero (cgpQ2Tags_BPE P.toLocalPacketsOnB
+    have hfun : blockProjection P.toLocalPacketsOnB P.zero (edgeModelBlockTags P.toLocalPacketsOnB
         P.zero) =
-        fun y => blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+        fun y => blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
           (globalBlockMap P.toLocalPacketsOnB P.zero y) := rfl
-    have hD := mvfderiv_clm_comp_apply_KC4 (I := 𝓘(ℝ, E3))
-      (blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero))
+    have hD := mvfderiv_continuousLinearMap_comp_apply (I := 𝓘(ℝ, E3))
+      (blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero))
       (f := globalBlockMap P.toLocalPacketsOnB P.zero) hF w
     rw [hfun]
     have hcompD : ∀ t, mvfderiv 𝓘(ℝ, E3) (globalBlockMap P.toLocalPacketsOnB P.zero) x w t =
@@ -454,7 +454,7 @@ theorem edge_model_comparison
       have hl : ¬ edgeModelListed P.toLocalPacketsOnB P.zero i t := fun h =>
         htS (Finset.mem_filter.mpr ⟨Finset.mem_univ _, h⟩)
       rw [PiLp.sub_apply, PiLp.smul_apply, blockRestrict_apply, hΦD t]
-      by_cases hQt : t ∈ cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero
+      by_cases hQt : t ∈ edgeModelBlockTags P.toLocalPacketsOnB P.zero
       · simp only [hQt, ↓reduceIte]
         rw [hcompD t]
         rcases (htag t).2 hl with hxs | hQ'

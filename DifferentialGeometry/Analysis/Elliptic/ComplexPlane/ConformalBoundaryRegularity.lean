@@ -45,8 +45,8 @@ private theorem contDiffOn_one_and_holder_halfDisk_of_conformal_transverse
       (α := 1 / 2) (by norm_num) (by norm_num)
   let Kρ : Set ℂ := {z | ‖z‖ ≤ ρ ∧ 0 ≤ z.im}
   let Sρ : Set ℂ := {z | ‖z‖ < ρ ∧ 0 < z.im}
-  have hKD : UniqueDiffOn ℝ Kρ := (halfDisk_geometry hρ).2.1
-  have hcl : closure Sρ = Kρ := (halfDisk_geometry hρ).2.2
+  have hKD : UniqueDiffOn ℝ Kρ := (halfDisk_convex_uniqueDiffOn_closure hρ).2.1
+  have hcl : closure Sρ = Kρ := (halfDisk_convex_uniqueDiffOn_closure hρ).2.2
   have hKsub : Kρ ⊆ K := fun z hz => ⟨hz.1.trans hρR.le, hz.2⟩
   have hSsub : Sρ ⊆ S := fun z hz => ⟨hz.1.trans hρR, hz.2⟩
   have hSρO : IsOpen Sρ := (isOpen_lt continuous_norm continuous_const).inter
@@ -121,9 +121,9 @@ theorem exists_contDiffOn_halfDisk_of_conformal_transverse
   have hqr : ρ / 4 < ρ / 2 := by linarith
   have hSO : IsOpen S := (isOpen_lt continuous_norm continuous_const).inter
     (isOpen_lt continuous_const Complex.continuous_im)
-  have hKD : UniqueDiffOn ℝ K := (halfDisk_geometry hρ).2.1
-  have hTD : UniqueDiffOn ℝ T := (halfDisk_geometry hhalf).2.1
-  have hcl : closure S = K := (halfDisk_geometry hρ).2.2
+  have hKD : UniqueDiffOn ℝ K := (halfDisk_convex_uniqueDiffOn_closure hρ).2.1
+  have hTD : UniqueDiffOn ℝ T := (halfDisk_convex_uniqueDiffOn_closure hhalf).2.1
+  have hcl : closure S = K := (halfDisk_convex_uniqueDiffOn_closure hρ).2.2
   have hTK : T ⊆ K := fun z hz => ⟨hz.1.trans (by linarith), hz.2⟩
   have hKR : K ⊆ {z : ℂ | ‖z‖ ≤ R ∧ 0 ≤ z.im} :=
     fun z hz => ⟨hz.1.trans hρR.le, hz.2⟩

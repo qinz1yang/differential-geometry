@@ -223,7 +223,7 @@ theorem dimH_univ_le_finrank_of_sigmaCompact (g : SmoothRiemannianMetric I M) :
   exact iSup_le hK
 
 omit [SigmaCompactSpace M] in
-theorem inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3
+theorem fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt
     [SigmaCompactSpace M] {g : SmoothRiemannianMetric I M}
     (hg : RiemannianMetricComplete (I := I) g) (o : M) {κ R : ℝ} (hκ : 0 ≤ κ)
     (hsec : ∀ y ∈ riemannianBallOf g o (8 * R), SectionalBoundedBelowAt g y (-κ)) :
@@ -314,7 +314,7 @@ theorem exists_selected_zero_family_envelope (hE : Module.finrank ℝ E = 3)
       exact _root_.Metric.ball_subset_ball (by nlinarith [hr i])
     exact hsub hy
   have hcomp : ∀ i ∈ J, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) :=
-    fun i hi => inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3 hg i
+    fun i hi => fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg i
       (by positivity) (hsec8 i hi) _ le_rfl
   refine ⟨hcond fun i hi => ⟨hcomp i hi, C i, mC i, o i, ⟨H i⟩, δ i,
     ((hdata i hi).2.2.2.2.1).trans_le (min_le_left _ _), (hdata i hi).2.2.2.2.2⟩, ?_⟩

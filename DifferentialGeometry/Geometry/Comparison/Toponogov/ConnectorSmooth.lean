@@ -317,7 +317,7 @@ theorem hasEndpointContinuation_of_unitSpeed
         (mfderiv 𝓘(ℝ, ℝ) I gamma t 1) = 1)
     (hgeo : IsGeodesicOn (I := I) g gamma (Set.Ioo a b))
     (hlim : Tendsto gamma (nhdsWithin b (Set.Iio b)) (nhds y)) :
-    HasEndpointContinuation (I := I) g gamma b := by
+    hasGeodesicExtension (I := I) g gamma b := by
   let : RiemannianBundle (fun x : M ↦ TangentSpace I x) :=
     ⟨g.toRiemannianMetric⟩
   let : IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x) :=
@@ -394,7 +394,7 @@ theorem RealizedMinimizingConnector.hasEndpointContinuation_comp_neg
     {g : SmoothRiemannianMetric I M} {p q : M}
     (c : RealizedMinimizingConnector (I := I) g p q)
     (hL : 0 < c.length) :
-    HasEndpointContinuation (I := I) g (fun t : ℝ ↦ c.curve (-t)) 0 := by
+    hasGeodesicExtension (I := I) g (fun t : ℝ ↦ c.curve (-t)) 0 := by
   let gammaRev : ℝ → M := fun t ↦ c.curve (-t)
   have hmapsOpen : MapsTo (fun t : ℝ ↦ -t) (Set.Ioo (-c.length) 0)
       (Set.Icc 0 c.length) := by
@@ -447,9 +447,9 @@ omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M]
     [T2Space (TangentBundle I M)] [SigmaCompactSpace M] in
 theorem hasEndpointContinuation_congr_left
     (g : SmoothRiemannianMetric I M) {gamma gamma' : ℝ → M} {b : ℝ}
-    (h : HasEndpointContinuation (I := I) g gamma b)
+    (h : hasGeodesicExtension (I := I) g gamma b)
     (heq : gamma' =ᶠ[nhdsWithin b (Set.Iio b)] gamma) :
-    HasEndpointContinuation (I := I) g gamma' b := by
+    hasGeodesicExtension (I := I) g gamma' b := by
   obtain ⟨eta, delta, hdelta, hgeo, hmdiff, hmatch⟩ := h
   exact ⟨eta, delta, hdelta, hgeo, hmdiff, heq.trans hmatch⟩
 
@@ -507,7 +507,7 @@ theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     have hagree := hrevExtAgree (-t) (by linarith [ht.1])
     simpa only [gammaLeft, gammaRev, neg_neg] using hagree
   have hrightEndpoint :
-      HasEndpointContinuation (I := I) g c.curve c.length := by
+      hasGeodesicExtension (I := I) g c.curve c.length := by
     apply hasEndpointContinuation_of_unitSpeed g q hL
     · exact c.smooth.mono (fun _ ht ↦ ⟨ht.1.le, ht.2.le⟩)
     · exact c.unitSpeed
@@ -531,7 +531,7 @@ theorem RealizedMinimizingConnector.exists_smoothGeodesicNeighborhoodExtension
     filter_upwards [Ioo_mem_nhdsLT hL] with t ht
     exact hleftAgree ht
   have hrightForLeft :
-      HasEndpointContinuation (I := I) g gammaLeft c.length :=
+      hasGeodesicExtension (I := I) g gammaLeft c.length :=
     hasEndpointContinuation_congr_left g hrightEndpoint hleftEventually
   obtain ⟨gammaFinal, bRight, hbRight, hfinalGeo, hfinalCont,
       hfinalAgreeLeft⟩ :=

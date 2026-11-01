@@ -169,9 +169,9 @@ theorem zsp_q_deriv
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ)
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p :=
     (hO'sm.contMDiffAt (hO'o.mem_nhds hpO)).mdifferentiableAt (by simp)
-  have h1 := mvfderiv_clm_comp_apply_EDPE (zspQCLM L Z k) ((hf p).mdifferentiableAt
+  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zspQCLM L Z k) ((hf p).mdifferentiableAt
     (by simp)) W
-  have h2 := mvfderiv_clm_comp_apply_EDPE (zspQCLM L Z k) ((hF p).mdifferentiableAt
+  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt (zspQCLM L Z k) ((hF p).mdifferentiableAt
     (by simp)) W
   have hopen : IsOpen {z | 3 / 10 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z ∧
       (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z < 4 / 5} :=
@@ -184,7 +184,7 @@ theorem zsp_q_deriv
     linarith
   have hη : mvfderiv 𝓘(ℝ, E3) (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial p W =
       zspQCLM L Z k (mvfderiv 𝓘(ℝ, E3) (cgpGlobalMap L Z) p W) := by
-    rw [← h2, mvfderiv_congr_EDPE hev, mvfderiv_sub hηd mdifferentiableAt_const,
+    rw [← h2, mvfderiv_congr_of_eventuallyEq hev, mvfderiv_sub hηd mdifferentiableAt_const,
       mvfderiv_const, sub_zero]
   rw [h1, hη, ← map_sub]
   have h3 := (abs_zspQCLM_le L Z k (mvfderiv 𝓘(ℝ, E3) f p W -
@@ -286,7 +286,7 @@ theorem zsp_level_transversal
     have hτ0 := hτ.1
     have hτ1 := hτ.2
     nlinarith
-  rw [← mvfderiv_congr_EDPE hev] at hpos
+  rw [← mvfderiv_congr_of_eventuallyEq hev] at hpos
   refine DifferentialGeometry.Topology.Ehresmann.surjective_of_ne_zero _ fun h0 => ?_
   have h00 : mvfderiv 𝓘(ℝ, E3) (fun z =>
       zspPsi ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial z) +
@@ -840,7 +840,7 @@ theorem zsp_defining
       unfold mvfderiv
       rw [h0]
       rfl
-    rw [mvfderiv_congr_EDPE hev, hval] at h00
+    rw [mvfderiv_congr_of_eventuallyEq hev, hval] at h00
     have hRv0 : 0 < (Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /
         (f z (.inr (.inr (.inr (.inl k))))).snd := div_pos hR hv0
     have : 0 < ((Z.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius /

@@ -292,7 +292,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_metricPerturbationPath
         intro x
         rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
           (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
-        refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
+        refine le_trans (riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
         have h1 := hcd0 x
         have h2 := hΛfx x
         linarith
@@ -598,7 +598,7 @@ theorem lieFirstOrderPiece_connectionDifferenceBackground_pointwise_perturbation
         2 * Λcd + 2 * Λfx := by
       rw [lieFirstOrder_connectionDifferenceBackground_decomp (I := I) (M := M) g₀
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg]
-      refine le_trans (ts_section_norm_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
+      refine le_trans (riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 1 2 _ _ x) ?_
       have h2 := hcd0 x
       have h3 := hΛfx x
       linarith

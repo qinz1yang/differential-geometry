@@ -29,7 +29,7 @@ private lemma norm_iteratedCovGrad_domDomCongrSection_eq
     (S : SmoothCcTensor g 0 s) (n : ℕ) :
     ‖iteratedCovGrad (I := I) g 0 s n (domDomCongrSection (I := I) g σ S)‖ =
       ‖iteratedCovGrad (I := I) g 0 s n S‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq]
@@ -69,7 +69,7 @@ theorem norm_iteratedCovGrad_koszulCovec_le
     rw [koszulCovecCc, hDA, hDB, hDC, hW]
   have hWeq : ‖iteratedCovGrad (I := I) g 0 3 n W‖ =
       ‖iteratedCovGrad (I := I) g 0 2 (n + 1) (ccTensor02Symm (I := I) g P)‖ := by
-    refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+    refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
     rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq,
       tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq, hW, ccTensor02SymmCovGrad3_def]

@@ -646,7 +646,7 @@ theorem linearizedRicciCovariantTerm_concreteField_jetL2_ballUniform
       (fun i hi => (hP T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i
         (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) s hs).2.2)
 
-theorem uniform_riemannianFiberNormSq_bound_lichnerowicz_coeffFields
+theorem exists_linearizedRicci_coeffFields_fiberNormSq_bound
     (g₀ : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -790,7 +790,7 @@ private theorem exists_ricciCovariantTermCoeff_ballUniform_C0_sup
             2) := by
   classical
   obtain ⟨ΛR, B, hΛR_nn, hB_nn, hbrick⟩ :=
-    uniform_riemannianFiberNormSq_bound_lichnerowicz_coeffFields (I := I) g₀ a ha_super hR hδ₀
+    exists_linearizedRicci_coeffFields_fiberNormSq_bound (I := I) g₀ a ha_super hR hδ₀
   refine ⟨2 * ΛR, by positivity, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTsymm hT'symm hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, _, _, _⟩ :=

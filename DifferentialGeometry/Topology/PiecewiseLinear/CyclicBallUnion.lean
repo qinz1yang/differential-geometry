@@ -74,7 +74,7 @@ theorem isCombinatorialSolidTorus_union_of_inter_eq_disjoint_disks
   obtain ⟨f, hf⟩ := exists_cylindricalDiagram_of_inter_eq_disjoint_disks hA hB hD₀ hD₁ hdis hinter
   exact hf.isCombinatorialSolidTorus (isPLBall_stdSimplex 2) (by simp)
 
-theorem finite_cover_mem_nhdsWithin {ι : Type*} [Finite ι]
+theorem biUnion_mem_nhdsWithin_iUnion_of_mem {ι : Type*} [Finite ι]
     (C : ι → Set E3) (hC : ∀ i, IsClosed (C i)) {p : E3} (J : Set ι)
     (hp : ∀ i, p ∈ C i → i ∈ J) : (⋃ i ∈ J, C i) ∈ 𝓝[⋃ i, C i] p := by
   classical
@@ -116,7 +116,7 @@ theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
       exact (hC i).inter_subset_frontier_of_isPLBall (inter_comm _ _ ▸ hD) (by norm_num)
     have hball := isPLBall_union_of_inter_isPLBall_two (hC i) (hC j) hD hDleft hDright
     refine ⟨C i ∪ C j, hball, union_subset (subset_iUnion C i) (subset_iUnion C j), ?_⟩
-    have hnear := finite_cover_mem_nhdsWithin C (fun k => (hC k).isPolyhedron.isClosed)
+    have hnear := biUnion_mem_nhdsWithin_iUnion_of_mem C (fun k => (hC k).isPolyhedron.isClosed)
       ({i, j} : Set (Fin (n + 3))) (p := p) fun k hk => by
         by_cases hki : k = i
         · exact Or.inl hki
@@ -127,7 +127,7 @@ theorem isCombinatorialManifoldWithBoundary_iUnion_of_cycle
             exact hbad.elim
     simpa using hnear
   · refine ⟨C i, hC i, subset_iUnion C i, ?_⟩
-    have hnear := finite_cover_mem_nhdsWithin C (fun k => (hC k).isPolyhedron.isClosed)
+    have hnear := biUnion_mem_nhdsWithin_iUnion_of_mem C (fun k => (hC k).isPolyhedron.isClosed)
       ({i} : Set (Fin (n + 3))) (p := p) fun k hk => by
         by_contra hki
         exact hother ⟨k, hki, hk⟩

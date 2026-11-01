@@ -223,15 +223,15 @@ theorem adaptedChart_mem (x : C) :
 theorem adaptedChart_source (x : C) : (x : Base) ∈ (adaptedChart hadapt x).source :=
   (hadapt x).choose_spec.2.1
 
-theorem adaptedChart_iff_EIM (x : C) :
+theorem adaptedChart_mem_iff_coord_nonneg (x : C) :
     ∀ ⦃y⦄, y ∈ (adaptedChart hadapt x).source →
       (y ∈ C ↔ 0 ≤ adaptedChart hadapt x y 0) :=
   (hadapt x).choose_spec.2.2
 
 abbrev chartedSpace : ChartedSpace (EuclideanHalfSpace 1) C where
   atlas := range fun x : C =>
-    halfChart (adaptedChart hadapt x) (adaptedChart_iff_EIM hadapt x) x
-  chartAt x := halfChart (adaptedChart hadapt x) (adaptedChart_iff_EIM hadapt x) x
+    halfChart (adaptedChart hadapt x) (adaptedChart_mem_iff_coord_nonneg hadapt x) x
+  chartAt x := halfChart (adaptedChart hadapt x) (adaptedChart_mem_iff_coord_nonneg hadapt x) x
   mem_chart_source x := adaptedChart_source hadapt x
   chart_mem_atlas x := ⟨x, rfl⟩
 
@@ -262,7 +262,7 @@ theorem isImmersion_val :
   have hval := HalfChart.val_symm_of_mem_range hzr
   have htgt : ((𝓡∂ 1).symm z).val ∈ (adaptedChart hadapt x).target := hz'.1
   rw [hval] at htgt
-  have hs := halfChart_symm_val (y₀ := x) (hψ := adaptedChart_iff_EIM hadapt x) hz'.1
+  have hs := halfChart_symm_val (y₀ := x) (hψ := adaptedChart_mem_iff_coord_nonneg hadapt x) hz'.1
   rw [hval] at hs
   simp only [Function.comp_apply, OpenPartialHomeomorph.extend_coe_symm,
     OpenPartialHomeomorph.extend_coe, modelWithCornersSelf_coe, id_eq,
@@ -282,11 +282,11 @@ theorem isBoundaryPoint_iff_frontier :
   have hy : (y : Base) ∈ (adaptedChart hadapt y).source := adaptedChart_source hadapt y
   rw [isBoundaryPoint_iff_coord_eq_zero (e := chartAt (EuclideanHalfSpace 1) y)
     (chart_mem_atlas _ y) (mem_chart_source _ y)]
-  have h := halfChart_val_zero (hψ := adaptedChart_iff_EIM hadapt y) (y₀ := y) hy
-  change (halfChart (adaptedChart hadapt y) (adaptedChart_iff_EIM hadapt y) y y).val 0 = 0 ↔
+  have h := halfChart_val_zero (hψ := adaptedChart_mem_iff_coord_nonneg hadapt y) (y₀ := y) hy
+  change (halfChart (adaptedChart hadapt y) (adaptedChart_mem_iff_coord_nonneg hadapt y) y y).val 0 = 0 ↔
     _
   rw [h]
-  exact (mem_frontier_iff_coord_eq_zero (adaptedChart_iff_EIM hadapt y) hy y.2).symm
+  exact (mem_frontier_iff_coord_eq_zero (adaptedChart_mem_iff_coord_nonneg hadapt y) hy y.2).symm
 
 end Cover
 

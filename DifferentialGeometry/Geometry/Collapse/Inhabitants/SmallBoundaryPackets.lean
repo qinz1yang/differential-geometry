@@ -133,7 +133,7 @@ private theorem smallBoundary_volume_bound :
 theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
     (hw₀ : 0 < w₀) (hw₀small : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 1000) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
-      ∃ P : BoundaryExportPacket annulusCircleCarrier.{u}
+      ∃ P : BoundaryCollarWithProductOrSeparation annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K A w₀ ε, P.cusp.count = 2 := by
   obtain ⟨C, hC, hsec⟩ := exists_doubleCuspRealMetric_sectionalBound
   obtain ⟨V, hV, hvol⟩ := smallBoundary_volume_bound.{u}
@@ -155,17 +155,17 @@ theorem exists_doubleCuspBoundaryExport (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
   let B := doubleCuspNearlyCuspidalBoundaryAt.{u} a ha D hD.le hdiam K w₀ haD
   let P₀ : BoundaryCollapsePremises annulusCircleCarrier.{u} g K A w₀ :=
     ⟨B, hvolume, hderiv⟩
-  let P := BoundaryExportPacket.ofCollarPacket
-    (BoundaryCollarPacket.ofPremises P₀ hK hw₀small hε (by linarith)) (by omega) hεsmall
+  let P := BoundaryCollarWithProductOrSeparation.ofCollar
+    (BoundaryCollar.ofPremises P₀ hK hw₀small hε (by linarith)) (by omega) hεsmall
   exact ⟨a, ha, A, hA, P, P.cusp.count_eq_two_of_annulus⟩
 
 theorem exists_doubleCuspBoundaryCollar (K : ℕ) (hK : 2 ≤ K) (w₀ ε : ℝ)
     (hw₀ : 0 < w₀) (hw₀small : w₀ ≤ 1 / 6408) (hε : 0 < ε) (hεsmall : ε ≤ 1 / 1000) :
     ∃ a : ℝ, ∃ ha : 0 < a, ∃ A : ℝ → ℝ, (∀ w, 0 < A w) ∧
-      ∃ P : BoundaryCollarPacket annulusCircleCarrier.{u}
+      ∃ P : BoundaryCollar annulusCircleCarrier.{u}
         (doubleCuspMetric.{u} a ha) K A w₀ ε, P.cusp.count = 2 := by
   obtain ⟨a, ha, A, hA, P, hc⟩ :=
     exists_doubleCuspBoundaryExport.{u} K hK w₀ ε hw₀ hw₀small hε hεsmall
-  exact ⟨a, ha, A, hA, P.toBoundaryCollarPacket, hc⟩
+  exact ⟨a, ha, A, hA, P.toBoundaryCollar, hc⟩
 
 end DifferentialGeometry.Geometry.Collapse

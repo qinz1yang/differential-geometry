@@ -77,7 +77,7 @@ private lemma chartTarget_diff_K_α_subset_target (α : M) :
       chartTargetEuclid (I := I) (M := M) α := fun _ hy => hy.1
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+lemma chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
     {p : ℝ≥0∞} (hp : 1 ≤ p) {Ω V : Set EuclN}
     (_hΩ : IsOpen Ω) (hV : IsOpen V) (hV_sub : V ⊆ Ω)
     {u : EuclN → ℝ}
@@ -193,7 +193,7 @@ private lemma chosenWeakPartial_chartPushed_u_h_ae_zero_off_K_α
   have h_w1p :=
     Analysis.Laplacian.DiffChartBilinearH1Compl.chartPushed_memW1p_of_laplacianDomainPow_two
       (I := I) (M := M) g α hu_h
-  exact chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
     (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2)
     (chartTargetEuclid_isOpen (I := I) (M := M) α)
     (chartTarget_diff_K_α_isOpen (I := I) (M := M) α)
@@ -244,7 +244,7 @@ private lemma chosenSecond_ae_zero_off_K_α
   have h_g_i_ae :=
     chosenWeakPartial_chartPushed_u_h_ae_zero_off_K_α
       (I := I) (M := M) g α hu_h i
-  exact chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
     (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open
     (chartTarget_diff_K_α_isOpen (I := I) (M := M) α)
     (chartTarget_diff_K_α_subset_target (I := I) (M := M) α)
@@ -312,7 +312,7 @@ private lemma chosenThird_ae_zero_off_K_α
       (fun K hK hK_in =>
         chosenThirdMixedPartialChartPushedU_locally_memLp
           (I := I) (M := M) g α hu_h i l j hK hK_in)
-  refine CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  refine CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := j) h_isWeak hw_li ?_
   exact hf_ae
 
@@ -358,7 +358,7 @@ private lemma base_u_chart_ae_zero_off_K_α
       (chartBilinearH1ComplDataOfLaplacianDomain (I := I) (M := M) g α
         hu_h).uChart y = 0 := by
   classical
-  have h_aeEq := CanonicalDerivedChartBilinearH1ComplData.base_u_chart_aeEq_chartPushed (I := I) (M := M) g α hu_h
+  have h_aeEq := CanonicalDerivedChartBilinearH1ComplData.uChart_ae_eq_chartPushed (I := I) (M := M) g α hu_h
   have h_abs : (volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α) ≪
       (volume : Measure EuclN).restrict
@@ -399,7 +399,7 @@ private lemma base_weak_partial_ae_zero_off_chart_image_pou_tsupport
     locallyIntegrableOn_of_locally_memLp_two_chart (I := I) (M := M) g α
       (fun K' hK' hK'_in => D.weak_partial_locally_memLp i K' hK' hK'_in)
   have hf_ae := base_u_chart_ae_zero_off_K_α (I := I) (M := M) g α hu_h
-  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_on_open_of_ae_zero_on_open
+  exact CanonicalDerivedChartBilinearH1ComplData.weakPartial_ae_zero_of_ae_eq_zero_on_open
     hΩ_open hU_open hU_sub (i := i) h_isWeak hw_li hf_ae
 
 private lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
@@ -432,7 +432,7 @@ private lemma base_f_chart_ae_zero_off_chart_image_pou_tsupport
       intro y hy; apply hr_subset
       rw [Metric.mem_ball]; rw [Metric.mem_closedBall] at hy; linarith [hr_pos]
     have hB_subset_Ω : B ⊆ Ω := fun y hy => hU_sub (hB_subset_U hy)
-    have h_fchart_K_memLp := CanonicalDerivedChartBilinearH1ComplData.base_f_chart_locally_memLp
+    have h_fchart_K_memLp := CanonicalDerivedChartBilinearH1ComplData.fChart_memLp_on_compact
       (I := I) (M := M) g α hu_h hB_compact hB_subset_Ω
     have h_density_memLp_top := (h_density_contOn.mono hB_subset_Ω).memLp_top_of_isCompact (μ := volume)
       hB_compact hB_compact.measurableSet
@@ -580,7 +580,7 @@ private lemma chosenFChartDeriv_ae_zero_off_K_α
       (fChartResidual_memW1p (I := I) (M := M) g α hu_h)
   have h_base_fc_ae := base_f_chart_ae_zero_off_chart_image_pou_tsupport (I := I) (M := M) g α
     (laplacianDomainPow_succ_subset_laplacianDomain (I := I) (M := M) g 1 hu_h)
-  exact chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+  exact chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
     (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hU_open hU_sub
     h_memW1p h_base_fc_ae l
 
@@ -610,7 +610,7 @@ private lemma fChartDeriv2_ae_zero_off_K_α
       =ᵐ[(volume : Measure EuclN).restrict
         (chartTargetEuclid (I := I) (M := M) α \ K_α (I := I) (M := M) α)]
         (fun _ : EuclN => (0 : ℝ)) :=
-    chosenWeakPartialOrZero_ae_zero_on_open_subset_of_ae_zero
+    chosenWeakPartialOrZero_ae_zero_of_ae_eq_zero_on_open
       (p := 2) (by norm_num : (1 : ℝ≥0∞) ≤ 2) hΩ_open hU_open hU_sub
       h_chosenFChartDeriv_memW1p h_chosenFC_ae l₂
   change ∀ᵐ y ∂((volume : Measure EuclN).restrict

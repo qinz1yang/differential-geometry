@@ -47,7 +47,7 @@ theorem SeifertBlock.exists_oneConeInteriorGeometry_of_standard (B : SeifertBloc
       letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
       G.model = ThurstonModel.hyperbolicProduct :=
   DifferentialGeometry.Topology.ThreeManifold.Seifert.exists_oneConeInteriorGeometry_of_standard p q hp hpq
-    (Classical.choice (B.exists_charts torusMappingClassLinear_holds)) hports hcones hG
+    (Classical.choice (B.exists_charts_of_torusMappingClassLinear torusMappingClassLinear_holds)) hports hcones hG
 
 end OneCone
 

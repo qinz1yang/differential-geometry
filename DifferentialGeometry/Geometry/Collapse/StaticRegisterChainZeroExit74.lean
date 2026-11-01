@@ -67,7 +67,7 @@ def ClosedChainEZRowsSource.zsp02SmoothExit_of_exits74 {K : ℕ}
     (hfr : ∀ k, {x | F k x = 0} = frontier (S.zeroDom74 k))
     (hzn : ∀ k, {x | F k x = 0} ⊆ N k) (hFeq : ∀ k, ∀ z ∈ N k, F k z = S.zero k z)
     (hin : ∀ k, S.zeroInner74 k ⊆ interior (S.zeroDom74 k))
-    (hout : ∀ k, S.zeroDom74 k ⊆ S.zeroOuter74 k) : ZSP02SmoothExit74 S := by
+    (hout : ∀ k, S.zeroDom74 k ⊆ S.zeroOuter74 k) : ZeroDomainExit S := by
   refine ⟨zeroDomainsOfExits74 (ι := S.ZeroIdx74) M.ψ M.boundary_empty Q Ψ S.zeroDom74 N F
     hΨ hdisj hN hFs hreg hle hfr hzn, ?_⟩
   refine zeroLink_of_exits74 M.ψ.toEquiv _ S.zeroDom74 S.zeroInner74 S.zeroOuter74 S.zero
@@ -93,7 +93,7 @@ theorem ClosedChainEZRowsSource.nonempty_zsp02SmoothExit74 {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainEZRowsSource K R M δ εr Λz)
-    (hεr : εr < 1 / 2) : Nonempty (ZSP02SmoothExit74 S) := by
+    (hεr : εr < 1 / 2) : Nonempty (ZeroDomainExit S) := by
   have he : R.later.err.co.e₀ ≤ 1 / 1000 := (R.later.e₀_lt.trans_le (min_le_left _ _)).le
   let Q : ∀ k : S.ZeroIdx74, SelectedSmoothCore74.{0, 0}
       {z | (S.F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections.zero.zero k.1
@@ -102,7 +102,7 @@ theorem ClosedChainEZRowsSource.nonempty_zsp02SmoothExit74 {K : ℕ}
       ⟨by norm_num1, by norm_num1⟩).some
   obtain ⟨Ψ, F, N, hΨ, hdisj, hN, hFs, hreg, hle, hfr, hzn, hzf, hFN, hFeq⟩ :=
     S.chain.toGaf02ChainE.zero_exits_data74 hεr
-  have hZB := S.chain.toGaf02ChainE.zsp02_ZB_ZSP35 hεr he
+  have hZB := S.chain.toGaf02ChainE.zeroDomain_radius_bounds hεr he
   exact ⟨S.zsp02SmoothExit_of_exits74 Q Ψ N F hΨ hdisj hN hFs hreg hle hfr hzn
     (fun k z hz => (hFeq k z hz).trans (S.zeroUV74_eq k z).symm)
     (fun k => (hZB k).1)
@@ -112,7 +112,7 @@ def ClosedChainEZRowsSource.zsp02SmoothExit74 {K : ℕ}
     {T : ClosedStaticThresholds (earlyDataShared K)} {R : ClosedStaticRegister (earlyDataShared K) T}
     {W : CompactCarrier.{0}} {g : SmoothRiemannianMetric W.model W.Carrier}
     {M : ClosedModel W g} {δ εr Λz : ℝ} (S : ClosedChainEZRowsSource K R M δ εr Λz)
-    (hεr : εr < 1 / 2) : ZSP02SmoothExit74 S :=
+    (hεr : εr < 1 / 2) : ZeroDomainExit S :=
   (S.nonempty_zsp02SmoothExit74 hεr).some
 
 end DifferentialGeometry.Geometry.Collapse

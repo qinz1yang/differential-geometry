@@ -109,7 +109,7 @@ theorem eventually_circle_and_edge_value_clauses
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ n)) →
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → σC⁻¹ ≤ Lmax →
       σE⁻¹ ≤ Lmax → ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ n)
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ n ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -184,7 +184,7 @@ theorem eventually_circle_and_edge_value_clauses
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -295,9 +295,9 @@ theorem eventually_circle_and_edge_value_clauses
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) ∧
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.circle.centres) (bb : Fin P.cusp.count),
-                (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+                (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (10 * ρ j)) →
                 ∃ Ab : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1),
                   Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ ∧
@@ -310,12 +310,12 @@ theorem eventually_circle_and_edge_value_clauses
                           letI := (inducedMetricSpace ĝ).rescale (ρ j)⁻¹ (inv_pos.mpr (hρpos j));
                           c.coord j))‖ < θ) ∧
               ∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.edgeB.centres) (bb : Fin P.cusp.count),
-                (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+                (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (20 * Δ * ρ j)) →
                 ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
                   ∀ y : (W n).pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
                     |(P.height bb y - P.height bb j) / ρ j -
-                      a * (F.edgeB.coord_BCG1 j hj y - F.edgeB.coord_BCG1 j hj j)| < θ := by
+                      a * (F.edgeB.coordOfMem j hj y - F.edgeB.coordOfMem j hj j)| < θ := by
   refine (circle_value hθ hν (by linarith only [hν1])).elim fun σC c1 => ?_
   refine c1.2.2.elim fun ηC c2 => ?_
   refine (exists_boundaryPackets K hK A hA).elim fun δStar t0 => ?_
@@ -393,11 +393,11 @@ theorem eventually_circle_and_edge_value_clauses
     v3.2.2.2.2.2.1, v3.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.1, v3.2.2.2.2.2.2.2.2.1,
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, F, v8.1,
     v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2, ?_, ?_⟩
-  · exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
+  · exact fun j hj bb hmeet => c2.2.2 (W n) (g n) P.toBoundaryCollar ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.1 hβ1 hβηC hw hεB hΛ10 hνβ hβ31 hβ₂3 hσCL
       hγθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
       {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x} hU₁ F.toLocalPacketsOn j hj bb hmeet
-  · exact fun j hj bb hmeet => e2.2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le
+  · exact fun j hj bb hmeet => e2.2.2 (W n) (g n) P.toBoundaryCollar ρ hρpos ĝ hK1 hΛ.le
       v3.2.1 v3.2.2.2.1 heq v3.2.2.2.2.2.2.2.2.2.1 hn.2.2.1 hβ1 hβηE hw hεB hΛ20 hβΔ hσEL l6 hbΔ
       hb6 hs6 hμθ hcN {x | ENNReal.ofReal 10 < distanceToBoundary (W n) (g n) x}
       {x | ENNReal.ofReal 20 ≤ distanceToBoundary (W n) (g n) x}

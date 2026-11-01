@@ -75,13 +75,13 @@ variable {β : ℕ → ℝ} {Δ σc μ b s b' s' ε γc βc : ℝ} {U₁ U₂ : 
 
 theorem EdgeFamilyOn.value (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂)
     {j : X} (hj : j ∈ F.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
-    |F.coord j x - egpRaw_BAUGP F j x| < μ * Δ := by
+    |F.coord j x - edgeGraphCoordinate F j x| < μ * Δ := by
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hd : (ρ j)⁻¹ * dist x j < 100 * Δ := inv_mul_dist_lt_of_mem_ball hrj hx
-  have hraw : egpRaw_BAUGP F j x = egpChartRaw_BAUGP F hj x := egpRaw_of_mem_BAUGP F hj x
+  have hraw : edgeGraphCoordinate F j x = edgeGraphChartCoordinate F hj x := edgeGraphCoordinate_eq_edgeGraphChartCoordinate F hj x
   rw [hraw]
-  unfold Collapse.EdgeFamilyOn.coord EdgeFamilyOn.coord_BCG1
+  unfold Collapse.EdgeFamilyOn.coord Collapse.EdgeFamilyOn.coordOfMem
   rw [dite_eq_left hj]
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -117,7 +117,7 @@ theorem EdgeFamilyOn.test_at_scale (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σ
       have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
       intrinsicGeodesic gR hnR x v (dist x y) = y) :
     |ρ j / R * mvfderiv 𝓘(ℝ, E3) (F.coord j) x v -
-      ρ j / R * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / (R⁻¹ * dist x y)| < σc := by
+      ρ j / R * (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x) / (R⁻¹ * dist x y)| < σc := by
   have hc := F.chart_center j hj
   have hrj := hρ j
   have hswap := intrinsicGeodesic_scaleMetric_swap g hmetric hR hrj x v (R⁻¹ * dist x y)
@@ -133,8 +133,8 @@ theorem EdgeFamilyOn.test_at_scale (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σ
       ((ρ j / R) • v) ((ρ j / R) • v) = 1 := by
     rw [scaleMetric_inner, map_smul, map_smul, smul_apply, smul_eq_mul, smul_eq_mul, ← hv]
     field_simp
-  have hrawx : egpRaw_BAUGP F j x = egpChartRaw_BAUGP F hj x := egpRaw_of_mem_BAUGP F hj x
-  have hrawy : egpRaw_BAUGP F j y = egpChartRaw_BAUGP F hj y := egpRaw_of_mem_BAUGP F hj y
+  have hrawx : edgeGraphCoordinate F j x = edgeGraphChartCoordinate F hj x := edgeGraphCoordinate_eq_edgeGraphChartCoordinate F hj x
+  have hrawy : edgeGraphCoordinate F j y = edgeGraphChartCoordinate F hj y := edgeGraphCoordinate_eq_edgeGraphChartCoordinate F hj y
   have hcoord : F.coord j = (let C := F.chart j hj
       let hMc : CompleteSpace X := ‹CompleteSpace X›
       letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))
@@ -146,13 +146,13 @@ theorem EdgeFamilyOn.test_at_scale (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σ
       letI : CompleteSpace X :=
         (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
       C.coord) := by
-    unfold Collapse.EdgeFamilyOn.coord EdgeFamilyOn.coord_BCG1
+    unfold Collapse.EdgeFamilyOn.coord Collapse.EdgeFamilyOn.coordOfMem
     rw [dite_eq_left hj]
   have hlin : mvfderiv 𝓘(ℝ, E3) (F.coord j) x ((ρ j / R) • v) =
       ρ j / R * mvfderiv 𝓘(ℝ, E3) (F.coord j) x v := by
     rw [map_smul, smul_eq_mul]
-  have halg : ρ j / R * (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / (R⁻¹ * dist x y) =
-      (egpRaw_BAUGP F j y - egpRaw_BAUGP F j x) / ((ρ j)⁻¹ * dist x y) := by
+  have halg : ρ j / R * (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x) / (R⁻¹ * dist x y) =
+      (edgeGraphCoordinate F j y - edgeGraphCoordinate F j x) / ((ρ j)⁻¹ * dist x y) := by
     field_simp
   rw [← hlin, halg, hrawx, hrawy, hcoord]
   let C := F.chart j hj
@@ -227,7 +227,7 @@ theorem SlimCentreOn.test_at_scale {β₁ Δ σs : ℝ} {K : ℕ} {j : X}
   let kR : CompleteSpace X := (mX.rescale_completeSpace_iff (ρ j)⁻¹ (inv_pos.mpr (hρ j))).mpr hMc
   exact P.test x hxj y hyj hxyj ((ρ j / R) • v) hwj hgeoj
 
-theorem exists_minimizing_direction_KC2_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem exists_unitTangent_geodesic_scaledMetric (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {R : ℝ}
     (hR : 0 < R) {x y : X} (hxy : x ≠ y) :
     ∃ v : TangentSpace 𝓘(ℝ, E3) x, R⁻¹ ^ 2 * g.inner x v v = 1 ∧

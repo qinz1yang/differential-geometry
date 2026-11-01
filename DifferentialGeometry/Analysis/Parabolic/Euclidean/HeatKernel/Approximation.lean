@@ -28,7 +28,7 @@ theorem baseHeatHalf_nonneg (x : V) : 0 ≤ baseHeatHalf x := by
   unfold baseHeatHalf
   exact mul_nonneg (Real.sqrt_nonneg _) (baseHeat_nonneg x)
 
-theorem baseHeatFirst_int :
+theorem integrable_norm_mul_baseHeat :
     Integrable (fun x : V => ‖x‖ * baseHeat x) := by
   have h := (gaussMoment_int (V := V) 1
     (by positivity : (0 : ℝ) < (4 : ℝ)⁻¹)).const_mul (baseHeatMass V)⁻¹
@@ -43,7 +43,7 @@ theorem baseHeatFirst_int :
 
 theorem baseHeatHalf_int : Integrable (baseHeatHalf : V → ℝ) := by
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseHeat x) := by
-    have h := (baseHeat_int (V := V)).add (baseHeatFirst_int (V := V))
+    have h := (baseHeat_int (V := V)).add (integrable_norm_mul_baseHeat (V := V))
     have heq : (fun x : V => (1 + ‖x‖) * baseHeat x) =
         fun x : V => baseHeat x + ‖x‖ * baseHeat x := by
       funext x
@@ -169,7 +169,7 @@ theorem baseHeatHolder_nonneg (alpha : NNReal) (x : V) :
 theorem baseHeatHolder_int {alpha : NNReal} (halpha : alpha ≤ 1) :
     Integrable (baseHeatHolder alpha : V → Real) := by
   have hmajor : Integrable (fun x : V => (1 + ‖x‖) * baseHeat x) := by
-    have h := (baseHeat_int (V := V)).add (baseHeatFirst_int (V := V))
+    have h := (baseHeat_int (V := V)).add (integrable_norm_mul_baseHeat (V := V))
     have heq : (fun x : V => (1 + ‖x‖) * baseHeat x) =
         fun x : V => baseHeat x + ‖x‖ * baseHeat x := by
       funext x

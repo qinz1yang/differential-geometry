@@ -81,7 +81,7 @@ private theorem deep_pullback_metric_on_slab_C12X (D : IncomingBackwardNeckDeep 
         ((H.event j).incoming.flow.base.metric (H.time i.succ + r ^ 2 * v)).inner
           (D.deepChart j hj ha (Φ x)) V' W') hV.symm hW.symm))
 
-def IncomingBackwardNeckDeep.pullback_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+def IncomingBackwardNeckDeep.pullback (D : IncomingBackwardNeckDeep H i N r θ)
     (Φ : neckBuffer δ ≃ₘ⟮NeckCylinderModel, NeckCylinderModel⟯ neckBuffer δ)
     (hchart : ∀ x, N'.chart x = N.chart (Φ x))
     (hmetric : N'.normalizedMetric = Diffeomorph.pullbackMetricCross N.normalizedMetric Φ)
@@ -154,12 +154,12 @@ private local instance deepTransportFinrank_C12X :
 
 open DifferentialGeometry.Geometry.Neck
 
-def IncomingBackwardNeckDeep.rotatedDatum_C12X
+def IncomingBackwardNeckDeep.rotatedDatum
     (D : IncomingBackwardNeckDeep H i N r θ)
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : Geometry.sphereDiffeo (n := 2) e spherePoint = N.sphereMark) (side : Bool) :
     IncomingBackwardNeckDeep H i (N.rotatedDatum e he side).toNormalizedNeck r θ := by
-  apply D.pullback_C12X (bufferedCylinderRotation δ e) (fun _ => rfl)
+  apply D.pullback (bufferedCylinderRotation δ e) (fun _ => rfl)
   · have hh := N.rotatedDatum_normalizedMetric e he side
     dsimp only at hh
     exact hh.trans (Diffeomorph.pullbackMetricCross_eq_pullbackMetric
@@ -170,13 +170,13 @@ def IncomingBackwardNeckDeep.rotatedDatum_C12X
     rw [← image_bufferedCylinderRotation_neckClosedTest δ e]
     exact mem_image_of_mem _ hx
 
-def IncomingBackwardNeckDeep.oriented_C12X
+def IncomingBackwardNeckDeep.oriented
     {x : (H.event i).incoming.terminalRegularOpen}
     (d : normalizedDatum (I := ThreeModel) (H.event i).terminal.metric x δ k)
     (D : IncomingBackwardNeckDeep H i d.toNormalizedNeck r θ) :
     IncomingBackwardNeckDeep H i
       (normalizedDatum.toNormalizedNeck (normalizedDatum.oriented (I := ThreeModel) d)) r θ := by
-  apply D.pullback_C12X (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq)
+  apply D.pullback (bufferedCylinderOrientation δ d.retainedSign d.retainedSign_sq)
     (fun _ => rfl)
   · exact d.oriented_normalizedMetric.trans
       (Diffeomorph.pullbackMetricCross_eq_pullbackMetric d.normalizedMetric
@@ -252,7 +252,7 @@ private theorem deep_restricted_closeness_C12X (D : IncomingBackwardNeckDeep H i
     tensor02CovDerivNormWith_restrictOpenOfSubset hle]
   exact hh
 
-def IncomingBackwardNeckDeep.monoDelta_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+def IncomingBackwardNeckDeep.monoDelta (D : IncomingBackwardNeckDeep H i N r θ)
     (h : δ ≤ δ') (h' : δ' < 1) : IncomingBackwardNeckDeep H i (N.monoDelta h h') r θ := by
   have hθ : -θ < (0 : ℝ) := by linarith [D.one_le_depth]
   let hle := neckBuffer_le_of_le N.delta_pos h
@@ -310,7 +310,7 @@ def IncomingBackwardNeckDeep.monoDelta_C12X (D : IncomingBackwardNeckDeep H i N 
 
 variable {j : ℕ}
 
-def IncomingBackwardNeckDeep.lowerOrder_C12X (D : IncomingBackwardNeckDeep H i N r θ)
+def IncomingBackwardNeckDeep.lowerOrder (D : IncomingBackwardNeckDeep H i N r θ)
     (hjk : j ≤ k) : IncomingBackwardNeckDeep H i (N.lowerOrder hjk) r θ where
   toIncomingBackwardNeck := D.toIncomingBackwardNeck.lowerOrder hjk
   one_le_depth := D.one_le_depth

@@ -57,13 +57,13 @@ structure ClosedExitsOver74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShar
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     (choice : ClosedCutChoice74 S B) where
-  zero : ZSP02SmoothExit74 S
+  zero : ZeroDomainExit S
   stages : ClosedStageGeometry74 choice zero
-  slim : ZSP04SmoothExit74 stages
-  edge : EDP04WholeDiskExit74 stages
-  final : FDC03ActualRemainder74 stages
-  faces : EDP05HorizontalExit74 stages slim edge final
-  rims : EDP06CircleAgreement74 stages slim edge final faces
+  slim : SlimCutExit stages
+  edge : EdgeCutExit stages
+  remainder : CircleCutExit stages
+  faces : JunctionFaceExit stages slim edge remainder
+  rims : JunctionRimExit stages slim edge remainder faces
 
 def ClosedExitsOver74.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -71,7 +71,7 @@ def ClosedExitsOver74.toExports {K : ℕ} {T : ClosedStaticThresholds (earlyData
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
     {choice : ClosedCutChoice74 S B} (O : ClosedExitsOver74 choice) :
     ClosedGeometricExports74 S B :=
-  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.final, O.faces, O.rims⟩
+  ⟨choice, O.zero, O.stages, O.slim, O.edge, O.remainder, O.faces, O.rims⟩
 
 structure RemainingRowExits74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
@@ -88,7 +88,7 @@ theorem closed_geometric_exports_of_rows74 {K : ℕ} {T : ClosedStaticThresholds
   exact (exists_closedCutChoice74 S B N.eps_lt N.qe_le N.gamma_nonneg N.gamma_le).elim
     fun D _ => (Hrows.exits D (Htail.facts D)).map ClosedExitsOver74.toExports
 
-theorem closed_rows_of_rows74_of_assembler {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+theorem closed_rows_of_stage_rows_link {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (hJ1 : ∀ (A : SmoothStageGeometry74 W (BoundaryTori.empty W)) (D : StageCutChoice74 A),

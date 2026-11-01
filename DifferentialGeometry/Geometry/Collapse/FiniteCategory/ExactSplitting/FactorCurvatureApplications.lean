@@ -119,16 +119,16 @@ private theorem realFrameMetric_sectionalCurvature_eq_zero (x : ℝ)
   omega
 
 theorem realFrame_inducedMetric_sectionalCurvature_nonneg :
-    letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl realFrame_enorm
+    letI := splittingFactorChartedSpace (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
       realFrameSplitting.{0}
     letI := splittingFactor_isManifold_one (r := 2) realFrameMetric le_rfl
-      realFrame_enorm realFrameSplitting.{0}
+      realFrameMetric_enorm realFrameSplitting.{0}
     ∀ (z : {x : ℝ // (realFrameSplitting.{0} x).fst = 0})
       (v w : TangentSpace 𝓘(ℝ, Fin (Module.finrank ℝ ℝ - Module.finrank ℝ ℝ) → ℝ) z),
-      0 ≤ (inducedMetric (r := 2) realFrameMetric le_rfl realFrame_enorm
+      0 ≤ (inducedMetric (r := 2) realFrameMetric le_rfl realFrameMetric_enorm
         realFrameSplitting.{0}).sectionalCurvature z v w :=
   inducedMetric_sectionalCurvature_nonneg (r := 2) realFrameMetric le_rfl
-    realFrame_enorm realFrameSplitting.{0}
+    realFrameMetric_enorm realFrameSplitting.{0}
     (fun x v w => (realFrameMetric_sectionalCurvature_eq_zero x v w).symm.le)
 
 end RealLine

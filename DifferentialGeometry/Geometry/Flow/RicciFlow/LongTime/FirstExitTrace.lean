@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Dist.SurgeryNoShortcut
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.FirstExitUSC
-import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
+import DifferentialGeometry.Analysis.Order.FirstExitWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaFineNodes
 

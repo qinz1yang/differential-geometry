@@ -62,33 +62,33 @@ def C1h (C1 Cs Cx : ℝ) : ℝ := max C1 (max Cs Cx)
 
 def C2h (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : ℝ := max C2 (max (max Cs (Cgrad : ℝ)) Cx)
 
-theorem C1_le_C1h_C12X (C1 Cs Cx : ℝ) : C1 ≤ C1h C1 Cs Cx := le_max_left _ _
+theorem first_comparison_constant_le_first_combined_ceiling (C1 Cs Cx : ℝ) : C1 ≤ C1h C1 Cs Cx := le_max_left _ _
 
 theorem Cs_le (C1 Cs Cx : ℝ) : Cs ≤ C1h C1 Cs Cx :=
   (le_max_left _ _).trans (le_max_right _ _)
 
-theorem Cx_le_C1h_C12X (C1 Cs Cx : ℝ) : Cx ≤ C1h C1 Cs Cx :=
+theorem additional_constant_le_first_combined_ceiling (C1 Cs Cx : ℝ) : Cx ≤ C1h C1 Cs Cx :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-theorem one_le_C1h_C12X {C1 : ℝ} (h : 1 ≤ C1) (Cs Cx : ℝ) : 1 ≤ C1h C1 Cs Cx :=
-  h.trans (C1_le_C1h_C12X C1 Cs Cx)
+theorem one_le_first_combined_ceiling {C1 : ℝ} (h : 1 ≤ C1) (Cs Cx : ℝ) : 1 ≤ C1h C1 Cs Cx :=
+  h.trans (first_comparison_constant_le_first_combined_ceiling C1 Cs Cx)
 
-theorem C2_le_C2h_C12X (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : C2 ≤ C2h C2 Cs Cx Cgrad :=
+theorem second_comparison_constant_le_second_combined_ceiling (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : C2 ≤ C2h C2 Cs Cx Cgrad :=
   le_max_left _ _
 
-theorem Cs_le_C2h_C12X (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : Cs ≤ C2h C2 Cs Cx Cgrad :=
+theorem scale_constant_le_second_combined_ceiling (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : Cs ≤ C2h C2 Cs Cx Cgrad :=
   (le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _))
 
-theorem Cgrad_le_C2h_C12X (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) :
+theorem gradient_constant_le_second_combined_ceiling (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) :
     (Cgrad : ℝ) ≤ C2h C2 Cs Cx Cgrad :=
   (le_max_right _ _).trans ((le_max_left _ _).trans (le_max_right _ _))
 
-theorem Cx_le_C2h_C12X (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : Cx ≤ C2h C2 Cs Cx Cgrad :=
+theorem additional_constant_le_second_combined_ceiling (C2 Cs Cx : ℝ) (Cgrad : ℝ≥0) : Cx ≤ C2h C2 Cs Cx Cgrad :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-theorem one_le_C2h_C12X {C2 : ℝ} (h : 1 ≤ C2) (Cs Cx : ℝ) (Cgrad : ℝ≥0) :
+theorem one_le_second_combined_ceiling {C2 : ℝ} (h : 1 ≤ C2) (Cs Cx : ℝ) (Cgrad : ℝ≥0) :
     1 ≤ C2h C2 Cs Cx Cgrad :=
-  h.trans (C2_le_C2h_C12X C2 Cs Cx Cgrad)
+  h.trans (second_comparison_constant_le_second_combined_ceiling C2 Cs Cx Cgrad)
 
 def Ccore (Cs₀ Cx : ℝ) : ℝ := max Cs₀ Cx
 
@@ -124,18 +124,18 @@ theorem Cx_le (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
     Cx ≤ C1S C (Ccore Cs₀ Cx) Cu :=
   (Cx_le_Ccore Cs₀ Cx).trans (Ccore_le C _ Cu)
 
-theorem one_le_C1S_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) : 1 ≤ C1S C Ccore Cu :=
+theorem one_le_first_core_window_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) : 1 ≤ C1S C Ccore Cu :=
   C.C1_ge_one.trans (C1_le C Ccore Cu)
 
 theorem C2_le (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.C2 ≤ C2S C Ccore Cu :=
   le_max_left _ _
 
-theorem Ccore_le_C2S_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem core_constant_le_second_core_window_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Ccore ≤ C2S C Ccore Cu :=
   (le_max_left _ _).trans ((le_max_left _ _).trans (le_max_right _ _))
 
-theorem Cu_le_C2S_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem window_constant_le_second_core_window_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Cu ≤ C2S C Ccore Cu :=
   (le_max_right _ _).trans ((le_max_left _ _).trans (le_max_right _ _))
 
@@ -143,15 +143,15 @@ theorem Cgrad_le (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     (C.Cgrad : ℝ) ≤ C2S C Ccore Cu :=
   (le_max_right _ _).trans (le_max_right _ _)
 
-theorem Cs0_le_C2S_C12X (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
+theorem initial_scale_constant_le_second_core_window_ceiling (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
     Cs₀ ≤ C2S C (Ccore Cs₀ Cx) Cu :=
-  (Cs0_le_Ccore Cs₀ Cx).trans (Ccore_le_C2S_C12X C _ Cu)
+  (Cs0_le_Ccore Cs₀ Cx).trans (core_constant_le_second_core_window_ceiling C _ Cu)
 
-theorem Cx_le_C2S_C12X (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
+theorem additional_constant_le_second_core_window_ceiling (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
     Cx ≤ C2S C (Ccore Cs₀ Cx) Cu :=
-  (Cx_le_Ccore Cs₀ Cx).trans (Ccore_le_C2S_C12X C _ Cu)
+  (Cx_le_Ccore Cs₀ Cx).trans (core_constant_le_second_core_window_ceiling C _ Cu)
 
-theorem one_le_C2S_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) : 1 ≤ C2S C Ccore Cu :=
+theorem one_le_second_core_window_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) : 1 ≤ C2S C Ccore Cu :=
   C.C2_ge_one.trans (C2_le C Ccore Cu)
 
 theorem C1h_le_C1S_of_Cs_le (C : ClosedBirthConstants) {Cs Cx Ccore Cu : ℝ}
@@ -165,9 +165,9 @@ theorem C2h_le_C2S_of_Cs_le (C : ClosedBirthConstants) {Cs Cx Ccore Cu : ℝ}
     (hCs : Cs ≤ max Ccore Cu) (hCx : Cx ≤ Ccore) :
     C2h C.C2 Cs Cx C.Cgrad ≤ C2S C Ccore Cu :=
   max_le (C2_le C Ccore Cu)
-    (max_le (max_le (hCs.trans (max_le (Ccore_le_C2S_C12X C Ccore Cu)
-      (Cu_le_C2S_C12X C Ccore Cu))) (Cgrad_le C Ccore Cu))
-      (hCx.trans (Ccore_le_C2S_C12X C Ccore Cu)))
+    (max_le (max_le (hCs.trans (max_le (core_constant_le_second_core_window_ceiling C Ccore Cu)
+      (window_constant_le_second_core_window_ceiling C Ccore Cu))) (Cgrad_le C Ccore Cu))
+      (hCx.trans (core_constant_le_second_core_window_ceiling C Ccore Cu)))
 
 def C1zero (C : ClosedBirthConstants) : ℝ := max C.C1s C.Cbirth
 
@@ -200,25 +200,25 @@ theorem Cbirth_le (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.Cbirth ≤ C1star C Ccore Cu :=
   (le_max_right _ _).trans (C1zero_le C Ccore Cu)
 
-theorem C1_le_C1star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem first_comparison_constant_le_first_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.C1 ≤ C1star C Ccore Cu :=
   (C1_le C Ccore Cu).trans (C1S_le C Ccore Cu)
 
-theorem Ccore_le_C1star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem core_constant_le_first_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Ccore ≤ C1star C Ccore Cu :=
   (Ccore_le C Ccore Cu).trans (C1S_le C Ccore Cu)
 
-theorem Cu_le_C1star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem window_constant_le_first_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Cu ≤ C1star C Ccore Cu :=
   (Cu_le C Ccore Cu).trans (C1S_le C Ccore Cu)
 
-theorem Cx_le_C1star_C12X (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
+theorem additional_constant_le_first_total_ceiling (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
     Cx ≤ C1star C (Ccore Cs₀ Cx) Cu :=
   (Cx_le C Cs₀ Cx Cu).trans (C1S_le C _ Cu)
 
-theorem one_le_C1star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem one_le_first_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     1 ≤ C1star C Ccore Cu :=
-  C.C1_ge_one.trans (C1_le_C1star_C12X C Ccore Cu)
+  C.C1_ge_one.trans (first_comparison_constant_le_first_total_ceiling C Ccore Cu)
 
 theorem C1star_le_of_forall (C : ClosedBirthConstants) {Ccore Cu K : ℝ}
     (h1 : C.C1s ≤ K) (h2 : C.Cbirth ≤ K) (h3 : C.C1 ≤ K) (h4 : Ccore ≤ K) (h5 : Cu ≤ K) :
@@ -242,33 +242,33 @@ theorem C2s_le (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.C2s ≤ C2star C Ccore Cu :=
   (le_max_left _ _).trans (C2zero_le C Ccore Cu)
 
-theorem Cbirth_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem birth_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.Cbirth ≤ C2star C Ccore Cu :=
   ((le_max_left _ _).trans (le_max_right _ _)).trans (C2zero_le C Ccore Cu)
 
-theorem Cgrad_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem gradient_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     (C.Cgrad : ℝ) ≤ C2star C Ccore Cu :=
   (Cgrad_le C Ccore Cu).trans (C2S_le C Ccore Cu)
 
-theorem C2_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem second_comparison_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     C.C2 ≤ C2star C Ccore Cu :=
   (C2_le C Ccore Cu).trans (C2S_le C Ccore Cu)
 
-theorem Ccore_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem core_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Ccore ≤ C2star C Ccore Cu :=
-  (Ccore_le_C2S_C12X C Ccore Cu).trans (C2S_le C Ccore Cu)
+  (core_constant_le_second_core_window_ceiling C Ccore Cu).trans (C2S_le C Ccore Cu)
 
-theorem Cu_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem window_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     Cu ≤ C2star C Ccore Cu :=
-  (Cu_le_C2S_C12X C Ccore Cu).trans (C2S_le C Ccore Cu)
+  (window_constant_le_second_core_window_ceiling C Ccore Cu).trans (C2S_le C Ccore Cu)
 
-theorem Cx_le_C2star_C12X (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
+theorem additional_constant_le_second_total_ceiling (C : ClosedBirthConstants) (Cs₀ Cx Cu : ℝ) :
     Cx ≤ C2star C (Ccore Cs₀ Cx) Cu :=
-  (Cx_le_C2S_C12X C Cs₀ Cx Cu).trans (C2S_le C _ Cu)
+  (additional_constant_le_second_core_window_ceiling C Cs₀ Cx Cu).trans (C2S_le C _ Cu)
 
-theorem one_le_C2star_C12X (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
+theorem one_le_second_total_ceiling (C : ClosedBirthConstants) (Ccore Cu : ℝ) :
     1 ≤ C2star C Ccore Cu :=
-  C.C2_ge_one.trans (C2_le_C2star_C12X C Ccore Cu)
+  C.C2_ge_one.trans (second_comparison_constant_le_second_total_ceiling C Ccore Cu)
 
 theorem C2star_le_of_forall (C : ClosedBirthConstants) {Ccore Cu K : ℝ}
     (h1 : C.C2s ≤ K) (h2 : C.Cbirth ≤ K) (h3 : (C.Cgrad : ℝ) ≤ K) (h4 : C.C2 ≤ K)
@@ -301,7 +301,7 @@ theorem Ceps_le_p6C1 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
 
 theorem one_le_p6C1 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     1 ≤ p6C1 C Ccore Cu Cε :=
-  (one_le_C1star_C12X C Ccore Cu).trans (C1star_le_p6C1 C Ccore Cu Cε)
+  (one_le_first_total_ceiling C Ccore Cu).trans (C1star_le_p6C1 C Ccore Cu Cε)
 
 theorem C2star_le_p6C2 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     C2star C Ccore Cu ≤ p6C2 C Ccore Cu Cε :=
@@ -313,7 +313,7 @@ theorem Ceps_le_p6C2 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
 
 theorem one_le_p6C2 (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     1 ≤ p6C2 C Ccore Cu Cε :=
-  (one_le_C2star_C12X C Ccore Cu).trans (C2star_le_p6C2 C Ccore Cu Cε)
+  (one_le_second_total_ceiling C Ccore Cu).trans (C2star_le_p6C2 C Ccore Cu Cε)
 
 theorem Ctime_le_p6Ctime (C : ClosedBirthConstants) (Cε : ℝ) :
     C.Ctime ≤ p6Ctime C Cε :=
@@ -352,7 +352,7 @@ theorem Ctime_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
 
 theorem one_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     1 ≤ p6Constant C Ccore Cu Cε :=
-  (one_le_C1star_C12X C Ccore Cu).trans (C1star_le_p6Constant C Ccore Cu Cε)
+  (one_le_first_total_ceiling C Ccore Cu).trans (C1star_le_p6Constant C Ccore Cu Cε)
 
 theorem Ceps_toNNReal_le_p6Constant (C : ClosedBirthConstants) (Ccore Cu Cε : ℝ) :
     Cε.toNNReal ≤ (p6Constant C Ccore Cu Cε).toNNReal :=

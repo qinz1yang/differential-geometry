@@ -45,7 +45,7 @@ theorem ChartPacketsWithZeroSublevelTypes.zero_face_type
   · exact Or.inr (Or.inl ⟨(Homeomorph.setCongr hfr.symm).trans e⟩)
   · exact Or.inr (Or.inr ⟨(Homeomorph.setCongr hfr.symm).trans e⟩)
 
-theorem ChartPacketsWithZeroSublevelTypes.zero_face_empty_iff_ZSP35
+theorem ChartPacketsWithZeroSublevelTypes.zero_face_empty_iff
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {c : X} {hc : c ∈ P.zero.centres} {a : ℝ} (ha : a ∈ Icc (1 / 5 : ℝ) 2) :
     {x | (P.zero.zero c hc).radial x = a} = ∅ ↔ {x | (P.zero.zero c hc).radial x ≤ a} = univ := by

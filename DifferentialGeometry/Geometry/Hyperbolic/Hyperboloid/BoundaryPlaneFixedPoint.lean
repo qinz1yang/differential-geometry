@@ -9,7 +9,7 @@ namespace DifferentialGeometry.Hyperboloid
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem exists_north_boundary_fixedPoint_ne_of_time_ne_one
+theorem exists_boundary_fixedPoint_ne_northPole_of_lorentzExtension_time_ne_one
     (e : Hyperboloid E3 ≃ᵢ Hyperboloid E3)
     (hn : boundaryHomeomorph e sphereNorthPole = sphereNorthPole)
     (hscale : (lorentzExtension e (1, (sphereNorthPole : E3))).1 ≠ 1) :
@@ -81,7 +81,7 @@ theorem exists_boundary_fixedPoint_ne_of_lorentzExtension_time_ne_one
     change (lorentzExtension f (1, (sphereNorthPole : E3))).1 = scale * 1 at hh
     rw [mul_one] at hh
     rwa [hh]
-  obtain ⟨ζ, hζne, hζfix⟩ := exists_north_boundary_fixedPoint_ne_of_time_ne_one f hn hfscale
+  obtain ⟨ζ, hζne, hζfix⟩ := exists_boundary_fixedPoint_ne_northPole_of_lorentzExtension_time_ne_one f hn hfscale
   refine ⟨boundaryHomeomorph C.symm ζ, ?_, ?_⟩
   · intro heq
     apply hζne

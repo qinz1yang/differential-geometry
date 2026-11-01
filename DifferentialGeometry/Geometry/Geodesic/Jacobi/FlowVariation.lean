@@ -70,7 +70,7 @@ theorem isJacobiAt_geodesicFlowVariation (g : SmoothRiemannianMetric I N)
       hev.eq_of_nhds hev hnative
     have hslice : ContMDiffAt 𝓘(ℝ) I 2 (fun t => Fhat s t) t₀ :=
       (hFhat.comp (contMDiff_const.prodMk contMDiff_id)).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ t₀ hslice hgeo
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t₀ hslice hgeo
   have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     g Fhat hvariation t₀ hzero
   have hfield : (fun t => (⟨Fhat 0 t,

@@ -46,11 +46,11 @@ theorem exists_chainE_rows_of_empty (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
               boundaryDerivBound cutoffKappa cadj,
             ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
               augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-                S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+                S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
           (∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
               boundaryDerivBound cutoffKappa cadj,
             ∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-              ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+              ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
                 (augmentedBoundaryCoord i (C.toChain.stage k p)).2 = 1) ∧
           (∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
               boundaryDerivBound cutoffKappa cadj,

@@ -13,7 +13,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-def curvatureShift_C11S {P : OrientedThreeStage.{u}} {g : P.Metric}
+def postStageCurvatureShift {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) {q : CutoffParameters}
     (records : CutoffRecords F q) : ℝ :=
   (curvatureLower_of_records F records).choose
@@ -46,11 +46,11 @@ def profileOfSupplies {P : OrientedThreeStage.{u}} {g : P.Metric}
   kappa_pos := hnc.1
   kappa_antitone := hnc.2.1
   noncollapsed := hnc.2.2
-  scalarShift := curvatureShift_C11S F records / 2
+  scalarShift := postStageCurvatureShift F records / 2
   scalarShift_pos := half_pos (curvatureLower_of_records F records).choose_spec.1
   scalar_lower := fun t ht x =>
     ((curvatureLower_of_records F records).choose_spec.2 t ht x).2
-  pinchingShift := curvatureShift_C11S F records
+  pinchingShift := postStageCurvatureShift F records
   pinchingShift_pos := (curvatureLower_of_records F records).choose_spec.1
   pinching := fun t ht x =>
     ((curvatureLower_of_records F records).choose_spec.2 t ht x).1

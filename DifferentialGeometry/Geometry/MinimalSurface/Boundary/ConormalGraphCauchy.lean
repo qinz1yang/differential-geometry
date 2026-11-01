@@ -23,7 +23,7 @@ open scoped Topology ContDiff Manifold
 
 namespace DifferentialGeometry.Geometry
 
-theorem cauchy_real_mem_halfdisk {t : ℝ} (ht : |t| < 1 / 16) :
+theorem real_mem_closedHalfDisk_of_abs_lt {t : ℝ} (ht : |t| < 1 / 16) :
     (t : ℂ) ∈ closedHalfDisk 0 (1 / 4) := by
   refine ⟨by simp, ?_⟩
   rw [Metric.mem_closedBall, dist_eq_norm, Complex.ofReal_zero, sub_zero,
@@ -144,8 +144,8 @@ private theorem fixed_graph_frontier_cauchy_data_of_conormal_cancellation
       exact ⟨h0eOuter, Metric.mem_ball_self (by norm_num)⟩
   obtain ⟨_, O, hO, h0O, hOO, hside⟩ :=
     exists_graph_side_reversal_of_trace_conormal_cancellation g
-      (cauchy_real_mem_halfdisk hzero)
-      (seam_uniqueMDiff _ (cauchy_real_mem_halfdisk hzero))
+      (real_mem_closedHalfDisk_of_abs_lt hzero)
+      (uniqueMDiffOn_closedHalfDisk_zero_quarter _ (real_mem_closedHalfDisk_of_abs_lt hzero))
       (fun _ _ => rfl) (fun _ _ => rfl) hVOuter hVAlt h0Outer h0Alt
       hUOuter hUAlt (hiOuter 0 hzero) (hiAlt 0 hzero) (htraceNear 0 hzero)
       (hcancel 0 hzero) p hchartOuter hchartAlt P hP eOuter eAlt heOuter heAlt
@@ -207,8 +207,8 @@ private theorem fixed_graph_frontier_cauchy_data_of_conormal_cancellation
     have hdAlt := (hUAlt.contMDiffAt
       (hVAlt.mem_nhds (heAltV htAlt))).mdifferentiableAt (by simp)
     have hrange := (mfderiv_range_eq_of_trace_conormal_cancellation g
-      (cauchy_real_mem_halfdisk ht)
-      (seam_uniqueMDiff _ (cauchy_real_mem_halfdisk ht))
+      (real_mem_closedHalfDisk_of_abs_lt ht)
+      (uniqueMDiffOn_closedHalfDisk_zero_quarter _ (real_mem_closedHalfDisk_of_abs_lt ht))
       (fun _ _ => rfl) (fun _ _ => rfl) hdOuter hdAlt
       (hiOuter t ht) (hiAlt t ht) (htraceNear t ht) (hcancel t ht)).2.2
     have hpyOuter : P (extChartAt 𝓘(ℝ, E) p (UOuter (t : ℂ))) = y := by
@@ -306,8 +306,8 @@ theorem exists_fixed_graph_frontier_cauchy_data_of_conormal_cancellation
   obtain ⟨eOuter, eAlt, O1, h0eOuter, h0eAlt, heOuterV, heAltV,
       heOuter, heAlt, hInvOuter, hInvAlt, hO1, hy1, _, hsegment⟩ :=
     exists_chart_graph_germs_of_trace_conormal_cancellation g
-      (cauchy_real_mem_halfdisk hz)
-      (seam_uniqueMDiff _ (cauchy_real_mem_halfdisk hz))
+      (real_mem_closedHalfDisk_of_abs_lt hz)
+      (uniqueMDiffOn_closedHalfDisk_zero_quarter _ (real_mem_closedHalfDisk_of_abs_lt hz))
       (fun _ _ => rfl) (fun _ _ => rfl) hVOuter hVAlt h0Outer h0Alt
       hUOuter hUAlt (hiOuter 0 hz) (hiAlt 0 hz) hnear (hcancel 0 hz)
       p hchartOuter hchartAlt P hP

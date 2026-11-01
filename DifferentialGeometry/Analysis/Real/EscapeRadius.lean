@@ -80,7 +80,7 @@ theorem exists_strictMono_subsequence_escape
     choose y hy using hpoint
     have hfinite (k) : d (ind k) (y k) ≠ ⊤ := ne_top_of_lt (hy k).2.1
     have habs (k) : |(d (ind k) (y k)).toReal - R| < R / ((k : ℝ) + 1) := by
-      apply abs_sub_lt_div_of_escapeRadii hR
+      apply abs_sub_lt_div_of_escape_radius_bounds hR
       · exact (ENNReal.ofReal_le_iff_le_toReal (hfinite k)).mp (hy k).1
       · exact ENNReal.toReal_lt_of_lt_ofReal (hy k).2.1
     have hlim : Tendsto (fun k : ℕ => R / ((k : ℝ) + 1)) atTop (𝓝 0) := by

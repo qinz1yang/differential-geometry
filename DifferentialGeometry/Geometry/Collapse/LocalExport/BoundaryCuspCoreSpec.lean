@@ -33,16 +33,16 @@ end Binding
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-theorem cuspFront_chain_eq (P : BoundaryCollarPacket W g K A w₀ ε) {ι : Type*}
+theorem cuspFront_chain_eq (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
     (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count) :
     P.cuspFront b (chainBoundaryU E) (chainBoundaryV E) =
       {x | 9 / 10 ≤ (augmentedBoundaryCoord b (E x)).2 ∧
         (augmentedBoundaryCoord b (E x)).1 = 40 * (augmentedBoundaryCoord b (E x)).2} :=
   rfl
 
-theorem chain_BI_of_original (P : BoundaryCollarPacket W g K A w₀ ε) {ι : Type*}
+theorem chain_BI_of_original (P : BoundaryCollar W g K A w₀ ε) {ι : Type*}
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²))
     (E : W.Carrier → BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)) (b : Fin P.cusp.count)
     {εd : ℝ} {x : W.Carrier}
@@ -55,7 +55,7 @@ theorem chain_BI_of_original (P : BoundaryCollarPacket W g K A w₀ ε) {ι : Ty
   rw [boundaryOriginalMap, augmentedBoundaryCoord_boundaryAugmentedMap] at h
   exact h
 
-variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+variable {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 theorem register_R {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃ : c₃ < 1 / 100000) :
     80 * εd + 102 / 100 * c₃ < 1 := by
@@ -223,7 +223,7 @@ structure BoundaryCuspCoreSpec (u v : Fin P.cusp.count → W.Carrier → ℝ) {�
         P.cuspNbhd35 b ∪ {x | (9 / 10 : ℝ) < v b x ∧ u b x ≤ 40 * v b x} ∧
       P.cuspFront b u v = {x | (9 / 10 : ℝ) < v b x ∧ u b x = 40 * v b x}
 
-theorem boundaryCuspCoreSpec (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
+theorem boundaryCuspCoreSpec (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {u v : Fin P.cusp.count → W.Carrier → ℝ} (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
     (hBI : ∀ b x, |u b x - (P.block b x).1| < εd ∧ |v b x - (P.block b x).2| < εd)
@@ -280,7 +280,7 @@ inductive BoundaryGeometricOutput (u v : Fin P.cusp.count → W.Carrier → ℝ)
           ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
       (spec : BoundaryCuspCoreSpec P u v Zb)
 
-theorem boundaryGeometricOutput (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem boundaryGeometricOutput (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 1000) {u v : Fin P.cusp.count → W.Carrier → ℝ}
     (hu : ∀ b, ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (u b))
     {εd c₃ : ℝ} (hεd : εd < 1 / 1000000) (hc₃0 : 0 ≤ c₃) (hc₃ : c₃ < 1 / 100000)
@@ -305,6 +305,6 @@ theorem boundaryGeometricOutput (P : BoundaryCollarPacket W g K A w₀ ε)
   · exact BoundaryGeometricOutput.separated hsep
       (boundaryCuspCoreSpec P hε hu hεd hc₃0 hc₃ hBI hBFM hBD hsep Zb hZ)
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

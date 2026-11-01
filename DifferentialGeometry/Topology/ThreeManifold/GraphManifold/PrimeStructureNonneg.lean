@@ -32,7 +32,7 @@ theorem graphPrimeStructure_of_sideData_of_nonneg
     GraphPrimeStructure.{u} :=
   graphPrimeStructure_of_sideData hN4 hE closedTriangle_finite_fundamentalGroup hnon
 
-theorem endpoint_prime_decomposition_of_sideData_of_nonneg
+theorem exists_prime_decomposition_of_sideData_of_nonneg
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)
@@ -48,6 +48,6 @@ theorem endpoint_prime_decomposition_of_sideData_of_nonneg
     ∃ D : PrimeDecomposition M,
       ∀ i : Fin D.factors.length,
         Nonempty (RawGraphPresentation (NoCuts.carrier (D.factors.get i))) :=
-  endpoint_prime_decomposition_of_sideData hN4 hE closedTriangle_finite_fundamentalGroup hnon M G
+  exists_prime_decomposition_of_sideData hN4 hE closedTriangle_finite_fundamentalGroup hnon M G
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold

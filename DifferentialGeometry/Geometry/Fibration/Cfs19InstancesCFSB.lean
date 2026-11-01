@@ -33,23 +33,23 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-def cfs19CircleCore_CFSB : Set X :=
+def circleCore : Set X :=
   {p | ∃ j : L.circle.finite_centres.toFinset, p ∈ ball j.1 (200 * ρ j.1) ∧
     ‖cgpCoord L Z (.inl j) p‖ < 7}
 
-def cfs19EdgeCore_CFSB : Set X :=
+def edgeCore : Set X :=
   {p | ∃ j : L.edge.finite_centres.toFinset, p ∈ ball j.1 (100 * Δ * ρ j.1) ∧
     |L.edge.coord j.1 p| < 7 * Δ ∧ cgpHeight L p < 7 * Δ}
 
-def cfs19SlimCore_CFSB : Set X :=
+def slimCore : Set X :=
   {p | ∃ j : L.slim.finite_centres.toFinset, p ∈ ball j.1 (10 ^ 6 * Δ * ρ j.1) ∧
     |(L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord p| < 7 * (10 ^ 5 * Δ)}
 
-theorem isOpen_cfs19CircleCore_CFSB : IsOpen (cfs19CircleCore_CFSB L Z) := by
-  have h : cfs19CircleCore_CFSB L Z = ⋃ j : L.circle.finite_centres.toFinset,
+theorem isOpen_circleCore : IsOpen (circleCore L Z) := by
+  have h : circleCore L Z = ⋃ j : L.circle.finite_centres.toFinset,
       ball j.1 (200 * ρ j.1) ∩ (cgpCoord L Z (.inl j)) ⁻¹' {y | ‖y‖ < 7} := by
     ext p
-    simp [cfs19CircleCore_CFSB, mem_iUnion]
+    simp [circleCore, mem_iUnion]
   rw [h]
   refine isOpen_iUnion fun j => ?_
   have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -57,12 +57,12 @@ theorem isOpen_cfs19CircleCore_CFSB : IsOpen (cfs19CircleCore_CFSB L Z) := by
     (cgpCircleCoord_contMDiffOn L hj).continuousOn
   exact hc.isOpen_inter_preimage isOpen_ball (isOpen_lt continuous_norm continuous_const)
 
-theorem isOpen_cfs19EdgeCore_CFSB : IsOpen (cfs19EdgeCore_CFSB L) := by
-  have h : cfs19EdgeCore_CFSB L = ⋃ j : L.edge.finite_centres.toFinset,
+theorem isOpen_edgeCore : IsOpen (edgeCore L) := by
+  have h : edgeCore L = ⋃ j : L.edge.finite_centres.toFinset,
       (ball j.1 (100 * Δ * ρ j.1) ∩ (L.edge.coord j.1) ⁻¹' {y | |y| < 7 * Δ}) ∩
         (cgpHeight L) ⁻¹' {y | y < 7 * Δ} := by
     ext p
-    simp [cfs19EdgeCore_CFSB, mem_iUnion, and_assoc]
+    simp [edgeCore, mem_iUnion, and_assoc]
   rw [h]
   refine isOpen_iUnion fun j => ?_
   have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -71,13 +71,13 @@ theorem isOpen_cfs19EdgeCore_CFSB : IsOpen (cfs19EdgeCore_CFSB L) := by
   exact (hc.isOpen_inter_preimage isOpen_ball (isOpen_lt continuous_abs continuous_const)).inter
     ((isOpen_lt continuous_id continuous_const).preimage (continuous_cgpHeight L))
 
-theorem isOpen_cfs19SlimCore_CFSB : IsOpen (cfs19SlimCore_CFSB L) := by
-  have h : cfs19SlimCore_CFSB L = ⋃ j : L.slim.finite_centres.toFinset,
+theorem isOpen_slimCore : IsOpen (slimCore L) := by
+  have h : slimCore L = ⋃ j : L.slim.finite_centres.toFinset,
       ball j.1 (10 ^ 6 * Δ * ρ j.1) ∩
         ((L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).coord) ⁻¹'
           {y | |y| < 7 * (10 ^ 5 * Δ)} := by
     ext p
-    simp [cfs19SlimCore_CFSB, mem_iUnion]
+    simp [slimCore, mem_iUnion]
   rw [h]
   refine isOpen_iUnion fun j => ?_
   have hc := (L.slim.centre j.1 ((Set.Finite.mem_toFinset _).mp j.2)).contMDiffOn_coord.continuousOn
@@ -95,19 +95,19 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V}
   {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem cfs19_first_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem markerLocalitySourceCutoff_maps_near_circleCore (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 0 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ κ * ρ p) →
       ∀ p, f p ∈ tsupport (markerLocalitySourceCutoff lc87EdgeTransition (fun j => ρ j.1)
           (gafCircleVector P) (gafCircleMarker P)) →
-        p ∈ cfs19CircleCore_CFSB P.toLocalChartFamily P.zero ∧
+        p ∈ circleCore P.toLocalChartFamily P.zero ∧
         (gafStageQ P.toLocalChartFamily P.zero 0).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 0).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 0 * ρ (C.cfs19Sel 0 p)) := by
   have cb := C.cutoff_bindings.1
   obtain ⟨κ, hκ, hκS, hrow⟩ := C.cutoff_gate_stability 0 _ isOpen_univ (fun _ => mem_univ _)
-    cb.1.contDiffOn _ (isOpen_cfs19CircleCore_CFSB P.toLocalChartFamily P.zero)
+    cb.1.contDiffOn _ (isOpen_circleCore P.toLocalChartFamily P.zero)
     (fun p hp => gafStage_core_zero P.toLocalChartFamily P.zero p hp)
     (fun p hp => by
       obtain ⟨j, hj, hη⟩ := cb.2.2.2.1 p hp
@@ -124,14 +124,14 @@ theorem cfs19_first_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [mem_ball, dist_eq_norm]
   linarith
 
-theorem cfs19_edge_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem stageTwoCutoff_maps_near_edgeCore (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 1 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ κ * ρ p) →
       (∀ p, 0 < gafScaleMarker P.toLocalChartFamily P.zero (f p)) ∧
       ∀ p, f p ∈ closure (_root_.Function.support (gafStageTwoCutoff P.toLocalChartFamily P.zero) ∩
           {z | 0 < gafScaleMarker P.toLocalChartFamily P.zero z}) →
-        p ∈ cfs19EdgeCore_CFSB P.toLocalChartFamily ∧
+        p ∈ edgeCore P.toLocalChartFamily ∧
         (gafStageQ P.toLocalChartFamily P.zero 1).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 1).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 1 * ρ (C.cfs19Sel 1 p)) := by
@@ -152,7 +152,7 @@ theorem cfs19_edge_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
       change 0 < gafScaleMarker P.toLocalChartFamily P.zero _
       rw [gafScaleMarker_globalMap]
       exact hρ p)
-    hF0.1 _ (isOpen_cfs19EdgeCore_CFSB P.toLocalChartFamily)
+    hF0.1 _ (isOpen_edgeCore P.toLocalChartFamily)
     (fun p hp => by
       obtain ⟨j, hj, hη, ht⟩ := hp
       exact gafStage_core_one P.toLocalChartFamily P.zero p
@@ -167,12 +167,12 @@ theorem cfs19_edge_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
   rw [mem_ball, dist_eq_norm]
   linarith
 
-theorem cfs19_slim_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem stageThreeCutoff_maps_near_slimCore (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ∃ κ : ℝ, 0 < κ ∧ κ ≤ 3 * S 2 / 10 ∧
       ∀ f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²),
         (∀ p, ‖f p - cgpGlobalMap P.toLocalChartFamily P.zero p‖ ≤ κ * ρ p) →
       ∀ p, f p ∈ tsupport (gafStageThreeCutoff P.toLocalChartFamily P.zero) →
-        p ∈ cfs19SlimCore_CFSB P.toLocalChartFamily ∧
+        p ∈ slimCore P.toLocalChartFamily ∧
         (gafStageQ P.toLocalChartFamily P.zero 2).starProjection (f p) ∈
           ball ((gafStageQ P.toLocalChartFamily P.zero 2).starProjection
             (cgpGlobalMap P.toLocalChartFamily P.zero p)) (S 2 * ρ (C.cfs19Sel 2 p)) := by
@@ -187,7 +187,7 @@ theorem cfs19_slim_CFSB (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
       exact div_nonneg (hρ _).le (by norm_num))
   have h6 : (10 : ℝ) ^ 6 = 1000000 := by norm_num
   obtain ⟨κ, hκ, hκS, hrow⟩ := C.cutoff_gate_stability 2 _ isOpen_univ (fun _ => mem_univ _)
-    hF0.1.contDiffOn _ (isOpen_cfs19SlimCore_CFSB P.toLocalChartFamily)
+    hF0.1.contDiffOn _ (isOpen_slimCore P.toLocalChartFamily)
     (fun p hp => by
       obtain ⟨j, hj, hη⟩ := hp
       rw [h6] at hj

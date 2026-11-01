@@ -25,7 +25,7 @@ variable [RiemannianBundle (fun x : M ↦ TangentSpace I x)]
 variable [IsRiemannianManifold I M] [CompleteSpace M]
   [IsContinuousRiemannianBundle E (fun x : M ↦ TangentSpace I x)]
 
-theorem flat_false_of_endpoint_interval_model (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
+theorem false_of_flat_surface_of_almost_isometry_on_ball (hdim : Module.finrank ℝ E = 2) [ConnectedSpace M]
     (o : DifferentialGeometry.ManifoldOrientation I M 2)
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     (hR : ∀ x (X Y Z : TangentSpace I x), riemannOp (LeviCivita (I := I) g) x X Y Z = 0)

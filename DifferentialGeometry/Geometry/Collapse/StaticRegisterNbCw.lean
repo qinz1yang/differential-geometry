@@ -82,7 +82,7 @@ def rowsStrategyNb (D : ClosedEarlyData) : ClosedStaticThresholds D :=
 
 theorem rowsStrategyNb_below (D : ClosedEarlyData) :
     ClosedStrategyBelow (rowsStrategyNb D) (rowsStrategy D) where
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => le_rfl
   ΔLow_ge := fun _ _ _ _ => le_rfl

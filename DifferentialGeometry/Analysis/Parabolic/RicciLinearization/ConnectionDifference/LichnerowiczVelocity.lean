@@ -792,7 +792,7 @@ private lemma metricSharp_linearizedKoszulCovec_contMDiff
       linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s) b (Z b) (Y b))
   intro α j
-  exact linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
+  exact contMDiffOn_linearizedKoszulCovec_chartBasisVecFiber (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' hs Y Z α j
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in

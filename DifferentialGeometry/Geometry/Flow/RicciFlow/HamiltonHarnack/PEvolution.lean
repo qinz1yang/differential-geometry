@@ -244,7 +244,7 @@ private theorem hamiltonP_reaction_regroup
             refine Finset.sum_congr rfl fun e _ => ?_
             rw [hCurv d e]
       _ = ∑ d : Idx, ∑ e : Idx, R a d e b * nablaRic e d c := by
-            exact Geometry.Curvature.sumTwo_swap
+            exact Geometry.Curvature.sum_two_swap
               (fun d e => R a e d b * nablaRic d e c)
   have hSlotA :
       curvatureSlotActionContraction R

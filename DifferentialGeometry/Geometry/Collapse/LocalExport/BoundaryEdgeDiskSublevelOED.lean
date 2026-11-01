@@ -22,7 +22,7 @@ variable {d : ℕ} {E' H' M F : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ 
       (∀ y ∈ p.1.source, P y ↔ ((p.1 y).2 = 0 ∧ p.2 ≤ (p.1 y).1.1 0)) ∧
       ((p.1 x).1.1 0 = p.2 ↔ Bd x))
 
-theorem sliceChart_mem_maximalAtlas_OED
+theorem sliceChart_mem_maximalAtlas_of_modelWithCorners
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
     {c : ℝ} (hc : 0 ≤ c) (hΦ : ∀ y ∈ Φ.source, P y ↔ ((Φ y).2 = 0 ∧ c ≤ (Φ y).1.1 0))
@@ -54,7 +54,7 @@ theorem sliceChart_mem_maximalAtlas_OED
 
 variable [I.Boundaryless] [IsManifold I ∞ M]
 
-theorem slice_isImmersionAtOfComplement_val_OED
+theorem slice_isImmersionAtOfComplement_val_of_modelWithCorners
     (L : (EuclideanSpace ℝ (Fin (d + 1)) × F) ≃L[ℝ] E') (x : {x // P x})
     (Φ : PartialDiffeomorph I ((𝓡∂ (d + 1)).prod 𝓘(ℝ, F)) M
       (EuclideanHalfSpace (d + 1) × F) ∞)
@@ -86,7 +86,7 @@ theorem slice_isImmersionAtOfComplement_val_OED
       exact ⟨hy, hpos y hy, mem_univ _, hint _⟩
   refine IsImmersionAtOfComplement.mk_of_charts L (sliceChart P Φ hc hΦ x)
     ψ.toOpenPartialHomeomorph hx (hψsource ▸ hx)
-    (sliceChart_mem_maximalAtlas_OED P Bd hP Φ hc hΦ x) ?_ ?_ ?_
+    (sliceChart_mem_maximalAtlas_of_modelWithCorners P Bd hP Φ hc hΦ x) ?_ ?_ ?_
   · apply OpenPartialHomeomorph.mem_maximalAtlas_of_contMDiffOn
     · exact ψ.contMDiffOn
     · exact ψ.symm.contMDiffOn
@@ -152,7 +152,7 @@ theorem regularSublevel_isImmersionAt_of_chart
   let Φ' := DifferentialGeometry.Topology.PartialDiffeomorph.restrict Φ
     (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) hopen
   have hsrc : Φ'.source = Φ.source ∩ (Φ.source ∩ {y | 0 < (Φ y).1.1 0}) := rfl
-  exact slice_isImmersionAtOfComplement_val_OED (fun x => Ψ x = 0 ∧ 0 ≤ B x) (fun x => B x = 0)
+  exact slice_isImmersionAtOfComplement_val_of_modelWithCorners (fun x => Ψ x = 0 ∧ 0 ≤ B x) (fun x => B x = 0)
     (regularSublevel_sliceCharts hdim hΨ hB hreg hregb) L x Φ' hc
     (fun y hy => hΦ y (by rw [hsrc] at hy; exact hy.1))
     (by rw [hsrc]; exact ⟨hx, hx, hxpos⟩)

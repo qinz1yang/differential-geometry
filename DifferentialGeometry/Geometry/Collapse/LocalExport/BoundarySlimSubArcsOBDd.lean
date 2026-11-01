@@ -51,12 +51,12 @@ theorem exists_slimD3SubArcs (dec : BoundaryDecompositionV2b C.toChain)
       (⋃ i, (γ i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain) ∧
       (∀ (i : Fin N) (b : Bool),
         (γ i).toFun (iccEnd b) ∈ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) ∨
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) ∨
           ∃ (k : Fin dec.slim.arcCount) (b' : Bool),
             (γ i).toFun (iccEnd b) = dec.slim.arc k (iccEnd b')) ∧
       (∀ (k : Fin dec.slim.arcCount) (b : Bool),
         dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
-            (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∧
+            (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∧
       (∀ i : Fin N, ∃ (k : Fin dec.slim.arcCount) (s e : ℝ), 0 ≤ s ∧ s < e ∧ e ≤ 1 ∧
         ∀ u, (γ i).toFun u = dec.slim.arc k (s + (e - s) * u)) := by
   classical
@@ -65,7 +65,7 @@ theorem exists_slimD3SubArcs (dec : BoundaryDecompositionV2b C.toChain)
     C.row_extras hεr hrd hrd4 hrdc hprem hθ dec.fibres
   have hnotface : ∀ (k : Fin dec.slim.arcCount) (b : Bool),
       dec.slim.arc k (iccEnd b) ∉ C.toChain.stageMap 2 ''
-        (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2) :=
+        (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) :=
     fun k b hface => C.arc_end_not_relInterior dec k b (dec.slim.faces_subset hface)
   have hCsub : dec.bases.slimBaseDomain ⊆ dec.bases.base 2 := by
     rintro _ ⟨p, ⟨-, hp⟩, rfl⟩
@@ -80,7 +80,7 @@ theorem exists_slimD3SubArcs (dec : BoundaryDecompositionV2b C.toChain)
     · have : (⟨y, hy.2⟩ : dec.bases.base 2) ∈ Subtype.val ⁻¹' F := hy.1
       rw [hFC] at this
       exact this
-  have hreg := C.slimBaseDomain_regular_OBD dec.fibres hrd hrd4 hrdc hprem hθ
+  have hreg := C.slimBaseDomain_regular_of_sourceBufferedFive dec.fibres hrd hrd4 hrdc hprem hθ
   have hpieces : ∀ k : Fin dec.slim.arcCount, ∃ (N : ℕ) (s e : Fin N → ℝ),
       (∀ i, 0 ≤ s i ∧ s i < e i ∧ e i ≤ 1) ∧
       (Icc (0 : ℝ) 1 ∩ dec.slim.arc k ⁻¹' dec.bases.slimBaseDomain = ⋃ i, Icc (s i) (e i)) ∧

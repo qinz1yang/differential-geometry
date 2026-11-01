@@ -33,8 +33,8 @@ theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       ∀ (i : X) (hi : i ∈ F.edgeB.centres) (j : X) (hj : j ∈ F.edgeB.centres),
       (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-        |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
-          (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
+        |ρ j / ρ i * F.edgeB.coordOfMem j hj x -
+          (a * F.edgeB.coordOfMem i hi x + ρ j / ρ i * F.edgeB.coordOfMem j hj i)| < θ := by
   set H : ℝ := 20 * Δ with hH
   have hH0 : 0 < H := by rw [hH]; linarith only [hΔ]
   set τ' : ℝ := min (θ / 200) (1 / (2 * (H + 1))) with hτdef
@@ -77,7 +77,7 @@ theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
   have hsj : 0 < ρ j / ρ i := div_pos hrj hri
   have hμΔ0 : 0 ≤ μ * Δ := by
     have := hvali i (by rw [dist_self]; positivity)
-    linarith only [this, abs_nonneg (F.edgeB.coord_BCG1 i hi i - (@KleinerLottApprox.toFun X _
+    linarith only [this, abs_nonneg (F.edgeB.coordOfMem i hi i - (@KleinerLottApprox.toFun X _
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _ fi i).fst)]
   have hxi : dist x i < 20 * Δ * ρ i := hx
   have hxj : dist x j < 100 * Δ * ρ j := by
@@ -96,9 +96,9 @@ theorem edgeB_value_of_meet {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     fj i).fst
   set ψx := (@KleinerLottApprox.toFun X _ (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ _ _ _
     fi x).fst
-  set ux := F.edgeB.coord_BCG1 j hj x
-  set ui := F.edgeB.coord_BCG1 j hj i
-  set vx := F.edgeB.coord_BCG1 i hi x
+  set ux := F.edgeB.coordOfMem j hj x
+  set ui := F.edgeB.coordOfMem j hj i
+  set vx := F.edgeB.coordOfMem i hi x
   have e1 : |ux - φx| < μ * Δ := hvalj x hxj
   have e2 : |ui - φi| < μ * Δ := hvalj i hij
   have e3 : |vx - ψx| < μ * Δ := hvali x hxi100
@@ -141,8 +141,8 @@ theorem edgeB_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       ∀ (i : X) (hi : i ∈ F.edgeB.centres) (j : X) (hj : j ∈ F.edgeB.centres),
       (tsupport (F.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-        |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
-          (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
+        |ρ j / ρ i * F.edgeB.coordOfMem j hj x -
+          (a * F.edgeB.coordOfMem i hi x + ρ j / ρ i * F.edgeB.coordOfMem j hj i)| < θ := by
   obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value_of_meet hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -156,7 +156,7 @@ theorem edgeB_value {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     nlinarith only [mul_pos hΔ0 (hρ j)]
   exact h F hσL hbη h3b hbH hb6 hs6 hΛ hLΛ hμ i hi j hj hm'
 
-theorem egp04_edgeB_value_BFRZ {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
+theorem edgeB_value_of_localPacketsWithZeroCore {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
     (hν1 : ν < 1 / 1000000) (hΔ : 1 ≤ Δ) :
     ∃ σ : ℝ, 0 < σ ∧ σ < 1 ∧ ∃ η : ℝ, 0 < η ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -173,8 +173,8 @@ theorem egp04_edgeB_value_BFRZ {θ ν Δ : ℝ} (hθ : 0 < θ) (hν : 0 < ν)
       ∀ (i : X) (hi : i ∈ F.edgeB.centres) (j : X) (hj : j ∈ F.edgeB.centres),
       (tsupport (F.edgeB.cutoff j) ∩ ball i (20 * Δ * ρ i)).Nonempty →
       ∃ a : ℝ, (a = 1 ∨ a = -1) ∧ ∀ x ∈ ball i (20 * Δ * ρ i),
-        |ρ j / ρ i * F.edgeB.coord_BCG1 j hj x -
-          (a * F.edgeB.coord_BCG1 i hi x + ρ j / ρ i * F.edgeB.coord_BCG1 j hj i)| < θ := by
+        |ρ j / ρ i * F.edgeB.coordOfMem j hj x -
+          (a * F.edgeB.coordOfMem i hi x + ρ j / ρ i * F.edgeB.coordOfMem j hj i)| < θ := by
   obtain ⟨σ, hσ, hσ1, η, hη, h⟩ := edgeB_value hθ hν hν1 hΔ
   refine ⟨σ, hσ, hσ1, η, hη, ?_⟩
   intro X _ _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz

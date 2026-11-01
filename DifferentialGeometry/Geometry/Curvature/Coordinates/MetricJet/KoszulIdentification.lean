@@ -79,7 +79,7 @@ private theorem apply_connectionFormCurvature_eq_sum {E : Type*} [NormedAddCommG
     (ContinuousLinearMap.compL ℝ E E (E →L[ℝ] ℝ) B)).comp
       (Geometry.Connection.connectionFormCurvatureCLM Γ x)) X Y Z W
 
-theorem lower_connectionFormCurvature {E : Type*} [NormedAddCommGroup E]
+theorem connectionFormCurvature_apply_eq {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] (B : E →L[ℝ] E →L[ℝ] ℝ) (Γ : E → E →L[ℝ] E →L[ℝ] E) (x a c d t : E) :
     B (Geometry.Connection.connectionFormCurvature Γ x a c d) t =
       B (fderiv ℝ Γ x a c d) t - B (fderiv ℝ Γ x c a d) t + B (Γ x a (Γ x c d)) t -
@@ -544,7 +544,7 @@ theorem coefficientRm04_eq_connectionFormCurvature_of_koszul {E : Type*}
   rw [coefficientRm04_eq_sum, apply_connectionFormCurvature_eq_sum]
   refine Finset.sum_congr rfl fun i _ => Finset.sum_congr rfl fun j _ =>
     Finset.sum_congr rfl fun k _ => Finset.sum_congr rfl fun l _ => ?_
-  rw [lower_connectionFormCurvature, lower_fderiv_eq_sum_jet hbd hb2 hΓ hK hunit hdsx hd2 hC hCsym,
+  rw [connectionFormCurvature_apply_eq, lower_fderiv_eq_sum_jet hbd hb2 hΓ hK hunit hdsx hd2 hC hCsym,
     lower_fderiv_eq_sum_jet hbd hb2 hΓ hK hunit hdsx hd2 hC hCsym,
     lower_comp_eq_sum hsx hC hCsym, lower_comp_eq_sum hsx hC hCsym, ← Finset.sum_sub_distrib,
     ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib]

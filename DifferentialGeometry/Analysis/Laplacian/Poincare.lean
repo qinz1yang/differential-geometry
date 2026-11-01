@@ -92,7 +92,7 @@ private theorem inner_eigenbasis_eq_zero_of_eigenvalue_zero [ConnectedSpace M]
         (fun x : M => c * q.toFun x) := rfl
     rw [hfun, integral_const_mul]
   rw [hint, hq, mul_zero]
-theorem exists_poincare_const_aux [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
+theorem exists_poincare_constant [ConnectedSpace M] (g : SmoothRiemannianMetric I M) :
     ∃ C : ℝ, 0 < C ∧ ∀ u : C^∞⟮I, M; ℝ⟯,
       (∫ x, u x ∂(riemannianVolumeMeasure (I := I) (M := M) g)) = 0 →
         (∫ x, u x ^ 2 ∂(riemannianVolumeMeasure (I := I) (M := M) g)) ≤
@@ -158,7 +158,7 @@ private theorem gradFun_sub_const (g : SmoothRiemannianMetric I M) {f : M → �
     h2.trans (sub_zero _)
   simp only [gradFun_def, h3]
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [T2Space M] [CompactSpace M] in
-theorem inner_gradFun_le_of_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
+theorem gradFun_inner_le_mul_of_metric_le (g g₀ : SmoothRiemannianMetric I M) {Q : ℝ} (hQ : 0 ≤ Q)
     (f : M → ℝ) (x : M) (hcomp : ∀ v : TangentSpace I x, g.inner x v v ≤ Q * g₀.inner x v v) :
     g₀.inner x (gradFun (I := I) g₀ f x) (gradFun (I := I) g₀ f x) ≤
       Q * g.inner x (gradFun (I := I) g f x) (gradFun (I := I) g f x) := by
@@ -223,7 +223,7 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
             ((gradG (I := I) g u : Cₛ^∞⟮I; E, (TangentSpace I : M → Type _)⟯) x)
             ∂(riemannianVolumeMeasure (I := I) (M := M) g) := by
   classical
-  obtain ⟨P, hP, hPo⟩ := exists_poincare_const_aux (I := I) (M := M) g₀
+  obtain ⟨P, hP, hPo⟩ := exists_poincare_constant (I := I) (M := M) g₀
   set Λ' : ℝ := max Λ 1 with hΛ'
   have hΛ'1 : 1 ≤ Λ' := le_max_right _ _
   have hΛ'0 : 0 < Λ' := lt_of_lt_of_le one_pos hΛ'1
@@ -330,7 +330,7 @@ theorem exists_poincare_const_of_uniformly_equivalent [ConnectedSpace M]
     refine integral_mono (hint g₀ (hgcont g₀)) (hint g₀ (continuous_const.mul hcont'))
       fun x => ?_
     simp only [energy, grad_g_apply]
-    exact inner_gradFun_le_of_le (I := I) g g₀ hΛ'0.le u x (hup x)
+    exact gradFun_inner_le_mul_of_metric_le (I := I) g g₀ hΛ'0.le u x (hup x)
   have hstep5 : (∫ x, energy g x ∂μ₀) ≤
       D * ∫ x, energy g x ∂μ :=
     integral_le_of_volumeDensity (I := I) g g₀ hΛ'0 hdown hcont' (hgnn g)

@@ -291,7 +291,7 @@ lemma chartCoord_leviCivita_chartBasis
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     in
-lemma tangent_eq_coordSum
+lemma eq_sum_repr_smul_chartBasisVecFiber
     (α : M) {b : M}
     (hb : b ∈ (trivializationAt E (TangentSpace I) α).baseSet)
     (w : TangentSpace I b) :
@@ -336,7 +336,7 @@ lemma inner_leviCivita_chartBasis_eq
   classical
   have hb_base : b ∈ (trivializationAt E (TangentSpace I) α).baseSet :=
     chartLeviCivitaGoodSet_mem_baseSet (I := I) hb
-  rw [tangent_eq_coordSum (I := I) α hb_base
+  rw [eq_sum_repr_smul_chartBasisVecFiber (I := I) α hb_base
     ((LeviCivita (I := I) g).toFun Z.toFun b (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α m b))]
   rw [map_sum, sum_apply]
   refine Finset.sum_congr rfl (fun k _ => ?_)
@@ -606,7 +606,7 @@ theorem divergence_g_eq_leviCivita_divergence_of_isInteriorPoint
   rw [localDivergence_eq_coord_covariant_divergence (I := I) g x Z hxgood]
   rw [divergence]
   rw [← LeviCivita_eq_leviCivitaConnectionOfMetric]
-  rw [trace_eq_chart_sum (I := I) x hxbase]
+  rw [trace_eq_sum_chartBasis_repr (I := I) x hxbase]
   have hdiag : ∀ i : Fin (Module.finrank ℝ E),
       ((chartModelBasis E).repr
         ((trivializationAt E (TangentSpace I : M → Type _) x).continuousLinearMapAt ℝ x

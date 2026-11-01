@@ -27,7 +27,7 @@ theorem two_node_chain :
   let A : ∀ i, (∀ j, r j i → ℝ) → Set ℝ := fun i v =>
     if h1 : i = 1 then {x | 0 < x ∧ ∀ b ∈ ({1 / v 0 (by subst h1; decide)} : Finset ℝ), b < x}
     else {x | 0 < x ∧ ∀ b ∈ ({1} : Finset ℝ), x < b}
-  obtain ⟨f, hpos, hf⟩ := fc46_row hr A (fun i v _ => by
+  obtain ⟨f, hpos, hf⟩ := exists_positive_choice_of_acyclic_bounds hr A (fun i v _ => by
     by_cases h1 : i = 1
     · subst h1
       exact Or.inr (Or.inl ⟨{1 / v 0 (by decide)}, by simp [A]⟩)
@@ -45,7 +45,7 @@ theorem identity_graph_onto :
     Function.Surjective (T.range.orthogonalProjectionOnto.comp
       (T.comp (ContinuousLinearMap.id ℝ ℝ))) := by
   intro T
-  have h := fc06_row (V := ℝ) (0 : ℝ →L[ℝ] ℝ) T (fun z => rfl) (b := ‖T‖) le_rfl
+  have h := graph_projection_surjective_and_norm_bounds_of_approximation (V := ℝ) (0 : ℝ →L[ℝ] ℝ) T (fun z => rfl) (b := ‖T‖) le_rfl
     (ContinuousLinearMap.id ℝ ℝ) ContinuousLinearMap.norm_id_le one_pos
     (fun z => by simp [ContinuousLinearMap.adjoint_id])
     (T.comp (ContinuousLinearMap.id ℝ ℝ)) (by simp) one_pos
@@ -66,7 +66,7 @@ theorem trivial_adjustment (y : ℝ) :
     (⊤ : Submodule ℝ ℝ)ᗮ.starProjection
         (adjustmentMap ⊤ id ((fun _ : ℝ => (0 : ℝ)) ∘ (⊤ : Submodule ℝ ℝ).starProjection) y) =
       (⊤ : Submodule ℝ ℝ)ᗮ.starProjection y :=
-  (fc32_row (E := ℝ) ⊤ (P := id) (fun _ => Submodule.mem_top) ⊤ le_rfl (fun _ => 0)
+  (adjustmentMap_comp_starProjection_eq_fiber_and_projection (E := ℝ) ⊤ (P := id) (fun _ => Submodule.mem_top) ⊤ le_rfl (fun _ => 0)
     id).2.2.2.1 y
 
 end DifferentialGeometry.Analysis

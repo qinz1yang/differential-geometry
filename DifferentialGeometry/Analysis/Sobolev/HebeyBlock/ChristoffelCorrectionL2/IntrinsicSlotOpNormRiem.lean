@@ -81,7 +81,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b i with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -113,7 +113,7 @@ theorem chartTensorRSInputSlotCorrection_riemannian_norm_le_on_pouTsupport
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_inputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (inputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) i b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k i) (norm_nonneg _)
   have h_to :
@@ -166,7 +166,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
     tensorRSChartFiberFromModel_opNorm_isBounded_on_compact
       (I := I) (M := M) g r s α hK_compact hK_sub
   obtain ⟨Cprod, hCprod_nn, hCprod_bound⟩ :=
-    chrRiem_slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
+    slotOutputConjCLM_prod_norm_le_on_pouTsupport (I := I) (M := M) g s α
   refine ⟨Cfrom * Cprod * Cto,
     mul_nonneg (mul_nonneg (le_of_lt hCfrom_pos) hCprod_nn) (le_of_lt hCto_pos), ?_⟩
   intro T b hb k l
@@ -175,7 +175,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
       (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) b l with hY_def
   have hb_base : b ∈ (trivializationAt (TensorRSModel r s ℝ E)
       (fun y : M => TensorRSSpace r s I y) α).baseSet := by
-    rw [chrRiem_tensorRSTriv_baseSet_eq_chartSource (I := I) (M := M) r s α]
+    rw [tensorRSTriv_baseSet_eq_chartAt_source (I := I) (M := M) r s α]
     exact hK_sub hb
   have h_roundtrip :
       (trivializationAt (TensorRSModel r s ℝ E)
@@ -207,7 +207,7 @@ theorem chartTensorRSOutputSlotCorrection_riemannian_norm_le_on_pouTsupport
         Cprod * ‖(trivializationAt (TensorRSModel r s ℝ E)
             (fun y : M => TensorRSSpace r s I y) α).continuousLinearMapAt ℝ b (T b)‖ := by
     rw [h_fact]
-    refine le_trans (chrRiem_outputSlotChartKernel_apply_norm_le (I := I) (M := M)
+    refine le_trans (outputSlotChartKernel_apply_norm_le (I := I) (M := M)
       g r s α (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α k) l b _) ?_
     exact mul_le_mul_of_nonneg_right (hCprod_bound hb k l) (norm_nonneg _)
   have h_to :

@@ -82,7 +82,7 @@ theorem exists_surgery_with_decaying_accuracy_of_largerBallSupply
   exact exists_surgery_with_decaying_accuracy_of_P6_data F q κ records ε C1 C2 hconst
     hκ hκanti hδanti hρanti hcan hwin hnc hδlim hrecent hP6
 
-theorem surgerySupplies_of_P6_C11A (P : OrientedThreeStage.{u}) (g : P.Metric)
+theorem surgerySupplies_of_canonical_constants (P : OrientedThreeStage.{u}) (g : P.Metric)
     (hflow : ∃ (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (q : CutoffParameters) (κ : ℝ → ℝ)
       (records : CutoffRecords F q) (ε C1 C2 : ℝ),
       CanonicalConstantsSupply ε C1 C2 ∧ (∀ t : ℝ, 0 < κ t) ∧ Antitone κ ∧

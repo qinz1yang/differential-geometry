@@ -9,7 +9,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-theorem exists_bound_deriv_smoothTransition :
+theorem exists_pos_bound_deriv_smoothTransition :
     ∃ D : ℝ, 0 < D ∧ ∀ t, |deriv Real.smoothTransition t| ≤ D := by
   have hc : ContDiff ℝ ∞ Real.smoothTransition := Real.smoothTransition.contDiff
   have hd : Continuous (deriv Real.smoothTransition) := hc.continuous_deriv (by simp)
@@ -38,7 +38,7 @@ theorem exists_uniform_smooth_interval_step :
         (∀ t, 0 ≤ β t ∧ β t ≤ 1) ∧
         (∀ t, t ≤ a → β t = 0) ∧ (∀ t, b ≤ t → β t = 1) ∧
         ∀ t, |deriv β t| ≤ C / (b - a) := by
-  obtain ⟨C, hC, hbound⟩ := exists_bound_deriv_smoothTransition
+  obtain ⟨C, hC, hbound⟩ := exists_pos_bound_deriv_smoothTransition
   refine ⟨C, hC, ?_⟩
   intro a b hab
   have hwidth : 0 < b - a := sub_pos.mpr hab
@@ -72,7 +72,7 @@ theorem exists_uniform_smooth_interval_cutoff :
         (∀ t, 0 ≤ χ t ∧ χ t ≤ 1) ∧ tsupport χ ⊆ Icc a b ∧
         (∀ t ∈ Icc (a + η) (b - η), χ t = 1) ∧
         ∀ t, |deriv χ t| ≤ C / η := by
-  obtain ⟨D, hD, hbound⟩ := exists_bound_deriv_smoothTransition
+  obtain ⟨D, hD, hbound⟩ := exists_pos_bound_deriv_smoothTransition
   refine ⟨2 * D, by positivity, ?_⟩
   intro a b η hη
   let l : ℝ → ℝ := fun t ↦ Real.smoothTransition ((t - a) / η)

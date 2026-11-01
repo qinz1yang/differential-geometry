@@ -165,7 +165,7 @@ theorem boundaryJointJacobiLinear_jacobi (g : SmoothRiemannianMetric I N)
     have hgeoHat := HasGeodesicEquationAt.congr_of_eventuallyEq_at hev.eq_of_nhds hev hg
     have hslice : ContMDiffAt 𝓘(ℝ) I 2 (fun r => Fhat s r) t :=
       (hFhat.comp (contMDiff_const.prodMk contMDiff_id)).contMDiffAt.of_le (by norm_num)
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ t hslice hgeoHat
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t hslice hgeoHat
   have hjac := isJacobiAt_variationField_of_covDerivAlong_velocity_eq_zero
     g Fhat hvariation t hzero
   have hnear : ∀ᶠ r in 𝓝 t, (v, r) ∈ V :=

@@ -61,10 +61,10 @@ theorem covariantJetNormSq_lieCorrectionZeroVectorBundleMetricConnectionDifferen
         covariantJetNormSq (I := I) (M := M) g 2
           (metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gT g -
             metricConnectionDifferenceLoweredCoefficient (I := I) (M := M) g gU g) := by
-  rw [vbmcd_perm_eq, vbmcd_perm_eq, ← rsDomDomCongrSection_sub, ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
+  rw [vbmcd_perm_eq, vbmcd_perm_eq, ← Analysis.Sobolev.rsDomDomCongrSection_sub, ← slotExtend_sub, covariantJetNormSq_rsDomDomCongrSection]
   exact covariantJetNormSq_slotExtend_le (I := I) (M := M) g 0 3 _
 
-lemma operator_composition_scalar_factor (c v i p : ℝ) :
+lemma mul_mul_mul_mul_mul_comm (c v i p : ℝ) :
     c * (v * p) * (i * p) = (c * v * i) * (p * p) := by
   ring
 
@@ -160,7 +160,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   have hfr2 : (0 : ℝ) ≤ fr ^ 2 := sq_nonneg _
   set Jp : ℝ := covariantJetNormSq (I := I) (M := M) g 2 (ipLowCoeff (I := I) (M := M) g)
     with hJpdef
-  have hJp : 0 ≤ Jp := covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
+  have hJp : 0 ≤ Jp := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _
   set ρ : ℝ := min (min ρt1 ρb1) (min ρt2 ρb2) with hρdef
   have hρ0 : 0 < ρ :=
     lt_min (lt_min hρt1 hρb1) (lt_min hρt2 hρb2)
@@ -303,29 +303,29 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
       simp only [sub_mul, one_mul, sub_add_cancel]
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP4 : covariantJetNormSq (I := I) (M := M) g 4 P ≤ A4 ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g T) hs2).trans hT4
   have hQ4 : covariantJetNormSq (I := I) (M := M) g 4 Q ≤ A4 ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 4) g U) hs2).trans hU4
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by
       rw [hcP, hcQ, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (P - Q)).trans hPQ3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (P - Q)).trans hPQ3
   have hball : ∀ ρ' : ℝ, ρ ≤ ρ' →
       (‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) P‖ ≤ ρ' ∧
         ‖ccTensorToHs (I := I) (M := M) g 2 (2 : ℝ) Q‖ ≤ ρ') := by
@@ -532,7 +532,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           covariantJetNormSq (I := I) (M := M) g 2 cdT ≤
           Cw * Bt1 ^ 2 * (Cs R * pl2) :=
         mul_le_mul (mul_le_mul_of_nonneg_left hTr1T2 hCw) hcdT2
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g cdT)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g cdT)
           (mul_nonneg hCw (sq_nonneg _))
       _ = Wb R * pl2 := by
         exact (mul_assoc (Cw * Bt1 ^ 2) (Cs R) pl2).symm
@@ -564,7 +564,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (le_trans hslot
             (mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hWT2 hfr) hfr))
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCipp hJp)
       _ = Ib R * pl2 := by
         exact double_slot_extension_scalar_factor Cipp Jp fr (Wb R) pl2
@@ -588,7 +588,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           (le_trans hslot
             (mul_le_mul_of_nonneg_left
               (mul_le_mul_of_nonneg_left hWd2 hfr) hfr))
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
           (mul_nonneg hCipp hJp)
       _ = Im R * (pl2 * u) := by
         exact double_slot_extension_scalar_factor Cipp Jp fr (Wm R) (pl2 * u)
@@ -638,10 +638,10 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
           covariantJetNormSq (I := I) (M := M) g 2 IpT ≤
           Cin * (Vb R * pl2) * (Ib R * pl2) :=
         mul_le_mul (mul_le_mul_of_nonneg_left hVmT2 hCin) hIpT2
-          (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g IpT)
+          (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g IpT)
           (mul_nonneg hCin (mul_nonneg (hVb R hR) hpl20))
       _ = Sin R * (pl2 * pl2) := by
-        exact operator_composition_scalar_factor Cin (Vb R) (Ib R) pl2
+        exact mul_mul_mul_mul_mul_comm Cin (Vb R) (Ib R) pl2
   have hInd2 : covariantJetNormSq (I := I) (M := M) g 2 (InT - InU) ≤
       2 * (Kv R * ((pl2 * pl2) * u) + Ki R * ((pl2 * pl2) * u)) := by
     rw [hInT, hInU]
@@ -684,7 +684,7 @@ theorem exists_lieCorrectionZeroVectorBundle_covariantJetNormSq_difference_bound
   have hwhole : covariantJetNormSq (I := I) (M := M) g 2
       (lieCorrectionZeroVectorBundle (I := I) (M := M) g gmT - lieCorrectionZeroVectorBundle (I := I) (M := M) g gmU) ≤
       Bh R * ((pl2 * pl2) * u) := by
-    rw [hdel1, covariantJetNormSq_smul]
+    rw [hdel1, Analysis.Sobolev.covariantJetNormSq_smul]
     refine (mul_le_mul_of_nonneg_left hAppD (sq_nonneg (2 : ℝ))).trans ?_
     exact le_of_eq (scaled_operator_composition_difference_scalar_factor
       Cout (Ct2 ^ 2) (Sin R) (Bt2 ^ 2) (Kv R) (Ki R) (pl2 * pl2) u)
@@ -909,10 +909,10 @@ theorem exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound
         (riemannLoweredContractionB (I := I) (M := M) g)), ?_, ?_⟩
   · have h1 : 0 ≤ C₀ * covariantJetNormSq (I := I) (M := M) g 2
         (riemannLoweredContractionA (I := I) (M := M) g) :=
-      mul_nonneg hC₀ (covariantJetNormSq_nonneg (I := I) (M := M) g _)
+      mul_nonneg hC₀ (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _)
     have h2 : 0 ≤ C₀ * covariantJetNormSq (I := I) (M := M) g 2
         (riemannLoweredContractionB (I := I) (M := M) g) :=
-      mul_nonneg hC₀ (covariantJetNormSq_nonneg (I := I) (M := M) g _)
+      mul_nonneg hC₀ (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _)
     linarith
   intro T
   rw [riemannCurvatureCoefficientField]
@@ -928,7 +928,7 @@ theorem exists_riemannCurvatureCoefficientField_covariantJetNormSq_bound
         covariantJetNormSq (I := I) (M := M) g 2
           (ccOperatorFieldComp (I := I) (M := M) g 0 2 4
             (riemannLoweredContractionB (I := I) (M := M) g) T)) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
+      Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
     _ ≤ 2 * (C₀ * covariantJetNormSq (I := I) (M := M) g 2
             (riemannLoweredContractionA (I := I) (M := M) g) *
           covariantJetNormSq (I := I) (M := M) g 2 T +
@@ -1040,7 +1040,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
     rw [quadB_tel]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
         (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
@@ -1069,7 +1069,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
             covariantJetNormSq (I := I) (M := M) g 2
               (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gT)) := by
     rw [quadA_tel]
-    refine (covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
+    refine (Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _).trans ?_
     have e1 := happ
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
         (connectionDifferenceEndomorphism (I := I) (M := M) g gU))
@@ -1100,7 +1100,7 @@ theorem exists_connectionDifferenceQuadraticCurvatureTerm_covariantJetNormSq_dif
         domDomCongrSection (I := I) g lrPermC
           (connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gT - connectionDifferenceQuadraticComposedTensor (I := I) (M := M) g gU) := by
     simp only [connectionDifferenceQuadraticCurvatureTerm, connectionDifferenceQuadraticCurvatureTerm, connectionDifferenceQuadraticPairedTensor,
-      connectionDifferenceQuadraticPairedTensor, connectionDifferenceQuadraticComposedTensor, connectionDifferenceQuadraticComposedTensor, domDomCongrSection_sub]
+      connectionDifferenceQuadraticPairedTensor, connectionDifferenceQuadraticComposedTensor, connectionDifferenceQuadraticComposedTensor, Analysis.Sobolev.domDomCongrSection_sub]
     abel_nf
   rw [hsplit]
   refine (covariantJetNormSq_connectionDifferenceQuadraticCurvatureTerm_decomposition_le (I := I) (M := M) g _ _ hQBd hQAd).trans (le_of_eq ?_)
@@ -1174,17 +1174,17 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
       ring
     simpa only [hcP, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
   have hCF : covariantJetNormSq (I := I) (M := M) g 2
       (riemannCurvatureCoefficientField (I := I) (M := M) g T) ≤ Cc * A ^ 2 :=
     (hcurv T).trans (mul_le_mul_of_nonneg_left
-      ((covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) T).trans hT3)
+      ((Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) T).trans hT3)
       hCc)
   have harm : covariantJetNormSq (I := I) (M := M) g 2
       (bilinearSlotInsertionCoefficient (I := I) (M := M) g 2
@@ -1197,16 +1197,16 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
       (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm) ≤
       Cq * ((fr * Bs R * A) ^ 2 * (Bt R * A) ^ 2) :=
     (hquad gm).trans (mul_le_mul_of_nonneg_left
-      (mul_le_mul harm hhat (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+      (mul_le_mul harm hhat (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (sq_nonneg _)) hCq)
   have hdecomp : deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s =
       (-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g T +
         (-1 : ℝ) • connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm := by
     rw [hgm, deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g T hδT hδZ s]
     module
-  have hs22 : (s / 2) ^ 2 ≤ 1 := half_sq_le_one_lip hs.1 hs.2
+  have hs22 : (s / 2) ^ 2 ≤ 1 := div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
   have hu0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
-      (riemannCurvatureCoefficientField (I := I) (M := M) g T) := covariantJetNormSq_nonneg (I := I) (M := M) g _
+      (riemannCurvatureCoefficientField (I := I) (M := M) g T) := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hfin : 2 * (Cc * A ^ 2 +
       Cq * ((fr * Bs R * A) ^ 2 * (Bt R * A) ^ 2)) ≤ D R * (1 + A) ^ 4 := by
     have e1 : Cc * A ^ 2 ≤ Cc * (1 + A) ^ 4 :=
@@ -1237,12 +1237,12 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_b
           ((-(s / 2) : ℝ) • riemannCurvatureCoefficientField (I := I) (M := M) g T) +
         covariantJetNormSq (I := I) (M := M) g 2
           ((-1 : ℝ) • connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm)) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
+      Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
     _ = 2 * ((-(s / 2)) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
           (riemannCurvatureCoefficientField (I := I) (M := M) g T) +
         (-1 : ℝ) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gm)) := by
-      rw [covariantJetNormSq_smul, covariantJetNormSq_smul]
+      rw [Analysis.Sobolev.covariantJetNormSq_smul, Analysis.Sobolev.covariantJetNormSq_smul]
     _ ≤ 2 * (Cc * A ^ 2 +
         Cq * ((fr * Bs R * A) ^ 2 * (Bt R * A) ^ 2)) := by
       have h1 : (-(s / 2)) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
@@ -1392,30 +1392,30 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
       ring
     simpa only [hcQ, convexPerturbation, smul_zero, zero_add, heq] using hraw
   have hP2 : covariantJetNormSq (I := I) (M := M) g 2 P ≤ R ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g T) hs2).trans hT2
   have hQ2 : covariantJetNormSq (I := I) (M := M) g 2 Q ≤ R ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g U) hs2).trans hU2
   have hP3 : covariantJetNormSq (I := I) (M := M) g 3 P ≤ A ^ 2 := by
-    rw [hcP, covariantJetNormSq_smul]
+    rw [hcP, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g T) hs2).trans hT3
   have hQ3 : covariantJetNormSq (I := I) (M := M) g 3 Q ≤ A ^ 2 := by
-    rw [hcQ, covariantJetNormSq_smul]
+    rw [hcQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g U) hs2).trans hU3
   have hPQ3 : covariantJetNormSq (I := I) (M := M) g 3 (P - Q) ≤ D3 ^ 2 := by
     have hPQ : P - Q = s • (T - U) := by rw [hcP, hcQ, smul_sub]
-    rw [hPQ, covariantJetNormSq_smul]
+    rw [hPQ, Analysis.Sobolev.covariantJetNormSq_smul]
     exact (mul_le_of_le_one_left
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 3) g (T - U)) hs2).trans hTU3
   have hPQ2 : covariantJetNormSq (I := I) (M := M) g 2 (P - Q) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (P - Q)).trans hPQ3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (P - Q)).trans hPQ3
   have hTU2 : covariantJetNormSq (I := I) (M := M) g 2 (T - U) ≤ D3 ^ 2 :=
-    (covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (T - U)).trans hTU3
+    (Analysis.Sobolev.covariantJetNormSq_mono (I := I) (M := M) g (by norm_num : (2 : ℕ) ≤ 3) (T - U)).trans hTU3
   set pl2 : ℝ := (1 + A) ^ 2 with hpl2
   have hpl21 : (1 : ℝ) ≤ pl2 := by
     rw [hpl2]
@@ -1470,7 +1470,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
             connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmU) ≤
         (fr * Bs R) ^ 2 * Mh R * ((1 + A) ^ 4 * D3 ^ 2) := by
       have hstep := mul_le_mul harmU hhatD
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _) (sq_nonneg _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _) (sq_nonneg _)
       refine hstep.trans ?_
       have hre : (fr * Bs R * A) ^ 2 * (Mh R * (pl2 * D3 ^ 2)) =
           (fr * Bs R) ^ 2 * Mh R * (A ^ 2 * (pl2 * D3 ^ 2)) := by ring
@@ -1489,7 +1489,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
           (connectionDifferenceMetricLoweredTensor (I := I) (M := M) g gmT) ≤
         Ma R * (Bt R) ^ 2 * ((1 + A) ^ 4 * D3 ^ 2) := by
       have hstep := mul_le_mul harmD hhatT
-        (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+        (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
         (mul_nonneg (hMa R hR) (mul_nonneg hpl20 hd0))
       refine hstep.trans ?_
       have hre : Ma R * (pl2 * D3 ^ 2) * (Bt R * A) ^ 2 =
@@ -1519,10 +1519,10 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
     rw [hgmT, hgmU, deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g T hδT hδZ s,
       deTurckLieCovariantDerivativeRemainderTensor_eq (I := I) (M := M) g U hδU hδZ s]
     module
-  have hs22 : (s / 2) ^ 2 ≤ 1 := half_sq_le_one_lip hs.1 hs.2
+  have hs22 : (s / 2) ^ 2 ≤ 1 := div_two_sq_le_one_of_nonneg_of_le_one hs.1 hs.2
   have hcf0 : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2
       (riemannCurvatureCoefficientField (I := I) (M := M) g T -
-        riemannCurvatureCoefficientField (I := I) (M := M) g U) := covariantJetNormSq_nonneg (I := I) (M := M) g _
+        riemannCurvatureCoefficientField (I := I) (M := M) g U) := Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) g _
   have hDenv : D3 ^ 2 ≤ (1 + A) ^ 4 * D3 ^ 2 := by
     calc D3 ^ 2 = 1 * D3 ^ 2 := (one_mul _).symm
       _ ≤ (1 + A) ^ 4 * D3 ^ 2 :=
@@ -1543,14 +1543,14 @@ theorem exists_deTurckLieCovariantDerivativeRemainderTensor_covariantJetNormSq_d
         covariantJetNormSq (I := I) (M := M) g 2
           ((-1 : ℝ) • (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gmT -
             connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gmU))) :=
-      covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
+      Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
     _ = 2 * ((-(s / 2)) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
           (riemannCurvatureCoefficientField (I := I) (M := M) g T -
             riemannCurvatureCoefficientField (I := I) (M := M) g U) +
         (-1 : ℝ) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
           (connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gmT -
             connectionDifferenceQuadraticCurvatureTerm (I := I) (M := M) g gmU)) := by
-      rw [covariantJetNormSq_smul, covariantJetNormSq_smul]
+      rw [Analysis.Sobolev.covariantJetNormSq_smul, Analysis.Sobolev.covariantJetNormSq_smul]
     _ ≤ 2 * (Cc * D3 ^ 2 + Cq * Kq R * ((1 + A) ^ 4 * D3 ^ 2)) := by
       have h1 : (-(s / 2)) ^ 2 * covariantJetNormSq (I := I) (M := M) g 2
           (riemannCurvatureCoefficientField (I := I) (M := M) g T -
@@ -1713,7 +1713,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainderPairTrace_covariantJetNormS
           (slotExtend (I := I) (M := M) g 0 4
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g T hδT hδZ s -
               deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
-    rw [← rsDomDomCongrSection_sub, slotExtend_sub, slotExtend_sub]
+    rw [← Analysis.Sobolev.rsDomDomCongrSection_sub, slotExtend_sub, slotExtend_sub]
     rfl
   have hbase := hr4p T U hT hU hδ_le hδ0 hδT hδU hδZ R A D3 hR hA hD3
     hT2 hU2 hT3 hU3 hTU3 hs
@@ -1913,8 +1913,8 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
             (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s))) := by
     rw [hgmU]
     exact lieCov_residual (I := I) (M := M) g U hδ_lt hδU hδZ hU hs
-  rw [edgePair_eq (I := I) (M := M) g T hδT hδZ s,
-    edgePair_eq (I := I) (M := M) g U hδU hδZ s, hUT, hUU]
+  rw [deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g T hδT hδZ s,
+    deTurckLieTopOrderPairingFamily_eq_deTurckLieCovariantDerivativeDecompositionPairTraceFamily (I := I) (M := M) g U hδU hδZ s, hUT, hUU]
   have htel :
       (-1 : ℝ) • ccOperatorFieldComp (I := I) (M := M) g 2 6 2
           (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT)
@@ -1942,7 +1942,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
                 (deTurckLieCovariantDerivativeRemainderTensor (I := I) (M := M) g U hδU hδZ s)))) := by
     rw [operatorFieldComposition_sub_left, ccOperatorFieldComp_sub_right]
     module
-  rw [htel, covariantJetNormSq_smul, neg_one_sq, one_mul]
+  rw [htel, Analysis.Sobolev.covariantJetNormSq_smul, neg_one_sq, one_mul]
   have hPairD : covariantJetNormSq (I := I) (M := M) g 2
       (cometricDoublePairTraceCoefficient (I := I) (M := M) g gmT -
         cometricDoublePairTraceCoefficient (I := I) (M := M) g gmU) ≤ (Cp * N) ^ 2 := by
@@ -1987,7 +1987,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
       Ca * Cp ^ 2 * Dx R * ((pl2 * pl2) * u) := by
     refine (happ _ _).trans ?_
     have hstep := mul_le_mul (mul_le_mul_of_nonneg_left hPairD hCa) hXT
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
       (mul_nonneg hCa (sq_nonneg _))
     refine hstep.trans ?_
     calc Ca * (Cp * N) ^ 2 * (Dx R * (pl2 * pl2)) =
@@ -2007,7 +2007,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
       Ca * Bp ^ 2 * Cx R * ((pl2 * pl2) * u) := by
     refine (happ _ _).trans ?_
     have hstep := mul_le_mul (mul_le_mul_of_nonneg_left hPairU hCa) hXD
-      (covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
+      (Analysis.Sobolev.covariantJetNormSq_nonneg (I := I) (M := M) (m := 2) g _)
       (mul_nonneg hCa (sq_nonneg _))
     refine hstep.trans ?_
     calc Ca * Bp ^ 2 * (Cx R * ((pl2 * pl2) * D3 ^ 2)) =
@@ -2035,7 +2035,7 @@ theorem exists_deTurckLieCovariantDerivativeRemainder_covariantJetNormSq_differe
       covariantJetNormSq (I := I) (M := M) g 2 (_ + _) ≤
           2 * (covariantJetNormSq (I := I) (M := M) g 2 _ +
             covariantJetNormSq (I := I) (M := M) g 2 _) :=
-        covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
+        Analysis.Sobolev.covariantJetNormSq_add_le (I := I) (M := M) g 2 _ _
       _ ≤ 2 * (Ca * Cp ^ 2 * Dx R * ((pl2 * pl2) * u) +
           Ca * Bp ^ 2 * Cx R * ((pl2 * pl2) * u)) := by
         linarith [hT1, hT2b]
@@ -2193,8 +2193,8 @@ lemma slotExtendIter_two_zero_four_apply (g : SmoothRiemannianMetric I M)
       fin_cases k <;> rfl]
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 4 x _ D₁
       (m 1) (fun j : Fin 4 => m (Fin.natAdd 2 j))]
-    rw [curry_zero (I := I) (M := M) x D₁ (m 1)]
-    rw [clm_unit_smul (I := I) (M := M) x 4 _ _]
+    rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
+    rw [map_smul_unitTensor (I := I) (M := M) x 4 _ _]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
@@ -2263,8 +2263,8 @@ private lemma slotExtendIter_two_zero_two_apply (g : SmoothRiemannianMetric I M)
       fin_cases k <;> rfl]
     rw [slotExtendFib_apply_eval (I := I) (M := M) 0 2 x _ D₁
       (m 1) (fun j : Fin 2 => m (Fin.natAdd 2 j))]
-    rw [curry_zero (I := I) (M := M) x D₁ (m 1)]
-    rw [clm_unit_smul (I := I) (M := M) x 2 _ _]
+    rw [tensor0SCurry_zero_apply (I := I) (M := M) x D₁ (m 1)]
+    rw [map_smul_unitTensor (I := I) (M := M) x 2 _ _]
     rw [← hkappa, Tensor0SSpace.toModel_smul,
       smul_apply, smul_eq_mul]
     have hD₁val : Tensor0SSpace.toModel D₁ (fun _ : Fin 1 => m 1) =
@@ -2417,7 +2417,7 @@ theorem koszulCovectorCoefficient_apply
         domDomCongrSection (I := I) g ρ
           (covGrad (I := I) (M := M) g 0 2 T) := by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      perm_app (I := I) (M := M) g ρ
+      ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g ρ
         (covGrad (I := I) (M := M) g 0 2 T)
   rw [operatorFieldComposition_zero_eq_operatorFieldApply, koszulCovectorCoefficient, operatorFieldApplication_smul_left,
     operatorFieldApplication_sub_left, operatorFieldApplication_add_left, hp, hp, hp]
@@ -2456,7 +2456,7 @@ theorem metricConnectionDifferenceLoweringCoefficient_apply
         domDomCongrSection (I := I) g (finRotate 3).symm
           (koszulCovecCc (I := I) g T) := by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      perm_app (I := I) (M := M) g (finRotate 3).symm
+      ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3).symm
         (koszulCovecCc (I := I) g T)
   rw [hp]
   exact (kappa_self (I := I) (M := M) g gm T htie).symm
@@ -2483,7 +2483,7 @@ theorem tensorThreeTwoProductCoefficient_apply
       ccOperatorFieldComp (I := I) (M := M) g 0 5 5
           (permCoeff (I := I) (M := M) g ρ) S =
         domDomCongrSection (I := I) g ρ S := by
-    simpa only [ccOperatorFieldComp] using perm_app (I := I) (M := M) g ρ S
+    simpa only [ccOperatorFieldComp] using ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g ρ S
   rw [operatorFieldComposition_zero_eq_operatorFieldApply, operatorFieldComposition_zero_eq_operatorFieldApply, tensorThreeTwoProductCoefficient,
     ← Analysis.Spectral.operatorFieldApply_assoc, ← operatorFieldComposition_zero_eq_operatorFieldApply, hp]
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
@@ -2729,7 +2729,7 @@ theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
         domDomCongrSection (I := I) g (finRotate 3)
           (metricLoweredConnectionDifferenceCoefficient (I := I) g gm) by
     simpa only [operatorFieldComposition_zero_eq_operatorFieldApply] using
-      perm_app (I := I) (M := M) g (finRotate 3)
+      ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M) g (finRotate 3)
         (metricLoweredConnectionDifferenceCoefficient (I := I) g gm)]
   apply smoothCcTensor_ext_of_unitModel (I := I) (M := M) g
   intro x
@@ -2765,7 +2765,7 @@ theorem connectionDifferenceInsertionInnerDerivativeCoefficient_apply
           tangentLinearMapToModel (symmRaiseEndo (I := I) (M := M) g W x) (m 0)] by
     funext j
     fin_cases j <;> rfl]
-  rw [connLower_unit]
+  rw [unitModel_metricLoweredConnectionDifferenceCoefficient]
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one, Matrix.cons_val_two,
     Matrix.head_cons, Matrix.tail_cons, tangentLinearMapToModel_apply,
     ContinuousLinearEquiv.symm_apply_apply]
@@ -3274,7 +3274,7 @@ theorem ricciConnectionDifferenceDerivativeCoefficient_apply
       operatorFieldApply (I := I) (M := M) g 3 2
         (ricciConnectionDifferenceDerivativeCoefficient (I := I) (M := M) g gm W)
         (covGrad (I := I) (M := M) g 0 2 P) := by
-  have hsymmInput := ccInputSlotSymm_action (I := I) (M := M) g
+  have hsymmInput := operatorFieldApply_ccInputSlotSymm (I := I) (M := M) g
     (RicciDeTurckLowOrder.ricciConnectionDifferenceLowOrderCoefficient (I := I) (M := M) g gm P) W
   have haa := ricciConnectionDifferenceQuadraticDerivativeCoefficient_apply (I := I) (M := M) g gm P W hP htie
   have hda := RicciDeTurckLowOrder.ricciCovariantDerivativeConnectionDifferenceLowOrder_apply (I := I) (M := M) g gm P

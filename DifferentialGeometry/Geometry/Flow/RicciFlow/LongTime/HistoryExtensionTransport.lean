@@ -323,7 +323,7 @@ private theorem mem_ball_congr_final_P6M (H : ObservedHistory.{u})
   obtain rfl := eq_of_heq hx
   exact h
 
-theorem mem_ball_final_P6M (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
+theorem mem_riemannianBall_of_heq (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     (hT : K.time (Fin.last K.eventCount) < T) (hTs : T < K.horizon) :
     let E := ((K.prefixAt (Fin.last K.eventCount)).extendAt (K.prefixAt_time_last _)
       ((K.finalSlab hfin).restrictIncoming le_rfl hfin le_rfl) (K.final_initial hfin) hT
@@ -376,7 +376,7 @@ theorem hwit (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
+  have hx' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
   have h := K.forall_trace hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => K.time m < v → qs < metricScalarAt (K.toHistory.stageMetric m v) pt →
       ∃ Wt : SpatialCanonicalWitness (K.toHistory.stageMetric m v) ε C1s C2s pt,
@@ -425,7 +425,7 @@ theorem hkappa (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
   let x' : (K.toHistory.stageAt τ').Carrier :=
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x
   have hxx : HEq x x' := (cast_heq _ _).symm
-  have hx' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
+  have hx' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p x p' x' hp hxx ρ hx
   have h := K.forall_trace hfin hT hTs τ v hvt τ' v' hττ rfl x x' hxx
     (fun m pt => (∀ pt' : (K.toHistory.stageAt v').Carrier, HEq pt' pt →
         K.toHistory.isParabolicallyRmControlledBall v' pt' r'') →
@@ -499,8 +499,8 @@ theorem hbcad (hfin : K.time (Fin.last K.eventCount) < K.horizon) {T : ℝ}
     cast (congrArg (fun m => (K.stage m).Carrier) hidx) x₂
   have hxx₁ : HEq x₁ x₁' := (cast_heq _ _).symm
   have hxx₂ : HEq x₂ x₂' := (cast_heq _ _).symm
-  have hx₁' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x₁ p' x₁' hp hxx₁ ρ hx₁
-  have hx₂' := K.mem_ball_final_P6M hfin hT hTs τ τ' hττ p x₂ p' x₂' hp hxx₂ ρ hx₂
+  have hx₁' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p x₁ p' x₁' hp hxx₁ ρ hx₁
+  have hx₂' := K.mem_riemannianBall_of_heq hfin hT hTs τ τ' hττ p x₂ p' x₂' hp hxx₂ ρ hx₂
   have h := K.forall_trace₂ hfin hT hTs τ v hvt τ' v' hττ rfl x₁ x₂ x₁' x₂'
     hxx₁ hxx₂
     (fun m p₁ p₂ => metricScalarAt (K.toHistory.stageMetric m v) p₁ ≤ A' →

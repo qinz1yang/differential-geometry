@@ -91,7 +91,7 @@ private theorem finiteJetR_connEnd (G : SmoothRiemannianMetric I M) (U : Opens M
   rfl
 
 omit [CompleteSpace E] [T2Space M] in
-theorem finiteJetR_model_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
+theorem tensor0SModelInChart_openSubtype_eq {s : ℕ} (U : Opens M) (A : (x : M) → Tensor0SSpace s I x)
     (x : U) {y : E} (hy : y ∈ (extChartAt I x).target) :
     tensor0SModelInChart (𝕜 := ℝ) (E := E) (H := H) (I := I) (M := U) s x
         (fun z : U => Tensor0SSpace.ofModel (I := I) (x := z)
@@ -139,7 +139,7 @@ theorem metricCovariantDerivative_restrictOpen (G : SmoothRiemannianMetric I M) 
     apply Filter.EventuallyEq.fderivWithin_eq_of_mem _
       (extChartAt_target_subset_range x (mem_extChartAt_target (I := I) x))
     filter_upwards [extChartAt_target_mem_nhdsWithin (I := I) x] with y hy
-    exact finiteJetR_model_eq U A x hy
+    exact tensor0SModelInChart_openSubtype_eq U A x hy
   apply tensor0SSpace_ext (I := I) (s + 1) x
   intro slots
   rw [← finiteJetR_model_center (M := U) x (metricCovariantDerivative (G.restrictOpen U) s

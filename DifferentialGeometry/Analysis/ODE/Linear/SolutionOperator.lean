@@ -12,7 +12,7 @@ open DifferentialGeometry.Analysis.ODE.Flow
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-lemma hasDerivWithinAt_Ici_of_Icc'
+lemma hasDerivWithinAt_Ici_of_Icc
     {y : ℝ → E} {y' : E} {a b τ : ℝ}
     (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ico a b) :
     HasDerivWithinAt y y' (Ici τ) τ := by
@@ -22,7 +22,7 @@ lemma hasDerivWithinAt_Ici_of_Icc'
   intro s hs
   exact ⟨hτ.1.trans hs.2, le_of_lt hs.1.2⟩
 
-lemma hasDerivWithinAt_Iic_of_Icc'
+lemma hasDerivWithinAt_Iic_of_Icc
     {y : ℝ → E} {y' : E} {a b τ : ℝ}
     (h : HasDerivWithinAt y y' (Icc a b) τ) (hτ : τ ∈ Ioc a b) :
     HasDerivWithinAt y y' (Iic τ) τ := by
@@ -49,7 +49,7 @@ theorem linearODE_solution_norm_le_exp
         HasDerivWithinAt y (A τ (y τ)) (Ici τ) τ := by
       intro τ hτ
       have hτ_in : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_R ⟨hτ.1, le_of_lt hτ.2⟩
-      exact hasDerivWithinAt_Ici_of_Icc' (hy τ hτ_in) ⟨hτ_in.1, hτ.2⟩
+      exact hasDerivWithinAt_Ici_of_Icc (hy τ hτ_in) ⟨hτ_in.1, hτ.2⟩
     have hbound : ∀ τ ∈ Ico t₀ (t₀ + T), ‖A τ (y τ)‖ ≤ M * ‖y τ‖ + 0 := by
       intro τ hτ
       have hτ_in : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_R ⟨hτ.1, le_of_lt hτ.2⟩
@@ -82,7 +82,7 @@ theorem linearODE_solution_norm_le_exp
         HasDerivWithinAt y (A τ (y τ)) (Iic τ) τ := by
       intro τ hτ
       have hτ_in : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_L ⟨le_of_lt hτ.1, hτ.2⟩
-      exact hasDerivWithinAt_Iic_of_Icc' (hy τ hτ_in) ⟨hτ.1, by linarith [hτ.2]⟩
+      exact hasDerivWithinAt_Iic_of_Icc (hy τ hτ_in) ⟨hτ.1, by linarith [hτ.2]⟩
     let φ : ℝ → ℝ := fun s => 2 * t₀ - s
     let z : ℝ → E := y ∘ φ
     have hφ_cont : Continuous φ := by

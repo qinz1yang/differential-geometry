@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointLevelKernels
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.FlowBandTopology
 
 set_option autoImplicit false
 

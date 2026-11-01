@@ -63,7 +63,7 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
 open Classical in
 theorem sgpFullGraph_blockRestrict (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
-    blockRestrict (cgpQ3Tags_BPS L Z) (fullGraph L Z i sgn c zsgn zc u) =
+    blockRestrict (slimOrZeroTags L Z) (fullGraph L Z i sgn c zsgn zc u) =
       fullGraph L Z i sgn c zsgn zc u := by
   refine PiLp.ext fun t => ?_
   rw [blockRestrict_apply]
@@ -162,7 +162,7 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     ∃ Pc : BlockSpace (fun _ : BlockTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (fullGraph L Z i sgn c zsgn zc u) = u) ∧
       ∀ q, L.slim.cutoff i.1 q = 1 →
-        Pc ((ρ i.1)⁻¹ • cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) q) =
+        Pc ((ρ i.1)⁻¹ • blockProjection L Z (slimOrZeroTags L Z) q) =
           (L.slim.centre i.1 ((Set.Finite.mem_toFinset _).mp i.2)).coord q := by
   let f : BlockSpace (fun _ : BlockTag L Z => ℝ²) →ₗ[ℝ] ℝ :=
     { toFun := fun z => (z (.inr (.inl i))).fst 0
@@ -184,10 +184,10 @@ theorem own_coordinate (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X �
     simp [planeAxis_apply]
   · rw [LinearMap.mkContinuous_apply]
     have hi := (Set.Finite.mem_toFinset _).mp i.2
-    have h1 : cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) q (.inr (.inl i)) =
+    have h1 : blockProjection L Z (slimOrZeroTags L Z) q (.inr (.inl i)) =
         globalBlockMap L Z q (.inr (.inl i)) :=
-      cgpProjMap_apply_of_mem_BPS L Z (cgpQ3Tags_slim_mem L Z i) q
-    change (((ρ i.1)⁻¹ • cgpProjMap_BPS L Z (cgpQ3Tags_BPS L Z) q) (.inr (.inl i))).fst 0 = _
+      blockProjection_apply_of_mem L Z (cgpQ3Tags_slim_mem L Z i) q
+    change (((ρ i.1)⁻¹ • blockProjection L Z (slimOrZeroTags L Z) q) (.inr (.inl i))).fst 0 = _
     rw [PiLp.smul_apply, h1, cgpGlobalMap_slim_block, hq, mul_one]
     have hc : (ρ i.1)⁻¹ * (ρ i.1 * (L.slim.centre i.1 hi).coord q) =
         (L.slim.centre i.1 hi).coord q := by
@@ -259,7 +259,7 @@ local instance instMetricCBF_BPSm
       ζ Λz U₁ U₂ Ue₁ Ue₂) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_cutoff_ratio_BPS
+theorem rho_le_zero_radius_ratio_of_cutoff_tsupport
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) {c : X} (hc : c ∈ P.zero.centres) {p : X}
     (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
@@ -274,7 +274,7 @@ theorem zero_cutoff_ratio_BPS
   rw [le_div_iff₀ hT]
   linarith
 
-theorem zsp01_original_zero_block_BPS
+theorem zero_block_eq_zero_of_twenty_radius_lt
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       ζ Λz U₁ U₂ Ue₁ Ue₂) (hT : 0 < T) (he : e < 1 / 40) (i : P.zero.finite_centres.toFinset)
     {p : X} (hρp : 20 * (P.zero.zero i.1 ((Set.Finite.mem_toFinset _).mp i.2)).radius / T < ρ p) :
@@ -285,7 +285,7 @@ theorem zsp01_original_zero_block_BPS
     by_contra h
     have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
-    have := zero_cutoff_ratio_BPS P hT he hi hmem
+    have := rho_le_zero_radius_ratio_of_cutoff_tsupport P hT he hi hmem
     linarith
   change WithLp.toLp 2 ((blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p *
       Calculus.annularCutoff Calculus.cutoffProfile ((P.zero.zero i.1 hi).radial p)) •

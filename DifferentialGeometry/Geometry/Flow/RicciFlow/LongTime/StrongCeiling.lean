@@ -113,11 +113,11 @@ theorem one_le_strongC2 {C2 : ℝ} (h : 1 ≤ C2) (ε : ℝ) (Cgrad : ℝ≥0) :
     1 ≤ strongC2.{u} ε C2 Cgrad :=
   h.trans (C2_le_strongC2 ε C2 Cgrad)
 
-theorem strongC1_le_of_C11SC {ε C1 K : ℝ} (h1 : C1 ≤ K) (h2 : strongCore.{u} ε ≤ K)
+theorem strongC1_le_of_bounds {ε C1 K : ℝ} (h1 : C1 ≤ K) (h2 : strongCore.{u} ε ≤ K)
     (h3 : strongWindow.{u} ε ≤ K) : strongC1.{u} ε C1 ≤ K :=
   max_le h1 (max_le h2 h3)
 
-theorem strongC2_le_of_C11SC {ε C2 K : ℝ} {Cgrad : ℝ≥0} (h1 : C2 ≤ K)
+theorem strongC2_le_of_bounds {ε C2 K : ℝ} {Cgrad : ℝ≥0} (h1 : C2 ≤ K)
     (h2 : strongCore.{u} ε ≤ K) (h3 : strongWindow.{u} ε ≤ K)
     (h4 : (Cgrad : ℝ) ≤ K) : strongC2.{u} ε C2 Cgrad ≤ K :=
   max_le h1 (max_le (max_le h2 h3) h4)

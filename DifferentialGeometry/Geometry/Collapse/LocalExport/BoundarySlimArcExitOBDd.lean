@@ -52,7 +52,7 @@ theorem sphereArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -78,7 +78,7 @@ theorem sphereArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 Z Cu, x = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = γ'.toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) =
@@ -91,7 +91,7 @@ theorem sphereArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) := by
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) := by
   have hconn : ∀ b, IsPreconnected (range fun z => m (z, iccEnd b)) := fun b =>
     isPreconnected_range (hm.continuous.comp (continuous_id.prodMk continuous_const))
   obtain ⟨ends, hfree, hiff⟩ := C.exists_arcEnds dec P hP hface γ'
@@ -108,7 +108,7 @@ theorem torusArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -134,7 +134,7 @@ theorem torusArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 Z Cu, x = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = γ'.toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) =
@@ -147,7 +147,7 @@ theorem torusArcExit_of_product (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) := by
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) := by
   have hmc : Continuous m := hm.continuous
   have hconn : ∀ b, IsPreconnected (range fun z => m (z, iccEnd b)) := fun b =>
     isPreconnected_range (hmc.comp (continuous_id.prodMk continuous_const))
@@ -165,7 +165,7 @@ theorem exists_slimArcExit (dec : BoundaryDecompositionV2b C.toChain)
       (dec.bases.base 2) (dec.bases.base 2))
     (hP : ∀ x, P.toFun x = C.slimF x) {k₀ : ℕ} {E : BoundaryTori W k₀} {Z : ZeroDomains W}
     {Cu : CuspCores W E}
-    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2),
+    (hface : ∀ y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2),
       IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y}) →
       ∃ F : NeighbourFace Z Cu,
         dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F)
@@ -184,7 +184,7 @@ theorem exists_slimArcExit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2)) ∨
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2)) ∨
         (∃ a : TorusArcExit74 Z Cu, x = .torusArc a ∧
           (∀ z, C.toChain.stageMap 2 (a.F z) = γ'.toFun z.2) ∧
           (∀ b, range (fun z => a.F (z, iccEnd b)) =
@@ -197,7 +197,7 @@ theorem exists_slimArcExit (dec : BoundaryDecompositionV2b C.toChain)
               ∀ y ∈ (a.ends.near b : Set W.Carrier), a.ends.fn b y = e (C.toChain.stageMap 2 y)) ∧
           ∀ b : Bool, a.ends.kind b = none ↔
             γ'.toFun (iccEnd b) ∉ C.toChain.stageMap 2 ''
-              (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))) := by
+              (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))) := by
   rcases C.exists_arcProduct dec P hP γ' with
     ⟨m, hm, hinj, hfr, hproj, hrange, hends⟩ | ⟨m, hm, hinj, hfr, hproj, hrange, hends⟩
   · exact C.sphereArcExit_of_product dec P hP hface γ' m hm hinj hfr hproj hrange hends

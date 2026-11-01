@@ -128,9 +128,9 @@ theorem raySubendScale_mem_Ioc (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn
 theorem antitone_raySubendScale (g : SmoothRiemannianMetric I3 W) (H : FiniteHorn g)
     (ray : EndRay H.endpoint) : Antitone (fun i => raySubendScale g H ray i) := by
   intro i j hij
-  refine csSup_le (nonempty_raySubendScale g H ray j) (fun R hR => ?_)
+  refine csSup_le (raySubendScale_set_nonempty g H ray j) (fun R hR => ?_)
   have hmono : H.subend j ⊆ H.subend i := antitone_nat_of_succ_le H.nested hij
-  exact le_csSup (bddAbove_raySubendScale g H ray i)
+  exact le_csSup (raySubendScale_set_bddAbove g H ray i)
     ⟨hR.1, fun x hx => hmono (hR.2 x hx)⟩
 
 theorem radialLevelDensity_raySubendScale_of_ratio_tendsto_one {g : SmoothRiemannianMetric I3 W}

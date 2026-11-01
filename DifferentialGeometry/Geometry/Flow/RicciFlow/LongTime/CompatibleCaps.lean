@@ -124,7 +124,7 @@ theorem enhancedConclusion_of_chain_compatible {pBase : CutoffParameters}
     h5, h6, h7, h8, h9, h10, h11, h12, h13, h14, h15, h16, h17, h18,
     compatibleCapsSupply_of_astra records h7 hδ0, h20⟩
 
-theorem a12EnhancedFull_of_chain_S17_C12X {pBase : CutoffParameters}
+theorem a12EnhancedFull_of_chain_with_delta_le {pBase : CutoffParameters}
     {C : DifferentialGeometry.RicciFlow.Surgery.ClosedBirthConstants} {P : OrientedThreeStage.{u}} {g : P.Metric}
     (hP3 : CollarWindowSupply.{u} pBase)
     (hprof : ModelConstraintsSupply pBase εProf.{u})

@@ -21,7 +21,7 @@ open DifferentialGeometry.Geometry.Curvature
 
 variable {H : ObservedHistory.{u}}
 
-theorem setLIntegral_eq_zero_of_forall_mem {X : Type*} [MeasurableSpace X]
+theorem setLIntegral_eq_zero_of_forall_mem_eq_zero {X : Type*} [MeasurableSpace X]
     (μ : Measure X) {s : Set X} {f : X → ℝ≥0∞} (hf : ∀ x ∈ s, f x = 0) :
     ∫⁻ x in s, f x ∂μ = 0 := by
   have h := MeasureTheory.setLIntegral_eq_of_subset_of_eq_zero_on_sdiff μ

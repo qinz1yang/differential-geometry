@@ -23,7 +23,7 @@ theorem IsTopologicalSolidTorus.fundamentalGroup_map_bijective_of_surjective
   have hgi : Function.Injective g := by
     intro a b hab
     apply Multiplicative.toAdd.injective
-    exact intAddEndomorphism_injective_of_surjective ga hga
+    exact intAddMonoidHom_injective_of_surjective ga hga
       (congrArg Multiplicative.toAdd hab)
   refine ⟨fun a b hab => eS.injective (hgi ?_), hf⟩
   simpa [g] using congrArg eT hab

@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFinalSlabP6M
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BcadLateCgFinalP6HF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVGlobalCgP6S3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteHIFinalP6HF
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionCoeffP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabCanonicalWitness
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BoundedCurvatureLastSlab
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastSlabHamiltonIveyParabolicRmControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectionCoefficient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDGuardFinalAlignedG9S
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSlabCanonicalBounds
 
 set_option autoImplicit false
 
@@ -446,7 +446,7 @@ theorem hcloseF_plus :
     hroom hdistσ hκR hclosG
   have hUVGF := ObservedHistory.hUVGF_of_selection_Cg (Ctime' := Ctime') (Cg := Cg) hC2' hfin
     hG Tn aSeed σ haT hsT has pT seedTrace y R L r ρV hRpos hL hgood hwin hroom hdistσ hκRF hclosGF
-  have hbcad := ObservedHistory.hbcad_lateHI_of_slice_data_final_P6HF hεcone hκ hphi (by linarith)
+  have hbcad := ObservedHistory.boundedCurvatureAtDistance_of_sliceData_lastSlab hεcone hκ hphi (by linarith)
     hfin hG recordsF hHI hcanK hδF hacc hrad hord hscaleK hbirthA hpinchK0 hslabK hpinchF hderF σ y
       R
     hRpos hqRR hT₀ Tn aSeed haT hsT has pT seedTrace L hL hwin ρV hρV hdistQ hUVG hUVGF
@@ -563,7 +563,7 @@ theorem hcloseF_plus :
     (s := fun n => (K n).horizon) (y := yG) (ρ := ρnc) hεcone d.kappa_pos hphi
     (fun n => (K n).prefixAt_time_last _) hGi hcan hqcan hpar hθcap hpinch hslab htl htK hderG hqR'
     hnot' hT₀' hRt (Cq := Cg) (fun n => Cg * R n) hq2 hqC hW hgrad hnc hρ
-  obtain ⟨r₀, hr₀, hctrl⟩ := exists_hctrl_lateHI_final_P6HF
+  obtain ⟨r₀, hr₀, hctrl⟩ := exists_parabolicallyRmControlledBall_radius_at_terminal_slab
     (records := fun n => (K n).prefixLateRecords (Fin.last (K n).eventCount) (recordsK n))
     hphi htl htK hG (fun n => (K n).prefixRecords (Fin.last (K n).eventCount) (recordsF n)) hHI'
     hcan hδF' hqcan hpar hscale hbirthA' hθcap hpinch hslab hderG hqR' hnot' hT₀' hRt hanchor0

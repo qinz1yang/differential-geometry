@@ -59,10 +59,10 @@ theorem circle_saturation_row {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (hcpt : IsCompact (C.edgeM2 K₃ ∩
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ})) :
     let A : SmoothStageBasesOn74 C.toChain := C.toGaf02ChainE.bases.toSmoothStageBases74
-    type_of% (C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
+    type_of% (C.edge_rim_and_corner_properties A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs
       hKF hDreg hdD hcpt) := by
   intro A
-  exact C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+  exact C.edge_rim_and_corner_properties A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
     hDreg hdD hcpt
 
 end Gaf02ChainEJA

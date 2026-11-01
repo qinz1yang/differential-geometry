@@ -51,7 +51,7 @@ theorem intImg_subset_domain (E : PersistentCuspExterior cores) {t : ℝ}
   rintro _ ⟨c, -, rfl⟩
   exact range_inclusion_subset_domain E ht i ⟨c, rfl⟩
 
-theorem mem_region_image_iff_CPA3 (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t)
+theorem mem_region_image_iff (E : PersistentCuspExterior cores) {t : ℝ} (ht : E.start ≤ t)
     (i : Fin cores.count) {x : (cores.model i).Carrier}
     (hx : x ∈ (cores.domain i t : Set (cores.model i).Carrier)) :
     cores.map i t (E.after_cores.trans ht) x ∈ E.region t ↔ x ∉ intImg (E.truncation i) := by

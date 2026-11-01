@@ -86,7 +86,7 @@ theorem hfull_of_stateStrong {pBase : CutoffParameters} {C : ClosedBirthConstant
     exact h1.symm.trans h2
   let xH : (H.toHistory.stageAt tH).Carrier := s16d_castPoint hstage.symm x
   have hxH : HEq xH x := s16d_castPoint_heq hstage.symm x
-  have hscal := overlap_scalar_eq hstage hmetric hxH
+  have hscal := metricScalarAt_eq_of_heq hstage hmetric hxH
   have hρ : q.neckRadius s.time = (S.state (⌈s.time⌉₊ + 1)).parameters.neckRadius s.time :=
     hpref _ s.time ⟨s.positive.le, htN⟩
   have hthr : ((S.state (⌈s.time⌉₊ + 1)).parameters.neckRadius tH ^ 2)⁻¹ < metricScalarAt
@@ -143,7 +143,7 @@ theorem strongCanonicalSupply_of_stateStrong {pBase : CutoffParameters}
               (S.state n).history.toHistory.HistoryStrongNeckFull
                 ((S.state n).history.toHistory.activeStage t) G C.epsilon x t) :
     strongCanonicalSupply F q.neckRadius C.epsilon C1 C2 :=
-  strongCanonicalSupplyV2_of_towerFull_C12X
+  strongCanonicalSupply_of_pointwise_full
     (hfull_of_stateStrong S F hTower q hpref C1 C2 hstrong)
 
 theorem exists_w1_params_strong {pBase : CutoffParameters} {C : ClosedBirthConstants}

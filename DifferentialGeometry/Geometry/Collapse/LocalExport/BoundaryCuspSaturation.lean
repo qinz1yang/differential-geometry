@@ -149,7 +149,7 @@ open DifferentialGeometry DifferentialGeometry.Geometry.Hyperbolic DifferentialG
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ}
   {A : ℝ → ℝ} {w₀ ε : ℝ} {ι : Type*} [Fintype ι]
 
-theorem boundaryOriginalMap_cuspFront_saturated (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem boundaryOriginalMap_cuspFront_saturated (P : BoundaryCollar W g K A w₀ ε)
     (Fint : W.Carrier → BlockSpace (fun _ : ι => ℝ²)) {b : Fin P.cusp.count} {p : W.Carrier}
     (hp : p ∈ P.safeBand b) (h40 : P.height b p = 40)
     (Q : Submodule ℝ (BlockSpace (fun _ : ι ⊕ Fin P.cusp.count => ℝ²)))

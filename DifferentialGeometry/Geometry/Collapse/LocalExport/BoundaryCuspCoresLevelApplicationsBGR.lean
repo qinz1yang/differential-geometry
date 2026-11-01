@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem exists_chainE_cuspPieces_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
+theorem exists_cuspPieces_of_empty_stageCentres (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
     ∃ (Ξ Γ Sg eg c cw : Fin 3 → ℝ), BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj ∧
       ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
         {βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ : ℝ}
@@ -53,7 +53,7 @@ theorem exists_chainE_cuspPieces_of_empty_BAUGD_BGR (Kj : ℕ) {cadj : ℝ} (hca
                 S.packet.cusp.component i) ∧
               (∀ i, (range fun t : Torus => (piece i).map (product i (t, iccEnd true))) =
                 C.toChain.cuspFront i) ∧
-              ∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+              ∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
                 (chainBoundaryU C.toChain.E i) ((piece i).map (product i p)) =
                   a + (40 - a) * (p.2 : ℝ) := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, h⟩ := exists_boundaryGaf02ChainE_of_empty Kj hcadj

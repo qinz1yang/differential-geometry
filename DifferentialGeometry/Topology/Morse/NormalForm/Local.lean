@@ -704,7 +704,7 @@ noncomputable def morseCompletionDerivCLE
     ⟨morseCompletionDeriv_injective a d' hpiv hd₀,
       morseCompletionDeriv_surjective a d' hpiv hd₀⟩).toContinuousLinearEquiv
 
-theorem hasFDerivAt_morseCompletionMap_CLE
+theorem hasFDerivAt_morseCompletionMap_continuousLinearEquiv
     (a : MorseModel (n + 1) → LinearMap.BilinForm ℝ (MorseModel (n + 1)))
     (p' d' : MorseModel (n + 1) →L[ℝ] ℝ)
     (hs : HasFDerivAt (fun x => morsePivot a x) p' 0)
@@ -801,7 +801,7 @@ theorem isLocalHomeomorphAt_morseCompletionMap
     ContDiffAt.toOpenPartialHomeomorph (f := morseCompletionMap a)
       (f' := morseCompletionDerivCLE a d' hpiv hd₀)
       (contDiffAt_morseCompletionMap a hcontp hcontd hpiv)
-      (hasFDerivAt_morseCompletionMap_CLE a p' d' hs hd hpiv hd₀)
+      (hasFDerivAt_morseCompletionMap_continuousLinearEquiv a p' d' hs hd hpiv hd₀)
       (by norm_num : (1 : WithTop ℕ∞) ≠ 0)
   refine ⟨φ, ?_, ?_⟩
   · rw [ContDiffAt.toOpenPartialHomeomorph_coe]

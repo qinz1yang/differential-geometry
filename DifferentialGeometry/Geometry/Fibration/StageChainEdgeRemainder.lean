@@ -174,7 +174,7 @@ theorem isOpen_edgeCandidate (C : Gaf02ChainE P Kj Ξ Γ S eg c cw) :
           (.inr (.inr (.inl k))) (C.toChain.E x) = ρ k.1 ∧
         ‖blockVectorCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
           (.inr (.inr (.inl k))) (C.toChain.E x)‖ < 4 * Δ * ρ k.1}) := by
-  have hTc := C.toChain.final_smooth_EDPE.2.2.2.1.continuous
+  have hTc := C.toChain.contMDiff_height_scale_and_normalized_coordinates.2.2.2.1.continuous
   rw [isOpen_iff_forall_mem_open]
   rintro x ⟨hxT, k, hv, hu⟩
   have hxT' : EuclideanSpace.proj (0 : Fin 2) (gafHeightVector P.toLocalChartFamily P.zero

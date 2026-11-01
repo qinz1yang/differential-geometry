@@ -46,14 +46,14 @@ local instance instMetricCZ_GAF_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem zero_cutoff_ratio_GAF_BAUGP
+theorem rho_le_of_mem_tsupport_zero_annularCutoff
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) {c : X} (hc : c ∈ P.zero.centres) {p : X}
     (hp : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
       ((P.zero.zero c hc).radial y))) :
     ρ p ≤ 20 * (P.zero.zero c hc).radius / T := by
-  have hball := zero_tsupport_subset_ball_KA2 (P.zero.zero c hc) hεr he hp
+  have hball := zeroModelBall_tsupport_annularCutoff_subset_ball (P.zero.zero c hc) hεr he hp
   rw [P.zero.zero_center c hc, mem_ball] at hball
   have hr := (P.zero.zero c hc).radius_pos
   have hcp : dist c p ≤ 10 * (P.zero.zero c hc).radius := by
@@ -65,7 +65,7 @@ theorem zero_cutoff_ratio_GAF_BAUGP
   rw [le_div_iff₀ hT]
   linarith
 
-theorem zsp01_original_zero_block_BAUGP
+theorem globalBlockMap_zero_block_eq_zero_of_rho_gt
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂)
     (hT : 0 < T) (he : e < 1 / 10) (hεr : 0 ≤ 1 + εr) (i : P.zero.finite_centres.toFinset)
@@ -77,7 +77,7 @@ theorem zsp01_original_zero_block_BAUGP
     by_contra h
     have hmem : p ∈ tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile
         ((P.zero.zero i.1 hi).radial y)) := subset_tsupport _ h
-    have := zero_cutoff_ratio_GAF_BAUGP P hT he hεr hi hmem
+    have := rho_le_of_mem_tsupport_zero_annularCutoff P hT he hεr hi hmem
     linarith
   change WithLp.toLp 2 ((blockRadius P.toLocalPacketsOnB P.zero (.inr (.inr (.inr (.inl i)))) p
       *

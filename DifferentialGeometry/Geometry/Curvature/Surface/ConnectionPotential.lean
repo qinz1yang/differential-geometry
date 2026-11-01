@@ -56,7 +56,7 @@ theorem surfaceGramDet_pos [FiniteDimensional ℝ E] {b : E → E →L[ℝ] E �
   bilin_gram_pos_of_linearIndependent (hsymm y)
     ((b y).isCoercive_of_posDef (hpos y)) hli
 
-theorem fderiv_comp_add_period (f : E → ℝ) {w : E} (hf : ∀ y, f (y + w) = f y)
+theorem fderiv_eq_of_add_period (f : E → ℝ) {w : E} (hf : ∀ y, f (y + w) = f y)
     (y : E) : fderiv ℝ f (y + w) = fderiv ℝ f y := by
   have h : (fun z => f (z + w)) = f := funext hf
   rw [← fderiv_comp_add_right, h]
@@ -75,15 +75,15 @@ theorem surfaceConnectionP_add_period {b : E → E →L[ℝ] E →L[ℝ] ℝ} {w
     (hper : ∀ y, b (y + w) = b y) (v₁ v₂ y : E) :
     surfaceConnectionP b v₁ v₂ (y + w) = surfaceConnectionP b v₁ v₂ y := by
   simp only [surfaceConnectionP, surfaceGramDet_add_period hper,
-    fderiv_comp_add_period (fun z => b z v₁ v₂) (apply_add_period hper v₁ v₂),
-    fderiv_comp_add_period (fun z => b z v₁ v₁) (apply_add_period hper v₁ v₁), hper y]
+    fderiv_eq_of_add_period (fun z => b z v₁ v₂) (apply_add_period hper v₁ v₂),
+    fderiv_eq_of_add_period (fun z => b z v₁ v₁) (apply_add_period hper v₁ v₁), hper y]
 
 theorem surfaceConnectionQ_add_period {b : E → E →L[ℝ] E →L[ℝ] ℝ} {w : E}
     (hper : ∀ y, b (y + w) = b y) (v₁ v₂ y : E) :
     surfaceConnectionQ b v₁ v₂ (y + w) = surfaceConnectionQ b v₁ v₂ y := by
   simp only [surfaceConnectionQ, surfaceGramDet_add_period hper,
-    fderiv_comp_add_period (fun z => b z v₂ v₂) (apply_add_period hper v₂ v₂),
-    fderiv_comp_add_period (fun z => b z v₁ v₁) (apply_add_period hper v₁ v₁), hper y]
+    fderiv_eq_of_add_period (fun z => b z v₂ v₂) (apply_add_period hper v₂ v₂),
+    fderiv_eq_of_add_period (fun z => b z v₁ v₁) (apply_add_period hper v₁ v₁), hper y]
 
 private theorem contDiff_apply_apply {n : ℕ∞ω} {b : E → E →L[ℝ] E →L[ℝ] ℝ}
     (hb : ContDiff ℝ n b) (u v : E) : ContDiff ℝ n (fun z => b z u v) :=

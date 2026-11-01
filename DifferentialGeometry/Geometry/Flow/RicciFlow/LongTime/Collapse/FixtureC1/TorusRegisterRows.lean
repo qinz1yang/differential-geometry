@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.FixtureC1.ChainCentreRecords
-import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegisterPacket
+import DifferentialGeometry.Geometry.Collapse.FixtureC1.TorusRegularChartFamily
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainJA
 import DifferentialGeometry.Geometry.Fibration.StageChainEJARealization
 import DifferentialGeometry.Geometry.Fibration.StageChainEZeroFacesStandard
@@ -41,11 +41,11 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     (fun j => (earlyDataShared K).Ξ j (R.stage.Γ j)) R.stage.Γ R.stage.Sig R.stage.e R.stage.c
     (stageCwAt R.stage) (registerCadj K))
 
-theorem torRegChain_gaf07_strong_OFC (hK : 5 ≤ Kf)
+theorem torus_register_chain_local_charts_and_isotopies (hK : 5 ≤ Kf)
     (oM : ManifoldOrientation 𝓘(ℝ, E3) (torRegTorus R) 3) :
-    type_of% (C.gaf07_row_strong_GAFD (R.torus_row_numbers hT).1
+    type_of% (C.circle_slim_local_triviality (R.torus_row_numbers hT).1
       (R.torus_row_numbers hT).2 hK oM) :=
-  C.gaf07_row_strong_GAFD (R.torus_row_numbers hT).1 (R.torus_row_numbers hT).2 hK oM
+  C.circle_slim_local_triviality (R.torus_row_numbers hT).1 (R.torus_row_numbers hT).2 hK oM
 
 end Rows
 

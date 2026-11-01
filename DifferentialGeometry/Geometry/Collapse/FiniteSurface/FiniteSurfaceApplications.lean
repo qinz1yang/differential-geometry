@@ -1,6 +1,6 @@
 import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EdgeModelCore
-import DifferentialGeometry.Geometry.Collapse.FiniteSurface.EndpointBand
+import DifferentialGeometry.Geometry.Collapse.FiniteSurface.MetricDistortion
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.SlimGraph
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.TorusFlatness
 import DifferentialGeometry.Geometry.Collapse.FiniteSurface.VerticalSegment
@@ -34,7 +34,7 @@ theorem edgeModelCore_abs_isCompact :
     hFr (⟨by norm_num, by norm_num⟩ : (4 : ℝ) ∈ Icc (3 : ℝ) 6)
   exact ⟨h₁, h₂⟩
 
-theorem endpoint_angle_nnreal {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 1000) :
+theorem one_add_cos_metricComparisonAngle_zero_five_nineteen_halves_lt {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 1000) :
     1 + Real.cos (DifferentialGeometry.Geometry.Comparison.Toponogov.metricComparisonAngle
       (0 : ℝ≥0) 5 (19 / 2)) < 300 * δ := by
   refine one_add_cos_metricComparisonAngle_lt (q := fun y : ℝ≥0 => (y : ℝ)) hδ hδ' rfl
@@ -65,10 +65,10 @@ theorem root_of_fst {s : ℝ} (hs : s ∈ Icc (-1 : ℝ) 1) :
     one_pos (by norm_num)
   exact ⟨T, hT, ((hroot s hs ()).2.2.2 s ⟨by linarith [hs.1], by linarith [hs.2]⟩ rfl).symm⟩
 
-theorem slimPacket_constants_one :
+theorem slim_constants_one_inequality :
     Real.sqrt ((9 * (10 ^ 6 * (1 : ℝ)) / 10 + 1 / 100) ^ 2 + (10 ^ 3 * (1 : ℝ)) ^ 2) + 1 <
       91 / 100 * (10 ^ 6 * (1 : ℝ)) := by
-  have h := slimPacket_constants (Δ := 1) (σ := 1 / 100) (β := 1) le_rfl (by norm_num) le_rfl le_rfl
+  have h := slimChart_constants (Δ := 1) (σ := 1 / 100) (β := 1) le_rfl (by norm_num) le_rfl le_rfl
   exact h.2.2.1
 
 theorem eq_vertical_midpoint {Z : Type*} [MetricSpace Z] {t ℓ : ℝ} {z : Z}

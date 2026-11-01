@@ -90,7 +90,7 @@ theorem localFaces_horizontal_loc (F : JunctionFaceFacts74 A D R)
       O ⊆ (R.slimPieces.residualNear Fl : Set W.Carrier) ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn Fl y = 0 → y ∈ R.slimPieces.residualSet Fl :=
-    fun x hx => exists_faceModel_OBDe R cov F hKR Fl hx
+    fun x hx => exists_faceModel_of_neighbourSet R cov F hKR Fl hx
   have hmodel : ∀ x ∈ R.slimPieces.residualSet Fl, ∃ O : Set W.Carrier, IsOpen O ∧ x ∈ O ∧
       O ⊆ (R.slimPieces.residualNear Fl : Set W.Carrier) ∩ Ω ∧
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn Fl y) ∧
@@ -142,7 +142,7 @@ theorem localFaces_horizontal_loc (F : JunctionFaceFacts74 A D R)
       ((x : W.Carrier) ∈ D.M₃ ↔ 0 ≤ R.slimPieces.residualFn Fl x) := by
     intro x hx
     obtain ⟨-, hnE⟩ := hO x hx
-    have hrel : (x : W.Carrier) ∉ relInt D.M₂ D.edgeSet := fun h => hnE (relInt_subset_JN74 h)
+    have hrel : (x : W.Carrier) ∉ relInt D.M₂ D.edgeSet := fun h => hnE (relInt_subset_right h)
     change (x : W.Carrier) ∈ D.M₂ \ relInt D.M₂ D.edgeSet ↔ _
     rw [← (hP x hx).2.1]
     exact ⟨fun h => h.1, fun h => ⟨h, hrel⟩⟩

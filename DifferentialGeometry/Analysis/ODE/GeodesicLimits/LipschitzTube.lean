@@ -128,7 +128,7 @@ theorem tendstoUniformlyOn_of_christoffel_tendsto
   have h2 := (Metric.tendstoUniformlyOn_iff (F := fun (_ : ℕ) (q : F × F) => q.2)
     (f := fun q => q.2) (p := atTop) (s := cthickening r (zInf '' Icc a b))).mpr
     fun ε hε => Eventually.of_forall fun i q _ => by simpa using hε
-  have hpair := tendstoUniformlyOn_prodMk_aux h1 h2
+  have hpair := tendstoUniformlyOn_prodMk h1 h2
   have hΓc : ContinuousOn ΓInf (cthickening r (c '' Icc a b)) :=
     (hΓInf.continuousOn).mono hrU
   have hcpt : IsCompact ((ΓInf '' cthickening r (c '' Icc a b)) ×ˢ

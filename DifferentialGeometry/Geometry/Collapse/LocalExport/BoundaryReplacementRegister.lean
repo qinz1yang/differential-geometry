@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Collapse.BoundaryProducerThresholds
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryReplacementPieces
 
 set_option autoImplicit false

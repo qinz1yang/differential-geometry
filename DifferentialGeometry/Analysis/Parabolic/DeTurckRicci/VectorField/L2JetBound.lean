@@ -96,7 +96,7 @@ lemma connectionDifferenceLoweredCc_unitModel_apply (g₀ g₁ : SmoothRiemannia
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁) x
         (fun i => tangentSpaceModelContinuousLinearEquiv (I := I) x (m i)) =
       g₀.inner x (RicciFlow.DeTurck.connectionDifference (I := I) g₁ g₀ x (m 0) (m 1)) (m 2) := by
-  rw [connectionDifferenceLoweredCc_unitModel]
+  rw [unitModel_metricLoweredConnectionDifferenceCoefficient]
   rw [Tensor0SSpace.toModel_apply_model_vector]
   simp only [ContinuousLinearEquiv.symm_apply_apply,
     DifferentialGeometry.Geometry.Connection.metricLoweredConnectionDifferenceCovector_apply]

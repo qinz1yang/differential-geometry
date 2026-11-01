@@ -172,7 +172,7 @@ private theorem conn_norm_eq
         (connectionDifferenceSection (I := I) g₁ g₀)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 3 i
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 1 (2 + i),
@@ -524,7 +524,7 @@ private theorem lie_kappa_unit
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
-theorem lie_kappa_eq
+theorem deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa
     (g₀ g₁ gB : SmoothRiemannianMetric I M) :
     deTurckLieFirstOrderBackgroundLoweredConnectionDifference (I := I) (M := M) g₀ g₁ gB =
       -(lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) := by
@@ -678,7 +678,7 @@ private theorem sharp_eq_insert
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem fullRaised_split
+theorem metricComparisonEndomorphismField_diff_split
     (g₀ g₁ : SmoothRiemannianMetric I M) :
     metricComparisonEndomorphismField (I := I) (M := M) g₀ g₁ =
       metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ +
@@ -704,7 +704,7 @@ theorem fullRaised_split
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
   [SigmaCompactSpace M] in
 set_option backward.isDefEq.respectTransparency false in
-theorem insert_add
+theorem endoSlotZeroCcTensor_add
     (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (A B : ContMDiffSection I (E →L[ℝ] E) ∞
       (fun x : M => TangentSpace I x →L[ℝ] TangentSpace I x)) :
@@ -739,8 +739,8 @@ private theorem sharp_split
         endoSlotZeroCcTensor (I := I) (M := M) g₀ 0
           (metricComparisonEndomorphismField (I := I) (M := M) g₀ g₀) := by
   rw [sharp_eq_insert (I := I) (M := M) g₀ g₁,
-    fullRaised_split (I := I) (M := M) g₀ g₁,
-    insert_add (I := I) (M := M) g₀ 0]
+    metricComparisonEndomorphismField_diff_split (I := I) (M := M) g₀ g₁,
+    endoSlotZeroCcTensor_add (I := I) (M := M) g₀ 0]
 
 private theorem exists_sharpFlatEndoCc_covariantJetNormSq_two_bound
     (hDim : Module.finrank ℝ E = 3)
@@ -895,7 +895,7 @@ private theorem psi_h2_tame
           (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB) := by
         apply Finset.sum_congr rfl
         intro i hi
-        rw [lie_kappa_eq (I := I) (M := M) g₀ g₁ gB,
+        rw [deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gB,
           iteratedCovGrad_neg, norm_neg]
       _ ≤ (K0 R + K1 R * A) ^ 2 := hKap
   have hSharp := hsharp g₁ P htie hδ_le hδ_nonneg hbound R hR hP2
@@ -1029,7 +1029,7 @@ private theorem psi_h2_uniform
           (lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gBase) := by
         apply Finset.sum_congr rfl
         intro i hi
-        rw [lie_kappa_eq (I := I) (M := M) g₀ g₁ gBase,
+        rw [deTurckLieFirstOrderBackgroundLoweredConnectionDifference_eq_neg_lieCorrectionZeroKappa (I := I) (M := M) g₀ g₁ gBase,
           iteratedCovGrad_neg, norm_neg]
       _ ≤ (K0 R + K1 R * A) ^ 2 := hKap
   have hSharp := hsharp g₀ hEq hjet1 hjet2 g₁ P htie

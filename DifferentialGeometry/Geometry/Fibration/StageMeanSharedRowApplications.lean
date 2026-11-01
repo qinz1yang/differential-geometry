@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 import DifferentialGeometry.Geometry.Fibration.StageMeanShared
-import DifferentialGeometry.Geometry.Fibration.ActualStageMeanSharedRow
+import DifferentialGeometry.Geometry.Fibration.SharedAdjustmentModulus
 
 set_option autoImplicit false
 

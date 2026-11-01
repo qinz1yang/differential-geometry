@@ -358,7 +358,7 @@ theorem normal_end_eq_intr
   have hright : ∀ t ∈ Ico (-1) 1, HasDerivWithinAt Z
       (PhaseFlow.phaseField (normalAccel (I := I) Y x) (Z t)) (Ici t) t := by
     intro t ht
-    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc'
+    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc
       (hZwithin t ⟨ht.1, ht.2.le⟩) ht
   have hZsmooth : ContDiffOn Real ∞ Z (Ioo (-1) 1) :=
     normalFlow_contDiff (I := I) Y x (by norm_num) hZcont hright
@@ -1087,7 +1087,7 @@ theorem chart_end_eq_intr
   have hright : ∀ t ∈ Ico (-1) 1, HasDerivWithinAt Z
       (PhaseFlow.phaseField (c.accel Y.metric) (Z t)) (Ici t) t := by
     intro t ht
-    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc'
+    exact DifferentialGeometry.Analysis.ODE.hasDerivWithinAt_Ici_of_Icc
       (hZwithin t ⟨ht.1, ht.2.le⟩) ht
   have hZsmooth : ContDiffOn Real ∞ Z (Ioo (-1) 1) :=
     chartFlow_contDiff (I := I) Y.metric c (by norm_num) hZcont hright

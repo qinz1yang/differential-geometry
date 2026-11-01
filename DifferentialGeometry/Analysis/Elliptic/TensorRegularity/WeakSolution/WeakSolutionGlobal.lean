@@ -900,7 +900,7 @@ theorem tensorComponentWeakRHS_contDiff
       exact Finset.sum_eq_zero (fun l _ => hGrad0 l)
     · exact tensorComponentWeakRHS_apply_of_notMem (I := I) (M := M)
         g r s T F α P₀ hyT
-  exact contDiff_of_contDiffOn_zero_off_closed (E := E) hopen
+  exact contDiff_of_contDiffOn_of_eq_zero_off_closed (E := E) hopen
     hK'_compact.isClosed hK'_target hcontDiffOn hzero
 
 end TensorRegularity

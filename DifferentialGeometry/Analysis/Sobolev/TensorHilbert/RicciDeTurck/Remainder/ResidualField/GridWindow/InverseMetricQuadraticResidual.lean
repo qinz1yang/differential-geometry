@@ -100,7 +100,7 @@ theorem orthoFrame_expansion_at_center (x : M) (u : TangentSpace I x) :
       g₀.inner x u (smoothOrthoFrame (I := I) g₀ x i x) •
         smoothOrthoFrame (I := I) g₀ x i x := by
   classical
-  obtain ⟨bse, hbse⟩ := ricSmooth_basis (I := I) (M := M) g₀ x
+  obtain ⟨bse, hbse⟩ := exists_basis_eq_smoothOrthoFrame (I := I) (M := M) g₀ x
   have horth : ∀ a b : Fin (Module.finrank ℝ E),
       g₀.inner x (smoothOrthoFrame (I := I) g₀ x a x)
         (smoothOrthoFrame (I := I) g₀ x b x) = if a = b then 1 else 0 :=

@@ -60,12 +60,12 @@ theorem edgeFibre_chart_shift (c : Circle) (x : ClosedCell 2) :
     rw [div_mul_cancel₀ _ ha]
     ring
 
-local instance carrierCharts_TargetX135 :
+local instance radialFibreImmersionCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_TargetX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialFibreImmersion_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 

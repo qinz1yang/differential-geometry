@@ -293,9 +293,9 @@ private lemma tFE_memLp_two
             (f := fun z : EuclN => (fderiv ℝ η z) (EuclideanSpace.single j 1)) hx
         rw [show (fderiv ℝ η x) (EuclideanSpace.single j 1) = 0 from hpartialx,
           abs_zero]
-  have hu_ext_lp := u_chart_indicator_memLp (I := I) (M := M) D
+  have hu_ext_lp := memLp_indicator_uChart_of_cthickening_subset (I := I) (M := M) D
     hK_0_compact h_thick
-  have hwp_ext_lp := weak_partial_indicator_memLp (I := I) (M := M) D
+  have hwp_ext_lp := memLp_indicator_weakPartial_of_cthickening_subset (I := I) (M := M) D
     hK_0_compact h_thick j
   have hdq_u_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -515,7 +515,7 @@ private lemma nirenbergTestFunction_uChart_memLp_cthickening
       · exact absurd ⟨x, hx⟩ hSupport_empty
       · have hηx : η x = 0 := image_eq_zero_of_notMem_tsupport hx
         rw [hηx, abs_zero]
-  have hu_ext_lp := u_chart_indicator_memLp (I := I) (M := M) D
+  have hu_ext_lp := memLp_indicator_uChart_of_cthickening_subset (I := I) (M := M) D
     hK_0_compact h_thick
   have hdq_u_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
@@ -792,7 +792,7 @@ private lemma diffQuot_weakPartial_memLp_K_0
   set wp_i_ext : EuclN → ℝ :=
     (Metric.cthickening |h| K_0).indicator (D.weakPartial i) with hwp_i_ext_def
   have hwp_i_ext_lp : MemLp wp_i_ext 2 (volume : Measure EuclN) :=
-    weak_partial_indicator_memLp (I := I) (M := M) D hK_0_compact h_thick i
+    memLp_indicator_weakPartial_of_cthickening_subset (I := I) (M := M) D hK_0_compact h_thick i
   have hdq_wp_i_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h wp_i_ext) 2
@@ -857,7 +857,7 @@ private lemma diffQuot_uChart_memLp_K_0
   set u_ext : EuclN → ℝ :=
     (Metric.cthickening |h| K_0).indicator D.uChart with hu_ext_def
   have hu_ext_lp : MemLp u_ext 2 (volume : Measure EuclN) :=
-    u_chart_indicator_memLp (I := I) (M := M) D hK_0_compact h_thick
+    memLp_indicator_uChart_of_cthickening_subset (I := I) (M := M) D hK_0_compact h_thick
   have hdq_u_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot
         (d := Module.finrank ℝ E) k h u_ext) 2

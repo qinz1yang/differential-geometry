@@ -137,7 +137,7 @@ theorem closed_reduce_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
   exact curvatureDerivativeNorm_le_on_firstVolumeScale_ball g h.2.2 hnR hδ
     (closed_standing_of_closedCollapseHypotheses hn1 h p) hCn hwn hwc
 
-theorem closed_lc09_standing_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
+theorem closed_curvatureRadius_lower_bound_of_closedCollapseHypotheses {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {n : ℕ} (hn : 1 ≤ n)
     (h : closedCollapseHypotheses W g K A (closedCounterexampleRatio n)) (p : W.Carrier) :
     ENNReal.ofReal ((n : ℝ) * firstVolumeScale g p (n : ℝ)⁻¹) ≤ curvatureRadius g p := by

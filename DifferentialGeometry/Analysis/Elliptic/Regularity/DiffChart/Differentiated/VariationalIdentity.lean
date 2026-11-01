@@ -184,11 +184,11 @@ private lemma weightedInvGram_ibp_per_pair
   set ψ_test : EuclN → ℝ := fun y => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)
     with hψ_test_def
   have hψ_test_smooth : ContDiff ℝ (⊤ : ℕ∞) ψ_test :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth j
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth j
   have hψ_test_cs : HasCompactSupport ψ_test :=
-    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs j
+    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs j
   have hψ_test_support : tsupport ψ_test ⊆ Ω :=
-    (Parabolic.TensorSpectral.tsupport_partial_subset ψ j).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ j).trans hψ_support
   have h_ibp_ext :=
     DifferentialGeometry.Analysis.Sobolev.Euclidean.integral_smul_weak_partial_eq
       (d := Module.finrank ℝ E) (Ω := Ω) hΩ_open
@@ -235,7 +235,7 @@ private lemma weightedInvGram_ibp_per_pair
         change (fderiv ℝ (fun z : EuclN =>
             (fderiv ℝ ψ z) (EuclideanSpace.single j 1)) y)
             (EuclideanSpace.single l 1) = _
-        exact (Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y j l).symm
+        exact (Parabolic.TensorSpectral.fderiv_apply_single_swap (ψ := ψ) hψ_smooth y j l).symm
       rw [h_swap]
     · have h1 : (fderiv ℝ ψ_test y) (EuclideanSpace.single l 1) = 0 := by
         rw [h_fderiv_zero_outside_K_ψ_test y hy_K]; simp
@@ -243,7 +243,7 @@ private lemma weightedInvGram_ibp_per_pair
           (fderiv ℝ
             (fun z : EuclN => (fderiv ℝ ψ z) (EuclideanSpace.single l 1)) y)
             (EuclideanSpace.single j 1) = 0 := by
-        rw [← Parabolic.TensorSpectral.partial_swap (ψ := ψ) hψ_smooth y l j]
+        rw [← Parabolic.TensorSpectral.fderiv_apply_single_swap (ψ := ψ) hψ_smooth y l j]
         change (fderiv ℝ ψ_test y) (EuclideanSpace.single l 1) = 0
         exact h1
       rw [h1, h2]; ring
@@ -356,7 +356,7 @@ private lemma weightedInvGram_ibp_double_sum
     exact hvolK_finite
   have : IsFiniteMeasure ((volume : Measure EuclN).restrict K) := ⟨hvolK_finite'⟩
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψ_fderiv_j_cont : ∀ j : Fin (Module.finrank ℝ E),
       Continuous (fun y : EuclN => (fderiv ℝ ψ y) (EuclideanSpace.single j 1)) :=
     fun j => (hψ_smooth.continuous_fderiv (by simp)).clm_apply continuous_const
@@ -776,11 +776,11 @@ theorem differentiated_variational_identity_holds
   set ψl : EuclN → ℝ := fun y =>
     (fderiv ℝ ψ y) (EuclideanSpace.single l 1) with hψl_def
   have hψl_smooth : ContDiff ℝ (⊤ : ℕ∞) ψl :=
-    Parabolic.TensorSpectral.contDiff_partial (ψ := ψ) hψ_smooth l
+    Parabolic.TensorSpectral.contDiff_fderiv_apply_single (ψ := ψ) hψ_smooth l
   have hψl_cs : HasCompactSupport ψl :=
-    Parabolic.TensorSpectral.hasCompactSupport_partial (ψ := ψ) hψ_cs l
+    Parabolic.TensorSpectral.hasCompactSupport_fderiv_apply_single (ψ := ψ) hψ_cs l
   have hψl_support : tsupport ψl ⊆ Ω :=
-    (Parabolic.TensorSpectral.tsupport_partial_subset ψ l).trans hψ_support
+    (Parabolic.TensorSpectral.tsupport_fderiv_apply_single_subset ψ l).trans hψ_support
   have h_base_id := D_base.variational_identity ψl hψl_smooth hψl_cs hψl_support
   have hT1 := weightedInvGram_ibp_double_sum (I := I) (M := M) g α hu_h l
     hψ_smooth hψ_cs hψ_support

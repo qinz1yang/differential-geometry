@@ -88,7 +88,7 @@ attribute [local instance] interiorCharted interiorManifold
 
 theorem model_errors_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (W : CompactCarrier.{0}) (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ}
-    {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollarPacket W g K A w₀ ε) (b : Fin P.cusp.count)
+    {A : ℝ → ℝ} {w₀ ε : ℝ} (P : BoundaryCollar W g K A w₀ ε) (b : Fin P.cusp.count)
     (ĝ : SmoothRiemannianMetric 𝓘(ℝ, E3) (W.pieceInterior ⊤)) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Pst : ℝ} (hP : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ Pst)
     (hP2 : ∀ t, ‖fderiv ℝ (fderiv ℝ boundaryBlock) t‖ ≤ Pst) (j x : W.pieceInterior ⊤)
@@ -128,7 +128,7 @@ theorem model_errors_row {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
 theorem model_errors_circle (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) {K : ℕ} {A : ℝ → ℝ} {w₀ εB : ℝ}
-    (P : BoundaryCollarPacket W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
+    (P : BoundaryCollar W g K A w₀ εB) (hεB : εB ≤ 1 / 4) (ρ : W.Carrier → ℝ)
     (hρ : ∀ p, 0 < ρ p) {Λ : ℝ} {β : ℕ → ℝ} {Δ σs : ℝ} {Kf : ℕ}
     {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V K₀ : ℝ} (hΛ : 0 < Λ) (hΔ : 1 ≤ Δ)
     (hβ₁ : 0 < β 1)

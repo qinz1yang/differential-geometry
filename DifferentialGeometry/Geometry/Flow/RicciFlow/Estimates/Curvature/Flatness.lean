@@ -108,7 +108,7 @@ private theorem rmNormSq_time_continuous
     (fun r hr => ⟨hslab hr, mem_univ x⟩)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem nablaKRm04NormSqIntrinsic_timeShift
+private theorem nablaKRm04NormSqIntrinsic_timeShift'
     (S : SolutionOn (I := I) (M := M) D) (a s : ℝ) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (S.timeShift a) 0 s x =
       normSq0S (I := I) (S.base.metric (s + a)) x 4 (S.base.rm04 (s + a) x) := by
@@ -245,18 +245,18 @@ theorem curvature_normSq_eq_zero_on_Icc_of_eq_zero_at_left
     have hcurv'' : ∀ s ∈ Icc 0 (b' - a), ∀ y : M,
         nablaKRm04NormSqIntrinsic (I := I) S' 0 s y ≤ K := by
       intro s hs y
-      rw [nablaKRm04NormSqIntrinsic_timeShift (I := I) S a s y]
+      rw [nablaKRm04NormSqIntrinsic_timeShift' (I := I) S a s y]
       exact hcurvK (s + a) ⟨by linarith [hs.1], by linarith [hs.2, hb'b]⟩ y
     have hflat'' : ∀ y : M, nablaKRm04NormSqIntrinsic (I := I) S' 0 0 y ≤ 0 := by
       intro y
-      rw [nablaKRm04NormSqIntrinsic_timeShift (I := I) S a 0 y, zero_add]
+      rw [nablaKRm04NormSqIntrinsic_timeShift' (I := I) S a 0 y, zero_add]
       exact hflat' y
     have hzero := curvature_normSq_eq_zero_on_Icc_at_zero (I := I) S' hS' hT hK
       hcarrier' hregular' hcomplete' hcurv'' hflat''
     intro t ht x
     have htmem : t - a ∈ Icc 0 (b' - a) := ⟨by linarith [ht.1], by linarith [ht.2]⟩
     have hz := hzero (t - a) htmem x
-    rwa [nablaKRm04NormSqIntrinsic_timeShift (I := I) S a (t - a) x, sub_add_cancel] at hz
+    rwa [nablaKRm04NormSqIntrinsic_timeShift' (I := I) S a (t - a) x, sub_add_cancel] at hz
   have hclosed : ∀ t ∈ Ico a b, ∀ x : M,
       normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x) = 0 := by
     intro t ht x

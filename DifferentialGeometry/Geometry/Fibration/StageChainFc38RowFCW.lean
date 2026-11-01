@@ -84,8 +84,8 @@ theorem circle_remainder_row {cadj : ℝ}
     type_of% (C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ
       hε0 hε hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD) ∧
     type_of% (C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg) ∧
-    type_of% (C.edp06_rim_eq_whole_fibre_EFE hβ hd) ∧
-    type_of% (C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
+    type_of% (C.rim_at_height_eq_whole_circle_fibre hβ hd) ∧
+    type_of% (C.edge_rim_and_corner_properties A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD
       hKs hKF hDreg hdD hcpt) :=
   ⟨C.circle_row hβ hd, Gaf02ChainEJA.circle_bundle P C hβ hd,
     fun i => ⟨C.toGaf02ChainE.circle_piece C.c_two_lt hβ hd i,
@@ -96,8 +96,8 @@ theorem circle_remainder_row {cadj : ℝ}
     C.remainder_saturated A hβ hd hεr (hσc.trans (by norm_num)) hγ hγ1 hΔ2 hc hϑ hε0 hε
       hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD,
     C.remainder_compact_given hεr K₃ D₃ hD hKs hDreg,
-    C.edp06_rim_eq_whole_fibre_EFE hβ hd,
-    C.edp06_row_EFE A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+    C.rim_at_height_eq_whole_circle_fibre hβ hd,
+    C.edge_rim_and_corner_properties A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt⟩
 
 end Gaf02ChainEJA

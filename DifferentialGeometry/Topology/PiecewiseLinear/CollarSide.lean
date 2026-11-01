@@ -6,7 +6,7 @@ open Set Topology
 
 namespace DifferentialGeometry.Topology.PiecewiseLinear
 
-theorem exists_isPreconnected_arc {J C : Set (EuclideanSpace ℝ (Fin 2))}
+theorem exists_isPreconnected_mem_nhdsWithin_subset {J C : Set (EuclideanSpace ℝ (Fin 2))}
     {ρ : EuclideanSpace ℝ (Fin 2) × ℝ → EuclideanSpace ℝ (Fin 2)} (hCpoly : IsPolyhedron C)
     (hρpl : IsPLHomeomorphOn ρ (J ×ˢ Icc (-1 : ℝ) 1) C) {a : EuclideanSpace ℝ (Fin 2)}
     (ha : a ∈ J) {Va : Set (EuclideanSpace ℝ (Fin 2))} (hVa : IsOpen Va) (haVa : a ∈ Va)
@@ -83,7 +83,7 @@ theorem exists_collar_half_sign {J C : Set (EuclideanSpace ℝ (Fin 2))}
     have hIooIcc : Ioo (-δ) δ ⊆ Icc (-1 : ℝ) 1 := fun t ht =>
       ⟨by linarith [ht.1], by linarith [ht.2]⟩
     obtain ⟨Ja, hJaJ, hJaVa, haJa, hJaconn, hJanhds⟩ :=
-      exists_isPreconnected_arc hCpoly hρpl ha hVa haVa hδpos
+      exists_isPreconnected_mem_nhdsWithin_subset hCpoly hρpl ha hVa haVa hδpos
     refine ⟨Ja, δ, hδpos, hδ1, hJaJ, haJa, hJaconn, hJanhds, ?_⟩
     rintro _ ⟨⟨w, s⟩, ⟨hw, hs⟩, rfl⟩
     exact hO₁sub ⟨hbox ⟨hJaVa hw, hIooVs hs⟩, ⟨hJaJ hw, hIooIcc hs⟩⟩

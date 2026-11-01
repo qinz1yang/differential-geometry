@@ -25,9 +25,9 @@ attribute [local instance] DifferentialGeometry.Topology.Handle.closedCellCharte
   DifferentialGeometry.Topology.Handle.closedCellIsManifold
 
 def hdisk : Set Wc.Carrier :=
-  {p | uW_STR p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)}
+  {p | sphereSecondRe p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)}
 
-theorem mem_edgeParent_of_STR {p : Wc.Carrier} (hu : uW_STR p ≤ 4 / 5)
+theorem mem_edgeParent_of_sphereSecondRe_le_and_height_le {p : Wc.Carrier} (hu : sphereSecondRe p ≤ 4 / 5)
     (hh : RadialBand.height p ≤ -(7 / 8 : ℝ)) : p ∈ edgeParent := by
   have hs : ‖sphereFirst p.val‖ ^ 2 ≤ 1 / 16 := by
     rw [height_eq_of_first] at hh
@@ -45,14 +45,14 @@ theorem mem_edgeParent_of_STR {p : Wc.Carrier} (hu : uW_STR p ≤ 4 / 5)
 
 theorem fibreSet_sub_hdisk {τ : ℝ} (hτ : τ = 0 ∨ τ = 1) : fibreSet τ ⊆ hdisk := by
   rintro y ⟨hy, ht, hs⟩
-  refine ⟨(t_zero_or_one_iff_STR hy).1 (by rw [ht]; exact hτ), ?_⟩
+  refine ⟨(tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths hy).1 (by rw [ht]; exact hτ), ?_⟩
   rw [height_eq_of_first]
   linarith
 
 theorem hdisk_sub_fibreSet {y : Wc.Carrier} (hy : y ∈ hdisk) :
     ∃ τ : ℝ, (τ = 0 ∨ τ = 1) ∧ y ∈ fibreSet τ := by
-  have hp : y ∈ edgeParent := mem_edgeParent_of_STR hy.1.le hy.2
-  refine ⟨tOf (sphereSecond y.val), (t_zero_or_one_iff_STR hp).2 hy.1, hp, rfl, ?_⟩
+  have hp : y ∈ edgeParent := mem_edgeParent_of_sphereSecondRe_le_and_height_le hy.1.le hy.2
+  refine ⟨tOf (sphereSecond y.val), (tOf_eq_zero_or_one_iff_sphereSecondRe_eq_four_fifths hp).2 hy.1, hp, rfl, ?_⟩
   have h := hy.2
   rw [height_eq_of_first] at h
   linarith
@@ -64,7 +64,7 @@ theorem rows_disk (c : rows.edge.Base) :
   disk_eq ballZeroDomainsL c
 
 theorem rows_residualSet_ball :
-    rows.slimPieces.residualSet ballRes = {p | uW_STR p = 4 / 5} :=
+    rows.slimPieces.residualSet ballRes = {p | sphereSecondRe p = 4 / 5} :=
   residualSet_ball
 
 theorem rows_residualSet_cusp :
@@ -100,7 +100,7 @@ theorem horizontalDisks : rows.edge.horizontalDisks = hdisk := by
 
 theorem relInt_hdisk :
     relInt slimPieces.boundaryM2 hdisk =
-      {p | p ∈ slimPieces.boundaryM2 ∧ uW_STR p = 4 / 5 ∧
+      {p | p ∈ slimPieces.boundaryM2 ∧ sphereSecondRe p = 4 / 5 ∧
         RadialBand.height p < -(7 / 8 : ℝ)} := by
   ext p
   constructor
@@ -124,7 +124,7 @@ theorem relInt_hdisk :
     refine mem_interior.2 ⟨{x : slimPieces.boundaryM2 |
       RadialBand.height x.val < -(7 / 8 : ℝ)}, ?_, ?_, hlt⟩
     · intro x hx
-      have hxA : x.val ∈ ({p | uW_STR p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
+      have hxA : x.val ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
           Set Wc.Carrier) := (Set.ext_iff.1 boundaryM2_eq x.val).1 x.2
       rcases hxA with hxu | hxc
       · exact ⟨hxu, hx.le⟩
@@ -170,7 +170,7 @@ def faces : JunctionFaceFacts74 (stageGeometry ballZeroDomainsL)
         obtain ⟨e, hp⟩ := mem_iUnion.1 hp
         obtain ⟨h, -⟩ := mem_iUnion.1 hp
         exact (ballRes_ne_cuspRes h).elim
-  frontier_M2 := frontier_M2_STR.trans boundaryM2_eq.symm
+  frontier_M2 := frontier_M2_eq_sphereSecondRe_level_union_height_level.trans boundaryM2_eq.symm
   region_boundary := by
     change (cutChoice ballZeroDomainsL).M₃ ∩ slimPieces.boundaryM2 =
       slimPieces.boundaryM2 \ relInt slimPieces.boundaryM2
@@ -181,7 +181,7 @@ def faces : JunctionFaceFacts74 (stageGeometry ballZeroDomainsL)
     · rintro ⟨⟨hu, h1, h2⟩, hbd⟩
       exact ⟨hbd, fun hn => absurd h1 (not_le.2 hn.2.2)⟩
     · rintro ⟨hbd, hn⟩
-      have hbd' : p ∈ ({p | uW_STR p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
+      have hbd' : p ∈ ({p | sphereSecondRe p = 4 / 5} ∪ {p | RadialBand.height p = -(1 / 4 : ℝ)} :
           Set Wc.Carrier) := (Set.ext_iff.1 boundaryM2_eq p).1 hbd
       refine ⟨?_, hbd⟩
       rcases hbd' with hu | hc
@@ -189,7 +189,7 @@ def faces : JunctionFaceFacts74 (stageGeometry ballZeroDomainsL)
         refine ⟨hu.le, ?_, hh.le⟩
         by_contra hlt
         exact hn ⟨hbd, hu, not_le.1 hlt⟩
-      · have hu : uW_STR p < 4 / 5 := uW_lt_kap_of_height hc
+      · have hu : sphereSecondRe p < 4 / 5 := uW_lt_kap_of_height hc
         have hh : RadialBand.height p = -(1 / 4 : ℝ) := hc
         exact ⟨hu.le, by rw [hh]; norm_num, hh.le⟩
   slim_M2 := by

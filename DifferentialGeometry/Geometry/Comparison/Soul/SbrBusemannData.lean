@@ -5,7 +5,7 @@ import DifferentialGeometry.Geometry.Comparison.Soul.SoulConvexCore
 
 set_option autoImplicit false
 
-open DifferentialGeometry.Geometry.Topology (geodesicSegment_eqOn_intrinsic)
+open DifferentialGeometry.Geometry.Topology (exists_intrinsicGeodesic_eqOn_of_isGeodesicOn)
 
 noncomputable section
 
@@ -211,7 +211,7 @@ theorem isTotallyConvex_busemann_sublevel
   rcases hab.eq_or_lt with rfl | hab
   · have ht' : t = a := le_antisymm ht.2 ht.1
     simpa only [ht'] using ha
-  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ := exists_intrinsicGeodesic_eqOn_of_isGeodesicOn g hEnorm hab hgeo hcont
   have hleft : busemann c (intrinsicGeodesic g hEnorm q v (a - r)) ≤ k := by
     simpa only [mem_ofPred_eq, heq (left_mem_Icc.mpr hab.le)] using ha
   have hright : busemann c (intrinsicGeodesic g hEnorm q v (b - r)) ≤ k := by

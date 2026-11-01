@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleCornerLabelsG6C
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCircleFibreTubeG6C
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsV32OBD
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGeometricExportsWithCircleCorners
 
 set_option autoImplicit false
 

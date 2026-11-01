@@ -126,7 +126,7 @@ theorem raisedKoszul_order0sup_jetL2_succ
           10 * R ^ 2 := by
       intro n hn
       have hni : n ≤ i := by have := Finset.mem_range.mp hn; omega
-      have h3a := raisedKoszul_norm_iteratedCovGrad_eq_koszul (I := I) g₀ g₁ P htie n
+      have h3a := norm_iteratedCovGrad_raisedKoszul_eq_norm_iteratedCovGrad_koszulCovecCc (I := I) g₀ g₁ P htie n
       have h3b := koszul_l2_succ (I := I) (M := M) g₀ P n
       have hPn1 : ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ ≤ R := hPball (n + 1) (by omega)
       have hPn1sq : ‖iteratedCovGrad (I := I) g₀ 0 2 (n + 1) P‖ ^ 2 ≤ R ^ 2 :=

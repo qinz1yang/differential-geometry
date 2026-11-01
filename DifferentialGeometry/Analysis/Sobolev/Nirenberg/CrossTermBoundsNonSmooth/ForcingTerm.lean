@@ -79,7 +79,7 @@ theorem forcing_term_bound_nonsmooth_quantitative
   have h_v_test_support : tsupport v_test ⊆ Ω' :=
     nirenbergTestFunction_tsupport_subset_of_thickening (d := d) hh_support_in_Ω' k hh_le
   have h_v_test_memLp : MemLp v_test 2 (volume : Measure E) :=
-    memLp_two_v_test (d := d) hu_l2 hη hη_support k h
+    memLp_two_nirenbergTestFunction (d := d) hu_l2 hη hη_support k h
   have h_v_test_zero_outside : ∀ x ∉ Ω, v_test x = 0 := fun x hx =>
     image_eq_zero_of_notMem_tsupport
       (fun hy => hx (hΩ'_closure (subset_closure (h_v_test_support hy))))

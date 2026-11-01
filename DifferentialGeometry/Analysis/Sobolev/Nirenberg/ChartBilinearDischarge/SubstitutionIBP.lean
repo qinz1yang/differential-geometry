@@ -36,7 +36,7 @@ private local instance : BorelSpace M := ⟨rfl⟩
 local notation "EuclN" => EuclideanSpace ℝ (Fin (Module.finrank ℝ E))
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] in
-lemma exists_bound_of_contDiff_compactSupport
+lemma exists_abs_le_of_continuous_of_hasCompactSupport
     {η : EuclN → ℝ} (hη_cont : Continuous η) (hη_cs : HasCompactSupport η) :
     ∃ M_η : ℝ, 0 ≤ M_η ∧ ∀ x, |η x| ≤ M_η := by
   obtain ⟨C, hC⟩ := hη_cont.bounded_above_of_compact_support hη_cs
@@ -59,7 +59,7 @@ private lemma exists_bound_partial_eta
   have h_partial_eta_cs : HasCompactSupport
       (fun z : EuclN => (fderiv ℝ η z) (EuclideanSpace.single j 1)) :=
     hη_cs.fderiv_apply (𝕜 := ℝ) (EuclideanSpace.single j 1)
-  exact exists_bound_of_contDiff_compactSupport h_partial_eta_cont
+  exact exists_abs_le_of_continuous_of_hasCompactSupport h_partial_eta_cont
     h_partial_eta_cs
 
 omit [NeZero (Module.finrank ℝ E)] in
@@ -145,7 +145,7 @@ private lemma F_ij_extended_memLp
     (F_ij_memLp_restrict (I := I) (M := M) D hK_0_compact h_thick i j)
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma u_chart_indicator_memLp
+lemma memLp_indicator_uChart_of_cthickening_subset
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -165,7 +165,7 @@ lemma u_chart_indicator_memLp
     D.u_chart_memLp_weighted h_thick_compact h_thick_meas h_thick
 
 omit [NeZero (Module.finrank ℝ E)] in
-lemma weak_partial_indicator_memLp
+lemma memLp_indicator_weakPartial_of_cthickening_subset
     [I.Boundaryless] [T2Space M] [SigmaCompactSpace M] [CompactSpace M]
     {g : SmoothRiemannianMetric I M} {α : M}
     (D : ChartBilinearH1ComplData (I := I) (M := M) g α)
@@ -261,16 +261,16 @@ private lemma testFactorExtended_memLp_two
   classical
   have hη_cont : Continuous η := hη.continuous
   obtain ⟨M_η, hM_η_nn, hM_η_bd⟩ :=
-    exists_bound_of_contDiff_compactSupport hη_cont hη_support
+    exists_abs_le_of_continuous_of_hasCompactSupport hη_cont hη_support
   obtain ⟨M_dη, hM_dη_nn, hM_dη_bd⟩ :=
     exists_bound_partial_eta hη hη_support j
   have h_top_ne_zero : ((⊤ : ℕ∞) : WithTop ℕ∞) ≠ 0 := by decide
   have h_partial_eta_cont : Continuous
       (fun z : EuclN => (fderiv ℝ η z) (EuclideanSpace.single j 1)) :=
     (hη.continuous_fderiv h_top_ne_zero).clm_apply continuous_const
-  have hu_ext_lp := u_chart_indicator_memLp (I := I) (M := M) D
+  have hu_ext_lp := memLp_indicator_uChart_of_cthickening_subset (I := I) (M := M) D
     hK_0_compact h_thick
-  have hwp_ext_lp := weak_partial_indicator_memLp (I := I) (M := M) D
+  have hwp_ext_lp := memLp_indicator_weakPartial_of_cthickening_subset (I := I) (M := M) D
     hK_0_compact h_thick j
   have hdq_u_ext_lp : MemLp
       (DifferentialGeometry.Analysis.Sobolev.diffQuot

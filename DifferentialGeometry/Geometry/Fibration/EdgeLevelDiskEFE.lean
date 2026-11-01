@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketSmoothEFE
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarSmoothEmbedding
 import DifferentialGeometry.Geometry.Fibration.EdgeBuffer
 import DifferentialGeometry.Geometry.Fibration.EdgeBufferCollar
 import DifferentialGeometry.Geometry.Fibration.StageChainEdpBlocks
@@ -59,7 +59,7 @@ theorem mvfderiv_pair_apply {f h : M → ℝ} {x : M}
   have hfun : (fun z => (f z, h z)) = fun z => ℓ (edgeReferenceCoordinates ![f, h] z) := by
     funext z
     rfl
-  rw [hfun, mvfderiv_clm_comp_apply_EDPE ℓ hχ W]
+  rw [hfun, mvfderiv_clm_comp_apply_of_mdifferentiableAt ℓ hχ W]
   have h0 := edgeReferenceCoordinates_derivative hGc W 0
   have h1 := edgeReferenceCoordinates_derivative hGc W 1
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
@@ -249,7 +249,7 @@ theorem LocalChartFamilyWithZeroCurvatureAndEdgeSections.edge_levelDisk
   have hface : ∀ τ ∈ Icc (0 : ℝ) 1, ∀ y ∈ (O : Set X), η y - τ * a = 0 → H₀ y = 4 * Δ →
       Surjective (mfderiv 𝓘(ℝ, E3) 𝓘(ℝ, ℝ × ℝ) (fun z => (η z - τ * a, H₀ z)) y) := by
     intro τ hτ y hy _ hT4
-    have ht4 : L.edge.smoothing y / ρ y = 4 * Δ := (edgeRowHeight_eq_four_iff_EDP3 hΔ0).mp hT4
+    have ht4 : L.edge.smoothing y / ρ y = 4 * Δ := (edgeRowHeight_eq_four_mul_iff hΔ0).mp hT4
     obtain ⟨-, -, hsurj, -⟩ := L.edge.collar_height_conorm hγc hγc1 hβc1 hΔ0 hj hy.1 hy.2.1
       (by linarith) (by linarith)
     refine surjective_mfderiv_pair (f := fun z => η z - τ * a) (h := H₀)

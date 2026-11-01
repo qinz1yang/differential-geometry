@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcTraceManifold
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleFaceResidual
 
 set_option autoImplicit false
@@ -171,13 +171,13 @@ theorem CircleRestrictionLink.fibre_eq (Lk : CircleRestrictionLink Rw.circle cir
     change Rw.circle.proj ⟨z, hx⟩ = Lk.ι c
     rw [hpx, show circ.proj z = c from hz]
 
-variable {GF : GlobalFaceFunctionsV2 Rw} {Lk : CircleRestrictionLink Rw.circle circ}
+variable {GF : GlobalFaceFunctionsWithLocalCorners Rw} {Lk : CircleRestrictionLink Rw.circle circ}
 
-theorem GlobalFaceLinkV2.defining_eq_fn (Gk : GlobalFaceLinkV2 GF circ Lk) (f : GF.Face)
+theorem GlobalFaceLinkWithCorners.defining_eq_fn (Gk : GlobalFaceLinkWithCorners GF circ Lk) (f : GF.Face)
     (c : circ.Base) : circ.defining (Gk.faceIndex.symm f) c = GF.fn f (Lk.ι c) := by
   rw [Gk.defining_eq, Equiv.apply_symm_apply]
 
-theorem GlobalFaceLinkV2.mem_cornerBase_iff_GARC (Gk : GlobalFaceLinkV2 GF circ Lk)
+theorem GlobalFaceLinkWithCorners.mem_cornerBase_iff (Gk : GlobalFaceLinkWithCorners GF circ Lk)
     {c : circ.Base} :
     c ∈ circ.cornerBase ↔ Lk.ι c ∈ Rw.circle.cbase := by
   rw [circ.cornerBase_eq, GF.base_eq]
@@ -190,7 +190,7 @@ theorem GlobalFaceLinkV2.mem_cornerBase_iff_GARC (Gk : GlobalFaceLinkV2 GF circ 
     rw [Gk.defining_eq]
     exact h.2 _
 
-theorem GlobalFaceLinkV2.mem_traceSet_iff_GARC (Gk : GlobalFaceLinkV2 GF circ Lk)
+theorem GlobalFaceLinkWithCorners.mem_traceSet_iff (Gk : GlobalFaceLinkWithCorners GF circ Lk)
     {l : Fin circ.definingCount} {c : circ.Base} :
     c ∈ circ.traceSet l ↔ c ∈ circ.cornerBase ∧
       circ.fibre c ⊆ circleFaceSet Rw.slim Rw.edge (Gk.faceOfDefining l) := by
@@ -199,7 +199,7 @@ theorem GlobalFaceLinkV2.mem_traceSet_iff_GARC (Gk : GlobalFaceLinkV2 GF circ Lk
       Lk.ι c ∈ Rw.baseTrace (GF.actualFace (Gk.faceIndex l)) := by
     rw [hface]
   change (c ∈ circ.cornerBase ∧ circ.defining l c = 0) ↔ _
-  rw [Gk.defining_eq, Gk.mem_cornerBase_iff_GARC, ← Lk.fibre_eq]
+  rw [Gk.defining_eq, Gk.mem_cornerBase_iff, ← Lk.fibre_eq]
   exact hmem
 
 end Trace

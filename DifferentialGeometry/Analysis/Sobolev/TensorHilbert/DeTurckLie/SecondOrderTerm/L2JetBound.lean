@@ -84,16 +84,16 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_jetL2_perOrde
     exact hQ T T' hδ_le hδ hδ'_le hδ' hTball hT'ball i hi s hs
   have hA : ‖iteratedCovGrad (I := I) g₀ 4 2 i
       (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermA)‖ ^ 2 ≤ Q i := by
-    rw [lieTrace_reindex (I := I) (M := M) g₀ g₁
+    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-        (trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
+        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
       norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
     exact hH
   have hAT : ‖iteratedCovGrad (I := I) g₀ 4 2 i
       (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ deTurckLieSecondOrderDivSlotPermAT)‖ ^ 2 ≤ Q i := by
-    rw [lieTrace_reindex (I := I) (M := M) g₀ g₁
+    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-        (trace_perm_comp deTurckLieSecondOrderDivSlotPermAT),
+        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT),
       norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq]
     exact hH
   have hdecomp : iteratedCovGrad (I := I) g₀ 4 2 i
@@ -149,17 +149,17 @@ theorem deTurckLieSecondOrderPrincipalCoeff_metricPerturbationPath_riemannianFib
   have hA : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA).toSection x) ≤ Λcom := by
-    rw [lieTrace_reindex (I := I) (M := M) g₀ g₁
+    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermA (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermA)
-        (trace_perm_comp deTurckLieSecondOrderDivSlotPermA),
+        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermA),
       riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq]
     exact hH
   have hAT : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
       ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT).toSection x) ≤ Λcom := by
-    rw [lieTrace_reindex (I := I) (M := M) g₀ g₁
+    rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁
         deTurckLieSecondOrderDivSlotPermAT (traceHessianSlotPerm⁻¹ * deTurckLieSecondOrderDivSlotPermAT)
-        (trace_perm_comp deTurckLieSecondOrderDivSlotPermAT),
+        (traceHessianSlotPerm_inv_mul_apply deTurckLieSecondOrderDivSlotPermAT),
       riemannianFiberNormSq_toSection_reindexCoefficientInputSlots_eq]
     exact hH
   have hsec : (deTurckLieSecondOrderPrincipalCoeff (I := I) g₀ g₁).toSection x

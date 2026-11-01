@@ -2,7 +2,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSides
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.NormRimShrink
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleSeamSidesApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CycleSeamSidesApplications
 
 set_option autoImplicit false
 

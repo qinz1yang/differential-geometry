@@ -106,7 +106,7 @@ theorem eventually_localKappa_base (d : Pre841Data H t y R hR) (A : ℝ) :
 
 end Pre841Data
 
-theorem nonempty_pre841_iff_tracedKappa_C11K {H : ℕ → ObservedHistory.{u}}
+theorem nonempty_nativeDataWithTracedKappa_iff {H : ℕ → ObservedHistory.{u}}
     {t : ∀ n, Icc (0 : ℝ) (H n).horizon} {y : ∀ n, ((H n).stageAt (t n)).Carrier}
     {R : ℕ → ℝ} (hR : ∀ n, 0 < R n) :
     Nonempty (Pre841Data H t y R hR) ↔

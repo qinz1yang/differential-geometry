@@ -47,7 +47,7 @@ private theorem curvCovDeriv_pullbackMetricCross_apply
         curvStep_eq_covStep (I := I) (M := M)
           (Diffeomorph.pullbackMetricCross g Phi) m,
         curvStep_eq_covStep (I := J) (M := N) g m]
-      exact DifferentialGeometry.Geometry.Tensor.cov_step_pullback_aux g Phi
+      exact DifferentialGeometry.Geometry.Tensor.cov_step_pullback_metric g Phi
         (curvCovDeriv (I := I) (M := M) (Diffeomorph.pullbackMetricCross g Phi) m)
         (curvCovDeriv (I := J) (M := N) g m) ih x v
 

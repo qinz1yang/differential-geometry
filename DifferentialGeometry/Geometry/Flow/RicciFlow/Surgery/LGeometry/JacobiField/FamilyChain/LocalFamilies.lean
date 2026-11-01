@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.SmoothFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.EndpointAgreement
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.LCurveFamilyAgreement
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.JacobiField.FamilyChain.VariationFields
 
 set_option autoImplicit false
@@ -16,7 +16,7 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 
 open private exists_mem_Ioo_not_mem_range exists_stage_nhds from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 open private exists_stage_of_le LWindowChain.exists_contMDiff_eqOn LWindowChain.mem_regularizedStage_Ioo' mem_Ioo_of_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.IndexForm.WindowChain
 
 universe u
@@ -71,10 +71,10 @@ private theorem exists_base_family (hw : 0 < w) (Z₀ : H.historyLExpDomain hle 
   obtain ⟨k₀, η, hη, -, hηk⟩ := exists_stage_nhds hc₁.1 hc₁0 hc₁h hne
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hk₀d : T - c₁ ^ 2 ∈ H.stageDomain k₀ := H.mem_stageDomain_of_mem_Ioo hkc
-  have hlo₀k₀ : lo₀ ≤ k₀ := le_of_mem_stageDomain W₀.lower hk₀d
+  have hlo₀k₀ : lo₀ ≤ k₀ := stageIndex_le_of_mem_stageDomain_of_le W₀.lower hk₀d
     (sub_le_sub_left (pow_le_pow_left₀ hc₁.1.le hc₁b.le 2) T)
   have hfk₀ : first ≤ k₀ := first_le_of_mem_stageDomain hc₁.1.le hc₁w.le hgeo₀.1 hk₀d
-  have hk₀l : k₀ ≤ last := le_of_mem_stageDomain hk₀d hT0 (by nlinarith)
+  have hk₀l : k₀ ≤ last := stageIndex_le_of_mem_stageDomain_of_le hk₀d hT0 (by nlinarith)
   let e := (W₀.localDiffeomorph ⟨last, W₀.le, le_rfl⟩).mfderivToContinuousLinearEquiv
     (by simp) x
   let L : ThreeSpace →L[ℝ] ThreeSpace :=
@@ -230,13 +230,13 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
   have hhi'm := H.activeStage_mem ⟨_, hmem⟩
   have hW0 := W.nonneg
   have hb'0 : 0 < b' := by linarith only [hb', hx0, hxy, he0]
-  have h1 : lo ≤ lo' := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain W.lower hlo'm
+  have h1 : lo ≤ lo' := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le W.lower hlo'm
     (sub_le_sub_left (pow_le_pow_left₀ hb'0.le hWb.le 2) T)
   have h2 : H.activeStage ⟨_, hmem⟩ ≤ hi :=
-    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hhi'm W.upper
+    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hhi'm W.upper
       (sub_le_sub_left (pow_le_pow_left₀ W.nonneg hWa.le 2) T)
   have h3 : lo' ≤ H.activeStage ⟨_, hmem⟩ :=
-    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hlo'm hhi'm
+    _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hhi'm
       (sub_le_sub_left (pow_le_pow_left₀ ha'0.le hab'.le 2) T)
   let W' := W.restrict h1 h2 h3 hWa.le hab' hWb.le hhi'm hlo'm
   set r := ε / 4 with hr
@@ -277,11 +277,11 @@ theorem familyPiece_of_window {fst : Fin (H.eventCount + 1)} (hfst : first ≤ f
       ⟨(regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans ht.1,
         ht.2.trans (regularizedStageEnd_le_of_le hb'0.le hWb.le j.val)⟩).symm
   · intro j hj
-    exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hlo'm hj
+    exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hj
       (sub_le_sub_left (pow_le_pow_left₀ (hx0.le.trans hxy.le)
         (by linarith only [hb', he0]) 2) T)
   · intro j hj
-    exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hj hhi'm
+    exact _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hj hhi'm
       (sub_le_sub_left (pow_le_pow_left₀ ha'0.le (by linarith only [ha', hε0]) 2) T)
   · exact hrep Z hZ ⟨j.val, h1.trans j.property.1, j.property.2.trans h2⟩ s ⟨hs.1.1,
       (regularizedStageStart_le_of_le W.nonneg hWa.le j.val).trans_lt hs.2.1,
@@ -319,9 +319,9 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
   have hb'c : b' < c₁ := by linarith only [hb', hec]
   obtain ⟨lo', hlo'm, hfst'⟩ := exists_stage_of_le (b := b') hT hvf hb'0.le
     (by linarith only [hb', hyv, hest]) hv
-  have h1 : lo₀ ≤ lo' := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain W₀.lower hlo'm
+  have h1 : lo₀ ≤ lo' := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le W₀.lower hlo'm
     (sub_le_sub_left (pow_le_pow_left₀ hb'0.le (hb'c.trans hc₁b).le 2) T)
-  have h3 : lo' ≤ last := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hlo'm hT (sub_le_self _ (sq_nonneg b'))
+  have h3 : lo' ≤ last := _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hT (sub_le_self _ (sq_nonneg b'))
   let W' := W₀.restrict h1 le_rfl h3 ha₀.le hb'0 (hb'c.trans hc₁b).le (by simpa using hT) hlo'm
   obtain ⟨-, δ, hδ, -, -, -, hIoo⟩ := exists_bump_eq_one hK hb'0.le
     (fun s hs => hIccK ⟨hs.1, hs.2.trans (hb'c.trans hc₁b).le⟩)
@@ -335,10 +335,10 @@ theorem exists_base_cover {fst : Fin (H.eventCount + 1)} (hfst : first ≤ fst)
     Icc_subset_Icc (by change 0 ≤ x; exact hx0)
       (by change y ≤ b'; linarith only [hb', he0]),
     fun h => by change 0 < x; exact h, fun _ => by change y < b'; linarith only [hb', he0], ?_,
-    fun j hj => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hlo'm hj
+    fun j hj => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hj
       (sub_le_sub_left (pow_le_pow_left₀ (hx0.trans hxy.le)
         (by linarith only [hb', he0]) 2) T),
-    fun j hj => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.le_of_mem_stageDomain hj hT (sub_le_self _ (sq_nonneg x)), hV, hZ₀V,
+    fun j hj => _root_.DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hj hT (sub_le_self _ (sq_nonneg x)), hV, hZ₀V,
     hK.inter isOpen_Ioo,
     fun s hs => ⟨hIccK ⟨hx0.trans hs.1, hs.2.trans (by linarith only [hb', he0, hb'c, hc₁b])⟩,
       by linarith only [hx0, hδ, hs.1], by linarith only [hb', he0, hs.2]⟩,

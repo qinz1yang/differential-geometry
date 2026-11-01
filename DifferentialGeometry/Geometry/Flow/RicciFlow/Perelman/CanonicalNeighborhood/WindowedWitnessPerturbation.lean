@@ -281,7 +281,7 @@ theorem eventually_strict_weighted_error_norm_on_scaled_ball_of_uniform_perturba
     (continuous_fst.tendsto w).comp hwlim
   have hylim : Tendsto (fun n => y (phi n)) atTop (𝓝 w.2) :=
     (continuous_snd.tendsto w).comp hwlim
-  have hwball := Geometry.Metric.scaled_closedBall_mem_of_limit (g 0) (fun n => center (pick n))
+  have hwball := Geometry.Metric.mem_riemannianClosedBallOf_scaleMetric_of_tendsto (g 0) (fun n => center (pick n))
     (fun n => y (phi n)) (hcenter.comp hpick) hylim (fun n => c (pick n))
     (fun n => hc (pick n)) hc₀ (hclim.comp hpick) R (fun n => hy (phi n))
   obtain ⟨V, hV, hwV, hVt, hgram, hA, hB⟩ := hregular w.2 hw.2
@@ -369,12 +369,12 @@ private theorem pullback_tower_chart_eq {D : RealTimeInterval}
       OpenPartialHomeomorph.subtypeRestr_source] at hxlocal
     exact hxlocal
   have hxcoe : (x : N) = (extChartAt I3 (p : N)).symm z :=
-    openRestrictionVolume_inverse_chart U p hz
+    extChartAt_subtype_symm_eq U p hz
   let vU : Fin 2 → TangentSpace I3 x := fun j => chartBasisVecFiber (I := I3) p (slots j) x
   let v : Fin 2 → TangentSpace I3 (x : N) :=
     fun j => chartBasisVecFiber (I := I3) (p : N) (slots j) (x : N)
   have hvv : ∀ j, vU j = v j := fun j =>
-    chartBasisVec_open U p x hxchart (slots j)
+    chartBasisVecFiber_open U p x hxchart (slots j)
   rw [← (hC q τ hτ x).1]
   rw [← hxcoe]
   have heq := scalar_time_towers_eq (uniqueDiffOn_Icc hcb)

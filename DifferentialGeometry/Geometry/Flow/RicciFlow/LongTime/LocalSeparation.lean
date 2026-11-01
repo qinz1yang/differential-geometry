@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.AdapterAgeObject
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotLocalP6HN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalizedCapWindowAbsence
 
 set_option autoImplicit false
 

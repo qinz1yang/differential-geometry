@@ -1176,7 +1176,7 @@ theorem radialJacobi_fin_le_of_scaled_radius
     hderivRadius hx hscaledSmall hinit hmodel hxrad
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_fin_le_rm04_at
+theorem exists_radius_radialJacobi_basis_sqrt_inner_le_at_one
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -1274,7 +1274,7 @@ theorem exists_fin_le_rm04
         Real.sqrt (g.inner (expMap (I := I) g p (show TangentSpace I p from x))
           (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) 1)
           (radialJacobiField (I := I) g p x ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) k) 1)) ≤ B := by
-  obtain ⟨r, hr, h⟩ := exists_fin_le_rm04_at (I := I) g p
+  obtain ⟨r, hr, h⟩ := exists_radius_radialJacobi_basis_sqrt_inner_le_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b A B ha hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hγ ι _ _ _ hcard F hpar hON hFdiff hinit hmodel hxrad
@@ -1282,7 +1282,7 @@ theorem exists_fin_le_rm04
     (fun _ _ => hγ.contMDiffAt) hcard F hpar hON hFdiff hinit hmodel hxrad
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-theorem exists_dir_ge_rm04_at
+theorem exists_radius_radialJacobi_directional_inner_ge_at_one
     (g : SmoothRiemannianMetric I M)
     (p : M) :
     ∃ r : Real, 0 < r ∧ ∀ x : E, ‖x‖ < r →
@@ -1401,7 +1401,7 @@ theorem exists_dir_ge_rm04
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1)
           (radialJacobiField (I := I) g p x
             (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i) 1) := by
-  obtain ⟨r, hr, h⟩ := exists_dir_ge_rm04_at (I := I) g p
+  obtain ⟨r, hr, h⟩ := exists_radius_radialJacobi_directional_inner_ge_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b B ha hB hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hγ ι _ _ _ hcard F hpar hON hFdiff hmodel hxrad

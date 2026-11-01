@@ -578,7 +578,7 @@ theorem tensorCovDerivAt_operatorFieldApplication_eq (g : SmoothRiemannianMetric
 
 omit [BoundarylessManifold I M] [CompleteSpace E] [CompactSpace M] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem curry_covGrad_apply_eq (g : SmoothRiemannianMetric I M) (r s : ℕ)
+theorem tensor0SCurry_covGrad_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (W : SmoothCcTensor g r s) (x : M) (d : Tensor0SSpace r I x) (v0 : E) :
     (tensor0SCurry (I := I) (M := M) (𝕜 := ℝ) s x)
         ((show Tensor0SSpace r I x →L[ℝ] Tensor0SSpace (s + 1) I x from
@@ -604,7 +604,7 @@ theorem tensor0S_curry_covGrad_operatorFieldApplication_eq (g : SmoothRiemannian
         ((tangentSpaceModelContinuousLinearEquiv (I := I) x).symm v0) =
       (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from
         tensorCovDerivAt (I := I) (M := M) g 0 r W x v0) d := by
-  exact curry_covGrad_apply_eq (I := I) (M := M) g 0 r W x d v0
+  exact tensor0SCurry_covGrad_apply (I := I) (M := M) g 0 r W x d v0
 
 omit [CompleteSpace E] [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
@@ -645,9 +645,9 @@ theorem covGrad_operatorFieldApply_eq (g : SmoothRiemannianMetric I M) (r s : �
   intro u
   obtain ⟨v0, rfl⟩ := (tangentSpaceModelContinuousLinearEquiv (I := I) x).symm.surjective u
   rw [ContinuousLinearMap.add_apply,
-    curry_covGrad_apply_eq (I := I) (M := M) g 0 s
+    tensor0SCurry_covGrad_apply (I := I) (M := M) g 0 s
       (operatorFieldApply (I := I) (M := M) g r s Φ W) x d v0,
-    curry_covGrad_apply_eq (I := I) (M := M) g r s Φ x
+    tensor0SCurry_covGrad_apply (I := I) (M := M) g r s Φ x
       ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace r I x from W.toSection x) d) v0,
     slotExtendFib_apply, ContinuousLinearEquiv.apply_symm_apply,
     ContinuousLinearMap.comp_apply,

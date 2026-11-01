@@ -26,7 +26,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] LocalChartPackets.instMetricN LocalChartPackets.instChartedN
   LocalChartPackets.instMetricC
 
-theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem chart_comparison_family {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
     ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -62,14 +62,14 @@ theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
         (∀ j (hj : j ∈ P.slim.centres), (tsupport (P.slim.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
           ∃ A : ℝ² →L[ℝ] E1, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
             (∀ x, dist x i < 1000 * ρ i →
-              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j x) -
+              ‖(ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j x) -
                 A (circleRaw P.toLocalChartPackets i x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ <
+                (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ <
                 θ ^ 2 / 1000) ∧
             ∀ x ∈ ball i (10 * ρ i),
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 ((P.slim.centre j hj).coord x) -
                   A (cgpCircleCoord P.toLocalChartFamily i hi x) -
-                  (ρ j / ρ i) • EuclideanSpace.single 0 (slimRaw_KA3 P.toLocalChartFamily j i)‖ ≤
+                  (ρ j / ρ i) • EuclideanSpace.single 0 (slimRawFirstCoord P.toLocalChartFamily j i)‖ ≤
                 θ / 2 ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x,
                 ‖(ρ j / ρ i) • EuclideanSpace.single 0
@@ -118,7 +118,7 @@ theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
   obtain ⟨σ1, hσ1, hσ11, η21, hη21, γ01, hγ01, hcirc⟩ := circle_row hθ hθ1 hν hν1
   obtain ⟨σ2, hσ2, -, γ02, hγ02, hslim⟩ := slim_constant_comparison hθ hθ1 hν hν1
   obtain ⟨σ3, hσ3, -, γ03, hγ03, hedge⟩ := exists_edge_chart_comparison_of_circle_centre hθ hθ1 hν hν1
-  obtain ⟨σ4, hσ4, -, η24, hη24, γ04, hγ04, η14, hη14, hzero⟩ := tcp03_zero_row hθ hθ1 hν hν1
+  obtain ⟨σ4, hσ4, -, η24, hη24, γ04, hγ04, η14, hη14, hzero⟩ := exists_coisometric_zero_comparison hθ hθ1 hν hν1
   set σ := min σ1 (min σ2 (min σ3 σ4)) with hσdef
   have hσ0 : 0 < σ := lt_min hσ1 (lt_min hσ2 (lt_min hσ3 hσ4))
   have hσle1 : σ ≤ σ1 := min_le_left _ _
@@ -156,14 +156,14 @@ theorem tcp03_full_row_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0
     exact ⟨A, hA, fun x hx => (hR x hx).trans hθ2, hTC⟩
   · obtain ⟨A, hA, hR, hTC⟩ := hZrow k hk hm
     refine ⟨A, hA, fun x hx => ?_, fun x hx => ?_⟩
-    · rw [single_three_term_PKG]
+    · rw [single_mul_sub_clm_sub_single]
       exact (hR x hx).trans hθ2
     · obtain ⟨hv, hd⟩ := hTC x hx
       refine ⟨?_, hd⟩
-      rw [single_three_term_PKG]
+      rw [single_mul_sub_clm_sub_single]
       exact hv
 
-theorem tcp03_full_row_strict_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
+theorem chart_comparison_family_strict {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν)
     (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧
     ∀ Δ : ℝ, 3 ≤ Δ → ∃ η₁ : ℝ, 0 < η₁ ∧
@@ -212,7 +212,7 @@ theorem tcp03_full_row_strict_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (
                     mvfderiv 𝓘(ℝ, E3) (P.zero.zero k hk).radial x w) -
                   A (mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) x w)‖ <
                 θ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
-  obtain ⟨σ, hσ, hσ1, η₂, γ₀, hη₂, hγ₀, hrow⟩ := tcp03_full_row_PKG hθ hθ1 hν hν1
+  obtain ⟨σ, hσ, hσ1, η₂, γ₀, hη₂, hγ₀, hrow⟩ := chart_comparison_family hθ hθ1 hν hν1
   refine ⟨σ, hσ, hσ1, η₂, γ₀, hη₂, hγ₀, fun Δ hΔ => ?_⟩
   obtain ⟨η₁, hη₁, hrow'⟩ := hrow Δ hΔ
   refine ⟨η₁, hη₁, ?_⟩
@@ -226,15 +226,15 @@ theorem tcp03_full_row_strict_PKG {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (
   refine ⟨fun j hj hm => ?_, fun j hj hm => ?_, fun j hj hm => ?_, fun k hk hm => ?_⟩
   · obtain ⟨A, hA, -, hTC⟩ := hC j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hS j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hE j hj hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
   · obtain ⟨A, hA, -, hTC⟩ := hZ k hk hm
     exact ⟨A, hA, fun x hx w hw =>
-      lt_of_le_half_mul_sqrt_PKG hθ (hq x w hw) ((hTC x hx).2 w)⟩
+      lt_mul_sqrt_of_le_half_mul_sqrt hθ (hq x w hw) ((hTC x hx).2 w)⟩
 
 end DifferentialGeometry.Geometry.Collapse

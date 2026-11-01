@@ -95,7 +95,7 @@ private theorem aff_stageMetric_C11RD {K J : RetainedCoreHistory.{u}} {c : ℝ} 
       apply Fin.ext
       change offset + (i.val + 1) = offset + i.val + 1
       omega
-    have hmetric := heq_retainedCoreEvent_incoming_metric
+    have hmetric := incoming_metric_heq_of_retainedCoreEvent_heq
       (hstage i.castSucc) (by simpa only [hs] using hstage i.succ) (htime i.castSucc)
       (by simpa only [hs] using htime i.succ) (hevent i) (t + c)
     have key : HEq

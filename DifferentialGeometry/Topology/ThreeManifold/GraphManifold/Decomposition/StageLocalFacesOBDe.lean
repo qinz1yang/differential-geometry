@@ -21,7 +21,7 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-theorem localFaces_assemble_OBDe (F : JunctionFaceFacts74 A D R)
+theorem localFaces_assemble_of_neighbourSet (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -58,9 +58,9 @@ theorem localFaces_assemble_OBDe (F : JunctionFaceFacts74 A D R)
     ⟨c', hc', hnf, rfl⟩ | ⟨e, rfl⟩ | ⟨x₀, Fl, hx₀, hx₀F, hnoE⟩
   · exact R.localFaces_vertical F rimBase hrim hreg hsub hconstT hc' hnf
   · obtain ⟨b, U, heU, hb, hbreg, hCU, hNeq⟩ := hprim e
-    exact R.localFaces_corner_OBDe F cov hKR rimBase hrim hreg hsub hconstT e
+    exact R.localFaces_corner_of_neighbourSet F cov hKR rimBase hrim hreg hsub hconstT e
       (hconstH (F.horizontal e)) b U heU hb hbreg hCU hNeq
-  · exact R.localFaces_horizontal_OBDe F cov hKR Fl (hconstH Fl) hx₀ hx₀F hnoE
+  · exact R.localFaces_horizontal_of_neighbourSet F cov hKR Fl (hconstH Fl) hx₀ hx₀F hnoE
 
 end StageCutRows74
 

@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6BcadLateCgP6S3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6ClosureLateP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HUVGlobalCgP6S3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KRouteHIP6LT
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionCoeffP6M3
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstFailureP6FF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateSliceBoundedCurvatureComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateRecordPrefixReduction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GlobalCanonicalScalarControlWithVariableThreshold
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabHamiltonIveyParabolicRmControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SelectionCoefficient
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FirstFailingSlab
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

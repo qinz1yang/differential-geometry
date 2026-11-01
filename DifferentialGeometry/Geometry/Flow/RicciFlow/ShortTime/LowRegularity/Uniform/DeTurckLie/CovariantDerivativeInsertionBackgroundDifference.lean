@@ -196,7 +196,7 @@ theorem exists_uniform_deTurckLieCovariantDerivativeInsertionField_background_di
         (Equiv.refl _) R hR hP
   have hFixEq : Fix = -metricLoweredConnectionDifferenceCoefficient (I := I) g₀ gBase := by
     dsimp only [Fix]
-    rw [connLow_self_zero (I := I) g₀, zero_sub]
+    rw [metricLoweredConnectionDifferenceCoefficient_self_eq_zero (I := I) g₀, zero_sub]
   have hFix : (∑ i ∈ Finset.range 3,
       ‖iteratedCovGrad (I := I) g₀ 0 3 i Fix‖ ^ 2) ≤ F ^ 2 := by
     calc

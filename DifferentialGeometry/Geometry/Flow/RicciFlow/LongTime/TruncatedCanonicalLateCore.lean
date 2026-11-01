@@ -1,7 +1,7 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformTruncP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapContractsLocP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointFinalP6CK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointTruncP6KT2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBoundTruncated
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TruncatedJointCanonicalLateCore
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

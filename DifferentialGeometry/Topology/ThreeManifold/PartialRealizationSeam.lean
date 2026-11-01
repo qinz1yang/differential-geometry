@@ -319,7 +319,7 @@ abbrev assemblyCarrier (S : Finset G.Edge) : Type u :=
   (Σ v : G.Vertex, G.puncturedCarrier S v) ⊕
     (Σ f : {f : G.Edge // f ∈ S}, G.cylinderCarrier f.1)
 
-def stepAssemblyRel (S : Finset G.Edge) (e : G.Edge) :
+def stepGluingRel (S : Finset G.Edge) (e : G.Edge) :
     G.assemblyCarrier (insert e S) → G.assemblyCarrier (insert e S) → Prop :=
   fun x y =>
     (∃ z : S², x = Sum.inl ⟨G.endpoint e false,
@@ -336,21 +336,21 @@ def stepAssemblyRel (S : Finset G.Edge) (e : G.Edge) :
         G.flagBoundaryPoint (insert e S) e true z⟩)
 
 theorem stepRel_quot_mk_pointSet (S : Finset G.Edge) (e : G.Edge) :
-    Continuous (Quot.mk (G.stepAssemblyRel S e)) ∧
-      Function.Surjective (Quot.mk (G.stepAssemblyRel S e)) ∧
-      (∀ z : S², Quot.mk (G.stepAssemblyRel S e)
+    Continuous (Quot.mk (G.stepGluingRel S e)) ∧
+      Function.Surjective (Quot.mk (G.stepGluingRel S e)) ∧
+      (∀ z : S², Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e false,
             G.flagBoundaryPoint (insert e S) e false z⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel false)⟩)) ∧
-      (∀ z : S², Quot.mk (G.stepAssemblyRel S e)
+      (∀ z : S², Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel true)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e true,
             G.flagBoundaryPoint (insert e S) e true z⟩)) ∧
       (∀ p q : G.assemblyCarrier (insert e S),
-        Quot.mk (G.stepAssemblyRel S e) p = Quot.mk (G.stepAssemblyRel S e) q →
-          Relation.EqvGen (G.stepAssemblyRel S e) p q) :=
+        Quot.mk (G.stepGluingRel S e) p = Quot.mk (G.stepGluingRel S e) q →
+          Relation.EqvGen (G.stepGluingRel S e) p q) :=
   ⟨continuous_quot_mk, Quot.exists_rep, fun z => Quot.sound (Or.inl ⟨z, rfl, rfl⟩),
     fun z => Quot.sound (Or.inr (Or.inr (Or.inl ⟨z, rfl, rfl⟩))),
     fun _ _ h => Quot.eq.mp h⟩
@@ -421,11 +421,11 @@ theorem seamEquation_iff_boundaryGluing_rel (P : PartialRealization G (insert e 
 
 structure StepData (G : MarkedManifoldGraph.{u}) (S : Finset G.Edge) (e : G.Edge) where
   realization : ClosedOrientedManifold.{u} 3
-  quotient : Quot (G.stepAssemblyRel S e) ≃ₜ realization.Carrier
+  quotient : Quot (G.stepGluingRel S e) ≃ₜ realization.Carrier
   survivingFlag : (f : G.Edge) → (b : Bool) → f ∉ insert e S → MarkedBall realization
   survivingFlag_transport : ∀ (f : G.Edge) (b : Bool) (hf : f ∉ insert e S)
     (x : ClosedCell 3),
-    (survivingFlag f b hf).ball x = quotient (Quot.mk (G.stepAssemblyRel S e)
+    (survivingFlag f b hf).ball x = quotient (Quot.mk (G.stepGluingRel S e)
       (Sum.inl ⟨G.endpoint f b, G.flagBallPoint (insert e S) f b hf x⟩))
   survivingFlag_neighborhood_disjoint : ∀ (f f' : G.Edge) (b b' : Bool) (hf : f ∉ insert e S)
     (hf' : f' ∉ insert e S), (f, b) ≠ (f', b') →
@@ -439,24 +439,24 @@ variable (D : PartialRealization.StepData G S e)
 def partialRealization : PartialRealization G (insert e S) where
   realization := D.realization
   vertexPiece v :=
-    ⟨fun y => D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inl ⟨v, y⟩)),
+    ⟨fun y => D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inl ⟨v, y⟩)),
       D.quotient.continuous.comp ((continuous_quot_mk).comp
         (continuous_inl.comp continuous_sigmaMk))⟩
   cylinderPiece f hf :=
-    ⟨fun q => D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inr ⟨⟨f, hf⟩, q⟩)),
+    ⟨fun q => D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inr ⟨⟨f, hf⟩, q⟩)),
       D.quotient.continuous.comp ((continuous_quot_mk).comp
         (continuous_inr.comp continuous_sigmaMk))⟩
   survivingFlag f hf := D.survivingFlag f false hf
   covers x := by
     obtain ⟨s, hs⟩ := Quot.exists_rep (D.quotient.symm x)
-    have hx : D.quotient (Quot.mk (G.stepAssemblyRel S e) s) = x := by
+    have hx : D.quotient (Quot.mk (G.stepGluingRel S e) s) = x := by
       rw [hs, Homeomorph.apply_symm_apply]
     rcases s with p | q
     · refine Or.inl ⟨p.1, ⟨p.2, ?_⟩⟩
-      change D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inl ⟨p.1, p.2⟩)) = x
+      change D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inl ⟨p.1, p.2⟩)) = x
       exact hx
     · refine Or.inr ⟨q.1.1, q.1.2, ⟨q.2, ?_⟩⟩
-      change D.quotient (Quot.mk (G.stepAssemblyRel S e) (Sum.inr ⟨q.1, q.2⟩)) = x
+      change D.quotient (Quot.mk (G.stepGluingRel S e) (Sum.inr ⟨q.1, q.2⟩)) = x
       exact hx
   survivingFlag_neighborhood_disjoint f f' hf hf' hne :=
     D.survivingFlag_neighborhood_disjoint f f' false false hf hf'
@@ -466,16 +466,16 @@ theorem partialRealization_seamEquation :
     (D.partialRealization).SeamEquation e (Finset.mem_insert_self e S) := by
   constructor
   · intro z
-    have hq : Quot.mk (G.stepAssemblyRel S e)
+    have hq : Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel false)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e false, G.flagBoundaryPoint (insert e S) e false z⟩) :=
       Quot.sound (Or.inr (Or.inl ⟨z, rfl, rfl⟩))
     exact congrArg D.quotient hq
   · intro z
-    have hq : Quot.mk (G.stepAssemblyRel S e)
+    have hq : Quot.mk (G.stepGluingRel S e)
           (Sum.inr ⟨⟨e, Finset.mem_insert_self e S⟩, (z, tubeEndLevel true)⟩) =
-        Quot.mk (G.stepAssemblyRel S e)
+        Quot.mk (G.stepGluingRel S e)
           (Sum.inl ⟨G.endpoint e true, G.flagBoundaryPoint (insert e S) e true z⟩) :=
       Quot.sound (Or.inr (Or.inr (Or.inl ⟨z, rfl, rfl⟩)))
     exact congrArg D.quotient hq

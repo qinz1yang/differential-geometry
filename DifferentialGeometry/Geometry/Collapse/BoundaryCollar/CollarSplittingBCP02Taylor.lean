@@ -83,11 +83,11 @@ theorem CuspEmbedding.exists_height_of_geodesic (e : CuspEmbedding W g K δ X) {
   exact (ENNReal.ofReal_lt_ofReal_iff (by linarith only [mul_nonneg hR hℓ0, hRs])).mpr
     (by linarith only [hRt, hRs])
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem cusp_norm_hessian (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_norm_hessian (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {p : CuspHalfSpace} (hp : p ∈ cuspDomain)
     (h2 : 2 ≤ p.2.val 0) (h98 : p.2.val 0 ≤ 98) :
     (∀ u : TangentSpace W.model ((P.cusp.collar i).toFun p),
@@ -177,7 +177,7 @@ theorem cusp_norm_hessian (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤
     exact mul_le_mul_of_nonneg_right
       (mul_le_mul_of_nonneg_right (by norm_num : (3 / 2 : ℝ) ≤ 2) hu) hw'
 
-theorem cusp_taylor (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
+theorem cusp_taylor (P : BoundaryCollar W g K A w₀ ε) (hK : 1 ≤ K)
     (hε : ε ≤ 1 / 1000) (i : Fin P.cusp.count) {R a : ℝ} (hR : 0 < R) (c : ℝ → W.Carrier)
     (x₀ ℓ : ℝ) (hℓ : 0 < ℓ)
     (hc : ∀ t ∈ Icc x₀ (x₀ + ℓ), ContMDiffAt 𝓘(ℝ, ℝ) W.model 2 c t)
@@ -216,6 +216,6 @@ theorem cusp_taylor (P : BoundaryCollarPacket W g K A w₀ ε) (hK : 1 ≤ K)
       (a := a) hR c x₀ ℓ hℓ hc hgeo hband hspeed
     linarith only [h, hRℓ]
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

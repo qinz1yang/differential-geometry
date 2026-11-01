@@ -40,7 +40,7 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem chain_row :
-    (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st) ∧
+    (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecWithComparableRadii Γ Sg eg st) ∧
     ((∀ k : Fin 4, ContMDiff W.model
         𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
         (C.toChain.stage k)) ∧
@@ -135,7 +135,7 @@ theorem bases_row {Bs : Bases C.toChain}
     (∀ st : Fin 3, Bs.source st ⊆ {p | ENNReal.ofReal 5 < distanceToBoundary W g p}) :=
   ⟨⟨Bs.isOpen_source, Bs.image_eq, Bs.circle_source_eq, Bs.slim_source_eq, Bs.edge_source_eq,
       Bs.rank_eq⟩,
-    ⟨Bs.split.base_eq, Bs.split.final_factor, Bs.split.later_isEmbedding, Bs.later_injOn⟩,
+    ⟨Bs.split.base_eq, Bs.split.stageMap_eq_later_nativeStageMap, Bs.split.later_isEmbedding, Bs.later_injOn⟩,
     ⟨Bs.circle_localization, Bs.edge_localization, Bs.slim_localization⟩,
     ⟨Bs.circle_original_subset, Bs.edge_original_subset, Bs.slim_original_subset⟩,
     ⟨Bs.proper, WF.circle_fibre, WF.slim_fibre, WF.edge_fibre⟩,
@@ -144,7 +144,7 @@ theorem bases_row {Bs : Bases C.toChain}
 theorem row {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
     (
-      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecV3 Γ Sg eg st) ∧
+      (∀ st : Fin 3, DP.toBoundaryAugmentedData.EnhancedPlaneSpecWithComparableRadii Γ Sg eg st) ∧
       ((∀ k : Fin 4, ContMDiff W.model
           𝓘(ℝ, BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)) ∞
           (C.toChain.stage k)) ∧

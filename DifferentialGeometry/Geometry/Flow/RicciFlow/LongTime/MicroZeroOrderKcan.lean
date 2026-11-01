@@ -71,7 +71,7 @@ theorem hKcan_of_branches (Hp : DifferentialGeometry.RicciFlow.LongTime.Analytic
       (le_trans (le_max_left _ _) hΛy) hc z hz).trans
       (mul_le_mul_of_nonneg_right (le_max_left _ _) hR0)
 
-theorem micro_zero_order_of_kernel_v2_O14 (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
+theorem exists_metricScalarAt_le_div_sq_of_ballVolume_lower_bound_and_sectional_lower_bound (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurgeryProfile F δ)
     (hZ1 : ∀ w : ℝ, 0 < w → ∃ D : ℝ, 1 ≤ D ∧
       ∀ s : RegularSlice F.observation, ∀ (p : s.stage.Carrier) (ρ : ℝ), 0 < ρ →
         ρ ≤ Hp.parameters.neckRadius s.time →

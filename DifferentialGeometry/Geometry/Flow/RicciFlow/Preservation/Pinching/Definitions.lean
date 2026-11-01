@@ -577,7 +577,7 @@ private theorem sum_delta4
   classical
   apply Finset.sum_congr rfl
   intro I0 _
-  simp [prod_delta3_slots4_eq_ite]
+  simp [prod_delta3_eq_ite]
 
 private def fin4ikjl :
     (Fin 4 -> Fin 3) ≃ (((Fin 3 × Fin 3) × Fin 3) × Fin 3) where

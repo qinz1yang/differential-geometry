@@ -37,7 +37,7 @@ private def rampDownLM (L : Real) (hL : 0 < L) :
 
 omit [NeZero (Module.finrank Real E)] in
 omit [InnerProductSpace ℝ E] [FiniteDimensional ℝ E] in
-theorem tendsto_cast {a b : Real} (h : a = b)
+theorem timeH1_tendsto_cast {a b : Real} (h : a = b)
     (v : Nat → timeH1 E b) (u : timeH1 E b)
     (hv : Tendsto v atTop (nhds u)) :
     Tendsto (fun n ↦ h.symm ▸ v n) atTop (nhds (h.symm ▸ u)) := by
@@ -175,7 +175,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact hr
       change (vt n).toFun r = extChartAt I p (beta n (t 0 + r))
-      rw [toFun_cast htLen (v n), ht0]
+      rw [timeH1_toFun_cast htLen (v n), ht0]
       exact hrep n hr')
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -190,7 +190,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact hr
       change u₀t.toFun r = extChartAt I p (beta₀ (t 0 + r))
-      rw [toFun_cast htLen u₀, ht0]
+      rw [timeH1_toFun_cast htLen u₀, ht0]
       exact hrepLim hr')
     (fun _ ↦ K) (fun _ ↦ hKc) (fun _ ↦ hKchart)
     (fun i n r ↦ by
@@ -200,7 +200,7 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact r.property
       change (vt n).toFun r.1 ∈ K
-      rw [toFun_cast htLen (v n)]
+      rw [timeH1_toFun_cast htLen (v n)]
       exact hK n ⟨r.val, hr'⟩)
     (fun i r ↦ by
       have hi : i = 0 := Fin.eq_zero i
@@ -209,13 +209,13 @@ theorem chart_head_act_lim
         rw [← htLen]
         exact r.property
       change u₀t.toFun r.1 ∈ K
-      rw [toFun_cast htLen u₀]
+      rw [timeH1_toFun_cast htLen u₀]
       exact hK₀ ⟨r.val, hr'⟩)
     (fun i ↦ by
       have hi : i = 0 := Fin.eq_zero i
       subst i
       change Tendsto vt atTop (nhds u₀t)
-      exact tendsto_cast htLen v u₀ hv)
+      exact timeH1_tendsto_cast htLen v u₀ hv)
     hcont huniform hreg
   have heq : EqOn beta₀ gamma (Icc a c) := by
     intro s hs
@@ -342,7 +342,7 @@ private theorem chart_rampDown_head
     rw [timeH1.toFun_add _ _ hs, timeH1.rampDown_apply hc.le z hs]
   refine ⟨?_, ?_, ?_⟩
   · let w : timeH1 E (c - 0) := (sub_zero c).symm ▸ w₀
-    have hwfun : w.toFun = w₀.toFun := toFun_cast (sub_zero c) w₀
+    have hwfun : w.toFun = w₀.toFun := timeH1_toFun_cast (sub_zero c) w₀
     apply curve_c1_local I x _ w
     · intro s hs
       rw [← extChartAt_source (I := I) x]
@@ -439,7 +439,7 @@ theorem lCost_lt_x_event
       (u₀.continuousOn_toFun.comp continuous_subtype_val.continuousOn
         (fun _ _ ↦ Subtype.property _))
   have hvK : ∀ᶠ n in atTop, ∀ r : Icc (0 : Real) c, (v n).toFun r.1 ∈ K :=
-    eventually_mem_buf (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
+    eventually_forall_mem_of_tendstoUniformly_of_isCompact_range (fun r : Icc (0 : Real) c ↦ u₀.toFun r.1)
       (fun n r ↦ (v n).toFun r.1) K hu₀Range
       (fun r ↦ hintoK ⟨r.1, r.2, rfl⟩) hcoord
   obtain ⟨N, hN⟩ := eventually_atTop.1 (hqSource.and hvK)

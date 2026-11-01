@@ -28,7 +28,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-lemma le_sum_of_mem_finset_nonneg
+lemma single_le_sum_of_nonneg
     {ι : Type*} [Fintype ι]
     (f : ι → ℝ) (hf_nn : ∀ i, 0 ≤ f i) (i : ι) :
     f i ≤ ∑ j, f j := by
@@ -72,7 +72,7 @@ theorem tensorChartComponentScalar_wkpNormChart_le_per_section_improved
   refine ⟨Csum, hCsum_nn, ?_⟩
   intro Idx Jdx
   have hsmd : CIJ (Idx, Jdx) ≤ Csum :=
-    le_sum_of_mem_finset_nonneg
+    single_le_sum_of_nonneg
       (f := fun IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
                     (Fin s → Fin (Module.finrank ℝ E)) => CIJ IJ)
       (fun IJ => hCIJ_nn IJ) (Idx, Jdx)

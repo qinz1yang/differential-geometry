@@ -27,7 +27,7 @@ theorem graphPrimeStructure_of_sideData
     GraphPrimeStructure.{u} :=
   graphPrimeStructure_of_normalize (moveSplitTerminalRaw_of_sideData hN4) hE hfin hnon
 
-theorem endpoint_prime_decomposition_of_sideData
+theorem exists_prime_decomposition_of_sideData
     (hN4 : ∀ (Q : ConnectedClosedOrientedManifold.{u} 3)
       (E : ElementaryPresentation (NoCuts.carrier Q)) {j : Fin E.toTorus.pairing.count}
       {b : Bool} (h : E.IsSplitSeam j b) (hlin : E.IsLinearSeam j)

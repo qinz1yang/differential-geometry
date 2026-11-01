@@ -143,7 +143,7 @@ theorem riemannianVolumeMeasure_exponentialWarpedEnd_prod [SigmaCompactSpace M]
     BorelSpace.measurable_eq (α := M × EuclideanHalfSpace 1)
   rw [hdens, SmoothRiemannianMetric.exponentialWarpedEnd_zero_eq_prod,
     riemannianVolumeMeasure_prod, RicciFlow.Perelman.KappaSolutions.cast_measure_withDensity hborel,
-    RicciFlow.Perelman.KappaSolutions.surfaceProductVolume_cast_apply hborel, hset,
+    RicciFlow.Perelman.KappaSolutions.measure_cast_apply hborel, hset,
     withDensity_prod_snd_apply_prod (riemannianVolumeMeasure I M g) ν fB hfB Set.univ T' hT']
   exact congrArg (fun x => riemannianVolumeMeasure I M g Set.univ * x) hmap.symm
 

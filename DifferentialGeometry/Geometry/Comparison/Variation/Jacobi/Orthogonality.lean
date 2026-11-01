@@ -43,7 +43,7 @@ theorem inner_curveVelocity_eq_add_mul_of_isJacobiAt
     (mdifferentiableAt_tangentField_iff.mp (hDJ r hr)).2
   have hvelpar r (hr : r ∈ interior s) :
       covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) r = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ r
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ r
       (hγ r (interior_subset hr)) (hgeo.hasGeodesicEquationAt hr)
   have hcurvzero r :
       g.inner (γ r)

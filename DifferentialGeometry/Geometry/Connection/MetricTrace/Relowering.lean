@@ -112,6 +112,6 @@ theorem trace_reLower (g₁ g₂ : SmoothRiemannianMetric I M) {k : ℕ}
     refine Finset.sum_congr rfl fun b _ => ?_
     ring
   simp only [hL, hR]
-  exact sum4Swap _
+  exact sum_four_swap _
 
 end DifferentialGeometry.RicciFlow

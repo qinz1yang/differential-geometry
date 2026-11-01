@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainLinkValues74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainCutChoiceRegister74
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedOrientedRealization
 
 set_option autoImplicit false
 
@@ -25,7 +25,7 @@ theorem register_yields_cutChoice (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, 0 < εr ∧ εr < 1 / 4 ∧
         ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
@@ -44,7 +44,7 @@ theorem register_yields_cutChoice (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     exists_chainEStrategy K (closedStrategyCompleteC (earlyDataShared K))
   obtain ⟨T, hTU', -, -, hfam⟩ :=
     exists_oriented_closed_realization K hK A hA Wseq gseq hf hg U'
-  have hTU := hTU'.trans_RGC hU'U
+  have hTU := hTU'.trans hU'U
   have hbU' : ClosedStrategyBelow T U' := hTU'.below
   have hb : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)) :=
     hTU.below

@@ -63,7 +63,7 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
   · ext x
     constructor
     · rintro ⟨q, rfl⟩
-      obtain ⟨hov, hle⟩ := EdgeBundle.sublevelFn_le_iff_ECM.mp (T q).2
+      obtain ⟨hov, hle⟩ := EdgeBundle.sublevelFn_le_iff.mp (T q).2
       obtain ⟨hs, hb⟩ := EdgeBundle.mem_overOpen.mp hov
       refine ⟨⟨(T q).1, hs⟩, ⟨?_, ?_⟩, rfl⟩
       · rw [← hgC]
@@ -72,7 +72,7 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
     · rintro ⟨y, ⟨hy1, hy2⟩, rfl⟩
       have hyB : P.proj y ∈ range g := hgC ▸ hy1
       let x' : EdgeBundle.TotalC hg :=
-        ⟨y.1, EdgeBundle.sublevelFn_le_iff_ECM.mpr
+        ⟨y.1, EdgeBundle.sublevelFn_le_iff.mpr
           ⟨EdgeBundle.mem_overOpen.mpr ⟨y.2, hyB⟩,
             (P.heightExt_apply y).trans_le hy2⟩⟩
       obtain ⟨q, hq⟩ := T.surjective x'
@@ -80,7 +80,7 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
       exact ⟨q, congrArg Subtype.val hq⟩
   · intro w z
     exact ⟨P.total_mem_source (T (w, z)),
-      EdgeBundle.totalProj_eq_iff_ECM.mp (hT (w, z))⟩
+      EdgeBundle.totalProj_eq_iff.mp (hT (w, z))⟩
   · intro z
     obtain ⟨φ, hφe, hφr⟩ := P.fibre_disk (g z)
     have h1 : range (fun w : ClosedCell 2 => (T (w, z)).1) =
@@ -96,26 +96,26 @@ theorem edge_circle_product {W : CompactCarrier.{u}} (P : EdgeBundle W)
     · rintro ⟨w, hw, rfl⟩
       have hb : (𝓡∂ 3).IsBoundaryPoint (T (w, z)) :=
         (isBoundaryPoint_edge_circle_product T z).mpr hw
-      have hh := (P.total_isBoundaryPoint_iff_ECM.mp hb)
+      have hh := (P.total_isBoundaryPoint_iff.mp hb)
       refine ⟨⟨(T (w, z)).1, P.total_mem_source (T (w, z))⟩, ⟨?_, ?_⟩, rfl⟩
-      · exact EdgeBundle.totalProj_eq_iff_ECM.mp (hT (w, z))
+      · exact EdgeBundle.totalProj_eq_iff.mp (hT (w, z))
       · exact (P.heightExt_apply ⟨(T (w, z)).1, P.total_mem_source (T (w, z))⟩).symm.trans
           hh
     · rintro ⟨y, ⟨hy1, hy2⟩, rfl⟩
       have hyB : P.proj y ∈ range g := ⟨z, hy1.symm⟩
       let x' : EdgeBundle.TotalC hg :=
-        ⟨y.1, EdgeBundle.sublevelFn_le_iff_ECM.mpr
+        ⟨y.1, EdgeBundle.sublevelFn_le_iff.mpr
           ⟨EdgeBundle.mem_overOpen.mpr ⟨y.2, hyB⟩,
             (P.heightExt_apply y).trans_le hy2.le⟩⟩
       obtain ⟨q, hq⟩ := T.surjective x'
       change T q = x' at hq
       have hpq : q.2 = z := by
         rw [← hT q, hq]
-        exact EdgeBundle.totalProj_eq_iff_ECM.mpr hy1
+        exact EdgeBundle.totalProj_eq_iff.mpr hy1
       have hqz : q = (q.1, z) := Prod.ext rfl hpq
       refine ⟨q.1, ?_, ?_⟩
       · rw [← isBoundaryPoint_edge_circle_product (x := q.1) T z, ← hqz, hq]
-        exact P.total_isBoundaryPoint_iff_ECM.mpr
+        exact P.total_isBoundaryPoint_iff.mpr
           ((P.heightExt_apply y).trans hy2)
       · rw [hqz] at hq
         exact congrArg Subtype.val hq

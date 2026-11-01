@@ -15,7 +15,7 @@ open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
 open private absolutelyContinuous_truncate from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (bounds_of_action_eq_cost)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)
 open private mem_regularizedStage_Ioo from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
 open private mem_Ioo_of_mem_stageDomain from
@@ -37,7 +37,7 @@ private theorem historyLAction_eq_sum_chain
     H.historyLAction hκl T v p Zv = ∑ k ∈ Finset.range ch.n,
       lRegularizedAction (ch.W k).S T (ch.γ k) (ch.c k) (ch.c (k + 1)) := by
   obtain ⟨hac, hmin, hfin⟩ := historyLCurve_minimizer hw Z₀ hZmin
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hmin hfin
   have hminv : Zv.1 ∈ H.historyMinDomain hκl T B₀ v p := by
     rw [hZv]; exact mem_historyMinDomain_of_le hfloor hκl hv hvw hvd hZmin
   have e1 := regularizedExtendedAction_historyLCurve_eq_historyLAction hfloor hv Zv hminv

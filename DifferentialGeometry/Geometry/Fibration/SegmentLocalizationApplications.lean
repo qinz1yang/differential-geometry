@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14
+import DifferentialGeometry.Geometry.Collapse.LocalChartFamilyCurvatureEdgeSections
 import DifferentialGeometry.Geometry.Fibration.FullMarkerContributors
 import DifferentialGeometry.Geometry.Fibration.SegmentLocalization
 import DifferentialGeometry.Geometry.Fibration.ZeroDomainEstimates
@@ -43,7 +43,7 @@ local instance instMetricCC14_GAF2
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem gaf06_circle_cutoff_one_C14
+theorem circle_cutoff_eq_one_of_segment_marker
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -70,7 +70,7 @@ theorem gaf06_circle_cutoff_one_C14
   have hη' : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 401 / 100 * 1 := hη
   exact circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyQ P.zero j hp (by linarith)
 
-theorem gaf06_slim_cutoff_one_C14
+theorem slim_cutoff_eq_one_of_segment_marker
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs) (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ)
     (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4)
@@ -104,7 +104,7 @@ theorem gaf06_slim_cutoff_one_C14
     norm_num
   · nlinarith
 
-theorem zsp02_zero_domain_localization_C14
+theorem zero_domain_localization
     (P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T
       V vs ζ Λz) (k : P.zero.finite_centres.toFinset)
     (f : X → BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)) {δ₀ : ℝ}

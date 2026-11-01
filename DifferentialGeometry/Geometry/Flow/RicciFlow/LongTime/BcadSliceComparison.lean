@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BcadSliceOpenCond
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceDichotomyCondP6M3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SliceDichotomyTracedRegion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

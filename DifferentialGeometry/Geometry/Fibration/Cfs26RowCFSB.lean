@@ -132,8 +132,8 @@ theorem support_scale_comparison
     ∀ p q : X, |ρ p - ρ q| ≤ dist (cgpGlobalMap P.toLocalChartFamily P.zero p)
       (cgpGlobalMap P.toLocalChartFamily P.zero q) := by
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨hAS, hfull, hrad⟩ := fc26_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall
-  have h07 := cfs07_row P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall (L' := 0) (sg := 0)
+  obtain ⟨hAS, hfull, hrad⟩ := retained_cloud_marker_radius_bounds P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall
+  have h07 := retained_cloud_radius_comparison P.toLocalChartFamily P.zero hΔ hσs hσs1 hΛ hsmall (L' := 0) (sg := 0)
     le_rfl le_rfl (by norm_num)
   refine ⟨fun a => cgpMarker_domain_scale P.toLocalChartFamily hΔ hΛ hsmall a,
     fun a => tsupport_cgpMarkerCutoff_subset P.toLocalChartFamily hΔ0 a, hAS, hfull,

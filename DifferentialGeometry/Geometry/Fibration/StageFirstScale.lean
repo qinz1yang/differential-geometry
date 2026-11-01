@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.FirstGraph
 import DifferentialGeometry.Geometry.Fibration.ModelMarkerPlanes
 import DifferentialGeometry.Geometry.Fibration.StageFirstPruning
 import DifferentialGeometry.Geometry.Fibration.StageFirstTest
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphScale
+import DifferentialGeometry.Geometry.Fibration.FirstGraphScale
 
 set_option autoImplicit false
 

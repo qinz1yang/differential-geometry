@@ -51,7 +51,7 @@ theorem terminal_ball_survives {P Q : OrientedThreeStage.{u}} {a s : ℝ}
   have hinverse (y : Q.Carrier) (hy : y ∈ F.target) (v w : TangentSpace ThreeModel y) :
       E.outputMetric.inner y v w = E.terminal.metric.inner (F.symm y)
         (mfderiv ThreeModel ThreeModel F.symm y v) (mfderiv ThreeModel ThreeModel F.symm y w) :=
-    PartialDiffeomorph.inner_symm_of_partialDiffeomorph_inner
+    PartialDiffeomorph.inner_symm_of_inner
       E.terminal.metric E.outputMetric F (fun x hx v w => (hmetric x hx v w).symm) hy v w
   have hcenter : F.symm q = p := by
     rw [← hpq]

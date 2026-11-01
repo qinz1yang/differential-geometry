@@ -43,7 +43,7 @@ private noncomputable def nirenbergTestWitnessUniv
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hF_l2 : MemLp (fun x => (eta x) ^ 2 * diffQuot k h u x) 2
       (volume : Measure E) :=
-    NirenbergEuclidean.memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_u
+    NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_u
   have htest_l2 : MemLp (NirenbergTestFunction.nirenbergTestFunction k h eta u) 2
       (volume : Measure E) := by
     change MemLp (diffQuot k (-h) (fun x => (eta x) ^ 2 * diffQuot k h u x)) 2
@@ -58,7 +58,7 @@ private noncomputable def nirenbergTestWitnessUniv
     have hterm1 : MemLp
         (fun x => (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x) 2
         (volume : Measure E) :=
-      NirenbergEuclidean.memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_g
+      NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_g
     let coeff : E → ℝ := fun x =>
       2 * eta x * (fderiv ℝ eta x) (EuclideanSpace.single j 1)
     have hcoeff_cont : Continuous coeff := by
@@ -72,7 +72,7 @@ private noncomputable def nirenbergTestWitnessUniv
       simp [coeff, hetax]
     have hterm2 : MemLp
         (fun x => coeff x * diffQuot k h u x) 2 (volume : Measure E) :=
-      NirenbergEuclidean.memLp_mul_cpt hcoeff_cont hcoeff_cpt hdq_u
+      NirenbergEuclidean.memLp_mul_of_continuous_of_hasCompactSupport hcoeff_cont hcoeff_cpt hdq_u
     have hsum : MemLp
         (fun x =>
           (eta x) ^ 2 * diffQuot k h (fun y => hu.weakGrad y j) x +

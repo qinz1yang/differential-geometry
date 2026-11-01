@@ -127,7 +127,7 @@ theorem tcpModelGraph_scale_fderiv
   rw [fderiv_const_apply]
   rfl
 
-theorem sgpFullGraph_marker_fderiv_GAFS
+theorem sgpFullGraph_slim_marker_fderiv_eq_zero
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 0 < Δ)
     (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ)

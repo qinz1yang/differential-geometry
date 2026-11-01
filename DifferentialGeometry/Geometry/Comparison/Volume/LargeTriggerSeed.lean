@@ -38,7 +38,7 @@ theorem seed_scale_down :
   · have hΛ : (0 : ℝ) ≤ (r ^ 2)⁻¹ := by positivity
     have hcross := FILL910.localBishopGromov_cross_of_compact_three g p hΛ ha har hsec
     have hVr : modelVolume (-(r ^ 2)⁻¹) 3 r = r ^ 3 * V1 := by
-      have h := modelVolume_scale_O3 hr 1
+      have h := modelVolume_neg_inv_sq_scale hr 1
       rw [mul_one] at h
       exact h
     have hVa : euclideanUnitBallVolume 3 * a ^ 3 ≤ modelVolume (-(r ^ 2)⁻¹) 3 a := by

@@ -47,7 +47,7 @@ local instance instMetricCG_C14KA2_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem circleAdapted_gram_lower_KA2_BAUGP
+theorem circleAdapted_gram_lower_local
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hβ : β 2 ≤ 1 / 10000000) {j : X} (hj : j ∈ P.circle.centres) {x : X}
@@ -97,7 +97,7 @@ theorem circleAdapted_gram_lower_KA2_BAUGP
     rw [dist_eq_norm, add_sub_cancel_left, norm_smul, hξ, Real.norm_eq_abs,
       abs_of_pos (by norm_num), mul_one]
   have hy1 : dist ystar (sp.toFun x) = t :=
-    (dist_toLp_same_snd_KA2 ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
+    (dist_toLp_eq_dist_of_same_snd ((sp.toFun x).fst + t • ξ) (sp.toFun x).fst (sp.toFun x).snd).trans h1
   have hy0 : dist ystar (WithLp.toLp 2 ((0 : ℝ²), a)) < (β 2)⁻¹ - β 2 := by
     rw [← hbase]
     have := dist_triangle ystar (sp.toFun x) (sp.toFun j)
@@ -194,7 +194,7 @@ theorem circleAdapted_gram_lower_KA2_BAUGP
         norm_sub_le_norm_sub_add_norm_sub _ _ _
     _ < γ + β 2 := add_lt_add_of_lt_of_le hT' (hkey.trans hsmall)
 
-theorem circleAdapted_gram_upper_KA2_BAUGP
+theorem circleAdapted_gram_upper_local
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {j : X} (hj : j ∈ P.circle.centres) {x : X} (hx : x ∈ ball j (200 * ρ j))

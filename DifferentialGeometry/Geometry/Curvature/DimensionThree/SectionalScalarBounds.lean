@@ -12,7 +12,7 @@ open scoped Manifold ContDiff BigOperators
 
 namespace DifferentialGeometry.Geometry.Curvature.DimensionThree
 
-theorem sum_mul_self_eq_sum_sq_eigenvalues
+theorem sum_sq_entries_eq_sum_sq_eigenvalues
     {A : Matrix (Fin 3) (Fin 3) ℝ} (hA : A.IsHermitian) :
     ∑ i : Fin 3, ∑ j : Fin 3, A i j * A i j =
       ∑ i : Fin 3, hA.eigenvalues i ^ 2 := by
@@ -65,7 +65,7 @@ theorem normSq0S_eq_four_mul_sum_sq_orderedSectionalCurvaturesAt
     exact (Fintype.equivOfCardEq (Fintype.card_fin 3)).symm.sum_comp
       (fun j => hA.eigenvalues₀ j ^ 2)
   rw [normSq0S, inner0S_algebraic_eq_four_mul_operatorInner g x basis horth A A,
-    sum_mul_self_eq_sum_sq_eigenvalues hA, hperm]
+    sum_sq_entries_eq_sum_sq_eigenvalues hA, hperm]
 
 variable [T2Space M] [I.Boundaryless] [BoundarylessManifold I M]
 

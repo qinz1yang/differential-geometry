@@ -79,7 +79,7 @@ open DifferentialGeometry.Analysis
 
 universe u
 
-theorem cfs09_row :
+theorem exists_contDiffOn_nearest_point_projection_of_normalGraph :
     ∃ c : ℕ → ℝ, (∀ q, 0 ≤ c q) ∧
       ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
         (E : Submodule ℝ H) [FiniteDimensional ℝ E] (m : ℕ), 1 ≤ m →

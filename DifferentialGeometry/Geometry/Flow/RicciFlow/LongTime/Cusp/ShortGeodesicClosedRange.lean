@@ -26,7 +26,7 @@ theorem collar_interior (k : Fin T.count) {q : Topology.Torus × EuclideanHalfSp
   have hs : q ∈ (T.boundary.collar k).source := by rw [T.boundary.source_eq]; exact hq
   have hloc := PartialDiffeomorph.isLocalDiffeomorphAt halfCollarModel T.core.model ∞
     (T.boundary.collar k) hs
-  exact (hloc.isInteriorPoint_iff (by simp)).mp ((isInteriorPoint_halfCollar_iff_CPA2 q).mpr h0)
+  exact (hloc.isInteriorPoint_iff (by simp)).mp ((isInteriorPoint_halfCollar_iff q).mpr h0)
 
 def thetaDom : TopologicalSpace.Opens (Topology.Torus × ℝ) :=
   ⟨{y | -1 < y.2 ∧ y.2 < 1}, (isOpen_lt continuous_const continuous_snd).inter

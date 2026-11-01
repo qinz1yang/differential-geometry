@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
+import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRowsStrategy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV2RealizationC14D
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.PartialClosedFamilyRealization
 
 set_option autoImplicit false
 
@@ -30,10 +30,10 @@ theorem exists_closed_realization_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → �
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)))
     {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j) :
-    ∃ T : ClosedThresholdsV2 D, (∀ m, T.H m = (m : ℝ) + 2) ∧
+    ∃ T : ClosedCollapseThresholds D, (∀ m, T.H m = (m : ℝ) + 2) ∧
       T.lc18 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
       PartialClosedFamilyAt K Wseq gseq T ∧
-      ∀ (R : ClosedRegisterV2 D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
+      ∀ (R : ClosedCollapseRegister D T) (δ εr Λz : ℝ), εr < R.later.err.co.ε₀ →
         20 * Λz ≤ R.later.split.T₀ → ∀ m (M : ClosedModel (Wseq m) (gseq m))
         (F : PartialClosedFamilyInstance K R M δ εr Λz),
         PartialClosedRowOuts R F.family.toLocalChartFamilyWithZeroCurvatureAndEdgeSections := by

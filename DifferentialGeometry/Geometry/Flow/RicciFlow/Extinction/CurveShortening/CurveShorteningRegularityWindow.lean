@@ -21,7 +21,7 @@ theorem window_subset {a b T tstar d : ℝ} {J : Set ℝ}
     Icc (tstar + d / 2) (tstar + d) ⊆ J :=
   hW T hT hTb J hJ tstar htstar d hd hend
 
-theorem of_mem_endpoint (a b : ℝ) : CurveShorteningRegularityWindow a b := by
+theorem isRegularityWindow (a b : ℝ) : CurveShorteningRegularityWindow a b := by
   intro T hT hTb J hJ tstar htstar d hd hend t ht
   have h1 : a ≤ t := le_trans htstar.1 (le_trans (by linarith : tstar ≤ tstar + d / 2) ht.1)
   have h2 : t ≤ tstar + d := ht.2

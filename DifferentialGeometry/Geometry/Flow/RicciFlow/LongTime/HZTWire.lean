@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HBirthReduceT_S150
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFECoreT_S150
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BirthScaleBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ForwardEvolutionCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HFEVol
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftOldT
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HShiftT
@@ -451,7 +451,7 @@ by
   have hball := hBall.{u} (P := P) (g := g) (F := F) (δ := δ) Hp
   have htrace := exists_centre_trace_of_cap_window.{u} (P := P) (g := g) (F := F) (δ := δ)
     Hp hP2 hCapWin hball
-  have hcore := hFEcore_of_trace_T_S150.{u} (P := P) (g := g) (F := F) (δ := δ)
+  have hcore := forward_evolution_core_of_trace.{u} (P := P) (g := g) (F := F) (δ := δ)
     Hp hFront hshift htrace
   exact hFE_of_core.{u} (P := P) (g := g) (F := F) (δ := δ) Hp hcore
 

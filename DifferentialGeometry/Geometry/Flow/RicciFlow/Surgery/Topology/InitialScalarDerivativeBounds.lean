@@ -118,7 +118,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology
 
 universe u
 
-theorem incoming_metric_cast_initial_time
+theorem incomingSlab_cast_metric
     {P : OrientedThreeStage.{u}} {a b finish : ℝ} (h : a = b)
     (G : P.IncomingSlab a finish) :
     (h ▸ G : P.IncomingSlab b finish).flow.base.metric = G.flow.base.metric := by
@@ -169,7 +169,7 @@ theorem exists_uniform_initial_scalar_and_derivative_bounds_of_initialIdentifica
   subst last
   have hz : H.time 0 = 0 := H.time_zero
   let F : (H.stage 0).IncomingSlab 0 finish := hz ▸ G
-  have hFmetric : F.flow.base.metric = G.flow.base.metric := incoming_metric_cast_initial_time hz G
+  have hFmetric : F.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric hz G
   have hFscalar : F.flow.scalar = G.flow.scalar := by
     funext r y
     change metricScalarAt (F.flow.base.metric r) y = metricScalarAt (G.flow.base.metric r) y

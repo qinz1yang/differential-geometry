@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamilySection
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamilySection
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsDisk
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsProducer
 
@@ -87,7 +87,7 @@ theorem edgeDiskFamily_sections_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a :
             (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
             (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
               dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-            ∃ P : EdgeDiskPacket gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
               P.toEdgeChart = c ∧
               ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → M, Continuous sec ∧
                 ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
@@ -136,7 +136,7 @@ theorem edgeDiskFamily_sections_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a :
           (∀ a ∈ A ∩ ball p (190 * Δ), (c.Qn a).snd ≤ τ * Δ) ∧
           (∀ t : ℝ, (|t| ≤ 100 * Δ) → ∃ a ∈ A ∩ ball p (190 * Δ),
             dist (c.Qn a) (WithLp.toLp 2 (t, (0 : ℝ))) ≤ τ * Δ)) ∧
-        ∃ P : EdgeDiskPacket gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
+        ∃ P : EdgeDiskCollarModel gR hnR Δ σ μ b γ β A (fun x => ρ x / ρ p) (fun x => F x / ρ p),
           P.toEdgeChart = c ∧
           ∃ sec : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ) → X, Continuous sec ∧
             ∀ a : Ioo (-(17 / 2 * Δ)) (17 / 2 * Δ), c.coord (sec a) = a ∧
@@ -159,7 +159,7 @@ theorem edgeDiskFamily_sections_on_tail {Δ σ μ b γ β ε τ κ b' s' s v a :
     obtain ⟨p₀, hp₀⟩ := hJne
     have : ConnectedSpace X := connectedSpace_of_aligned_metric g hmetric p₀
     have hcentre := fun p (hp : p ∈ hJefin.toFinset) =>
-      normalized_volume_and_derivatives_LC87 g hEnorm (p := p) (hρpos p)
+      volume_and_curvatureDerivative_bounds_of_normalizedCenterMetric g hEnorm (p := p) (hρpos p)
         (K := K) Acurv hab (hvol0 p (hJefin.mem_toFinset.mp hp))
         (hder0 p (hJefin.mem_toFinset.mp hp))
     obtain ⟨F, hF0, hFL, hFc⟩ := hE X g hEnorm o ρ hρpos hJefin.toFinset

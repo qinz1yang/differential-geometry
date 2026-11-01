@@ -68,7 +68,7 @@ theorem exists_neighbourFace_of_face (dec : BoundaryDecompositionV2b C.toChain)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)}
-    (hy : y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ dec.bases.source 2))
+    (hy : y ∈ C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2))
     (hs : IsPreconnected (dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y})) :
     ∃ F : NeighbourFace zc.zero zc.cusp,
       dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' {y} = neighbourSet F := by

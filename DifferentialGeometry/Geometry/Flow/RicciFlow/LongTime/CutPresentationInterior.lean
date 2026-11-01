@@ -28,7 +28,7 @@ theorem isClosed_zeroSet : IsClosed (zeroSet F) := by
 def interiorImage : TopologicalSpace.Opens M.Carrier :=
   ⟨(zeroSet F)ᶜ, (isClosed_zeroSet F).isOpen_compl⟩
 
-theorem mem_interior_iff_S12 (x : (cutCarrier F).Carrier) :
+theorem mem_cutCarrier_interior_iff (x : (cutCarrier F).Carrier) :
     x ∈ (cutCarrier F).interior ↔
       ∀ i, (∀ t, x.1 ≠ F.collar i (t, 1/2)) ∧ (∀ t, x.1 ≠ F.collar i (t, -1/2)) := by
   have h1 : x ∈ (cutCarrier F).interior ↔ x ∉ (cutCarrier F).model.boundary
@@ -43,25 +43,25 @@ theorem mem_interior_iff_S12 (x : (cutCarrier F).Carrier) :
       rcases (cutCarrier F).model.isInteriorPoint_or_isBoundaryPoint x with h' | h'
       · exact h'
       · exact absurd h' h
-  rw [h1, cutIncl_boundary_iff_C2a]
+  rw [h1, cutIncl_boundary_iff_exists_collar_eq]
   push Not
   exact Iff.rfl
 
 theorem sideTorus_not_interior_left (i : Fin F.count) (t : Torus) :
-    sideTorus F i hL_C2a t ∉ (cutCarrier F).interior := by
+    sideTorus F i neg_one_eq_one_or_eq_neg_one t ∉ (cutCarrier F).interior := by
   intro h
-  exact (((mem_interior_iff_S12 F (sideTorus F i hL_C2a t)).mp h) i).2 t
+  exact (((mem_cutCarrier_interior_iff F (sideTorus F i neg_one_eq_one_or_eq_neg_one t)).mp h) i).2 t
     (sideTorus_val_left F i t)
 
 theorem sideTorus_not_interior_right (i : Fin F.count) (t : Torus) :
-    sideTorus F i hR_C2a t ∉ (cutCarrier F).interior := by
+    sideTorus F i one_eq_one_or_eq_neg_one t ∉ (cutCarrier F).interior := by
   intro h
-  exact (((mem_interior_iff_S12 F (sideTorus F i hR_C2a t)).mp h) i).1 t
+  exact (((mem_cutCarrier_interior_iff F (sideTorus F i one_eq_one_or_eq_neg_one t)).mp h) i).1 t
     (sideTorus_val_right F i t)
 
 theorem rmapK_interior_mem {x : (cutCarrier F).Carrier}
     (hx : x ∈ (cutCarrier F).interior) : rmapK F x ∈ interiorImage F := by
-  have hxi := (mem_interior_iff_S12 F x).mp hx
+  have hxi := (mem_cutCarrier_interior_iff F x).mp hx
   intro hz
   obtain ⟨i, ⟨t, s⟩, ⟨-, hs⟩, hit⟩ := mem_iUnion.mp hz
   have hs0 : s = 0 := hs
@@ -131,16 +131,16 @@ theorem interiorFun_surjective : Surjective (interiorFun F) := by
     have hb : x ∈ (cutCarrier F).model.boundary (cutCarrier F).Carrier := by
       by_contra hnb
       apply hni
-      exact (mem_interior_iff_S12 F x).mpr (fun i => ⟨fun t ht => hnb ((cutIncl_boundary_iff_C2a F x).mpr
-          ⟨i, Or.inl ⟨t, ht⟩⟩), fun t ht => hnb ((cutIncl_boundary_iff_C2a F x).mpr
+      exact (mem_cutCarrier_interior_iff F x).mpr (fun i => ⟨fun t ht => hnb ((cutIncl_boundary_iff_exists_collar_eq F x).mpr
+          ⟨i, Or.inl ⟨t, ht⟩⟩), fun t ht => hnb ((cutIncl_boundary_iff_exists_collar_eq F x).mpr
           ⟨i, Or.inr ⟨t, ht⟩⟩)⟩)
-    obtain ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩ := (cutIncl_boundary_iff_C2a F x).mp hb
-    · have hxe : x = sideTorus F i hR_C2a t := Subtype.ext (by rw [ht, sideTorus_val_right])
+    obtain ⟨i, ⟨t, ht⟩ | ⟨t, ht⟩⟩ := (cutIncl_boundary_iff_exists_collar_eq F x).mp hb
+    · have hxe : x = sideTorus F i one_eq_one_or_eq_neg_one t := Subtype.ext (by rw [ht, sideTorus_val_right])
       apply hy
       refine mem_iUnion.mpr ⟨i, (t, 0), ⟨trivial, rfl⟩, ?_⟩
       rw [← hx, hxe]
       exact (rmapK_sideTorus_right F i t).symm
-    · have hxe : x = sideTorus F i hL_C2a t := Subtype.ext (by rw [ht, sideTorus_val_left])
+    · have hxe : x = sideTorus F i neg_one_eq_one_or_eq_neg_one t := Subtype.ext (by rw [ht, sideTorus_val_left])
       apply hy
       refine mem_iUnion.mpr ⟨i, (t, 0), ⟨trivial, rfl⟩, ?_⟩
       rw [← hx, hxe]
@@ -166,7 +166,7 @@ theorem interior_of_not_boundary_param (i : Fin F.count) {q : Torus × ℝ}
     (hq : q ∈ signedCollarSource) (hne : q.2 ≠ 1/2 ∧ q.2 ≠ -1/2)
     (hK : F.collar i q ∈ cutSet F) :
     kpt F hK ∈ (cutCarrier F).interior := by
-  rw [mem_interior_iff_S12]
+  rw [mem_cutCarrier_interior_iff]
   intro j
   have hj : ∀ (t : Torus) (s : ℝ), (s = 1/2 ∨ s = -1/2) → F.collar i q = F.collar j (t, s) → False := by
     intro t s hs he
@@ -284,7 +284,7 @@ theorem contMDiff_interiorSymm_val :
       obtain ⟨i, hi⟩ := mem_iUnion.mp h
       exact hy (mem_iUnion.mpr ⟨i, tubeOpen_subset_slab F i hi⟩)
     have hint : kpt F hyK ∈ (cutCarrier F).interior := by
-      rw [mem_interior_iff_S12]
+      rw [mem_cutCarrier_interior_iff]
       intro i
       refine ⟨fun t ht => hy (mem_iUnion.mpr ⟨i, ⟨(t, 1/2), ⟨trivial, by norm_num, by norm_num⟩, ht.symm⟩⟩),
         fun t ht => hy (mem_iUnion.mpr ⟨i, ⟨(t, -1/2), ⟨trivial, by norm_num, by norm_num⟩, ht.symm⟩⟩)⟩

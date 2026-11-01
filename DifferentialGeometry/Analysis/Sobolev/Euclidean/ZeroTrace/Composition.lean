@@ -169,7 +169,7 @@ theorem MemW01p.comp_smooth_of_eq_zero_on_datum
     exact (norm_gradLp_compSmoothBounded_le hΩ (hb.add (hφw n)) Φ hΦ hΦ0 hL).trans
       (mul_le_mul_of_nonneg_left ((norm_gradLp_add_le hb (hφw n)).trans
         (add_le_add_right (hB' n) _)) L.coe_nonneg)
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     hΩ hfn0 hΦv.memLp hbound hfunlim).1
 
 end DeGiorgi
@@ -419,7 +419,7 @@ theorem memW01p_comp_sub_of_bounded_fderiv
     tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hfnLim (fun _ => zero_le)
       (fun n => eLpNorm_mono_ae ((hfn n k).memLp.sub (hf k).memLp).aestronglyMeasurable
         (Eventually.of_forall fun x => PiLp.norm_apply_le (fn n x - f x) k))
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (fun n => hfn0 n k)
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ (fun n => hfn0 n k)
     (hf k).memLp hbound hlimk).1
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

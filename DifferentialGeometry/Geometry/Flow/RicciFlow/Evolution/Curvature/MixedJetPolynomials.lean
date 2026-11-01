@@ -179,7 +179,7 @@ theorem eval_curvatureJetRicciPolyAtLevel (S : SolutionOn (I := I) (M := M) D) (
     (metricCov (S.base.metric t))
     (metricRm13 (S.base.metric t)) (metricRm04 (S.base.metric t))
     K.rm13Realizes K.rm04Realizes x
-  have hTrace := ricciFirstTraceAt_of_rm13_section (I := I) (S.base.metric t) basis
+  have hTrace := ricciFirstTraceAt_of_curvatureTensor_section (I := I) (S.base.metric t) basis
     (basisInvMetric (I := I) (S.base.metric t) x basis)
     (basisInvMetric_isInverse (I := I) (S.base.metric t) x basis)
     (metricRicci (S.base.metric t)) (metricRm13 (S.base.metric t))

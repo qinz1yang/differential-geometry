@@ -229,7 +229,7 @@ theorem edge_test_of_scaled
   rw [he] at hT
   exact hT
 
-theorem edge_value_KA4
+theorem edge_coord_close_to_edgeRaw_at_edge_centre
     (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc) {j : X}
     (hj : j ∈ L.edge.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
     |L.edge.coord j x - edgeRaw L j x| < μ * Δ := by
@@ -680,7 +680,7 @@ theorem edge_value_comparison
       ρ j / ρ i * (μ * Δ) + E₀ + γ := by
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hρ i]
-  have hvj := edge_value_KA4 P.toLocalChartFamily hj hx100
+  have hvj := edge_coord_close_to_edgeRaw_at_edge_centre P.toLocalChartFamily hj hx100
   have hvi : ‖cgpCircleCoord P.toLocalChartFamily i hi x - circleRaw P i x‖ < γ := by
     have h := (circleAdapted_physical P hγ hi).1 x hxi
     rw [circleRaw_KA3_eq P hi]
@@ -795,7 +795,7 @@ theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < �
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
     have hμ0 : 0 ≤ μ * Δ := by
-      have := edge_value_KA4 P.toLocalChartFamily hj hx100
+      have := edge_coord_close_to_edgeRaw_at_edge_centre P.toLocalChartFamily hj hx100
       exact (abs_nonneg _).trans this.le
     have hvalue : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (θ / 100) :=
       (mul_le_mul_of_nonneg_right hs2.le hμ0).trans
@@ -808,7 +808,7 @@ theorem exists_edge_chart_comparison_of_circle_centre {θ ν : ℝ} (hθ : 0 < �
     obtain ⟨hσc0, -⟩ := edge_component_saturation P hi hj hs hx hxj hΔ hbΔ A hA hTR
     set ε' := γ + σc + θ ^ 2 / 2000 + b with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hb := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by
+    have hb := riesz_sqrt_two_budget hθ hθ1 (ε := ε') hε0 (by
       linarith only [hγ, hσc, hbθ, hε', sq_nonneg θ])
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
       have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by

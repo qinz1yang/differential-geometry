@@ -55,7 +55,7 @@ theorem exists_pos_lt_scalar_derivative_failure_time_of_initialIdentification
   · subst last
     have hz : H.time 0 = 0 := H.time_zero
     let F : (H.stage 0).IncomingSlab 0 finish := hz ▸ G
-    have hFmetric : F.flow.base.metric = G.flow.base.metric := incoming_metric_cast_initial_time hz G
+    have hFmetric : F.flow.base.metric = G.flow.base.metric := incomingSlab_cast_metric hz G
     have hFscalar : F.flow.scalar = G.flow.scalar := by
       funext r y
       change metricScalarAt (F.flow.base.metric r) y = metricScalarAt (G.flow.base.metric r) y

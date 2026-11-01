@@ -452,7 +452,7 @@ theorem eigenvectorChartComponentFun_memWkp
       (eigenvectorChartComponentFun (I := I) (M := M) g r s i α P₀)
       (chartTargetEuclid (I := I) (M := M) α) := by
   unfold eigenvectorChartComponentFun
-  exact (eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+  exact (tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
     h_pou α P₀).le_of_le (Nat.le_succ K)
 
 open DifferentialGeometry.Analysis.Spectral in
@@ -626,7 +626,7 @@ lemma partialLpLimit_memWkp
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou α P
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       (eigenvectorChartWeakPartial (I := I) (M := M)
@@ -702,7 +702,7 @@ private lemma partialLpLimit_ae_zero_off_chartPouKernel
             (tensorResolventL2_isCompactOperator (I := I) (M := M) g r s)
             i) α P :
           Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) α)) : EuclN → ℝ) y) Ω :=
-    (eigenvectorVec_pou_memWkp (I := I) (M := M) g r s i (K + 1)
+    (tensorResolventEigenbasisVec_memWkp (I := I) (M := M) g r s i (K + 1)
       h_pou α P).memW1p
   have h_weak : DeGiorgi.HasWeakPartialDeriv (d := Module.finrank ℝ E) k
       (eigenvectorChartWeakPartial (I := I) (M := M)
@@ -780,7 +780,7 @@ theorem cutoffPartialLpLimit_memWkp
               i) β Q :
             Lp ℝ 2 (chartLebesgueMeasure (I := I) (M := M) β)) : EuclN → ℝ) y)
         (chartTargetEuclid (I := I) (M := M) β) :=
-    fun β Q => eigenvectorVec_pou_memWkp (I := I) (M := M)
+    fun β Q => tensorResolventEigenbasisVec_memWkp (I := I) (M := M)
       g r s i (K + 1) h_pou β Q
   have h_cutoff_succ : MemWkp (d := Module.finrank ℝ E) (K + 1) 2
       (fun y => ((tensorL2ChartComponentCutoff (I := I) (M := M) g r s

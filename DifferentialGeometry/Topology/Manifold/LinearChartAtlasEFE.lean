@@ -17,28 +17,28 @@ theorem linearChart_mem_maximalAtlas (W : Set H) (κ : ι → H →L[ℝ] E) (φ
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (i : ι) (y₀ : W) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
-    linearChart_R74 W (κ i) (φ i) (O i) r (hO i) (hφs i).continuousOn (hφ i) (hκ i) y₀ ∈
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
+    continuousLinearChart W (κ i) (φ i) (O i) r (hO i) (hφs i).continuousOn (hφ i) (hκ i) y₀ ∈
       IsManifold.maximalAtlas 𝓘(ℝ, E) ∞ W := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
   rw [IsManifold.mem_maximalAtlas_iff]
   intro e' he'
-  change e' ∈ range (linearChartAt_R74 W κ φ O r hO hφs hφ hκ hcov) at he'
+  change e' ∈ range (continuousLinearChartAt W κ φ O r hO hφs hφ hκ hcov) at he'
   obtain ⟨y, rfl⟩ := he'
   have aux : ∀ (j i' : ι) (z y₁ : W),
-      ContDiffOn ℝ ∞ (⇑((linearChart_R74 W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
-          (hφ j) (hκ j) z).symm ≫ₕ linearChart_R74 W (κ i') (φ i') (O i') r (hO i')
+      ContDiffOn ℝ ∞ (⇑((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
+          (hφ j) (hκ j) z).symm ≫ₕ continuousLinearChart W (κ i') (φ i') (O i') r (hO i')
           (hφs i').continuousOn (hφ i') (hκ i') y₁))
-        ((linearChart_R74 W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
-          (hφ j) (hκ j) z).symm ≫ₕ linearChart_R74 W (κ i') (φ i') (O i') r (hO i')
+        ((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
+          (hφ j) (hκ j) z).symm ≫ₕ continuousLinearChart W (κ i') (φ i') (O i') r (hO i')
           (hφs i').continuousOn (hφ i') (hκ i') y₁).source := by
     intro j i' z y₁
     refine ((κ i').contDiff.comp_contDiffOn
       ((hφs j).mono fun b hb => ?_)).congr fun b hb => ?_
     · exact hb.1
     · have hb' : b ∈ ball (0 : E) r := hb.1
-      change κ i' (((linearChart_R74 W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
+      change κ i' (((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
         (hφ j) (hκ j) z).symm b : W) : H) = κ i' (φ j b)
       rw [linearChart_R74_symm_val _ _ _ _ _ _ _ _ _ _ hb']
   have hprop : ∀ (f : OpenPartialHomeomorph E E),
@@ -48,17 +48,17 @@ theorem linearChart_mem_maximalAtlas (W : Set H) (κ : ι → H →L[ℝ] E) (φ
     simpa only [modelWithCornersSelf_coe, modelWithCornersSelf_coe_symm, Function.comp_id,
       Function.id_comp, Set.preimage_id, Set.range_id, Set.inter_univ] using hf
   have hmem : ∀ (j i' : ι) (z y₁ : W),
-      ((linearChart_R74 W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
-          (hφ j) (hκ j) z).symm ≫ₕ linearChart_R74 W (κ i') (φ i') (O i') r (hO i')
+      ((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
+          (hφ j) (hκ j) z).symm ≫ₕ continuousLinearChart W (κ i') (φ i') (O i') r (hO i')
           (hφs i').continuousOn (hφ i') (hκ i') y₁) ∈ contDiffGroupoid ∞ 𝓘(ℝ, E) := by
     intro j i' z y₁
     rw [contDiffGroupoid, mem_groupoid_of_pregroupoid]
     refine ⟨hprop _ (aux j i' z y₁), ?_⟩
-    have hs : ((linearChart_R74 W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
-          (hφ j) (hκ j) z).symm ≫ₕ linearChart_R74 W (κ i') (φ i') (O i') r (hO i')
+    have hs : ((continuousLinearChart W (κ j) (φ j) (O j) r (hO j) (hφs j).continuousOn
+          (hφ j) (hκ j) z).symm ≫ₕ continuousLinearChart W (κ i') (φ i') (O i') r (hO i')
           (hφs i').continuousOn (hφ i') (hκ i') y₁).symm =
-        ((linearChart_R74 W (κ i') (φ i') (O i') r (hO i')
-          (hφs i').continuousOn (hφ i') (hκ i') y₁).symm ≫ₕ linearChart_R74 W (κ j) (φ j) (O j)
+        ((continuousLinearChart W (κ i') (φ i') (O i') r (hO i')
+          (hφs i').continuousOn (hφ i') (hκ i') y₁).symm ≫ₕ continuousLinearChart W (κ j) (φ j) (O j)
           r (hO j) (hφs j).continuousOn (hφ j) (hκ j) z) := by
       rw [OpenPartialHomeomorph.trans_symm_eq_symm_trans_symm, OpenPartialHomeomorph.symm_symm]
     refine hprop _ ?_
@@ -78,10 +78,10 @@ theorem contMDiffAt_of_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → 
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (F : M → W) (x : M) (hc : ContinuousAt F x)
     (hF : ContMDiffAt I 𝓘(ℝ, H) ∞ (fun z => (F z : H)) x) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ContMDiffAt I 𝓘(ℝ, E) ∞ F x := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
   rw [contMDiffAt_iff_target]
   refine ⟨hc, ?_⟩
   have h1 : ContMDiffAt I 𝓘(ℝ, E) ∞
@@ -94,10 +94,10 @@ theorem contMDiff_of_val (W : Set H) (κ : ι → H →L[ℝ] E) (φ : ι → E 
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (F : M → W) (hF : ContMDiff I 𝓘(ℝ, H) ∞ (fun z => (F z : H))) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     ContMDiff I 𝓘(ℝ, E) ∞ F := by
   dsimp only
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
   have hc : Continuous F :=
     Topology.IsInducing.subtypeVal.continuous_iff.mpr hF.continuous
   exact fun x => contMDiffAt_of_val W κ φ O r hO hφs hφ hκ hcov F x hc.continuousAt (hF x)
@@ -107,15 +107,15 @@ theorem surjective_mfderiv_of_chart (W : Set H) (κ : ι → H →L[ℝ] E) (φ 
     (hφ : ∀ i, ∀ b ∈ ball (0 : E) r, φ i b ∈ W ∩ O i ∧ κ i (φ i b) = b)
     (hκ : ∀ i, ∀ y ∈ W ∩ O i, κ i y ∈ ball (0 : E) r ∧ φ i (κ i y) = y)
     (hcov : W ⊆ ⋃ i, O i) (F : M → W) (x : M) (i : ι) (hx : (F x : H) ∈ O i)
-    (hFs : let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    (hFs : let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
       ContMDiffAt I 𝓘(ℝ, E) ∞ F x)
     (hsur : Function.Surjective (mfderiv I 𝓘(ℝ, E) (fun z => κ i (F z : H)) x)) :
-    let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
+    let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
     Function.Surjective (mfderiv I 𝓘(ℝ, E) F x) := by
   dsimp only at hFs ⊢
-  let _ := linearChartedSpace_R74 W κ φ O r hO hφs hφ hκ hcov
-  let _ : IsManifold 𝓘(ℝ, E) ∞ W := linearIsManifold_R74 W κ φ O r hO hφs hφ hκ hcov
-  let c := linearChart_R74 W (κ i) (φ i) (O i) r (hO i) (hφs i).continuousOn (hφ i) (hκ i) (F x)
+  let _ := continuousLinearChartedSpace W κ φ O r hO hφs hφ hκ hcov
+  let _ : IsManifold 𝓘(ℝ, E) ∞ W := continuousLinearIsManifold W κ φ O r hO hφs hφ hκ hcov
+  let c := continuousLinearChart W (κ i) (φ i) (O i) r (hO i) (hφs i).continuousOn (hφ i) (hκ i) (F x)
   have hmax := linearChart_mem_maximalAtlas W κ φ O r hO hφs hφ hκ hcov i (F x)
   dsimp only at hmax
   have hcd : c.MDifferentiable 𝓘(ℝ, E) 𝓘(ℝ, E) :=

@@ -232,7 +232,7 @@ theorem topOrderBilinearPairingCoefficient_uniform_norm_bound :
           ((fourTensorProductCoefficient (I := I) (M := M) g A V).toSection x) := by
     simpa only [topOrderBilinearPairingAdjointCoefficient, A, iteratedCovGrad_zero] using hout
   rw [hout']
-  refine (edge_app_le (I := I) (M := M) g 2 4 Phi A x).trans ?_
+  refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 4 Phi A x).trans ?_
   rw [hPhi0]
   calc
     d ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 2 x
@@ -524,7 +524,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
       ((covGrad (I := I) (M := M) g 2 4 Phi).toSection x) =
         d ^ 2 * V1 := by
     simpa only [Phi, d, V1, iteratedCovGrad_succ, iteratedCovGrad_zero] using
-      edge_extend2_one (I := I) (M := M) g V x
+      riemannianFiberNormSq_covGrad_slotExtendIter_scale (I := I) (M := M) g V x
   have hprod : covGrad (I := I) (M := M) g 0 4
       (fourTensorProductCoefficient (I := I) (M := M) g A V) = U + Q := by
     simpa only [fourTensorProductCoefficient, Phi, U, Q] using
@@ -556,7 +556,7 @@ theorem topOrderBilinearPairingAdjoint_covariantDerivative_bound (g : SmoothRiem
     (I := I) (M := M) g 0 3 x _
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 5 x
       (U.toSection x) ≤ d ^ 2 * F ^ 2 * (P0 * V1) := by
-    refine (edge_app_le (I := I) (M := M) g 2 5
+    refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) A x).trans ?_
     rw [hPhi1]
     calc

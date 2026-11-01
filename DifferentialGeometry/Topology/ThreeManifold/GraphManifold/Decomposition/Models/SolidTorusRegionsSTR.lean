@@ -22,9 +22,9 @@ local instance carrierSmooth_RegionsSTR : IsManifold (𝓡∂ 3) ∞ Wc.Carrier 
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 
-def uW_STR (p : Wc.Carrier) : ℝ := (sphereSecond p.val).re
+def sphereSecondRe (p : Wc.Carrier) : ℝ := (sphereSecond p.val).re
 
-theorem continuous_uW : Continuous uW_STR :=
+theorem continuous_uW : Continuous sphereSecondRe :=
   Complex.continuous_re.comp (contMDiff_sphereSecond.continuous.comp continuous_subtype_val)
 
 theorem isInteriorPoint_of_height {p : Wc.Carrier} (h : RadialBand.height p < 0) :
@@ -35,7 +35,7 @@ theorem norm_second_sq (p : Wc.Carrier) :
     ‖sphereSecond p.val‖ ^ 2 = (1 - RadialBand.height p) / 2 :=
   norm_sphereSecond_sq_eq p.val
 
-theorem uW_le_norm (p : Wc.Carrier) : uW_STR p ≤ ‖sphereSecond p.val‖ :=
+theorem uW_le_norm (p : Wc.Carrier) : sphereSecondRe p ≤ ‖sphereSecond p.val‖ :=
   Complex.re_le_norm _
 
 theorem frequently_lt_of_mfderiv {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
@@ -57,14 +57,14 @@ theorem frequently_gt_of_mfderiv {f : Wc.Carrier → ℝ} {p : Wc.Carrier}
 theorem unionZC :
     ((⋃ i, range (ballZeroDomainsL.piece i).map) ∪
         ⋃ b, range (RadialBand.radialCuspCores.piece b).map) =
-      {p | 4 / 5 ≤ uW_STR p} ∪ {p | -(1 / 4 : ℝ) ≤ RadialBand.height p} := by
+      {p | 4 / 5 ≤ sphereSecondRe p} ∪ {p | -(1 / 4 : ℝ) ≤ RadialBand.height p} := by
   ext p
   constructor
   · rintro (hp | hp)
     · obtain ⟨i, hi⟩ := mem_iUnion.1 hp
       have hr : p ∈ range capPiece.map := hi
       rw [range_capPiece] at hr
-      exact Or.inl (ratioBall_le_zero_iff_STI.1 hr)
+      exact Or.inl (ratioBall_le_zero_iff.1 hr)
     · obtain ⟨b, hb⟩ := mem_iUnion.1 hp
       have hb' : p ∈ range RadialBand.cuspToCarrier := hb
       rw [RadialBand.cuspToCarrier_range] at hb'
@@ -74,7 +74,7 @@ theorem unionZC :
       refine mem_iUnion.2 ⟨(0 : Fin 1), ?_⟩
       change p ∈ range capPiece.map
       rw [range_capPiece]
-      exact ratioBall_le_zero_iff_STI.2 hp
+      exact ratioBall_le_zero_iff.2 hp
     · right
       refine mem_iUnion.2 ⟨(0 : Fin 1), ?_⟩
       change p ∈ range RadialBand.cuspToCarrier
@@ -82,7 +82,7 @@ theorem unionZC :
       exact hp
 
 theorem uW_lt_kap_of_height {p : Wc.Carrier} (h : RadialBand.height p = -(1 / 4 : ℝ)) :
-    uW_STR p < 4 / 5 := by
+    sphereSecondRe p < 4 / 5 := by
   have h1 := norm_second_sq p
   have h2 := uW_le_norm p
   have h3 := norm_nonneg (sphereSecond p.val)
@@ -99,10 +99,10 @@ theorem uW_lt_kap_of_height {p : Wc.Carrier} (h : RadialBand.height p = -(1 / 4 
     exact h7
   exact lt_of_le_of_lt h2 h5
 
-theorem height_lt_of_uW {p : Wc.Carrier} (h : uW_STR p = 4 / 5) :
+theorem height_lt_of_uW {p : Wc.Carrier} (h : sphereSecondRe p = 4 / 5) :
     RadialBand.height p < -(1 / 4 : ℝ) := by
   have h1 := norm_second_sq p
-  have h2 : uW_STR p ≤ ‖sphereSecond p.val‖ := uW_le_norm p
+  have h2 : sphereSecondRe p ≤ ‖sphereSecond p.val‖ := uW_le_norm p
   have h3 : (4 / 5 : ℝ) ≤ ‖sphereSecond p.val‖ := by rw [← h]; exact h2
   have h4 : ((4 : ℝ) / 5) ^ 2 ≤ ‖sphereSecond p.val‖ ^ 2 := by
     rw [pow_two, pow_two]
@@ -122,7 +122,7 @@ theorem height_lt_of_uW {p : Wc.Carrier} (h : uW_STR p = 4 / 5) :
 
 theorem regionM1_eq :
     regionM1 ballZeroDomainsL RadialBand.radialCuspCores =
-      {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
+      {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   unfold regionM1
   rw [unionZC]
   ext p
@@ -131,24 +131,24 @@ theorem regionM1_eq :
   · intro hp
     by_contra hcon
     apply hp
-    have hcon' : ¬ (uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)) := hcon
+    have hcon' : ¬ (sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)) := hcon
     rw [not_and_or] at hcon'
     rcases hcon' with h1 | h2
-    · refine mem_interior.2 ⟨{q | 4 / 5 < uW_STR q}, ?_, isOpen_lt continuous_const
+    · refine mem_interior.2 ⟨{q | 4 / 5 < sphereSecondRe q}, ?_, isOpen_lt continuous_const
         continuous_uW, not_le.mp h1⟩
       intro q hq
-      exact Or.inl (le_of_lt (show 4 / 5 < uW_STR q from hq))
+      exact Or.inl (le_of_lt (show 4 / 5 < sphereSecondRe q from hq))
     · refine mem_interior.2 ⟨{q | -(1 / 4 : ℝ) < RadialBand.height q}, ?_,
         isOpen_lt continuous_const RadialBand.height_continuous, not_le.mp h2⟩
       intro q hq
       exact Or.inr (le_of_lt (show -(1 / 4 : ℝ) < RadialBand.height q from hq))
   · rintro ⟨hu, hh⟩ hint
-    have hU : ({p | 4 / 5 ≤ uW_STR p} ∪ {p | -(1 / 4 : ℝ) ≤ RadialBand.height p} :
+    have hU : ({p | 4 / 5 ≤ sphereSecondRe p} ∪ {p | -(1 / 4 : ℝ) ≤ RadialBand.height p} :
         Set Wc.Carrier) ∈ nhds p :=
       Filter.mem_of_superset (isOpen_interior.mem_nhds hint) interior_subset
     have hpU := interior_subset hint
     rcases hpU with hpU | hpU
-    · have hu' : uW_STR p = 4 / 5 := le_antisymm hu hpU
+    · have hu' : sphereSecondRe p = 4 / 5 := le_antisymm hu hpU
       have hlt := height_lt_of_uW hu'
       have hz : ratioL p = 0 := by
         change lamMix (sphereSecond p.val) * (kap - (sphereSecond p.val).re) = 0
@@ -166,13 +166,13 @@ theorem regionM1_eq :
           have := hy1
           rw [hz] at this
           exact this
-        have hpos : 0 < kap - uW_STR y := by
+        have hpos : 0 < kap - sphereSecondRe y := by
           by_contra hc
           have hle : ratioL y ≤ 0 := by
             change lamMix (sphereSecond y.val) * (kap - (sphereSecond y.val).re) ≤ 0
             exact mul_nonpos_of_nonneg_of_nonpos (lamMix_pos _).le (not_lt.mp hc)
           exact absurd hy1' (not_lt.mpr hle)
-        have h45 : (4 / 5 : ℝ) ≤ uW_STR y := hy
+        have h45 : (4 / 5 : ℝ) ≤ sphereSecondRe y := hy
         have hk45 : kap = 4 / 5 := rfl
         rw [hk45] at hpos
         exact absurd h45 (not_le.mpr (sub_pos.mp hpos))
@@ -187,7 +187,7 @@ theorem regionM1_eq :
       have hint0 : (𝓡∂ 3).IsInteriorPoint p :=
         isInteriorPoint_of_height (by rw [hh']; norm_num)
       have hf := frequently_gt_of_mfderiv hint0 (RadialBand.cuspDefiner_regular p hz)
-      have hev : ∀ᶠ y in nhds p, uW_STR y < 4 / 5 :=
+      have hev : ∀ᶠ y in nhds p, sphereSecondRe y < 4 / 5 :=
         (isOpen_lt continuous_uW continuous_const).mem_nhds hlt
       obtain ⟨y, hy1, hy2, hy3⟩ := (hf.and_eventually (hev.and hU)).exists
       have hy1' : RadialBand.height y < -(1 / 4 : ℝ) := by
@@ -197,12 +197,12 @@ theorem regionM1_eq :
         rw [sub_self] at hcd
         exact sub_pos.mp hcd
       rcases hy3 with hy | hy
-      · have h45 : (4 / 5 : ℝ) ≤ uW_STR y := hy
+      · have h45 : (4 / 5 : ℝ) ≤ sphereSecondRe y := hy
         exact absurd h45 (not_le.mpr hy2)
       · have h14 : (-(1 / 4 : ℝ)) ≤ RadialBand.height y := hy
         exact absurd h14 (not_le.mpr hy1')
 
-theorem lam1_pos_of_STR {q : ℂ} (hre : q.re < ‖q‖) (hk : kap < ‖q‖) : 0 < lam1 q := by
+theorem lam1_pos_of_re_lt_norm_and_kap_lt_norm {q : ℂ} (hre : q.re < ‖q‖) (hk : kap < ‖q‖) : 0 < lam1 q := by
   have hk0 : 0 < kap := by norm_num [kap]
   have hq0 : 0 < ‖q‖ := lt_trans hk0 hk
   unfold lam1
@@ -212,12 +212,12 @@ theorem kap_lt_norm_of_edgeParent {w : Wc.Carrier} (hw : w ∈ edgeParent) :
     kap < ‖sphereSecond w.val‖ :=
   kap_lt_norm_second hw
 
-theorem t_mem_iff_STR {w : Wc.Carrier} (hw : w ∈ edgeParent) :
-    tOf (sphereSecond w.val) ∈ Icc (0 : ℝ) 1 ↔ uW_STR w ≤ kap := by
+theorem tOf_mem_Icc_iff_sphereSecondRe_le_kap {w : Wc.Carrier} (hw : w ∈ edgeParent) :
+    tOf (sphereSecond w.val) ∈ Icc (0 : ℝ) 1 ↔ sphereSecondRe w ≤ kap := by
   have hk := kap_lt_norm_of_edgeParent hw
   have hre : (sphereSecond w.val).re < ‖sphereSecond w.val‖ := hw.2
   have hid := four_t hk hre
-  have hl := lam1_pos_of_STR hre hk
+  have hl := lam1_pos_of_re_lt_norm_and_kap_lt_norm hre hk
   set t := tOf (sphereSecond w.val) with ht
   constructor
   · rintro ⟨h0, h1⟩
@@ -256,7 +256,7 @@ theorem height_eq_of_first (w : Wc.Carrier) :
 
 theorem edgeSet_eq :
     (cutChoice ballZeroDomainsL).edgeSet =
-      {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} := by
+      {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} := by
   ext p
   constructor
   · rintro ⟨hy, hc, hh⟩
@@ -267,7 +267,7 @@ theorem edgeSet_eq :
       rw [edgeProj_eq_single hy] at this
       simpa [edgeC2] using this
     refine ⟨?_, ?_⟩
-    · have h1 := (t_mem_iff_STR hy).1 h0
+    · have h1 := (tOf_mem_Icc_iff_sphereSecondRe_le_kap hy).1 h0
       norm_num [kap] at h1
       exact h1
     · rw [height_eq_of_first]
@@ -320,13 +320,13 @@ theorem edgeSet_eq :
       rw [hk45] at hk
       exact lt_of_le_of_lt hre hk
     refine ⟨hy, ?_, hs⟩
-    have h1 := (t_mem_iff_STR hy).2 hu
+    have h1 := (tOf_mem_Icc_iff_sphereSecondRe_le_kap hy).2 hu
     change edgeProj ⟨p, hy⟩ ∈ edgeC2
     rw [edgeProj_eq_single hy]
     simpa [edgeC2] using h1
 
 def M1set : Set Wc.Carrier :=
-  {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)}
+  {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(1 / 4 : ℝ)}
 
 def radPath (x₀ : EuclideanSpace ℝ (Fin 3)) (ε : ℝ) : EuclideanSpace ℝ (Fin 3) :=
   ofCoords ((1 + ε) * x₀ 0) ((1 + ε) * x₀ 1) (x₀ 2)
@@ -355,7 +355,7 @@ theorem continuous_radPath (x₀ : EuclideanSpace ℝ (Fin 3)) :
     (fun ε : ℝ => ofCoords ((1 + ε) * x₀ 0) ((1 + ε) * x₀ 1) (x₀ 2)) from rfl]
   exact hcomp
 
-theorem frequently_above_level {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
+theorem frequently_above_level {p : Wc.Carrier} (hpu : sphereSecondRe p ≤ 4 / 5)
     (hh : RadialBand.height p = -(7 / 8 : ℝ)) :
     ∃ᶠ y in nhds p, y ∈ M1set ∧ -(7 / 8 : ℝ) < RadialBand.height y := by
   have hs : ‖sphereFirst p.val‖ ^ 2 = 1 / 16 := by
@@ -395,7 +395,7 @@ theorem frequently_above_level {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     norm_num
   have hsrc : rho2 x₀ < 4 := by rw [hρ]; norm_num
   have ht0 : tOf (sphereSecond p.val) ∈ Icc (0 : ℝ) 1 :=
-    (t_mem_iff_STR hy).2 hpu
+    (tOf_mem_Icc_iff_sphereSecondRe_le_kap hy).2 hpu
   have hpt : edgeToW x₀ = p := Subtype.ext (edgeMap_edgeInv hy)
   have hcont : ContinuousAt (fun ε => edgeToW (radPath x₀ ε)) 0 := by
     have h1 : ContinuousAt edgeToW (radPath x₀ 0) := by
@@ -426,7 +426,7 @@ theorem frequently_above_level {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     rw [hseq]
     ring
   refine ⟨⟨?_, ?_⟩, ?_⟩
-  · have h1 := (t_mem_iff_STR hpar).1 (by
+  · have h1 := (tOf_mem_Icc_iff_sphereSecondRe_le_kap hpar).1 (by
       rw [tOf_edgeToW hlt, radPath_two]
       have : x₀ 2 = tOf (sphereSecond p.val) := by rw [hx₀, edgeInv_two]
       rw [this]
@@ -438,7 +438,7 @@ theorem frequently_above_level {p : Wc.Carrier} (hpu : uW_STR p ≤ 4 / 5)
     nlinarith only [hε.1, hε.2]
 
 theorem relInt_edge :
-    relInt M1set {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} =
+    relInt M1set {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} =
       {p | p ∈ M1set ∧ RadialBand.height p < -(7 / 8 : ℝ)} := by
   ext p
   constructor
@@ -449,7 +449,7 @@ theorem relInt_edge :
     have heq : RadialBand.height x.val = -(7 / 8 : ℝ) := le_antisymm hP.2 (not_lt.mp hlt)
     have hfreq := frequently_above_level hP.1 heq
     have hnh : interior ((Subtype.val : M1set → Wc.Carrier) ⁻¹'
-        {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)}) ∈ nhds x :=
+        {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)}) ∈ nhds x :=
       isOpen_interior.mem_nhds hx
     obtain ⟨V, hV, hVsub⟩ := (mem_nhds_subtype M1set x _).1 hnh
     obtain ⟨y, ⟨hyM, hyh⟩, hyV⟩ := (hfreq.and_eventually hV).exists
@@ -478,7 +478,7 @@ theorem M2_eq : (cutChoice ballZeroDomainsL).M₂ = M1set := by
   exact regionM1_eq
 
 theorem M3_eq : (cutChoice ballZeroDomainsL).M₃ =
-    {p | uW_STR p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
+    {p | sphereSecondRe p ≤ 4 / 5 ∧ -(7 / 8 : ℝ) ≤ RadialBand.height p ∧
       RadialBand.height p ≤ -(1 / 4 : ℝ)} := by
   change (cutChoice ballZeroDomainsL).M₂ \
     relInt (cutChoice ballZeroDomainsL).M₂

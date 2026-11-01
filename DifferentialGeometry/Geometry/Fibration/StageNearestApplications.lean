@@ -66,7 +66,7 @@ theorem norm_sub_self_le_of_affine (W : Submodule ℝ H) {Pz x z : H} {B : ℝ}
         norm_add_le _ _
     _ ≤ B + ‖z - x‖ := add_le_add h hperp
 
-theorem norm_id_sub_starProjection_le_GAF3 (W : Submodule ℝ H) :
+theorem norm_id_sub_starProjection_le_of_finiteDimensional (W : Submodule ℝ H) :
     ‖ContinuousLinearMap.id ℝ H - W.starProjection‖ ≤ 1 := by
   rw [← Submodule.starProjection_orthogonal]
   exact Wᗮ.starProjection_norm_le

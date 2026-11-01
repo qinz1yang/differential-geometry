@@ -17,17 +17,17 @@ universe u
 
 namespace DifferentialGeometry.Topology.Manifold
 
-local instance boundaryCharts_BFE {M : Type*} [TopologicalSpace M]
+local instance boundaryManifoldChartedSpace {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     ChartedSpace (EuclideanSpace ℝ (Fin 2)) (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.chartedSpace (I := 𝓡∂ 3)
 
-local instance boundarySmooth_BFE {M : Type*} [TopologicalSpace M]
+local instance boundaryManifold_isManifold {M : Type*} [TopologicalSpace M]
     [ChartedSpace (EuclideanHalfSpace 3) M] [IsManifold (𝓡∂ 3) ∞ M] :
     IsManifold (𝓡 2) ∞ (BoundaryManifold (𝓡∂ 3) M) :=
   BoundaryManifold.isManifold (I := 𝓡∂ 3)
 
-local instance boundaryNonempty_BFE : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
+local instance boundaryH_nonempty : Nonempty (HasSmoothBoundary.boundaryH (𝓡∂ 3)) :=
   show Nonempty (EuclideanSpace ℝ (Fin 2)) from inferInstance
 
 theorem isSmoothEmbedding_piece_comp {W : CompactCarrier.{u}} (P : PieceEmbedding W)

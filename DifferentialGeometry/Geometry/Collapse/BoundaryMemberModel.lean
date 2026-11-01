@@ -360,20 +360,20 @@ theorem distanceToBoundary_eq (p : M.W₀.Carrier) :
   exact iInf_congr fun q => M.edist_eq p q
 
 variable {M} in
-theorem volumeCollapsedAtCurvatureScale_iff_BQ3 {w : ℝ} {p : M.W₀.Carrier} :
+theorem volumeCollapsedAtCurvatureScale_iff {w : ℝ} {p : M.W₀.Carrier} :
     volumeCollapsedAtCurvatureScale M.g₀ w p ↔ volumeCollapsedAtCurvatureScale g w (M.ψ p) := by
   simp only [volumeCollapsedAtCurvatureScale, M.curvatureRadius_eq, M.ballVolume_eq]
 
 variable {M} in
-theorem boundaryVolumeCollapsed_iff_BQ3 {w : ℝ} :
+theorem boundaryVolumeCollapsed_iff {w : ℝ} :
     boundaryVolumeCollapsed M.W₀ M.g₀ w ↔ boundaryVolumeCollapsed W g w := by
   unfold boundaryVolumeCollapsed
   rw [M.ψ.surjective.forall]
   simp only [Diffeomorph.coe_toEquiv, M.distanceToBoundary_eq,
-    volumeCollapsedAtCurvatureScale_iff_BQ3]
+    volumeCollapsedAtCurvatureScale_iff]
 
 variable {M} in
-theorem curvatureDerivativesControlled_iff_BQ3 {k₀ : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} :
+theorem curvatureDerivativesControlled_iff {k₀ : ℕ} {A : ℝ → ℝ} {w₀ : ℝ} :
     curvatureDerivativesControlled M.g₀ k₀ A w₀ ↔ curvatureDerivativesControlled g k₀ A w₀ := by
   unfold curvatureDerivativesControlled
   rw [M.ψ.surjective.forall]
@@ -483,10 +483,10 @@ theorem exists_boundaryModels_standing (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ
           (boundaryCounterexampleRatio δStar (n + 1)) ∧
         curvatureDerivativesControlled (M n).g₀ K A (boundaryCounterexampleRatio δStar (n + 1)) :=
   ⟨fun n => (nonempty_boundaryModel (W n) (g n) (B n)).some, fun n =>
-    ⟨BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr (hs n).1,
-      BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr (hs n).2⟩⟩
+    ⟨BoundaryModel.boundaryVolumeCollapsed_iff.mpr (hs n).1,
+      BoundaryModel.curvatureDerivativesControlled_iff.mpr (hs n).2⟩⟩
 
-theorem exists_boundaryModels_standing_BQ3 (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
+theorem exists_boundaryModels (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ)
     (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
     (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
     (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio δStar (n + 1)))

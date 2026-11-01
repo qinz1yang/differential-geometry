@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.Local.BoundedCurvatureAtDistanceCone3_P6L
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.NonnegativeLocalFlowTerminalSlabComparison
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.BoundedCurvatureAtDistanceCone4
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -45,7 +45,7 @@ private theorem riemannianBallOf_scaleMetric_subset_of_le_P6L {N : Type*} [Topol
   refine lt_of_le_of_lt ?_ hz'
   gcongr
 
-theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end_P6L
+theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_last_slab_end
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -206,7 +206,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
   obtain ⟨m₀, hm₀⟩ := hqy.exists
   obtain ⟨W₀, _⟩ := hW _ _ (hyU m₀) hm₀
   have hC2 : 1 ≤ C2 := W₀.one_le_comparison_constant
-  have hbuffer₂ := RetainedCoreHistory.final_slab_scalar_buffer_of_spatialCanonicalWitness_P6L
+  have hbuffer₂ := Topology.RetainedCoreHistory.last_slab_scalar_buffer_of_spatialCanonicalWitness
     (fun m => H (f (k m))) (fun m => time (f (k m)))
     (fun m => A (f (k m))) Ctime (fun m => q (f (k m))) y Q₂ hQ₂ (fun m => hLscalar _ _) hC2
     (fun m => U (f (k m))) (fun m => hW (f (k m))) hqy (Eventually.of_forall hyU)
@@ -252,7 +252,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
         (by linarith : 1 + 1 / ((m : ℝ) + 2) ≤ 1 + eta) hg)⟩
   obtain ⟨j, hj, P₂, V, hp, hpath, tau, htau, g, hgb, hbase₂, hsol, hnonneg, C, hcenter, r, hr,
       hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_nonnegative_local_flow_with_comparison_of_final_slab_window_P6L
+    Topology.RetainedCoreHistory.exists_nonnegative_local_flow_with_terminal_slab_distance_comparison
       (fun m => H (f (k m))) (fun m => time (f (k m)))
       (fun m => A (f (k m))) (fun m => hinit _) Ctime (fun m => q (f (k m))) (fun m => hq _)
       (fun m => U (f (k m))) (fun m => hderiv _) (fun m => hfinal _) y Q₂ hQ₂ hqQ₂ hQ₂lim
@@ -265,7 +265,7 @@ theorem RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final
     hratio.comp hj.tendsto_atTop, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂, C,
     hcenter, r, hr, hcpt, hcap, hdist⟩
 
-theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_P6L
+theorem RetainedCoreHistory.last_slab_punctured_cone_end_exclusion
     (H : ℕ → RetainedCoreHistory.{u}) (time : ℕ → ℝ)
     (A : ∀ i, ((H i).stage (Fin.last (H i).eventCount)).ClosedSlab
       ((H i).time (Fin.last (H i).eventCount)) (time i))
@@ -433,7 +433,7 @@ theorem RetainedCoreHistory.final_slab_punctured_cone_end_exclusion_P6L
     rfl
   obtain ⟨j, hj, A₂, hA₂, hratio, P₂, V, hp, hpath, tau, htau, g, hgb, hsol, hnonneg, hbase₂,
       C, hcenter, r, hr, hcpt, hcap, hdist⟩ :=
-    RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_final_slab_end_P6L H time A
+    Topology.RetainedCoreHistory.exists_local_backward_limit_with_comparison_at_last_slab_end H time A
       hinit hs Ctime q hq U hderiv hfinal x hQ hqQ hqlim hθ₀ hwindow hPhi hpinch hpinchFinal σ hκ
       hσ₀ hσQ htested hW (hf.comp hψ) Pl (F.compSubseq ψ hψ) (M.compSubseq ψ hψ) hcan' W xW'
       hR₀ (fun n => (hN' n).1) hQW' hcompactW (fun m n hmn => hNx m (ψ n) (hNψ m n hmn))

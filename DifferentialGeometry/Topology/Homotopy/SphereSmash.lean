@@ -440,10 +440,10 @@ private lemma sp_sphereCubeVector_eq_param (x : I^(Fin 2)) (hx : x ∉ Cube.boun
 private lemma sp_two_norm_sq_sub (p : ℝ × ℝ) :
     ‖sphereTwoInteriorParam p - EuclideanSpace.single 2 1‖ ^ 2 =
       4 / (p.1 ^ 2 + p.2 ^ 2 + 1) := by
-  have hd := sf_denom_ne p
+  have hd := sq_add_sq_add_one_ne_zero p
   rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-  simp only [PiLp.sub_apply, sf_north_zero, sf_north_one, sf_north_two, sub_zero,
-    sphereTwoInteriorParam, Matrix.cons_val_zero, Matrix.cons_val_one, vec3_two]
+  simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero,
+    sphereTwoInteriorParam, Matrix.cons_val_zero, Matrix.cons_val_one, matrix_cons_apply_two]
   field_simp
   ring
 
@@ -458,7 +458,7 @@ private lemma sp_two_param_one (p : ℝ × ℝ) :
 private lemma sp_two_recover_zero (p : ℝ × ℝ) :
     2 * (sphereTwoInteriorParam p 0) /
       ‖sphereTwoInteriorParam p - EuclideanSpace.single 2 1‖ ^ 2 = p.1 := by
-  have hd := sf_denom_ne p
+  have hd := sq_add_sq_add_one_ne_zero p
   rw [sp_two_param_zero p, sp_two_norm_sq_sub]
   field_simp
   ring
@@ -466,7 +466,7 @@ private lemma sp_two_recover_zero (p : ℝ × ℝ) :
 private lemma sp_two_recover_one (p : ℝ × ℝ) :
     -2 * (sphereTwoInteriorParam p 1) /
       ‖sphereTwoInteriorParam p - EuclideanSpace.single 2 1‖ ^ 2 = p.2 := by
-  have hd := sf_denom_ne p
+  have hd := sq_add_sq_add_one_ne_zero p
   rw [sp_two_param_one p, sp_two_norm_sq_sub]
   field_simp
   ring
@@ -502,7 +502,7 @@ private lemma sp_two_eq_north_iff (z : I^(Fin 2)) :
     by_contra hz
     rw [sp_sphereCubeVector_eq_param z hz] at h
     exact sp_two_ne_north _ h
-  · exact sf_sphereCubeVector_eq_north z
+  · exact sphereCubeVector_eq_north_of_mem_boundary z
 
 private lemma sp_two_cubeParam_eq_north_iff (z : I^(Fin 2)) :
     sphereCubeParameter z = smashSphereNorth ↔ z ∈ Cube.boundary (Fin 2) := by
@@ -520,7 +520,7 @@ private lemma sp_two_cubeParam_eq_north_iff (z : I^(Fin 2)) :
     have h2 : ((sphereCubeParameter z : Sphere 2) : ThreeSpace) = sphereCubeVector z := rfl
     have h3 : ((smashSphereNorth : Sphere 2) : ThreeSpace) = EuclideanSpace.single 2 1 := rfl
     rw [h2, h3]
-    exact sf_sphereCubeVector_eq_north z hz
+    exact sphereCubeVector_eq_north_of_mem_boundary z hz
 private lemma sp_two_param_two (p : ℝ × ℝ) :
     sphereTwoInteriorParam p 2 = (p.1 ^ 2 + p.2 ^ 2 - 1) / (1 + p.1 ^ 2 + p.2 ^ 2) := by
   simp only [sphereTwoInteriorParam, PiLp.toLp_apply]
@@ -564,7 +564,7 @@ private lemma sp_two_recover (v : ThreeSpace) (hv : ‖v‖ = 1)
     ne_of_gt (pow_pos (norm_pos_iff.mpr (sub_ne_zero.mpr hne)) 2)
   have hT : ‖v - EuclideanSpace.single 2 1‖ ^ 2 = 2 - 2 * (v 2) := by
     rw [EuclideanSpace.real_norm_sq_eq, Fin.sum_univ_three]
-    simp only [PiLp.sub_apply, sf_north_zero, sf_north_one, sf_north_two, sub_zero]
+    simp only [PiLp.sub_apply, euclideanSpace_single_two_one_apply_zero, euclideanSpace_single_two_one_apply_one, euclideanSpace_single_two_one_apply_two, sub_zero]
     nlinarith only [hv2]
   rw [sp_two_recover_aux (v 0) (v 1) (v 2) _ hTne hv2 hT]
   apply PiLp.ext
@@ -776,7 +776,7 @@ private lemma sp_three_recover (v : EuclideanSpace ℝ (Fin 4)) (hv : ‖v‖ = 
   · change (WithLp.toLp 2 ![v 0, v 1, v 2, v 3] : EuclideanSpace ℝ (Fin 4)) 3 = v 3
     rw [PiLp.toLp_apply, vec4_three]
 
-lemma sp_sphereThreeCubeParameter_surjective :
+lemma sphereThreeCubeParameter_surjective :
     Function.Surjective sphereThreeCubeParameter := by
   intro z
   by_cases hz : (z : EuclideanSpace ℝ (Fin 4)) = EuclideanSpace.single 3 1
@@ -951,7 +951,7 @@ private lemma sp_smash_boundary_wedge (z : I^(Fin 3)) (hz : z ∈ Cube.boundary 
         sphereCubeVector ![z 0, z 1] := rfl
     have h3 : ((smashSphereNorth : Sphere 2) : ThreeSpace) = EuclideanSpace.single 2 1 := rfl
     rw [h2, h3]
-    exact sf_sphereCubeVector_eq_north _ h
+    exact sphereCubeVector_eq_north_of_mem_boundary _ h
   · right
     change ((z 2 : ℝ) : Circle) = 0
     rw [h]
@@ -995,7 +995,7 @@ private lemma sp_smash_fiber (a b : I^(Fin 3)) :
             sphereCubeVector ![b 0, b 1] := rfl
         rw [h4, h5] at hh
         exact hh
-      rcases (sf_sphereCubeVector_eq_iff ![a 0, a 1] ![b 0, b 1]).mp hv with hpair | ⟨hp2a, hp2b⟩
+      rcases (sphereCubeVector_eq_iff ![a 0, a 1] ![b 0, b 1]).mp hv with hpair | ⟨hp2a, hp2b⟩
       · have ha0 : a 0 = b 0 := by
           have hh := congrArg (fun z : I^(Fin 2) => z 0) hpair
           simpa using hh
@@ -1037,7 +1037,7 @@ private lemma sp_smash_rep (y : SphereCircleSmash) :
     ∃ z : I^(Fin 3), smashCubeParameter z = y := by
   induction y using Quotient.inductionOn with
   | h x =>
-    obtain ⟨z, hz⟩ := sf_sphereCubeParameter_surjective x.1
+    obtain ⟨z, hz⟩ := sphereCubeParameter_surjective x.1
     obtain ⟨t, ⟨ht0, ht1⟩, htc⟩ := AddCircle.eq_coe_Ico x.2
     have hmem : t ∈ I := ⟨ht0, ht1.le⟩
     let tt : I := ⟨t, hmem⟩
@@ -1070,7 +1070,7 @@ theorem exists_unique_standardSmashHomeomorph :
   have hg : Topology.IsQuotientMap cubeSphereCircleParameter := by
     refine Topology.IsQuotientMap.of_surjective_continuous ?_ cubeSphereCircleParameter.continuous
     rintro ⟨p, c⟩
-    obtain ⟨z, hz⟩ := sf_sphereCubeParameter_surjective p
+    obtain ⟨z, hz⟩ := sphereCubeParameter_surjective p
     obtain ⟨t, ⟨ht0, ht1⟩, htc⟩ := AddCircle.eq_coe_Ico c
     have hmem : t ∈ I := ⟨ht0, ht1.le⟩
     let tt : I := ⟨t, hmem⟩
@@ -1089,7 +1089,7 @@ theorem exists_unique_standardSmashHomeomorph :
     change Topology.IsQuotientMap (⇑sphereCircleSmashQuotient ∘ ⇑cubeSphereCircleParameter)
     exact Topology.IsQuotientMap.comp hsq hg
   have h₂ : Topology.IsQuotientMap sphereThreeCubeParameter :=
-    Topology.IsQuotientMap.of_surjective_continuous sp_sphereThreeCubeParameter_surjective
+    Topology.IsQuotientMap.of_surjective_continuous sphereThreeCubeParameter_surjective
       sphereThreeCubeParameter.continuous
   have hker : ∀ a b : I^(Fin 3), smashCubeParameter a = smashCubeParameter b ↔
       sphereThreeCubeParameter a = sphereThreeCubeParameter b := by
@@ -1120,7 +1120,7 @@ theorem exists_unique_standardSmashHomeomorph :
         obtain ⟨a, rfl⟩ := sp_smash_rep y
         rw [hφ_apply a, hψ_apply a]
       right_inv := fun y => by
-        obtain ⟨a, rfl⟩ := sp_sphereThreeCubeParameter_surjective y
+        obtain ⟨a, rfl⟩ := sphereThreeCubeParameter_surjective y
         rw [hψ_apply a, hφ_apply a]
       continuous_toFun := φ.continuous
       continuous_invFun := ψ.continuous }

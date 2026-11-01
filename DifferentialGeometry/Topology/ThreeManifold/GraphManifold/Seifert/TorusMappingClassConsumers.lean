@@ -15,10 +15,10 @@ universe u v
 
 namespace DifferentialGeometry.Topology.ThreeManifold.Seifert
 
-theorem isotopic_iff_torusMatrix_eq_unconditional
+theorem torusDiffeomorph_isotopic_iff_torusMatrix_eq
     {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus} :
     IsotopicDiffeomorph φ ψ ↔ torusMatrix φ = torusMatrix ψ :=
-  isotopic_iff_torusMatrix_eq torusMappingClassLinear_holds
+  isotopic_iff_torusMatrix_eq_of_torusMappingClassLinear torusMappingClassLinear_holds
 
 theorem moveMerge : MoveMerge.{u} :=
   moveMerge' torusMappingClassLinear_holds
@@ -36,7 +36,7 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_hasLinearSeams_unconditional (E : ElementaryPresentation W) :
+theorem exists_hasLinearSeams_preserving_complexity (E : ElementaryPresentation W) :
     ∃ (E' : ElementaryPresentation W)
       (hc : E'.toTorus.pairing.count = E.toTorus.pairing.count)
       (hp : E'.toTorus.components.count = E.toTorus.components.count),
@@ -49,7 +49,7 @@ theorem exists_hasLinearSeams_unconditional (E : ElementaryPresentation W) :
         torusUnit (E.toTorus.pairing.matching (Fin.cast hc j))) ∧
       (∀ j b, E'.fillingDistance j b = E.fillingDistance (Fin.cast hc j) b) ∧
       ∀ j, (E'.toTorus.seam j).target = (E.toTorus.seam (Fin.cast hc j)).target :=
-  E.exists_hasLinearSeams torusMappingClassLinear_holds
+  E.exists_hasLinearSeams_of_torusMappingClassLinear torusMappingClassLinear_holds
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
@@ -62,25 +62,25 @@ theorem exists_solidExtension_of_meridianStabilizer
         (fillingDiscBoundary (f (t, v)).1, (f (t, v)).2) :=
   Seifert.exists_solidExtension_of_meridianStabilizer torusMappingClassLinear_holds f hf
 
-theorem exists_fillingSelectedCharts_unconditional
+theorem exists_fillingSelectedCharts_of_hostKind_eq_three
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
     ∃ q : ℤ, E.mergeSlope j b = Merge.sectionSlope q ∧
       Nonempty (SeifertBlockCharts (fillingProductCarrier E j) (selectedNormalData q)) :=
-  exists_fillingSelectedCharts torusMappingClassLinear_holds E j b h hk3
+  exists_fillingSelectedCharts_of_torusMappingClassLinear torusMappingClassLinear_holds E j b h hk3
 
-theorem fillingProductCarrier_linearize_unconditional
+theorem fillingProductCarrier_linearize_eq_self
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count) :
     fillingProductCarrier (E.linearize torusMappingClassLinear_holds) j =
       fillingProductCarrier E j :=
-  E.fillingProductCarrier_linearize torusMappingClassLinear_holds j
+  E.fillingProductCarrier_linearize_of_torusMappingClassLinear torusMappingClassLinear_holds j
 
-theorem exists_fillingProductDiffeomorph_unconditional
+theorem exists_fillingProductDiffeomorph_of_hostKind_eq_three
     (E : ElementaryPresentation (NoCuts.carrier Q)) (j : Fin E.toTorus.pairing.count)
     (b : Bool) (h : E.IsMergeSeam j b) (hk3 : E.kind (E.hostPiece j b) = 3) :
     Nonempty ((planarSet.{u} 2 × Circle) ≃ₘ⟮(𝓡∂ 2).prod (𝓡 1),
       (fillingProductCarrier E j).model⟯ (fillingProductCarrier E j).Carrier) :=
-  exists_fillingProductDiffeomorph torusMappingClassLinear_holds E j b h hk3
+  exists_fillingProductDiffeomorph_of_torusMappingClassLinear torusMappingClassLinear_holds E j b h hk3
 
 theorem exists_fillingProduct_of_hostKind_eq_three
     (E : ElementaryPresentation (NoCuts.carrier Q))
@@ -114,16 +114,16 @@ theorem exists_merge_of_selfSeamFree
       E'.complexity + 1 = E.complexity :=
   E.exists_merge_of_selfSeamFree_of_torusMappingClassLinear torusMappingClassLinear_holds j b h hf
 
-theorem exists_complexity_one_of_selfSeam_core_unconditional
+theorem exists_complexity_one_of_selfSeam_core_of_sidePieces_eq_host
     (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (k : Fin E.toTorus.pairing.count)
     (hl : E.toTorus.leftPiece k = E.hostPiece j b)
     (hr : E.toTorus.rightPiece k = E.hostPiece j b) :
     ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 :=
-  E.exists_complexity_one_of_selfSeam_core j b h k hl hr torusMappingClassLinear_holds
+  E.exists_complexity_one_of_selfSeam_core_of_torusMappingClassLinear j b h k hl hr torusMappingClassLinear_holds
 
-theorem exists_complexity_one_of_selfSeam_redundant_unconditional
+theorem exists_complexity_one_of_selfSeam_redundant_of_hostKind_eq_three
     (E : ElementaryPresentation (NoCuts.carrier Q))
     (j : Fin E.toTorus.pairing.count) (b : Bool) (h : E.IsMergeSeam j b)
     (k : Fin E.toTorus.pairing.count)
@@ -132,7 +132,7 @@ theorem exists_complexity_one_of_selfSeam_redundant_unconditional
     (hH : E.kind (E.hostPiece j b) = 3) (hc : E.toTorus.components.count = 2)
     (hn : E.complexity = 2) :
     ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 :=
-  E.exists_complexity_one_of_selfSeam_redundant j b h k hl hr hH hc hn
+  E.exists_complexity_one_of_selfSeam_redundant_of_torusMappingClassLinear j b h k hl hr hH hc hn
     torusMappingClassLinear_holds
 
 end ElementaryPresentation
@@ -141,43 +141,43 @@ namespace SeifertBlock
 
 variable {W : CompactCarrier.{u}} {d : SeifertData}
 
-theorem exists_charts_unconditional (B : SeifertBlock W d) :
+theorem nonempty_seifertBlockCharts (B : SeifertBlock W d) :
     Nonempty (SeifertBlockCharts W d) :=
-  B.exists_charts torusMappingClassLinear_holds
+  B.exists_charts_of_torusMappingClassLinear torusMappingClassLinear_holds
 
-theorem exists_closed_charts_unconditional (B : SeifertBlock W d) (h : d.ports = 0) :
+theorem nonempty_seifertBlockCharts_of_ports_eq_zero (B : SeifertBlock W d) (h : d.ports = 0) :
     Nonempty (SeifertBlockCharts W d) :=
-  B.exists_closed_charts torusMappingClassLinear_holds h
+  B.exists_closed_charts_of_torusMappingClassLinear torusMappingClassLinear_holds h
 
-def twistedIBundleInteriorGeometry_unconditional (B : SeifertBlock W d) (q₁ q₂ : ℤ)
+def twistedIBundleInteriorGeometryOfOnePortTwoCones (B : SeifertBlock W d) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     W.InteriorGeometry ⊤ :=
-  B.twistedIBundleInteriorGeometry torusMappingClassLinear_holds q₁ q₂ hports hcones
+  B.twistedIBundleInteriorGeometry_of_torusMappingClassLinear torusMappingClassLinear_holds q₁ q₂ hports hcones
 
-theorem twistedIBundleInteriorGeometry_model_unconditional (B : SeifertBlock W d) (q₁ q₂ : ℤ)
+theorem twistedIBundleInteriorGeometry_model_eq_euclidean (B : SeifertBlock W d) (q₁ q₂ : ℤ)
     (hports : d.ports = 1) (hcones : d.cones = [(2, q₁), (2, q₂)]) :
     letI := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
     letI := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
-    (B.twistedIBundleInteriorGeometry_unconditional q₁ q₂ hports hcones).model =
+    (B.twistedIBundleInteriorGeometryOfOnePortTwoCones q₁ q₂ hports hcones).model =
       ThurstonModel.euclidean :=
-  B.twistedIBundleInteriorGeometry_model torusMappingClassLinear_holds q₁ q₂ hports hcones
+  B.twistedIBundleInteriorGeometry_model_of_torusMappingClassLinear torusMappingClassLinear_holds q₁ q₂ hports hcones
 
-theorem exists_openInteriorGeometry_model_unconditional (B : SeifertBlock W d)
+theorem exists_openInteriorGeometry_model_eq_openGeometryModel (B : SeifertBlock W d)
     (hB : B.IsGoodBlock) (hopen : 0 < d.ports) (hA : FilledPantsBlockGeometry.{u}) :
     ∃ G : W.InteriorGeometry ⊤,
       let := Manifold.interiorChartedSpace W.model ∞ (M := W.pieceInterior ⊤)
       let := Manifold.interiorIsManifold W.model ∞ (M := W.pieceInterior ⊤)
       G.model = d.openGeometryModel :=
-  B.exists_openInteriorGeometry_model hB hopen torusMappingClassLinear_holds hA
+  B.exists_openInteriorGeometry_model_of_torusMappingClassLinear hB hopen torusMappingClassLinear_holds hA
 
-theorem exists_openInteriorGeometry_unconditional (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+theorem nonempty_openInteriorGeometry_of_goodBlock (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hA : FilledPantsBlockGeometry.{u}) :
     Nonempty (W.InteriorGeometry ⊤) :=
-  B.exists_openInteriorGeometry hB hopen torusMappingClassLinear_holds hA
+  B.exists_openInteriorGeometry_of_torusMappingClassLinear hB hopen torusMappingClassLinear_holds hA
 
-def openInteriorGeometry_unconditional (B : SeifertBlock W d) (hB : B.IsGoodBlock)
+def openInteriorGeometryOfGoodBlock (B : SeifertBlock W d) (hB : B.IsGoodBlock)
     (hopen : 0 < d.ports) (hA : FilledPantsBlockGeometry.{u}) : W.InteriorGeometry ⊤ :=
-  B.openInteriorGeometry hB hopen torusMappingClassLinear_holds hA
+  B.openInteriorGeometry_of_torusMappingClassLinear hB hopen torusMappingClassLinear_holds hA
 
 end SeifertBlock
 
@@ -185,21 +185,21 @@ namespace BlockedPresentation
 
 variable {Q : ConnectedClosedOrientedManifold.{u} 3}
 
-def geometricDecomposition_of_positivePorts_unconditional
+def geometricDecompositionOfGoodBlockedPresentationWithPositivePorts
     (B : BlockedPresentation (NoCuts.carrier Q)) (hB : B.IsGood)
     (hp : ∀ i, 0 < (B.data i).ports) (hA : FilledPantsBlockGeometry.{u}) :
     GeometricDecomposition Q :=
-  B.geometricDecomposition_of_positivePorts hB hp torusMappingClassLinear_holds hA
+  B.geometricDecomposition_of_positivePorts_of_torusMappingClassLinear hB hp torusMappingClassLinear_holds hA
 
 end BlockedPresentation
 
-theorem goodBlockUnionGeometry_or_closedSmallBlock_unconditional
+theorem geometricDecomposition_or_closedSmallBlock_of_goodBlockUnion
     (hA : FilledPantsBlockGeometry.{u}) (hC : ClosedTriangleBlockGeometry.{u})
     (Q : ConnectedClosedOrientedManifold.{u} 3) (hQ : GoodBlockUnion Q) :
     Nonempty (GeometricDecomposition Q) ∨
       ∃ d : SeifertData, d.ports = 0 ∧ d.cones.length ≤ 2 ∧
         Nonempty (SeifertBlock (NoCuts.carrier Q) d) :=
-  goodBlockUnionGeometry_or_closedSmallBlock torusMappingClassLinear_holds hA hC Q hQ
+  goodBlockUnionGeometry_or_closedSmallBlock_of_torusMappingClassLinear torusMappingClassLinear_holds hA hC Q hQ
 
 theorem exists_meridianPreserving_solidTorusDiffeomorph
     (φ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus)

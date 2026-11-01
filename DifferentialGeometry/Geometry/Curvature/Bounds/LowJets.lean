@@ -34,7 +34,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-lemma gBase_le_scaled (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
+lemma inner_le_scaled_inner_of_metricComparison (gBase g₀ : SmoothRiemannianMetric I M) {Λ : ℝ} (hΛ : 1 ≤ Λ)
     (hcomp : ∀ (x : M) (v : TangentSpace I x),
       Λ⁻¹ * gBase.inner x v v ≤ g₀.inner x v v ∧
         g₀.inner x v v ≤ Λ * gBase.inner x v v)
@@ -75,7 +75,7 @@ theorem uniformRicSup
   set R : TangentSpace I x := ricEndoRaisedFib (I := I) g₀ x v with hR
   have hout : g₀.inner x R R ≤ Λ * gBase.inner x R R := (hcomp x R).2
   have hin : gBase.inner x v v ≤ Λ * g₀.inner x v v :=
-    gBase_le_scaled (I := I) (M := M) gBase g₀ hΛ hcomp x v
+    inner_le_scaled_inner_of_metricComparison (I := I) (M := M) gBase g₀ hΛ hcomp x v
   calc g₀.inner x R R
       ≤ Λ * gBase.inner x R R := hout
     _ ≤ Λ * (C ^ 2 * gBase.inner x v v) := mul_le_mul_of_nonneg_left hbase hΛ0.le

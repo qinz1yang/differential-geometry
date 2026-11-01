@@ -190,7 +190,7 @@ private lemma contMDiffOn_separableFormBundleSectionLocal
             (I := I) (M := M) α b ((DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ_first k)))))
   rw [hbaseSet_eq] at h_iff
   refine h_iff.mpr ?_
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple
     (I := I) (M := M) _ ?_
   intro ψ
   have h_prod_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
@@ -311,11 +311,11 @@ private lemma contMDiffOn_loweredCompose_chartCov
           (tensorCovDerivAt (I := I) (M := M) g r s S b
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α i b))))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine contMDiffOn_into_tensor0SModel_of_eval_basis_local
+  refine contMDiffOn_into_tensor0SModel_of_eval_basisTuple
     (I := I) (M := M) _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (TensorMetricLowering.loweredCompose_at_basis_tuple
+    (TensorMetricLowering.loweredCompose_chartModelBasis_eq_lowerAllUpperIndices
       (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel
         (tensorCovDerivAt (I := I) (M := M) g r s S b

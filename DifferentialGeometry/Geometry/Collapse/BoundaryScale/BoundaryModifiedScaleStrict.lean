@@ -80,7 +80,7 @@ theorem H_smooth_scale_strict :
     (fun p => firstVolumeScale_pos_everywhere W g p hw hwc)
     (hH W g K δ hK hδ0 hδ B hcoll hΛ hw hwc hn hnS hnw hδn hδa)
 
-theorem H_bsa05_eventually_strict_BDRY4 :
+theorem eventually_exists_smooth_firstVolumeScale_strict_between_and_small_on_collar :
     ∃ δStar > 0, ∀ {δ₀ : ℝ}, 0 < δ₀ → δ₀ ≤ δStar → ∀ (K : ℕ), 2 ≤ K →
       ∀ (W : ℕ → CompactCarrier.{u}) [∀ n, ConnectedSpace (W n).Carrier]
         (g : ∀ n, SmoothRiemannianMetric (W n).model (W n).Carrier)
@@ -176,7 +176,7 @@ theorem row_eventually_strict :
                       (W n).model.interior (W n).Carrier)) ∧
             ∀ ε > 0, ∀ᶠ n : ℕ in atTop, ∀ (i : Fin (B n).count) (p : CuspHalfSpace),
               p.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun p) < ε := by
-  obtain ⟨δH, hδH, hH⟩ := H_bsa05_eventually_strict_BDRY4.{u}
+  obtain ⟨δH, hδH, hH⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_small_on_collar.{u}
   obtain ⟨δC, hδC, hC⟩ := clauses_of_scale.{u}
   refine ⟨min δH δC, lt_min hδH hδC, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK A hA W _ g B hcoll hder Λ w hΛ hw hwc
@@ -214,7 +214,7 @@ theorem eventually_strict_scale_boundary :
                 ρ n p < 2 * firstVolumeScale (g n) p (w / (2 * (1 + 2 * Λ⁻¹) ^ 3))) ∧
             ∀ ε > 0, ∀ᶠ n in atTop, ∀ (i : Fin (B n).count) (q : CuspHalfSpace),
               q.2.val 0 ≤ 96 → ρ n (((B n).collar i).toFun q) ≤ ε := by
-  obtain ⟨δStar, hδStar, hH⟩ := H_bsa05_eventually_strict_BDRY4.{u}
+  obtain ⟨δStar, hδStar, hH⟩ := eventually_exists_smooth_firstVolumeScale_strict_between_and_small_on_collar.{u}
   refine ⟨δStar, hδStar, ?_⟩
   intro δ₀ hδ₀ hδ₀S K hK W _ g B hcoll Λ w hΛ hw hwc
   obtain ⟨ρ, hev, hcol⟩ := hH hδ₀ hδ₀S K hK W g B hcoll hΛ hw hwc

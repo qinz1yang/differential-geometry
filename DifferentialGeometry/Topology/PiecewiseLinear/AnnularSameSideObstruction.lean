@@ -119,7 +119,7 @@ theorem section34_annular_endpoints_subset_of_same_side
       (image_mono (prod_mono_right (by simp)))
   exact fun _ hy => hsub ⟨(union_subset (hPgCp i hi) (hPgCp j hj)) hy, hends hy⟩
 
-theorem section34_annular_band_disjoint_of_endpoint_outside
+theorem annular_band_disjoint_of_boundary_circles_not_subset
     (hprep : VertexPreparation U 𝒦 𝒦' h src Q ends Cp CpBd Cc CcBd Kcore Sn Tn Aa Ab₀ Ab₁
       Bb Bb₀ Bb₁ Bc Bc₀ Bc₁ ε)
     (hpack : PiercingConditions U 𝒦 𝒦' h Q ends Cp CpBd Cc Sn Tn Aa Ab₀ Ab₁ Bb Bb₀

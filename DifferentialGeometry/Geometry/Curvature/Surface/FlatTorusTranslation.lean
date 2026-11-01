@@ -42,8 +42,8 @@ theorem exists_periodic_cover_of_diffeomorph_addCircle_prod (hE : Module.finrank
     intro y u u' h
     rw [mfderiv_prodMk (h₁.mdifferentiableAt (by decide)) (h₂.mdifferentiableAt (by decide))]
       at h
-    have e1 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp L₁ y u u' (congrArg Prod.fst h)
-    have e2 := DifferentialGeometry.Geometry.FlatSurface.injective_mfderiv_coe_comp L₂ y u u' (congrArg Prod.snd h)
+    have e1 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq L₁ y u u' (congrArg Prod.fst h)
+    have e2 := DifferentialGeometry.Geometry.FlatSurface.eq_of_mfderiv_addCircle_coe_eq L₂ y u u' (congrArg Prod.snd h)
     exact T.injective (Prod.ext e1 e2)
   have hcov_inj : ∀ y, Injective (mfderiv 𝓘(ℝ, E) I cov y) := by
     intro y
@@ -122,7 +122,7 @@ theorem exists_isometryEquiv_shift_segment_of_flat_torus (hE : Module.finrank �
   exact DifferentialGeometry.Analysis.exists_isometryEquiv_shift_segment_of_quotient hΨs hinv
     hfibΨ hle hreal hs hγ
 
-theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
+theorem false_of_flat_torus_of_almost_isometry_on_ball (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)
@@ -138,7 +138,7 @@ theorem false_of_flat_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
   exact DifferentialGeometry.Geometry.Collapse.false_of_translation_of_lt hq0 hqnn hdist hδ hγ0
     hγ τ hτ0 hτs
 
-theorem false_of_nonneg_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 2)
+theorem false_of_nonneg_sectionalCurvature_torus_of_almost_isometry_on_ball (hE : Module.finrank ℝ E = 2)
     (k : ContMDiffRiemannianMetric I n E (TangentSpace I : M → Type _)) (hn : (2 : ℕ∞ω) ≤ n)
     (hnorm : ∀ x (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (√(k.inner x w w)))
     (Φ : (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)) ≃ₘ⟮𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ), I⟯ M)
@@ -147,7 +147,7 @@ theorem false_of_nonneg_torus_of_endpoint_interval (hE : Module.finrank ℝ E = 
     (hdist : ∀ y ∈ closedBall z₀ 10, ∀ y' ∈ closedBall z₀ 10, |dist (q y) (q y') - dist y y'| ≤ δ)
     (hδ : δ < 5 / 3) {γ : ℝ → M} (hγ0 : γ 0 = z₀)
     (hγ : ∀ t ∈ Icc 0 5, ∀ t' ∈ Icc 0 5, dist (γ t) (γ t') = |t - t'|) : False :=
-  false_of_flat_torus_of_endpoint_interval hE k hn hnorm Φ
+  false_of_flat_torus_of_almost_isometry_on_ball hE k hn hnorm Φ
     (sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod hE k hn Φ hK) hq0 hqnn hdist hδ
     hγ0 hγ
 

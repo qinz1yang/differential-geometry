@@ -67,9 +67,9 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ}
   {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
+theorem FirstStagePlaneFamily.pre_plateau
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
+        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg) (hΔ : 1 ≤ Δ)
             (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
@@ -106,7 +106,7 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
   have hcutp : P.circle.cutoff i.1 p = 1 :=
     cutoff_eq_one_of_coord_le P.toLocalPacketsOnB P.zero i hpi
       (le_trans hηp (by norm_num))
-  have hfullx : cgpMarker_BAUGP P.toLocalPacketsOnB P.zero (.inl i)
+  have hfullx : markerValue P.toLocalPacketsOnB P.zero (.inl i)
       (projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0)
         (A.rsel x₀ x)) = ρ i.1 := by
     rw [hrx, ← hpx, marker_projectedGlobalMap P.toLocalPacketsOnB P.zero (hmemt _)]
@@ -122,7 +122,7 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
     exact hmeet
   have hFD := dist_lt_of_fullMarker_and_meet P.toLocalPacketsOnB P.zero hΔ hΛ hsmall
     (fun j : P.toLocalPacketsOnB.circle.finite_centres.toFinset =>
-      (.inl j : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB))
+      (.inl j : MarkerIndex P.toLocalPacketsOnB))
     (stageTags P.toLocalPacketsOnB P.zero 0) (fun _ => hmemt _)
     (fun j => {q | q ∈ ball j.1 (200 * ρ j.1) ∧
       ‖blockCoord P.toLocalPacketsOnB P.zero (.inl j) q‖ ≤ 8})
@@ -150,7 +150,7 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
     intro h
     rw [h] at hζ
     norm_num at hζ
-  have hdom := cgpMarkerCutoff_ne_zero_BAUGP P.toLocalPacketsOnB hΔ0 (.inl i) (A.pre ⟨y, hy⟩)
+  have hdom := mem_marker_ball_of_markerCutoff_ne_zero P.toLocalPacketsOnB hΔ0 (.inl i) (A.pre ⟨y, hy⟩)
       hcutq_ne
   have hv8 : ‖blockCoord P.toLocalPacketsOnB P.zero (.inl i) (A.pre ⟨y, hy⟩)‖ ≤ 8 := by linarith
   have hcutq : P.circle.cutoff i.1 (A.pre ⟨y, hy⟩) = 1 :=
@@ -159,9 +159,9 @@ theorem FirstStagePlanes_PLN_BAUGP.pre_plateau_PLN_BAUGP
   exact ⟨hcutq, hdom, lt_of_lt_of_eq hv (mul_one _)⟩
 
 open Classical in
-theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
+theorem FirstStagePlaneFamily.full_marker
     {P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
-        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlanes_PLN_BAUGP P Γ sg eg) (hΔ : 1 ≤ Δ)
+        ζ Λz U₁ U₂ Ue₁ Ue₂} {Γ sg eg : ℝ} (A : FirstStagePlaneFamily P Γ sg eg) (hΔ : 1 ≤ Δ)
             (hΛ : 0 ≤ Λ)
     (hLΛ : 1000000 * Δ * Λ < 1 / 100000) (heg0 : 0 ≤ eg) (heg : eg < 1 / 100) {εc σ : ℝ}
     (hε : 0 < εc) (hσ : 0 ≤ σ) (hσε : σ ≤ εc / 10000) (x₀ : X)
@@ -175,16 +175,16 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
     (hy : y ∈ stageCloud P.toLocalPacketsOnB P.zero 0)
     (hmeet : (closedBall y (80 * εc⁻¹ * A.radius x₀ σ ρ y) ∩
       ball x (8 * εc⁻¹ * A.radius x₀ σ ρ x)).Nonempty) :
-    cgpMarker_BAUGP P.toLocalPacketsOnB P.zero (.inl i) y = ρ i.1 ∧
+    markerValue P.toLocalPacketsOnB P.zero (.inl i) y = ρ i.1 ∧
       A.plane y ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-        (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero (.inl i)) :
+        (markerTag P.toLocalPacketsOnB P.zero (.inl i)) :
             BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
           BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hri := hρ i.1
   have hmemt : ∀ t : BlockTag P.toLocalPacketsOnB P.zero,
       t ∈ stageTags P.toLocalPacketsOnB P.zero 0 := fun t => Finset.mem_univ t
-  obtain ⟨hcutq, hdom, hv⟩ := A.pre_plateau_PLN_BAUGP hΔ hΛ hLΛ hε hσ hσε x₀ i hpi hηp hpx hy hmeet
+  obtain ⟨hcutq, hdom, hv⟩ := A.pre_plateau hΔ hΛ hLΛ hε hσ hσε x₀ i hpi hηp hpx hy hmeet
   set q := A.pre ⟨y, hy⟩ with hqdef
   set a := A.ref ⟨y, hy⟩ with hadef
   obtain ⟨hqa, hηq, hqy⟩ := A.pre_spec ⟨y, hy⟩
@@ -207,7 +207,7 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
   rw [LinearMap.mem_ker]
   have hdiff : DifferentiableAt ℝ (A.model a) (A.coord a q) := by
     rw [A.model_eq a]
-    exact ((contDiff_tcpModelGraph_BAUGP _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
+    exact ((contDiff_blockModelGraph _ _ _ _ _ _ _ _ _ _ _).differentiable (by simp)) _
   change blockMarkerCLM _ (fderiv ℝ (A.prune a ∘ A.model a) (A.coord a q) h) = 0
   rw [fderiv_comp _ (A.prune a).differentiableAt hdiff, (A.prune a).fderiv,
     ContinuousLinearMap.comp_apply, A.prune_eq a, blockMarkerCLM_apply, blockRestrict_apply]
@@ -215,7 +215,7 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
   swap
   · rfl
   rw [← blockMarkerCLM_apply, A.model_eq a]
-  refine tcpModelGraph_marker_fderiv_GAFS_BAUGP P.toLocalPacketsOnB P.zero a.1 _ _ (A.Ac a) (A.cc a)
+  refine tcpModelGraph_fderiv_marker_block P.toLocalPacketsOnB P.zero a.1 _ _ (A.Ac a) (A.cc a)
     (A.A1 a) (A.c1 a) (A.Bτ a) (A.cτ a) i (A.coord a q) (fun hlist hia => ?_) h
   have hyt : globalBlockMap P.toLocalPacketsOnB P.zero q (.inl i) =
       WithLp.toLp 2 ((ρ i.1 * 1) • blockCoord P.toLocalPacketsOnB P.zero (.inl i) q, ρ i.1 *
@@ -227,7 +227,7 @@ theorem FirstStagePlanes_PLN_BAUGP.full_marker_BAUGP
         (A.Ac a (.inl i) (A.coord a q) + A.cc a (.inl i)) := by
     change A.prune a (A.model a (A.coord a q)) (.inl i) = _
     have hkeep' : (.inl i : BlockTag P.toLocalPacketsOnB P.zero) ∈
-        firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ a.1) := hkeep
+        firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ a.1) := hkeep
     rw [A.prune_eq a, blockRestrict_apply, ite_eq_left hkeep', A.model_eq a]
     change modelComponent P.toLocalPacketsOnB P.zero a.1
       (listedBlockTags P.toLocalPacketsOnB P.zero a.1) (listedEdgeTags

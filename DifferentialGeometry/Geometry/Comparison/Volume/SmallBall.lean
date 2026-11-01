@@ -106,7 +106,7 @@ private lemma exists_inner_bound
   refine ⟨Real.sqrt ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖ + 1, ?_, ?_⟩
   · nlinarith [Real.sqrt_nonneg
       ‖tangentBilinearFormToModel (I := I) p (g.inner p)‖]
-  · exact sqrt_inner_le_opNorm_const (I := I) g p
+  · exact sqrt_gInner_le_sqrt_opNorm_add_one_mul_norm (I := I) g p
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in

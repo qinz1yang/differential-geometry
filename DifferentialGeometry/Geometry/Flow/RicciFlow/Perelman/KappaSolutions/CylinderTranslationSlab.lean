@@ -163,7 +163,7 @@ theorem cylinderDeck_translation_total_volume_le
     _ = ENNReal.ofReal (2 * |c|) *
         riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ := by
       simp only [riemannianVolumeMeasure_product_real_of_inner_eq h gP hprodSeparate,
-        surfaceProductVolume_cast_apply
+        measure_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance)]
       change ((riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h).prod

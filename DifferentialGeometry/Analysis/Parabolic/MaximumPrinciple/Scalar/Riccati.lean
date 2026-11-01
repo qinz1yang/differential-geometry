@@ -22,7 +22,7 @@ variable {I : ModelWithCorners Real E H}
 variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M]
 variable [IsManifold I ∞ M]
 
-theorem barrier_strict_neg
+theorem riccati_expression_strict_neg
     (n s a eps : Real) (hn : 0 < n) (hs : 0 < s) (heps : 0 < eps)
     (hpos : 0 < s * a - n / 2 - eps * s) :
     a - (2 * s / n) * a ^ 2 - eps < 0 := by
@@ -274,7 +274,7 @@ theorem le_inv_two_mul_time_of_parabolic_riccati
     dsimp only [H] at hHmaxpos
     linarith
   have hstrict : q s y - (2 * s / n) * (q s y) ^ 2 - eps < 0 :=
-    barrier_strict_neg n s (q s y) eps hn hspos heps hHmaxpos'
+    riccati_expression_strict_neg n s (q s y) eps hn hspos heps hHmaxpos'
   exact (lt_irrefl (0 : Real)) (lt_of_le_of_lt (le_trans hnonneg hineqH) hstrict)
 
 end

@@ -18,7 +18,7 @@ variable {E H M : Type*}
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [T2Space M] in
-theorem lVelocity_mul_of_mdifferentiableAt
+theorem lVelocity_comp_mul_of_mdifferentiableAt
     (alpha : ℝ → M) (c s : ℝ)
     (halpha : MDifferentiableAt 𝓘(ℝ, ℝ) I alpha (c * s)) :
     lVelocity (I := I) (fun r => alpha (c * r)) s =
@@ -83,7 +83,7 @@ theorem lRegularizedAction_mul_le_of_metric_comparison
   have hpoint (s : ℝ) (hs : s ∈ Icc 0 a) :
       lRegularizedLagrangian S b (fun r => alpha (c * r)) s ≤
         (C * c ^ 2) * lRegularizedLagrangian S 0 alpha (c * s) := by
-    have hv := lVelocity_mul_of_mdifferentiableAt alpha c s
+    have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.base.metric (b - s ^ 2)).inner (alpha (c * s))
@@ -176,7 +176,7 @@ theorem lRegularizedAction_mul_le_add_of_metric_antitone
       nlinarith only [hscaled]
     have htarget : -(s ^ 2) ≤ 0 := neg_nonpos.mpr (sq_nonneg s)
     have hsource : b - (c * s) ^ 2 ≤ 0 := horder.trans htarget
-    have hv := lVelocity_mul_of_mdifferentiableAt alpha c s
+    have hv := lVelocity_comp_mul_of_mdifferentiableAt alpha c s
       ((halpha.mdifferentiable (by simp)).mdifferentiableAt)
     have hquad :
         (S.base.metric (-(s ^ 2))).inner (alpha (c * s))

@@ -41,7 +41,7 @@ namespace BoundaryGaf02ChainE
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
-theorem exists_stageGeometry_edgeBundle_OBD (dec : BoundaryDecompositionV2b C.toChain)
+theorem exists_stageGeometry_edgeCutFacts_edgeBundle_eq (dec : BoundaryDecompositionV2b C.toChain)
     (geom : BoundaryGeometricExports74b C.toChain dec)
     (hint : dec.bases.edgeParent ⊆ (W.interior : Set W.Carrier))
     (zc : BoundaryZeroCuspExit74b C.toChain dec) :

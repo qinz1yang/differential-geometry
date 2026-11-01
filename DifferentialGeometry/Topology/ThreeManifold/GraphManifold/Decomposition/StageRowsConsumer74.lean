@@ -27,7 +27,7 @@ theorem sphereRows74_link :
     L.circle.circle_region.trans
       (slimOnly74_circleRegion zeroDomains zeroCusps (SlimStage74.empty zeroW) sphereCutChoice74)⟩
 
-theorem sphereStage_strongCertificate_74 :
+theorem sphereStage_strongCertificate :
     Nonempty (StrongCertificate zeroW (BoundaryTori.empty zeroW)) :=
   exists_strongCertificate_of_rows sphereRows74
 
@@ -44,7 +44,7 @@ theorem slimLoopRows74_link : slimLoopRows74.slim.count = 1 ∧ slimLoopRows74.s
     L.circle.circle_region.trans (slimOnly74_circleRegion slimZero slimCusps slimLoopStage74
       slimLoopCutChoice74)⟩
 
-theorem slimLoopStage_strongCertificate_74 :
+theorem slimLoopStage_strongCertificate :
     Nonempty (StrongCertificate slimWc (BoundaryTori.empty slimWc)) :=
   exists_strongCertificate_of_rows slimLoopRows74
 

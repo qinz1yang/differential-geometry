@@ -55,7 +55,7 @@ def StrongCanonicalSupply {P : OrientedThreeStage.{u}} {g : P.Metric}
           IsSolutionOn S ∧ S.base.metric s.time = s.metric.restrictOpen U ∧
           Nonempty (StrongNeck S ε ⟨x, hxU⟩ s.time)
 
-theorem strongCanonicalSupplyV1_of_v2_C11F {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem strongCanonicalSupply_of_backwardTrace {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {ρ : ℝ → ℝ} {ε C1 C2 : ℝ}
     (h : strongCanonicalSupply F ρ ε C1 C2) : StrongCanonicalSupply F ρ ε C1 C2 := by
   obtain ⟨T, hT⟩ := h
@@ -154,7 +154,7 @@ theorem EnhancedSurgeryProfileFull.fieldsFull (E : EnhancedSurgeryProfileFull F 
     E.larger_ball_canonical, E.strong_canonical, E.compatible_cap_records, E.model_constraints,
     E.frontier_collar_full⟩
 
-theorem hasEnhancedAdmissibilityFull_iff_C11F :
+theorem hasEnhancedAdmissibilityFull_iff_exists_enhancedFieldsFull :
     hasEnhancedAdmissibilityFull F δ ↔
       ∃ (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0), EnhancedFieldsFull Hp Ctime :=
   ⟨fun ⟨E⟩ => ⟨E.toAnalyticSurgeryProfile, E.Ctime, E.fieldsFull⟩,
@@ -162,7 +162,7 @@ theorem hasEnhancedAdmissibilityFull_iff_C11F :
 
 theorem EnhancedSurgeryProfileFull.strong (E : EnhancedSurgeryProfileFull F δ) :
     StrongCanonical E.toAnalyticSurgeryProfile :=
-  strongCanonicalSupplyV1_of_v2_C11F E.strong_canonical
+  strongCanonicalSupply_of_backwardTrace E.strong_canonical
 
 theorem EnhancedSurgeryProfileFull.heps (E : EnhancedSurgeryProfileFull F δ) :
     13000 * (13000 * E.toAnalyticSurgeryProfile.epsilon) ≤

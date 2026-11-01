@@ -29,14 +29,14 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2)
 
-theorem shared_removed_at_JN74 (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+theorem sharedFace_endSet_subset_relInt (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
     (Rw : StageCutRows74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut) :
     ∀ σ : SharedFace Rw.slimPieces, Rw.slimPieces.endSet σ.1 ⊆
       relInt (regionM1 (S.closedStagesAt B hT hεr A zero).A.zero
         (S.closedStagesAt B hT hεr A zero).A.cusp)
         (S.closedStagesAt B hT hεr A zero).cut.slimSet :=
-  shared_removed Rw (S.zeroFace_slim_relInt_at_JN74 B hT hεr A zero)
+  shared_removed Rw (S.zero_piece_boundary_slim_relInt B hT hεr A zero)
 
 end At
 

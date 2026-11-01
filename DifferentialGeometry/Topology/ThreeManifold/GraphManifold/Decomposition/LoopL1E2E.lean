@@ -4,8 +4,8 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.C
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1Cycle
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RoundedRegionTorusApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.LoopCertificate
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyCycleUnionApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyL1CycleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleCover
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RawGraphPresentationOfL1Cycle
 
 set_option autoImplicit false
 noncomputable section
@@ -57,7 +57,7 @@ theorem sphereMeasure_zero : loopCertificate.sphereMeasure = 0 := by
   rw [DecompositionCertificate.sphereMeasure, badVertexCount_zero,
     loopCertificate_noSeams.2.1]
 
-theorem actual_cycle_L1 :
+theorem exists_positive_cyclePartition_solidTorus :
     ∃ P : loopCertificate.CyclePartition, 0 < P.cnt ∧
       ∀ j : Fin P.cnt,
         Nonempty (solidTorusCarrier.{0}.Carrier ≃ₘ⟮solidTorusCarrier.{0}.model, 𝓡∂ 3⟯
@@ -71,7 +71,7 @@ theorem actual_cycle_L1 :
   obtain ⟨_hu, hi, hr⟩ := P.toBallHandleCycle_spec loopCertificate_rimProduct j
   exact exists_solidTorus_of_ballHandleCycle_of_rimProduct (P.toBallHandleCycle j) hr hi
 
-theorem raw_L1 : Nonempty (RawGraphPresentation
+theorem nonempty_rawGraphPresentation_standardThreeSphere : Nonempty (RawGraphPresentation
     (NoCuts.carrier standardThreeSphereLift.{0})) :=
   loopCertificate.nonempty_rawGraphPresentation_of_sphereMeasure_eq_zero
     sphereMeasure_zero vertex_ne_closedZero not_slimOverCircle loopCertificate_rimProduct

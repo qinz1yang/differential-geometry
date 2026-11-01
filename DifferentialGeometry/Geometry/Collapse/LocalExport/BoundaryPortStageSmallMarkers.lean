@@ -40,28 +40,28 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
 theorem ratio_bounds_of_cutoff_ne_zero (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
-    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : CGPMarkerIndex_BAUGP L) (p : X)
-    (hp : cgpMarkerCutoff_BAUGP L a p ≠ 0) :
-    3 * ρ (cgpMarkerCentre_BAUGP L a) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (cgpMarkerCentre_BAUGP L a) / 4 := by
+    (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) (a : MarkerIndex L) (p : X)
+    (hp : markerCutoff L a p ≠ 0) :
+    3 * ρ (markerCentre L a) / 4 ≤ ρ p ∧ ρ p ≤ 5 * ρ (markerCentre L a) / 4 := by
   have hΔ0 : 0 < Δ := lt_of_lt_of_le zero_lt_one hΔ
-  have hball := cgpMarkerCutoff_ne_zero_BAUGP L hΔ0 a p hp
+  have hball := mem_marker_ball_of_markerCutoff_ne_zero L hΔ0 a p hp
   rw [mem_ball] at hball
-  have hD : cgpMarkerDomain_BAUGP L a ≤ 1000000 * Δ := by
+  have hD : markerDomain L a ≤ 1000000 * Δ := by
     rcases a with j | j | j
     · change (200 : ℝ) ≤ 1000000 * Δ
       linarith only [hΔ]
     · exact le_rfl
     · change 100 * Δ ≤ 1000000 * Δ
       exact mul_le_mul_of_nonneg_right (by norm_num) hΔ0.le
-  have hc0 := hρ (cgpMarkerCentre_BAUGP L a)
-  have hlip := L.lipschitz_scale.dist_le_mul p (cgpMarkerCentre_BAUGP L a)
+  have hc0 := hρ (markerCentre L a)
+  have hlip := L.lipschitz_scale.dist_le_mul p (markerCentre L a)
   rw [Real.coe_toNNReal _ hΛ, Real.dist_eq] at hlip
-  have hd : dist p (cgpMarkerCentre_BAUGP L a) ≤ 1000000 * Δ * ρ (cgpMarkerCentre_BAUGP L a) :=
+  have hd : dist p (markerCentre L a) ≤ 1000000 * Δ * ρ (markerCentre L a) :=
     hball.le.trans (mul_le_mul_of_nonneg_right hD hc0.le)
-  have h1 : Λ * dist p (cgpMarkerCentre_BAUGP L a) ≤ Λ * (1000000 * Δ * ρ (cgpMarkerCentre_BAUGP L
+  have h1 : Λ * dist p (markerCentre L a) ≤ Λ * (1000000 * Δ * ρ (markerCentre L
       a)) :=
     mul_le_mul_of_nonneg_left hd hΛ
-  have h2 : Λ * (1000000 * Δ * ρ (cgpMarkerCentre_BAUGP L a)) ≤ ρ (cgpMarkerCentre_BAUGP L a) /
+  have h2 : Λ * (1000000 * Δ * ρ (markerCentre L a)) ≤ ρ (markerCentre L a) /
       4 := by
     rw [← mul_assoc]
     simpa only [div_mul_eq_mul_div, one_mul] using
@@ -85,7 +85,7 @@ theorem cloud_preimage_ratio (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hxe := cloud_subset_enlarged L Z hΔ0 st hx
   have hsx := hsel x hxe
   fin_cases st
-  · have huniv := cgpProjMap_univ_GAF_BAUGP L Z
+  · have huniv := projectedGlobalMap_univ L Z
     have hq' : globalBlockMap L Z q = x := by
       rw [← huniv]
       exact hq

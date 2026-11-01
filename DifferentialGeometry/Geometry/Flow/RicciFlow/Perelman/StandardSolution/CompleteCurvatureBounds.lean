@@ -1,5 +1,5 @@
-import DifferentialGeometry.Analysis.Calculus.TimeJet.CompleteEndpointTower
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointRiemannNorm
+import DifferentialGeometry.Analysis.Calculus.TimeJet.ParabolicTowerEstimate
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.RiemannComponentRegularity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.StandardCurvatureBounds
 
 set_option autoImplicit false
@@ -15,24 +15,24 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M] [SigmaCompactSpace M] [T2Space M]
 
-def completeCurvatureEndpointBound (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
+def completeCurvatureBoundOnSlab (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) : ℝ :=
   Real.sqrt (DifferentialGeometry.Analysis.endpointTowerBoundWithGradient
     (∑ k ∈ Finset.range (N + 1), rmTowerCost n k) K T A N) +
       ∑ k ∈ Finset.range (N + 1), |A k|
 
-theorem completeCurvatureEndpointBound_nonneg (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) :
-    0 ≤ completeCurvatureEndpointBound n N T K A :=
+theorem completeCurvatureBoundOnSlab_nonneg (n N : ℕ) (T K : ℝ) (A : ℕ → ℝ) :
+    0 ≤ completeCurvatureBoundOnSlab n N T K A :=
   add_nonneg (Real.sqrt_nonneg _) (Finset.sum_nonneg fun k _ => abs_nonneg (A k))
 
-theorem completeCurvatureEndpointBound_congr_initial (n N : ℕ) (T K : ℝ) (A B : ℕ → ℝ)
+theorem completeCurvatureBoundOnSlab_congr_initial (n N : ℕ) (T K : ℝ) (A B : ℕ → ℝ)
     (hAB : ∀ k ≤ N, A k = B k) :
-    completeCurvatureEndpointBound n N T K A = completeCurvatureEndpointBound n N T K B := by
-  unfold completeCurvatureEndpointBound
-  rw [DifferentialGeometry.Analysis.completeEndpointTowerBound_congr_initial _ K T A B N hAB]
+    completeCurvatureBoundOnSlab n N T K A = completeCurvatureBoundOnSlab n N T K B := by
+  unfold completeCurvatureBoundOnSlab
+  rw [DifferentialGeometry.Analysis.endpointTowerBoundWithGradient_congr_initial _ K T A B N hAB]
   congr 1
   exact Finset.sum_congr rfl fun k hk => congrArg abs (hAB k (by simpa only [Finset.mem_range, Nat.lt_succ_iff] using hk))
 
-theorem curvature_endpoint_bound_complete (T : ℝ) (hT : 0 ≤ T)
+theorem curvature_bound_on_slab_of_complete (T : ℝ) (hT : 0 ≤ T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
     (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D)
     (hS : IsSolutionOn S)
@@ -47,7 +47,7 @@ theorem curvature_endpoint_bound_complete (T : ℝ) (hT : 0 ≤ T)
     (hinit : ∀ k ≤ N, ∀ x : M, Real.sqrt (nablaKRm04NormSqIntrinsic S k 0 x) ≤ A k) :
     ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤
-        completeCurvatureEndpointBound (Module.finrank ℝ E) N T K A := by
+        completeCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A := by
   classical
   by_cases hp : 0 < T
   · have hT := hp
@@ -84,7 +84,7 @@ theorem curvature_endpoint_bound_complete (T : ℝ) (hT : 0 ≤ T)
       (Real.sqrt_le_iff.mp (hcurv t ht x)).2
     have hcut := nonempty_shi_barrier_cutoff_data_of_solution S hS hT hslab
       (fun t ht => hregular t ⟨ht.1.le, ht.2⟩ ht.1) hcomplete (sq_nonneg K) hz
-    have hb := DifferentialGeometry.Analysis.endpoint_tower_bound_complete (flowG S) T hT
+    have hb := DifferentialGeometry.Analysis.parabolic_tower_le_bound_of_gradient_le (flowG S) T hT
       (nablaKRm04NormSqIntrinsic S) N c K A hc hK
       (fun k _ t _ x => nablaKRm04NormSqIntrinsic_nonneg S k t x) hz hcont
       (fun k _ t ht hp x => htime k t ht hp x)
@@ -115,7 +115,7 @@ theorem PartialStandardSolution.curvature_derivative_bound_closed (S : PartialSt
     (hinit : ∀ k ≤ N, ∀ x : E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k 0 x) ≤ A k) :
     ∀ k ≤ N, ∀ t ∈ Icc 0 θ, ∀ x : E3,
       Real.sqrt (nablaKRm04NormSqIntrinsic S.toSolutionOn k t x) ≤
-        completeCurvatureEndpointBound 3 N θ K A := by
+        completeCurvatureBoundOnSlab 3 N θ K A := by
   have hslab : Icc 0 θ ⊆ S.domain := fun s hs =>
     (mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos s).mpr
       ⟨hs.1, (ENNReal.ofReal_le_ofReal hs.2).trans_lt hθT⟩
@@ -124,7 +124,7 @@ theorem PartialStandardSolution.curvature_derivative_bound_closed (S : PartialSt
       ⟨hp, (ENNReal.ofReal_le_ofReal ht.2).trans_lt hθT⟩
   have hg := contMDiffOn_chartGramMatrix_of_contMDiffOn_cartesianMetric S.metric (Icc 0 θ)
     (S.smooth.mono (prod_mono hslab subset_rfl))
-  have hh := curvature_endpoint_bound_complete θ hθ N K hK A _ S.toSolutionOn S.isSolutionOn
+  have hh := curvature_bound_on_slab_of_complete θ hθ N K hK A _ S.toSolutionOn S.isSolutionOn
     (S.complete 0 (hslab ⟨le_rfl, hθ⟩)) hslab hreg hg hRm hinit
   simpa only [finrank_euclideanSpace, Fintype.card_fin] using hh
 
@@ -134,7 +134,7 @@ theorem uniformStandardLifetime_curvature_derivative_bounds_closed (θ : ℝ) (h
       ∀ t ∈ Icc 0 θ, ∀ x : E3, Real.sqrt (nablaKRm04NormSqIntrinsic S.val.toSolutionOn k t x) ≤ C := by
   obtain ⟨hT, K, hK, hRm⟩ := uniformStandardLifetime_slab θ hθ hlt
   obtain ⟨A, _, hinit⟩ := standard_initial_curvature_derivative_bounds
-  refine ⟨completeCurvatureEndpointBound 3 N θ K A, completeCurvatureEndpointBound_nonneg _ _ _ _ _, ?_⟩
+  refine ⟨completeCurvatureBoundOnSlab 3 N θ K A, completeCurvatureBoundOnSlab_nonneg _ _ _ _ _, ?_⟩
   intro S
   exact S.val.curvature_derivative_bound_closed hθ hK (hT S) (hRm S) N A (fun k _ x => hinit S.val k x)
 end DifferentialGeometry.RicciFlow

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
 import DifferentialGeometry.Geometry.Fibration.Cfs15StageOutputMean
 
 set_option autoImplicit false
@@ -28,7 +28,7 @@ theorem earlyDataShared_stageOutput {K : ℕ} (st : ClosedStage (earlyDataShared
         Nonempty (Cfs15StageOutput (gafStageDim j) K ((earlyDataShared K).Ξ j (st.Γ j)) cw
           S T r P) :=
   cfs15StageOutput_of_modulusAt (Ξ := (earlyDataShared K).Ξ j) (st.Γ_pos j)
-    (modulusSharedV4_atV2_VAL6 K j (st.Γ_pos j) (st.Γ_lt_sharedRange j))
+    (modulusShared_cfs15 K j (st.Γ_pos j) (st.Γ_lt_sharedRange j))
     (earlyDataShared_stage_mean st j).1
 
 end DifferentialGeometry.Geometry.Collapse

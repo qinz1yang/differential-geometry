@@ -16,13 +16,13 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem capWindow_ge_smallvol_C12X :
+theorem four_transitionEnd_add_six_le_capWindowRadius_add_one :
     4 * StandardCap.transitionEnd + 6 ≤ capWindowRadius + 1 := by
   have hte := StandardCap.transitionEnd_pos
   unfold capWindowRadius
   linarith
 
-theorem exists_chain_localKappaWindow_C12X :
+theorem exists_prepared_spatial_chain_with_localKappaWindow :
     ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),
     ∀ (P : OrientedThreeStage.{u}) (g : P.Metric),
     ∃ (pBase : CutoffParameters) (S : PreparedSpatialChain pBase C P g),
@@ -34,7 +34,7 @@ theorem exists_chain_localKappaWindow_C12X :
         (LocalKappaWideSupply F q.delta (diagonalAccuracy q.delta) q.neckRadius →
           ∀ A : ℝ, 0 < A → ∃ κ'' : ℝ, 0 < κ'' ∧
             LocalKappaWindowAt F (fun _ => 0) A κ'') := by
-  have hD := capWindow_ge_smallvol_C12X
+  have hD := four_transitionEnd_add_six_le_capWindowRadius_add_one
   let Nof : ∀ P : OrientedThreeStage.{u}, ℕ :=
     fun P => (exists_uniform_stageDegreeBound P).choose
   let chainEntry := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
@@ -45,7 +45,7 @@ theorem exists_chain_localKappaWindow_C12X :
   let εSpec := fun (C : ClosedBirthConstants) (P : OrientedThreeStage.{u}) =>
     Classical.choose_spec (chainEntry C P)
   have hε₀ : ∀ C P g, 0 < ε₀ C P g := fun C P _ => (εSpec C P).1
-  obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_pBase_acc_C12X.{u} ε₀ hε₀
+  obtain ⟨fixed, C, hex⟩ := exists_prepared_spatial_chains_from_initial_with_prescribed_accuracy.{u} ε₀ hε₀
   refine ⟨fixed, C, fun P g => ?_⟩
   obtain ⟨pBase, base, hfixed, hprof, hacc, hrad, -, -, hS⟩ := hex P g
   obtain ⟨S, -, -⟩ := hS (fun _ _ _ _ => 1) (fun _ _ _ _ => one_pos)

@@ -38,11 +38,11 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem frontier_M₁_unconditional_BGR (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
+theorem frontier_M₁_eq_zeroFaces_union_cuspFronts (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd)
     (hrd4 : rd < 1 / 10000) (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) :
-    frontier C.toChain.M₁_BIFc =
+    frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
       (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i := by
   obtain ⟨Zd⟩ := C.exists_boundaryZeroDefining hεr
   exact C.frontier_M₁_of_defining Zd hrd hrd4 hrdc hprem hθ

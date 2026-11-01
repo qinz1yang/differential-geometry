@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupportPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortActiveSupport
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortBlockBudgets
 import DifferentialGeometry.Geometry.Fibration.FirstComparisonList
 
@@ -110,7 +110,7 @@ theorem mem_ball_of_coord_lt
   rw [hc'] at h
   exact h
 
-theorem tcp01_row_BAUGP
+theorem active_support_comparison_row
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hμ : μ ≤ 1 / 100) (hτ : τ ≤ 1 / 100)

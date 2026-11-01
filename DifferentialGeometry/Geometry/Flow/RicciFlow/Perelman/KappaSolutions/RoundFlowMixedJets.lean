@@ -249,7 +249,7 @@ theorem exists_round_mixed_jet_bound (a b : ℕ) :
   have hfinal := (inv_mul_le_iff₀ hw).1 hnorm'
   linarith [hfinal]
 
-theorem exists_universal_mixed_jet_bound_unconditional (a b : ℕ) :
+theorem exists_universal_mixed_jet_bound_of_round (a b : ℕ) :
     ∃ C : ℝ, 0 < C ∧ UniversalMixedJetBound.{u} a b C := by
   obtain ⟨C₁, _, hround⟩ := exists_round_mixed_jet_bound.{u} a b
   exact exists_universal_mixed_jet_bound a b hround

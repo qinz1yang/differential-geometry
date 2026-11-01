@@ -181,7 +181,7 @@ private theorem joint_app
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
-theorem perm_app
+theorem ccOperatorFieldComp_permCoeff_eq_domDomCongrSection
     (g : SmoothRiemannianMetric I M) {d : ℕ}
     (rho : Equiv.Perm (Fin d)) (A : SmoothCcTensor g 0 d) :
     ccOperatorFieldComp (I := I) (M := M) g 0 d d
@@ -209,7 +209,7 @@ private theorem joint_perm
   have h := joint_app (I := I) (M := M)
     (a := 0) (b := d) (c := d) g
     (fun _ => permCoeff (I := I) (M := M) g rho) A hP hA
-  simpa only [perm_app (I := I) (M := M)] using h
+  simpa only [ccOperatorFieldComp_permCoeff_eq_domDomCongrSection (I := I) (M := M)] using h
 
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] in

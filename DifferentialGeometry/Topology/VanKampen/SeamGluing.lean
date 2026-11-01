@@ -121,7 +121,7 @@ private theorem circleHom_snd (g : FundamentalGroup (Circle × Circle) (1, 1)) :
         (markedMap ContinuousMap.snd (1, 1) β g) := rfl
     _ = fundamentalGroupCircleEquivInt
         (FundamentalGroup.mapOfEq ContinuousMap.snd e g) := by
-      rw [markedMap_constant_path]
+      rw [markedMap_refl_cast_eq_mapOfEq]
     _ = fundamentalGroupCircleEquivInt
         (FundamentalGroup.map ContinuousMap.snd (1, 1) g) := by
       rw [mapOfEq_snd_eq]

@@ -53,11 +53,11 @@ theorem block_eq_zero_of_notMem_tsupport
   rw [blockMap_apply, image_eq_zero_of_notMem_tsupport hx, mul_zero, zero_smul]
   rfl
 
-theorem cgpGlobalMap_scale_eq_KA7_BAUGP
+theorem globalBlockMap_scaleBlock_eq
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (y : X) :
-    globalBlockMap L Z y (cgpScaleTag_BAUGP L Z) = WithLp.toLp 2 (0, ρ y) := by
+    globalBlockMap L Z y (scaleBlockTag L Z) = WithLp.toLp 2 (0, ρ y) := by
   change WithLp.toLp 2 ((ρ y * 1) • (0 : ℝ²), ρ y * 1) = _
   rw [smul_zero, mul_one]
 
@@ -66,9 +66,9 @@ theorem norm_scale_block_sub_le
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΛ : 0 ≤ Λ) {i x : X}
     (hx : x ∈ ball i (10 * ρ i)) :
-    ‖(ρ i)⁻¹ • globalBlockMap L Z x (cgpScaleTag_BAUGP L Z) - WithLp.toLp 2 (0, 1)‖ ≤ 10 * Λ ∧
+    ‖(ρ i)⁻¹ • globalBlockMap L Z x (scaleBlockTag L Z) - WithLp.toLp 2 (0, 1)‖ ≤ 10 * Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
-        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (cgpScaleTag_BAUGP L Z)) x
+        ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap L Z y (scaleBlockTag L Z)) x
             w‖ ≤
           Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hri := hρ i
@@ -85,7 +85,7 @@ theorem norm_scale_block_sub_le
     ⟨(WithLp.prodContinuousLinearEquiv 2 ℝ ℝ² ℝ).symm.toContinuousLinearMap.comp
       (ContinuousLinearMap.inr ℝ ℝ² ℝ), fun t => rfl⟩
   refine ⟨?_, fun w => ?_⟩
-  · rw [cgpGlobalMap_scale_eq_KA7_BAUGP, hsm]
+  · rw [globalBlockMap_scaleBlock_eq, hsm]
     have he : (WithLp.toLp 2 ((0 : ℝ²), (ρ i)⁻¹ * ρ x) : WithLp 2 (ℝ² × ℝ)) -
         WithLp.toLp 2 (0, 1) = WithLp.toLp 2 (0, (ρ i)⁻¹ * ρ x - 1) := by
       rw [← WithLp.toLp_sub]
@@ -98,9 +98,9 @@ theorem norm_scale_block_sub_le
     nlinarith
   · have hρd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ρ x :=
       L.contMDiff_scale.mdifferentiableAt (by simp)
-    have hfun : (fun y => globalBlockMap L Z y (cgpScaleTag_BAUGP L Z)) = fun y => J (ρ y) := by
+    have hfun : (fun y => globalBlockMap L Z y (scaleBlockTag L Z)) = fun y => J (ρ y) := by
       funext y
-      rw [cgpGlobalMap_scale_eq_KA7_BAUGP, hJ]
+      rw [globalBlockMap_scaleBlock_eq, hJ]
     have hd : mvfderiv 𝓘(ℝ, E3) (fun y => J (ρ y)) x w = J (mvfderiv 𝓘(ℝ, E3) ρ x w) :=
       mvfderiv_comp_hasFDerivAt hρd J.hasFDerivAt w
     rw [hfun, hd, hJ, hsm, WithLp.norm_toLp_snd, Real.norm_eq_abs, abs_mul,
@@ -143,7 +143,7 @@ local instance instMetricC_TCP05_KA7_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tg_own_tag_KA7_BAUGP
+theorem globalBlockMap_ownCircle_eq
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) (hji : j.1 = i)
@@ -165,9 +165,9 @@ theorem tg_own_tag_KA7_BAUGP
   set G := scaledCutoffBlock 1 (circleCutoffBump : ℝ² → ℝ) with hG
   have hf : (fun y => globalBlockMap P P.zero y (.inl ⟨j, hjmem⟩)) =ᶠ[𝓝 x]
       fun y => ρ j • G (η y) := by
-    filter_upwards [circle_cutoff_eventuallyEq_KA2_BAUGP P hi
+    filter_upwards [circleFamilyOn_cutoff_eventuallyEq P hi
       hxi] with y hy
-    have h := cgpGlobalMap_circle_eq_KA6_BAUGP P ⟨j, hjmem⟩ hri hy
+    have h := globalBlockMap_circleBlock_eq P ⟨j, hjmem⟩ hri hy
     rw [h, div_self hri.ne', one_smul]
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) η x :=
     ((circleCoord_contMDiffOn P hi).contMDiffAt

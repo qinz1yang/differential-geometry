@@ -264,12 +264,12 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
   have heE : ∀ i : Fin (Module.finrank Real E), (e i : E) = eE i := by
     intro i
     with_unfolding_all rfl
-  rw [edge_inner0 (I := I) (M := M) g 2 V
+  rw [tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 2 V
       (operatorFieldApply (I := I) (M := M) g 2 2
         (topOrderPairingCoefficient (I := I) (M := M) g gm G σ) P) x e bse hbse horth,
-    edge_inner0 (I := I) (M := M) g 4
+    tensorInnerPointwise_eq_sum_unitModel_mul_of_orthonormal (I := I) (M := M) g 4
       (topOrderBilinearPairingAdjointCoefficient (I := I) (M := M) g gm P V σ) G x e bse hbse horth,
-    ricSum2]
+    sum_fin_two_eq_nested_sum]
   simp_rw [heE]
   have hvec2 : ∀ i j : Fin (Module.finrank Real E),
       (fun k => eE (![i, j] k)) = ![eE i, eE j] := by
@@ -405,7 +405,7 @@ theorem topOrderBilinearPairing_pointwise (g gm : SmoothRiemannianMetric I M)
               ![mE (K 0), mE (K 1)] *
             unitModel (I := I) (M := M) g 2 V x ![eE (K 2), eE (K 3)]) *
           unitModel (I := I) (M := M) g 4 G x (fun k => eE (K (σ k))) := by
-        rw [ricSum4]
+        rw [sum_fin_four_eq_nested_sum]
         refine Finset.sum_congr rfl fun a _ => ?_
         refine Finset.sum_congr rfl fun b _ => ?_
         refine Finset.sum_congr rfl fun i _ => ?_

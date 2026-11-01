@@ -214,10 +214,10 @@ variable (S : BoundarySupplyCore K A β βd εN Λ w Δ σs σc μ b s b' s' ε 
 theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     {i : Fin S.packet.cusp.count} {x : W.Carrier}
-    (hx : x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i)) : S.rho x < rd := by
+    (hx : x ∈ tsupport (S.packet.toBoundaryCollar.block i)) : S.rho x < rd := by
   obtain ⟨q, -, hqx, -, hq90⟩ :=
-    S.packet.toBoundaryCollarPacket.exists_of_mem_tsupport_block hx
-  have hε := S.packet.toBoundaryCollarPacket.tolerance_le_one
+    S.packet.toBoundaryCollar.exists_of_mem_tsupport_block hx
+  have hε := S.packet.toBoundaryCollar.tolerance_le_one
   have h96 : q.2.val 0 ≤ 96 := by linarith
   have h := S.cusp_spec.2.1 rd hrd hprem i q h96
   rw [← hqx]
@@ -226,7 +226,7 @@ theorem rho_lt_of_mem_tsupport_block {rd : ℝ} (hrd : 0 < rd)
 theorem block_eq_zero_of_le_rho {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (i : Fin S.packet.cusp.count) {x : W.Carrier} (hx : rd ≤ S.rho x) :
-    S.packet.toBoundaryCollarPacket.block i x = 0 := by
+    S.packet.toBoundaryCollar.block i x = 0 := by
   by_contra h
   exact absurd (S.rho_lt_of_mem_tsupport_block hrd hprem
     (subset_tsupport _ (Function.mem_support.mpr h))) (not_lt.mpr hx)
@@ -234,7 +234,7 @@ theorem block_eq_zero_of_le_rho {rd : ℝ} (hrd : 0 < rd)
 theorem rho_lt_two_of_meets {rd : ℝ} (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) {C : ℝ} (hΛC : Λ * C ≤ 1 / 2) {a : W.Carrier} {i : Fin S.packet.cusp.count}
-    (hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollarPacket.block i),
+    (hmeet : ∃ x ∈ tsupport (S.packet.toBoundaryCollar.block i),
       riemannianEDistOf g a x < ENNReal.ofReal (C * S.rho a)) :
     S.rho a < 2 * rd := by
   obtain ⟨x, hx, hax⟩ := hmeet
@@ -357,7 +357,7 @@ theorem plane_le_ker_boundaryBlock_of_notMem (hR : BoundaryEnhancedPlaneSpec R �
 theorem contributor_boundary_zero (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {rd : ℝ}
     (hrd : 0 < rd)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
-    (hΛ : 0 ≤ Λ) (hΛC : Λ * stageDomain_BIF Δ st ≤ 1 / 2)
+    (hΛ : 0 ≤ Λ) (hΛC : Λ * boundaryStageDomain Δ st ≤ 1 / 2)
     {y : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)} (hy : y ∈ Φ.stageCloud st)
     (hρ : 3 * rd ≤ S.rho (R.planes.pre ⟨y, hy⟩).val) (i : Fin S.packet.cusp.count) :
     S.boundaryBlockCLM i y = 0 ∧
@@ -374,8 +374,8 @@ theorem contributor_boundary_zero (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) {r
     change blockRestrict (Φ.stageTagsAug st) (S.boundaryOriginalMap _) (Sum.inr i) = 0
     rw [BoundaryInteriorSlots.stageTagsAug, blockRestrict_disjSum_inr,
       BoundarySupplyCore.boundaryOriginalMap_boundary_block, hb, map_zero]
-  · have hmeet := (BoundaryCollarPacket.mem_boundarySupportList_iff_edist
-      (P := S.packet.toBoundaryCollarPacket)).mp hi
+  · have hmeet := (BoundaryCollar.mem_boundarySupportList_iff_edist
+      (P := S.packet.toBoundaryCollar)).mp hi
     have h2 := S.toBoundarySupplyCore.rho_lt_two_of_meets hrd hprem hΛ hΛC hmeet
     have h3 := S.toBoundarySupplyCore.rho_le_of_dist_lt hΛ hΛC hpre.2
     linarith
@@ -407,8 +407,8 @@ theorem rho_rsel_eq (hR : BoundaryEnhancedPlaneSpec R Γ sg eg) (x₀ : W.pieceI
 end BoundaryStageReferences
 
 theorem lambda_mul_stageDomain_le (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ)
-    (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3) : Λ * stageDomain_BIF Δ st ≤ 1 / 2 := by
-  fin_cases st <;> simp [stageDomain_BIF] <;> nlinarith
+    (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) (st : Fin 3) : Λ * boundaryStageDomain Δ st ≤ 1 / 2 := by
+  fin_cases st <;> simp [boundaryStageDomain] <;> nlinarith
 
 namespace BoundaryAugmentedData
 

@@ -40,7 +40,7 @@ theorem scalar_neg_of_defect (g : SmoothRiemannianMetric ThreeModel M) (p : M)
 
 end Static
 
-theorem exists_level_point_S23 {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
+theorem exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
     [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
     (g : SmoothRiemannianMetric ThreeModel M) (p y : M) {r c : ℝ} (hr : 0 < r)
     (hy : y ∈ riemannianBallOf g p r) (hp : metricScalarAt g p < c)

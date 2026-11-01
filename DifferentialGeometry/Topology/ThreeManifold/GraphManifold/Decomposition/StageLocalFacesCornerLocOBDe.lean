@@ -91,7 +91,7 @@ theorem localFaces_corner_loc (F : JunctionFaceFacts74 A D R)
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn (F.horizontal e) y = 0 →
         y ∈ R.slimPieces.residualSet (F.horizontal e) :=
-    fun x hx => exists_faceModel_OBDe R cov F hKR (F.horizontal e) hx
+    fun x hx => exists_faceModel_of_neighbourSet R cov F hKR (F.horizontal e) hx
   have hmodel : ∀ x ∈ R.slimPieces.residualSet (F.horizontal e), ∃ O : Set W.Carrier,
       IsOpen O ∧ x ∈ O ∧
       O ⊆ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∩ Ω ∧

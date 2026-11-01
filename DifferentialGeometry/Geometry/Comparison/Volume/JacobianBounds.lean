@@ -528,7 +528,7 @@ theorem exists_normalChartDensity_le_of_curvature_bound_at
       normalChartDensity (I := I) g p x ≤
         Real.sqrt (((Module.finrank ℝ E).factorial : ℝ) *
           (B * B) ^ Module.finrank ℝ E) := by
-  obtain ⟨r, hr, hfin⟩ := exists_fin_le_rm04_at (I := I) g p
+  obtain ⟨r, hr, hfin⟩ := exists_radius_radialJacobi_basis_sqrt_inner_le_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b A B hBnn ha hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hinit hmodel
@@ -713,7 +713,7 @@ theorem exists_normalChartDensity_ge_of_curvature_bound_at
                 (g.inner p (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))
                   (a • (∑ i, v i • (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) i))))) 1) →
       Real.sqrt ((B ^ 2) ^ Module.finrank ℝ E) ≤ normalChartDensity (I := I) g p x := by
-  obtain ⟨r, hr, hdir⟩ := exists_dir_ge_rm04_at (I := I) g p
+  obtain ⟨r, hr, hdir⟩ := exists_radius_radialJacobi_directional_inner_ge_at_one (I := I) g p
   refine ⟨r, hr, ?_⟩
   intro x hx a K R Vb b B ha hB hK hVb hb0 hb1 h1b hsmall hlaunch hKbound hRm
     hxsrc hxrad hγ ι _ _ _ hcard F hpar hON hFdiff hmodel

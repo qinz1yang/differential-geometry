@@ -809,7 +809,7 @@ theorem galerkinLim_d_zero
     have hpoint := sq_unit_eval_le (I := I) (M := M) q x
       ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
         (I := I) (M := M) q 0 0 DU).toSection x) X
-    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply (I := I) (M := M) q DU x X] at hpoint
+    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply_eq_mvfderiv (I := I) (M := M) q DU x X] at hpoint
     have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 t - galerkinLimExt hτ hlim D0 0 := by
       have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =
@@ -957,7 +957,7 @@ theorem galerkinLim_d_joint
     have hpoint := sq_unit_eval_le (I := I) (M := M) q p.2
       ((DifferentialGeometry.Analysis.Parabolic.TensorSpectral.covGrad
         (I := I) (M := M) q 0 0 DU).toSection p.2) (Xf p.2)
-    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
+    rw [Analysis.Parabolic.TensorSpectral.covGrad_scalar0_apply_eq_mvfderiv (I := I) (M := M) q DU p.2 (Xf p.2)] at hpoint
     have hDU : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) DU =
         galerkinLimExt hτ hlim D0 p.1 - galerkinLimExt hτ hlim D0 0 := by
       have hU3 : ccTensorToHs (I := I) (M := M) q 0 ((D0 : Nat) : Real) U =

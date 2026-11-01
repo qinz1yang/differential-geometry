@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RealizationC14Z
+import DifferentialGeometry.Geometry.Collapse.ClosedFamilyOrientation
 
 set_option autoImplicit false
 
@@ -129,7 +129,7 @@ theorem ClosedStaticChoices.lambda_lt_beta2 : L.scale.Λ < L.excl.β₂ / 10 ^ 1
   have hΔ' : 100 < L.excl.Δ * L.excl.β₂ := by
     rwa [div_lt_iff₀ hβ] at hΔ
   have hΔpos : 0 < L.excl.Δ := (div_pos (by norm_num) hβ).trans hΔ
-  have h100 := L.regScale_100
+  have h100 := L.hundred_mul_Δ_mul_scale_lt
   rw [lt_div_iff₀ (by positivity)]
   have key : L.scale.Λ * 10 ^ 12 * L.excl.Δ < L.excl.β₂ * L.excl.Δ := by
     nlinarith

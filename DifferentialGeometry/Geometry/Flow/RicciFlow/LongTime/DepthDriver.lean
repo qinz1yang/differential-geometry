@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DepthPreP6DP4
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaDriverCondP6KA
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DepthExtensionWitnessControl
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaDepthSchedule
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

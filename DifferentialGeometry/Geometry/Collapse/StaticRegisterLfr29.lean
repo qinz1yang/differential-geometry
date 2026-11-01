@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 
 set_option autoImplicit false
 
@@ -43,7 +43,7 @@ def ClosedStaticThresholds.withLfr29 {D : ClosedEarlyData} (U : ClosedStaticThre
 
 theorem ClosedStaticThresholds.withLfr29_below {D : ClosedEarlyData} (U : ClosedStaticThresholds D) :
     ClosedStrategyBelow U.withLfr29 U where
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
   β₂Up_le := fun _ _ _ => le_rfl
   ΔLow_ge := fun _ _ _ _ => le_rfl
@@ -89,10 +89,10 @@ theorem ClosedStaticRegister.numeric_of_below {D : ClosedEarlyData}
     apply min_eq_left
     have := lt_min hb' hs'
     nlinarith
-  have h100 := R.later.regScale_100
+  have h100 := R.later.hundred_mul_Δ_mul_scale_lt
   refine ⟨⟨hb', (R.later.b'_lt.trans_le (min_le_left _ _)).trans_le hW, hs',
     (R.later.s'_lt.trans_le (min_le_left _ _)).trans_le hW⟩, ⟨hs, hsl⟩,
-    ⟨hΛ, lt_min ?_ R.later.lfr29_Λ⟩, ⟨R.later.b_pos, ?_⟩⟩
+    ⟨hΛ, lt_min ?_ R.later.scale_lt_s'⟩, ⟨R.later.b_pos, ?_⟩⟩
   · rw [lt_div_iff₀ (by positivity)]
     nlinarith
   · rw [hmin]

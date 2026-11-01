@@ -38,7 +38,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
   (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem circle_stage_OWF (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
+theorem circleStage_fibre_homeomorph_circle_and_embedding (hc : c 2 < 1 / 1000) (hβ : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2)
     (hd : γ + β 2 < 1 / 10) :
     (∀ y ∈ C.baseSet 0, Nonempty
       ((C.baseSource 0 ∩ C.toChain.stageMap 0 ⁻¹' {y} : Set W.Carrier) ≃ₜ Circle)) ∧

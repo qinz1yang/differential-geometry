@@ -76,7 +76,7 @@ theorem trace_compact
   obtain ⟨-, hηs, hHs, -, Q, hQc, hQY, hQi⟩ :=
     edge_buffer L.toLocalChartFamilyE hΔ hμ hτ hlam hσc hb hj
   have htr := C.edge_trace hcw hSΞ hc hϑ hε0 hε hj
-  obtain ⟨-, -, hT, hg⟩ := (C.final_smooth_EDPE).2
+  obtain ⟨-, -, hT, hg⟩ := (C.contMDiff_height_scale_and_normalized_coordinates).2
   have hint : ∀ a : ℝ, |a| < 4 * Δ → ∀ θ ∈ Icc (0 : ℝ) 1, ∀ p ∈ Y,
       (1 - θ) * η p + θ * gq p = a → (1 - θ) * H₀ p + θ * Tq p ≤ 4 * Δ → p ∈ interior Q := by
     intro a ha θ hθ p hp hfib hH
@@ -138,7 +138,7 @@ theorem edge_vertical_rank {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
 end Family
 
-theorem eventually_edp06_final_rim_circle_EDPE {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
+theorem eventually_rim_points_mem_stratum_and_near_circle {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀) :
     ∃ w₀ : ℝ, 0 < w₀ ∧ ∀ w : ℝ, 0 < w → w < w₀ → w < 4 * Real.pi / 3 →
       ∀ (Y : ℕ → Type) [mY : ∀ i, MetricSpace (Y i)] [∀ i, ChartedSpace E3 (Y i)]
         [∀ i, IsManifold 𝓘(ℝ, E3) ∞ (Y i)] [∀ i, CompactSpace (Y i)]
@@ -171,7 +171,7 @@ theorem eventually_edp06_final_rim_circle_EDPE {Λ₀ : ℝ} (hΛ₀ : 0 < Λ₀
             (let c := L.circle.chart a ha
              letI := (mY i).rescale (ρY a)⁻¹ (inv_pos.mpr (hρY a))
              ‖c.coord x‖ < 2 * (1 + γ)) := by
-  obtain ⟨w₀, hw₀, hbind⟩ := eventually_edp06_collar_circle_EDP6 hΛ₀
+  obtain ⟨w₀, hw₀, hbind⟩ := eventually_collar_point_mem_two_stratum_and_near_circle_centre hΛ₀
   refine ⟨w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand
   filter_upwards [hbind w hw hww hwc Y gY hmY α hα hstand] with i hi

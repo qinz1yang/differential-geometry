@@ -96,7 +96,7 @@ theorem circle (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
   exact ⟨hp, hη', circle_cutoff_eq_one_of_coord_le P.toLocalChartFamilyQ P.zero j hp
     (by linarith)⟩
 
-theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem slim_cutoff_and_coordinate_of_marker_ratio (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.slim.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -124,7 +124,7 @@ theorem gaf06_slim_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
     norm_num
   · nlinarith
 
-theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
+theorem edge_cutoff_and_coordinate_of_marker_ratio (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000)
     (j : P.edge.finite_centres.toFinset) :
     ∀ p, ∀ t ∈ Icc (0 : ℝ) 1,
       9 / 10 * ρ j.1 < blockMarkerCLM (V := fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²)
@@ -147,7 +147,7 @@ theorem gaf06_edge_G47 (C : Gaf02Chain P Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 100
 
 end Gaf02Chain
 
-theorem gaf06_final_family_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+theorem circle_slim_edge_pointwise_bounds {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     {P : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
     (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw) (hc : c 2 < 1 / 1000) (p : X) :
@@ -181,7 +181,7 @@ theorem gaf06_final_family_G47 {vs ζ Λz : ℝ} {oM : ManifoldOrientation 𝓘(
   have ht : (1 : ℝ) ∈ Icc (0 : ℝ) 1 := ⟨zero_le_one, le_rfl⟩
   refine ⟨fun j hm hr => ?_, fun j hm hr => ?_, fun j hm hr => ?_⟩
   · exact (C.circle hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
-  · exact (C.gaf06_slim_G47 hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
-  · exact (C.gaf06_edge_G47 hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
+  · exact (C.slim_cutoff_and_coordinate_of_marker_ratio hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
+  · exact (C.edge_cutoff_and_coordinate_of_marker_ratio hc j p 1 ht (by rw [h1]; exact hm) (by rw [h1]; exact hr)).2.2
 
 end DifferentialGeometry.Geometry.Collapse

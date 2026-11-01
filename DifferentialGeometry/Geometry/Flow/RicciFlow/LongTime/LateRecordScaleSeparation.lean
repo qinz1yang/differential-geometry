@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyCeiling
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyCHN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyExtendedCeiling
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilOfOuterSupplyP6HC2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterSupplyStandardCeiling
 
 set_option autoImplicit false
 
@@ -23,7 +23,7 @@ open DifferentialGeometry.RicciFlow.LongTime (BlockTower capWindowRadius FineOf 
 
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem eventually_exists_scale_separation_of_lateLinkedRecords {P : OrientedThreeStage.{u}} {g : P.Metric}
     (εP6 : ClosedBirthConstants → ClosedBirthConstants → ℝ) :
       ∀ {pB : CutoffParameters} {Γ Γf : ClosedBirthConstants}, LongTime.FineOf.{u} Γf Γ →
       Γ.epsilon ≤ εStrong.{u} → Γ.epsilon ≤ LongTime.epsW.{u} →
@@ -87,6 +87,6 @@ theorem hscaleSep_slot_of_actualLate_S14CXW_CH2 {P : OrientedThreeStage.{u}} {g 
       hacc hrad hord)
     (ObservedHistory.hrec_of_lateRecords
       (ObservedHistory.late_records_of_supply hLate))
-    (hceil_of_outerSupply_P6HC2_CH2 εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
+    (metricScalarAt_le_inv_neckRadius_sq_of_outerSupply εP6 hfine hs hW Cdist εReserve T hcert hS F q hF hq
       hacc hrad hord hε hC1 hC2 hCt)
 end DifferentialGeometry.RicciFlow.Surgery.Topology

@@ -29,7 +29,7 @@ theorem finiteSurface_sphere_or_flat_torus (o : ManifoldOrientation (𝓡 2) Z 2
         ∀ x (v w : TangentSpace (𝓡 2) x), k.sectionalCurvature x v w = 0) := by
   rcases MetricSmoothing.exists_smooth_flat_or_scalar_pos_of_finite_metric_dim_two (I := 𝓡 2)
       (by simp) hn k hK with ⟨h, hflat⟩ | ⟨h, hpos⟩
-  · obtain ⟨Φ⟩ := ClosedSurface.nonempty_diffeomorph_torus_of_rm04_eq_zero o h hflat
+  · obtain ⟨Φ⟩ := ClosedSurface.nonempty_diffeomorph_torus_of_flat o h hflat
     exact Or.inr ⟨⟨Φ⟩,
       Bundle.ContMDiffRiemannianMetric.sectionalCurvature_eq_zero_of_diffeomorph_addCircle_prod
         (by simp) k hn Φ.symm hK⟩

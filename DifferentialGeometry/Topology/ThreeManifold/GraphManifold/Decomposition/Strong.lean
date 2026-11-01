@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.CoverVerticalProtection
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FixOwner
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 
 set_option autoImplicit false
 

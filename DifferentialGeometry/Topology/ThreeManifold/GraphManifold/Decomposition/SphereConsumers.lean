@@ -1,7 +1,7 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39GHandleEndRimV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.HandleEndRimLayers
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereHandleEndRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39GStrongAssemblyV2
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0RegressionV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateLayers
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SwappedAxesObstruction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereGlobalFaces
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereG
@@ -18,9 +18,9 @@ open scoped Manifold ContDiff Topology
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 def sphereHandleEndLayerV2_GGFF :
-    HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimDataV2_GGFF.edges
+    HandleEndLayer sphereW sphereVertexLayer sphereJointPreparedAdaptedEdgeRimData.edges
       sphereFaceLayer :=
-  sphereJointAdaptedEdgeRimDataV2_GGFF.handleEndLayer sphereVertexModelLinkW
+  sphereJointPreparedAdaptedEdgeRimData.handleEndLayer sphereVertexModelLinkW
     sphereSeamFacesLinkW
 
 theorem sphereHandleEndLayer_GGFF_eq : sphereHandleEndLayerV2_GGFF = sphereHandleEndLayer_GHR :=
@@ -28,8 +28,8 @@ theorem sphereHandleEndLayer_GGFF_eq : sphereHandleEndLayerV2_GGFF = sphereHandl
 
 theorem sphereHandleEndLayer_GGFF_index (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW.index (sphereHandleEndLayerV2_GGFF.handleEnd h b) =
-      sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.handleEndOwner h b :=
-  sphereJointAdaptedEdgeRimDataV2_GGFF.handleEndLayer_GHR_index sphereVertexModelLinkW
+      sphereJointPreparedAdaptedEdgeRimData.labelled.handleEndOwner h b :=
+  sphereJointPreparedAdaptedEdgeRimData.handleEndLayer_GHR_index sphereVertexModelLinkW
     sphereSeamFacesLinkW h b
 
 theorem sphereHandleEndLayer_GGFF_handleEnd (h : Fin 2) (b : Bool) :
@@ -37,37 +37,37 @@ theorem sphereHandleEndLayer_GGFF_handleEnd (h : Fin 2) (b : Bool) :
   sphereHandleEndLayer_GHR_handleEnd h b
 
 theorem sphere_handleEndLayer_of_labelled_V2_GGFF :
-    ∃ HE : HandleEndLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimDataV2_GGFF.edges
+    ∃ HE : HandleEndLayer sphereW sphereVertexLayer sphereJointPreparedAdaptedEdgeRimData.edges
         sphereFaceLayer,
       ∀ h b, sphereVertexModelLinkW.index (HE.handleEnd h b) =
-        sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.handleEndOwner h b :=
-  handleEndLayer_of_labelled_GGFF (spherePreparedV2_GGFF sphereJunctions)
-    (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF sphereVertexLayer
+        sphereJointPreparedAdaptedEdgeRimData.labelled.handleEndOwner h b :=
+  handleEndLayer_of_adaptedEdgeRim (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 
 theorem sphereRimRegionLayerV2_GGFF :
-    RimRegionLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimDataV2_GGFF.edges
-      sphereJointAdaptedEdgeRimDataV2_GGFF.circ sphereHandleEndLayer
-      sphereJointAdaptedEdgeRimDataV2_GGFF.rims :=
-  rimRegionLayer_of_labelled_GGFF (spherePreparedV2_GGFF sphereJunctions)
-    (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF sphereVertexLayer
+    RimRegionLayer sphereW sphereVertexLayer sphereJointPreparedAdaptedEdgeRimData.edges
+      sphereJointPreparedAdaptedEdgeRimData.circ sphereHandleEndLayer
+      sphereJointPreparedAdaptedEdgeRimData.rims :=
+  rimRegionLayer_of_adaptedEdgeRim (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW sphereHandleEndLayer sphereHandleEnd_index
 
 theorem sphere_cover_vertical_protection_V2_GGFF :
-    CoverLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimDataV2_GGFF.edges
-        sphereJointAdaptedEdgeRimDataV2_GGFF.circ ∧
-      VerticalLayer sphereW sphereJointAdaptedEdgeRimDataV2_GGFF.edges
-        sphereJointAdaptedEdgeRimDataV2_GGFF.circ ∧
+    CoverLayer sphereW sphereVertexLayer sphereJointPreparedAdaptedEdgeRimData.edges
+        sphereJointPreparedAdaptedEdgeRimData.circ ∧
+      VerticalLayer sphereW sphereJointPreparedAdaptedEdgeRimData.edges
+        sphereJointPreparedAdaptedEdgeRimData.circ ∧
       ProtectionLayer sphereW (BoundaryTori.empty sphereW)
-        sphereJointAdaptedEdgeRimDataV2_GGFF.edges sphereJointAdaptedEdgeRimDataV2_GGFF.circ
-        sphereSeamLayer sphereJointAdaptedEdgeRimDataV2_GGFF.rims :=
-  cover_vertical_protection_GGFF (spherePreparedV2_GGFF sphereJunctions)
-    (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF sphereVertexLayer
+        sphereJointPreparedAdaptedEdgeRimData.edges sphereJointPreparedAdaptedEdgeRimData.circ
+        sphereSeamLayer sphereJointPreparedAdaptedEdgeRimData.rims :=
+  cover_vertical_protection_of_adaptedEdgeRim (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 
 def sphereStrongCertificateV2_GGFF : StrongCertificate sphereW (BoundaryTori.empty sphereW) :=
-  strongCertificateOfLayers_GGFF (spherePreparedV2_GGFF sphereJunctions)
-    (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF sphereVertexLayer
+  strongCertificateOfLayersWithCorners (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
     sphereHandleEndLayer sphereRimRegionLayer sphereArcLayer
 
@@ -80,9 +80,9 @@ theorem sphereStrongCertificate_GGFF_handleCount :
 
 theorem sphereStrongCertificate_GGFF_handleEnd (h : Fin 2) (b : Bool) :
     sphereVertexModelLinkW.index (sphereStrongCertificateV2_GGFF.1.handleEnd h b) =
-      sphereJointAdaptedEdgeRimDataV2_GGFF.labelled.handleEndOwner h b :=
-  strongCertificateOfLayers_GGFF_handleEnd_index (spherePreparedV2_GGFF sphereJunctions)
-    (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimDataV2_GGFF sphereVertexLayer
+      sphereJointPreparedAdaptedEdgeRimData.labelled.handleEndOwner h b :=
+  strongCertificateOfLayers_GGFF_handleEnd_index (spherePreparedGraphManifoldRows sphereJunctions)
+    (sphereSafe sphereJunctions) sphereJointPreparedAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
     sphereHandleEndLayer sphereRimRegionLayer sphereArcLayer h b
 
@@ -92,11 +92,11 @@ theorem sphereRegression (h : Fin 2) (b : Bool) :
       Nonempty (RimChartLayer sphereW sphereEdgeLayer (swapAxesRegion sphereCircleRegion)) ∧
       (¬ ∀ {p}, p ∈ (sphereRimLayer.swap.rimChart h b).source →
         (sphereRimLayer.swap.rimChart h b p ∈ sphereSlimPieces.rowSet
-            ((sphereLabelledCompatibilityV2_GGFF sphereJunctions).handleEndOwner h b) ↔
+            ((sphereLabelledCornerCompatibility sphereJunctions).handleEndOwner h b) ↔
           p.2.2 ≤ 0)) ∧
-      IsEmpty (LabelledCornerCompatibilityV2 (spherePreparedV2_GGFF sphereJunctions)
+      IsEmpty (CornerCompatibility (spherePreparedGraphManifoldRows sphereJunctions)
         sphereEdgeLayer (swapAxesRegion sphereCircleRegion) sphereRimLayer.swap) :=
-  regressionC_projected_GGFF sphereRimLayer (sphereLabelledCompatibilityV2_GGFF sphereJunctions)
+  swapped_axes_corner_compatibility_empty_and_dryCircleLink sphereRimLayer (sphereLabelledCornerCompatibility sphereJunctions)
     h b _ 1 (circRim_vertex_side sphereJunctions h b)
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

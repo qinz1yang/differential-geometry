@@ -26,9 +26,9 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
-theorem edgeCutFacts_rank_two_at_OCL_ORK (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
+theorem edge_cut_facts_rank_two (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw) :
     ∀ x : (S.closedStagesAt B hT hεr A zero).cut.edgeSource,
       (S.closedStagesAt B hT hεr A zero).cut.edgeHeight x =
         (S.closedStagesAt B hT hεr A zero).A.edge.level →
@@ -80,7 +80,7 @@ theorem edgeCutFactsAt3 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut :=
   S.edgeCutFactsAt2 B hT hεr A zero hNb hcw Htail
-    (S.edgeCutFacts_rank_two_at_OCL_ORK B hT hεr A zero hNb hcw)
+    (S.edge_cut_facts_rank_two B hT hεr A zero hNb hcw)
 
 end At
 

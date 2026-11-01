@@ -46,7 +46,7 @@ theorem emptyInterface (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
   ⟨C.emptyBases hc hF, C.emptyWholeFiberSpec hc hF,
     ⟨C.emptyZeroDomains hc hF hz0⟩⟩
 
-theorem emptyInterfaceV2_toV1_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
+theorem exists_wholeFiberSpec_initialCoresSpec_of_empty (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ)
     (hc : ∀ st, S.stageCentres st = ∅) (hF : Continuous S.boundaryOriginalMap)
     (hz0 : letI := inducedMetricSpace S.completion.metric
       letI := S.completion.complete
@@ -58,8 +58,8 @@ theorem emptyInterfaceV2_toV1_BIFc (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bc
       Nonempty (BoundaryInitialCoresSpecSat C Bs₁) := by
   let Bs := C.emptyBases hc hF
   let Bs₁ : BoundaryGaf02Bases C :=
-    Bs.toV1_BIFc (Bs.base_subset_zeroSet_of_later_id fun _ => rfl)
-  refine ⟨Bs₁, (C.emptyWholeFiberSpec hc hF).toV1_BIFc Bs₁ rfl rfl
+    Bs.toBoundaryBases (Bs.base_subset_zeroSet_of_later_id fun _ => rfl)
+  refine ⟨Bs₁, (C.emptyWholeFiberSpec hc hF).toBoundaryWholeFiberSpec Bs₁ rfl rfl
     fun y hy => (notMem_empty y hy).elim, ⟨?_⟩⟩
   exact (C.emptyZeroDomains hc hF hz0).toSat Bs₁ fun _ _ => rfl
 

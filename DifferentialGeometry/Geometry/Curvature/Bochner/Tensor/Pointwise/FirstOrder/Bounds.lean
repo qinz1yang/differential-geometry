@@ -428,9 +428,9 @@ private lemma wrap_carrierSevenInner_eq
   rw [secondCovDerivCommutatorSum]
   rw [tensor0SAsRS_sub, tensor0SAsRS_sub, tensor0SAsRS_sub,
     tensor0SAsRS_add', tensor0SAsRS_add', tensor0SAsRS_add']
-  rw [tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit,
-    tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit, tensor0SAsRS_rs_unit,
-    tensor0SAsRS_rs_unit]
+  rw [tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec,
+    tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec, tensor0SToTensorRS_unitZeroSec,
+    tensor0SToTensorRS_unitZeroSec]
 
 private lemma slot0_read_curv_eq_sum_carrier
     (g : SmoothRiemannianMetric I M) (s : ℕ) (S : SmoothCcTensor g 0 s)
@@ -1003,7 +1003,7 @@ private lemma riemannianFiberNormSq_tensorCovDerivAt_frame_le
         (show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace s I x from
           (tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
           (unitZeroSec (I := I) (M := M) x) from rfl]
-    exact tensor0SAsRS_rs_unit (I := I) (M := M) s x
+    exact tensor0SToTensorRS_unitZeroSec (I := I) (M := M) s x
       ((tensorCov (I := I) g 0 s).toFun (fun y : M => S.toSection y) x (e j))
   rw [← hslice]
   exact riemannianFiberNormSq_slot0Curry_le_of_frame (I := I) (M := M) g s x e K₀

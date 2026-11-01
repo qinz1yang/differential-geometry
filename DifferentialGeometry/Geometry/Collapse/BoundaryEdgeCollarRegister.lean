@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV4
+import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryEdgeCollarExits
 
 set_option autoImplicit false
@@ -17,7 +17,7 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem BoundaryStaticRegister.edp06_side_BC7C {D : BoundaryEarlyData} {T : BoundaryStaticThresholds D}
+theorem BoundaryStaticRegister.collar_side_conditions {D : BoundaryEarlyData} {T : BoundaryStaticThresholds D}
     (R : BoundaryStaticRegister D T) :
     3 * R.later.circle.βc ≤ R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧ 0 ≤ R.later.circle.γ ∧
       1 ≤ R.later.excl.Δ := by
@@ -35,7 +35,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
   {D : BoundaryEarlyData} {Tb : BoundaryStaticThresholds D}
 
-theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_V4_BC7C (R : BoundaryStaticRegister D Tb)
+theorem LocalPacketsOnBFRZ.edge_b_collar_two_stratum (R : BoundaryStaticRegister D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
@@ -54,11 +54,11 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum_V4_BC7C (R : BoundaryStaticRe
     (hF1 : R.later.excl.Δ / 10 ≤ F.edgeB.smoothing x / ρ x)
     (hF2 : F.edgeB.smoothing x / ρ x ≤ 10 * R.later.excl.Δ) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 := by
-  obtain ⟨h3, hβ2, -, -⟩ := R.edp06_side_BC7C
+  obtain ⟨h3, hβ2, -, -⟩ := R.collar_side_conditions
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_twoStratum h3 hβ2 hj hx hη hF1 hF2
 
-theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_V4_BC7C (R : BoundaryStaticRegister D Tb)
+theorem LocalPacketsOnBFRZ.edge_b_collar_covered_by_circle (R : BoundaryStaticRegister D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {j : X} (hj : j ∈ F.edgeB.centres) {x : X}
@@ -81,11 +81,11 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle_V4_BC7C (R : BoundarySta
       (let c := F.circle.chart a ha
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
        ‖c.coord x‖ < 2 * (1 + R.later.circle.γ)) ∧ F.circle.cutoff a x = 1 := by
-  obtain ⟨h3, hβ2, hγ, -⟩ := R.edp06_side_BC7C
+  obtain ⟨h3, hβ2, hγ, -⟩ := R.collar_side_conditions
   rw [← hβ] at h3 hβ2
   exact F.edgeB_collar_coveredByCircle h3 hβ2 hγ hj hx hη hF1 hF2
 
-theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_V4_BC7C (R : BoundaryStaticRegister D Tb)
+theorem LocalPacketsOnBFRZ.edge_b_band_covered_by_circle (R : BoundaryStaticRegister D Tb)
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β R.later.excl.Δ σs K σc μ b s b' s' ε γc
       R.later.circle.βc Lmax τ R.later.circle.γ δ εr e T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM)
     (hβ : β 2 = R.later.excl.β₂) {h : ℝ} (hh : h ≤ 1 / 1000) {j : X}
@@ -108,12 +108,12 @@ theorem LocalPacketsOnBFRZ.edgeB_edp06Band_coveredByCircle_V4_BC7C (R : Boundary
       (let c := F.circle.chart a ha
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
        ‖c.coord x‖ < 2 * (1 + R.later.circle.γ)) ∧ F.circle.cutoff a x = 1 := by
-  obtain ⟨h3, hβ2, hγ, hΔ⟩ := R.edp06_side_BC7C
+  obtain ⟨h3, hβ2, hγ, hΔ⟩ := R.collar_side_conditions
   rw [← hβ] at h3 hβ2
   exact ⟨F.edgeB_edp06Band_twoStratum h3 hβ2 hΔ hh hj hx hη ht,
     F.edgeB_edp06Band_coveredByCircle h3 hβ2 hγ hΔ hh hj hx hη ht⟩
 
-theorem exists_boundaryRegisterV4_edgeB_collar_BC7C (D : BoundaryEarlyData)
+theorem exists_boundary_static_register_edge_b_collar (D : BoundaryEarlyData)
     (Tb : BoundaryStaticThresholds D) :
     ∃ R : BoundaryStaticRegister D Tb,
       ∀ (X : Type) [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -145,13 +145,13 @@ theorem exists_boundaryRegisterV4_edgeB_collar_BC7C (D : BoundaryEarlyData)
   refine ⟨R, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β σs K σc μ b s b' s' ε γc Lmax τ δ εr e T V vs ζ
     Λz U₁ U₂ Ue₁ Ue₂ oM F hβ j hj
-  have hEligible := F.edgeB_collar_eligible_BC7C hj
+  have hEligible := F.edgeB_collar_centres_no_euclideanSplitting hj
   refine ⟨hEligible.1, ?_⟩
   intro x hx
   refine ⟨(hEligible.2 x hx).1, ?_⟩
   intro hη hF1 hF2
-  have hTwo := F.edgeB_collar_twoStratum_V4_BC7C R hβ hj hx hη hF1 hF2
-  have hCircle := F.edgeB_collar_coveredByCircle_V4_BC7C R hβ hj hx hη hF1 hF2
+  have hTwo := F.edge_b_collar_two_stratum R hβ hj hx hη hF1 hF2
+  have hCircle := F.edge_b_collar_covered_by_circle R hβ hj hx hη hF1 hF2
   obtain ⟨a, ha, hCover⟩ := hCircle.2
   exact ⟨hTwo, a, ha, hCover.2.1, hCover.2.2.2⟩
 

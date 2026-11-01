@@ -48,7 +48,7 @@ theorem firstVariation_curveEnergy_geodesic_of_smooth_near_slice
   have hacc (t : ℝ) (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g (fun u => d (0, u))
         (fun u => mfderiv 𝓘(ℝ, ℝ) I (fun r => d (0, r)) u 1) t = 0 := by
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g _ t
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g _ t
       (hdpath.contMDiffAt.of_le (by decide))
     exact HasGeodesicEquationAt.congr_of_eventuallyEq_at
       (hpath t ht).eq_of_nhds (hpath t ht) (hg t ht)

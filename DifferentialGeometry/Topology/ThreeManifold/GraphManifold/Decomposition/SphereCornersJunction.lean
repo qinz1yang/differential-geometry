@@ -27,7 +27,7 @@ theorem CircleBundle.eq_of_fibre_eq {W : CompactCarrier.{u}} {R : CircleBundle W
   subst hzy'
   exact (hy : R.proj z = c).symm.trans hz
 
-theorem EdgeBundle.mem_wholeComponent_iff_CIRCC {W : CompactCarrier.{u}} {P : EdgeBundle W}
+theorem EdgeBundle.mem_wholeComponent_iff {W : CompactCarrier.{u}} {P : EdgeBundle W}
     {C : P.EdgeBaseComponent} {x : W.Carrier} (hx : x ∈ P.source) :
     x ∈ P.wholeComponent C ↔ P.proj ⟨x, hx⟩ ∈ C.1 ∧ P.height ⟨x, hx⟩ ≤ P.level := by
   constructor
@@ -227,7 +227,7 @@ theorem circHandleS_mem_Icc_iff {σ' : Bool} {r : ℝ} (hr : 0 < r)
     · intro h
       exact ⟨by linarith, by linarith [key.2 h]⟩
 
-theorem handleRadiusParam_mem_Icc_iff_CIRCC (b : Bool) {s : ℝ} :
+theorem handleRadiusParam_mem_Icc_iff (b : Bool) {s : ℝ} :
     handleRadiusParam b s ∈ Icc (0 : ℝ) 1 ↔ s ∈ Icc (0 : ℝ) 1 := by
   constructor
   · intro h
@@ -382,7 +382,7 @@ theorem circTube_edge_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomai
   have hx' := circTube_target hx
   have hcomp : e.component.1 = range (edgeInterval (circEndSide e)) :=
     connectedComponentIn_edgeCbase ⟨iccEnd (circEndEnd e), (circEnd_val e).symm⟩
-  rw [EdgeBundle.mem_wholeComponent_iff_CIRCC (circTube_mem_edgeSource hx'), hcomp,
+  rw [EdgeBundle.mem_wholeComponent_iff (circTube_mem_edgeSource hx'), hcomp,
     circTubeChart_apply]
   apply and_congr
   · change edgeProj ⟨x.val, circTube_mem_edgeSource hx'⟩ ∈ range (edgeInterval (circEndSide e)) ↔ _
@@ -391,7 +391,7 @@ theorem circTube_edge_side {e : sphereEdgeBundle.EdgeEnd} {x : sphereCircleDomai
     rw [circTube_projE hx', ContinuousLinearEquiv.symm_apply_apply,
       ← circHandleS_mem_Icc_iff (r := circCoordL true (sphereCircleProj x).val)
         (circCoordL_pos true _) hx'.2.2.2,
-      ← handleRadiusParam_mem_Icc_iff_CIRCC (circEndSide e)]
+      ← handleRadiusParam_mem_Icc_iff (circEndSide e)]
     simp only [mem_Icc]
     constructor <;> intro h <;> constructor <;> linarith [h.1, h.2]
   · change edgeHeightR x.val ≤ 1 ↔ _

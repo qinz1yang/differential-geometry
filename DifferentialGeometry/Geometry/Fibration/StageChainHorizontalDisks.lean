@@ -133,7 +133,7 @@ theorem edge_horizontal_disks
     intro y hy
     obtain ⟨x, rfl, -, -⟩ := hpt y hy
     have hw : ((C.edgeProj x : C.edgeBaseOpens) : C.toChain.finalBase 1).1 ∈
-        C.edgeBase_EDP23 := ⟨(C.edgeProj x).1.2, (C.edgeProj x).2⟩
+        C.edgeMarkedBase := ⟨(C.edgeProj x).1.2, (C.edgeProj x).2⟩
     obtain ⟨φ, hφ, hr, hrim⟩ := C.toGaf02ChainE.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ
       hσc hb hγc hγc1 hβc1 hw
     exact ⟨φ, hφ, hr, hrim⟩

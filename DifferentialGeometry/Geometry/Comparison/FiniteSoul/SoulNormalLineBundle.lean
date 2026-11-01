@@ -24,7 +24,7 @@ import DifferentialGeometry.Geometry.Comparison.Soul.DistanceGradient
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Local
 import DifferentialGeometry.Geometry.Comparison.Volume.Bishop.Polar
 import DifferentialGeometry.Geometry.Comparison.Volume.Intrinsic.Ratio
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Curvature.Naturality.Pullback.PartialDiffeomorph
 import Mathlib.Topology.Order.IsLUB
 import DifferentialGeometry.Geometry.Metric.Convergence.CovariantDerivative.Pullback

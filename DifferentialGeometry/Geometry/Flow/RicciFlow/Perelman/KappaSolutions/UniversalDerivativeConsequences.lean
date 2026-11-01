@@ -26,9 +26,9 @@ theorem exists_scalarDifferentialBounds :
     ∃ η : ℝ, 1 ≤ η ∧
       ∀ (kappa : ℝ) (F : PointedFlowData.{u, 0, 0} (I := I3) ancientTimeInterval),
         IsAncientKappaSolution (I := I3) kappa F → ScalarDifferentialBounds F η := by
-  obtain ⟨C₀, _, h00⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 0 0
-  obtain ⟨C₁, _, h10⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 1 0
-  obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 2 0
+  obtain ⟨C₀, _, h00⟩ := exists_universal_mixed_jet_bound_of_round.{u} 0 0
+  obtain ⟨C₁, _, h10⟩ := exists_universal_mixed_jet_bound_of_round.{u} 1 0
+  obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_of_round.{u} 2 0
   exact exists_universal_scalarDifferentialBounds h00 h10 h20
 
 theorem ancientKappa_scalar_scale_comparison_universal :
@@ -42,9 +42,9 @@ theorem ancientKappa_scalar_scale_comparison_universal :
           (∀ x : F.M, ∀ s ∈ Icc (t - (2 * η * F.S.scalar t x)⁻¹) t,
             2 / 3 * F.S.scalar t x ≤ F.S.scalar s x ∧
               F.S.scalar s x ≤ F.S.scalar t x) := by
-  obtain ⟨C₀, _, h00⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 0 0
-  obtain ⟨C₁, _, h10⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 1 0
-  obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_unconditional.{u} 2 0
+  obtain ⟨C₀, _, h00⟩ := exists_universal_mixed_jet_bound_of_round.{u} 0 0
+  obtain ⟨C₁, _, h10⟩ := exists_universal_mixed_jet_bound_of_round.{u} 1 0
+  obtain ⟨C₂, _, h20⟩ := exists_universal_mixed_jet_bound_of_round.{u} 2 0
   exact ancientKappa_scalar_scale_comparison_of_universal h00 h10 h20
 
 theorem exists_kappa_universal_derivatives (a b : ℕ) :

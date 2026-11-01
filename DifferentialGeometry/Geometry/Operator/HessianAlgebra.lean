@@ -89,13 +89,13 @@ private theorem chartChristoffel_scaleMetric
           (chartGramOnE (I := I) (scaleMetric (I := I) c hc g) x₀ a b) y =
         c * partialDeriv (E := E) m (chartGramOnE (I := I) g x₀ a b) y := by
     intro a b m
-    rw [Riemannian.CovariantDerivativeAlong.chartGramOnE_scale (I := I) c hc g x₀ a b,
+    rw [Riemannian.CovariantDerivativeAlong.chartGramOnE_scaleMetric (I := I) c hc g x₀ a b,
       partialDeriv_const_mul (E := E) m c (chartGramOnE (I := I) g x₀ a b) y]
   rw [chartChristoffel_def, chartChristoffel_def]
   congr 1
   refine Finset.sum_congr rfl ?_
   intro l _
-  have hginv := congrFun₂ (Riemannian.CovariantDerivativeAlong.chartInvGram_scale (I := I) c hc g x₀
+  have hginv := congrFun₂ (Riemannian.CovariantDerivativeAlong.chartInvGramMatrix_scaleMetric (I := I) c hc g x₀
     ((extChartAt I x₀).symm y)) k l
   rw [Matrix.smul_apply, smul_eq_mul] at hginv
   rw [hginv, hpd l j i, hpd l i j, hpd i j l]

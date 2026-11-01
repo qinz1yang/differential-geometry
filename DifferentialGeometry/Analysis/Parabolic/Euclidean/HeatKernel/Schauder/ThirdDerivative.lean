@@ -294,7 +294,7 @@ private theorem d3_cancel_bound_of_holder {alpha K : NNReal}
         ‖heatD3 t u v w y‖ * ‖f (x - y) - f x‖ := by
       rw [norm_smul, Real.norm_eq_abs]
     _ ≤ ‖heatD3 t u v w y‖ * ((K : Real) * ‖y‖ ^ (alpha : Real)) :=
-      mul_le_mul_of_nonneg_left (holder_bound hf x y) (norm_nonneg _)
+      mul_le_mul_of_nonneg_left (holderWith_norm_sub_le hf x y) (norm_nonneg _)
     _ ≤ (‖u‖ * ‖v‖ * ‖w‖ * heatD3Maj t y) *
         ((K : Real) * ‖y‖ ^ (alpha : Real)) := by
       gcongr

@@ -20,7 +20,7 @@ variable {F G T : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimen
   [TopologicalSpace G] {J : ModelWithCorners ℝ F G} [J.Boundaryless]
   [TopologicalSpace T] [ChartedSpace G T] [IsManifold J ∞ T]
 
-theorem exists_boundarySublevel_diffeomorph_of_boundary_param_OCX [T2Space M] [CompactSpace M]
+theorem boundarySublevel_diffeomorphic_prod_Icc_of_boundary_param [T2Space M] [CompactSpace M]
     [Nonempty T] [CompactSpace T] [T2Space T] (hdim : Module.finrank ℝ F = m)
     {f : M → ℝ} {a r : ℝ} (har : a < r) (hf : ContMDiff (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) ∞ f)
     (hreg : ∀ x, f x ≤ r → mfderiv (𝓡∂ (m + 1)) 𝓘(ℝ, ℝ) f x ≠ 0) (hr : ∃ x, f x = r)
@@ -148,7 +148,7 @@ theorem exists_boundarySublevel_embedding_of_boundary_param [T2Space M] [Compact
   have hint := boundarySublevel_isInteriorPoint_of_eq har hbd
   let _ := boundarySublevelChartedSpace f r hf (fun x hx => hreg x hx.le) hint
   have _ := boundarySublevel_isManifold f r hf (fun x hx => hreg x hx.le) hint
-  obtain ⟨D, hDf, hDj⟩ := exists_boundarySublevel_diffeomorph_of_boundary_param_OCX
+  obtain ⟨D, hDf, hDj⟩ := boundarySublevel_diffeomorphic_prod_Icc_of_boundary_param
     (m := m + 1) hdim har hf hreg hr hk hj hjinj hjd hjbd hja hjrange
   have hval := boundarySublevel_isSmoothEmbedding_val f r hf (fun x hx => hreg x hx.le) hint
   refine ⟨(fun x : {x : M // f x ≤ r} => x.1) ∘ D, hval.comp_diffeomorph_linear Λ hΛ D,
@@ -192,7 +192,7 @@ theorem exists_boundarySublevel_product_embedding_full [T2Space M] [CompactSpace
   have hint := boundarySublevel_isInteriorPoint_of_eq har hbd
   let _ := boundarySublevelChartedSpace f r hf hreg' hint
   have _ := boundarySublevel_isManifold f r hf hreg' hint
-  obtain ⟨D, hDf, hDj⟩ := exists_boundarySublevel_diffeomorph_of_boundary_param_OCX
+  obtain ⟨D, hDf, hDj⟩ := boundarySublevel_diffeomorphic_prod_Icc_of_boundary_param
     (m := m + 1) hdim har hf hreg hr hk hj hjinj hjd hjbd hja hjrange
   have hval := boundarySublevel_isSmoothEmbedding_val f r hf hreg' hint
   refine ⟨_, inferInstance, boundarySublevel_contMDiff_val f r hf hreg' hint, fun y => ?_, D, hDf,

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.EndpointSemicontinuity
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Action.RegularizedCostLowerSemicontinuity
 import DifferentialGeometry.Geometry.Metric.Defs
 import DifferentialGeometry.Analysis.Calculus.Variation.ConstantTail
 

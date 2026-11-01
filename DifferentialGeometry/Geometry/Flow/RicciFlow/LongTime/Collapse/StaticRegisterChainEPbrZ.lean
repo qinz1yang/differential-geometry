@@ -25,8 +25,8 @@ theorem staticEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = maxNb ∧ T.cw = maxCw ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
@@ -35,7 +35,7 @@ theorem staticEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ := by
   obtain ⟨T, hTU, hv, hNb, hcw, hR⟩ :=
     exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
-  refine ⟨T, hTU, hv, hNb, hcw, exists_closedRegisterV4 _ T, fun R => ?_⟩
+  refine ⟨T, hTU, hv, hNb, hcw, exists_closedStaticRegister _ T, fun R => ?_⟩
   obtain ⟨εr, δ, Λz, ht⟩ := hR R
   refine ⟨εr, δ, Λz, fun m hm => ?_⟩
   obtain ⟨M, hne, hS⟩ := ht m hm
@@ -53,8 +53,8 @@ theorem reductionEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 <
         closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2)) ∧
         ¬ Good (Wseq m)) ∧
       ∃ T : ClosedStaticThresholds (earlyDataShared K),
-        ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-        PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+        ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+        PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
         Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
         ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
@@ -82,8 +82,8 @@ theorem closed_bindingEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         (∀ j, R.stage.Sig j < (earlyDataShared K).Ξ j (R.stage.Γ j) / 10000 ∧
@@ -92,10 +92,10 @@ theorem closed_bindingEZ (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
         (1 + 2 * cgpProfileBound) * (5 / 4 * R.stage.c 2) < 1 / 1000 ∧
         100 * (gafDerivativeBound + 1) *
             (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage ∧
         (∀ j, 2 * stageCwAt R.stage j / R.stage.Sig j ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage / 100) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage / 100) ∧
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         R.later.err.co.ε < 1 ∧ R.later.circle.γc < 1 / 100 ∧ R.later.circle.βc < 1 / 100000 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →

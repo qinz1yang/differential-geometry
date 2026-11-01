@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterValidity
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
@@ -19,13 +19,13 @@ universe u
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 structure BoundaryRowsAtBFR (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
-    {T : BoundaryThresholdsV2 D} (R : BoundaryRegisterV2 D T) (n : ℕ) (W : CompactCarrier.{u})
+    {T : BoundaryThresholdsWithDetailedErrors D} (R : BoundaryRegisterWithRefinedErrors D T) (n : ℕ) (W : CompactCarrier.{u})
     (g : SmoothRiemannianMetric W.model W.Carrier)
     (B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (n + 1)))
     (E : BoundaryTori W B.count) (εr Λz δ : ℝ) : Type (u + 1) where
   model : BoundaryModel W g B
   packet : letI := model.connected₀
-    BoundaryExportPacket model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
+    BoundaryCollarWithProductOrSeparation model.W₀ model.g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
       (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
         R.cuspQuality)
   packet_cusp : packet.cusp = model.B₀
@@ -48,8 +48,8 @@ structure BoundaryRowsAtBFR (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
 
 namespace BoundaryRowsAtBFR
 
-variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresholdsV2 D}
-  {R : BoundaryRegisterV2 D T} {n : ℕ} {W : CompactCarrier.{u}}
+variable {K : ℕ} {A : ℝ → ℝ} {D : BoundaryEarlyData} {T : BoundaryThresholdsWithDetailedErrors D}
+  {R : BoundaryRegisterWithRefinedErrors D T} {n : ℕ} {W : CompactCarrier.{u}}
   {g : SmoothRiemannianMetric W.model W.Carrier}
   {B : NearlyCuspidalBoundary W g K (boundaryCounterexampleRatio D.δStar (n + 1))}
   {E : BoundaryTori W B.count} {εr Λz δ : ℝ}
@@ -91,7 +91,7 @@ theorem packet_alternative (P : BoundaryRowsAtBFR K A R n W g B E εr Λz δ) :
 end BoundaryRowsAtBFR
 
 theorem exists_packet_rest_of_out (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarlyData}
-    {T : BoundaryThresholdsV2 D} (R : BoundaryRegisterV2 D T) (n : ℕ) (W₀ : CompactCarrier.{0})
+    {T : BoundaryThresholdsWithDetailedErrors D} (R : BoundaryRegisterWithRefinedErrors D T) (n : ℕ) (W₀ : CompactCarrier.{0})
     [ConnectedSpace W₀.Carrier] (g₀ : SmoothRiemannianMetric W₀.model W₀.Carrier)
     (B₀ : NearlyCuspidalBoundary W₀ g₀ K (boundaryCounterexampleRatio D.δStar (n + 1)))
     (εr Λz δ : ℝ)
@@ -102,7 +102,7 @@ theorem exists_packet_rest_of_out (K : ℕ) (A : ℝ → ℝ) {D : BoundaryEarly
       R.later.circle.βc R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀
       R.later.split.T₀ R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz R.cuspQuality
       R.cuspQuality) :
-    ∃ P : BoundaryExportPacket W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
+    ∃ P : BoundaryCollarWithProductOrSeparation W₀ g₀ K A (boundaryCounterexampleRatio D.δStar (n + 1))
         (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
           R.cuspQuality),
       P.cusp = B₀ ∧

@@ -66,7 +66,7 @@ theorem voss_weyl_laplacian_with_boundary_formula
   congr 1
   refine Finset.sum_congr rfl fun i _ => ?_
   have hnhds : interior (extChartAt I α).target ∈ 𝓝 (extChartAt I α x) :=
-    isOpen_interior.mem_nhds
+    _root_.isOpen_interior.mem_nhds
       (extChartAt_mem_interior_target_of_isInteriorPoint (I := I) α hx hx_int)
   have heq : (fun y : E => chartCoeffOnE (I := I) α
       (gradGWithBoundarySection (I := I) g hf hf_int) i y * chartDensityOnE (I := I) g α y)

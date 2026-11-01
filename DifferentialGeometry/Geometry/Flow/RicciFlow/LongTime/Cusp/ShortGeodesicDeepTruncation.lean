@@ -39,14 +39,14 @@ section Assembly
 variable (hclosed : ∀ i, IsClosed (range (T.cuspMap i))) {b : ℝ} (hb : 2 ≤ b)
 
 include hclosed hb in
-theorem deepCarrier_isInteriorPoint_iff_CPA2 (x : (deepCarrier T hclosed hb).Carrier) :
+theorem deepCarrier_isInteriorPoint_iff (x : (deepCarrier T hclosed hb).Carrier) :
     (deepCarrier T hclosed hb).model.IsInteriorPoint x ↔ deepHeight T b x.val < 0 :=
   SmoothBoundaryAtlas.regularSublevel_isInteriorPoint_iff (𝓡 3) (n := 2)
     finrank_euclideanSpace_fin (contMDiff_deepHeight T hclosed b) 0
     (deepHeight_regular T hclosed hb) x
 
 include hclosed hb in
-theorem deepCarrier_isBoundaryPoint_iff_CPA2 (x : (deepCarrier T hclosed hb).Carrier) :
+theorem deepCarrier_isBoundaryPoint_iff (x : (deepCarrier T hclosed hb).Carrier) :
     (deepCarrier T hclosed hb).model.IsBoundaryPoint x ↔ deepHeight T b x.val = 0 :=
   SmoothBoundaryAtlas.regularSublevel_isBoundaryPoint_iff (𝓡 3) (n := 2)
     finrank_euclideanSpace_fin (contMDiff_deepHeight T hclosed b) 0
@@ -74,8 +74,8 @@ theorem deepBoundary_image_eq :
   constructor
   · intro hx
     have h0 : deepHeight T b x.val = 0 :=
-      (deepCarrier_isBoundaryPoint_iff_CPA2 T hclosed hb x).mp hx
-    obtain ⟨i, q, hqb, hq⟩ := (deepHeight_eq_zero_iff_CPA2 T (by linarith) x.val).mp h0
+      (deepCarrier_isBoundaryPoint_iff T hclosed hb x).mp hx
+    obtain ⟨i, q, hqb, hq⟩ := (deepHeight_eq_zero_iff T (by linarith) x.val).mp h0
     refine mem_iUnion.mpr ⟨i, q.1, ?_⟩
     apply Subtype.ext
     change (collarPoint T hb i (q.1, halfZero)).val = x.val
@@ -102,7 +102,7 @@ theorem deep_intersection (i : Fin T.count) :
       rw [shift_height hb0]
       have : (0 : ℝ) ≤ q.2.val 0 := q.2.2
       linarith
-    have hle := (deepHeight_le_zero_iff_CPA2 T (by linarith) x.val).mp hx i (shift b q) hq0 hq
+    have hle := (deepHeight_le_zero_iff T (by linarith) x.val).mp hx i (shift b q) hq0 hq
     rw [shift_height hb0] at hle
     have hz : q.2.val 0 = 0 := le_antisymm (by linarith) q.2.2
     refine ⟨q.1, ?_⟩
@@ -127,7 +127,7 @@ theorem deep_exhausts :
   · exact Or.inl ⟨⟨p, hp⟩, rfl⟩
   · right
     have hp' : ¬ deepHeight T b p ≤ 0 := hp
-    rw [deepHeight_le_zero_iff_CPA2 T (by linarith)] at hp'
+    rw [deepHeight_le_zero_iff T (by linarith)] at hp'
     push Not at hp'
     obtain ⟨i, q, hq0, hqp, hqb⟩ := hp'
     obtain ⟨q', hq'⟩ := exists_deepCuspMap_of_tail T hb0 i (le_of_lt hqb)
@@ -141,10 +141,10 @@ theorem deep_interior_image :
   ext p
   constructor
   · rintro ⟨x, hx, rfl⟩
-    exact (deepCarrier_isInteriorPoint_iff_CPA2 T hclosed hb x).mp hx
+    exact (deepCarrier_isInteriorPoint_iff T hclosed hb x).mp hx
   · intro hp
     have hp' : deepHeight T b p ≤ 0 := le_of_lt hp
-    exact ⟨⟨p, hp'⟩, (deepCarrier_isInteriorPoint_iff_CPA2 T hclosed hb ⟨p, hp'⟩).mpr hp, rfl⟩
+    exact ⟨⟨p, hp'⟩, (deepCarrier_isInteriorPoint_iff T hclosed hb ⟨p, hp'⟩).mpr hp, rfl⟩
 
 def deepenTruncation : HyperbolicTruncation H where
   core := deepCarrier T hclosed hb

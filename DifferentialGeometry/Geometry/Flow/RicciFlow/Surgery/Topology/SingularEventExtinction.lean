@@ -126,7 +126,7 @@ theorem exists_poincare_controlled_extinction_of_singular_events_of_horizon_inva
           E.incoming = G ∧ H.appendEvent E.incoming.lt E hinit ∈ S := by
     intro H hH hHB s G hs hinit hsing
     let A := (InitialIdentification.atZero P g).ofStageZero
-      (prefix_stage_zero_eq hH.1) (prefix_initial_metric hH.1)
+      (prefix_stage_zero_eq hH.1) (initialMetric_heq_of_isPrefixOf hH.1)
     obtain ⟨Q, E, hE, q, hincoming, hInvNext, hqfixed, hqradius, hqorder, hqaccuracy, hqrecenter,
       ⟨R⟩, hbfrE, hctrlE, F, hF, hvol⟩ :=
       hstep H A hH.2.2.2.1 (p H hH) hH.2.2.1 hHB (hfixed H hH) (hradius H hH) (horder H hH)

@@ -104,8 +104,8 @@ structure TensorNemytskiiSplit
     TensorHs (I := I) (M := M) g r s a
   N1 : TensorHs (I := I) (M := M) g r s (a + 1) →
     TensorHs (I := I) (M := M) g r s a
-  lipschitz_N2 : LipschitzWith L2 N2
-  lipschitz_N1 : LipschitzWith L1 N1
+  lipschitz_regularity_loss_two : LipschitzWith L2 N2
+  lipschitz_regularity_loss_one : LipschitzWith L1 N1
 
 namespace TensorNemytskiiSplit
 
@@ -118,8 +118,8 @@ def zero (g : SmoothRiemannianMetric I M) (r s : ℕ) (a : ℝ) :
   L1 := 0
   N2 := fun _ => 0
   N1 := fun _ => 0
-  lipschitz_N2 := LipschitzWith.const 0
-  lipschitz_N1 := LipschitzWith.const 0
+  lipschitz_regularity_loss_two := LipschitzWith.const 0
+  lipschitz_regularity_loss_one := LipschitzWith.const 0
 
 omit [NeZero (Module.finrank ℝ E)] in
 theorem zero_isSmall (g : SmoothRiemannianMetric I M) (r s : ℕ) (a T : ℝ) :
@@ -138,9 +138,9 @@ theorem exists_strong_solution
       (force : timeL2 (TensorHs (I := I) (M := M) g r s a) T),
       u = maximalRegularityDuhamelMap (I := I) (M := M) a hT u0 force ∧
         force =
-          nemytskii (I := I) (M := M) S.lipschitz_N2
+          nemytskii (I := I) (M := M) S.lipschitz_regularity_loss_two
               (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
-            nemytskiiHa1 (I := I) (M := M) S.lipschitz_N1
+            nemytskiiHa1 (I := I) (M := M) S.lipschitz_regularity_loss_one
               (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0 force) ∧
         DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1.trace0 _ T u =
           tensorHsInclusion (I := I) (M := M) (g := g) (r := r) (s := s)
@@ -148,14 +148,14 @@ theorem exists_strong_solution
         DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1.timeDeriv _ T u =
           timeScaleLaplacian (I := I) (M := M) a
               (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
-            (nemytskii (I := I) (M := M) S.lipschitz_N2
+            (nemytskii (I := I) (M := M) S.lipschitz_regularity_loss_two
                 (maximalRegularityDuhamelSolutionField (I := I) (M := M) a hT u0 force) +
-              nemytskiiHa1 (I := I) (M := M) S.lipschitz_N1
+              nemytskiiHa1 (I := I) (M := M) S.lipschitz_regularity_loss_one
                 (maximalRegularityDuhamelSolutionFieldHa1 (I := I) (M := M) a hT u0
                   force)) :=
   exists_mixed_strong_solution (I := I) (M := M)
-    (h_compact := h_compact) (a := a) hT hT1 u0 S.N2 S.lipschitz_N2
-    S.N1 S.lipschitz_N1 hsmall
+    (h_compact := h_compact) (a := a) hT hT1 u0 S.N2 S.lipschitz_regularity_loss_two
+    S.N1 S.lipschitz_regularity_loss_one hsmall
 
 end TensorNemytskiiSplit
 
@@ -179,10 +179,10 @@ theorem circleTensorNemytskiiSplit_exists_strong_solution
       u = maximalRegularityDuhamelMap (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
         a hT u0 force ∧
         force =
-          nemytskii (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_N2
+          nemytskii (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_regularity_loss_two
               (maximalRegularityDuhamelSolutionField (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
                 a hT u0 force) +
-            nemytskiiHa1 (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_N1
+            nemytskiiHa1 (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_regularity_loss_one
               (maximalRegularityDuhamelSolutionFieldHa1
                 (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) a hT u0 force) ∧
         DifferentialGeometry.Analysis.Parabolic.TimeSobolev.timeH1.trace0 _ T u =
@@ -192,10 +192,10 @@ theorem circleTensorNemytskiiSplit_exists_strong_solution
           timeScaleLaplacian (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) a
               (maximalRegularityDuhamelSolutionField (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ))
                 a hT u0 force) +
-            (nemytskii (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_N2
+            (nemytskii (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_regularity_loss_two
                 (maximalRegularityDuhamelSolutionField
                   (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) a hT u0 force) +
-              nemytskiiHa1 (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_N1
+              nemytskiiHa1 (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) S.lipschitz_regularity_loss_one
                 (maximalRegularityDuhamelSolutionFieldHa1
                   (I := 𝓘(ℝ, ℝ)) (M := AddCircle (1 : ℝ)) a hT u0 force)) :=
   S.exists_strong_solution h_compact hT hT1 u0 hsmall

@@ -121,14 +121,14 @@ theorem sphereCapSeamMap_injective (i : Fin B.sphereCount) :
         (sphereCapSeam_ball_source q) he
       have hzero : halfSpaceOneLift (-q.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hq (neg_nonpos.mp (TorusPairing.surgeryHalfLift_nonpos hzero))).elim
+      exact (hq (neg_nonpos.mp (TorusPairing.le_zero_of_halfSpaceOneLift_eq_halfZero hzero))).elim
   · by_cases hq : 0 ≤ q.val.2
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := B.sphereCapSeam_cross i (B.sphereCapSeam_core_source i q)
         (sphereCapSeam_ball_source p) he.symm
       have hzero : halfSpaceOneLift (-p.val.2) = halfZero :=
         (congrArg Prod.snd h.1).symm.trans h.2
-      exact (hp (neg_nonpos.mp (TorusPairing.surgeryHalfLift_nonpos hzero))).elim
+      exact (hp (neg_nonpos.mp (TorusPairing.le_zero_of_halfSpaceOneLift_eq_halfZero hzero))).elim
     · simp only [sphereCapSeamMap, hp, hq, ↓reduceIte] at he
       have h := sphereCapBallCollar.injOn (sphereCapSeam_ball_source p)
         (sphereCapSeam_ball_source q) (B.sphereCapBall_injective i he)
@@ -428,7 +428,7 @@ theorem sphereCapSignedSeam_positive (i : Fin B.sphereCount) (z : ClosureSphere.
     B.sphereCapSignedSeam i (z, s) =
       B.sphereCapCore (B.sphere i (z, halfSpacePoint s hs)) := by
   rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, by linarith, hs1⟩]
-  simp only [sphereCapSeamMap, hs, ↓reduceIte, TorusPairing.surgeryHalfLift_halfPoint s hs]
+  simp only [sphereCapSeamMap, hs, ↓reduceIte, TorusPairing.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg s hs]
 
 theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.{u})
     (s : ℝ) (hs : s ≤ 0) (hs1 : -1 < s) :
@@ -442,6 +442,6 @@ theorem sphereCapSignedSeam_negative (i : Fin B.sphereCount) (z : ClosureSphere.
     simpa only [neg_zero, halfZero] using (sphereCapBallCollar_zero z).symm
   · rw [B.sphereCapSignedSeam_apply i (z, s) ⟨trivial, hs1, hs.trans_lt zero_lt_one⟩]
     simp only [sphereCapSeamMap, hn, ↓reduceIte,
-      TorusPairing.surgeryHalfLift_halfPoint (-s) (neg_nonneg.mpr hs)]
+      TorusPairing.halfSpaceOneLift_eq_halfSpacePoint_of_nonneg (-s) (neg_nonneg.mpr hs)]
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.MixedBoundaryCertificate

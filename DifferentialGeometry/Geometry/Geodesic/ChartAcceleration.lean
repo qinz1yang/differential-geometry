@@ -47,7 +47,7 @@ theorem deriv_deriv_extChartAt_comp_eq_of_isGeodesicAt
       MFDerivAlongCurve.chartCoord_mfderiv_along_curve_eq_fderiv_of_mdifferentiableAt
         hsMD p hsp
   have hacc : covDerivAlong g γ V t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 g γ t hγ2
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two g γ t hγ2
       hγ.hasGeodesicEquationAt
   have hfixed := covDeriv_chartAt g γ V t p (hγ2.mdifferentiableAt (by norm_num)) hp
     (differentiableAt_chartRepAt_curveVelocity hγ2)

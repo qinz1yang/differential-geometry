@@ -120,7 +120,7 @@ private def chosenComp_w (w : TensorL2 r s g)
     (exists_smooth_supercritical_chart_component_representative
       (I := I) (M := M) g r s w α P (fun k => h_all k α P))
 
-lemma chosenComp_w_contDiffOn (w : TensorL2 r s g)
+lemma contDiffOn_chosenComp_w (w : TensorL2 r s g)
     (h_all : ∀ k : ℕ, ∀ (α : M) (P₀ : TensorCompIdx (E := E) r s),
       MemWkp (d := Module.finrank ℝ E) (2 * k) 2
         (wChartComp (I := I) (M := M) g r s w α P₀)
@@ -190,7 +190,7 @@ private def wSmoothChart (w : TensorL2 r s g)
     (α : M) : SmoothCcTensor g r s :=
   tensorBundleSectionOfChartComponents (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α)
 
 private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
@@ -207,7 +207,7 @@ private lemma tensorChartComponentRaw_wSmoothChart_self (w : TensorL2 r s g)
   tensorChartComponentRaw_tensorBundleSectionOfChartComponents
     (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) P hy
 
 private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
@@ -220,7 +220,7 @@ private lemma wSmoothChart_toSection_eq_zero_off_source (w : TensorL2 r s g)
   tensorBundleSectionOfChartComponents_toSection_eq_zero_off_source
     (I := I) (M := M) g r s α
     (chosenComp_w (I := I) (M := M) g r s w h_all α)
-    (chosenComp_w_contDiffOn (I := I) (M := M) g r s w h_all α)
+    (contDiffOn_chosenComp_w (I := I) (M := M) g r s w h_all α)
     (chosenComp_w_hsupp (I := I) (M := M) g r s w h_all α) hx
 
 private lemma tensorChartComponentRaw_wSmoothChart_eq_zero_off_source
@@ -1062,7 +1062,7 @@ private lemma wSmooth_tensorL2ChartComponent_eq (w : TensorL2 r s g)
       intro α hα
       have hα_notin : α ∉ transportChartCenters (I := I) (M := M) β :=
         (Finset.mem_sdiff.mp hα).2
-      have h_zero := transportSum_u_ae_zero_of_notMem
+      have h_zero := transportSum_eq_zero_ae_of_notMem_transportChartCenters
         (I := I) (M := M) g r s w α β P₀ hα_notin
       filter_upwards [h_zero] with y hy
       rw [hF_def]

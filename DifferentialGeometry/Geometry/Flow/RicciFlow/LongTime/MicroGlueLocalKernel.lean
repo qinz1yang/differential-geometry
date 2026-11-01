@@ -165,7 +165,7 @@ theorem exists_normalized_scalar_bound_of_local_volume_test
       dist (xW n : UniformSpace.Completion W) qW ^ 2 ≤ B := by
     obtain ⟨B, _, hB⟩ := hupperW
     exact ⟨B, by simpa only [metricScalarAt_restrictOpen] using hB⟩
-  exact final_slab_punctured_cone_end_exclusion_local_O3
+  exact terminal_slab_punctured_cone_end_exclusion_local
     (fun i => H (ind i)) (fun i => time (ind i)) (fun i => A (ind i)) (fun i => hinit (ind i))
     (fun i => hs (ind i)) Ctime (fun i => q (ind i)) (fun i => hq _) (fun i => hderiv (ind i))
     (fun i => hfinal (ind i)) (fun i => x (ind i)) (fun i => hQ _) (fun i => hqQ _)
@@ -254,7 +254,7 @@ theorem scalar_bound_at_distance_of_local_volume_test
       exact (hRle.trans_lt (hbad n)).le
   have hcontR (n : ℕ) : Continuous ((S n).flow.scalar (t n)) :=
     (metricScalar_smooth ((S n).flow.base.metric (t n))).continuous
-  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc_scalar
+  choose xc hxc hxz using fun n => exists_riemannianEDistOf_lt_of_mem_Icc
     ((S n).flow.base.metric (t n)) (hcontR n)
       (show riemannianEDistOf ((S n).flow.base.metric (t n)) (y n) (z n) <
         ENNReal.ofReal (A / Real.sqrt ((S n).flow.scalar (t n) (y n))) from hz n) (hcmem n)

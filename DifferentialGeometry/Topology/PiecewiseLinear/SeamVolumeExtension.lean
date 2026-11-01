@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CollaredFillingCylinder
+import DifferentialGeometry.Topology.PiecewiseLinear.CylindricalCollarEnlargement
 import DifferentialGeometry.Topology.PiecewiseLinear.CrossingRibbonAnnuli
 
 open Set

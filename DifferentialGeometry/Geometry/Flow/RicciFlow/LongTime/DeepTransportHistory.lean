@@ -19,7 +19,7 @@ open private castStageMap castStageMap_smooth crossing_transport metric_transpor
 open private RetainedCoreHistory.incomingBackwardNeckOfPrefix from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.RetainedCoreHistoryPrefix
 
-def IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
+def IncomingBackwardNeckDeep.ofInitialEmbedding
     {H J : ObservedHistory.{u}} (hcount : H.eventCount ≤ J.eventCount)
     (htime : ∀ j : Fin (H.eventCount + 1),
       J.time (j.castLE (Nat.succ_le_succ hcount)) = H.time j)
@@ -102,7 +102,7 @@ def IncomingBackwardNeckDeep.ofInitialEmbedding_C12X
     exact (D.deep_metric_on_slab j₀ hj ha₀ v hv hlo₀ hhi₀ x V W).trans
       (congrArg ((r ^ 2)⁻¹ * ·) hmetric.symm)
 
-def IncomingBackwardNeckDeep.appendEvent_C12X
+def IncomingBackwardNeckDeep.appendEvent
     {Q : OrientedThreeStage.{u}} (H : RetainedCoreHistory.{u}) {s : ℝ}
     (hs : H.time (Fin.last H.eventCount) < s)
     (E : RetainedCoreEvent (H.stage (Fin.last H.eventCount)) Q
@@ -115,7 +115,7 @@ def IncomingBackwardNeckDeep.appendEvent_C12X
       ((H.appendEvent hs E hinit).toHistory.event i.castSucc).terminal.metric δ k}
     (hneck : HEq N' N) (D : IncomingBackwardNeckDeep H.toHistory i N r θ) :
     IncomingBackwardNeckDeep (H.appendEvent hs E hinit).toHistory i.castSucc N' r θ := by
-  refine IncomingBackwardNeckDeep.ofInitialEmbedding_C12X (Nat.le_succ H.eventCount)
+  refine Topology.IncomingBackwardNeckDeep.ofInitialEmbedding (Nat.le_succ H.eventCount)
     (fun j => H.appendEvent_time_castSucc hs E hinit j)
     (fun j => H.appendEvent_stage_castSucc hs E hinit j) ?_ hneck D
   intro j

@@ -1,12 +1,12 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HSpineSupFnCH2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LargeCapNonResurgeryPBFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NRPrimeRecentFnCXW
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeExcludeSupFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeFlowRaySupFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeNJSlotV3RadialSupFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeOnlyNzeroSupFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeRayNeckChainSupFnP6XS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeWindowRadialSupFnP6XS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeCoarseCeilingScalarBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LargeCapNonResurgerySupremumBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NonResurgeryRecentSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupSequenceExclusionWithBirthConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeFlowRayExclusionWithBirthConstants
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCurvatureDerivativeBoundsFromRadialTrace
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarBlowupExclusionFromVanishingNeckRatio
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NeckRayFromLocalCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RadialTraceWindowFamily
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -29,7 +29,7 @@ attribute [local instance] PointedRiemannianManifold.topology PointedRiemannianM
   PointedRiemannianManifold.sigmaCompact PointedRiemannianManifold.t2TangentBundle
 open DifferentialGeometry.RicciFlow.LongTime (p6Coarse one_le_p6Coarse p6CoarseC_le_p6Coarse)
 
-theorem hspineTwoLevelTime_of_recent_PB_CXW_CH2 (P : OrientedThreeStage.{u}) (g : P.Metric) :
+theorem largerBallScalarAt_of_recentData (P : OrientedThreeStage.{u}) (g : P.Metric) :
     ∃ (Rn : ClosedBirthConstants → ℝ) (mn : ClosedBirthConstants → ℕ),
     ∃ εsp : ClosedBirthConstants → ClosedBirthConstants → ℝ,
       (∀ Γ Γf, 0 < εsp Γ Γf) ∧
@@ -65,7 +65,7 @@ theorem hspineTwoLevelTime_of_recent_PB_CXW_CH2 (P : OrientedThreeStage.{u}) (g 
         LargerBallScalarAt F q.delta (diagonalAccuracy q.delta) A := by
   obtain ⟨Rn, mn, hN⟩ := hNRprime_of_recent_supply.{u} P g
   refine ⟨Rn, mn, ?_⟩
-  exact hspineTwoLevelTime_SupFn_P6XS_CH2 P g Rn mn
+  exact largerBallScalarAt_of_coarseCeilings P g Rn mn
     (fun S F q hTower hdiag A hA hnot => regime_glue S F q hTower hdiag A hA hnot)
     (no_bad_sequence_of_neck_radius_le_radius P g)
     (native_regime_false_SupFn P g Rn mn (no_bad_sequence_of_neck_radius_le_radius P g)

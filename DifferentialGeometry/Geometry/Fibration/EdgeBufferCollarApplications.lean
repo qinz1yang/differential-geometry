@@ -20,7 +20,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-theorem c14_edp03_params_EDP3 (P : C14PreSplit) :
+theorem preSplit_parameter_bounds (P : C14PreSplit) :
     1 ≤ P.Δ ∧ P.μ ≤ 1 / 10 ^ 8 ∧ P.τ ≤ 1 / 10 ^ 8 ∧ 100 * P.Δ * P.Λ ≤ 1 / 10 ^ 8 ∧
       P.σc ≤ 1 / 1000 ∧ P.b * (1000 * P.Δ) ≤ 1 ∧ 0 < P.γc ∧ P.γc ≤ 1 / 100 ∧
       P.βc ≤ 1 / 100000 := by
@@ -129,7 +129,7 @@ theorem efree_staged (P : C14Pre)
         (1 - (P.γc + P.βc)) / (ρ p / ρ j) <
           inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ ∧
         9 / 10 < inner ℝ (mvfderiv 𝓘(ℝ, E3) (edgeReferenceCoordinates ![η, t]) p W) ξ := by
-  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := c14_edp03_params_EDP3 P.toC14PreSplit
+  obtain ⟨hΔ, hμ, hτ, hlam, hσc, hb, hγc, hγc1, hβc1⟩ := preSplit_parameter_bounds P.toC14PreSplit
   exact efree L hΔ hμ hτ hlam hσc hb hγc hγc1 hβc1 hj
 
 end DifferentialGeometry.Geometry.Collapse

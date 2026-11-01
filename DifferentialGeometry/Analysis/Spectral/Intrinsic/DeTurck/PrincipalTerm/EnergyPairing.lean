@@ -133,8 +133,8 @@ private theorem tensorInnerPointwise_negGInvDiffSlot_le
       (I := I) (M := M) g₀ x
   exact DifferentialGeometry.Analysis.Sobolev.TensorHilbert.tensorInnerPointwise_slotΛ_le
     (I := I) (M := M) g₀ s x (-metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x)
-    (negDiffEndo_adjoint (I := I) g₀ g₁ x)
-    (fun v => negDiffEndo_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
+    (neg_metricComparisonDifferenceEndomorphism_g0_self_adjoint (I := I) g₀ g₁ x)
+    (fun v => neg_metricComparisonDifferenceEndomorphism_inner_self_le (I := I) g₀ g₁ h htie hδ_lt hδ_nn hδ x v)
     W e bse hbse horth
 
 private noncomputable def termPrincipalSlotPairing
@@ -259,7 +259,7 @@ private lemma termResidual_covDivergence_toSection (g₀ : SmoothRiemannianMetri
 
 omit [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M] in
-lemma termResidual_toModel_doubleTraceFib (g₀ : SmoothRiemannianMetric I M) (b : M)
+lemma cometricDoubleTraceFib_toModel_eq_sum (g₀ : SmoothRiemannianMetric I M) (b : M)
     (W : Tensor0SSpace (2 + 2) I b) (m : Fin 2 → E) :
     Tensor0SSpace.toModel (DeTurck.cometricDoubleTraceFib (I := I) g₀ 2 b W) m =
       ∑ i : Fin (Module.finrank ℝ E),
@@ -368,7 +368,7 @@ private lemma termResidual_slot01_transpose (g₀ g₁ : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in
-lemma termResidual_covGrad_eval (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
+lemma covGrad_toModel_apply_cons (g₀ : SmoothRiemannianMetric I M) (s : ℕ)
     (W : SmoothCcTensor g₀ 0 s) (b : M) (D : Tensor0SSpace 0 I b)
     (v0 : E) (vs : Fin s → E) :
     Tensor0SSpace.toModel
@@ -422,7 +422,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
   set ei : TangentSpace I b := smoothOrthoFrame (I := I) g₀ b i b with hei
   set Du : SmoothCcTensor g₀ 0 (2 + 1) := covGrad (I := I) (M := M) g₀ 0 2 u₀ with hDu
   set Λf := metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ with hΛf
-  rw [contract_toModel_apply (I := I) (M := M) 2 b ei _ D m]
+  rw [contractCovariant_toModel_apply (I := I) (M := M) 2 b ei _ D m]
   have hderiv := tensorCovDerivAt_operatorFieldApplication_eq (I := I) (M := M) g₀ (2 + 1) (2 + 1)
     (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2 Λf) Du b
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)
@@ -447,7 +447,7 @@ private lemma termResidual_contract_term_eq (g₀ g₁ : SmoothRiemannianMetric 
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b ei) m)]
     rw [Fin.cons_zero, tangentLinearMapToModel_apply,
       ContinuousLinearEquiv.symm_apply_apply, Fin.update_cons_zero]
-    exact (termResidual_covGrad_eval (I := I) (M := M) g₀ (2 + 1) Du b D
+    exact (covGrad_toModel_apply_cons (I := I) (M := M) g₀ (2 + 1) Du b D
       (tangentSpaceModelContinuousLinearEquiv (I := I) b ei)
       (Fin.cons (tangentSpaceModelContinuousLinearEquiv (I := I) b (Λf b ei)) m)).symm
 
@@ -484,7 +484,7 @@ private lemma termResidual_term_toModel_eq (g₀ g₁ : SmoothRiemannianMetric I
           (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ b)
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 4 I b from
             (iteratedCovGrad (I := I) g₀ 0 2 2 u₀).toSection b) D))) m from rfl]
-  rw [termResidual_toModel_doubleTraceFib (I := I) (M := M) g₀ b
+  rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b
     (slotInsertEndoFib (I := I) (M := M) (3 + 1) 0 b
       (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ b)
       ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace 4 I b from
@@ -542,7 +542,7 @@ private lemma termResidual_gTerm_toModel_eq (g₀ g₁ : SmoothRiemannianMetric 
               (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁))).toSection b)
           ((show Tensor0SSpace 0 I b →L[ℝ] Tensor0SSpace (2 + 1) I b from
             (covGrad (I := I) (M := M) g₀ 0 2 u₀).toSection b) D))) m from rfl]
-  rw [termResidual_toModel_doubleTraceFib (I := I) (M := M) g₀ b
+  rw [cometricDoubleTraceFib_toModel_eq_sum (I := I) (M := M) g₀ b
     ((show Tensor0SSpace (2 + 1) I b →L[ℝ] Tensor0SSpace ((2 + 1) + 1) I b from
       (covGrad (I := I) (M := M) g₀ (2 + 1) (2 + 1)
         (endoSlotZeroCcTensor (I := I) (M := M) g₀ 2
@@ -850,7 +850,7 @@ private theorem termJet_iteratedCovGrad_iterL_le (g₀ : SmoothRiemannianMetric 
     omega
   | succ a ih =>
     obtain ⟨Cf, hCf_nn, hCf⟩ := ih
-    choose C5 hC5_nn hC5 using fun p => exists_iteratedCovGrad_rawConnLap_l2Norm_le_local (I := I) (M := M) g₀ p s
+    choose C5 hC5_nn hC5 using fun p => exists_iteratedCovGrad_rawTensorConnLap_l2Norm_le (I := I) (M := M) g₀ p s
     refine ⟨fun p => Cf p + C5 p * ∑ b ∈ Finset.range (p + 3), Cf b, fun p => ?_, fun p v => ?_⟩
     · exact add_nonneg (hCf_nn p)
         (mul_nonneg (hC5_nn p) (Finset.sum_nonneg (fun b _ => hCf_nn b)))
@@ -921,7 +921,7 @@ private theorem termJet_jetSum_covGrad_le (g₀ : SmoothRiemannianMetric I M) (s
     intro q
     have h0 : covGrad (I := I) (M := M) g₀ 0 s v = iteratedCovGrad (I := I) g₀ 0 s 1 v := rfl
     rw [h0, iteratedCovGrad_comp_norm (I := I) (M := M) g₀ s 1 q v]
-    exact norm_iteratedCovGrad_order_eq (I := I) (M := M) g₀ s (by omega) v
+    exact norm_iteratedCovGrad_eq_of_eq (I := I) (M := M) g₀ s (by omega) v
   rw [Finset.sum_congr rfl (fun q _ => hterm q)]
   have h := Finset.sum_range_succ' (fun q => ‖iteratedCovGrad (I := I) g₀ 0 s q v‖) m
   have h0 : 0 ≤ ‖iteratedCovGrad (I := I) g₀ 0 s 0 v‖ := norm_nonneg _
@@ -1358,7 +1358,7 @@ private theorem termAsm_transport_pairing_jet_le (g₀ : SmoothRiemannianMetric 
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless]
   [BoundarylessManifold I M] [T2Space M] [SigmaCompactSpace M] in
-theorem termSwap_homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
+theorem homTensorRSFieldApply_sub_right (g : SmoothRiemannianMetric I M) (t : ℕ)
     (F : HomTensorRSField (E := E) (M := M) 0 (t + 2) (t + 2) I)
     (A B : SmoothCcTensor g 0 (t + 2)) :
     homTensorRSFieldApply (I := I) (M := M) g 0 (t + 2) (t + 2) F (A - B) =
@@ -1397,7 +1397,7 @@ private theorem termSwap_oneMinusConnLapSmooth_comm (g : SmoothRiemannianMetric 
         (oneMinusConnLapSmooth (I := I) g 0 (t + 2) U) := by
   unfold oneMinusConnLapSmooth
   rw [homTensorRSFieldApply_swap_rawConnLap_comm (I := I) (M := M) g t F hF U,
-    termSwap_homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
+    homTensorRSFieldApply_sub_right (I := I) (M := M) g t F U
       (rawTensorConnLapSmooth (I := I) g 0 (t + 2) U)]
 
 omit [SigmaCompactSpace M] in
@@ -2734,7 +2734,7 @@ private theorem oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_le_jetProd
         (operatorFieldApply (I := I) (M := M) g₀ (2 + 1) (2 + 0) G₀ Du).toFun| := neg_le_abs _
   linarith only [h₁u, h₂u, habs1, habs2, hgreen]
 
-theorem exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
+theorem exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcToTensorHs_succ_add_lower
     (g₀ g₁ : SmoothRiemannianMetric I M) (n : ℕ)
     (h : ∀ y : M, TangentSpace I y →L[ℝ] TangentSpace I y →L[ℝ] ℝ)
     (_htie : ∀ (y : M) (v w : TangentSpace I y),
@@ -2822,7 +2822,7 @@ private theorem exists_oneMinusConnLapIter_pairing_remainder
         termPrincipalSlotPairing (I := I) (M := M) g₀ g₁ n u₀,
     fun u₀ => by ring, ?_⟩
   obtain ⟨Clower, hClower_nn, hbound⟩ :=
-    exists_oneMinusConnLapIter_term_sub_termPrincipalSlotPairing_jetBound_core
+    exists_tensorL2Inner_deTurckPrincipalCometricTerm_residual_le_smoothCcToTensorHs_succ_add_lower
       (I := I) (M := M) g₀ g₁ n h htie hδ_lt hδ_nn hδ
   exact ⟨Clower, hClower_nn, hbound⟩
 

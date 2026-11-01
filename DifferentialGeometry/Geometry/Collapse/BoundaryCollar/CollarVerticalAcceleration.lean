@@ -96,7 +96,7 @@ theorem cusp_leviCivita_vertical_vertical (Hc : HyperbolicCusp) (q : CuspHalfSpa
     cuspUnitVertical with hΓ
   by_contra hne
   have hpos := Hc.metric.pos q Γ hne
-  have hk := cuspHess_koszul Hc.metric (hd cuspUnitVertical) (hd cuspUnitVertical) (hd Γ)
+  have hk := inner_leviCivitaConnection_eq_koszul_of_commuting Hc.metric (hd cuspUnitVertical) (hd cuspUnitVertical) (hd Γ)
     (hbr _ _) (hbr _ _) (hbr _ _)
   have e1 : mvfderiv halfCollarModel (fun y => Hc.metric.inner y (V cuspUnitVertical y) (V Γ y)) q
       (V cuspUnitVertical q) = 0 := hz _ _ (hconst1 Γ) _
@@ -170,7 +170,7 @@ theorem CuspEmbedding.connection_pushforward_sub_model_le (e : CuspEmbedding W g
     exact h
   have hKH : ∀ c : Ec, Hp (Γ a b) c = (1 / 2 : ℝ) * (dH a b c + dH b c a - dH c a b) :=
     fun c => by
-    have h := cuspHess_koszul e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
+    have h := inner_leviCivitaConnection_eq_koszul_of_commuting e.cusp.metric (hd a) (hd b) (hd c) (hbr a b) (hbr b c) (hbr c a)
     rw [hVp a, hVp b, hVp c] at h
     exact h
   have hG1 : ∀ x y z : Ec, nT x y z = dG x y z - dH x y z -

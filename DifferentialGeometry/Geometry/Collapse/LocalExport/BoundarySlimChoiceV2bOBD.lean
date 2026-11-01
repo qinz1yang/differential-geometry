@@ -79,7 +79,7 @@ namespace Bases
 
 variable (Bs : Bases C)
 
-theorem source_ne_univ_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) (st : Fin 3) :
+theorem source_ne_univ_of_sourceBufferedFive (WF : BoundaryWholeFiberSpecV2b C Bs) (st : Fin 3) :
     Bs.source st ≠ univ := by
   intro h
   obtain ⟨x, hx⟩ := (B.connected ⟨0, B.count_pos⟩).nonempty
@@ -92,25 +92,25 @@ theorem source_ne_univ_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) (st : Fin 3) :
       _ = 0 := riemannianEDistOf_self _ _
   exact absurd (hlt.trans_le hle) (by simp)
 
-theorem no_closed_base_component_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
+theorem no_closed_base_component_of_sourceBufferedFive (WF : BoundaryWholeFiberSpecV2b C Bs) {st : Fin 3}
     (hst : st ≠ 1)
     {Γ : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))} (hΓB : Γ ⊆ Bs.base st)
     (hΓc : IsCompact Γ) (hΓo : ∃ O, IsOpen O ∧ O ∩ Bs.base st = Γ) : Γ = ∅ := by
   have hmaps : MapsTo (C.stageMap st) (Bs.source st) (Bs.base st) :=
     fun p hp => Bs.image_eq st ▸ mem_image_of_mem _ hp
   have h0 := no_clopen_compact_base_part (C.stageMap st) (Bs.source st) (Bs.base st)
-    (Bs.isOpen_source st hst) (Bs.source_ne_univ_OBD WF st) (Bs.continuousOn_stageMap st)
+    (Bs.isOpen_source st hst) (Bs.source_ne_univ_of_sourceBufferedFive WF st) (Bs.continuousOn_stageMap st)
     hmaps (Bs.proper st) hΓB hΓc hΓo
   refine eq_empty_of_forall_notMem fun y hy => ?_
   obtain ⟨p, hp, rfl⟩ : y ∈ C.stageMap st '' Bs.source st := (Bs.image_eq st).symm ▸ hΓB hy
   exact (eq_empty_iff_forall_notMem.mp h0) p ⟨hp, hy⟩
 
-theorem no_closed_slimBase_component_OBD (WF : BoundaryWholeFiberSpecV2b C Bs)
+theorem no_closed_slimBase_component_of_sourceBufferedFive (WF : BoundaryWholeFiberSpecV2b C Bs)
     {Y : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))} (hYB : Y ⊆ Bs.base 2)
     (hYc : IsCompact Y) (hYne : Y.Nonempty) :
     ¬ ∃ O : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count)),
       IsOpen O ∧ O ∩ Bs.base 2 = Y := fun hYo =>
-  hYne.ne_empty (Bs.no_closed_base_component_OBD WF (st := 2) (by decide) hYB hYc hYo)
+  hYne.ne_empty (Bs.no_closed_base_component_of_sourceBufferedFive WF (st := 2) (by decide) hYB hYc hYo)
 
 end Bases
 
@@ -119,7 +119,7 @@ namespace BoundarySlimChartIntervals
 variable {Bs : Bases C} {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)}
   (Ki : BoundarySlimChartIntervals Bs At)
 
-theorem exists_arcs_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
+theorem exists_arcs_of_sourceBufferedFive (WF : BoundaryWholeFiberSpecV2b C Bs) :
     ∃ Dm : SmoothCompactOneDomain (Bs.base 2), Dm.carrier = Ki.K₃ ∧ Dm.l = 0 ∧
       (⋃ k, Dm.arc k '' Icc 0 1) = Ki.K₃ := by
   have hch : ∀ y : Ki.K₃, ∃ d : HalfChart (Bs.base 2) Ki.K₃, y.1 ∈ d.O := fun y =>
@@ -132,7 +132,7 @@ theorem exists_arcs_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
     obtain ⟨j⟩ : Nonempty (Fin Dm.l) := ⟨⟨0, Nat.pos_of_ne_zero hl⟩⟩
     have hsub : range (Dm.loop j) ⊆ Bs.base 2 := fun y hy =>
       Dm.subset_base (Dm.carrier_eq ▸ Or.inr (mem_iUnion.mpr ⟨j, hy⟩))
-    exact Bs.no_closed_slimBase_component_OBD WF hsub (Dm.loop_range_isCompact j)
+    exact Bs.no_closed_slimBase_component_of_sourceBufferedFive WF hsub (Dm.loop_range_isCompact j)
       (Dm.loop_range_nonempty j) (Dm.loop_relOpen j)
   refine ⟨Dm, hDm, hl, ?_⟩
   have hloops : (⋃ j, range (Dm.loop j)) = ∅ := by
@@ -142,12 +142,12 @@ theorem exists_arcs_OBD (WF : BoundaryWholeFiberSpecV2b C Bs) :
 
 end BoundarySlimChartIntervals
 
-theorem exists_compactSlimChoiceV2_of_intervals_OBD {Bs : Bases C}
+theorem exists_compactSlimChoice_of_intervals_of_sourceBufferedFive {Bs : Bases C}
     (WF : BoundaryWholeFiberSpecV2b C Bs) {ι : Type*} {At : GraphAtlas1 ι (Bs.base 2)}
     (Ki : BoundarySlimChartIntervals Bs At) :
     ∃ Kc : CompactSlimChoice Bs, Kc.K₃ = Ki.K₃ ∧
       Kc.piece = Bs.slimPieceOf Ki.K₃ := by
-  obtain ⟨Dm, hDm, -, hU⟩ := Ki.exists_arcs_OBD WF
+  obtain ⟨Dm, hDm, -, hU⟩ := Ki.exists_arcs_of_sourceBufferedFive WF
   refine ⟨{
     arcCount := Dm.m
     arc := Dm.arc
@@ -165,7 +165,7 @@ theorem exists_compactSlimChoiceV2_of_intervals_OBD {Bs : Bases C}
   rw [hU]
   rfl
 
-theorem BoundaryZeroDomains.slimPiece_regular_OBD {Bs : Bases C}
+theorem BoundaryZeroDomains.slimPiece_regular_of_sourceBufferedFive {Bs : Bases C}
     (WF : BoundaryWholeFiberSpecV2b C Bs) (Z : BoundaryZeroDomains C Bs)
     {Kset : Set (BoundaryAmbient S.IntTag (Fin S.packet.cusp.count))}
     (hK : IsCompact Kset)
@@ -176,7 +176,7 @@ theorem BoundaryZeroDomains.slimPiece_regular_OBD {Bs : Bases C}
   have hmaps : MapsTo (C.stageMap 2) (Bs.source 2) (Bs.base 2) :=
     fun p hp => Bs.image_eq 2 ▸ mem_image_of_mem _ hp
   have hclosed : IsClosed (Bs.slimPieceOf Kset) := by
-    have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.M₁_BIFc := by
+    have heq : Bs.slimPieceOf Kset = (Bs.source 2 ∩ C.stageMap 2 ⁻¹' Kset) ∩ C.zeroDomainCuspCoreInteriorComplement := by
       ext q
       constructor
       · intro hq
@@ -200,7 +200,7 @@ namespace BoundaryGaf02ChainE
 
 variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
-theorem slimBaseDomain_regular_OBD {Bs : Bases C.toChain}
+theorem slimBaseDomain_regular_of_sourceBufferedFive {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
@@ -210,20 +210,20 @@ theorem slimBaseDomain_regular_OBD {Bs : Bases C.toChain}
     (Bs.continuousOn_stageMap 2) WF.slimStage_relOpen
     (C.M₁_subset_closure_interior hrd hrd4 hrdc hprem hθ)
 
-theorem exists_slimChartIntervals_OBD {Bs : Bases C.toChain}
+theorem nonempty_slimChartIntervals_of_sourceBufferedFive {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) {ι : Type*} (At : GraphAtlas1 ι (Bs.base 2)) :
     Nonempty (BoundarySlimChartIntervals Bs At) := by
-  have hfin := C.frontier_M₁_image_finite_V2b_BGR WF hεr hrd hrd4 hrdc hprem hθ
+  have hfin := C.frontier_M₁_image_finite_of_sourceBufferedFive WF hεr hrd hrd4 hrdc hprem hθ
   have hslab := C.isCompact_slabImage Bs
   have hKc := hslab.union hfin.isCompact
   have hmaps : MapsTo (C.toChain.stageMap 2) (Bs.source 2) (Bs.base 2) :=
     fun p hp => Bs.image_eq 2 ▸ mem_image_of_mem _ hp
   have hKB : C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs) ∪
-      C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) ⊆ Bs.base 2 := by
+      C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) ⊆ Bs.base 2 := by
     refine union_subset ?_ ?_
     · rintro _ ⟨_, ⟨q, ⟨j, hj, h1, h2⟩, rfl⟩, rfl⟩
       exact hmaps (Bs.slim_original_subset q j hj h1 h2)
@@ -231,11 +231,11 @@ theorem exists_slimChartIntervals_OBD {Bs : Bases C.toChain}
       exact hmaps hp.2
   have hKfront : Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
       C.toChain.stageMap 2 '' (Subtype.val '' S.slimSlabs) ∪
-        C.toChain.stageMap 2 '' (frontier C.toChain.M₁_BIFc ∩ Bs.source 2) :=
+        C.toChain.stageMap 2 '' (frontier C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) :=
     Z.relFrontier_slimBaseDomain_subset.trans subset_union_right
   obtain ⟨m, ch, lo, hi, hab, hdist, hdisj, hcpt, hsub, hKint, hreg⟩ :=
     At.exists_cover_union_generic_inline hKc hKB finite_empty
-      (C.slimBaseDomain_regular_OBD WF hrd hrd4 hrdc hprem hθ) hKfront
+      (C.slimBaseDomain_regular_of_sourceBufferedFive WF hrd hrd4 hrdc hprem hθ) hKfront
   refine ⟨{
     count := m
     chart := ch
@@ -246,7 +246,7 @@ theorem exists_slimChartIntervals_OBD {Bs : Bases C.toChain}
     ends_distinct := ?_
     slabs_subset := fun y hy => hKint (subset_union_left hy)
     faces_subset := fun y hy => hKint (subset_union_right hy)
-    piece_regular := Z.slimPiece_regular_OBD WF hcpt hsub hreg }⟩
+    piece_regular := Z.slimPiece_regular_of_sourceBufferedFive WF hcpt hsub hreg }⟩
   rintro ⟨r, x⟩ ⟨r', x'⟩ hxx
   by_cases hrr : r = r'
   · subst hrr
@@ -274,7 +274,7 @@ theorem exists_slimChartIntervals_OBD {Bs : Bases C.toChain}
         At.param (ch r') (if x' then hi r' else lo r') := hxx
     exact hdisj r r' hrr _ hmem (by rw [hxx']; exact hmem')
 
-theorem exists_boundaryCompactSlimChoiceV2_OBD {Bs : Bases C.toChain}
+theorem nonempty_compactSlimChoice {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Z : BoundaryZeroDomains C.toChain Bs)
     (hεr : εr < 1 / 2) {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
@@ -282,8 +282,8 @@ theorem exists_boundaryCompactSlimChoiceV2_OBD {Bs : Bases C.toChain}
     (hθ : θ < 1 / 100) :
     Nonempty (CompactSlimChoice Bs) := by
   obtain ⟨At⟩ := WF.slimBase_graphAtlas
-  obtain ⟨Ki⟩ := C.exists_slimChartIntervals_OBD WF Z hεr hrd hrd4 hrdc hprem hθ At
-  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoiceV2_of_intervals_OBD WF Ki
+  obtain ⟨Ki⟩ := C.nonempty_slimChartIntervals_of_sourceBufferedFive WF Z hεr hrd hrd4 hrdc hprem hθ At
+  obtain ⟨Kc, -, -⟩ := exists_compactSlimChoice_of_intervals_of_sourceBufferedFive WF Ki
   exact ⟨Kc⟩
 
 end BoundaryGaf02ChainE

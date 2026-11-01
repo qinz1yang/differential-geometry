@@ -106,10 +106,10 @@ def blockDomain : BlockTag L Z → Set X
   | .inr (.inr (.inr (.inr false))) => univ
   | .inr (.inr (.inr (.inr true))) => edgeSmoothDomain L
 
-theorem continuous_cgpHeight_BAUGP : Continuous (edgeHeight L) :=
+theorem continuous_edgeHeight : Continuous (edgeHeight L) :=
   L.edgeB.lipschitz_smoothing.continuous.div L.contMDiff_scale.continuous fun x => (hρ x).ne'
 
-theorem isOpen_cgpEdgeDomain_BAUGP : IsOpen (edgeSmoothDomain L) := by
+theorem isOpen_edgeSmoothDomain : IsOpen (edgeSmoothDomain L) := by
   have h : edgeSmoothDomain L = ⋃ j ∈ L.edgeB.centres, (ball j (100 * Δ * ρ j) ∩
       L.edgeB.coord j ⁻¹' Ioo (-(10 * Δ)) (10 * Δ)) ∩
       edgeHeight L ⁻¹' Ioo (Δ / 10) (10 * Δ) := by
@@ -122,7 +122,7 @@ theorem isOpen_cgpEdgeDomain_BAUGP : IsOpen (edgeSmoothDomain L) := by
     · rintro ⟨j, hj, ⟨hx, h1, h2⟩, h3, h4⟩
       exact ⟨j, hj, hx, ⟨h1, h2⟩, h3, h4⟩
   rw [h]
-  refine isOpen_biUnion fun j hj => IsOpen.inter ?_ (isOpen_Ioo.preimage (continuous_cgpHeight_BAUGP L))
+  refine isOpen_biUnion fun j hj => IsOpen.inter ?_ (isOpen_Ioo.preimage (continuous_edgeHeight L))
   exact (L.edgeB.contMDiffOn_coord hj).continuousOn.isOpen_inter_preimage isOpen_ball isOpen_Ioo
 
 end Domains
@@ -132,7 +132,7 @@ section Pieces
 variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-theorem continuous_cgpEdgeSum_BAUGP (hΔ : 0 < Δ)
+theorem continuous_edgeCutoffSum (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeCutoffSum L) := by
   unfold edgeCutoffSum
@@ -140,13 +140,13 @@ theorem continuous_cgpEdgeSum_BAUGP (hΔ : 0 < Δ)
   exact L.edgeB.contMDiff_cutoff_of_margin hΔ L.contMDiff_scale.continuous
     (hmargin j.1 ((Set.Finite.mem_toFinset _).mp j.2))
 
-theorem exists_edge_cutoff_ne_zero_of_half_le_BAUGP {x : X} (hx : 1 / 2 ≤ edgeCutoffSum L x) :
+theorem exists_edgeCutoff_ne_zero_of_half_le_sum {x : X} (hx : 1 / 2 ≤ edgeCutoffSum L x) :
     ∃ j ∈ L.edgeB.centres, L.edgeB.cutoff j x ≠ 0 := by
   have hne : edgeCutoffSum L x ≠ 0 := by linarith only [hx]
   obtain ⟨j, -, hj⟩ := Finset.exists_ne_zero_of_sum_ne_zero hne
   exact ⟨j.1, (Set.Finite.mem_toFinset _).mp j.2, hj⟩
 
-theorem mem_cgpEdgeDomain_of_BAUGP (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutoff j x ≠ 0)
+theorem mem_edgeSmoothDomain_of_cutoff_ne_zero (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutoff j x ≠ 0)
     (h1 : Δ / 5 ≤ edgeHeight L x) (h2 : edgeHeight L x ≤ 9 * Δ) : x ∈ edgeSmoothDomain L := by
   obtain ⟨hj, hball, hcoord, -⟩ := L.edgeB.mem_of_cutoff_ne_zero hΔ hjx
   have hrj := hρ j
@@ -156,12 +156,12 @@ theorem mem_cgpEdgeDomain_of_BAUGP (hΔ : 0 < Δ) {j x : X} (hjx : L.edgeB.cutof
   rw [mem_ball]
   linarith only [h]
 
-theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
+theorem contMDiff_edgeMarker (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeMarker L) := by
   have hsum : ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeCutoffSum L) :=
-    continuous_cgpEdgeSum_BAUGP L hΔ hmargin
-  have hht := continuous_cgpHeight_BAUGP L
+    continuous_edgeCutoffSum L hΔ hmargin
+  have hht := continuous_edgeHeight L
   intro x
   by_cases hx : edgeCutoffSum L x < 1 / 2
   · have h0 : edgeMarker L =ᶠ[𝓝 x] fun _ => 0 := by
@@ -170,7 +170,7 @@ theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
         (by norm_num) hy.le, mul_zero]
     exact contMDiffAt_const.congr_of_eventuallyEq h0
   rw [not_lt] at hx
-  obtain ⟨j, -, hjx⟩ := exists_edge_cutoff_ne_zero_of_half_le_BAUGP L hx
+  obtain ⟨j, -, hjx⟩ := exists_edgeCutoff_ne_zero_of_half_le_sum L hx
   have hcont : Continuous fun y => edgeHeight L y / Δ := hht.div_const Δ
   by_cases hlow : edgeHeight L x / Δ < 1 / 5
   · have h0 : edgeMarker L =ᶠ[𝓝 x] fun _ => 0 := by
@@ -189,7 +189,7 @@ theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
   have h2 : edgeHeight L x ≤ 9 * Δ := by
     rw [div_le_iff₀ hΔ] at hhigh
     exact hhigh
-  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := mem_cgpEdgeDomain_of_BAUGP L hΔ hjx h1 h2
+  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := mem_edgeSmoothDomain_of_cutoff_ne_zero L hΔ hjx h1 h2
   have hH : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (edgeHeight L) x :=
     L.edgeB.contMDiffAt_height_of_collar hk hxk hck.le hk1.le hk2.le
   have hA : ContMDiffAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun y => cgpEdgeH (edgeHeight L y / Δ)) x :=
@@ -199,12 +199,12 @@ theorem contMDiff_cgpEdgeMarker_BAUGP (hΔ : 0 < Δ)
     (contDiff_cfsRamp lc87EdgeTransition_contDiff _ _).contMDiff.contMDiffAt.comp x (hsum x)
   exact hA.mul hB
 
-theorem tsupport_cgpEdgeMarker_subset_BAUGP (hΔ : 0 < Δ)
+theorem tsupport_edgeMarker_subset_edgeSmoothDomain (hΔ : 0 < Δ)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     tsupport (edgeMarker L) ⊆ edgeSmoothDomain L := by
   have hsum : Continuous (edgeCutoffSum L) :=
-    (continuous_cgpEdgeSum_BAUGP L hΔ hmargin).continuous
-  have hht := continuous_cgpHeight_BAUGP L
+    (continuous_edgeCutoffSum L hΔ hmargin).continuous
+  have hht := continuous_edgeHeight L
   let S : Set X := {x | Δ / 5 ≤ edgeHeight L x ∧ edgeHeight L x ≤ 9 * Δ ∧ 1 / 2 ≤ edgeCutoffSum L x}
   have hS : IsClosed S :=
     (isClosed_le continuous_const hht).inter ((isClosed_le hht continuous_const).inter
@@ -232,8 +232,8 @@ theorem tsupport_cgpEdgeMarker_subset_BAUGP (hΔ : 0 < Δ)
         (not_le.mp hlt).le)
   intro x hx
   obtain ⟨h1, h2, h3⟩ := closure_minimal hsupp hS hx
-  obtain ⟨j, -, hjx⟩ := exists_edge_cutoff_ne_zero_of_half_le_BAUGP L h3
-  exact mem_cgpEdgeDomain_of_BAUGP L hΔ hjx h1 h2
+  obtain ⟨j, -, hjx⟩ := exists_edgeCutoff_ne_zero_of_half_le_sum L h3
+  exact mem_edgeSmoothDomain_of_cutoff_ne_zero L hΔ hjx h1 h2
 
 end Pieces
 
@@ -294,14 +294,14 @@ private theorem cgpBlockConditions_BAUGP
   · cases bb
     · exact ⟨isOpen_univ, contMDiffOn_const, contMDiff_const,
         L.contMDiff_scale, subset_univ _⟩
-    · refine ⟨isOpen_cgpEdgeDomain_BAUGP L, ?_,
-        contMDiff_cgpEdgeMarker_BAUGP L hΔ hmargin, L.contMDiff_scale,
-        tsupport_cgpEdgeMarker_subset_BAUGP L hΔ hmargin⟩
+    · refine ⟨isOpen_edgeSmoothDomain L, ?_,
+        contMDiff_edgeMarker L hΔ hmargin, L.contMDiff_scale,
+        tsupport_edgeMarker_subset_edgeSmoothDomain L hΔ hmargin⟩
       refine hplane.comp_contMDiffOn fun x hx => ?_
       obtain ⟨k, hk, hxk, hck, h1, h2⟩ := hx
       exact (L.edgeB.contMDiffAt_height_of_collar hk hxk hck.le h1.le h2.le).contMDiffWithinAt
 
-theorem contMDiff_cgpGlobalMap_BAUGP
+theorem contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
@@ -316,35 +316,35 @@ section Identities
 variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-abbrev cgpScaleTag_BAUGP : BlockTag L Z := .inr (.inr (.inr (.inr false)))
+abbrev scaleBlockTag : BlockTag L Z := .inr (.inr (.inr (.inr false)))
 
-abbrev cgpEdgeTag_BAUGP : BlockTag L Z := .inr (.inr (.inr (.inr true)))
+abbrev edgeMarkerBlockTag : BlockTag L Z := .inr (.inr (.inr (.inr true)))
 
-abbrev cgpEdgeBlockTag_BAUGP (j : L.edgeB.finite_centres.toFinset) : BlockTag L Z := .inr (.inr (.inl j))
+abbrev edgeBlockTag (j : L.edgeB.finite_centres.toFinset) : BlockTag L Z := .inr (.inr (.inl j))
 
-theorem cgpGlobalMap_scale_BAUGP (p : X) : (globalBlockMap L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p := by
+theorem globalBlockMap_scaleBlockTag_snd (p : X) : (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p := by
   change ρ p * 1 = ρ p
   rw [mul_one]
 
-theorem cgpGlobalMap_edgeMarker_BAUGP (p : X) :
-    (globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).snd = ρ p * edgeMarker L p :=
+theorem globalBlockMap_edgeMarkerBlockTag_snd (p : X) :
+    (globalBlockMap L Z p (edgeMarkerBlockTag L Z)).snd = ρ p * edgeMarker L p :=
   rfl
 
-theorem cgpGlobalMap_edgeCoord_BAUGP (p : X) :
-    (globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).fst =
+theorem globalBlockMap_edgeMarkerBlockTag_fst (p : X) :
+    (globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst =
       (ρ p * edgeMarker L p) • planeAxis (edgeHeight L p) :=
   rfl
 
-theorem cgpGlobalMap_edgeBlock_BAUGP (j : L.edgeB.finite_centres.toFinset) (p : X) :
-    (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).fst =
+theorem globalBlockMap_edgeBlockTag (j : L.edgeB.finite_centres.toFinset) (p : X) :
+    (globalBlockMap L Z p (edgeBlockTag L Z j)).fst =
         (ρ j * L.edgeB.cutoff j p) • planeAxis (L.edgeB.coord j p) ∧
-      (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).snd = ρ j * L.edgeB.cutoff j p :=
+      (globalBlockMap L Z p (edgeBlockTag L Z j)).snd = ρ j * L.edgeB.cutoff j p :=
   ⟨rfl, rfl⟩
 
-theorem cgpHeight_nonneg_BAUGP (p : X) : 0 ≤ edgeHeight L p :=
+theorem edgeHeight_nonneg (p : X) : 0 ≤ edgeHeight L p :=
   div_nonneg (L.edgeB.smoothing_nonneg p) (hρ p).le
 
-theorem cgpEdgeCutoff_mem_Icc_BAUGP (hΔ : 0 < Δ) (j x : X) : L.edgeB.cutoff j x ∈ Icc (0 : ℝ) 1 := by
+theorem edgeCutoff_mem_Icc (hΔ : 0 < Δ) (j x : X) : L.edgeB.cutoff j x ∈ Icc (0 : ℝ) 1 := by
   by_cases h : L.edgeB.cutoff j x = 0
   · rw [h]
     exact ⟨le_rfl, zero_le_one⟩
@@ -362,7 +362,7 @@ theorem cgpEdgeCutoff_mem_Icc_BAUGP (hΔ : 0 < Δ) (j x : X) : L.edgeB.cutoff j 
     (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by
       simpa only [one_mul] using h2.2)⟩
 
-theorem cgpEdgeMarker_mem_Icc_BAUGP (p : X) : edgeMarker L p ∈ Icc (0 : ℝ) 1 := by
+theorem edgeMarker_mem_Icc (p : X) : edgeMarker L p ∈ Icc (0 : ℝ) 1 := by
   have h1 := cgpEdgeH_mem_Icc (edgeHeight L p / Δ)
   have h2 := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (edgeCutoffSum L p)
   rw [edgeMarker]
@@ -370,11 +370,11 @@ theorem cgpEdgeMarker_mem_Icc_BAUGP (p : X) : edgeMarker L p ∈ Icc (0 : ℝ) 1
     (mul_le_mul_of_nonneg_right h1.2 h2.1).trans (by
       simpa only [one_mul] using h2.2)⟩
 
-theorem norm_cgpGlobalMap_edgeCoord_BAUGP (p : X) :
-    ‖(globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ = ρ p * edgeHeight L p * edgeMarker L p := by
-  rw [cgpGlobalMap_edgeCoord_BAUGP, norm_smul, norm_planeAxis, Real.norm_eq_abs,
-    abs_of_nonneg (mul_nonneg (hρ p).le (cgpEdgeMarker_mem_Icc_BAUGP L p).1),
-    abs_of_nonneg (cgpHeight_nonneg_BAUGP L p)]
+theorem norm_globalBlockMap_edgeMarkerBlockTag_fst (p : X) :
+    ‖(globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst‖ = ρ p * edgeHeight L p * edgeMarker L p := by
+  rw [globalBlockMap_edgeMarkerBlockTag_fst, norm_smul, norm_planeAxis, Real.norm_eq_abs,
+    abs_of_nonneg (mul_nonneg (hρ p).le (edgeMarker_mem_Icc L p).1),
+    abs_of_nonneg (edgeHeight_nonneg L p)]
   exact mul_right_comm _ _ _
 
 theorem edgeCutoff_eq_one_sub_ramp {j : X} (hj : j ∈ L.edgeB.centres) {p : X}
@@ -389,7 +389,7 @@ theorem edgeCutoff_eq_one_sub_ramp {j : X} (hj : j ∈ L.edgeB.centres) {p : X}
   rw [h0, sub_zero, one_mul]
   rfl
 
-theorem edgeCutoff_eq_zero_of_not_mem_BAUGP (hΔ : 0 < Δ) {j p : X}
+theorem edgeCutoff_eq_zero_of_not_mem_ball (hΔ : 0 < Δ) {j p : X}
     (hp : p ∉ ball j (100 * Δ * ρ j)) : L.edgeB.cutoff j p = 0 := by
   by_contra h
   obtain ⟨-, hball, -, -⟩ := L.edgeB.mem_of_cutoff_ne_zero hΔ h
@@ -400,14 +400,14 @@ theorem edgeCutoff_eq_zero_of_not_mem_BAUGP (hΔ : 0 < Δ) {j p : X}
 
 end Identities
 
-theorem cgp01_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
+theorem globalBlockMap_contMDiff_and_edge_rows (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag L Z => ℝ²)) ∞ (globalBlockMap L Z) ∧
-      (∀ p, (globalBlockMap L Z p (cgpScaleTag_BAUGP L Z)).snd = ρ p) ∧
-      (∀ p, ‖(globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).fst‖ =
+      (∀ p, (globalBlockMap L Z p (scaleBlockTag L Z)).snd = ρ p) ∧
+      (∀ p, ‖(globalBlockMap L Z p (edgeMarkerBlockTag L Z)).fst‖ =
           ρ p * edgeHeight L p * edgeMarker L p ∧
-        (globalBlockMap L Z p (cgpEdgeTag_BAUGP L Z)).snd = ρ p * edgeMarker L p) ∧
+        (globalBlockMap L Z p (edgeMarkerBlockTag L Z)).snd = ρ p * edgeMarker L p) ∧
       (∀ p, 0 ≤ edgeHeight L p) ∧
       (∀ p, edgeMarker L p = cgpEdgeH (edgeHeight L p / Δ) *
         cfsRamp lc87EdgeTransition (1 / 2) 1
@@ -415,18 +415,18 @@ theorem cgp01_row_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K �
       (∀ u, cgpEdgeH u ∈ Icc (0 : ℝ) 1) ∧
       (∀ u, 3 / 10 ≤ u → cgpEdgeH u = 1 - cfsRamp lc87EdgeTransition 8 9 u) ∧
       (∀ (j : L.edgeB.finite_centres.toFinset) p,
-        (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).fst =
+        (globalBlockMap L Z p (edgeBlockTag L Z j)).fst =
             (ρ j * L.edgeB.cutoff j p) • planeAxis (L.edgeB.coord j p) ∧
-          (globalBlockMap L Z p (cgpEdgeBlockTag_BAUGP L Z j)).snd = ρ j * L.edgeB.cutoff j p) ∧
+          (globalBlockMap L Z p (edgeBlockTag L Z j)).snd = ρ j * L.edgeB.cutoff j p) ∧
       (∀ j p, L.edgeB.cutoff j p ∈ Icc (0 : ℝ) 1) ∧
       (∀ j p, p ∉ ball j (100 * Δ * ρ j) → L.edgeB.cutoff j p = 0) ∧
       (∀ j ∈ L.edgeB.centres, ∀ p ∈ ball j (100 * Δ * ρ j), |L.edgeB.coord j p| < 8 * Δ →
         L.edgeB.cutoff j p = 1 - cfsRamp lc87EdgeTransition 8 9 (edgeHeight L p / Δ)) :=
-  ⟨contMDiff_cgpGlobalMap_BAUGP L Z hΔ he hmargin, cgpGlobalMap_scale_BAUGP L Z,
-    fun p => ⟨norm_cgpGlobalMap_edgeCoord_BAUGP L Z p, cgpGlobalMap_edgeMarker_BAUGP L Z p⟩,
-    cgpHeight_nonneg_BAUGP L, fun _ => rfl, cgpEdgeH_mem_Icc, fun _ hu => cgpEdgeH_eq_of_le hu,
-    cgpGlobalMap_edgeBlock_BAUGP L Z, fun j p => cgpEdgeCutoff_mem_Icc_BAUGP L hΔ j p,
-    fun _ _ hp => edgeCutoff_eq_zero_of_not_mem_BAUGP L hΔ hp,
+  ⟨contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball L Z hΔ he hmargin, globalBlockMap_scaleBlockTag_snd L Z,
+    fun p => ⟨norm_globalBlockMap_edgeMarkerBlockTag_fst L Z p, globalBlockMap_edgeMarkerBlockTag_snd L Z p⟩,
+    edgeHeight_nonneg L, fun _ => rfl, cgpEdgeH_mem_Icc, fun _ hu => cgpEdgeH_eq_of_le hu,
+    globalBlockMap_edgeBlockTag L Z, fun j p => edgeCutoff_mem_Icc L hΔ j p,
+    fun _ _ hp => edgeCutoff_eq_zero_of_not_mem_ball L hΔ hp,
     fun _ hj _ hp hη => edgeCutoff_eq_one_sub_ramp L hj hp hη hΔ⟩
 
 end GlobalMap
@@ -462,18 +462,18 @@ local instance instMetricC_C14KA_BAUGP
     (a : X) : MetricSpace (W.C a) :=
   W.instMetricC a
 
-abbrev cgpGlobalMap'_BAUGP
+abbrev zeroModelGlobalBlockMap
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     X → BlockSpace (fun _ : BlockTag W W.zero => ℝ²) :=
   globalBlockMap W W.zero
 
-theorem contMDiff_cgpGlobalMap'_BAUGP
+theorem contMDiff_zeroModelGlobalBlockMap
     (W : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (he : e ≤ 1 / 8)
     (hmargin : ∀ j ∈ W.edgeB.centres, tsupport (W.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j)) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, BlockSpace (fun _ : BlockTag W W.zero => ℝ²)) ∞
-      (cgpGlobalMap'_BAUGP W) :=
-  contMDiff_cgpGlobalMap_BAUGP W W.zero hΔ he hmargin
+      (zeroModelGlobalBlockMap W) :=
+  contMDiff_globalBlockMap_of_edge_cutoff_tsupport_subset_ball W W.zero hΔ he hmargin
 
 end Wrapper
 

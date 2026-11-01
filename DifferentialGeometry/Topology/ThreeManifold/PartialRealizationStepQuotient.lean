@@ -148,7 +148,7 @@ variable (G : MarkedManifoldGraph.{u})
 
 theorem not_stepRel_cylinder_of_mem {S : Finset G.Edge} {e f : G.Edge}
     (he : e ∉ S) (hf : f ∈ S) (q : G.cylinderCarrier f) (y : G.assemblyCarrier (insert e S)) :
-    ¬ G.stepAssemblyRel S e (Sum.inr ⟨⟨f, Finset.mem_insert_of_mem hf⟩, q⟩) y := by
+    ¬ G.stepGluingRel S e (Sum.inr ⟨⟨f, Finset.mem_insert_of_mem hf⟩, q⟩) y := by
   intro h
   have hne : f ≠ e := fun hfe => he (hfe ▸ hf)
   rcases h with ⟨z, hx, -⟩ | ⟨z, -, hx⟩ | ⟨z, hx, -⟩ | ⟨z, -, hx⟩

@@ -35,26 +35,26 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-def cgpInQ2_BPE : BlockTag L Z → Bool
+def isEdgeModelBlock : BlockTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => true
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def cgpQ2Tags_BPE : Finset (BlockTag L Z) :=
-  Finset.univ.filter fun t => cgpInQ2_BPE L Z t = true
+def edgeModelBlockTags : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => isEdgeModelBlock L Z t = true
 
 theorem cgpQ2Tags_slim_mem (j : L.slim.finite_centres.toFinset) :
-    (.inr (.inl j) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
+    (.inr (.inl j) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem cgpQ2Tags_edge_mem (j : L.edgeB.finite_centres.toFinset) :
-    (.inr (.inr (.inl j)) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
+    (.inr (.inr (.inl j)) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem cgpQ2Tags_zero_mem (k : Z.finite_centres.toFinset) :
-    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ cgpQ2Tags_BPE L Z :=
+    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ edgeModelBlockTags L Z :=
   Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end Tags

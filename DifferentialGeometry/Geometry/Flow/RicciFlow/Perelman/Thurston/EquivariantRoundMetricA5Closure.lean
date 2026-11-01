@@ -28,7 +28,7 @@ theorem surfaceFlow_scalar_curvature_rate {E : Type*} [NormedAddCommGroup E] [In
     (hdim : Module.finrank ℝ E = 2) {Tm : ℝ} (hTm : 0 < Tm)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
     (hS : IsSolutionOn S) (hscal : ∀ x, 0 < S.scalar 0 x)
-    (hmax : IsMaximalAtEndpoint (I := I) hTm S) :
+    (hmax : isMaximalAtTerminalTime (I := I) hTm S) :
     ∃ C δ : ℝ, 0 < δ ∧ ∀ t ∈ Ico 0 Tm, ∀ x,
       |S.scalar t x * (2 * (Tm - t)) - 2| ≤ C * (Tm - t) ^ δ :=
   a5_decay_of_iii hdim hTm S hS hscal hmax

@@ -86,7 +86,7 @@ theorem remainder_inter_eq_corner {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bd
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs)
     (er : RelativeEdgeRestriction Kc) (k : S.ZeroIdx) {U : Set W.Carrier}
     (hU : IsOpen U) (hUP : U ⊆ Bs.edgeParent) (hUS : Disjoint U Kc.piece)
-    (hUM : C.toChain.M₁_BIFc ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U) {p : W.Carrier}
+    (hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U) {p : W.Carrier}
     (hpX : p ∈ Bs.source 0) (hpU : p ∈ U) :
     p ∈ Kc.remainder ↔ 0 ≤ Z.defFn k p ∧ 4 * Δ ≤ C.toChain.heightRatio p := by
   have hTc : Continuous C.toChain.heightRatio := (C.heightRatio_contMDiff).continuous
@@ -98,7 +98,7 @@ theorem remainder_inter_eq_corner {C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bd
       exact (hUM.subset ⟨hqM.1, hq⟩).1
     · intro h0
       refine ⟨(hUM.symm.subset ⟨h0, hq⟩).1, fun hrel => ?_⟩
-      exact Set.disjoint_left.mp hUS hq (relInterior_subset_BIF _ _ hrel)
+      exact Set.disjoint_left.mp hUS hq (relInterior_subset_right _ _ hrel)
   have hPe : ∀ q, q ∈ Kc.edgePiece → C.toChain.heightRatio q ≤ 4 * Δ := fun q hq => by
     have hqX := hq.2
     rw [Bs.parent.edgeParent_cut] at hqX
@@ -197,11 +197,11 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
     rw [← Kc.closure_interior_piece]
     exact isClosed_closure
   obtain ⟨hG1', -, -⟩ := slimCut_faces Z Kc.slimCut
-  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.M₁_BIFc := hG1'
+  have hG1 : Kc.piece ∩ Kc.M₂ = frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hG1'
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   have hfS : ∀ q ∈ Bs.fibre 0 y, q ∉ Kc.piece := by
     intro q hq hqS
-    have hq1 : q ∈ frontier C.toChain.M₁_BIFc := hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hk hq⟩)
+    have hq1 : q ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement := hF4c ▸ Or.inl (mem_iUnion.mpr ⟨k, hk hq⟩)
     exact (hG1.subset ⟨hqS, hfibM hq⟩).2 hq1
   have hfU₂ : ∀ q ∈ Bs.fibre 0 y, q ∈ Bs.edgeParent := fun q hq =>
     Bs.source_one_subset_edgeParent (hV hq).1.2
@@ -217,7 +217,7 @@ theorem cornerZero_localData {Bs : Bases C.toChain}
   set U : Set W.Carrier := OW ∩ Uk ∩ Kc.pieceᶜ ∩ Bs.edgeParent with hUdef
   have hUo : IsOpen U :=
     ((hOW.inter hUk).inter hSc.isOpen_compl).inter Bs.parent.isOpen_edgeParent
-  have hUM : C.toChain.M₁_BIFc ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U := by
+  have hUM : C.toChain.zeroDomainCuspCoreInteriorComplement ∩ U = {p | 0 ≤ Z.defFn k p} ∩ U := by
     ext q
     constructor
     · rintro ⟨hqM, hqU⟩

@@ -28,7 +28,7 @@ theorem wholeComponent_subset_edgePiece_G1 (C : P.EdgeBaseComponent) :
   rintro _ ⟨y, ⟨hy, hy'⟩, rfl⟩
   exact ⟨y, ⟨C.subset hy, hy'⟩, rfl⟩
 
-theorem mem_wholeComponent_of_G1 {y : P.source} (hy : P.proj y ∈ P.cbase)
+theorem mem_wholeComponent_of_mem_cbase_and_height_le {y : P.source} (hy : P.proj y ∈ P.cbase)
     (hl : P.height y ≤ P.level) :
     (y : W.Carrier) ∈ P.wholeComponent (Component.of hy) :=
   ⟨y, ⟨mem_connectedComponentIn hy, hl⟩, rfl⟩
@@ -131,7 +131,7 @@ theorem actualComponent_G1_surjective : Surjective M.actualComponent := by
   have hmem : (y : W.Carrier) ∈ P.wholeComponent
       (M.componentEquiv (M.componentEquiv.symm (Component.of hy))) := by
     rw [Equiv.apply_symm_apply]
-    exact P.mem_wholeComponent_of_G1 hy hl
+    exact P.mem_wholeComponent_of_mem_cbase_and_height_le hy hl
   exact (P.connectedComponentIn_edgePiece_eq hmem (M.wholeComponent_isPreconnected _)).symm
 
 def totalComponentEquivOf :

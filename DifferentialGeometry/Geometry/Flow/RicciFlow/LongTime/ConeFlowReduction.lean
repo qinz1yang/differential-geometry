@@ -1,9 +1,9 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HSpineNativeOnlyC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelTimeFromRegularSlices
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledConeFlow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PuncturedConeRay
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6NativeBddFalseC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainBoundednessContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EscapingScalarExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6NativeOnlyNzeroC11SP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NoScalarCurvatureBlowupSequence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

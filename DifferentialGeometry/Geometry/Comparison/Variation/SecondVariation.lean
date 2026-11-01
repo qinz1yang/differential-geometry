@@ -338,7 +338,7 @@ lemma secondVariationBoundary_hasDerivAt
     hcentralSmooth hADiff hTDiff
   have haccel : covDerivAlong (I := I) g (fun u : ℝ => f 0 u)
       (fun u : ℝ => centralVelocity (I := I) f u) t = 0 := by
-    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    apply covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) g (fun u : ℝ => f 0 u) t
       (hcentralSmooth.contMDiffAt.of_le
         (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8)))
@@ -588,7 +588,7 @@ lemma centralVariationAcceleration_eq_zero_of_geodesicEndpoint
         (fun s : ℝ => (s, t)) :=
       contMDiff_id.prodMk contMDiff_const
     exact (hf : ContMDiff _ _ _ _).comp hincl
-  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+  exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
     (I := I) g (fun s : ℝ => f s t) 0
     (hcurve.contMDiffAt.of_le
       (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8))) hgeo

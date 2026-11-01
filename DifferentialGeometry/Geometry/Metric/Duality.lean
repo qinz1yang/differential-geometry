@@ -53,7 +53,7 @@ private instance tangentSpace_finiteDimensional (x : M) :
   inferInstanceAs (FiniteDimensional ℝ E)
 
 omit [Module.Finite ℝ E] [IsManifold I ∞ M] in
-lemma metricFlatLinear_finrank_eq (x : M) :
+lemma finrank_tangentSpace_eq_finrank_dual (x : M) :
     Module.finrank ℝ (TangentSpace I x) =
       Module.finrank ℝ (TangentSpace I x →ₗ[ℝ] ℝ) :=
   Subspace.dual_finrank_eq.symm
@@ -63,7 +63,7 @@ def metricFlatMap (g : SmoothRiemannianMetric I M) (x : M) :
   LinearMap.linearEquivOfInjective
     (metricFlatLinear (I := I) g x)
     (metricFlatLinear_injective (I := I) g x)
-    (metricFlatLinear_finrank_eq (I := I) (M := M) x)
+    (finrank_tangentSpace_eq_finrank_dual (I := I) (M := M) x)
 
 @[simp] lemma metricFlatMap_apply (g : SmoothRiemannianMetric I M) (x : M)
     (v w : TangentSpace I x) :

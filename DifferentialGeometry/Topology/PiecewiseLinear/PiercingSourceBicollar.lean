@@ -6,7 +6,7 @@ Authors: Bennett Chow
 import Mathlib.Geometry.Manifold.Instances.Sphere
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusComplement
 import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.Frame
 import DifferentialGeometry.Topology.PiecewiseLinear.SphericalCircleBicollar
 

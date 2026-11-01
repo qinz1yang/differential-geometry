@@ -181,7 +181,7 @@ theorem exists_interior_chartFamilyEAB (K : ℕ) (hK : 5 ≤ K) (A : ℝ → ℝ
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) ĝ
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := W.pieceInterior ⊤) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
           (∀ j (hj : j ∈ E.centres),
             let c := E.chart j hj

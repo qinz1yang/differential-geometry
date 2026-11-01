@@ -166,7 +166,7 @@ lemma riemannianFiberNormSq_iteratedCovGrad_cometricRaiseSlot0Field_eq
       riemannianFiberNormSq (I := I) (M := M) g₀ 0 ((s + 2) + i) x
         ((iteratedCovGrad (I := I) g₀ 0 (s + 2) i W).toSection x) := by
   obtain ⟨σ, hσ⟩ := iteratedCovGrad_cometricRaise_heq (I := I) (M := M) g₀ s W i
-  rw [riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g₀ 1 (by omega : (s + 1) + i = (s + i) + 1) hσ x]
+  rw [Spectral.riemannianFiberNormSq_toSection_heq_congr (I := I) (M := M) g₀ 1 (by omega : (s + 1) + i = (s + i) + 1) hσ x]
   rw [riemannianFiberNormSq_cometricRaiseSlot0Field_eq (I := I) (M := M) g₀ (s + i) x]
   rw [riemannianFiberNormSq_domDomCongrSection_eq]
   rw [riemannianFiberNormSq_castRankCc_rk]

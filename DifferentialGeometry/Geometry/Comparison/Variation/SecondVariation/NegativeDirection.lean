@@ -106,7 +106,7 @@ theorem exists_contMDiff_indexForm_neg_of_isJacobiAt
     differentiableAt_chartRepAt_curveVelocity (hγ2 t)
   have hvelpar t (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
       (hγ2 t) (hgeo.hasGeodesicEquationAt ht)
   have hspeed t (ht : t ∈ Icc (0 : ℝ) L) :
       0 < g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) := by
@@ -212,7 +212,7 @@ theorem jacobi_field_ne_zero_of_minimising_geodesic
     differentiableAt_chartRepAt_curveVelocity (hγ2 t)
   have hvelpar t (ht : t ∈ Icc (0 : ℝ) L) :
       covDerivAlong (I := I) g γ (curveVelocity (I := I) γ) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
       (hγ2 t) (hgeo.hasGeodesicEquationAt ht)
   have hUnit t (ht : t ∈ Icc (0 : ℝ) L) :
       g.inner (γ t) (curveVelocity (I := I) γ t) (curveVelocity (I := I) γ t) = 1 := by

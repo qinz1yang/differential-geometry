@@ -57,7 +57,7 @@ def SmoothDisk.IsConformal (u : SmoothDisk (I := I) (Q := Q))
     g.inner (u.map z) (u.differential z 1) (u.differential z 1) =
       g.inner (u.map z) (u.differential z Complex.I) (u.differential z Complex.I)
 
-theorem sqrt_inner_smul (g : SmoothRiemannianMetric I Q) (p : Q)
+theorem sqrt_inner_smul_of_nonneg (g : SmoothRiemannianMetric I Q) (p : Q)
     (v : TangentSpace I p) (c : ℝ) (hc : 0 ≤ c) :
     Real.sqrt (g.inner p (c • v) (c • v)) = c * Real.sqrt (g.inner p v v) := by
   have hEq : g.inner p (c • v) (c • v) = c ^ 2 * g.inner p v v := by
@@ -109,7 +109,7 @@ theorem disk_within_speed_bound (g : SmoothRiemannianMetric I Q)
     have heq : ‖v‖ • w = v := by
       simp only [w, smul_smul, mul_inv_cancel₀ hn, one_smul]
     have hb := hunit (⟨z, hz⟩ : Disk) (⟨w, hw⟩ : Disk)
-    have hscale := sqrt_inner_smul g (diskExtension u.map z)
+    have hscale := sqrt_inner_smul_of_nonneg g (diskExtension u.map z)
       (mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map) (Metric.closedBall (0 : ℂ) 1) z w)
       ‖v‖ (norm_nonneg v)
     have hd : mfderivWithin 𝓘(ℝ, ℂ) I (diskExtension u.map)
@@ -805,10 +805,10 @@ private theorem SmoothDisk.isConformalAt_diskReflection (u : SmoothDisk (I := I)
   rw [SmoothDisk.diskReflection_map, hd1, hdI]
   constructor
   · intro h
-    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.g_inner_neg_right, neg_eq_zero] using h.1,
+    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.inner_neg_right, neg_eq_zero] using h.1,
       by simpa only [inner_neg_neg] using h.2⟩
   · intro h
-    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.g_inner_neg_right, neg_eq_zero] using h.1,
+    exact ⟨by simpa only [Analysis.Sobolev.IntrinsicLp.inner_neg_right, neg_eq_zero] using h.1,
       by simpa only [inner_neg_neg] using h.2⟩
 
 omit [FiniteDimensional ℝ E] boundarylessI t2Q compactQ in

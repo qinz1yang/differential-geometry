@@ -21,7 +21,7 @@ variable (m : ℕ) (Γ : Subgroup (PO (m + 1) 1)) [DiscreteTopology Γ]
 local notation "hn" => Nat.succ_le_succ (Nat.zero_le m)
 local notation "P" => endStabilizer hn Γ (Set.insert ξ (Set.singleton η))
 
-local notation "hP" => axialStabilizer_pair m Γ ξ η
+local notation "hP" => axialStabilizer_preserves_pair m Γ ξ η
 
 private local instance : MulAction Γ (HUpper (m + 1)) := EquivariantMap.subAction hn Γ
 private local instance : MulAction P (HUpper (m + 1)) := EquivariantMap.subAction hn P

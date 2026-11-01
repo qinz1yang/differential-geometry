@@ -255,7 +255,7 @@ theorem nemytskii_tame_time_bound
   have hBC : 0 ≤ (K : ℝ) * Dinf := mul_nonneg K.coe_nonneg hDinf
   exact timeL2_norm_le_of_ae_three_bound (w - w') (u - v) u v hA hBC hBC hbound
 
-theorem nemytskii_tame_time_bound_L2
+theorem nemytskii_tame_time_bound_of_norm_le
     (ι : X →L[ℝ] H) {N : X → Y} {K : ℝ≥0} {Minf Dinf M₂ : ℝ}
     (hMinf : 0 ≤ Minf) (hDinf : 0 ≤ Dinf)
     (htame : ∀ (x x' : X),

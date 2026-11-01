@@ -92,7 +92,7 @@ private noncomputable def loopCircleLiftedSphereHomeomorph :
       rw [mem_sphere_zero_iff_norm, mem_sphere_zero_iff_norm,
         Complex.orthonormalBasisOneI.repr.norm_map]).trans Homeomorph.ulift.symm)
 
-theorem intAddEndomorphism_injective_of_surjective (f : ℤ →+ ℤ)
+theorem intAddMonoidHom_injective_of_surjective (f : ℤ →+ ℤ)
     (hs : Function.Surjective f) : Function.Injective f := by
   have hf (z : ℤ) : f z = z * f 1 := by
     conv_lhs => rw [show z = z • (1 : ℤ) by simp]
@@ -139,7 +139,7 @@ theorem hurewiczOne_bijective_of_homotopyEquiv_circle
     change Multiplicative.toAdd (F a) = z
     exact congrArg Multiplicative.toAdd ha
   have hfinj : Function.Injective f :=
-    intAddEndomorphism_injective_of_surjective f hfsurj
+    intAddMonoidHom_injective_of_surjective f hfsurj
   have hFinj : Function.Injective F := by
     intro a b hab
     apply Multiplicative.toAdd.injective

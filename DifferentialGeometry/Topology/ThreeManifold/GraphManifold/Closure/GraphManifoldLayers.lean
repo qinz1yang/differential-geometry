@@ -9,7 +9,7 @@ open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
 universe u
 
-namespace GC.GraphManifold.Assembly
+namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexLayer
 
 theorem faceEquiv_exhausted {W : _root_.DifferentialGeometry.Topology.ThreeManifold.CompactCarrier.{u}}
     {V : _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexLayer W} {m : ℕ}
@@ -31,4 +31,4 @@ theorem faceEquiv_exhausted {W : _root_.DifferentialGeometry.Topology.ThreeManif
     rw [Equiv.apply_symm_apply]
     exact ⟨q, mem_connectedComponentIn hq, rfl⟩
 
-end GC.GraphManifold.Assembly
+end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexLayer

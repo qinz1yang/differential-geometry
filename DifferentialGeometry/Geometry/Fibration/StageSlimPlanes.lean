@@ -199,7 +199,7 @@ theorem slimStagePlanes_of_row
   · have h := full_model_bounds P.toLocalChartFamily P.zero hΔ hΛ hLΛ a (sgnf a) (cf a)
       (zsgnf a) (zcf a) (hspec a).1 (hspec a).2.1 (hs0 a) (hs01 a).2.2.2.1 u
     exact ⟨h.1, h.2.1⟩
-  · exact sgpFullGraph_blockRestrict_GAF3 P.toLocalChartFamily P.zero a _ _ _ _ u
+  · exact sgpFullGraph_blockRestrict_eq P.toLocalChartFamily P.zero a _ _ _ _ u
   · rw [hDpl x hx]
     exact ⟨(hpoint x hx).1, range_fderiv_sgpFullGraph_le P.toLocalChartFamily P.zero _ _ _ _
       _ _⟩

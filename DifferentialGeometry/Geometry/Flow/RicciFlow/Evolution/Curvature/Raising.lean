@@ -43,7 +43,7 @@ theorem solution_rm04LowersRm13At
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-theorem rm13_apply_eq_rm04_raise
+theorem riemannCurvature13_apply_eq_riemannCurvature04_raise
     (g : SmoothRiemannianMetric I M) {x : M}
     (Rm13 : Tensor13At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -67,7 +67,7 @@ theorem rm13_apply_eq_rm04_raise
 
 omit [I.Boundaryless] [IsManifold I 2 M] [CompleteSpace E]
     [SigmaCompactSpace M] [T2Space M] in
-theorem curvatureAction0SAt_eq_rm04_raise
+theorem curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13Section (I := I) (M := M))
     {x : M} {s : ℕ}
@@ -86,11 +86,11 @@ theorem curvatureAction0SAt_eq_rm04_raise
         (vec3 (I := I) X Y (slots q)) = _
   congr 1
   refine Finset.sum_congr rfl fun q _ => ?_
-  exact rm13_apply_eq_rm04_raise (I := I) g (Rm13 x) Rm04 hLower
+  exact riemannCurvature13_apply_eq_riemannCurvature04_raise (I := I) g (Rm13 x) Rm04 hLower
     (oneFormAtSlot0S (I := I) alpha slots q) X Y (slots q)
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-theorem nablaLapComm_secondTerm_eq_rm04_raise
+theorem curvatureAction0SAt_nablaRm04Field_eq_neg_sum_metricRm04_raise
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D) (t : Real) (x₀ : M)
     (a b c : CoordinateIdx (𝕜 := Real) E) (m : Fin 4 → CoordinateIdx (𝕜 := Real) E) :
@@ -106,7 +106,7 @@ theorem nablaLapComm_secondTerm_eq_rm04_raise
             (cotangentSharp (I := I) (S.base.metric t) x₀
               (oneFormAtSlot0S (I := I) (nablaRm04Field (I := I) S t x₀)
                 (nabla3InnerSlots (I := I) (coordinateFrameAt (I := I) x₀) x₀ b m) q))) :=
-  curvatureAction0SAt_eq_rm04_raise (I := I) (S.base.metric t) (S.base.rm13 t)
+  curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise (I := I) (S.base.metric t) (S.base.rm13 t)
     (S.base.rm04 t x₀)
     (solution_rm04LowersRm13At (I := I) S t x₀)
     (nablaRm04Field (I := I) S t x₀)

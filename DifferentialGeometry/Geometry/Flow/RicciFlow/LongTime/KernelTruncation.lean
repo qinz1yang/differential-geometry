@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GapContractsLocP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestNoJ10P6JB
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalCutoffSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KernelAlternativeContradictions
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false
@@ -209,7 +209,7 @@ def NotKKernelT : Prop :=
       (hsel : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem notKKernelNoJ10_of_T_P6KT2 (h : NotKKernelT.{u}) :
+theorem notKKernelNo_of_notKKernelT (h : NotKKernelT.{u}) :
     NotKKernelNo.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
   refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩
@@ -673,7 +673,7 @@ def KernelT : Prop :=
       (_ : ∀ n, ¬ (Kh n).HasSpatialCanonicalTimeControl ε C1' C2' Ctime' (σ n) (y n)) →
       False
 
-theorem finalKernelNoJ10_of_T_P6KT2 (h : KernelT.{u}) :
+theorem kernelNo_of_kernelT (h : KernelT.{u}) :
     KernelNo.{u} := by
   refine h.elim fun epsW hB => ⟨epsW, hB.1, fun ε _h0 _h1 _h2 _h3 _h4 _h5 => ?_⟩
   refine (hB.2 ε _h0 _h1 _h2 _h3 _h4 _h5).elim fun C hC => ⟨C, hC.1, ?_⟩

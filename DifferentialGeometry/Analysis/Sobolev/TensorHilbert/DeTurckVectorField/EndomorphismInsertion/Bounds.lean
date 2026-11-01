@@ -645,7 +645,7 @@ private theorem raisedKoszul_riemannianFiberNormSq_lowOrder_le (g₀ : SmoothRie
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
 omit [CompactSpace M] [T2Space M] in
-lemma metricComparisonEndomorphism_self' (g₀ : SmoothRiemannianMetric I M) (x : M) :
+lemma metricComparisonEndomorphism_self (g₀ : SmoothRiemannianMetric I M) (x : M) :
     metricComparisonEndomorphism (I := I) g₀ g₀ x =
       ContinuousLinearMap.id ℝ (TangentSpace I x) := by
   apply ContinuousLinearMap.ext
@@ -671,7 +671,7 @@ lemma metricComparisonEndomorphismField_decomp' (g₀ g₁ : SmoothRiemannianMet
   rw [metricComparisonEndomorphismField_apply, add_apply]
   rw [show (metricComparisonDifferenceEndomorphismField (I := I) g₀ g₁ x) =
       metricComparisonDifferenceEndomorphism (I := I) g₀ g₁ x from rfl]
-  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self', ContinuousLinearMap.id_apply]
+  rw [metricComparisonEndomorphismField_apply, metricComparisonEndomorphism_self, ContinuousLinearMap.id_apply]
   rw [metricComparisonEndomorphism_eq_diff_add_id]
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] [SigmaCompactSpace M] in
@@ -1103,7 +1103,7 @@ theorem connectionDifferenceSection_lowOrder_jetL2_succ
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field' (g₀ g₁ : SmoothRiemannianMetric I M) :
+lemma connectionDifferenceSection_eq_cometricRaiseSlot0Field (g₀ g₁ : SmoothRiemannianMetric I M) :
     connectionDifferenceSection (I := I) g₁ g₀ =
       cometricRaiseSlot0Field (I := I) (M := M) g₀ 1
         (domDomCongrSection (I := I) g₀ (finRotate 3) (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) := by
@@ -1201,7 +1201,7 @@ private lemma riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceLoweredC
             (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)) n x).symm
     _ = riemannianFiberNormSq (I := I) (M := M) g₀ 1 (2 + n) x
           ((iteratedCovGrad (I := I) g₀ 1 2 n (connectionDifferenceSection (I := I) g₁ g₀)).toSection x) := by
-        rw [connectionDifferenceSection_eq_cometricRaiseSlot0Field']
+        rw [connectionDifferenceSection_eq_cometricRaiseSlot0Field]
 
 omit [NeZero (Module.finrank ℝ E)] in
 lemma norm_iteratedCovGrad_connectionDifferenceLoweredCc_eq_connectionDifferenceSection
@@ -1656,7 +1656,7 @@ lemma norm_iteratedCovGrad_connectionDifferenceRaisedEndomorphism_eq_connectionD
 
 omit [SigmaCompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma riemannianFiberNormSq_iteratedCovGrad_wAlphaA_eq_succ_wOmega (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
+lemma riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovariantDerivativeLoweredBase_eq_succ_covector (g₀ g₁ g_bg : SmoothRiemannianMetric I M)
     (i : ℕ) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + i) x
         ((iteratedCovGrad (I := I) g₀ 0 2 i
@@ -1691,7 +1691,7 @@ lemma deTurckVectorFieldCovariantDerivativeLoweredBase_iteratedCovGrad_norm_eq_s
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs]
   refine MeasureTheory.integral_congr_ae (Filter.Eventually.of_forall fun x => ?_)
-  exact riemannianFiberNormSq_iteratedCovGrad_wAlphaA_eq_succ_wOmega (I := I) (M := M) g₀ g₁ g_bg i x
+  exact riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovariantDerivativeLoweredBase_eq_succ_covector (I := I) (M := M) g₀ g₁ g_bg i x
 
 theorem deTurckVectorFieldCovariantDerivativeLowered_covariantJetNormSq_zero_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
@@ -1855,7 +1855,7 @@ theorem deTurckVectorFieldCovariantDerivativeLowered_covariantJetNormSq_zero_bou
   · intro x
     have hA0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
         ((deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg).toSection x) ≤ ΛO 1 := by
-      have h := riemannianFiberNormSq_iteratedCovGrad_wAlphaA_eq_succ_wOmega (I := I) (M := M) g₀ g₁ g_bg 0 x
+      have h := riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovariantDerivativeLoweredBase_eq_succ_covector (I := I) (M := M) g₀ g₁ g_bg 0 x
       have h0 : riemannianFiberNormSq (I := I) (M := M) g₀ 0 2 x
           ((deTurckVectorFieldCovariantDerivativeLoweredBase (I := I) (M := M) g₀ g₁ g_bg).toSection x) =
           riemannianFiberNormSq (I := I) (M := M) g₀ 0 (2 + 0) x

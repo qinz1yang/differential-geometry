@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedTimeFirstExitCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TraceSurvivalCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedTimeFirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TraceSurvivalFromCapBounds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

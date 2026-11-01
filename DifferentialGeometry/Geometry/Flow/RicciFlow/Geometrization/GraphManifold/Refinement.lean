@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgamePrime
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.RefinementEndgameUnconditional
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.PrimeGeometricDecomposition
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Refinement
 
 set_option autoImplicit false

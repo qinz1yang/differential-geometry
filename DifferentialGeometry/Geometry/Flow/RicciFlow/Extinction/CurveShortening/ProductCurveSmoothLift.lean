@@ -13,7 +13,7 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem isInvertible_of_injective_realLine (f : ℝ →L[ℝ] ℝ)
+theorem isInvertible_of_injective_real (f : ℝ →L[ℝ] ℝ)
     (hf : Function.Injective f) : f.IsInvertible := by
   have hf1 : f 1 ≠ 0 := by
     intro h
@@ -56,7 +56,7 @@ theorem isLocalDiffeomorphAt_addCircle_coe (t : ℝ) :
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) (fun s : ℝ => (s : AddCircle (1 : ℝ))) y := by
       rw [hmd.mfderiv_abuse, ModelWithCorners.Boundaryless.range_eq_univ, fderivWithin_univ]
     rw [hderiv]
-    exact isInvertible_of_injective_realLine _
+    exact isInvertible_of_injective_real _
       (AddCircle.bijective_mfderiv_coe y).1
   obtain ⟨Φ, htΦ, -, hEq⟩ :=
     DifferentialGeometry.Coordinates.exists_partialDiffeomorph_of_contMDiffOn_infty

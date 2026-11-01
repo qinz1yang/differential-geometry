@@ -48,7 +48,7 @@ namespace DifferentialGeometry.Analysis
 open Set Filter
 open scoped _root_.Topology
 
-theorem time_spatial_derivatives_eq_zero
+theorem time_spatial_derivatives_eq_zero_of_notMem_tsupport
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     (ψ : ℝ × E → ℝ) {z : ℝ × E} (hz : z ∉ tsupport ψ) :
     deriv (fun t => ψ (t, z.2)) z.1 = 0 ∧
@@ -168,7 +168,7 @@ theorem integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_on_interva
           (fderiv ℝ (fun y => f (z.1, y)) z.2)
           (fderiv ℝ (fun y => ψ (z.1, y)) z.2))
   have hrzero {z : ℝ × E} (hz : z ∉ tsupport ψ) : r z = 0 := by
-    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.time_spatial_derivatives_eq_zero ψ hz
+    obtain ⟨ht, hx⟩ := DifferentialGeometry.Analysis.time_spatial_derivatives_eq_zero_of_notMem_tsupport ψ hz
     simp only [r, ht, hx, map_zero, zero_add, mul_zero]
   have hzero := co.integral_poleEndpoint_redDensity_limit_chart_residual_eq_zero_of_ancient
     F hcar hreg b hbmem tau q hsigma Phi R hR bf hsrc htgt

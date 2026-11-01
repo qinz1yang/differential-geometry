@@ -33,7 +33,7 @@ theorem curvatureDerivativeNorm_scaleMetric (g : SmoothRiemannianMetric I M)
     g (Real.sqrt c) (Real.sqrt_pos.mpr hc) k x
   rw [hmetric] at hscale
   simpa only [curvatureDerivativeNorm, tensor0SFiberNorm,
-    iteratedMetricCovariantDerivative_rm04_eq, iteratedCurvatureTensor_eq_iterCov,
+    iteratedMetricCovariantDerivative_metricRm04At_eq_iteratedCurvatureTensor, iteratedCurvatureTensor_eq_iterCov,
     Nat.add_comm 2 k] using hscale
 
 theorem curvatureDerivativeNorm_scaleMetric_inv (g : SmoothRiemannianMetric I M)

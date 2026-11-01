@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV4
-import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterV2
+import DifferentialGeometry.Geometry.Collapse.BoundaryStaticRegister
+import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterWithDetailedErrors
 import DifferentialGeometry.Geometry.Collapse.StaticCounterexamples
 import DifferentialGeometry.Geometry.Metric.Approximation.LowDimensionalRankApplications
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterNbCw
 import DifferentialGeometry.Geometry.Fibration.EdgeCollarCircleApplications
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Applications
+import DifferentialGeometry.Geometry.Collapse.UnitStaticRegister
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdp06
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterNbCw
 
@@ -28,13 +28,13 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
 
 attribute [local instance] nezero_finrank_euclideanThree_LC87
 
-namespace PartialClosedThresholdValidityV4
+namespace PartialClosedStaticThresholdValidity
 
 variable {K : ℕ} {A : ℝ → ℝ} {Wseq : ℕ → CompactCarrier.{u}}
   {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier}
   {D : ClosedEarlyData} {T : ClosedStaticThresholds D}
 
-end PartialClosedThresholdValidityV4
+end PartialClosedStaticThresholdValidity
 
 theorem exists_partialClosedThresholdValidityRows_edp06 (K : ℕ) (hK : 10 ≤ K)
     (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
@@ -42,7 +42,7 @@ theorem exists_partialClosedThresholdValidityRows_edp06 (K : ℕ) (hK : 10 ≤ K
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       T.Nb = sharedNb ∧ T.cw = sharedCw ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         3 * R.later.circle.βc ≤ R.β 2 ∧ R.β 3 ≤ threeSplittingExclusionThreshold.{0, 0} ∧
@@ -71,7 +71,7 @@ theorem exists_partialClosedThresholdValidityRows_edp06 (K : ℕ) (hK : 10 ≤ K
   obtain ⟨T, hv, hNb, hcw⟩ :=
     exists_partialClosedThresholdValidityRows_nbcw K hK A hA Wseq gseq hf hg
   exact ⟨T, hv, hNb, hcw, fun R => ⟨R.three_mul_βc_le_β_two,
-    hv.toPartialClosedThresholdValidityV4.β_three_le R,
-    hv.toPartialClosedThresholdValidityV4.on_tail hf R⟩⟩
+    hv.toPartialClosedStaticThresholdValidity.β_three_le R,
+    hv.toPartialClosedStaticThresholdValidity.on_tail hf R⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

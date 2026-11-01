@@ -238,7 +238,7 @@ private theorem mapped_staircase_boundary (c : GenLoop (Fin 3) X x)
   rw [hzero, hthree]
   abel
 
-theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
+theorem sum_sign_smul_eq_zero_of_invariant_under_swap {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3) → A)
     (i j : Fin 3) (hij : i ≠ j) (hF : ∀ e, F ((Equiv.swap i j).trans e) = F e) :
     (∑ e : Equiv.Perm (Fin 3), ((e.sign : ℤˣ) : ℤ) • F e) = 0 := by
   classical
@@ -259,10 +259,10 @@ theorem signed_swap_pairing {A : Type*} [AddCommGroup A] (F : Equiv.Perm (Fin 3)
 theorem hurewiczCubeChain_boundary (c : GenLoop (Fin 3) X x) :
     hurewiczCubeChain c ≫ (IntegralChains X).d 3 2 = 0 := by
   classical
-  have h₁ := signed_swap_pairing
+  have h₁ := sum_sign_smul_eq_zero_of_invariant_under_swap
     (fun e => singularSimplexChain (c.val.comp ((staircaseSimplex e).comp (staircaseFace 1))))
     0 1 (by decide) (fun e => by rw [← staircase_face_one_swap e])
-  have h₂ := signed_swap_pairing
+  have h₂ := sum_sign_smul_eq_zero_of_invariant_under_swap
     (fun e => singularSimplexChain (c.val.comp ((staircaseSimplex e).comp (staircaseFace 2))))
     1 2 (by decide) (fun e => by rw [← staircase_face_two_swap e])
   unfold hurewiczCubeChain

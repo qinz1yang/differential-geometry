@@ -32,7 +32,7 @@ variable {E : Type uE} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [NeZero (Module.finrank ℝ E)]
   {H : Type uH} [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [I.Boundaryless]
 
-theorem preserve_conjunction_tail {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
+theorem and_of_left_of_imp {P Q R : Prop} (h : P ∧ Q) (f : Q → R) :
     P ∧ R :=
   ⟨h.1, f h.2⟩
 
@@ -336,39 +336,39 @@ theorem eventually_simultaneous_local_cover_with_edge_collars_reordered
   have hρlip := hρdata.2.1
   have hsecL := hρdata.2.2.2.1
   refine ⟨ρ, hρpos, ?_⟩
-  refine preserve_conjunction_tail hρdata fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
+  refine and_of_left_of_imp hρdata fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
     ?_
   obtain ⟨J, hJdata⟩ := htail
   refine ⟨J, ?_⟩
-  refine preserve_conjunction_tail hJdata fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
+  refine and_of_left_of_imp hJdata fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
     ?_
   obtain ⟨Js, Je, hJsedata⟩ := htail
   have hJefin := hJsedata.2.2.2.2.2.1
   have hJeE := hJsedata.2.2.2.2.2.2.1
   refine ⟨Js, Je, ?_⟩
-  refine preserve_conjunction_tail hJsedata fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
-    preserve_conjunction_tail htail fun htail =>
+  refine and_of_left_of_imp hJsedata fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
+    and_of_left_of_imp htail fun htail =>
     ?_
   have hsecκ : ∀ p ∈ Je, ∀ z ∈ ball p (10000 * (Δ * ρ p)),
       SectionalBoundedBelowAt (g i) z (-(κ₀ / ρ p) ^ 2) := by

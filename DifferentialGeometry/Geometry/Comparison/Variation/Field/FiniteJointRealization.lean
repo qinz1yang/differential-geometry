@@ -1,6 +1,6 @@
 import DifferentialGeometry.Analysis.Calculus.Cutoff.Clamp.RadialBump
 import DifferentialGeometry.Geometry.Comparison.Variation.Field.LocalJointRealization
-import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterEndpointCorrection
+import DifferentialGeometry.Geometry.Comparison.Variation.Field.ParameterVariationCorrection
 
 set_option autoImplicit false
 
@@ -122,7 +122,7 @@ theorem exists_compatible_joint_variation_of_linear_fields
     have hfs : ContMDiff 𝓘(ℝ, P × ℝ) I (8 : ℕ) (f0 i) := by
       rw [modelWithCornersSelf_prod, ← chartedSpaceSelf_prod]
       exact hf0 i
-    apply correct_parameter_variation_endpoint (f0 i) hQopen h0Q hfs.contMDiffOn
+    apply exists_variation_eq_field_at_parameter_of_deriv_eq (f0 i) hQopen h0Q hfs.contMDiffOn
       (betaA i) (hbetaA i) (a i) (b i) (hab i).ne
     · exact (hbetaA0 i).trans
         (hcenter i (a i) ⟨le_rfl, (hab i).le⟩).self_of_nhds.symm

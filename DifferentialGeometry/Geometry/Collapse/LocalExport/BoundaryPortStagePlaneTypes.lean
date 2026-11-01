@@ -87,7 +87,7 @@ def stageNormalClauses
   ∀ v, ‖Pq v‖ ≤ 3 * tcpGraphConst * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner q v v)
 
 open Classical in
-structure FirstStagePlanes_PLN_BAUGP
+structure FirstStagePlaneFamily
     (P : LocalPacketsOnBF X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         ζ Λz U₁ U₂ Ue₁ Ue₂) (Γ sg eg : ℝ) extends
     StagePlaneData X (BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)) ℝ²
@@ -104,11 +104,11 @@ structure FirstStagePlanes_PLN_BAUGP
       → ℝ
   Bτ : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ² →L[ℝ] ℝ
   cτ : P.toLocalPacketsOnB.circle.finite_centres.toFinset → ℝ
-  model_eq : ∀ a, model a = tcpModelGraph_BAUGP P.toLocalPacketsOnB P.zero a.1
+  model_eq : ∀ a, model a = blockModelGraph P.toLocalPacketsOnB P.zero a.1
     (listedBlockTags P.toLocalPacketsOnB P.zero a.1) (listedEdgeTags P.toLocalPacketsOnB
         a.1)
     (Ac a) (cc a) (A1 a) (c1 a) (Bτ a) (cτ a)
-  prune_eq : ∀ a, prune a = blockRestrict (firstKeepTags_GAF5_BAUGP P.toLocalPacketsOnB P.zero (ρ
+  prune_eq : ∀ a, prune a = blockRestrict (firstStageKeepTags P.toLocalPacketsOnB P.zero (ρ
       a.1))
   coord_eq : ∀ a, coord a =
     circleCoord P.toLocalPacketsOnB a.1 ((Set.Finite.mem_toFinset _).mp a.2)
@@ -145,17 +145,17 @@ structure FirstStagePlanes_PLN_BAUGP
   scale_zero : ∀ x ∈ stageCloud P.toLocalPacketsOnB P.zero 0,
     toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
       (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-      (cgpScaleTag_BAUGP P.toLocalPacketsOnB P.zero) :
+      (scaleBlockTag P.toLocalPacketsOnB P.zero) :
         BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
       BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)
   small_pp : ∀ x ∈ stageCloud P.toLocalPacketsOnB P.zero 0, ∀ q,
     projectedGlobalMap P.toLocalPacketsOnB P.zero (stageTags P.toLocalPacketsOnB P.zero 0)
         q = x →
-    ∀ a : CGPMarkerIndex_BAUGP P.toLocalPacketsOnB,
-      ρ (cgpMarkerCentre_BAUGP P.toLocalPacketsOnB a) < ρ q / 5 →
+    ∀ a : MarkerIndex P.toLocalPacketsOnB,
+      ρ (markerCentre P.toLocalPacketsOnB a) < ρ q / 5 →
       toStagePlaneData.plane x ≤ LinearMap.ker ((blockMarkerCLM
         (V := fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²)
-        (cgpMarkerTag_BAUGP P.toLocalPacketsOnB P.zero a) :
+        (markerTag P.toLocalPacketsOnB P.zero a) :
           BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →L[ℝ] ℝ) :
         BlockSpace (fun _ : BlockTag P.toLocalPacketsOnB P.zero => ℝ²) →ₗ[ℝ] ℝ)
 

@@ -30,14 +30,14 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
   {F G : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [NormedAddCommGroup G] [NormedSpace ℝ G]
 
-theorem mvfderiv_clm_comp_apply_EDPE (ℓ : F →L[ℝ] G) {f : M → F} {x : M}
+theorem mvfderiv_clm_comp_apply_of_mdifferentiableAt (ℓ : F →L[ℝ] G) {f : M → F} {x : M}
     (hf : MDifferentiableAt I 𝓘(ℝ, F) f x) (v : TangentSpace I x) :
     mvfderiv I (fun y => ℓ (f y)) x v = ℓ (mvfderiv I f x v) := by
   have hh := _root_.mvfderiv_comp_apply x ℓ.differentiableAt.mdifferentiableAt hf v
   rw [mvfderiv_eq_fderiv, ℓ.fderiv] at hh
   exact hh
 
-theorem mvfderiv_congr_EDPE {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f') :
+theorem mvfderiv_congr_of_eventuallyEq {f f' : M → F} {x : M} (h : f =ᶠ[𝓝 x] f') :
     mvfderiv I f x = mvfderiv I f' x := by
   unfold mvfderiv
   rw [h.mfderiv_eq, h.eq_of_nhds]
@@ -64,9 +64,9 @@ private theorem mvfderiv_proj_block_sub_le_EDPE {κ : Type*} [Fintype κ] (i : �
       mvfderiv I (fun y => EuclideanSpace.proj (0 : Fin 2)
         (blockVectorCLM (V := fun _ : κ => ℝ²) i (f' y))) p W| ≤
       ‖mvfderiv I f p W - mvfderiv I f' p W‖ := by
-  have h1 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
+  have h1 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ((EuclideanSpace.proj (0 : Fin 2)).comp
     (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf W
-  have h2 := mvfderiv_clm_comp_apply_EDPE ((EuclideanSpace.proj (0 : Fin 2)).comp
+  have h2 := mvfderiv_clm_comp_apply_of_mdifferentiableAt ((EuclideanSpace.proj (0 : Fin 2)).comp
     (blockVectorCLM (V := fun _ : κ => ℝ²) i)) hf' W
   simp only [ContinuousLinearMap.comp_apply] at h1 h2
   rw [h1, h2, ← map_sub, ← map_sub]
@@ -235,7 +235,7 @@ theorem accuracy_order (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     linarith
   exact ⟨h0, h1, h2⟩
 
-theorem final_smooth_EDPE (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
+theorem contMDiff_height_scale_and_normalized_coordinates (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ (fun p => EuclideanSpace.proj (0 : Fin 2)
       (gafHeightVector P.toLocalChartFamily P.zero (C.E p))) ∧
     ContMDiff 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) ∞ C.scale ∧ (∀ p, 0 < C.scale p) ∧
@@ -398,7 +398,7 @@ theorem derivative (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         P.edge.smoothing := by
       filter_upwards [hopen.mem_nhds ⟨hp, hη, ht3, ht8⟩] with y hy
       rw [edgeMarker_eq_one P hΔ0 hj hy.1 hy.2.1 hy.2.2.1.le hy.2.2.2.le, one_mul]
-    rw [← mvfderiv_congr_EDPE hev, ← hAfun]
+    rw [← mvfderiv_congr_of_eventuallyEq hev, ← hAfun]
     exact hA p W
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
     have hopen := isOpen_edgeBand P hj (8 * Δ) (-1) (8 * Δ)
@@ -417,7 +417,7 @@ theorem derivative (C : Gaf02Chain P Kj Ξ Γ S eg c cw) :
         (gafEdgeVector P.toLocalChartFamily P.zero j)).contDiff.contMDiff.comp hE)
           p).mdifferentiableAt (by simp)
     have h1 := hU j p W
-    rw [hUfun j, mvfderiv_congr_EDPE hev, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
+    rw [hUfun j, mvfderiv_congr_of_eventuallyEq hev, DifferentialGeometry.mvfderiv_const_mul _ _ hηd] at h1
     rw [mvfderiv_div_const hud, sqrt_inv_sq_mul (hρ j.1)]
     exact abs_inv_mul_sub_le_EDPE (hρ j.1) (by
       simpa only [FunLike.coe_smul, Pi.smul_apply, smul_eq_mul] using h1)

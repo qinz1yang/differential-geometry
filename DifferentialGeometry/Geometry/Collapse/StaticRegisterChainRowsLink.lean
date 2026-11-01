@@ -42,7 +42,7 @@ structure ClosedRowsLinkAt {K : ℕ} {T : ClosedStaticThresholds (earlyDataShare
     D.circleBaseOpen D.C₁ D.circleSource D.M₃
   regions : RegionsLink M.ψ.toEquiv Rw S.chain.toGaf02ChainE.cutM1 D.M₂ D.M₃
 
-def ClosedRowsLinkU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+def closedRowsLink {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)

@@ -433,7 +433,7 @@ theorem morrey_forward_phase_scalar_continuation
   have hAltGraph (y : ℂ) (hy : y ∈ O) :=
     scalar_graph_decomposition P (Qg N) lift N hsplit x0 _ y (hrightAlt y hy)
   obtain ⟨Aop, beta, c, hAop, hpos, hbeta, hc, hpdeRaw⟩ :=
-    IMS03Embeddedness.actual_two_morrey_graph_height_difference_on hq haOrig
+    Geometry.exists_two_morrey_disk_graph_height_difference_linearization hq haOrig
       QOriginal A hQOriginal hA aOriginal (D (ψAlt 0)) hbase p B N hNN hPN hsplit
       hO hS hSO hSne rOuter rAlt (hrOuter.mono hSO) (hrAlt.mono hSO)
       hUnit hInner (hSO.trans hchartOuter)

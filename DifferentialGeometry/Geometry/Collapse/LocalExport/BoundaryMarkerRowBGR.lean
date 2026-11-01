@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainV3BGR
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryRigidityChainAdjustment
 
 set_option autoImplicit false
 
@@ -40,22 +40,22 @@ theorem BoundaryGaf02Chain.row
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hΛ : 0 ≤ Λ) (hΔ : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000) :
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count),
-      ∀ p ∈ S.packet.toBoundaryCollarPacket.safeBand i,
+      ∀ p ∈ S.packet.toBoundaryCollar.safeBand i,
         (augmentedBoundaryCoord i (C.stage k p)).2 = 1) ∧
     ∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
-      p ∈ S.packet.toBoundaryCollarPacket.collarBand i →
-      32 < S.packet.toBoundaryCollarPacket.height i p →
-      S.packet.toBoundaryCollarPacket.height i p < 78 →
+      p ∈ S.packet.toBoundaryCollar.collarBand i →
+      32 < S.packet.toBoundaryCollar.height i p →
+      S.packet.toBoundaryCollar.height i p < 78 →
         ∀ᶠ q in 𝓝 p, (augmentedBoundaryCoord i (C.stage k q)).2 = 1 := by
   have h := C.boundary_marker_eq_one hθ hrd hrd4 hprem hΛ hΔ hΛΔ
   refine ⟨h, fun k i p hp h1 h2 => ?_⟩
-  have hO : IsOpen (S.packet.toBoundaryCollarPacket.collarBand i ∩
-      {y | 32 < S.packet.toBoundaryCollarPacket.height i y ∧
-        S.packet.toBoundaryCollarPacket.height i y < 78}) :=
-    (S.packet.toBoundaryCollarPacket.isOpen_collarBand i).inter
+  have hO : IsOpen (S.packet.toBoundaryCollar.collarBand i ∩
+      {y | 32 < S.packet.toBoundaryCollar.height i y ∧
+        S.packet.toBoundaryCollar.height i y < 78}) :=
+    (S.packet.toBoundaryCollar.isOpen_collarBand i).inter
       ((isOpen_lt continuous_const
-        (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous).inter
-      (isOpen_lt (S.packet.toBoundaryCollarPacket.contMDiff_height i).continuous continuous_const))
+        (S.packet.toBoundaryCollar.contMDiff_height i).continuous).inter
+      (isOpen_lt (S.packet.toBoundaryCollar.contMDiff_height i).continuous continuous_const))
   filter_upwards [hO.mem_nhds ⟨hp, h1, h2⟩] with q hq
   exact h k i q ⟨hq.1, hq.2.1.le, hq.2.2.le⟩
 

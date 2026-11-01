@@ -42,7 +42,7 @@ def torusMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) (i : Fin 
 def image {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) : Set C.Carrier :=
   ⋃ i, Set.range (T.torusMap i)
 
-theorem zero_mem_source {C : CompactCarrier.{u}} {n : ℕ}
+theorem zero_mem_collarSource {C : CompactCarrier.{u}} {n : ℕ}
     (T : BoundaryTori C n) (i : Fin n) (t : Torus) :
     (t, halfZero) ∈ (T.collar i).source := by
   rw [T.source_eq]
@@ -52,7 +52,7 @@ theorem zero_mem_source {C : CompactCarrier.{u}} {n : ℕ}
 theorem torusMap_smooth {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     (i : Fin n) : ContMDiff torusModel C.model ∞ (T.torusMap i) :=
   (T.collar i).contMDiffOn.comp_contMDiff
-    (contMDiff_id.prodMk contMDiff_const) (T.zero_mem_source i)
+    (contMDiff_id.prodMk contMDiff_const) (T.zero_mem_collarSource i)
 
 def boundaryMap {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n)
     (i : Fin n) : C(Torus, C.Carrier) :=
@@ -63,7 +63,7 @@ theorem torusMap_isEmbedding {C : CompactCarrier.{u}} {n : ℕ}
   apply ((T.torusMap_smooth i).continuous.isClosedEmbedding ?_).isEmbedding
   intro x y h
   exact congrArg Prod.fst ((T.collar i).toOpenPartialHomeomorph.injOn
-    (T.zero_mem_source i x) (T.zero_mem_source i y) h)
+    (T.zero_mem_collarSource i x) (T.zero_mem_collarSource i y) h)
 
 def incompressible {C : CompactCarrier.{u}} {n : ℕ} (T : BoundaryTori C n) : Prop :=
   ∀ i : Fin n, ∀ x : Torus, Function.Injective (FundamentalGroup.map (T.boundaryMap i) x)

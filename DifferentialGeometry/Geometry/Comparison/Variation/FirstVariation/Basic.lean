@@ -395,7 +395,7 @@ theorem covDerivAlong_commute_transverse_longitudinal_of_variation
       = chartCovDerivAlong (I := I) g α (fun v : ℝ => f 0 v) secR t := by
     rw [hfootR, chartCovDerivAlong_def, chartCovDerivAlong_def, hrepR_eq.deriv_eq,
       hrepR_eq.eq_of_nhds]
-  have hcommute := commute_ds_dt_fixed_chart_C2 (I := I) g f 0 t (by rw [← hα]; exact hF2)
+  have hcommute := commute_ds_dt_fixed_chart_of_contDiffAt_two (I := I) g f 0 t (by rw [← hα]; exact hF2)
   rw [show f (0 : ℝ) t = α from hα] at hcommute
   have hcommute' :
       chartCovDerivAlong (I := I) g α (fun s : ℝ => f s t) secL 0
@@ -984,7 +984,7 @@ theorem first_variation_geodesic_fixed_end
     have hgeo : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
     have hzero : covDerivAlong (I := I) g γ
         (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s : ℝ →L[ℝ] _) (1 : ℝ)) t = 0 :=
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+      CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
         (hγ_smooth.contMDiffAt.of_le
           (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8))) hgeo
     rw [hfγ]
@@ -1094,7 +1094,7 @@ theorem first_variation_vanishes_for_geodesic
     have hgeo : HasGeodesicEquationAt (I := I) g γ t := hγ t ht
     have hzero : covDerivAlong (I := I) g γ
         (fun s => (mfderiv 𝓘(ℝ, ℝ) I γ s : ℝ →L[ℝ] _) (1 : ℝ)) t = 0 :=
-      covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2 (I := I) g γ t
+      CovariantDerivativeAlong.covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two (I := I) g γ t
         (hγ_smooth.contMDiffAt.of_le (by exact_mod_cast (by norm_num : (2 : ℕ) ≤ 8))) hgeo
     rw [hfγ]; exact hzero
   have hint0 : (∫ t in (0 : ℝ)..L,

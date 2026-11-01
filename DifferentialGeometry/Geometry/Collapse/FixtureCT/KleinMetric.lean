@@ -24,7 +24,7 @@ theorem inner_kleinLin (k : ℤ) (v w : E3) :
   have h := kSign_real_mul_self k
   linear_combination (w 1 * v 1) * h
 
-theorem pullback_euclideanMetric_smul_OFT (P : KleinPeriods) (g : KleinGroup P) :
+theorem pullback_euclideanMetric_smul_kleinGroup (P : KleinPeriods) (g : KleinGroup P) :
     Diffeomorph.pullbackMetric (euclideanMetric (E := E3))
       (MulAction.smulDiffeomorph (n := ∞) 𝓘(ℝ, E3) g) = euclideanMetric (E := E3) := by
   apply SmoothRiemannianMetric.ext_inner
@@ -45,7 +45,7 @@ theorem exists_kleinMetric (P : KleinPeriods) :
   exists_unique_metric_of_surjective_localDiffeomorph (euclideanMetric (E := E3)) (kleinPi P)
     (kleinPi_isLocalDiffeomorph P) (kleinPi_surjective P)
     (metricFiberCompatible_quotientMk_of_invariant (euclideanMetric (E := E3))
-      (pullback_euclideanMetric_smul_OFT P))
+      (pullback_euclideanMetric_smul_kleinGroup P))
 
 def kleinMetric (P : KleinPeriods) : SmoothRiemannianMetric 𝓘(ℝ, E3) (Klein P) :=
   (exists_kleinMetric P).exists.choose

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HG2c
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HSeed
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862HUR
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.L862Step866R_O79
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedRegionSeedRegional
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -78,7 +78,7 @@ theorem hG2c_R {P : OrientedThreeStage.{u}} {g : P.Metric}
               (X.point (s.history.activeStage u) (s.history.activeStage_mono hau)
                 (s.history.activeStage_mono hut))
               (κ₀ * r0) (τ₂ * r0 ^ 2) (K * (r0 ^ 2)⁻¹) :=
-  hG2c_v4_O69 Hp hdec hP2 hprof
+  exists_traced_regions_of_model_profile Hp hdec hP2 hprof
     (exists_traced_regions_of_seed_and_regional_kl82 Hp (hSeed Hp) (hUR Hp hdec hprof) hKL82R)
 
 end DifferentialGeometry.RicciFlow.LongTime

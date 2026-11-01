@@ -45,7 +45,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax : ℝ}
   {τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem circle_block_budget_KA2_BDFB
+theorem circle_block_budget_of_localPackets
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.circle.centres) {x : X} (hx : x ∈ tsupport (L.circle.cutoff j))
     (v : TangentSpace 𝓘(ℝ, E3) x) :
@@ -71,7 +71,7 @@ theorem circle_block_budget_KA2_BDFB
     ((circleCutoffBump.contDiff (n := 1)).differentiable (by simp) (η x)).hasFDerivAt
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.circle.cutoff j) x v| ≤
       cgpProfileBound * (2 / ρ j * Real.sqrt (g.inner x v v)) := by
-    rw [mvfderiv_apply_congr (circle_cutoff_eventuallyEq_KA2_BAUGP L hj hxb) v,
+    rw [mvfderiv_apply_congr (circleFamilyOn_cutoff_eventuallyEq L hj hxb) v,
       mvfderiv_comp_hasFDerivAt hηd hψd v, ← Real.norm_eq_abs]
     exact ((fderiv ℝ (circleCutoffBump : ℝ² → ℝ) (η x)).le_opNorm _).trans
       (mul_le_mul (hψ _) hη (norm_nonneg _) (by linarith))
@@ -98,7 +98,7 @@ theorem circle_block_budget_KA2_BDFB
   rw [he] at h
   exact h
 
-theorem slim_block_budget_KA2_BDFB
+theorem slim_block_budget_of_localPackets
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (hΔ : 0 < Δ) (hσs : 0 ≤ σs) {j : X} (hj : j ∈ L.slim.centres) {x : X}
     (hx : x ∈ tsupport (L.slim.cutoff j)) (v : TangentSpace 𝓘(ℝ, E3) x) :
@@ -119,13 +119,13 @@ theorem slim_block_budget_KA2_BDFB
     (hcm.contMDiffAt (isOpen_ball.mem_nhds hxb)).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + σs) / ρ j * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_ball hxb hud
-      (fun y _ z _ => slimCentre_coord_lipschitz_KA2_BAUGP _ (by linarith) y z) v
+      (fun y _ z _ => slimCentreOn_coord_lipschitz _ (by linarith) y z) v
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (u y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hη : ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ = |mvfderiv 𝓘(ℝ, E3) u x v| := by
     rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis hud v, norm_planeAxis]
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (L.slim.cutoff j) x := by
-    rw [slimFamily_cutoff_eq_KA2_BAUGP L hj]
+    rw [slimFamilyOn_cutoff_eq L hj]
     exact ((L.slim.centre j hj).contMDiff_cutoff x).mdifferentiableAt (by simp)
   have hφd : HasDerivAt (fun t => slimCutoffProfile (t / (10 ^ 5 * Δ)))
       (deriv slimCutoffProfile (u x / (10 ^ 5 * Δ)) * (1 / (10 ^ 5 * Δ))) (u x) := by
@@ -135,15 +135,15 @@ theorem slim_block_budget_KA2_BDFB
     exact hd.hasDerivAt.comp (u x) ((hasDerivAt_id' (u x)).div_const (10 ^ 5 * Δ))
   have hζ : |mvfderiv 𝓘(ℝ, E3) (L.slim.cutoff j) x v| ≤
       cgpProfileBound * (1 / (10 ^ 5 * Δ)) * ((1 + σs) / ρ j * ν) := by
-    rw [mvfderiv_apply_congr (slim_cutoff_eventuallyEq_KA2_BAUGP L hj hxb) v,
+    rw [mvfderiv_apply_congr (slimFamilyOn_cutoff_eventuallyEq L hj hxb) v,
       mvfderiv_comp_hasDerivAt hud hφd v, abs_mul, abs_mul, abs_of_pos (one_div_pos.mpr hc0)]
     exact mul_le_mul (mul_le_mul_of_nonneg_right (hφ _) (one_div_pos.mpr hc0).le) hu
       (abs_nonneg _) (by positivity)
   have hC : ‖planeAxis (u x)‖ ≤ 89 * 10 ^ 4 * Δ := by
     rw [norm_planeAxis]
     refine le_of_mem_tsupport (u := fun y => |u y|) hx hud.continuousAt.abs fun y hy => ?_
-    rw [slimFamily_cutoff_eq_KA2_BAUGP L hj] at hy
-    exact slimCentre_abs_coord_lt_of_cutoff_ne_zero_KA2_BAUGP _ hy
+    rw [slimFamilyOn_cutoff_eq L hj] at hy
+    exact slimCentreOn_abs_coord_lt_of_cutoff_ne_zero _ hy
   have ha : ρ j * ‖mvfderiv 𝓘(ℝ, E3) (fun y => planeAxis (u y)) x v‖ ≤ (1 + σs) * ν := by
     rw [hη]
     calc ρ j * |mvfderiv 𝓘(ℝ, E3) u x v| ≤ ρ j * ((1 + σs) / ρ j * ν) :=
@@ -160,7 +160,7 @@ theorem slim_block_budget_KA2_BDFB
     simp
   have h := norm_mvfderiv_block_apply_le (R := fun _ : X => ρ j) (ζ := L.slim.cutoff j)
     (η := fun y => planeAxis (u y)) mdifferentiableAt_const hζd hηd v hrj.le
-    ((slimFamily_cutoff_eq_KA2_BAUGP L hj) ▸ (L.slim.centre j hj).cutoff_mem_Icc x)
+    ((slimFamilyOn_cutoff_eq L hj) ▸ (L.slim.centre j hj).cutoff_mem_Icc x)
     hC ha hb hl
   rw [add_zero] at h
   exact h
@@ -263,7 +263,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
     ((F.contMDiffOn_coord hj).contMDiffAt hball).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) u x v| ≤ (1 + σc) / ρ j * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-      (fun y _ z _ => F.coord_lipschitz_KA2_BAUGP (by linarith) hj y z) v
+      (fun y _ z _ => F.coord_lipschitz_of_nonneg (by linarith) hj y z) v
   obtain ⟨hAd, hA⟩ := abs_mvfderiv_profile_div_le hfd hf hΔ hud v
   have htc : Continuous fun y => t y / Δ :=
     (F.lipschitz_smoothing.continuous.div hρc fun y => (hρ y).ne').div_const Δ
@@ -388,7 +388,7 @@ theorem EdgeFamilyOn.cutoff_deriv_budget {β : ℕ → ℝ}
           cgpProfileBound * (1 + σc) / Δ * ν := by gcongr
     _ = cgpProfileBound * ((1 + σc) + 100 / 99 * (1 + γc)) / Δ * ν := by ring
 
-theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
+theorem edgeFamilyOn_block_budget {β : ℕ → ℝ}
     (F : EdgeFamilyOn X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc U₁ U₂) (hΔ : 0 < Δ) (hσc : 0 ≤ σc)
     (hγc : 0 ≤ γc) (hρc : Continuous ρ) {j : X} (hj : j ∈ F.centres)
     (hm : tsupport (F.cutoff j) ⊆ ball j (100 * Δ * ρ j)) {x : X}
@@ -406,7 +406,7 @@ theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
     ((F.contMDiffOn_coord hj).contMDiffAt hball).mdifferentiableAt (by simp)
   have hu : |mvfderiv 𝓘(ℝ, E3) (F.coord j) x v| ≤ (1 + σc) / ρ j * ν :=
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hud
-      (fun y _ z _ => F.coord_lipschitz_KA2_BAUGP (by linarith) hj y z) v
+      (fun y _ z _ => F.coord_lipschitz_of_nonneg (by linarith) hj y z) v
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) (fun y => planeAxis (F.coord j y)) x :=
     planeAxis.hasFDerivAt.differentiableAt.comp_mdifferentiableAt hud
   have hζd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (F.cutoff j) x :=
@@ -432,7 +432,7 @@ theorem edge_block_budget_KA2_BDFB {β : ℕ → ℝ}
   exact h
 
 open Classical in
-theorem edgeMarker_block_budget_KA2_BDFB
+theorem edgeMarker_block_budget_of_localPackets
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
     (hΛ : 0 ≤ Λ) (hσc : 0 ≤ σc) (hγc : 0 ≤ γc)
     (hmargin : ∀ j ∈ L.edgeB.centres, tsupport (L.edgeB.cutoff j) ⊆ ball j (100 * Δ * ρ j))
@@ -454,7 +454,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
   have hK0 : 0 ≤ Kb := by positivity
   have hrx := hρ x
   have hρc : Continuous ρ := L.contMDiff_scale.continuous
-  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := tsupport_cgpEdgeMarker_subset_BAUGP L hΔ hmargin hx
+  obtain ⟨k, hk, hxk, hck, hk1, hk2⟩ := tsupport_edgeMarker_subset_edgeSmoothDomain L hΔ hmargin hx
   obtain ⟨-, htlip⟩ := L.edgeB.height_lipschitz_of_collar hk hxk hck.le hk1.le hk2.le
   have htd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (edgeHeight L) x :=
     (L.edgeB.contMDiffAt_height_of_collar hk hxk hck.le hk1.le hk2.le).mdifferentiableAt (by simp)
@@ -471,7 +471,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
     (L.edgeB.contMDiff_cutoff_of_margin hΔ hρc (hmargin i.1 ((Set.Finite.mem_toFinset _).mp i.2))
       x).mdifferentiableAt (by simp)
   have hSd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (edgeCutoffSum L) x :=
-    (continuous_cgpEdgeSum_BAUGP L hΔ hmargin x).mdifferentiableAt (by simp)
+    (continuous_edgeCutoffSum L hΔ hmargin x).mdifferentiableAt (by simp)
   have hSv : mvfderiv 𝓘(ℝ, E3) (edgeCutoffSum L) x v =
       ∑ i : L.edgeB.finite_centres.toFinset, mvfderiv 𝓘(ℝ, E3) (L.edgeB.cutoff i) x v :=
     mvfderiv_sum_apply Finset.univ (f := fun i : L.edgeB.finite_centres.toFinset =>
@@ -541,7 +541,7 @@ theorem edgeMarker_block_budget_KA2_BDFB
   have hHx := cgpEdgeH_mem_Icc (edgeHeight L x / Δ)
   have hRx := cfsRamp_mem_Icc lc87EdgeTransition_mem_Icc (1 / 2) 1 (edgeCutoffSum L x)
   have hzd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ) (edgeMarker L) x :=
-    (contMDiff_cgpEdgeMarker_BAUGP L hΔ hmargin x).mdifferentiableAt (by simp)
+    (contMDiff_edgeMarker L hΔ hmargin x).mdifferentiableAt (by simp)
   have hρt : ρ x * |mvfderiv 𝓘(ℝ, E3) (edgeHeight L) x v| ≤ (1 + γc) * ν := by
     calc ρ x * |mvfderiv 𝓘(ℝ, E3) (edgeHeight L) x v| ≤ ρ x * ((1 + γc) / ρ x * ν) :=
           mul_le_mul_of_nonneg_left ht hrx.le
@@ -594,10 +594,10 @@ theorem edgeMarker_block_budget_KA2_BDFB
     rw [DifferentialGeometry.Analysis.mvfderiv_clm_comp planeAxis htd v, norm_planeAxis]
     exact hρt
   have hC : ‖planeAxis (edgeHeight L x)‖ ≤ 10 * Δ := by
-    rw [norm_planeAxis, abs_of_nonneg (cgpHeight_nonneg_BAUGP L x)]
+    rw [norm_planeAxis, abs_of_nonneg (edgeHeight_nonneg L x)]
     exact hk2.le
   have h := norm_mvfderiv_block_apply_le (R := ρ) (ζ := edgeMarker L)
-    (η := fun y => planeAxis (edgeHeight L y)) hρd hzd hηd v hrx.le (cgpEdgeMarker_mem_Icc_BAUGP L x)
+    (η := fun y => planeAxis (edgeHeight L y)) hρd hzd hηd v hrx.le (edgeMarker_mem_Icc L x)
     hC ha hb hρv
   exact h
 

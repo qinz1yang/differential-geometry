@@ -59,7 +59,7 @@ theorem rank_two_restrict {W : CompactCarrier.{0}} (E : EdgeStage74 W)
   · have h3 := congrArg (fun L => L v) h2
     exact h3.trans (congrArg Prod.snd hv)
 
-def e1_STR : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
+def edgeCoordinateLinearEquiv : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
   LinearEquiv.toContinuousLinearEquiv
     { toFun := fun v => v 0
       invFun := fun t => EuclideanSpace.single (0 : Fin 1) t
@@ -74,11 +74,11 @@ def e1_STR : EuclideanSpace ℝ (Fin 1) ≃L[ℝ] ℝ :=
         intro t
         simp }
 
-theorem e1_apply (v : EuclideanSpace ℝ (Fin 1)) : e1_STR v = v 0 := rfl
+theorem e1_apply (v : EuclideanSpace ℝ (Fin 1)) : edgeCoordinateLinearEquiv v = v 0 := rfl
 
 def coordHomeo : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) ≃ₜ ℝ :=
   (openDiffeomorphOfForall (I := 𝓡 1) (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))
-    (fun _ => trivial)).toHomeomorph.trans e1_STR.toHomeomorph
+    (fun _ => trivial)).toHomeomorph.trans edgeCoordinateLinearEquiv.toHomeomorph
 
 theorem coordHomeo_apply (c : (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1)))) :
     coordHomeo c = c.val 0 := rfl

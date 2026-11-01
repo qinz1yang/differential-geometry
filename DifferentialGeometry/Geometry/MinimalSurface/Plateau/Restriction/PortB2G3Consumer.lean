@@ -29,7 +29,7 @@ theorem restriction_pair_critical_values_locally_finite
   (IMS03Embeddedness.ConsumerAudit.proper_restriction_pair_critical_values_away_trace
     hu QOriginal hQOriginal a r hr hinside hloop qAlt hqAlt).2 y hy
 
-theorem pullback_area_iff_B2
+theorem riemannianDiskArea_pullback_eq_iff
     {E F : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
     {M N : Type*} [TopologicalSpace M] [ChartedSpace E M]

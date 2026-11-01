@@ -29,7 +29,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_reserve_of_scalar_le
     {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -77,7 +77,7 @@ theorem PreparedSpatialChain.isParabolicallyRmControlledBall_observation_at_rese
     F hTower j W hshift hoffset U hU T τ hclock
   let y := overlapCastPoint hstage x
   have hpoint : HEq x y := (overlapCastPoint_heq hstage x).symm
-  have hscalar := overlap_scalar_eq hstage hmetric hpoint
+  have hscalar := metricScalarAt_eq_of_heq hstage hmetric hpoint
   have hRleNative := le_of_eq_of_le hscalar.symm hRle
   exact hball x y hpoint ((S.state j).radius / 100)
     (W.isParabolicallyRmControlledBall_at_reserve_of_scalar_le

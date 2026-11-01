@@ -19,7 +19,7 @@ universe u
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 local notation "I3" => 𝓡 3
 namespace DifferentialGeometry.Geometry.Collapse
-theorem lpa05_selected_sublevel_types_withCarrier_smallSources
+theorem exists_small_model_sublevel_types
     {β : ℕ → ℝ} (hβ : 0 < β 1) (hβone : β 1 < 1) {ζ : ℝ} (hβζ : β 1 < ζ) (hζone : ζ < 1) :
     ∃ ε δ' Λ' : ℝ, 0 < ε ∧ ε < 1 / 4 ∧ 0 < δ' ∧ 0 < Λ' ∧
     ∀ T : ℝ, 0 < T → 20 * Λ' ≤ T → ∀ e : ℝ, 0 < e → e < 1 / 40 →

@@ -24,7 +24,7 @@ structure ClosedStageGeometry {K : ℕ} {T : ClosedStaticThresholds (earlyDataSh
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    (choice : ClosedCutChoice74 S B) (zero : ZSP02SmoothExit74 S) where
+    (choice : ClosedCutChoice74 S B) (zero : ZeroDomainExit S) where
   slim : SlimStage74 W
   edge : EdgeStage74 W
   circle : StageProj74 W 2
@@ -56,23 +56,23 @@ abbrev ClosedStageGeometry.A {K : ℕ} {T : ClosedStaticThresholds (earlyDataSha
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometry choice zero) : SmoothStageGeometry74 W (BoundaryTori.empty W) :=
   assembleStages74 M zero.rows P.slim P.edge P.circle
 
-structure ZSP04SmoothExitU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+structure SlimCutExitWithCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometry choice zero) where
   pieces : SlimCutPieces74 P.A P.cut
 
-structure EDP04WholeDiskExitU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+structure EdgeCutExitWithCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometry choice zero) where
   facts : EdgeCutFacts74 P.A P.cut
   models : EdgeComponentModels (edgeBundle74 P.A P.cut facts)
@@ -81,11 +81,11 @@ structure EDP04WholeDiskExitU74 {K : ℕ} {T : ClosedStaticThresholds (earlyData
       (S.chain.toGaf02ChainE.cutQ 1 ⁻¹' choice.C₂ ∩
         {p | S.toE.toRowsSource.height p ≤ R.edgeLevel})
 
-structure FDC03ActualRemainderU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+structure CircleCutExitWithCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
     (P : ClosedStageGeometry choice zero) where
   facts : CircleCutFacts74 P.A P.cut
   cover : CutCoverFacts74 P.A P.cut
@@ -94,32 +94,32 @@ def ClosedStageGeometry.rows {K : ℕ} {T : ClosedStaticThresholds (earlyDataSha
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
-    (P : ClosedStageGeometry choice zero) (slim : ZSP04SmoothExitU74 P)
-    (edge : EDP04WholeDiskExitU74 P) (final : FDC03ActualRemainderU74 P) :
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
+    (P : ClosedStageGeometry choice zero) (slim : SlimCutExitWithCharts P)
+    (edge : EdgeCutExitWithCharts P) (final : CircleCutExitWithCharts P) :
     StageCutRows74 P.A P.cut where
   slim := slim.pieces
   edgeFacts := edge.facts
   circleFacts := final.facts
   edgeModels := edge.models
 
-structure EDP05HorizontalExitU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+structure JunctionFaceExitWithCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
-    (P : ClosedStageGeometry choice zero) (slim : ZSP04SmoothExitU74 P)
-    (edge : EDP04WholeDiskExitU74 P) (final : FDC03ActualRemainderU74 P) where
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
+    (P : ClosedStageGeometry choice zero) (slim : SlimCutExitWithCharts P)
+    (edge : EdgeCutExitWithCharts P) (final : CircleCutExitWithCharts P) where
   facts : JunctionFaceFacts74 P.A P.cut (P.rows slim edge final)
 
-structure EDP06CircleAgreementU74 {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
+structure JunctionRimExitWithCharts {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
-    (P : ClosedStageGeometry choice zero) (slim : ZSP04SmoothExitU74 P)
-    (edge : EDP04WholeDiskExitU74 P) (final : FDC03ActualRemainderU74 P)
-    (faces : EDP05HorizontalExitU74 P slim edge final) where
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
+    (P : ClosedStageGeometry choice zero) (slim : SlimCutExitWithCharts P)
+    (edge : EdgeCutExitWithCharts P) (final : CircleCutExitWithCharts P)
+    (faces : JunctionFaceExitWithCharts P slim edge final) where
   facts : JunctionRimFacts74 P.A P.cut (P.rows slim edge final)
   corners : CornerCutFacts74 faces.facts facts
 
@@ -127,11 +127,11 @@ def ClosedStageGeometry.geometry {K : ℕ} {T : ClosedStaticThresholds (earlyDat
     {R : ClosedStaticRegister (earlyDataShared K) T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     {S : ClosedChainEZRowsSource K R M δ εr Λz} {B : ClosedBases74 S}
-    {choice : ClosedCutChoice74 S B} {zero : ZSP02SmoothExit74 S}
-    (P : ClosedStageGeometry choice zero) (slim : ZSP04SmoothExitU74 P)
-    (edge : EDP04WholeDiskExitU74 P) (final : FDC03ActualRemainderU74 P)
-    (faces : EDP05HorizontalExitU74 P slim edge final)
-    (rims : EDP06CircleAgreementU74 P slim edge final faces) :
+    {choice : ClosedCutChoice74 S B} {zero : ZeroDomainExit S}
+    (P : ClosedStageGeometry choice zero) (slim : SlimCutExitWithCharts P)
+    (edge : EdgeCutExitWithCharts P) (final : CircleCutExitWithCharts P)
+    (faces : JunctionFaceExitWithCharts P slim edge final)
+    (rims : JunctionRimExitWithCharts P slim edge final faces) :
     StageCutGeometry74 P.A P.cut where
   rows := P.rows slim edge final
   cover := final.cover
@@ -144,12 +144,12 @@ structure ClosedGeometricExports {K : ℕ} {T : ClosedStaticThresholds (earlyDat
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
     (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S) where
   choice : ClosedCutChoice74 S B
-  zero : ZSP02SmoothExit74 S
+  zero : ZeroDomainExit S
   stages : ClosedStageGeometry choice zero
-  slim : ZSP04SmoothExitU74 stages
-  edge : EDP04WholeDiskExitU74 stages
-  final : FDC03ActualRemainderU74 stages
-  faces : EDP05HorizontalExitU74 stages slim edge final
-  rims : EDP06CircleAgreementU74 stages slim edge final faces
+  slim : SlimCutExitWithCharts stages
+  edge : EdgeCutExitWithCharts stages
+  remainder : CircleCutExitWithCharts stages
+  faces : JunctionFaceExitWithCharts stages slim edge remainder
+  rims : JunctionRimExitWithCharts stages slim edge remainder faces
 
 end DifferentialGeometry.Geometry.Collapse

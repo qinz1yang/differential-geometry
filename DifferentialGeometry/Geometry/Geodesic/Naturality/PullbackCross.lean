@@ -64,7 +64,7 @@ theorem geoEq_mapCrossAt
   have hsourceZero : covDerivAlong (I := I)
       (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma V t = 0 := by
-    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    exact covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := I) (Diffeomorph.pullbackMetricCross (I := I) (J := J) g Phi)
       gamma t
       (hgamma.of_le
@@ -182,7 +182,7 @@ theorem geoEq_of_mapCrossAt
   have htargetVelocityZero : covDerivAlong (I := J) g delta
       (fun s => (mfderiv 𝓘(ℝ, ℝ) J delta s :
         ℝ →L[ℝ] TangentSpace J (delta s)) (1 : ℝ)) t = 0 :=
-    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_C2
+    covDerivAlong_velocity_eq_zero_of_hasGeodesicEquationAt_of_contMDiffAt_two
       (I := J) g delta t
       (hdelta.of_le
         (WithTop.coe_le_coe.mpr (le_top : (2 : ℕ∞) ≤ ⊤))) hgeo

@@ -28,7 +28,7 @@ theorem radialRows74_edgePiece :
   rw [← radial_edge_height]
   exact edgePiece_ofBundles74 radialZeros radialCuspCores radialSlimStage74 radialEdgeBundle
     radialCircleBundle ⟨(1 : Circle), mem_univ _⟩ radialSlimInterval radialSlimInterval radialK3_74_compact
-    radialK3_74_compact (inter_univ _).symm radialK3Req74_aux (disjoint_empty _)
+    radialK3_74_compact (inter_univ _).symm radialSlimStage_slabImage_union_facePoints_subset_interior (disjoint_empty _)
 
 theorem radialRows74_edgePiece_nonempty : radialRows74.edge.edgePiece.Nonempty := by
   rw [radialRows74_edgePiece]

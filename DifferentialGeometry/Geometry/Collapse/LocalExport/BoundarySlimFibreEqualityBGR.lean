@@ -110,29 +110,29 @@ theorem cuspFront_level_data {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
     (hrdc : 20 * (c 2 + 1) * rd < 1 / 1000000)
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (i : Fin S.packet.cusp.count) :
-    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (S.packet.toBoundaryCollarPacket.coreLevel i
+    ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i)) ∧
-    C.toChain.cuspFront i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+    C.toChain.cuspFront i = {x | S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x = 40} ∧
     ∀ x ∈ C.toChain.cuspFront i, mfderiv W.model 𝓘(ℝ, ℝ)
-      (S.packet.toBoundaryCollarPacket.coreLevel i (chainBoundaryU C.toChain.E i)) x
+      (S.packet.toBoundaryCollar.coreLevel i (chainBoundaryU C.toChain.E i)) x
         ≠ 0 := by
   have hεd := epsBoundary_lt hrd hrdc
-  have hBI := (C.bcg04_row_BGR hrd hprem).2.1 3 i
-  have hBFM := (C.bcg05_row_BGR hθ hrd hrd4 hprem).1 3 i
-  have hc₃ := C.validity.c_two_lt_E4
-  have hR := BoundaryCollarPacket.register_R hεd hc₃
+  have hBI := (C.augmentedBoundaryCoord_close_to_block hrd hprem).2.1 3 i
+  have hBFM := (C.augmentedBoundaryCoord_snd_eq_one_on_safeBand hθ hrd hrd4 hprem).1 3 i
+  have hc₃ := C.validity.c_two_lt_one_hundred_thousandth
+  have hR := BoundaryCollar.register_R hεd hc₃
   have hu : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (chainBoundaryU C.toChain.E i) :=
     contMDiff_chainBoundaryU (C.stage_smooth 3) i
-  have heq : C.toChain.cuspFront i = {x | S.packet.toBoundaryCollarPacket.coreLevel i
+  have heq : C.toChain.cuspFront i = {x | S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x = 40} :=
-    S.packet.toBoundaryCollarPacket.cuspFront_eq hεd hBI hBFM
-  refine ⟨S.packet.toBoundaryCollarPacket.contMDiff_coreLevel i hu, heq, fun x hx => ?_⟩
-  have hx40 : S.packet.toBoundaryCollarPacket.coreLevel i
+    S.packet.toBoundaryCollar.cuspFront_eq hεd hBI hBFM
+  refine ⟨S.packet.toBoundaryCollar.contMDiff_coreLevel i hu, heq, fun x hx => ?_⟩
+  have hx40 : S.packet.toBoundaryCollar.coreLevel i
       (chainBoundaryU C.toChain.E i) x = 40 := by
     rw [heq] at hx
     exact hx
-  exact S.packet.toBoundaryCollarPacket.mfderiv_coreLevel_ne_zero i
+  exact S.packet.toBoundaryCollar.mfderiv_coreLevel_ne_zero i
     (cuspTolerance_le_thousandth _ _ _) hu C.toChain.c_two_pos.le hR
     (fun y _ => (hBI y).1) (C.derivative_on_boundary_chain i) (le_of_eq hx40)
 
@@ -144,14 +144,14 @@ theorem isPreconnected_cuspFront_BGR {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 
   have hcomp := (C.cuspCore_on_boundary_chain_component hrd hrd4 hrdc hprem hθ).1 i
   obtain ⟨cs, -, -, -, D, -, hD1⟩ := hcomp.labelled_smooth_product
   have hfr := hcomp.relative_frontier_eq
-  have hcl : IsClosed (S.packet.toBoundaryCollarPacket.cuspCore i
+  have hcl : IsClosed (S.packet.toBoundaryCollar.cuspCore i
       (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)) :=
     hcomp.compact_core.isClosed
   have hsub := hcl.frontier_subset
   rw [hfr] at hsub
   have hrange : C.toChain.cuspFront i = range (fun t : Topology.Torus =>
       ((D (t, (⟨1, by norm_num, le_rfl⟩ : Icc (0 : ℝ) 1)) :
-        S.packet.toBoundaryCollarPacket.cuspCore i (chainBoundaryU C.toChain.E)
+        S.packet.toBoundaryCollar.cuspCore i (chainBoundaryU C.toChain.E)
           (chainBoundaryV C.toChain.E)) : W.Carrier)) := by
     ext x
     constructor

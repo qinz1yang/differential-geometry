@@ -191,7 +191,7 @@ private theorem mappedRicciCoefficient_polarization
   change B (F v) (F w) = (B (F (v + w)) (F (v + w)) - B (F v) (F v) -
     B (F w) (F w)) / 2
   rw [F.map_add]
-  exact symmetricBilin_polarization B (ricciTensor_symm _ _) (F v) (F w)
+  exact symmetric_bilinear_polarization B (ricciTensor_symm _ _) (F v) (F w)
 
 theorem slabComparison_ricciCoeff_tendstoUniformlyOn
     (L : StaticTerminalLimit X depthBound) {delta a b : ℝ}
@@ -215,7 +215,7 @@ theorem slabComparison_ricciCoeff_tendstoUniformlyOn
   have hw' := hw t ht
   rw [Real.dist_eq] at hsum' hv' hw' ⊢
   rw [mappedRicciCoefficient_polarization,
-    symmetricBilin_polarization (ricciTensor (I := I3) (g t) x) (ricciTensor_symm _ _) v w]
+    symmetric_bilinear_polarization (ricciTensor (I := I3) (g t) x) (ricciTensor_symm _ _) v w]
   obtain ⟨hsl, hsu⟩ := abs_lt.mp hsum'
   obtain ⟨hvl, hvu⟩ := abs_lt.mp hv'
   obtain ⟨hwl, hwu⟩ := abs_lt.mp hw'

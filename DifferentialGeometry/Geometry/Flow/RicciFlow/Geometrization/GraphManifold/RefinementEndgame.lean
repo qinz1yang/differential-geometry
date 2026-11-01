@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.Geometrization.PrimeGeometricDecompositionWithTori
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalCoverEuler
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsGeometryFinal
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FilledPantsBlockGeometry
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveMergeLedger
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.MoveSplitCappedSideModel
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.NormalizeTerminalSplit
@@ -31,7 +31,7 @@ theorem exists_geometric_decomposition_of_prime_rawGraphPresentation_of_closedTr
     Nonempty (GeometricDecomposition P) :=
   exists_geometric_decomposition_of_prime_rawGraphPresentation_of_inputs
     seifertRefinement hC
-    (goodBlockUnionGeometry_unconditional filledPantsBlockGeometry hC) P hP G
+    (goodBlockUnionGeometry_of_filledPantsBlock_and_closedTriangleBlock filledPantsBlockGeometry hC) P hP G
 
 theorem exists_prime_geometric_decomposition_of_pieceProfile_of_inputs
     (hC : ClosedTriangleBlockGeometry.{u}) (hMS : MixedSplit.{u})

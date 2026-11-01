@@ -68,7 +68,7 @@ theorem not_splitting_ge_two_at_halfplane_boundary_of_norm_le {X : Type*} [Metri
     nlinarith
   obtain ⟨z, hsrc, hz, hzp⟩ := exists_images_with_sources hβ f π
     (fun x hx y hy => by rw [dist_eq_norm]; exact hπ x hx y hy) w hnorm
-  refine not_three_in_halfplane_551_SMR z (fun i => ?_) (fun i => ?_) (fun i j hij => ?_)
+  refine not_three_in_upper_halfplane_of_bounded_norm z (fun i => ?_) (fun i => ?_) (fun i j hij => ?_)
   · obtain ⟨x, hx, hzx⟩ := hsrc i
     rw [hzx]
     exact hH x hx

@@ -322,7 +322,7 @@ def kindOf (p : Catalogue V) : FaceKind n Rw.torusCount Rw.sphereCount :=
   else .partitioned
 
 variable {Rw V vlink O olink} in
-theorem kindOf_sphereSeam_iff_GSF {p : Catalogue V} {c : Fin Rw.sphereCount} {b : Bool} :
+theorem kindOf_sphereSeam_iff {p : Catalogue V} {c : Fin Rw.sphereCount} {b : Bool} :
     kindOf Rw V vlink O olink p = .sphereSeam c b ↔ p = sEntry Rw V vlink c b := by
   constructor
   · intro h
@@ -339,7 +339,7 @@ theorem kindOf_sphereSeam_iff_GSF {p : Catalogue V} {c : Fin Rw.sphereCount} {b 
     rw [hc, hb]
 
 variable {Rw V vlink O olink} in
-theorem kindOf_torusSeam_iff_GSF {p : Catalogue V} {c : Fin Rw.torusCount} {b : Bool} :
+theorem kindOf_torusSeam_iff {p : Catalogue V} {c : Fin Rw.torusCount} {b : Bool} :
     kindOf Rw V vlink O olink p = .torusSeam c b ↔ p = tEntry Rw V vlink c b := by
   constructor
   · intro h
@@ -358,7 +358,7 @@ theorem kindOf_torusSeam_iff_GSF {p : Catalogue V} {c : Fin Rw.torusCount} {b : 
     rw [hc, hb]
 
 variable {Rw V vlink O olink} in
-theorem kindOf_external_iff_GSF {p : Catalogue V} {i : Fin n} :
+theorem kindOf_external_iff {p : Catalogue V} {i : Fin n} :
     kindOf Rw V vlink O olink p = .external i ↔ p = xEntry Rw V vlink O olink i := by
   constructor
   · intro h

@@ -158,8 +158,8 @@ theorem nonempty_incomingBackwardNeckDeep_record_of_selected_restrictions
   have he := hN (e.symm j)
   rw [e.apply_symm_apply] at he
   rw [he, ← NormalizedNeck.lowerOrder_oriented_rotatedDatum]
-  exact ⟨IncomingBackwardNeckDeep.oriented_C12X _
-    (B.rotatedDatum_C12X (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
+  exact ⟨IncomingBackwardNeckDeep.oriented _
+    (B.rotatedDatum (rotation (e.symm j)) (hmark (e.symm j)) (side (e.symm j)))⟩
 
 theorem GeometricCutoffRecord.deepNecks_of_selected_restrictions {p : CutoffParameters}
     {θ δ Q : ℝ} {m n : ℕ} {eps : Fin n → ℝ} {order : Fin n → ℕ}
@@ -234,7 +234,7 @@ theorem nonempty_selected_restriction_retained_appendDeep
   obtain ⟨N0, hN0, ⟨B⟩⟩ := hback O0 hO0 hscale
   have hneck : HEq ((O.monoDelta hprec hδ).lowerOrder horder) N0 :=
     htarget.symm.trans hN0.symm
-  have B' := IncomingBackwardNeckDeep.ofInitialEmbedding_C12X (H := J) (J := K.toHistory)
+  have B' := IncomingBackwardNeckDeep.ofInitialEmbedding (H := J) (J := K.toHistory)
     le_rfl (fun _ => rfl) (fun _ => rfl) heq hneck B
   rw [hscale] at B'
   exact ⟨B'⟩

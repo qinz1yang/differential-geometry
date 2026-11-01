@@ -46,32 +46,32 @@ theorem oldC2_le (C : ClosedBirthConstants) :
 
 theorem strongCore_le (C : ClosedBirthConstants) :
     strongCore.{u} C.epsilon ≤ C1ceil.{u} C :=
-  Ccore_le_C1star_C12X C _ _
+  core_constant_le_first_total_ceiling C _ _
 
 theorem strongWindow_le (C : ClosedBirthConstants) :
     strongWindow.{u} C.epsilon ≤ C1ceil.{u} C :=
-  Cu_le_C1star_C12X C _ _
+  window_constant_le_first_total_ceiling C _ _
 
-theorem strongCore_le_C2ceil_C11SC (C : ClosedBirthConstants) :
+theorem core_constant_le_second_ceiling (C : ClosedBirthConstants) :
     strongCore.{u} C.epsilon ≤ C2ceil.{u} C :=
-  Ccore_le_C2star_C12X C _ _
+  core_constant_le_second_total_ceiling C _ _
 
-theorem strongWindow_le_C2ceil_C11SC (C : ClosedBirthConstants) :
+theorem window_constant_le_second_ceiling (C : ClosedBirthConstants) :
     strongWindow.{u} C.epsilon ≤ C2ceil.{u} C :=
-  Cu_le_C2star_C12X C _ _
+  window_constant_le_second_total_ceiling C _ _
 
-theorem one_le_C1ceil_C11SC (C : ClosedBirthConstants) : 1 ≤ C1ceil.{u} C :=
-  one_le_C1star_C12X C _ _
+theorem one_le_first_ceiling (C : ClosedBirthConstants) : 1 ≤ C1ceil.{u} C :=
+  one_le_first_total_ceiling C _ _
 
-theorem one_le_C2ceil_C11SC (C : ClosedBirthConstants) : 1 ≤ C2ceil.{u} C :=
-  one_le_C2star_C12X C _ _
+theorem one_le_second_ceiling (C : ClosedBirthConstants) : 1 ≤ C2ceil.{u} C :=
+  one_le_second_total_ceiling C _ _
 
-theorem C1ceil_le_of_C11SC (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C1s ≤ K)
+theorem first_ceiling_le_of_component_bounds (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C1s ≤ K)
     (h2 : C.Cbirth ≤ K) (h3 : C.C1 ≤ K) (h4 : strongCore.{u} C.epsilon ≤ K)
     (h5 : strongWindow.{u} C.epsilon ≤ K) : C1ceil.{u} C ≤ K :=
   C1star_le_of_forall C h1 h2 h3 h4 h5
 
-theorem C2ceil_le_of_C11SC (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C2s ≤ K)
+theorem second_ceiling_le_of_component_bounds (C : ClosedBirthConstants) {K : ℝ} (h1 : C.C2s ≤ K)
     (h2 : C.Cbirth ≤ K) (h3 : (C.Cgrad : ℝ) ≤ K) (h4 : C.C2 ≤ K)
     (h5 : strongCore.{u} C.epsilon ≤ K) (h6 : strongWindow.{u} C.epsilon ≤ K) :
     C2ceil.{u} C ≤ K :=

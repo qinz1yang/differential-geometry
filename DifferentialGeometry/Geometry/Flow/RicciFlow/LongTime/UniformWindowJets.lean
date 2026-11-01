@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Comparison.OpenEmbeddingBallCompactness
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalEndpointHorizon
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Shi.InitialLocalCurvatureDerivativeBound
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.StaticWindowVolume
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.StandardCap.LocalWindowCurvatureHorizon
 
@@ -27,7 +27,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   {d : normalizedDatum g x₀ δ k} {A : ℝ} {hA : 0 < A} {D : ℝ}
   {m : ℕ} {ε : ℝ}
 
-theorem window_intrinsic_ball_control_at_S54
+theorem window_intrinsic_ball_isCompact_and_subset_norm
     (w : StandardCap.CanonicalStaticInsertionWitness d A hA D m ε)
     (heps : ε ≤ 1 / 2) {ρ : ℝ} (hρ : 0 < ρ) (c : standardCapWindow D)
     (hc : ‖c.val‖ + ρ < D) :
@@ -130,7 +130,7 @@ theorem window_flow_curvature_derivative_bound_local (N : ℕ) (T K : ℝ) :
   refine ⟨B,hB,?_⟩
   intro E H M _ _ _ _ _ I _ _ _ _ _ g x₀ δ k d A₀ hA₀ D m ζ w hζ hm
     J θ hθ hθT hslab hreg L hL hzero hgram x hxD hcurv j hj t ht
-  obtain ⟨hcompact, hsub⟩ := window_intrinsic_ball_control_at_S54 w hζ (ρ := 4)
+  obtain ⟨hcompact, hsub⟩ := window_intrinsic_ball_isCompact_and_subset_norm w hζ (ρ := 4)
     (by norm_num) x hxD
   have hcompactL : IsCompact {y : standardCapWindow D |
       riemannianEDistOf (L.base.metric 0) x y ≤ ENNReal.ofReal (4/4)} := by

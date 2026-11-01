@@ -101,7 +101,7 @@ theorem eventually_nonempty_localChartFamilyEADRV (K : ℕ) (hK : 5 ≤ K) (A : 
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X i) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c) ∧
           ∀ j (hj : j ∈ L.slim.centres), ∀ x ∈ ball j (10 ^ 6 * Δ * ρ j),
             |(L.slim.centre j hj).coord x -

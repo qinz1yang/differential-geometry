@@ -344,9 +344,9 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
     (I := I) (M := M) hDim g₀ 0 3 1
   obtain ⟨Ci, hCi, hiprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 3 1
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
+  obtain ⟨Cn, hCn, hnprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (I := I) (M := M) hDim g₀ 2 1 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
+  obtain ⟨Co, hCo, hoprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Vb : ℝ → ℝ → ℝ := fun R J ↦ Cv * Bt1 R * (4 * J)
@@ -459,7 +459,7 @@ theorem lieCorrectionZeroVectorBundle_h1_tame_bound
     simpa only [Out, Ob] using hoprod T2 Inn (Bt2 R) (Nb R (R + A))
       (hBt2 R hR) (hNb R hR (R + A) hRA) hT2 hInn
   rw [lieCorrectionZeroVectorBundle_eq_field (I := I) (M := M) g₀ g₁]
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 Out
+  have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 Out
   have hT1_base : lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1 = T1 := by
     exact (reindexCoefficientInputSlots_refl_local g₀ 3 1
       (lieCorrectionZeroPureDT (I := I) (M := M) g₀ g₁ 1)).symm
@@ -521,11 +521,11 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   obtain ⟨BK, hBK, hkbg⟩ := kappaBackground_h1 (I := I) (M := M) hDim g₀ gB
   obtain ⟨Cq, hCq, hqprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 5 3
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
+  obtain ⟨Cn, hCn, hnprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (I := I) (M := M) hDim g₀ 2 3 6
-  obtain ⟨Cm, hCm, hmprod⟩ := app_h2h1_j1
+  obtain ⟨Cm, hCm, hmprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 6 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
+  obtain ⟨Co, hCo, hoprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w ↦ Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Qb : ℝ → ℝ → ℝ := fun R J ↦ Cq * Bt3 R * (sf 2 * (4 * J))
@@ -657,7 +657,7 @@ theorem lieCorrectionZeroMixedConnection_h1_tame_bound
   have hsum := jet_add (I := I) (M := M) g₀ 2 2 2 Oa Ob'
     (Ob R (R + A)) (Ob R (R + A)) hOa hOb'
   rw [lieCorrectionZeroMixedConnection_eq_lieCorrectionZeroMixedConnectionField (I := I) (M := M) g₀ g₁ gB]
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
+  have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   have hInner : lieCorrectionZeroMixedConnectionInnerField (I := I) (M := M) g₀ g₁ = Q := by
     rw [lieCorrectionZeroMixedConnectionInnerField]
   have hLifted : lieCorrectionZeroMixedConnectionLiftedField (I := I) (M := M) g₀ g₁ gB = N := by

@@ -18,7 +18,7 @@ universe u
 variable {P : OrientedThreeStage.{u}} {g : P.Metric} {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ}
   {cores : PersistentHyperbolicCores F K}
 
-theorem hgamma_of_scalar_IM6 {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
+theorem exists_window_range_and_neck_exclusion_of_scalar {δ : ℝ → ℝ} (pr : AnalyticSurgeryProfile F δ)
     (M : PrescribedCuspMeridianTop cores)
     (hrange : ∃ T₃ : ℝ, ∀ (N : ℕ) (i : Fin (F.observation.history N).eventCount)
       (hFL : i.castSucc ≤ i.succ)

@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorFifthP6AN5
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KSWGuardedCone3C11KX
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventSlabAnchorInputs
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.GuardedConeConstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.WindowSeed
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Analysis.Calculus.RealInequalities
@@ -1093,7 +1093,7 @@ theorem hlocalGuarded_of_pickedBall_top {β : ℝ} {K : ℕ → RetainedCoreHist
   intro T hT hTs hTt hTa _ _ z hz _
   exact hncB T hT hTs hTt hTa z hz
 
-theorem topAnchorInputsGuarded_of_pickedBall_P6GW {β : ℝ} (hβ : β ≤ 1 / 2)
+theorem topAnchorInputsGuarded_of_pickedBall_atEvent {β : ℝ} (hβ : β ≤ 1 / 2)
     {K : ℕ → RetainedCoreHistory.{u}} {j : ∀ n, Fin (K n).eventCount} {t : ℕ → ℝ}
     {yG : ∀ n, ((K n).stage (j n).castSucc).Carrier}
     {D θcap qcan T₀ : ℕ → ℝ} {p : ℕ → CutoffParameters} {δb : ℕ → ℝ}
@@ -1270,7 +1270,7 @@ theorem topAnchorInputs_guarded {β : ℝ} (hβ0 : 0 < β) (hβ : β ≤ 1 / 2)
   have hCtg : (Ctg : ℝ) ≤ ((Ctime + Ctg + 1 : ℝ≥0) : ℝ) := by
     push_cast
     linarith only [Ctime.coe_nonneg, Ctg.coe_nonneg]
-  refine topAnchorInputsGuarded_of_pickedBall_P6GW hβ hcan hqcan hpar hscale hθcap hphi hpinch hnot
+  refine topAnchorInputsGuarded_of_pickedBall_atEvent hβ hcan hqcan hpar hscale hθcap hphi hpinch hnot
     hT₀ hRt hRlim' hε hκ (Cq := Cg) (qthr := fun n => Cg * R n) (ρnc := ρnc)
     (Ctime := Ctime + Ctg + 1) (fun n => ⟨mul_pos hCg (hR n), le_of_eq (by rw [hRn n])⟩) ?_
     (pickedBallTopDataGuarded K hgood hjt htj hσ hyG hRn hR hL

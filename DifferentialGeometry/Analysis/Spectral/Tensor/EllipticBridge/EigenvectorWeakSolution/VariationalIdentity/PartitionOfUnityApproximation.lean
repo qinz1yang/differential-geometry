@@ -87,7 +87,7 @@ lemma densityOnEuclid_mul_test_memLp
     contDiff_mul_chartTest (I := I) (M := M) α
       (densityOnEuclid_contDiffOn (I := I) g α) hψ hψ_support
   have h_cs : HasCompactSupport (fun y => densityOnEuclid (I := I) g α y * ψ y) :=
-    hasCompactSupport_coeff_mul_test (E := E) hψ_cs
+    hasCompactSupport_mul_of_hasCompactSupport (E := E) hψ_cs
   rw [chartLebesgueMeasure]
   exact (h_cd.continuous.memLp_of_hasCompactSupport h_cs).restrict _
 
@@ -165,7 +165,7 @@ private lemma principalSymbolTest_memLp
       contDiff_mul_chartTest (I := I) (M := M) α (hgram j) (hdψ_cd j) (hdψ_support j)
     have hcs : HasCompactSupport (fun y => weightedInvGramOnEuclid (I := I) g α i' j y *
         euclidPartial (E := E) j ψ y) :=
-      hasCompactSupport_coeff_mul_test (E := E) (hdψ_cs j)
+      hasCompactSupport_mul_of_hasCompactSupport (E := E) (hdψ_cs j)
     exact hcd.continuous.memLp_of_hasCompactSupport hcs
   exact hsum_memLp.restrict _
 

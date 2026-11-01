@@ -245,13 +245,13 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
             (hyperboloidInv 0 v) (hyperboloidInv 0 x + fibreShift s)) :=
           congrArg (hyperboloidMap 0)
             (congrArg (fun y => coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
-              (hyperboloidInv 0 v) y) (screwLiftHyperInv_fibre 0 x s))
+              (hyperboloidInv 0 v) y) (hyperboloidInv_add_fibreShift 0 x s))
       _ = hyperboloidMap 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
             (hyperboloidInv 0 v) (hyperboloidInv 0 x)) + fibreShift s :=
           (congrArg (hyperboloidMap 0)
             (coordinateShift_add_fibreShift .hyperbolicProduct (Or.inl rfl)
               (hyperboloidInv 0 0) (hyperboloidInv 0 v) (hyperboloidInv 0 x) s)).trans
-            (screwLiftHyperMap_fibre 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
+            (hyperboloidMap_add_fibreShift 0 (coordinateShift .hyperbolicProduct (hyperboloidInv 0 0)
               (hyperboloidInv 0 v) (hyperboloidInv 0 x)) s)
       _ = recentre .hyperbolicProduct hm v x + fibreShift s :=
           (congrArg (fun z => z + fibreShift s) (recentre_hyperbolicProduct_apply hm v x)).symm
@@ -263,13 +263,13 @@ theorem recentre_add_fibreShift_hyp (m : ConnectionModel) (hm : m.baseCurvature 
             (hyperboloidInv 1 v) (hyperboloidInv 1 x + fibreShift s)) :=
           congrArg (hyperboloidMap 1)
             (congrArg (fun y => coordinateShift .universalSL2 (hyperboloidInv 1 0)
-              (hyperboloidInv 1 v) y) (screwLiftHyperInv_fibre 1 x s))
+              (hyperboloidInv 1 v) y) (hyperboloidInv_add_fibreShift 1 x s))
       _ = hyperboloidMap 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
             (hyperboloidInv 1 v) (hyperboloidInv 1 x)) + fibreShift s :=
           (congrArg (hyperboloidMap 1)
             (coordinateShift_add_fibreShift .universalSL2 (Or.inr rfl)
               (hyperboloidInv 1 0) (hyperboloidInv 1 v) (hyperboloidInv 1 x) s)).trans
-            (screwLiftHyperMap_fibre 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
+            (hyperboloidMap_add_fibreShift 1 (coordinateShift .universalSL2 (hyperboloidInv 1 0)
               (hyperboloidInv 1 v) (hyperboloidInv 1 x)) s)
       _ = recentre .universalSL2 hm v x + fibreShift s :=
           (congrArg (fun z => z + fibreShift s) (recentre_universalSL2_apply hm v x)).symm

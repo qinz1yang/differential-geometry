@@ -72,7 +72,7 @@ theorem contMDiffOn_invFunOn :
     (fun _ hV hVo => isOpen_image_of_subset_pos T i hVo hV)
     fun p _ => isInvertible_mfderiv_cuspMap T i p
 
-theorem exists_lift_S26 {γ : ℝ → H.Carrier} {s : Set ℝ}
+theorem exists_contMDiffOn_lift_of_mapsTo_cuspMap {γ : ℝ → H.Carrier} {s : Set ℝ}
     (hγ : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 γ s) (hγU : MapsTo γ s (T.cuspMap i '' cuspPos)) :
     ∃ c : ℝ → CuspHalfSpace, ContMDiffOn 𝓘(ℝ, ℝ) halfCollarModel 1 c s ∧
       ∀ t ∈ s, T.cuspMap i (c t) = γ t :=
@@ -206,7 +206,7 @@ theorem ofReal_height_sub_le_pathELength {γ : ℝ → H.Carrier} {b : ℝ} (hb 
     have hmaps : MapsTo γ (Icc 0 t) (T.cuspMap i '' cuspPos) := by
       intro r hr
       exact image_mono hVp (hbefore r ⟨hr.1, hr.2.trans_lt ht.2⟩)
-    obtain ⟨c, hc, hce⟩ := exists_lift_S26 T i
+    obtain ⟨c, hc, hce⟩ := exists_contMDiffOn_lift_of_mapsTo_cuspMap T i
       (hγ.mono (Icc_subset_Icc le_rfl (ht.2.le.trans hsb))) hmaps
     have hc0 : c 0 = q := injective_cuspMap T i ((hce 0 ⟨le_rfl, ht.1⟩).trans h0)
     have hlen := ofReal_abs_height_sub_le_pathELength T i ht.1 hc
@@ -248,7 +248,7 @@ theorem ofReal_height_sub_le_edist (q : CuspHalfSpace) {a : ℝ} (ha : 0 ≤ a)
 
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace in
-theorem ball_subset_window_S26 (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : r < q.2.val 0) :
+theorem riemannianBallOf_subset_cuspMap_height_window (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : r < q.2.val 0) :
     riemannianBallOf H.metric (T.cuspMap i q) r ⊆
       T.cuspMap i '' {q' : CuspHalfSpace | |q'.2.val 0 - q.2.val 0| < r} := by
   let : RiemannianBundle (fun x : H.Carrier => TangentSpace (𝓡 3) x) :=
@@ -267,7 +267,7 @@ theorem ball_subset_window_S26 (q : CuspHalfSpace) {r : ℝ} (hr : 0 < r) (hq : 
       q ha haq hγ0 hout
     rw [sub_sub_cancel] at h
     exact absurd (h.trans (pathELength_mono le_rfl ht.2)) (not_le.mpr hlen)
-  obtain ⟨c, hc, hce⟩ := exists_lift_S26 T i hγ hstay
+  obtain ⟨c, hc, hce⟩ := exists_contMDiffOn_lift_of_mapsTo_cuspMap T i hγ hstay
   have hc0 : c 0 = q := injective_cuspMap T i ((hce 0 ⟨le_rfl, zero_le_one⟩).trans hγ0)
   have hlen' := ofReal_abs_height_sub_le_pathELength T i zero_le_one hc
   rw [hc0] at hlen'

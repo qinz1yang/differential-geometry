@@ -92,7 +92,7 @@ omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] [T2Space M] [Sig
 @[simp] theorem lowerCc_apply (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (x : M) :
     (lowerCc (I := I) (M := M) g r s T).toSection x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         (liftedTensorSection (I := I) (M := M) g r s T.toSection x) := by
   change (lowerRSField (I := I) (M := M) g r s T).toTensorRSField ∞ x = _
   exact Tensor0SField.toRS0_eq (n := (∞ : WithTop ℕ∞))
@@ -120,7 +120,7 @@ theorem lowerCc_riemannianFiberNormSq (g : SmoothRiemannianMetric I M) (r s : �
       riemannianFiberNormSq (I := I) (M := M) g r s x (T.toSection x) := by
   rw [riemannianFiberNormSq_eq_tensorInnerPointwise,
     riemannianFiberNormSq_eq_tensorInnerPointwise, lowerCc_apply,
-    inner_toRS0 (I := I) (M := M) g (r + s) x]
+    tensorInnerPointwise_toRS0_eq_covariantTensorInnerPointwise (I := I) (M := M) g (r + s) x]
   exact (tensorInnerPointwise_eq_liftedTensorSection_inner
     (I := I) (M := M) g r s T.toSection T.toSection x).symm
 

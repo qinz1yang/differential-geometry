@@ -91,7 +91,7 @@ theorem edge_plateau_mem_nhds (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
   filter_upwards [hball, hpre, hhpre] with q' h1 h2 h3
   exact ⟨h1, h2, h3⟩
 
-theorem edge_cutoff_eq_one_BBP (hΔ : 0 < Δ) (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
+theorem edge_cutoff_eq_one (hΔ : 0 < Δ) (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     (hq : letI := inducedMetricSpace S.completion.metric;
       dist q j.1 < 100 * Δ * S.rho j.1)
     (hη : |S.edgeEta j.1 q| < 6 * Δ) (hh : S.edgeHeightRaw q < 6 * Δ) :
@@ -117,7 +117,7 @@ theorem edgeKappa_boundaryOriginalMap_eventuallyEq (hΔ : 0 < Δ) (j : S.EdgeIdx
   let _ := inducedMetricSpace S.completion.metric
   let _ := S.completion.complete
   filter_upwards [S.edge_plateau_mem_nhds j hq hη hh] with q' hq'
-  have hcut := S.edge_cutoff_eq_one_BBP hΔ j hq'.1 hq'.2.1 hq'.2.2
+  have hcut := S.edge_cutoff_eq_one hΔ j hq'.1 hq'.2.1 hq'.2.2
   have hblk := (S.edgeBlock_boundaryOriginalMap j q'.val).1
   rw [hcut, mul_one, S.edgeCoordW_val] at hblk
   have hr := S.rho_pos j.1
@@ -140,7 +140,7 @@ theorem four_le_distanceToBoundary_of_edge_plateau (hΛ : 0 ≤ Λ) (hΔ : 0 < �
     ENNReal.ofReal 4 ≤ distanceToBoundary W g q.val := by
   have hne : (.inr (.inr (.inl j)) : S.IntTag) ≠ S.scaleTag := by
     simp [scaleTag]
-  have hcut := S.edge_cutoff_eq_one_BBP hΔ j hq hη hh
+  have hcut := S.edge_cutoff_eq_one hΔ j hq hη hh
   have hslot : S.boundaryOriginalMap q.val (Sum.inl (.inr (.inr (.inl j)))) =
       S.interiorMapOn q (.inr (.inr (.inl j))) := by
     change S.intSlotW (.inr (.inr (.inl j))) q.val = _
@@ -204,7 +204,7 @@ theorem edge_plateau_cutoff (j : S.EdgeIdx) {q' : W.pieceInterior ⊤}
   have h := C.toChain.cutoff_bindings.2.1.2.2.1 q' ⟨j.1, hj, hq, hη, hh⟩
   have e1 : C.toChain.stage (1 : Fin 3).castSucc q'.val = C.toChain.g₁ q'.val := rfl
   exact (congrArg ((actualSlots S).cutoff 1)
-    (e1.trans (C.toChain.g₁_apply_V2_BAUGD q'.val))).trans h
+    (e1.trans (C.toChain.g₁_apply_of_augmentedPlane q'.val))).trans h
 
 include C in
 theorem chain_c_zero_pos : 0 < c 0 := by
@@ -257,7 +257,7 @@ theorem edgeKappa_mvfderiv_eq (j : S.EdgeIdx) {q : W.pieceInterior ⊤}
     hFd.comp q (mdifferentiableAt_val W q)
   have f1 := mvfderiv_comp_val W _ q hFd u
   have f2 := mvfderiv_clm_comp_BDFB (S.edgeKappa j) hFv u
-  have f3 := mvfderiv_congr_BDFB
+  have f3 := mvfderiv_apply_congr_of_eventuallyEq
     (S.edgeKappa_boundaryOriginalMap_eventuallyEq hΔ j hq hη hh) u
   exact (congrArg (S.edgeKappa j) f1).symm.trans (f2.symm.trans f3)
 

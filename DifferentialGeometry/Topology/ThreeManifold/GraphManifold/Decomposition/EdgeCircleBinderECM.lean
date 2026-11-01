@@ -13,13 +13,13 @@ open scoped Manifold ContDiff Topology
 
 universe u
 
-local instance diskChartsBinder_ECM : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
+local instance diskChartsClosedCellTwo : ChartedSpace (EuclideanHalfSpace 2) (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellChartedSpaceSucc 1
 
-local instance diskSmoothBinder_ECM : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
+local instance diskSmoothClosedCellTwo : IsManifold (𝓡∂ 2) ∞ (ClosedCell 2) :=
   DifferentialGeometry.Topology.Handle.closedCellIsManifold 1
 
-local instance closedCellNonemptyBinder_ECM : Nonempty (ClosedCell 2) :=
+local instance closedCellTwoNonempty : Nonempty (ClosedCell 2) :=
   ⟨closedCellCenter 2⟩
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
@@ -81,7 +81,7 @@ theorem contMDiff_projCircle (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) :
     ContMDiff W.model (𝓡 1) ∞ (projCircle (P := P) hg) :=
   (circleDiffeo hg).symm.contMDiff.comp (contMDiff_projOpen hg)
 
-theorem projCircle_eq_iff_ECM {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g}
+theorem projCircle_eq_iff {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g}
     {y : underCircle hg} {z : Circle} :
     projCircle hg y = z ↔ P.proj y.1 = g z := by
   unfold projCircle
@@ -172,10 +172,10 @@ theorem surjective_mfderiv_totalProj (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) �
   rw [hcomp, ContinuousLinearMap.coe_comp]
   exact (surjective_mfderiv_projCircle hg _).comp hbij.surjective
 
-theorem totalProj_eq_iff_ECM {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g} {x : TotalC hg}
+theorem totalProj_eq_iff {hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g} {x : TotalC hg}
     {z : Circle} :
     totalProj hg x = z ↔ P.proj ⟨x.1, P.total_mem_source x⟩ = g z :=
-  projCircle_eq_iff_ECM
+  projCircle_eq_iff
 
 theorem mem_total_of_mem_disk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Circle}
     {x : W.Carrier}
@@ -183,7 +183,7 @@ theorem mem_total_of_mem_disk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {
     P.sublevelFn (isOpen_range_circleBase hg) (isCompact_range_circleBase hg) x ≤
       P.level := by
   obtain ⟨y, ⟨hy1, hy2⟩, rfl⟩ := hx
-  rw [sublevelFn_le_iff_ECM]
+  rw [sublevelFn_le_iff]
   exact ⟨mem_overOpen.mpr ⟨y.2, by rw [show (⟨y.1, y.2⟩ : P.source) = y from rfl, hy1]; exact
     ⟨z, rfl⟩⟩, by rw [heightExt_apply]; exact hy2⟩
 
@@ -204,7 +204,7 @@ theorem contMDiff_liftDisk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z :
     (hφ : range φ = Subtype.val '' {y : P.source | P.proj y = g z ∧ P.height y ≤ P.level})
     (hφs : ContMDiff (𝓡∂ 2) W.model ∞ φ) :
     ContMDiff (𝓡∂ 2) (𝓡∂ 3) ∞ (liftDisk hg hφ) :=
-  P.contMDiff_total_iff_ECM.mpr hφs
+  P.contMDiff_total_iff.mpr hφs
 
 theorem range_liftDisk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Circle}
     {φ : ClosedCell 2 → W.Carrier}
@@ -217,14 +217,14 @@ theorem range_liftDisk (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) {z : Cir
     rw [hφ] at hw
     obtain ⟨y, ⟨hy1, -⟩, hyw⟩ := hw
     change totalProj hg (liftDisk hg hφ w) = z
-    rw [totalProj_eq_iff_ECM]
+    rw [totalProj_eq_iff]
     have : (⟨(liftDisk hg hφ w).1, P.total_mem_source _⟩ : P.source) = y :=
       Subtype.ext hyw.symm
     rw [this]
     exact hy1
   · intro hx
     have hx' : totalProj hg x = z := hx
-    rw [totalProj_eq_iff_ECM] at hx'
+    rw [totalProj_eq_iff] at hx'
     have hmem : x.1 ∈ range φ := by
       rw [hφ]
       exact ⟨⟨x.1, P.total_mem_source x⟩, ⟨hx',
@@ -395,7 +395,7 @@ theorem mfderiv_exp_angle_ne_zero (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ 
 
 def ofUnder (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (z : underCircle hg)
     (h : P.height z.1 ≤ P.level) : TotalC hg :=
-  ⟨z.1.1, sublevelFn_le_iff_ECM.mpr ⟨mem_overOpen.mpr ⟨z.1.2, z.2⟩,
+  ⟨z.1.1, sublevelFn_le_iff.mpr ⟨mem_overOpen.mpr ⟨z.1.2, z.2⟩,
     (P.heightExt_apply z.1).trans_le h⟩⟩
 
 theorem toUnder_ofUnder (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (z : underCircle hg)
@@ -409,7 +409,7 @@ theorem exists_boundaryCurve (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x
       mfderiv 𝓘(ℝ, ℝ) (𝓡 1) (totalProj hg ∘ γ) 0 ≠ 0 := by
   set y : underCircle hg := toUnder hg x with hy
   have hlevel : P.height y.1 = P.level :=
-    (P.heightExt_apply y.1).symm.trans (P.total_isBoundaryPoint_iff_ECM.mp hx)
+    (P.heightExt_apply y.1).symm.trans (P.total_isBoundaryPoint_iff.mp hx)
   obtain ⟨θ, hθ, hev⟩ := DifferentialGeometry.Manifold.BoundaryTangentFlow.exists_local_angle
     (I := W.model) (projCircle hg) (contMDiff_projCircle hg) y
   have hHs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun q : underCircle hg => P.height q.1) :=
@@ -465,7 +465,7 @@ theorem exists_boundaryCurve (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x
     (congrArg Prod.snd (hQγ s)).trans hlevel
   let γ : ℝ → TotalC hg := fun s => ofUnder hg (γ' s) (le_of_eq (hHγ s))
   have hγsm : ContMDiff 𝓘(ℝ, ℝ) (𝓡∂ 3) ∞ γ := by
-    rw [P.contMDiff_total_iff_ECM]
+    rw [P.contMDiff_total_iff]
     exact (contMDiff_subtype_val (U := P.source)).comp
       ((contMDiff_subtype_val (U := underCircle hg)).comp hγ'sm)
   have hγ0 : γ 0 = x := by
@@ -474,7 +474,7 @@ theorem exists_boundaryCurve (hg : IsSmoothEmbedding (𝓡 1) (𝓡 1) ∞ g) (x
     rw [hγ'0]
     rfl
   refine ⟨γ, hγsm, hγ0, fun s => ?_, ?_⟩
-  · rw [P.total_isBoundaryPoint_iff_ECM]
+  · rw [P.total_isBoundaryPoint_iff]
     exact (P.heightExt_apply (γ' s).1).trans (hHγ s)
   · have hφ : ∀ s, (totalProj hg ∘ γ) s = projCircle hg (γ' s) := fun s => rfl
     have hev' : ∀ᶠ s in 𝓝 (0 : ℝ), Circle.exp (θ y + σ s) = projCircle hg (γ' s) := by

@@ -14,7 +14,7 @@ open scoped ContDiff
 
 namespace DifferentialGeometry.Topology.Manifold
 
-theorem mapsTo_of_injective_of_fix_compl {X : Type*} {f : X → X}
+theorem mapsTo_of_injective_of_eqOn_compl {X : Type*} {f : X → X}
     (hf : Function.Injective f) {K U : Set X} (hKU : K ⊆ U)
     (hfix : ∀ x, x ∉ K → f x = x) : MapsTo f U U := by
   intro x hx
@@ -119,9 +119,9 @@ theorem exists_diffeomorph_family_extension [T2Space M]
   have hfixi (p : P) (z : N) (hz : z ∉ K) : (D p).symm z = z := by
     simpa only [hfix p z hz] using (D p).symm_apply_apply z
   have hmap (p : P) : MapsTo (D p) c.target c.target :=
-    mapsTo_of_injective_of_fix_compl (D p).injective hKs (fun z hz ↦ hfix p z hz)
+    mapsTo_of_injective_of_eqOn_compl (D p).injective hKs (fun z hz ↦ hfix p z hz)
   have hmapi (p : P) : MapsTo (D p).symm c.target c.target :=
-    mapsTo_of_injective_of_fix_compl (D p).symm.injective hKs (fun z hz ↦ hfixi p z hz)
+    mapsTo_of_injective_of_eqOn_compl (D p).symm.injective hKs (fun z hz ↦ hfixi p z hz)
   have hF := contMDiff_extendById_of_contMDiff_of_mapsTo c e.contMDiffOn_invFun
     e.contMDiffOn_toFun hD hmap hK hKs (fun p z hz ↦ hfix p z hz)
   have hG := contMDiff_extendById_of_contMDiff_of_mapsTo c e.contMDiffOn_invFun

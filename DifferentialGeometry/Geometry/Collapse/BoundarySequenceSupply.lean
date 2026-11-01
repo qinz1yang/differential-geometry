@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryMemberModel
-import DifferentialGeometry.Geometry.Collapse.BoundaryPacketRestBFR
+import DifferentialGeometry.Geometry.Collapse.BoundaryCollarResidual
 import DifferentialGeometry.Geometry.Collapse.BoundaryPacketsOutBFRSeqIdx
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceStageOrder
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceRealization
@@ -21,10 +21,10 @@ structure BoundaryAnalyticSupply (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEarlyD
     (B : ∀ n, NearlyCuspidalBoundary (W n) (g n) K (boundaryCounterexampleRatio D.δStar (n + 1)))
     where
   models : ∀ n, BoundaryCuspModel (W n) (g n) (B n)
-  thresholds : BoundaryThresholdsV2 D
-  valid : PartialBoundaryThresholdValidityV3_BQ2 K D thresholds
+  thresholds : BoundaryThresholdsWithDetailedErrors D
+  valid : PartialBoundaryThresholdValidityWithCollarBounds K D thresholds
   outputs : BoundaryProducerOutputs D
-  family : @PartialBoundaryFamilyAtSeqV3_BQ2 K A D (fun n => (models n).W₀)
+  family : @PartialBoundaryFamilyAtSeqWithProducerOutputs K A D (fun n => (models n).W₀)
     (fun n => (models n).connected₀) (fun n => (models n).g₀) (fun n => (models n).B₀) thresholds
     outputs
 
@@ -52,14 +52,14 @@ theorem standing_models (S : BoundaryAnalyticSupply K A D W g B)
         (boundaryCounterexampleRatio D.δStar (n + 1)) ∧
       curvatureDerivativesControlled (S.models n).g₀ K A
         (boundaryCounterexampleRatio D.δStar (n + 1)) :=
-  ⟨BoundaryModel.boundaryVolumeCollapsed_iff_BQ3.mpr (hs n).1,
-    BoundaryModel.curvatureDerivativesControlled_iff_BQ3.mpr (hs n).2⟩
+  ⟨BoundaryModel.boundaryVolumeCollapsed_iff.mpr (hs n).1,
+    BoundaryModel.curvatureDerivativesControlled_iff.mpr (hs n).2⟩
 
 theorem exists_packet_rest (S : BoundaryAnalyticSupply K A D W g B)
-    (R : BoundaryRegisterV2 D S.thresholds) :
+    (R : BoundaryRegisterWithRefinedErrors D S.thresholds) :
     ∃ N : ℕ, R.tail ≤ N ∧ ∀ n : ℕ, N ≤ n →
       letI := (S.models n).connected₀
-      ∃ Pk : BoundaryExportPacket (S.models n).W₀ (S.models n).g₀ K A
+      ∃ Pk : BoundaryCollarWithProductOrSeparation (S.models n).W₀ (S.models n).g₀ K A
           (boundaryCounterexampleRatio D.δStar (n + 1))
           (cuspTolerance (closedβV3 R.later.split.β₁ R.later.excl 1) R.cuspQuality
             R.cuspQuality),

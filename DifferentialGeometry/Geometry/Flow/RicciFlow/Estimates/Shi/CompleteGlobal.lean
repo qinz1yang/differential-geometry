@@ -45,7 +45,7 @@ private theorem nablaKRm04Field_timeShift
   | succ k ih => simp only [nablaKRm04Field_succ, ih, timeShift_family_connection]
 
 omit [I.Boundaryless] [SigmaCompactSpace M] in
-private theorem nablaKRm04NormSqIntrinsic_timeShift
+private theorem nablaKRm04NormSqIntrinsic_timeShift'
     {D : RealTimeInterval} (S : SolutionOn (I := I) (M := M) D) (τ : Real) (k : ℕ)
     (s : Real) (x : M) :
     nablaKRm04NormSqIntrinsic (I := I) (S.timeShift τ) k s x =
@@ -101,7 +101,7 @@ theorem nablaKRm04NormSqIntrinsic_timeShiftSolution
     nablaKRm04NormSqIntrinsic (I := I) (timeShiftSolution (I := I) S τ) k s x =
       nablaKRm04NormSqIntrinsic (I := I) S k (s + τ) x := by
   unfold timeShiftSolution
-  rw [nablaKRm04NormSqIntrinsic_cast, nablaKRm04NormSqIntrinsic_timeShift]
+  rw [nablaKRm04NormSqIntrinsic_cast, nablaKRm04NormSqIntrinsic_timeShift']
 
 end Shift
 

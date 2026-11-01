@@ -91,7 +91,7 @@ theorem metricRm04StdAt_pos_of_metricCurvatureOperatorRankAt_eq_three_of_nonnega
       rw [← hdiag_eq]
       exact hRrank
     have hdiag_ne' : ∀ j, Rmat j j ≠ 0 :=
-      diagonal_rank_three_nonzero (fun j => Rmat j j) hdiag_rank
+      diagonal_apply_ne_zero_of_rank_eq_three (fun j => Rmat j j) hdiag_rank
     exact hdiag_ne' i hi
   have hdiag_pos : ∀ i, 0 < Rmat i i := fun i =>
     lt_of_le_of_ne (hdiag_nonneg i) (Ne.symm (hdiag_ne i))

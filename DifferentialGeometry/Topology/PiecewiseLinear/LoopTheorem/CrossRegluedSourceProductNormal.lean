@@ -391,7 +391,7 @@ private theorem boundary_crossing_image_linearEquiv {M A B : Set E} {x : E}
       (y ∈ e '' B ↔ e (h (e.symm y)) ∈ Q.map e.toLinearMap ∧
         0 ≤ ℓ (e.symm (e (h (e.symm y)))))
     simpa only [e.image_eq_preimage_symm, mem_preimage, Function.comp_apply,
-      mem_map_continuousLinearEquiv, e.symm_apply_apply] using hy
+      mem_map_continuousLinearEquiv_iff, e.symm_apply_apply] using hy
 
 omit [FiniteDimensional ℝ E] in
 private theorem normal_double_crossing_postcomp_linearEquiv {f : E → F} {P : Set E}
@@ -464,7 +464,7 @@ private theorem vertical_segment (b : ℝ) :
     simp [AffineMap.lineMap_apply, vsub_eq_sub, vadd_eq_add]
 
 open Classical in
-theorem exists_vertical_complex (b : ℝ) :
+theorem exists_vertical_segment_complex (b : ℝ) :
     ∃ K : Geometry.SimplicialComplex ℝ (EuclideanSpace ℝ (Fin 3)),
       K.faces.Finite ∧ IsCombinatorialManifoldWithBoundary 1 K ∧
         K.space = spliceEmbedding '' ({((0 : ℝ), b)} ×ˢ Icc (0 : ℝ) 1) ∧
@@ -504,8 +504,8 @@ theorem crossingProductCell_exists_singular_complex :
             doublePointSet (⇑crossingProductCell) crossingProductCell.domain ∩
               frontier crossingProductSide := by
   classical
-  obtain ⟨K, hKfin, hKman, hKspace, hKbd⟩ := exists_vertical_complex 0
-  obtain ⟨L, hLfin, hLman, hLspace, hLbd⟩ := exists_vertical_complex 3
+  obtain ⟨K, hKfin, hKman, hKspace, hKbd⟩ := exists_vertical_segment_complex 0
+  obtain ⟨L, hLfin, hLman, hLspace, hLbd⟩ := exists_vertical_segment_complex 3
   let _ : Finite K.faces := hKfin.to_subtype
   let _ : Finite L.faces := hLfin.to_subtype
   have hdis : Disjoint K.space L.space := by

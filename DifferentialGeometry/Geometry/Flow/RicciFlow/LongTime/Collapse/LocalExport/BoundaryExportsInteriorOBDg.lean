@@ -78,7 +78,7 @@ theorem exists_boundaryGeometricExports74_A4_rim3_interior
   have hβ2' : β 2 < 1 / 1000000 := by linarith
   have hγ34 : γ ≤ 3 / 4 := by linarith
   obtain ⟨Bs, WF, hBs⟩ := C.exists_boundaryGaf02BasesV2b_edgeParent hβ2 hγ hd hK hn hμ hτ hσc
-    hbA C.validity.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1
+    hbA C.validity.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1
   obtain ⟨Z⟩ := C.exists_boundaryZeroDomains WF hεr he hrd hrd4 hrdc hprem hθ
   obtain ⟨Kc, -⟩ := C.exists_boundaryCompactSlimChoice_clauses WF Z hεr hrd hrd4 hrdc
     hprem hθ
@@ -98,7 +98,7 @@ theorem exists_boundaryGeometricExports74_A4_rim3_interior
     hτ hσc hn' hT hσs hσs1 hb hs hβ2' hσL hbη h3b hbH hLΛ hμΔ h3βc hγ0 hγ34 hC her hG6 hG6c, ?_⟩
   change Bs.edgeParent ⊆ _
   rw [hBs]
-  exact C.edgeParentSet_subset_interior C.validity.c_two_lt_E4 hC
+  exact C.edgeParentSet_subset_interior C.validity.c_two_lt_one_hundred_thousandth hC
 
 end BoundaryGaf02ChainE
 

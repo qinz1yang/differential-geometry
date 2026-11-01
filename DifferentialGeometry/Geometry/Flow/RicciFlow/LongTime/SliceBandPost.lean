@@ -98,7 +98,7 @@ theorem postStage_eq_castSucc (i : Fin (F.tower.history n).toHistory.eventCount)
   exact congrArg (F.tower.history n).toHistory.stage
     (activeStage_eq_castSucc _ i hs h0 h1)
 
-theorem postMetric_heq_flow_TG (i : Fin (F.tower.history n).toHistory.eventCount) {s : ℝ}
+theorem postMetric_heq_event_incoming_flow (i : Fin (F.tower.history n).toHistory.eventCount) {s : ℝ}
     (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) :
     HEq (postMetric F.observation s)
@@ -144,7 +144,7 @@ def postSliceMetric (s : ℝ) :
 theorem postSliceMetric_heq {s : ℝ} (h0 : (F.tower.history n).toHistory.time i.castSucc ≤ s)
     (h1 : s < (F.tower.history n).toHistory.time i.succ) :
     HEq (postSliceMetric F n B s) (B.sliceMetric s) :=
-  scaleMetric_heq (postStage_eq_castSucc F n i h0 h1) (postMetric_heq_flow_TG F n i h0 h1)
+  scaleMetric_heq (postStage_eq_castSucc F n i h0 h1) (postMetric_heq_event_incoming_flow F n i h0 h1)
     _ _
 
 theorem range_postSliceChart {s : ℝ}

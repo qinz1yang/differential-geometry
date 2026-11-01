@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Boundary.EndpointCollars
+import DifferentialGeometry.Geometry.Boundary.BoundaryLevelCollars
 import DifferentialGeometry.Topology.Ehresmann.SmoothCompletionCharts
 import DifferentialGeometry.Topology.Manifold.SmoothOpenCover
 

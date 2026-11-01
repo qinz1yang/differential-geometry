@@ -110,21 +110,21 @@ def faceLayer (circ : CircleRegion W) :
   face_disjoint f f' hne hs ht := by
     refine catImage_disjoint Rw V vlink (fun h => hne ((catEquiv V).injective h))
       (fun c b hcb => hs c b ⟨?_, ?_⟩) (fun c b hcb => ht c b ⟨?_, ?_⟩)
-    · exact (kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.1
-    · exact (kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.2
-    · exact (kindOf_torusSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.1
-    · exact (kindOf_torusSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.2
+    · exact (kindOf_sphereSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.1
+    · exact (kindOf_sphereSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.2
+    · exact (kindOf_torusSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.1
+    · exact (kindOf_torusSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 hcb.2
   face_external f i h := by
-    have hf := (kindOf_external_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
+    have hf := (kindOf_external_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
     refine ⟨?_, ?_⟩
     · rw [hf]
       exact catImage_xEntry Rw V vlink O olink i
     · rw [hf]
       rfl
   external_face i := ⟨(catEquiv V).symm (xEntry Rw V vlink O olink i),
-    (kindOf_external_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
+    (kindOf_external_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
   face_torusSeam f c b h := by
-    have hf := (kindOf_torusSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
+    have hf := (kindOf_torusSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
     refine ⟨?_, ?_⟩
     · rw [hf]
       refine (catImage_tEntry Rw V vlink c b).trans ?_
@@ -138,11 +138,11 @@ def faceLayer (circ : CircleRegion W) :
       rfl
   torusSeam_face c b k hk := by
     refine ⟨(catEquiv V).symm (tEntry Rw V vlink c b), ?_,
-      (kindOf_torusSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
+      (kindOf_torusSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
     rw [Equiv.apply_symm_apply]
     exact Option.some_injective _ hk
   face_sphereSeam f c b h := by
-    have hf := (kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
+    have hf := (kindOf_sphereSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).1 h
     refine ⟨?_, ?_⟩
     · rw [hf]
       refine (catImage_sEntry Rw V vlink c b).trans ?_
@@ -158,7 +158,7 @@ def faceLayer (circ : CircleRegion W) :
     by
       rw [Equiv.apply_symm_apply]
       rfl,
-    (kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
+    (kindOf_sphereSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)).2 (Equiv.apply_symm_apply _ _)⟩
 
 theorem exists_sSideParam (c : Fin Rw.sphereCount) (b : Bool) :
     ∃ ψ : ClosureSphere.{u} →
@@ -233,9 +233,9 @@ def seamFacesLink (circ : CircleRegion W) :
   faceEquiv := catEquiv V
   faceEquiv_owner _ := rfl
   face_image _ := rfl
-  kind_sphere := kindOf_sphereSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
-  kind_torus := kindOf_torusSeam_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
-  kind_external := kindOf_external_iff_GSF (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
+  kind_sphere := kindOf_sphereSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
+  kind_torus := kindOf_torusSeam_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
+  kind_external := kindOf_external_iff (Rw := Rw) (V := V) (vlink := vlink) (O := O) (olink := olink)
 
 end Assembly
 

@@ -15,8 +15,8 @@ universe u
 variable {W : CompactCarrier.{u}} [connectedW : ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem BoundaryExportPacket.one_le_rank_of_small_scale
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.one_le_rank_of_small_scale
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ x, 0 < ρ x) (βs : ℕ → ℝ)
     (γ L : ℝ) (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)
@@ -32,8 +32,8 @@ theorem BoundaryExportPacket.one_le_rank_of_small_scale
     ((inducedMetricSpace g).rescale (ρ ((P.cusp.collar i).toFun q))⁻¹ (inv_pos.mpr (hρ _)))
     ((P.cusp.collar i).toFun q) βs 3 1 (by norm_num) hs
 
-theorem BoundaryExportPacket.zeroBall_disjoint_enlargedCollar_96
-    (P : BoundaryExportPacket W g K A w₀ ε)
+theorem BoundaryCollarWithProductOrSeparation.zeroBall_disjoint_enlargedCollar_of_small_scale
+    (P : BoundaryCollarWithProductOrSeparation W g K A w₀ ε)
     (i : Fin P.cusp.count) (ρ : W.Carrier → ℝ) (hρ : ∀ y, 0 < ρ y) (βs : ℕ → ℝ)
     (γ L : ℝ) (hβ : 0 < βs 1) (hβγ : βs 1 < γ) (hγ1 : γ < 1) (hL : 0 ≤ L)
     (hδβ : w₀ ≤ βs 1 ^ 2 / 1000) (hεβ : ε ≤ βs 1 ^ 2 / 1000)

@@ -44,7 +44,7 @@ theorem exists_backwardPointTrace_of_survivor_maps (H : ObservedHistory.{u})
       crossing := fun i hi hl => hcross i hi hl z }
   exact ⟨tr0.restrictFirst (H.activeStage_mono hav) (H.activeStage_mono hvt), rfl⟩
 
-theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L :
+theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball :
     ∃ D : ℝ, 0 < D ∧ ∀ (H : ObservedHistory.{u}) (t : Icc (0 : ℝ) H.horizon)
       {R θ t₀ qs qW L : ℝ} (hR : 0 < R) {eps C1 C2 : ℝ} (_ : qs ≤ R * qW) (_ : 0 < L)
       {W : TopologicalSpace.Opens (H.stageAt t).Carrier}
@@ -114,7 +114,7 @@ theorem exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L :
   rw [← hs1] at key
   exact key
 
-theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
+theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_map_blocks :
     ∃ D : ℝ, 0 < D ∧ ∀ {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).horizon}
       {ys : ∀ n, ((Hs n).stageAt (ts n)).Carrier} {R : ℕ → ℝ} {hR : ∀ n, 0 < R n} {τ c : ℕ → ℝ}
       {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
@@ -178,7 +178,7 @@ theorem exists_eventually_neckAlternatives_or_isCompact_of_survivor_blocks_P6L :
             riemannianEDistOf (h k n s) z w <
               ENNReal.ofReal (C / Real.sqrt (metricScalarAt (h k n s) z))) ∨
           IsCompact (connectedComponent z) := by
-  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_or_isCompact_of_survivor_maps_P6L.{u}
+  obtain ⟨D, hD, hB6⟩ := exists_neckAlternatives_or_isCompact_of_survivor_maps_on_ball.{u}
   refine ⟨D, hD, ?_⟩
   intro Hs ts ys R hR τ c W h hτ hcτ hWset hcur hsurv hlow qs E eps C1 C2 C qW heps hC1 hC0
     hqs hqWsq hwit hE k
@@ -253,7 +253,7 @@ variable {Hs : ℕ → ObservedHistory.{u}} {ts : ∀ n, Icc (0 : ℝ) (Hs n).ho
   {W : ∀ (_ : ℕ) (n : ℕ), TopologicalSpace.Opens ((Hs n).stageAt (ts n)).Carrier}
   {h : ∀ k n, ℝ → SmoothRiemannianMetric ThreeModel (W k n)}
 
-theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k, 0 < τ k)
+theorem eventually_abs_derivWithin_scalar_le_of_survivor_map_blocks (hτ : ∀ k, 0 < τ k)
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
         ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 3 : ℕ) : ℝ))
@@ -304,7 +304,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k
   have hst : (ts n : ℝ) + s / R n < ts n := by
     have := div_neg_of_neg_of_pos hs.2 (hR n)
     linarith
-  refine abs_derivWithin_scalar_le_of_survivor_maps_of_lt_P6L (Hs n) (ts n) (t₀ := ts n) (hR n)
+  refine abs_derivWithin_scalar_le_of_survivor_maps_of_lt_local (Hs n) (ts n) (t₀ := ts n) (hR n)
     hCt (hqD n) a ha fs hfs hp ?_ ⟨hs.1, hs.2.le⟩ hst
     (fun hv => lt_of_le_of_ne (ObservedHistory.activeStage_time_le _ _)
       fun heq => hne _ heq.symm) z hz
@@ -321,7 +321,7 @@ theorem eventually_abs_derivWithin_scalar_le_of_survivor_blocks_P6L (hτ : ∀ k
   rw [htr] at hw
   exact hw
 
-theorem survivor_blocks_scalar_le_at_distance_P6L
+theorem survivor_blocks_scalar_le_at_distance_of_survivor_maps
     (hWset : ∀ k : ℕ, ∀ᶠ n in atTop, (W k n : Set ((Hs n).stageAt (ts n)).Carrier) =
       riemannianBallOf (scaleMetric (R n) (hR n)
         ((Hs n).stageMetric ((Hs n).activeStage (ts n)) (ts n))) (ys n) ((k + 3 : ℕ) : ℝ))

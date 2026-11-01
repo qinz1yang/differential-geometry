@@ -67,15 +67,15 @@ theorem row_complete {cadj : ℝ}
         (Subtype.val '' interior (Subtype.val ⁻¹' K₃.carrier : Set C.slimBs) ∩
           C.slimFacePoints))
     (hK : 5 ≤ K) (hcpt : IsCompact (C.edgeA K₃ Δ)) :
-    type_of% (C.fdc04_row_FD4 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+    type_of% (C.zero_slim_edge_pieces A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hK hcpt) ∧
-    type_of% (C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
+    type_of% (C.edge_compact_domain_and_corner_properties A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF
       hDreg hdD hcpt) ∧
     type_of% (circle_remainder_row P C A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγ hγ1 hγc hγc1
       hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt) :=
-  ⟨C.fdc04_row_FD4 A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
+  ⟨C.zero_slim_edge_pieces A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hK hcpt,
-    C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
+    C.edge_compact_domain_and_corner_properties A hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD
       hcpt,
     circle_remainder_row P C A hβ hd hεr hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγ hγ1 hγc hγc1 hβc1 K₃ D₃
       hD hKs hKF hDreg hdD hcpt⟩

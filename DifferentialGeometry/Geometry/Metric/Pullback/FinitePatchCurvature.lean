@@ -31,14 +31,14 @@ def finitePatchDiffeomorph (Φ : PartialDiffeomorph I J M N s) :
   right_inv y := Subtype.ext (Φ.right_inv' y.property)
   contMDiff_toFun := by
     intro x
-    apply Metric.contMDiffAt_to_open_subtype
+    apply Metric.contMDiffAt_of_contMDiffAt_comp_subtypeVal
     change ContMDiffAt I J s
       (fun y : (⟨Φ.source, Φ.open_source⟩ : Opens M) => Φ (y : M)) x
     rw [contMDiffAt_subtype_iff]
     exact Φ.contMDiffOn.contMDiffAt (Φ.open_source.mem_nhds x.property)
   contMDiff_invFun := by
     intro y
-    apply Metric.contMDiffAt_to_open_subtype
+    apply Metric.contMDiffAt_of_contMDiffAt_comp_subtypeVal
     change ContMDiffAt J I s
       (fun x : (⟨Φ.target, Φ.open_target⟩ : Opens N) => Φ.symm (x : N)) y
     rw [contMDiffAt_subtype_iff]

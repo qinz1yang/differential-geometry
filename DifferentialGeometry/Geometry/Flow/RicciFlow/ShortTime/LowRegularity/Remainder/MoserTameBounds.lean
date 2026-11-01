@@ -627,7 +627,7 @@ theorem HasMoserTameBounds.inverseMetricDifferenceSlot
         slotInsertEndoCc (I := I) (M := M) g 0
           (metricComparisonEndomorphismField (I := I) (M := M) g g) := by
     rw [sharpFlatEndoCc_eq_insert_fullRaised (I := I) (M := M) g g₁,
-      fullRaised_split (I := I) (M := M) g g₁,
+      metricComparisonEndomorphismField_diff_split (I := I) (M := M) g g₁,
       slotInsertEndomorphism_add (I := I) (M := M) g 0]
     abel
   refine HasMoserTameBounds.slotInsertEndomorphism (I := I) (M := M) k _ ?_
@@ -943,7 +943,7 @@ theorem HasMoserTameBounds.cometricDoublePairTraceCoefficient
   obtain ⟨C, hC0, happ⟩ := HasMoserTameBounds.operatorFieldComposition (I := I) (M := M) g 6 4 2
   refine ⟨fun n => C n * (S4 ^ 2 * A2 n + S2 ^ 2 * A4 n), S2 * S4, ?_⟩
   intro T g₁ P hpert
-  rw [lcvPair_eq (I := I) (M := M) g g₁]
+  rw [cometricDoublePairTraceCoefficient_eq_ccOperatorFieldComp_pureTrace (I := I) (M := M) g g₁]
   exact happ T A2 A4 S2 S4 _ _ (h2 T g₁ P hpert) (h4 T g₁ P hpert)
 
 theorem HasMoserTameBounds.movingMetricCurvatureDecompositionMonomialCoefficient

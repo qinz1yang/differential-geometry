@@ -37,12 +37,12 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M
   [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
   [T2Space M] [SigmaCompactSpace M]
 
-lemma real_ten_R2_bound {S AB A B C R2 : ℝ}
+lemma le_ten_mul_of_le_two_mul_add_two_mul {S AB A B C R2 : ℝ}
     (h1 : S ≤ 2 * AB + 2 * C) (h2 : AB ≤ 2 * A + 2 * B)
     (hA : A ≤ R2) (hB : B ≤ R2) (hC : C ≤ R2) : S ≤ 10 * R2 := by
   linarith
 
-lemma real_quarter_ten_bound {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS0 : 0 ≤ S) :
+lemma quarter_mul_le_ten_mul_of_le_ten_mul {S R2 : ℝ} (hS : S ≤ 10 * R2) (hS0 : 0 ≤ S) :
     (1 / 2 : ℝ) ^ 2 * S ≤ 10 * R2 := by
   nlinarith [hS, hS0]
 

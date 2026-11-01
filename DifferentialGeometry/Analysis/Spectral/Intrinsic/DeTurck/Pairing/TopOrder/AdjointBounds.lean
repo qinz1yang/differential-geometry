@@ -214,7 +214,7 @@ theorem fullMetricComparisonCoefficient_norm_bound
 
 omit [NeZero (Module.finrank Real E)] [I.Boundaryless]
   [BoundarylessManifold I M] [SigmaCompactSpace M] in
-lemma edge_app_le (g : SmoothRiemannianMetric I M)
+lemma riemannianFiberNormSq_operatorFieldApply_le_mul (g : SmoothRiemannianMetric I M)
     (r s : Nat) (Phi : SmoothCcTensor g r s)
     (W : SmoothCcTensor g 0 r) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 0 s x
@@ -257,7 +257,7 @@ theorem slotInsertionCoefficient_norm_bound
           ((operatorFieldApply (I := I) (M := M) g 2 2 Phi P).toSection x) := by
     simpa only [secondSlotInsertionCoefficient, Phi, P, iteratedCovGrad_zero] using hout
   rw [hout']
-  have happ := edge_app_le (I := I) (M := M) g 2 2 Phi P x
+  have happ := riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 2 Phi P x
   have hphi := fullMetricComparisonCoefficient_norm_bound (I := I) (M := M) g gm T htie hdelta hdelta0 hbound x
   have hp := riemannianFiberNormSq_iteratedCovGrad_domDomCongrSection
     (I := I) (M := M) g (Equiv.swap (0 : Fin 2) j) S 0 x
@@ -361,7 +361,7 @@ theorem slotInsertionCoefficient_covariantDerivative_bound (g : SmoothRiemannian
       A * riemannianFiberNormSq (I := I) (M := M) g 0 3 x
           ((iteratedCovGrad (I := I) g 0 2 1 T).toSection x) *
         riemannianFiberNormSq (I := I) (M := M) g 0 2 x (S.toSection x) := by
-    refine (edge_app_le (I := I) (M := M) g 2 3
+    refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 3
       (covGrad (I := I) (M := M) g 2 2 Phi) P x).trans ?_
     rw [hp0]
     exact mul_le_mul_of_nonneg_right hphi1
@@ -583,7 +583,7 @@ theorem metricComparisonRaiseCoefficient_bounds (g : SmoothRiemannianMetric I M)
     (fun _ => le_rfl) x
 
 omit [SigmaCompactSpace M] in
-lemma edge_extend2_one (g : SmoothRiemannianMetric I M)
+lemma riemannianFiberNormSq_covGrad_slotExtendIter_scale (g : SmoothRiemannianMetric I M)
     (T : SmoothCcTensor g 0 2) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g 2 5 x
         ((covGrad (I := I) (M := M) g 2 4
@@ -675,7 +675,7 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
   have hPhi1 : riemannianFiberNormSq (I := I) (M := M) g 2 5 x
       ((covGrad (I := I) (M := M) g 2 4 Phi).toSection x) = d ^ 2 * T1 := by
     simpa only [Phi, d, T1, iteratedCovGrad_succ, iteratedCovGrad_zero] using
-      edge_extend2_one (I := I) (M := M) g T x
+      riemannianFiberNormSq_covGrad_slotExtendIter_scale (I := I) (M := M) g T x
   have hprod : covGrad (I := I) (M := M) g 0 4
       (fourTensorProductCoefficient (I := I) (M := M) g A T) = U + V := by
     simpa only [fourTensorProductCoefficient, Phi, U, V] using
@@ -697,7 +697,7 @@ theorem topOrderPairingAdjoint_iteratedCovGrad_bound (g : SmoothRiemannianMetric
     (I := I) (M := M) g 0 5 x (U.toSection x) (V.toSection x)
   have hU : riemannianFiberNormSq (I := I) (M := M) g 0 5 x (U.toSection x) ≤
       d ^ 2 * Z * delta ^ 2 * T1 := by
-    refine (edge_app_le (I := I) (M := M) g 2 5
+    refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 5
       (covGrad (I := I) (M := M) g 2 4 Phi) A x).trans ?_
     rw [hPhi1]
     calc
@@ -792,7 +792,7 @@ theorem topOrderPairingAdjoint_norm_bound (g : SmoothRiemannianMetric I M) :
           ((fourTensorProductCoefficient (I := I) (M := M) g A T).toSection x) := by
     simpa only [topOrderPairingAdjointCoefficient, A, iteratedCovGrad_zero] using hout
   rw [hout']
-  refine (edge_app_le (I := I) (M := M) g 2 4 Phi A x).trans ?_
+  refine (riemannianFiberNormSq_operatorFieldApply_le_mul (I := I) (M := M) g 2 4 Phi A x).trans ?_
   rw [hPhi0]
   calc
     d ^ 2 * riemannianFiberNormSq (I := I) (M := M) g 0 2 x

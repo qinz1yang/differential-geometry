@@ -26,7 +26,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
   {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
 
-theorem LocalPacketsOnBFRZ.edgeB_collar_eligible_BC7C
+theorem LocalPacketsOnBFRZ.edgeB_collar_centres_no_euclideanSplitting
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz U₁ U₂ Ue₁ Ue₂ oM) {j : X} (hj : j ∈ F.edgeB.centres) :
     j ∈ Ue₁ ∧ ∀ x, dist x j < 100 * Δ * ρ j → x ∈ U₁ ∧
@@ -53,7 +53,7 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_twoStratum
     (hF1 : Δ / 10 ≤ F.edgeB.smoothing x / ρ x) (hF2 : F.edgeB.smoothing x / ρ x ≤ 10 * Δ) :
     x ∈ scaledSplittingStratum.{0, 0} ρ hρ β 2 :=
   F.edgeB.collar_two_stratum h3βc hβ2 hj hx hη hF1 hF2
-    ((F.edgeB_collar_eligible_BC7C hj).2 x hx).2
+    ((F.edgeB_collar_centres_no_euclideanSplitting hj).2 x hx).2
 
 theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle
     (F : LocalPacketsOnBFRZ X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
@@ -76,7 +76,7 @@ theorem LocalPacketsOnBFRZ.edgeB_collar_coveredByCircle
       (let c := F.circle.chart a ha
        letI := mX.rescale (ρ a)⁻¹ (inv_pos.mpr (hρ a))
        ‖c.coord x‖ < 2 * (1 + γ)) ∧ F.circle.cutoff a x = 1 := by
-  have hxU := ((F.edgeB_collar_eligible_BC7C hj).2 x hx).1
+  have hxU := ((F.edgeB_collar_centres_no_euclideanSplitting hj).2 x hx).1
   have h2 := F.edgeB_collar_twoStratum h3βc hβ2 hj hx hη hF1 hF2
   obtain ⟨a, ha, hsub, hxa, hc⟩ := F.toLocalPacketsOn.circle_chart_of_two hγ hxU h2
   exact ⟨hxU, a, ha, hsub, hxa, hc, F.circle.plateau a ha x (mem_ball.mpr hxa)⟩

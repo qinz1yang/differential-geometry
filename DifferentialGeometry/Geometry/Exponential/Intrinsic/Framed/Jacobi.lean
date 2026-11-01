@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Exponential.Variation.EndpointShape
+import DifferentialGeometry.Geometry.Exponential.Variation.BranchHessian
 
 set_option autoImplicit false
 

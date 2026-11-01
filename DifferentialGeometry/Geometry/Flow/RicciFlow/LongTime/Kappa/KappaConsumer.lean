@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaEndToEndC11Q4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Kappa.KappaSeedBlockSupply
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -50,7 +50,7 @@ theorem localKappaWideSupply_of_native_nodes {P : OrientedThreeStage.{u}} {g : P
     LocalKappaWideSupply F δ α N.params.neckRadius :=
   localKappaWideSupply_of_native_end N
     (weightedMinBoundEnd_of_nodeData N.params N.records Cderiv hnode)
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records Cderiv hure)
+    (seedRegularBlock_of_uniform_regular_block N.params N.records Cderiv hure)
     (fun A _ => ureBlockKappa_pos A) hδ hact hfine
 
 end DifferentialGeometry.RicciFlow.LongTime

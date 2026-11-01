@@ -167,7 +167,7 @@ theorem exists_normalized_neck_compact_side_exclusion_tolerance :
   let d' : DifferentialGeometry.Topology.SphereSeparation.SphereSides
       (range (fun q : Sphere 2 => nk.map (q, 0))) := hsphere.symm ▸ d
   have hd : d'.compactSide = d.compactSide := by
-    exact compactSide_cast hsphere.symm d
+    exact Topology.SphereSeparation.SphereSides.compactSide_cast hsphere.symm d
   apply hexclude eps (heps.trans (min_le_left _ _)) M g N.center nk d'
   intro x hx
   obtain ⟨δ', k', N', hc, hδ', hk'⟩ := hall x (hd ▸ hx)

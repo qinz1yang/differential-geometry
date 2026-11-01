@@ -73,7 +73,7 @@ theorem norm_mvfderiv_coord_le
   calc _ ≤ 2 / ρ i * Real.sqrt (g.inner x w w) := h
     _ = 2 * ((ρ i)⁻¹ * Real.sqrt (g.inner x w w)) := by ring
 
-theorem cgpGlobalMap_circle_eq_KA6_BAUGP
+theorem globalBlockMap_circleBlock_eq
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : P.circle.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) {y : X}
@@ -100,7 +100,7 @@ theorem cgpGlobalMap_circle_eq_KA6_BAUGP
     fun c u t => rfl
   rw [hy, scaledCutoffBlock, hinv, hsm, smul_smul, smul_smul, e1, e2]
 
-theorem tg_circle_tag_KA6_BAUGP
+theorem globalBlockMap_circleBlock_close_scaledCutoffBlock
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (j : P.circle.finite_centres.toFinset) {x : X}
@@ -133,9 +133,9 @@ theorem tg_circle_tag_KA6_BAUGP
   set ηi := circleCoord P i hi with hηi
   have hf : (fun y => globalBlockMap P P.zero y (.inl j)) =ᶠ[𝓝 x]
       fun y => ρ i • scaledCutoffBlock sj (circleCutoffBump : ℝ² → ℝ) (sj • ηj y) := by
-    filter_upwards [circle_cutoff_eventuallyEq_KA2_BAUGP P hj
+    filter_upwards [circleFamilyOn_cutoff_eventuallyEq P hj
       hxj] with y hy
-    exact cgpGlobalMap_circle_eq_KA6_BAUGP P j hri hy
+    exact globalBlockMap_circleBlock_eq P j hri hy
   have hηd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, ℝ²) ηj x :=
     ((circleCoord_contMDiffOn P hj).contMDiffAt
       (isOpen_ball.mem_nhds hxj)).mdifferentiableAt (by simp)
@@ -158,7 +158,7 @@ theorem tg_circle_tag_KA6_BAUGP
           mul_le_mul hA h2 (norm_nonneg _) zero_le_one
       _ = 2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := one_mul _
 
-theorem cgpGlobalMap_slim_eq_KA6_BAUGP
+theorem globalBlockMap_slimBlock_eq
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (j : P.slim.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (hΔ : 0 < Δ) {y : X}
@@ -176,7 +176,7 @@ theorem cgpGlobalMap_slim_eq_KA6_BAUGP
     field_simp
   rw [hy, sgpModelBlock_apply, hq, scalar_block_eq R _ _ η hR.ne']
 
-theorem cgpGlobalMap_zero_eq_KA6_BAUGP
+theorem globalBlockMap_zeroBlock_eq
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (k : P.zero.finite_centres.toFinset) {R : ℝ} (hR : 0 < R) (y : X) :

@@ -68,7 +68,7 @@ theorem sliceTangent_eq_comap_ofOrder (hk : k ≠ 0) {S : Set M} {x : M} (hx : x
       filter_upwards [hS, hsrc.filter_mono nhdsWithin_le_nhds] with t htS htsrc
       have h2 : c (f 0) ∈ A := by rw [hxf]; exact hxA
       exact A.vsub_mem_direction ((himage.apply_mem_iff htsrc).2 htS) h2
-    have hres := mem_of_hasDerivAt_of_eventually hclosed hderiv hmem
+    have hres := mem_of_hasDerivAt_of_eventually_sub_mem hclosed hderiv hmem
     have hfm : fderiv ℝ (fun t : ℝ => c (f t)) 0 =
         mfderiv 𝓘(ℝ, ℝ) 𝓘(ℝ, E) (fun t : ℝ => c (f t)) 0 := mfderiv_eq_fderiv.symm
     rw [hfm, hchain, hxf] at hres

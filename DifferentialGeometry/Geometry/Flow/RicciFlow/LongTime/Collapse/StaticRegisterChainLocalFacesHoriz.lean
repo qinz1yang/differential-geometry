@@ -31,8 +31,8 @@ section At
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
-  (edge : EDP04WholeDiskExitU74 (S.stagesAtZ B hT hεr A))
-  (final : FDC03ActualRemainderU74 (S.stagesAtZ B hT hεr A))
+  (edge : EdgeCutExitWithCharts (S.stagesAtZ B hT hεr A))
+  (final : CircleCutExitWithCharts (S.stagesAtZ B hT hεr A))
 
 theorem hconstH_atExit2
     (Fl : ((S.stagesAtZ B hT hεr A).rows
@@ -68,7 +68,7 @@ theorem hconstH_atExit2
     exact (IsEmpty.false b).elim
   · exact S.slimEnd_circleFibreConst B hT hεr A hK edge final en x y hx hy hxy
 
-theorem localFaces_horizontal_at_JN74
+theorem localFaces_horizontal
     (Rw : StageCutRows74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut)
     (hRw : Rw = (S.stagesAtZ B hT hεr A).rows
       (S.zsp04ExitAt B hT hεr A (S.zsp02SmoothExit74 hεr)
@@ -91,7 +91,7 @@ theorem localFaces_horizontal_at_JN74
         Rw.circle.cbase ∩ U = {c'' | c'' ∈ U ∧ ∀ f ∈ L, φ f c'' ≤ 0} := by
   subst hRw
   exact StageCutRows74.localFaces_horizontal _ F
-    (S.zeroFace_slim_relInt_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)) Fl
+    (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zsp02SmoothExit74 hεr)) Fl
     (fun x y hx hy hxy => S.hconstH_atExit2 B hT hεr A hK edge final Fl x y hx hy hxy)
     hx₀ hx₀F hnoE
 

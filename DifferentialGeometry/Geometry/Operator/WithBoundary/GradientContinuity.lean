@@ -110,8 +110,8 @@ private lemma g_inner_gradFun_gradFun_continuousOn_chart_source
   refine continuousOn_finsetSum _ (fun i _ => ?_)
   refine continuousOn_finsetSum _ (fun j _ => ?_)
   refine ContinuousOn.mul (ContinuousOn.mul ?_ ?_) ?_
-  · exact Analysis.Sobolev.WithBoundary.Equivalence.gradChartCoeffWithin_continuousOn_source (I := I) g α hf i
-  · exact Analysis.Sobolev.WithBoundary.Equivalence.gradChartCoeffWithin_continuousOn_source (I := I) g α hh j
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_gradChartCoeffWithin_source (I := I) g α hf i
+  · exact Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_gradChartCoeffWithin_source (I := I) g α hh j
   · exact Analysis.Parabolic.TensorSpectral.chartGramMatrix_entry_continuousOn_chartSource (I := I) g α i j
 
 theorem continuous_g_inner_gradFun_gradFun
@@ -181,7 +181,7 @@ private lemma gradChartCoeffWithin_family_continuousOn_goodSet
       (fun p : ℝ × M =>
         partialDerivWithin (E := E) (extChartAt I α).target j
           (scalarOnE (I := I) α f) (extChartAt I α p.2)) S :=
-    (Analysis.Sobolev.WithBoundary.Equivalence.partialDerivWithin_scalarOnE_extChartAt_continuousOn_source
+    (Analysis.Sobolev.WithBoundary.Equivalence.continuousOn_partialDerivWithin_scalarOnE_extChartAt_source
       (I := I) α hf j).comp continuous_snd.continuousOn
         (fun p hp => hp.2.1)
   exact hinv'.mul hpartial

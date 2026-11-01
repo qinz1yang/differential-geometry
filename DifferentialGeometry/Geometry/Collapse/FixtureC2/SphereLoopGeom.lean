@@ -76,7 +76,7 @@ theorem loopVolume_ge_cyl (ℓ a : ℝ) (hℓ : 0 < ℓ) {ε : ℝ} (hε : 0 < �
     exact lt_of_le_of_lt (by simpa only [sub_zero] using h1) h2
   have hinj : Set.InjOn (loopCoverS ℓ a) U := by
     intro x hx y hy hxy
-    obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff_FXC2 a hℓ).mp hxy
+    obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff a hℓ).mp hxy
     have hxn := hnear x hx
     have hyn := hnear y hy
     have hnl : |(n : ℝ) * ℓ| < ℓ := by

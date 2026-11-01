@@ -40,17 +40,17 @@ private def BdrySeqTail_BSTG (K : ℕ) (A : ℝ → ℝ) (δStar : ℝ) (Rq : C1
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
         400 * V < c14Lmax Rq.toSTG.toStagedRequests P V ∧ Rq.toSTG.Lmax P V ≤ c14Lmax Rq.toSTG.toStagedRequests P V ∧
-        bdryβd_BSTG Rq P V ≤ Rq.βd P V ∧ bdryβd_BSTG Rq P V < P.β 1 ∧
-        Rq.H P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ≤ bdryH Rq P V ∧
-        bdryRd_BSTG Rq P V ≤ Rq.rd P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ∧
-        100 * bdryH Rq P V * bdryRd_BSTG Rq P V < 1 ∧
+        bdryβdOfRequests Rq P V ≤ Rq.βd P V ∧ bdryβdOfRequests Rq P V < P.β 1 ∧
+        Rq.H P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ≤ bdryH Rq P V ∧
+        bdryRdOfRequests Rq P V ≤ Rq.rd P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
+        100 * bdryH Rq P V * bdryRdOfRequests Rq P V < 1 ∧
         ∀ᶠ n in atTop,
           BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
             ((n + 1 : ℕ) : ℝ) P.Λ P.w P.β P.Δ P.σs P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc
             (c14Lmax Rq.toSTG.toStagedRequests P V) P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz
-            (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ∧
+            (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
           1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
-            P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRd_BSTG Rq P V / 4) ^ 2
+            P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRdOfRequests Rq P V / 4) ^ 2
 
 theorem exists_bdry_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
@@ -65,25 +65,25 @@ theorem exists_bdry_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
         (∀ n, curvatureDerivativesControlled (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))) →
       ∃ V : ℝ, P.T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < P.δ' ∧
         400 * V < c14Lmax Rq.toSTG.toStagedRequests P V ∧ Rq.toSTG.Lmax P V ≤ c14Lmax Rq.toSTG.toStagedRequests P V ∧
-        bdryβd_BSTG Rq P V ≤ Rq.βd P V ∧ bdryβd_BSTG Rq P V < P.β 1 ∧
-        Rq.H P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ≤ bdryH Rq P V ∧
-        bdryRd_BSTG Rq P V ≤ Rq.rd P V (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ∧
-        100 * bdryH Rq P V * bdryRd_BSTG Rq P V < 1 ∧
+        bdryβdOfRequests Rq P V ≤ Rq.βd P V ∧ bdryβdOfRequests Rq P V < P.β 1 ∧
+        Rq.H P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ≤ bdryH Rq P V ∧
+        bdryRdOfRequests Rq P V ≤ Rq.rd P V (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
+        100 * bdryH Rq P V * bdryRdOfRequests Rq P V < 1 ∧
         ∀ᶠ n in atTop,
           BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
             ((n + 1 : ℕ) : ℝ) P.Λ P.w P.β P.Δ P.σs P.σc P.μ P.b P.s P.b' P.s' P.ε P.γc P.βc
             (c14Lmax Rq.toSTG.toStagedRequests P V) P.τ P.γ δ P.εr P.e P.T V P.vs P.ζ P.Λz
-            (bdryβd_BSTG Rq P V) (bdryεN_BSTG Rq P V) ∧
+            (bdryβdOfRequests Rq P V) (bdryεNOfRequests Rq P V) ∧
           1000 * boundaryCounterexampleRatio δ₀ (n + 1) ^ 2 <
-            P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRd_BSTG Rq P V / 4) ^ 2 := by
-  obtain ⟨δStar, hδStar, a₂, ha₂, h0⟩ := lc88_boundary_packets_BFR_out_BQ_IDX4 K hK A hA
+            P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRdOfRequests Rq P V / 4) ^ 2 := by
+  obtain ⟨δStar, hδStar, a₂, ha₂, h0⟩ := eventually_boundaryPacketsOutBFR K hK A hA
   refine ⟨δStar, hδStar, fun t ϑ₃ hϑ₃ Rq => ?_⟩
   change ∃ P : C14Pre, P.toC14Tol = t ∧ Rq.toSTG.toStagedRequests.Meets P ∧ 3 * P.βc ≤ P.β 2 ∧
       P.w < boundaryVolumeCap ∧ P.vs < ϑ₃ / 4 ∧ BdrySeqTail_BSTG K A δStar Rq P
   let S : C14StagedRequestsSTG := Rq.toSTG.withBdryCaps ϑ₃ hϑ₃
   obtain ⟨p1, rfl, rfl, h1γ, h⟩ :=
     c14_stage_circ t ha₂ (S.γ_pos t) h0
-  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := c14_stage_collar_STG p1
+  obtain ⟨p2, rfl, h2βc, h2γc, h⟩ := exists_collar_parameter_refinement p1
     (fun g => min (S.βc g.toC14PreCirc)
       (c14β₂Value S g / 3))
     (fun g => lt_min (S.βc_pos _)
@@ -93,7 +93,7 @@ theorem exists_bdry_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
       (min (1 / 10000000) (p2.γT / 20))) / 3 :=
     h2βc.trans (min_le_right _ _)
   obtain ⟨p3, rfl, h3β₂, h3v, h⟩ :=
-    c14_stage_excl_STG p2 (S.β₂_pos p2.toGc) h
+    exists_exclusion_parameter_refinement p2 (S.β₂_pos p2.toGc) h
   have h3βc : 3 * p3.βc ≤ p3.β₂ := by
     rw [h3v]
     linarith only [h2]
@@ -132,13 +132,13 @@ theorem exists_bdry_staged_assignment (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ
   have hw' : 0 < P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) :=
     div_pos P.w_pos
       (mul_pos two_pos (pow_pos (add_pos one_pos (mul_pos two_pos (inv_pos.mpr P.Λ_pos))) 3))
-  have hr := bdryRd_pos_BSTG Rq P V
-  have hX : 0 < P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRd_BSTG Rq P V / 4) ^ 2 :=
+  have hr := bdryRdOfRequests_pos Rq P V
+  have hX : 0 < P.w / (2 * (1 + 2 * P.Λ⁻¹) ^ 3) * min (1 / 2) (bdryRdOfRequests Rq P V / 4) ^ 2 :=
     mul_pos hw' (pow_pos (lt_min (half_pos one_pos) (div_pos hr (by norm_num))) 2)
   refine ⟨V, hTV, δ, hδ, hδδ', c14Lmax_gt Rq.toSTG.toStagedRequests P V, c14Lmax_ge Rq.toSTG.toStagedRequests P V,
-    min_le_left _ _, bdryβd_lt_BSTG Rq P V, le_max_right _ _, min_le_left _ _,
+    min_le_left _ _, bdryβdOfRequests_lt Rq P V, le_max_right _ _, min_le_left _ _,
     bdryH_mul_bdryRd_lt Rq P V, ?_⟩
-  exact (hV _ (c14Lmax_pos Rq.toSTG.toStagedRequests P V) _ _ (bdryβd_pos_BSTG Rq P V)
+  exact (hV _ (c14Lmax_pos Rq.toSTG.toStagedRequests P V) _ _ (bdryβdOfRequests_pos Rq P V)
     (bdryεN_pos Rq P V)).and (eventually_bdry_ratio_sq_lt hδ₀ hX)
 
 end DifferentialGeometry.Geometry.Collapse

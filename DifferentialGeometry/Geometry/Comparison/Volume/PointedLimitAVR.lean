@@ -60,9 +60,9 @@ theorem arcLength_le_sqrt_mul_arcLength_of_inner_le_along
       (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t (1 : ℝ))
       (mfderiv (modelWithCornersSelf ℝ ℝ) I γ t (1 : ℝ)))
   have hFint : IntegrableOn F (Set.Icc a b) :=
-    Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) h hab hγ
+    Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) h hab hγ
   have hGint : IntegrableOn G (Set.Icc a b) :=
-    Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ
+    Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ
   have hFint' : IntegrableOn F (Set.uIcc a b) := by
     simpa only [Set.uIcc_of_le hab] using hFint
   have hGint' : IntegrableOn G (Set.uIcc a b) := by
@@ -113,11 +113,11 @@ theorem arcLength_localPullMetric_eq
   have hpath := localPull_pathLen (I := I) (J := I) g hnormN f hf hγ
   have hpull := Geodesic.pathELength_eq_arcLength_riemannianBundle
     (I := I) gp hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) gp hab hγ)
+    (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) gp hab hγ)
     (fun t _ ↦ hnormM _ _)
   have htgt := Geodesic.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hcomp)
+    (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hcomp)
     (fun t _ ↦ hnormN _ _)
   change Manifold.pathELength I (f ∘ γ) a b =
       Manifold.pathELength I γ a b at hpath
@@ -201,11 +201,11 @@ theorem arcLength_congr_of_eqOn
   have hp := Manifold.pathELength_congr (I := I) hγη
   have hγbridge := Geodesic.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hγ)
+    (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hγ)
     (fun t _ ↦ hnorm _ _)
   have hηbridge := Geodesic.pathELength_eq_arcLength_riemannianBundle
     (I := I) g hab
-    (Geodesic.speedSqrt_integrableOn_Icc_of_C1 (I := I) g hab hη)
+    (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn (I := I) g hab hη)
     (fun t _ ↦ hnorm _ _)
   rw [hγbridge, hηbridge] at hp
   exact (ENNReal.ofReal_eq_ofReal_iff

@@ -140,7 +140,7 @@ private def squeezeDiffeomorph :
     bufferedCylinder (1 / 2) ≃ₘ⟮(𝓡 2).prod 𝓘(ℝ), (𝓡 2).prod 𝓘(ℝ)⟯
       tubeStrip where
   toFun q := ⟨(q.1.1, squeeze q.1.2),
-    squeeze_mem (mem_bufferedCylinder_half q).1 (mem_bufferedCylinder_half q).2⟩
+    squeeze_mem (bufferedCylinder_half_coord_bounds q).1 (bufferedCylinder_half_coord_bounds q).2⟩
   invFun y := ⟨(y.1.1, stretch y.1.2), by
     have h := stretch_mem y.2.1 y.2.2
     change -(1 / 2 : ℝ)⁻¹ - 1 < stretch y.1.2 ∧ stretch y.1.2 < (1 / 2 : ℝ)⁻¹ + 1

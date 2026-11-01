@@ -253,7 +253,7 @@ theorem heatDuhamelEvolution_inclusion (hT : 0 < T)
   rw [heatDuhamelEvolution, heatEvolution_inclusion hT.le hc]
   rfl
 
-theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
+theorem maximalRegularityHomogeneousSolutionField_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
     maximalRegularityHomogeneousSolutionField (g := g) (r := r) (s := s) a T 0 = 0 := by
   apply timeModeCoeff_injective hc
@@ -266,7 +266,7 @@ theorem homogeneous_solutionField_zero (hT : 0 ≤ T)
   apply norm_le_zero_iff.mp
   nlinarith [norm_nonneg (homModeCoeff (a := a) (T := T) (0 : TensorHs g r s (a + 2)) i)]
 
-theorem homogeneous_zero (hT : 0 ≤ T)
+theorem maximalRegularityHomogeneous_zero (hT : 0 ≤ T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s)) :
     maximalRegularityHomogeneous (g := g) (r := r) (s := s) a T 0 = 0 := by
   apply timeH1.ext
@@ -274,7 +274,7 @@ theorem homogeneous_zero (hT : 0 ≤ T)
     exact map_zero _
   · change maximalRegularityHomogeneousDerivField a T 0 = 0
     rw [maximalRegularityHomogeneousDerivField_eq_scaleLaplacian hT hc,
-      homogeneous_solutionField_zero hT hc, map_zero]
+      maximalRegularityHomogeneousSolutionField_zero hT hc, map_zero]
 
 private theorem solutionField_toTimeL2 (hT : 0 < T)
     (hc : IsCompactOperator (tensorResolventL2 (I := I) (M := M) g r s))
@@ -282,8 +282,8 @@ private theorem solutionField_toTimeL2 (hT : 0 < T)
     timeL2Inclusion (g := g) (r := r) (s := s) (show a ≤ a + 2 by linarith)
       (maximalRegularitySolutionField a hT.le F) = timeH1.toTimeL2 _ T (maximalRegularityOp a hT F) := by
   have h := solutionField_toFun_ae hT hc (0 : TensorHs g r s (a + 2)) F
-  rw [maximalRegularityDuhamelSolutionField, homogeneous_solutionField_zero hT.le hc,
-    zero_add, maximalRegularityDuhamelMap, homogeneous_zero hT.le hc, zero_add] at h
+  rw [maximalRegularityDuhamelSolutionField, maximalRegularityHomogeneousSolutionField_zero hT.le hc,
+    zero_add, maximalRegularityDuhamelMap, maximalRegularityHomogeneous_zero hT.le hc, zero_add] at h
   apply Lp.ext
   have hinc := (tensorHsInclusion (g := g) (r := r) (s := s)
     (show a ≤ a + 2 by linarith)).coeFn_compLpL (p := 2) (μ := timeMeasure T)

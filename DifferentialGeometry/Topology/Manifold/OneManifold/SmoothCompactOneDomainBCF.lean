@@ -82,7 +82,7 @@ section Components
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace (EuclideanHalfSpace 1) M]
   [IsManifold (𝓡∂ 1) ∞ M]
 
-theorem interior_Icc_BCF : (𝓡∂ 1).interior (Icc (0 : ℝ) 1) = {p | p.val ∈ Ioo (0 : ℝ) 1} := by
+theorem interior_Icc_eq_Ioo : (𝓡∂ 1).interior (Icc (0 : ℝ) 1) = {p | p.val ∈ Ioo (0 : ℝ) 1} := by
   ext p
   constructor
   · intro hp
@@ -116,7 +116,7 @@ theorem mem_interior_iff_of_Icc {N : Type*} [TopologicalSpace N]
     [ChartedSpace (EuclideanHalfSpace 1) N]
     (φ : Icc (0 : ℝ) 1 ≃ₘ⟮𝓡∂ 1, 𝓡∂ 1⟯ N) {p : N} :
     p ∈ (𝓡∂ 1).interior N ↔ (φ.symm p).val ∈ Ioo (0 : ℝ) 1 := by
-  rw [← φ.image_interior (by simp), interior_Icc_BCF]
+  rw [← φ.image_interior (by simp), interior_Icc_eq_Ioo]
   constructor
   · rintro ⟨s, hs, rfl⟩
     simpa using hs

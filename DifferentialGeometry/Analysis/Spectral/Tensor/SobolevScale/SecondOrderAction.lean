@@ -26,7 +26,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
+theorem sum_iteratedCovGrad_comp_sq_le_sum_range (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
     (Ψ : SmoothCcTensor g r s) :
     (∑ l ∈ Finset.range (p + 1),
       ‖iteratedCovGrad (I := I) g r (s + m) l
@@ -58,7 +58,7 @@ theorem iteratedCovGradWinShift (g : SmoothRiemannianMetric I M) (r s m p : ℕ)
     _ ≤ ∑ j ∈ Finset.range (p + m + 1), f j :=
         Finset.sum_le_sum_of_subset_of_nonneg himg (fun _ _ _ => sq_nonneg _)
 
-theorem sqrtFinSum {ι : Type*} (s : Finset ι) (f : ι → ℝ)
+theorem sqrt_sum_le_sum_sqrt_finset {ι : Type*} (s : Finset ι) (f : ι → ℝ)
     (hf : ∀ i, 0 ≤ f i) :
     Real.sqrt (∑ i ∈ s, f i) ≤ ∑ i ∈ s, Real.sqrt (f i) := by
   classical
@@ -123,7 +123,7 @@ theorem iteratedCovGrad_secondOrderAction_bound
     rw [Finset.mem_range] at hi
     have hq : q + 1 - i = (q - i) + 1 := by omega
     rw [hq]
-    exact iteratedCovGradWinShift (I := I) g 0 2 2 (q - i) W
+    exact sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) g 0 2 2 (q - i) W
   have hsplit : Finset.range (q + 1) = insert 0 (Finset.Icc 1 q) := by
     ext i
     simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
@@ -177,7 +177,7 @@ theorem iteratedCovGrad_secondOrderAction_bound
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCδ]
   rw [hbase]
   refine add_le_add le_rfl ?_
-  refine le_trans (sqrtFinSum (Finset.Icc 1 q)
+  refine le_trans (sqrt_sum_le_sum_sqrt_finset (Finset.Icc 1 q)
     (fun i => K i ^ 2 * J (q - i))
     (fun i => mul_nonneg (sq_nonneg _) (hJ_nn (q - i)))) ?_
   refine Finset.sum_le_sum (fun i _ => ?_)
@@ -249,7 +249,7 @@ theorem iteratedCovGrad_secondOrderAction_sq_bound_of_jet_bound
     rw [Finset.mem_range] at hi
     have hq : q + 1 - i = (q - i) + 1 := by omega
     rw [hq]
-    exact iteratedCovGradWinShift (I := I) g 0 2 2 (q - i) W
+    exact sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) g 0 2 2 (q - i) W
   have hsplit : Finset.range (q + 1) = insert 0 (Finset.Icc 1 q) := by
     ext i
     simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
@@ -332,7 +332,7 @@ theorem iteratedCovGrad_secondOrderAction_bound_of_jet_bound
     rw [Finset.mem_range] at hi
     have hq : q + 1 - i = (q - i) + 1 := by omega
     rw [hq]
-    exact iteratedCovGradWinShift (I := I) g 0 2 2 (q - i) W
+    exact sum_iteratedCovGrad_comp_sq_le_sum_range (I := I) g 0 2 2 (q - i) W
   have hsplit : Finset.range (q + 1) = insert 0 (Finset.Icc 1 q) := by
     ext i
     simp only [Finset.mem_range, Finset.mem_insert, Finset.mem_Icc]
@@ -377,7 +377,7 @@ theorem iteratedCovGrad_secondOrderAction_bound_of_jet_bound
     rw [Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq hCδ]
   rw [hbase]
   refine add_le_add le_rfl ?_
-  refine le_trans (sqrtFinSum (Finset.Icc 1 q)
+  refine le_trans (sqrt_sum_le_sum_sqrt_finset (Finset.Icc 1 q)
     (fun i => K i ^ 2 * (1 + J i) * J (q - i))
     (fun i => mul_nonneg (mul_nonneg (sq_nonneg _) (by linarith [hJ_nn i])) (hJ_nn (q - i)))) ?_
   refine Finset.sum_le_sum (fun i _ => ?_)

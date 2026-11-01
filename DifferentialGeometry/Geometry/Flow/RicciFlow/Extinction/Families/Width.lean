@@ -228,7 +228,7 @@ theorem componentFactor_continuousOn
     (hf : ContinuousOn (componentHalfScalar P F c) (Icc l r)) (hs : s ∈ Icc l r) :
     ContinuousOn (componentFactor P F c s) (Icc l r) := by
   intro t ht
-  exact ((Analysis.primitive_deriv hf hs ht).exp).continuousWithinAt
+  exact ((Analysis.intervalIntegral_hasDerivWithinAt hf hs ht).exp).continuousWithinAt
 
 theorem componentAffine_hasDerivWithinAt
     (F : SolutionFamily (I := ThreeModel) (M := P.Carrier))
@@ -244,11 +244,11 @@ theorem componentAffine_hasDerivWithinAt
     change HasDerivWithinAt (fun v => Real.exp (∫ r in s..v, componentHalfScalar P F c r))
       (componentHalfScalar P F c t * Real.exp (∫ r in s..t, componentHalfScalar P F c r))
       (Icc l r) t
-    simpa only [mul_comm] using (Analysis.primitive_deriv hf hs ht).exp
+    simpa only [mul_comm] using (Analysis.intervalIntegral_hasDerivWithinAt hf hs ht).exp
   have hne : componentFactor P F c s t ≠ 0 := (Real.exp_pos _).ne'
   have hd := (hfac.inv hne).mul
     ((hasDerivWithinAt_const t (Icc l r) z).sub
-      ((Analysis.primitive_deriv hcont hs ht).const_mul (2 * Real.pi)))
+      ((Analysis.intervalIntegral_hasDerivWithinAt hcont hs ht).const_mul (2 * Real.pi)))
   convert! hd using 1
   simp only [componentAffine, Pi.inv_apply, Pi.sub_apply]
   field_simp [hne]

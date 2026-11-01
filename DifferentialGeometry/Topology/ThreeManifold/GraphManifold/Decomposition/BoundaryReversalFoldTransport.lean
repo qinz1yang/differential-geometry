@@ -69,7 +69,7 @@ private theorem orientedFold_comp {A B C : CompactCarrier.{u}}
   · rw [DifferentialGeometry.Topology.orientation_map_trans, hoL]
     exact hoR
 
-theorem sumInl_smooth (C D : CompactCarrier.{u})
+theorem contMDiff_sumInl (C D : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
     ContMDiff C.model (C.withBoundarySum D hC hD).model ∞
       (Sum.inl : C.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
@@ -81,7 +81,7 @@ theorem sumInl_smooth (C D : CompactCarrier.{u})
       cases hD
       exact ContMDiff.inl
 
-theorem sumInr_smooth (C D : CompactCarrier.{u})
+theorem contMDiff_sumInr (C D : CompactCarrier.{u})
     (hC : C.kind = .withBoundary) (hD : D.kind = .withBoundary) :
     ContMDiff D.model (C.withBoundarySum D hC hD).model ∞
       (Sum.inr : D.Carrier → (C.withBoundarySum D hC hD).Carrier) := by
@@ -122,7 +122,7 @@ private theorem sumElim_positive (C D N : CompactCarrier.{u})
     refine ⟨A.toLinearEquiv.symm.trans R, ?_, ?_⟩
     · intro v
       have hd := mfderiv_comp_apply y (hH.mdifferentiable (by simp) _)
-        ((sumInl_smooth C D hC hD).mdifferentiable (by simp) y) (A.symm v)
+        ((contMDiff_sumInl C D hC hD).mdifferentiable (by simp) y) (A.symm v)
       change mfderiv C.model N.model f y (A.symm v) =
         mfderiv (C.withBoundarySum D hC hD).model N.model H (Sum.inl y)
           (A (A.symm v)) at hd
@@ -142,7 +142,7 @@ private theorem sumElim_positive (C D N : CompactCarrier.{u})
     refine ⟨A.toLinearEquiv.symm.trans R, ?_, ?_⟩
     · intro v
       have hd := mfderiv_comp_apply y (hH.mdifferentiable (by simp) _)
-        ((sumInr_smooth C D hC hD).mdifferentiable (by simp) y) (A.symm v)
+        ((contMDiff_sumInr C D hC hD).mdifferentiable (by simp) y) (A.symm v)
       change mfderiv D.model N.model g y (A.symm v) =
         mfderiv (C.withBoundarySum D hC hD).model N.model H (Sum.inr y)
           (A (A.symm v)) at hd
@@ -185,7 +185,7 @@ theorem boundarySum_reversal_of_orientedFold
   have hsH : ContMDiff (C.withBoundarySum D hC hD).model
       (C.withBoundarySum W hC hW).model ∞ H :=
     sumElim_smooth C D (C.withBoundarySum W hC hW) hC hD _ _
-      (sumInl_smooth C W hC hW) ((sumInr_smooth C W hC hW).comp hsm)
+      (contMDiff_sumInl C W hC hW) ((contMDiff_sumInr C W hC hW).comp hsm)
   have hpH : IsOrientedFold H := by
     apply sumElim_positive
     · intro x
@@ -194,9 +194,9 @@ theorem boundarySum_reversal_of_orientedFold
     · exact orientedFold_comp (A := D) (B := W) (C := C.withBoundarySum W hC hW)
         (fun x => ⟨(C.withBoundarySumInrTangentEquiv W hC hW x).toLinearEquiv,
           fun v => rfl, C.withBoundarySumInr_positive W hC hW x⟩)
-        hF (sumInr_smooth C W hC hW) hsm
-    · exact sumInl_smooth C W hC hW
-    · exact (sumInr_smooth C W hC hW).comp hsm
+        hF (contMDiff_sumInr C W hC hW) hsm
+    · exact contMDiff_sumInl C W hC hW
+    · exact (contMDiff_sumInr C W hC hW).comp hsm
   let L0 := l.trans (C.withBoundarySumLeft D hC hD)
   let R0 := r.trans (C.withBoundarySumRight D hC hD)
   let Φ : (Torus × EuclideanHalfSpace 1) ≃ₘ⟮halfCollarModel, halfCollarModel⟯
@@ -258,9 +258,9 @@ theorem firstQuotientSecondFold_smooth :
     ContMDiff (D.withBoundarySum W hD hW).model (N.withBoundarySum D hN hD).model ∞
       (firstQuotientSecondFold C W D N hC hW hD hN T hcut) := by
   apply sumElim_smooth
-  · exact sumInr_smooth N D hN hD
-  · exact (sumInl_smooth N D hN hD).comp
-      ((cutMap_recast_smooth T hcut.symm).comp (sumInr_smooth C W hC hW))
+  · exact contMDiff_sumInr N D hN hD
+  · exact (contMDiff_sumInl N D hN hD).comp
+      ((cutMap_recast_smooth T hcut.symm).comp (contMDiff_sumInr C W hC hW))
 
 theorem firstQuotientSecondFold_positive :
     IsOrientedFold (firstQuotientSecondFold C W D N hC hW hD hN T hcut) := by
@@ -276,12 +276,12 @@ theorem firstQuotientSecondFold_positive :
         (cutMap_recast_positive T hcut.symm)
         (fun x => ⟨(C.withBoundarySumInrTangentEquiv W hC hW x).toLinearEquiv,
           fun v => rfl, C.withBoundarySumInr_positive W hC hW x⟩)
-        (cutMap_recast_smooth T hcut.symm) (sumInr_smooth C W hC hW)
-    · exact sumInl_smooth N D hN hD
-    · exact (cutMap_recast_smooth T hcut.symm).comp (sumInr_smooth C W hC hW)
-  · exact sumInr_smooth N D hN hD
-  · exact (sumInl_smooth N D hN hD).comp
-      ((cutMap_recast_smooth T hcut.symm).comp (sumInr_smooth C W hC hW))
+        (cutMap_recast_smooth T hcut.symm) (contMDiff_sumInr C W hC hW)
+    · exact contMDiff_sumInl N D hN hD
+    · exact (cutMap_recast_smooth T hcut.symm).comp (contMDiff_sumInr C W hC hW)
+  · exact contMDiff_sumInr N D hN hD
+  · exact (contMDiff_sumInl N D hN hD).comp
+      ((cutMap_recast_smooth T hcut.symm).comp (contMDiff_sumInr C W hC hW))
 
 variable (Γ : BoundaryTori D 1) (EW : BoundaryTori W 2) (EN : BoundaryTori N 1)
 

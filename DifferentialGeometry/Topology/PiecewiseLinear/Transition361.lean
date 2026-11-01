@@ -197,7 +197,7 @@ theorem Moise352.exists_approx_image_eq_of_isOpen {m : ℕ} (h352 : Moise352.{u}
     let K : CompactExhaustion V := compactExhaustion_homeomorph (compactExhaustion_of_pieceTower T
         hU) e
     obtain ⟨δ, hδpos, hδ⟩ := exists_continuous_pos_surjective_of_dist_lt K
-    obtain ⟨r, hrpos, hr⟩ := exists_continuous_pos_ball_subset_open hV
+    obtain ⟨r, hrpos, hr⟩ := exists_continuous_pos_ball_subset_of_isOpen hV
     let ε : M₁ → ℝ := fun x => if hx : x ∈ U then
       min (φ x) (min (r (e ⟨x, hx⟩)) (δ (e ⟨x, hx⟩))) else 0
     have hε : ∀ x : U, ε x = min (φ x) (min (r (e x)) (δ (e x))) := by

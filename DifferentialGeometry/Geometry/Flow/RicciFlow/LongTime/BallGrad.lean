@@ -43,7 +43,7 @@ theorem slice_post_bridge (s : RegularSlice F.observation) (v : Icc (0 : ℝ) s.
   have hm' : HEq (postMetric F.observation v)
       (s.history.stageMetric (s.history.activeStage v) v) := by
     refine hm0.trans ?_
-    refine (stageMetric_heq_of_index_eq_O3 _ hlast.symm (v : ℝ)).trans ?_
+    refine (stageMetric_heq_of_index_eq _ hlast.symm (v : ℝ)).trans ?_
     exact hmet
   subst hj
   exact ⟨hst', hm'⟩
@@ -67,7 +67,7 @@ theorem ball_scalar_le_four (Hp : AnalyticSurgeryProfile F δ) (s : RegularSlice
             Real.sqrt ((s.history.stageMetric j v).inner x w w) := by
     intro j hj
     obtain ⟨hst, hm⟩ := slice_post_bridge s v j hj
-    exact stageMetric_transport_O3 hst hm
+    exact stageMetric_transport hst hm
       (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius v ^ 2)⁻¹ < metricScalarAt m x →
         ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
           Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *

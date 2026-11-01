@@ -95,7 +95,7 @@ private lemma lieTerm_rawComponent_eq_unitModel_frame
       unitModel (I := I) (M := M) g s W b
         (fun j => (show E from DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) x (Jdx j) b)) := by
   rw [tensorChartComponentRaw_eq_chartFrame (I := I) (M := M) g 0 s W x hb ![] Jdx]
-  rw [lieTerm_frame0_eq_unitTensor (I := I) (M := M) x b]
+  rw [chartFrameBasisModel_zero_eq_unitTensor (I := I) (M := M) x b]
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] in
@@ -199,14 +199,14 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
       (ccTensor02Symm (I := I) (M := M) g₀ (T - T')) x Jdx with hR4
   set CIM : Fin (Module.finrank ℝ E) → Fin (Module.finrank ℝ E) → ℝ := fun a b =>
     chartInvGramMatrix (I := I) g₁ x x a b with hCIM
-  rw [DeTurckCoefficients.lieSecondOrder_operatorFieldApplication_value_invGram (I := I) g₀ g₁
+  rw [DeTurckCoefficients.unitModel_deTurckLieSecondOrderPrincipalCoeff_apply (I := I) g₀ g₁
     (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x i j]
   have hU4 : ∀ a b c d : Fin (Module.finrank ℝ E),
       unitModel (I := I) (M := M) g₀ 4
           (iteratedCovGrad (I := I) g₀ 0 2 2 (ccTensor02Symm (I := I) (M := M) g₀ (T - T'))) x
           ![DifferentialGeometry.Tensor.Coordinates.chartModelBasis E a, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E b, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E c, DifferentialGeometry.Tensor.Coordinates.chartModelBasis E d] =
         pd2 a b c d + R4 ![a, b, c, d] := fun a b c d =>
-    DeTurckCoefficients.lieTerm_secondOrderCovariantJet_chartComponent (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b c d
+    DeTurckCoefficients.unitModel_iteratedCovGrad_two_ccTensor02Symm_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b c d
   rw [Finset.sum_congr rfl (fun k₁ _ => Finset.sum_congr rfl (fun l _ => by
       rw [hU4 i l j k₁, hU4 j l i k₁, hU4 i j l k₁] :
     ∀ l ∈ Finset.univ,
@@ -273,14 +273,14 @@ private lemma lieTerm_secondOrder_value_eq_principal_add_tail
               chartDeTurckCorrectionHessBlockRaw (I := I) g₁ x
                 (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x) j a b k
                 (extChartAt I x x))]
-  rw [DeTurckCoefficients.lieTerm_P2_halfCollapse (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x i j,
-    DeTurckCoefficients.lieTerm_P2_halfCollapse (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x j i]
+  rw [DeTurckCoefficients.sum_chartGram_invGram_chartDeTurckCorrectionHessBlockRaw_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x i j,
+    DeTurckCoefficients.sum_chartGram_invGram_chartDeTurckCorrectionHessBlockRaw_eq (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' g₁ x j i]
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun k₁ _ => ?_)
   rw [← Finset.sum_add_distrib]
   refine Finset.sum_congr rfl (fun l _ => ?_)
   simp only [hpd2]
-  rw [DeTurckCoefficients.lieTerm_partialDeriv2_realizedGramDeriv_swap (I := I) g₀ T T'
+  rw [DeTurckCoefficients.partialDeriv_partialDeriv_realizedGramDeriv_comm (I := I) g₀ T T'
     hδ_lt hδ hδ'_lt hδ' x i j l k₁]
   ring
 
@@ -3218,7 +3218,7 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k j' *
         chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l) = if l = j'
           then (1 : ℝ) else 0 :=
-    fun l j' => lieTerm_gram_invGram_collapse (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l j'
+    fun l j' => sum_chartGramMatrix_mul_chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x l j'
   have higs' : ∀ a b : Fin (Module.finrank ℝ E), chartInvGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b = chartInvGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x b a :=
@@ -3228,7 +3228,7 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b =
     DifferentialGeometry.Tensor.Coordinates.chartGramMatrix (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x b a :=
-    fun a b => lieTerm_chartGramMatrix_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
+    fun a b => chartGramMatrix_symm (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b
   have hf3s' : ∀ d a b : Fin (Module.finrank ℝ E),
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d
     (realizedGramDeriv (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b) (extChartAt I x x) =
@@ -3237,7 +3237,7 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
     fun d a b => congrArg
       (fun F => DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) d F
         (extChartAt I x x))
-      (lieTerm_realizedGramDeriv_symm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
+      (realizedGramDeriv_comm (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ' x a b)
   have hg1s' : ∀ a b k : Fin (Module.finrank ℝ E),
     DifferentialGeometry.Geometry.Operator.chartChristoffel (I := I)
     (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b k (extChartAt I x x) =
@@ -3283,7 +3283,7 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x k l *
           DifferentialGeometry.Geometry.Connection.chartChristoffelBracket (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a b l (extChartAt I x x) :=
-    fun a b k => lieCorrectionZero_hga1e (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a
+    fun a b k => chartChristoffel_eq_half_sum_invGram_mul_chartChristoffelBracket (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x a
                    b k
   have hdig' : ∀ m a b : Fin (Module.finrank ℝ E),
     DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
@@ -3295,7 +3295,7 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
         DifferentialGeometry.Tensor.Coordinates.partialDeriv (E := E) m
         (DifferentialGeometry.Geometry.Operator.chartGramOnE (I := I)
         (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x' y') (extChartAt I x x)) :=
-    fun m a b => lieCorrectionZero_hdige (I := I)
+    fun m a b => partialDeriv_chartInvGramOnE_eq_at_center (I := I)
                    (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x m a b
   have hM := O1Abstract.o1_master_covariantCorrection
     (fun a b => chartInvGramMatrix (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) x x a b)
@@ -3329,9 +3329,9 @@ lemma lieTerm_firstOrder_value_eq_order1Raw_add_tail (g₀ g_bg : SmoothRiemanni
     (fun k => RicciFlow.DeTurck.DeTurckLinearization.chartDeTurckVFComp (I := I)
       (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg x k (extChartAt I x x))
     hcol' higs' hcgs' hf3s' hg1s' hg0s' hgbdef' hdgs' hga1' hdig'
-    (fun a b c => DeTurckCoefficients.lieTerm_firstOrderCovariantJet_chartComponent (I := I) g₀ T T'
+    (fun a b c => DeTurckCoefficients.unitModel_iteratedCovGrad_one_ccTensor02Symm_eq (I := I) g₀ T T'
       hδ_lt hδ hδ'_lt hδ' x a b c) i j
-  simpa only [lieCorrectionZero_vfcomp_center] using hM
+  simpa only [chartDeTurckVFComp_eq_sum_invGram_chartChristoffel_sub] using hM
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M]
     [SigmaCompactSpace M] in

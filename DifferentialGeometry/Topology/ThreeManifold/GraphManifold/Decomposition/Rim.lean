@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimCircleRegionApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimEdgeCircleApplications
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRimChartBindingApplications
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 
 set_option autoImplicit false
 
@@ -18,7 +18,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
-theorem Rows.endpoint_component_GRIM (Rw : Rows W E)
+theorem Rows.edgeEnd_component_eq_interval (Rw : Rows W E)
     (i : Fin Rw.edgeModels.intervalCount) (b : Bool) :
     (Rw.edgeModels.endpointEquiv (i, b)).component = Rw.edgeModels.componentEquiv (.inl i) := by
   refine Component.eq_of_mem (z := (Rw.edgeModels.endpointEquiv (i, b)).1)
@@ -28,7 +28,7 @@ theorem Rows.endpoint_component_GRIM (Rw : Rows W E)
   exact mem_range_self _
 
 theorem exists_adaptedEdgeRimData (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimDataV2 Pr safe) := by
+    (safe : ProducerSafeNeighbourhoods Pr.rows) : Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe) := by
   classical
   obtain ⟨H, lam, κ, χ, hH, hc⟩ := Pr.exists_handleRimChartFamily safe
   let ib : Pr.rows.edge.EdgeEnd → Fin Pr.rows.edgeModels.intervalCount × Bool := fun e => Pr.rows.edgeModels.endpointEquiv.symm e
@@ -90,7 +90,7 @@ theorem exists_adaptedEdgeRimData (Pr : PreparedGraphManifoldRows W E)
       G.faceOfDefining (circ.cornerFirst (hcorner h b)) =
         .vertical (Pr.rows.edgeModels.componentEquiv (.inl h)) := by
     intro h b
-    rw [hfirst, heoc, Pr.rows.endpoint_component_GRIM]
+    rw [hfirst, heoc, Pr.rows.edgeEnd_component_eq_interval]
   have hsecondHB : ∀ (h : Fin Pr.rows.edgeModels.intervalCount) (b : Bool),
       G.faceOfDefining (circ.cornerSecond (hcorner h b)) =
         .horizontal (Pr.rows.junctions.horizontal (Pr.rows.edgeModels.endpointEquiv (h, b))) := by
@@ -116,13 +116,13 @@ theorem exists_adaptedEdgeRimData (Pr : PreparedGraphManifoldRows W E)
         exact hne (Prod.ext_iff.mpr (by
           have := Pr.rows.edgeModels.endpointEquiv.injective heq
           exact ⟨congrArg Prod.fst this, congrArg Prod.snd this⟩)) }
-  let lab : LabelledCornerCompatibilityV2 Pr edges circ rims :=
+  let lab : CornerCompatibility Pr edges circ rims :=
     { edgeLink := comps
       circleLink := L
       globalFaces := G
       endOfCorner := eoc
       corner_center := hcenter
-      endpoint_label := fun h b => (heoc h b).symm
+      handleEnd_eq_endOfCorner := fun h b => (heoc h b).symm
       first_label := fun h b => hfirstHB h b
       second_label := fun h b => hsecondHB h b
       height_eq := fun h b p hp => by

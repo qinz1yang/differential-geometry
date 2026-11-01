@@ -108,7 +108,7 @@ def intervalBase (t : Icc (0 : ℝ) 1) : Base1 :=
 theorem intervalBase_embedding :
     IsSmoothEmbedding (𝓡∂ 1) (𝓡 1) ∞ intervalBase := by
   exact ((isSmoothEmbedding_subtypeVal_Icc (x := (0 : ℝ)) (y := 1)
-    (n := ∞)).continuousLinearEquiv_comp e1_STR.symm).diffeomorph_comp
+    (n := ∞)).continuousLinearEquiv_comp edgeCoordinateLinearEquiv.symm).diffeomorph_comp
     (openDiffeomorphOfForall (I := 𝓡 1)
       (⊤ : TopologicalSpace.Opens (EuclideanSpace ℝ (Fin 1))) (fun _ => trivial)).symm
 
@@ -126,14 +126,14 @@ theorem intervalBase_range :
     fin_cases i
     simp
 
-theorem endpoint_mem_frontier_STR (b : Bool) :
+theorem intervalBase_iccEnd_mem_frontier (b : Bool) :
     intervalBase (iccEnd b) ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1) := by
   rw [frontier_cbase]
   cases b <;> simp [intervalBase, iccEnd]
 
 def endpointEquiv : (Fin 1 × Bool) ≃
     {c : Base1 // c ∈ frontier (Subtype.val ⁻¹' edgeC2 : Set Base1)} where
-  toFun p := ⟨intervalBase (iccEnd p.2), endpoint_mem_frontier_STR p.2⟩
+  toFun p := ⟨intervalBase (iccEnd p.2), intervalBase_iccEnd_mem_frontier p.2⟩
   invFun e := (0, decide ((e.1.val : EuclideanSpace ℝ (Fin 1)) 0 = 1))
   left_inv := by
     rintro ⟨i, b⟩

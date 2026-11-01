@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.Manifold.PartialAtlas.Compact
-import DifferentialGeometry.Topology.PiecewiseLinear.ChartGluingCh5Port
+import DifferentialGeometry.Topology.PiecewiseLinear.ThreeDimensionalChartGluing
 
 open Set Topology
 open scoped Manifold

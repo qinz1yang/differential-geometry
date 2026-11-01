@@ -68,7 +68,7 @@ theorem exists_const_eLpNorm_chosenWeakPartialOrZero_chartPushed_le_uniform_indi
   refine ⟨Csum, Finset.sum_nonneg (fun IJ _ => hCIJ_nn IJ), ?_⟩
   intro Idx Jdx
   have hsmd : CIJ (Idx, Jdx) ≤ Csum :=
-    le_sum_of_mem_finset_nonneg
+    single_le_sum_of_nonneg
       (f := fun IJ : (Fin r → Fin (Module.finrank ℝ E)) ×
                     (Fin s → Fin (Module.finrank ℝ E)) => CIJ IJ)
       (fun IJ => hCIJ_nn IJ) (Idx, Jdx)

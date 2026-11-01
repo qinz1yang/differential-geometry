@@ -17,7 +17,7 @@ namespace DifferentialGeometry.RicciFlow
 private abbrev E3 := EuclideanSpace ℝ (Fin 3)
 
 open private nonempty_standard_tangent_orientation from DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.HighCurvatureModels
-open DifferentialGeometry.RicciFlow (standard_regular_window_of_model)
+open DifferentialGeometry.RicciFlow (regular_on_Ioo_of_Icc_subset_domain)
 
 private theorem standard_high_scalar_gradient_bound :
     ∃ C : ℝ, 0 < C ∧ ∀ τ : ℝ, 0 < τ →
@@ -37,7 +37,7 @@ private theorem standard_high_scalar_gradient_bound :
   obtain ⟨o⟩ := nonempty_standard_tangent_orientation
   obtain ⟨W, _⟩ := hmodels S o x t ht hτt ht1 hQ
   exact (hderiv S.isSolutionOn W (by norm_num)
-    (standard_regular_window_of_model S W.window_mem)).1
+    (regular_on_Ioo_of_Icc_subset_domain S W.window_mem)).1
 
 private theorem PartialStandardSolution.metric_le_initial
     (S : PartialStandardSolution) {t : ℝ} (ht : t ∈ S.domain)

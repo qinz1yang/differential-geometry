@@ -102,7 +102,7 @@ theorem exists_selected_zero_family_envelope_loc (hE : Module.finrank ℝ E = 3)
       exact _root_.Metric.ball_subset_ball (by nlinarith [hr i])
     exact hsub hy
   have hcomp : ∀ i ∈ J, fourPointComparison ((1 / 60) ^ 2 * (r i)⁻¹ ^ 2) (ball i (21 * r i)) :=
-    fun i hi => inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3 hg i
+    fun i hi => fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg i
       (by positivity) (hsec8 i hi) _ le_rfl
   refine ⟨hcond fun i hi => ⟨hcomp i hi, C i, mC i, o i, ⟨H i⟩, δ i,
     ((hdata i hi).2.2.2.2.1).trans_le (min_le_left _ _), (hdata i hi).2.2.2.2.2⟩, ?_⟩
@@ -196,7 +196,7 @@ theorem ZeroModelFamilyOn.shell_split {β : ℕ → ℝ} (hβ : 0 < β 1) (hβon
     (mem_singleton c) q hq1 hq2
   · intro i hi
     rw [mem_singleton_iff.mp hi]
-    exact inducedMetricSpace_fourPointComparison_levels_of_complete_BDRY3 hg c (by positivity)
+    exact fourPointComparison_ball_of_complete_of_sectionalBoundedBelowAt hg c (by positivity)
       hsec8 _ le_rfl
   · intro i hi
     rw [mem_singleton_iff.mp hi]

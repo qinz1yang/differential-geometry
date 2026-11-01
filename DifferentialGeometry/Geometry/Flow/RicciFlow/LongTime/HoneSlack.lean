@@ -24,7 +24,7 @@ theorem isWThick_mono {P : OrientedThreeStage.{u}} {g : P.Metric} {F : Different
   obtain ⟨r, hr, hcr, hv⟩ := hS j
   exact ⟨r, hr, hcr, (ENNReal.ofReal_le_ofReal (mul_le_mul_of_nonneg_right h (by positivity))).trans hv⟩
 
-theorem hone_v2_O80 {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
+theorem exists_single_model_patch_of_eventuallyNegativeScalar_with_thickness_multiplier {P : OrientedThreeStage.{u}} {g : P.Metric} (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g)
     (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     (hLTF04 : ∀ (H' : FiniteVolumeHyperbolicModel.{u}) (R' ε' : ℝ) (k' : ℕ), 0 < R' → 0 < ε' →
       ∃ δ' T : ℝ, 0 < δ' ∧ 0 < T ∧ ∀ (t : ℝ) (_ht0 : 0 < t) (_htT : T ≤ t)

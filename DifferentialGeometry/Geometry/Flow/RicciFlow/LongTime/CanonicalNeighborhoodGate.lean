@@ -1,8 +1,8 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CeilingDomC11CL2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HPB3TruncKFP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HlocHProducerP6LH
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestLocKC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HrestLocKFP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CeilingDomination
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalSegmentExclusion
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalCanonicalWitnessProducer
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalKernelContradiction
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalSlabKernelContradiction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EventPositionObstruction
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -982,7 +982,7 @@ theorem exists_canonical_cutoff_data_of_no_spatial_canonical_time_control :
     ε hε hsmall hεA hεX hεN hεcone hC2' Ctime₀ T₀ Qt hCtt hgapJ8
   have hF8 := false_of_jointPrefix_finalRerun8.{u} (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (P := P) (g := g) (F := F) (q := q) hε hsmall hεA hεX hεN hεcone hC2' T₀ Qt hgapJF8
-  exact hrestP_of_slots_gate_P6F4.{u} (P := P) (g := g) (F := F) (q := q)
+  exact beyond_last_event_or_no_spatial_canonical_witness_of_slots_gate_and_neck_radius_bound.{u} (P := P) (g := g) (F := F) (q := q)
     (T₀ := T₀) (Qt := Qt) (ε := ε) (C1 := C1) (C2 := C2) (Ctime := Ctime)
     (C1f := C1f) (C2f := C2f) (m := m) (kk := kk)
     (η₁ := ηf) (C1₁ := cb) (C2₁ := cb) (Ctime₁ := Cf.toNNReal)

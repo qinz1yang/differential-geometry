@@ -38,7 +38,7 @@ theorem edgeRowHeight_le_two {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y →
   have := edgeSublevelProfile_le_two h2
   nlinarith
 
-theorem edgeRowHeight_eq_four_iff_EDP3 {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y} :
+theorem edgeRowHeight_eq_four_mul_iff {Y : Type*} {Δ : ℝ} (hΔ : 0 < Δ) {F ρ : Y → ℝ} {y : Y} :
     edgeRowHeight Δ F ρ y = 4 * Δ ↔ F y / ρ y = 4 * Δ := by
   constructor
   · intro h

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Neck.PointedEndpoint
+import DifferentialGeometry.Geometry.Neck.SpatialNeckAtLimit
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Geometry.Compactness.NeckClosedness
 

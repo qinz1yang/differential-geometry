@@ -36,7 +36,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   {σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ}
   {vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem isCompact_circleSlab_OWF
+theorem isCompact_circleSlab_of_localPackets
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ} (ha : a < 100) :
     IsCompact {p | p ∈ ball j (200 * ρ j) ∧ ‖circleCoord L j hj p‖ ≤ a} := by
@@ -49,9 +49,9 @@ theorem isCompact_circleSlab_OWF
   rw [hc] at h1
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
 
-theorem isConnected_circleLevel_OWF
+theorem isConnected_circleLevel_of_localPackets
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
       U₁ U₂ Ue₁ Ue₂) {j : X} (hj : j ∈ L.circle.centres) {a : ℝ²} (ha : ‖a‖ < 100) :
     IsConnected {p | p ∈ ball j (200 * ρ j) ∧ circleCoord L j hj p = a} := by
@@ -69,7 +69,7 @@ theorem isConnected_circleLevel_OWF
   · rintro ⟨hx, hxa⟩
     have hxR : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
       rw [hc]
-      exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mpr hx
+      exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).mpr hx
     have hxa' : c.coord x = a := hxa
     refine ⟨⟨x, hxR, ?_⟩, ?_, rfl⟩
     · change c.coord x ∈ ball (0 : ℝ²) 100
@@ -83,7 +83,7 @@ theorem isConnected_circleLevel_OWF
       exact congrArg Subtype.val hy
     have hxR' : x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := hyx ▸ y.2.1
     rw [hc] at hxR'
-    exact ⟨(mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).mp hxR', hy'⟩
+    exact ⟨(mem_ball_rescale_iff (m := mX) hr (k := 200)).mp hxR', hy'⟩
 
 theorem circle_gram_right_inverse
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
@@ -123,7 +123,7 @@ theorem circle_gram_right_inverse
   have hlow : ∀ ξ : ℝ², ‖ξ‖ = 1 → ∃ w : TangentSpace 𝓘(ℝ, E3) x, ‖w‖ = 1 ∧
       1 - (γ + β 2) < inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w) ξ := by
     intro ξ hξ
-    obtain ⟨w, hw1, hw2⟩ := circleAdapted_gram_lower_KA2_BAUGP L hβ hj hx ξ hξ
+    obtain ⟨w, hw1, hw2⟩ := circleAdapted_gram_lower_local L hβ hj hx ξ hξ
     refine ⟨w, by rw [hnorm, hw1, Real.sqrt_one], ?_⟩
     have hcs : inner ℝ (mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ) ξ ≥
         -‖mvfderiv 𝓘(ℝ, E3) (circleCoord L j hj) x w - ξ‖ := by

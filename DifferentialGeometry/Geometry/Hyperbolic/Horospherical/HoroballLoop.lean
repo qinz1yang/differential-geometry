@@ -126,7 +126,7 @@ theorem unit_coords (v : E2) (hv : v ≠ 0) :
   field_simp
   nlinarith [this]
 
-theorem warp_curve_E3_CPF3 {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
+theorem isGeodesicOn_warp_curve {M : Type*} [TopologicalSpace M] [ChartedSpace E3 M]
     [IsManifold (𝓡 3) ∞ M] (g : SmoothRiemannianMetric (𝓡 3) M) {F : E3 → M} {U : Set E3}
     (hU : IsOpen U) (hF : ContMDiffOn 𝓘(ℝ, E3) (𝓡 3) 2 F U)
     (hmetric : ∀ x ∈ U, ∀ v w : E3, g.inner (F x) (mfderiv 𝓘(ℝ, E3) (𝓡 3) F x v)
@@ -181,6 +181,6 @@ theorem scCurve_geodesic {Hm : FiniteVolumeHyperbolicModel.{u}} (C : HyperbolicC
   have hev : (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 0 * (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 0 +
       (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 1 * (incl (‖x1 - x0‖⁻¹ • (x1 - x0))) 1 = 1 := by
     simpa using unit_coords (x1 - x0) hv0
-  exact warp_curve_E3_CPF3 Hm.metric hU (hF.of_le (by norm_num)) hmet _ _ rfl rfl hev R hR _ hJ
+  exact isGeodesicOn_warp_curve Hm.metric hU (hF.of_le (by norm_num)) hmet _ _ rfl rfl hev R hR _ hJ
 
 end DifferentialGeometry.RicciFlow.LongTime

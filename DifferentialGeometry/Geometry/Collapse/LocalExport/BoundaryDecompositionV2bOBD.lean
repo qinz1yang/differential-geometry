@@ -54,12 +54,12 @@ def Decomposition.toV2b {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
   slim := dec.slim
   edge := dec.edge
 
-def BoundaryDecompositionV2b.toV2_OBD {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
+def BoundaryDecompositionV2b.toDecomposition {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
     (dec : BoundaryDecompositionV2b C)
     (h10 : ∀ st, dec.bases.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p}) :
     Decomposition C where
   bases := dec.bases
-  fibres := dec.fibres.toV2_OWF h10
+  fibres := dec.fibres.toWholeFiberSpec h10
   zero := dec.zero
   slim := dec.slim
   edge := dec.edge
@@ -71,7 +71,7 @@ structure BoundaryGeometricExports74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw
       ContDiffOn ℝ ∞ (dec.edge.faceFun ℓ) O
   zeroSlim : ∀ k : S.ZeroIdx, (C.actualZeroFace k ∩ dec.bases.source 2).Nonempty →
     ∃ y ∈ dec.bases.base 2, C.actualZeroFace k = dec.bases.fibre 2 y
-  cusp : BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+  cusp : BoundaryCollar.BoundaryCuspCoreSpec S.packet.toBoundaryCollar
     (chainBoundaryU C.E) (chainBoundaryV C.E) S.zeroBall
   cuspProduct : ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
     IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧ range Φ = C.cuspCore i ∧
@@ -82,14 +82,14 @@ structure BoundaryGeometricExports74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw
   diskRim : ∀ y ∈ dec.bases.base 1, ∀ p ∈ dec.bases.fibre 1 y, C.heightRatio p = 4 * Δ →
     p ∈ dec.bases.source 0 ∧ dec.bases.fibre 1 y ∩ {q | C.heightRatio q = 4 * Δ} =
       dec.bases.fibre 0 (C.stageMap 0 p)
-  buffer : C.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p}
-  frontierM₁ : frontier C.M₁_BIFc = (⋃ k, C.actualZeroFace k) ∪ ⋃ i, C.cuspFront i
+  buffer : C.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p}
+  frontierM₁ : frontier C.zeroDomainCuspCoreInteriorComplement = (⋃ k, C.actualZeroFace k) ∪ ⋃ i, C.cuspFront i
   frontSlim : ∀ i : Fin S.packet.cusp.count, (C.cuspFront i ∩ dec.bases.source 2).Nonempty →
     ∃ y ∈ dec.bases.base 2, C.cuspFront i = dec.bases.fibre 2 y
-  faces : dec.slim.piece ∩ dec.slim.M₂ = frontier dec.slim.piece \ frontier C.M₁_BIFc ∧
-    frontier dec.slim.M₂ = (frontier C.M₁_BIFc \ dec.slim.piece) ∪
-      (frontier dec.slim.piece \ frontier C.M₁_BIFc) ∧
-    Disjoint (frontier C.M₁_BIFc \ dec.slim.piece) (frontier dec.slim.piece \ frontier C.M₁_BIFc)
+  faces : dec.slim.piece ∩ dec.slim.M₂ = frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement ∧
+    frontier dec.slim.M₂ = (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.slim.piece) ∪
+      (frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement) ∧
+    Disjoint (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.slim.piece) (frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement)
   pieces : IsCompact dec.slim.edgePiece ∧ IsCompact dec.slim.remainder ∧
     dec.slim.M₂ = dec.slim.edgePiece ∪ dec.slim.remainder ∧ dec.slim.remainder ⊆ dec.bases.source 0
         ∧
@@ -142,7 +142,7 @@ structure BoundaryRowsLink74b (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bd
     (∀ x : Rw.circle.domain, x.1 ∈ dec.bases.source 0 ∧ ι (Rw.circle.proj x) = C.stageMap 0 x.1) ∧
     (∀ c', Rw.circle.fibre c' = dec.bases.fibre 0 (ι c')) ∧
     Rw.circle.region = dec.slim.remainder
-  regions : Decomposition.regionM1 Rw.zero Rw.cusp = C.M₁_BIFc ∧ Decomposition.regionM2 Rw.slim = dec.slim.M₂ ∧
+  regions : Decomposition.regionM1 Rw.zero Rw.cusp = C.zeroDomainCuspCoreInteriorComplement ∧ Decomposition.regionM2 Rw.slim = dec.slim.M₂ ∧
     Decomposition.regionM3 Rw.slim Rw.edge = dec.slim.remainder
 
 variable {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder κ}
@@ -153,10 +153,10 @@ theorem BoundaryGeometricExports74.toV2b {dec : Decomposition C}
     geom.diskRim, geom.buffer, geom.frontierM₁, geom.frontSlim, geom.faces, geom.pieces,
     geom.circleCorners, geom.partition, geom.cuspFace⟩
 
-theorem BoundaryGeometricExports74b.toV2_OBD {dec : BoundaryDecompositionV2b C}
+theorem BoundaryGeometricExports74b.toBoundaryGeometricExports {dec : BoundaryDecompositionV2b C}
     (h10 : ∀ st, dec.bases.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p})
     (geom : BoundaryGeometricExports74b C dec) :
-    BoundaryGeometricExports74 C (dec.toV2_OBD h10) :=
+    BoundaryGeometricExports74 C (dec.toDecomposition h10) :=
   ⟨geom.edgeFacesSmooth, geom.zeroSlim, geom.cusp, geom.cuspProduct, geom.cuspCollar,
     geom.diskRim, geom.buffer, geom.frontierM₁, geom.frontSlim, geom.faces, geom.pieces,
     geom.circleCorners, geom.partition, geom.cuspFace⟩
@@ -166,10 +166,10 @@ theorem BoundaryRowsLink.toV2b {dec : Decomposition C}
     (L : BoundaryRowsLink C dec Et Rw) : BoundaryRowsLink74b C dec.toV2b Et Rw :=
   ⟨L.zero, L.cusp, L.slim, L.edge, L.circle, L.regions⟩
 
-theorem BoundaryRowsLink74b.toV2_OBD {dec : BoundaryDecompositionV2b C}
+theorem BoundaryRowsLink74b.toBoundaryRowsLink {dec : BoundaryDecompositionV2b C}
     (h10 : ∀ st, dec.bases.source st ⊆ {p | ENNReal.ofReal 10 < distanceToBoundary W g p})
     {Et : BoundaryTori W S.packet.cusp.count} {Rw : Decomposition.Rows W Et}
-    (L : BoundaryRowsLink74b C dec Et Rw) : BoundaryRowsLink C (dec.toV2_OBD h10) Et Rw :=
+    (L : BoundaryRowsLink74b C dec Et Rw) : BoundaryRowsLink C (dec.toDecomposition h10) Et Rw :=
   ⟨L.zero, L.cusp, L.slim, L.edge, L.circle, L.regions⟩
 
 end Rows

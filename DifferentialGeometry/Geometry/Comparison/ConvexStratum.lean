@@ -89,7 +89,7 @@ private theorem riemannian_toReal_eq_dist (p q : M) :
   rw [← IsRiemannianManifold.out (I := I), edist_dist, ENNReal.toReal_ofReal dist_nonneg]
 
 omit [ConnectedSpace M] [T2Space (TangentBundle I M)] in
-theorem branch_source_tube
+theorem exists_branch_source_tube
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∃ A ∈ 𝓝 p, ∃ r : ℝ, 0 < r ∧ ∀ y ∈ A, ∀ v : TangentSpace I y,
@@ -131,7 +131,7 @@ theorem branch_source_tube
   have hzv := e.toOpenPartialHomeomorph.injOn hz.1 hvsource (hez.trans hev.symm)
   exact hzv ▸ hz.2
 
-theorem branch_minimizing_pair
+theorem eventually_branch_symm_eq_minimizingVec
     {g : SmoothRiemannianMetric I M} {hEnorm : IsMetricNorm (I := I) g}
     {p : M} (B : DiagonalInverseBranch (I := I) g hEnorm p) :
     ∀ᶠ yz : M × M in 𝓝 (p, p),
@@ -140,7 +140,7 @@ theorem branch_minimizing_pair
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed yz.1).hom.symm yz.2 ∈ (B.fixed yz.1).hom.source) ∧
       ∀ t ∈ Icc (0 : ℝ) 1,
         (B.fixed yz.1).hom (t • (B.fixed yz.1).hom.symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t := by
-  obtain ⟨A, hA, r, hr, hsource⟩ := branch_source_tube B
+  obtain ⟨A, hA, r, hr, hsource⟩ := exists_branch_source_tube B
   have hdist : {yz : M × M | dist yz.1 yz.2 < r} ∈ 𝓝 (p, p) :=
     (isOpen_lt (continuous_fst.dist continuous_snd) continuous_const).mem_nhds (by simpa using hr)
   filter_upwards [continuous_fst.continuousAt hA, hdist] with yz hyA hyd
@@ -208,7 +208,7 @@ theorem exists_slice_succ
     (∀ t ∈ Icc (0 : ℝ) 1, t • (D yz.1).symm yz.2 ∈ (D yz.1).source) ∧
     ∀ t ∈ Icc (0 : ℝ) 1,
       D yz.1 (t • (D yz.1).symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t}
-  have hGood : Good ∈ 𝓝 (p, p) := branch_minimizing_pair B
+  have hGood : Good ∈ 𝓝 (p, p) := eventually_branch_symm_eq_minimizingVec B
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hGood
   obtain ⟨O, hOW, hOopen, hpO⟩ := mem_nhds_iff.1 hW
   obtain ⟨ε, hε, hεsub⟩ := Metric.isOpen_iff.1 (hQopen.inter hOopen) p ⟨hpQ, hpO⟩
@@ -416,7 +416,7 @@ theorem maxSliceLocus_pair
     ∀ t ∈ Icc (0 : ℝ) 1, t • (D yz.1).symm yz.2 ∈ (D yz.1).source ∧
       D yz.1 (t • (D yz.1).symm yz.2) = minJoin (I := I) g hEnorm yz.1 yz.2 t}
   have hGood : Good ∈ 𝓝 (c, c) := by
-    filter_upwards [branch_minimizing_pair B] with yz hyz
+    filter_upwards [eventually_branch_symm_eq_minimizingVec B] with yz hyz
     exact ⟨hyz.1, fun t ht => ⟨hyz.2.2.1 t ht, hyz.2.2.2 t ht⟩⟩
   obtain ⟨P, Q, hP, hcP, hQ, hcQ, hPQ⟩ := mem_nhds_prod_iff'.1 hGood
   filter_upwards [prod_mem_nhds (hQ.mem_nhds hcQ) (hP.mem_nhds hcP)] with pq hpq
@@ -461,8 +461,8 @@ theorem minJoin_intrinsicGeodesic_near
   have hγ : Continuous γ := intrinsicGeodesic_continuous (I := I) g hEnorm p v
   have hpair : Tendsto pair (𝓝 (s₀, s₀)) (𝓝 (γ s₀, γ s₀)) :=
     (hγ.comp continuous_snd).continuousAt.prodMk (hγ.comp continuous_fst).continuousAt
-  have hmin := hpair.eventually (branch_minimizing_pair B)
-  obtain ⟨A, hA, δ, hδ, hsource⟩ := branch_source_tube B
+  have hmin := hpair.eventually (eventually_branch_symm_eq_minimizingVec B)
+  obtain ⟨A, hA, δ, hδ, hsource⟩ := exists_branch_source_tube B
   have hbase : {st : ℝ × ℝ | γ st.2 ∈ A} ∈ 𝓝 (s₀, s₀) :=
     (hγ.comp continuous_snd).continuousAt hA
   have hcontsmall : Continuous fun st : ℝ × ℝ => |st.1 - st.2| * Real.sqrt (g.inner p v v) :=

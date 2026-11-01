@@ -232,7 +232,7 @@ theorem ricciDeTurckRhsSlope_decomposition
                   rw [edgeLower_add]
                   rfl
   have hslope := DeTurckCoefficients.ricciDeTurckRemainderSlope_eq_terms
-    (I := I) g g_bg W 0 hWsymm (zero_tensor_bilinear_symm (I := I) (M := M) g)
+    (I := I) g g_bg W 0 hWsymm (smoothCcTensorBilinForm_zero_symm (I := I) (M := M) g)
       hδ_lt hδ (show (0 : Real) < 1 by norm_num)
       (gFibreOpBound_ccTensorBilinSymm_zero (I := I) (M := M) g) x v w hs
   simp only [sub_zero, iteratedCovGrad_zero] at hslope

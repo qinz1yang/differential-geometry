@@ -44,7 +44,7 @@ theorem boundary_rows_of_decomposition74_of_exits {S : BoundarySupply K A β βd
   boundary_rows_of_decomposition74_of_assembler
     (fun _ Ag Dc H => rows_of_smooth_stage_geometry74 Ag Dc H) C dec geom X
 
-theorem boundary_graphPresentation_of_actual_decomposition_BCF04_of_exits {S : BoundarySupply K A β
+theorem boundary_graphPresentation_of_decomposition_of_exits {S : BoundarySupply K A β
     βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz θ W g δn n B oM}
     {Φ : BoundaryInteriorSlots S} {D : BoundaryAugmentedData S Φ} {Kj : ℕ}
     {Ξ Sg eg c cw : Fin 3 → ℝ} {bcut bder κ : ℝ}

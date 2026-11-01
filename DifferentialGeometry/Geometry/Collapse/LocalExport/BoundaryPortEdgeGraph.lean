@@ -77,13 +77,13 @@ theorem edge_graph_comparison {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
           ∃ sgn c : BlockTag P.toLocalPacketsOnB P.zero → ℝ, (∀ t, |sgn t| ≤ 1) ∧
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
               edgeHeight P.toLocalPacketsOnB x ≤ 8 * Δ →
-              ‖(ρ i)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                  (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) x -
+              ‖(ρ i)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
+                  (edgeModelBlockTags P.toLocalPacketsOnB P.zero) x -
                 edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-                ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                    (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)) x w -
+                ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalPacketsOnB P.zero
+                    (edgeModelBlockTags P.toLocalPacketsOnB P.zero)) x w -
                   fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c)
                     (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by
@@ -110,9 +110,9 @@ theorem edge_graph_comparison {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 <
   choose! aE haE using hE4
   choose! aS haS using hS4
   choose! aZ haZ using hZ4
-  refine ⟨egpTagSign_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ,
-    egpTagShift_KC4_BAUGP P.toLocalPacketsOnB P.zero i,
-    abs_egpTagSign_le_KC4_BAUGP P.toLocalPacketsOnB P.zero aS aE aZ, ?_⟩
+  refine ⟨edgeModelBlockSign P.toLocalPacketsOnB P.zero aS aE aZ,
+    edgeModelBlockShift P.toLocalPacketsOnB P.zero i,
+    abs_edgeModelBlockSign_le_one P.toLocalPacketsOnB P.zero aS aE aZ, ?_⟩
   intro x hx hη ht
   have hσc1 : σc ≤ 1 := by
     have h2 : (eg / (20 * egpGraphConst)) ^ 2 < 1 := by
@@ -166,18 +166,18 @@ theorem edge_graph_model {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
                 egpGraphConst) ∧
             (∀ a v : ℝ, ‖v‖ ≤ ‖fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c) a
                 v‖) ∧
-            (∀ a, blockRestrict (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)
+            (∀ a, blockRestrict (edgeModelBlockTags P.toLocalPacketsOnB P.zero)
               (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) =
                 edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c a) ∧
             ∀ x ∈ ball i (100 * Δ * ρ i), |P.edgeB.coord i x| ≤ 8 * Δ →
               edgeHeight P.toLocalPacketsOnB x ≤ 8 * Δ →
-              ‖(ρ i)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                  (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero) x -
+              ‖(ρ i)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
+                  (edgeModelBlockTags P.toLocalPacketsOnB P.zero) x -
                 edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c (P.edgeB.coord i x)‖ <
                     eg ∧
               ∀ w : TangentSpace 𝓘(ℝ, E3) x, (ρ i)⁻¹ ^ 2 * g.inner x w w = 1 →
-                ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-                    (cgpQ2Tags_BPE P.toLocalPacketsOnB P.zero)) x w -
+                ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (blockProjection P.toLocalPacketsOnB P.zero
+                    (edgeModelBlockTags P.toLocalPacketsOnB P.zero)) x w -
                   fderiv ℝ (edgeModelGraph P.toLocalPacketsOnB P.zero i sgn c)
                     (P.edgeB.coord i x) (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord i) x w)‖ <
                         eg := by
@@ -192,6 +192,6 @@ theorem edge_graph_model {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β�
   obtain ⟨hsm, -, hQ, hbd⟩ := edge_model_bounds P hΛ hΔ hLΛ hμ hτ he hT hi sgn c
     hsgn
   exact ⟨sgn, c, hsgn, hsm, hbd,
-    fun a v => egpModelGraph_lower_bound_BAUGP P.toLocalPacketsOnB P.zero hi sgn c a v, hQ, hEG⟩
+    fun a v => edgeModelGraph_fderiv_norm_lower_bound P.toLocalPacketsOnB P.zero hi sgn c a v, hQ, hEG⟩
 
 end DifferentialGeometry.Geometry.Collapse

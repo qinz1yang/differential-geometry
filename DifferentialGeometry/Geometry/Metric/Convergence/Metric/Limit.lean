@@ -19,20 +19,20 @@ namespace DifferentialGeometry.CheegerGromovCompactness
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace ThreeSpace M]
   [IsManifold ThreeModel ∞ M] [T2Space M] [SigmaCompactSpace M]
 
-theorem terminalMetric_half_error_bound {L ε : ℝ} (hL : 0 ≤ L) (hε : 0 < ε) :
+theorem div_two_mul_add_one_pos_and_mul_lt_half {L ε : ℝ} (hL : 0 ≤ L) (hε : 0 < ε) :
     0 < ε / (2 * (L + 1)) ∧ L * (ε / (2 * (L + 1))) < ε / 2 := by
   have hδ : 0 < ε / (2 * (L + 1)) := div_pos hε (by positivity)
   refine ⟨hδ, ?_⟩
   have he : 2 * (L + 1) * (ε / (2 * (L + 1))) = ε := by field_simp
   nlinarith only [he, hδ]
 
-theorem terminalMetric_time_distance {t u s δ : ℝ}
+theorem abs_sub_lt_of_mem_Ioo {t u s δ : ℝ}
     (htlow : s - δ < t) (ht : t < s) (hulow : s - δ < u) (hu : u < s) :
     |t - u| < δ := by
   apply abs_lt.mpr
   constructor <;> linarith only [htlow, ht, hulow, hu]
 
-theorem terminalMetric_triangle_error {d u v b c ε : ℝ}
+theorem lt_of_le_add_of_le_of_lt_half {d u v b c ε : ℝ}
     (htriangle : d ≤ u + v) (htime : u ≤ b) (hprod : b ≤ c)
     (hsmall : c < ε / 2) (hclose : v < ε / 2) : d < ε := by
   apply lt_of_le_of_lt htriangle
@@ -148,7 +148,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
     let L' : ℝ := max L 0
     have hL' : 0 ≤ L' := le_max_right _ _
     let δ : ℝ := ε / (2 * (L' + 1))
-    obtain ⟨hδ, hLδ⟩ := terminalMetric_half_error_bound hL' hε
+    obtain ⟨hδ, hLδ⟩ := div_two_mul_add_one_pos_and_mul_lt_half hL' hε
     obtain ⟨n₀, hn₀⟩ := hKjets (ε / 2) (by positivity)
     have hτψ : Tendsto (fun n => τ (ψ n)) atTop (𝓝[<] s) := hτ.comp hψ.tendsto_atTop
     have hnear : ∀ᶠ n in atTop, τ (ψ n) ∈ Ioo (max c (s - δ)) s :=
@@ -159,7 +159,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
     filter_upwards [Ioo_mem_nhdsLT (max_lt hc.2 (sub_lt_self s hδ))] with t ht
     intro x hx
     have htTime : t ∈ Ico c s := ⟨((le_max_left _ _).trans_lt ht.1).le, ht.2⟩
-    have habs : |t - τ (ψ n)| < δ := terminalMetric_time_distance
+    have habs : |t - τ (ψ n)| < δ := abs_sub_lt_of_mem_Ioo
       ((le_max_right _ _).trans_lt ht.1) ht.2
       ((le_max_right _ _).trans_lt hnt.1) hnt.2
     have htime := hL t htTime (τ (ψ n)) hnTime x hx
@@ -170,7 +170,7 @@ theorem exists_metric_limit_of_locally_bounded_of_time_lipschitz
     have htriangle := metricDerivNorm_triangle q (g t) (gSeq (ψ n)) gInf gRef x
     have hprod : L' * |t - τ (ψ n)| ≤ L' * δ :=
       mul_le_mul_of_nonneg_left habs.le hL'
-    exact terminalMetric_triangle_error (d := metricDerivNorm q (g t) gInf gRef x)
+    exact lt_of_le_add_of_le_of_lt_half (d := metricDerivNorm q (g t) gInf gRef x)
       (u := metricDerivNorm q (g t) (gSeq (ψ n)) gRef x)
       (v := metricDerivNorm q (gSeq (ψ n)) gInf gRef x)
       (b := L' * |t - τ (ψ n)|) (c := L' * δ) htriangle htime' hprod hLδ hclose

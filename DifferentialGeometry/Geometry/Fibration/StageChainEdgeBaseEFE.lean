@@ -97,7 +97,7 @@ theorem edgeProj_contMDiff (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw)
       (fun z : Ĉ.edgeSource => (((Ĉ.edgeProj z : Ĉ.edgeBaseOpens) :
         Ĉ.toChain.finalBase 1) :
         BlockSpace (fun _ : CGPTag L.toLocalChartFamily L.zero => ℝ²))) :=
-    (A.proj.final_smooth 1).comp (contMDiff_subtype_val (I := 𝓘(ℝ, E3)))
+    (A.proj.contMDiff_stageProjection 1).comp (contMDiff_subtype_val (I := 𝓘(ℝ, E3)))
   have hF : ContMDiff 𝓘(ℝ, E3) (𝓡 1) ∞ (fun z : Ĉ.edgeSource =>
       ((Ĉ.edgeProj z : Ĉ.edgeBaseOpens) : Ĉ.toChain.finalBase 1)) :=
     A.edge_contMDiff_of_val _ hFval
@@ -130,7 +130,7 @@ theorem edgeProj_disk (Ĉ : Gaf02ChainE L Kj Ξ Γ S eg c cw) (hΔ2 : 2 ≤ Δ)
     ∃ φ : ClosedCell 2 → X, IsSmoothEmbedding (𝓡∂ 2) 𝓘(ℝ, E3) ∞ φ ∧
       range φ = Subtype.val '' {x : Ĉ.edgeSource |
         Ĉ.edgeProj x = cc ∧ Ĉ.edgeHeight x ≤ 4 * Δ} := by
-  have hw : (cc : Ĉ.toChain.finalBase 1).1 ∈ Ĉ.edgeBase_EDP23 := ⟨cc.1.2, cc.2⟩
+  have hw : (cc : Ĉ.toChain.finalBase 1).1 ∈ Ĉ.edgeMarkedBase := ⟨cc.1.2, cc.2⟩
   obtain ⟨φ, hφ, hr, -⟩ := Ĉ.edgeBase_fibre_disk hΔ2 hc hϑ hε0 hε hμ hτ hσc hb hγc hγc1
     hβc1 hw
   refine ⟨φ, hφ, hr.trans ?_⟩

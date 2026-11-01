@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Analysis
 
 open Parabolic.Euclidean
 
-theorem norm_lapEval_le
+theorem norm_lapEval_le_finrank_mul_norm
     {V F : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V]
     [FiniteDimensional ℝ V] [NormedAddCommGroup F] [NormedSpace ℝ F]
     (A : V →L[ℝ] V →L[ℝ] F) :
@@ -34,7 +34,7 @@ theorem norm_laplacian_ballCutoff_le
       fderiv_ballCutoff, fderiv_ballCutoffFDeriv, lapEval_apply]
   have hl : ‖lapEval (ballCutoffFDeriv2 c r R x)‖ ≤
       Module.finrank ℝ V * ‖ballCutoffFDeriv2 c r R x‖ :=
-    norm_lapEval_le (ballCutoffFDeriv2 c r R x)
+    norm_lapEval_le_finrank_mul_norm (ballCutoffFDeriv2 c r R x)
   rw [he]
   exact hl.trans (mul_le_mul_of_nonneg_left (norm_ballCutoffFDeriv2_le hr hrR x)
     (Nat.cast_nonneg _))

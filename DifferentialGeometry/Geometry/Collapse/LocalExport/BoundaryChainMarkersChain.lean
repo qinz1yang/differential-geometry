@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainMarkersNear
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainSmoothV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryChainApproximation
 
 set_option autoImplicit false
 
@@ -79,8 +79,8 @@ theorem markers_one (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * �
   have hc := C.budgets
   have h := markers_stage_one DP hΛ hΔ1 hΛΔ hV hβ1 hb (C.slot 0) (hN.1 0).2.1
     (hN.1 0).2.2.2.2.1 (fun p hp => C.interior_of_cutoff_zero hp) hc.1 hc.2.1
-    (fun p => by rw [← C.g₁_apply_V2_BAUGD p]; exact (C.g₁_error_lt_V2_BAUGD p).le)
-  simp only [C.g₁_apply_V2_BAUGD]
+    (fun p => by rw [← C.g₁_apply_of_augmentedPlane p]; exact (C.g₁_error_lt_of_augmentedPlane p).le)
+  simp only [C.g₁_apply_of_augmentedPlane]
   exact h
 
 theorem markers_two (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
@@ -95,14 +95,14 @@ theorem markers_two (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * �
   have h := markers_stage_two DP hΛ hΔ1 hΛΔ hV hβ1 hb (C.slot 0) (C.slot 1) (hN.1 0).2.1
     (hN.1 0).2.2.2.2.1 (hN.1 1).2.1 (hN.1 1).2.2.2.2.1
     (fun p hp => C.interior_of_cutoff_zero hp)
-    (fun p hp => C.interior_of_cutoff_one (by rw [C.g₁_apply_V2_BAUGD]; exact hp))
+    (fun p hp => C.interior_of_cutoff_one (by rw [C.g₁_apply_of_augmentedPlane]; exact hp))
     hc.2.2.2.2.2.2.1
-    (fun p => by rw [← C.g₁_apply_V2_BAUGD p]; exact (C.g₁_error_lt_V2_BAUGD p).le)
+    (fun p => by rw [← C.g₁_apply_of_augmentedPlane p]; exact (C.g₁_error_lt_of_augmentedPlane p).le)
     hc.2.2.1 hc.2.2.2.1
     (fun p => by
-      rw [← C.g₁_apply_V2_BAUGD p, ← C.g₂_apply_V2_BAUGD p]
-      exact (C.g₂_error_lt_V2_BAUGD p).le)
-  simp only [C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
+      rw [← C.g₁_apply_of_augmentedPlane p, ← C.g₂_apply_of_augmentedPlane p]
+      exact (C.g₂_error_lt_of_augmentedPlane p).le)
+  simp only [C.g₂_apply_of_augmentedPlane, C.g₁_apply_of_augmentedPlane]
   exact ⟨h.2.1, h.2.2⟩
 
 theorem markers_three (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)
@@ -118,19 +118,19 @@ theorem markers_three (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ *
     (hN.1 0).2.1 (hN.1 0).2.2.2.2.1 (hN.1 1).2.1 (hN.1 1).2.2.2.2.1 (hN.1 2).2.1
     (hN.1 2).2.2.2.2.1
     (fun p hp => C.interior_of_cutoff_zero hp)
-    (fun p hp => C.interior_of_cutoff_one (by rw [C.g₁_apply_V2_BAUGD]; exact hp))
+    (fun p hp => C.interior_of_cutoff_one (by rw [C.g₁_apply_of_augmentedPlane]; exact hp))
     (fun p hp => C.interior_of_cutoff_two (by
-      rw [C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]; exact hp))
+      rw [C.g₂_apply_of_augmentedPlane, C.g₁_apply_of_augmentedPlane]; exact hp))
     hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2
-    (fun p => by rw [← C.g₁_apply_V2_BAUGD p]; exact (C.g₁_error_lt_V2_BAUGD p).le)
+    (fun p => by rw [← C.g₁_apply_of_augmentedPlane p]; exact (C.g₁_error_lt_of_augmentedPlane p).le)
     (fun p => by
-      rw [← C.g₁_apply_V2_BAUGD p, ← C.g₂_apply_V2_BAUGD p]
-      exact (C.g₂_error_lt_V2_BAUGD p).le)
+      rw [← C.g₁_apply_of_augmentedPlane p, ← C.g₂_apply_of_augmentedPlane p]
+      exact (C.g₂_error_lt_of_augmentedPlane p).le)
     hc.2.2.2.2.1 hc.2.2.2.2.2.1
     (fun p => by
-      rw [← C.g₁_apply_V2_BAUGD p, ← C.g₂_apply_V2_BAUGD p, ← C.E_apply_V2_BAUGD p]
+      rw [← C.g₁_apply_of_augmentedPlane p, ← C.g₂_apply_of_augmentedPlane p, ← C.e_apply_of_augmented_plane_model p]
       exact (C.E_error_lt p).le)
-  simp only [C.E_apply_V2_BAUGD, C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
+  simp only [C.e_apply_of_augmented_plane_model, C.g₂_apply_of_augmentedPlane, C.g₁_apply_of_augmentedPlane]
   exact ⟨h.2.2.1, h.2.2.2⟩
 
 theorem markers (hΛ : 0 ≤ Λ) (hΔ1 : 1 ≤ Δ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100000)

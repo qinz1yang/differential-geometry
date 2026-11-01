@@ -5,7 +5,7 @@ import DifferentialGeometry.Topology.Manifold.SmoothTwoSidedCollarAmbient
 import DifferentialGeometry.Geometry.Neck.FiniteHornGeometry
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_ambient_spherical_region)
+open DifferentialGeometry.RicciFlow.Surgery.Topology (exists_smoothSphericalRegion_of_boundary_spheres)
 
 noncomputable section
 
@@ -108,7 +108,7 @@ private theorem exists_smoothSphericalRegion_of_filled_neck_frontier
       rw [← hbound] at hyf
       obtain ⟨z, hz, hzy⟩ := hyf
       exact Subtype.ext hzy ▸ hz
-  obtain ⟨S, label, hS, hlabels⟩ := exists_ambient_spherical_region
+  obtain ⟨S, label, hS, hlabels⟩ := exists_smoothSphericalRegion_of_boundary_spheres
     U V hVcompact hVconn atlas.isSmoothEmbedding_subtype_val
     (by rw [hint]; exact hVint) sphere (fun i => hsmooth i.val) hdisj hboundary
   refine ⟨S, label, hS, ?_, hlabels, hfrontV, ?_⟩

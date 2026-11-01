@@ -28,7 +28,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
   (P : ClosedStageGeometry (S.goodCut B hT hεr) zero)
 
 theorem exists_slimExit_endFibreConst (hK : 5 ≤ K) :

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 
 set_option autoImplicit false
 
@@ -25,14 +25,14 @@ def ClosedStaticThresholds.withFdcCaps {D : ClosedEarlyData} (U : ClosedStaticTh
 
 theorem ClosedStaticThresholds.withFdcCaps_refines {D : ClosedEarlyData}
     (U : ClosedStaticThresholds D) (Lcf η₀f w₀f : ℝ → ℝ → ℝ → ℝ) :
-    ClosedStrategyRefinesV4 (U.withFdcCaps Lcf η₀f w₀f) U where
+    ClosedStaticStrategyRefines (U.withFdcCaps Lcf η₀f w₀f) U where
   Nb_eq := rfl
   cw_eq := rfl
   I₁_eq := rfl
   LmaxLow_eq := rfl
   endpointUp_eq := rfl
   circleUp_le := fun _ _ _ _ _ => le_rfl
-  lc18_le := le_rfl
+  threshold_le_threeSplittingExclusionThreshold := le_rfl
   β₂Up_le := fun _ _ _ => le_rfl
   ΔLow_ge := fun _ _ _ _ => le_rfl
   errorsUp_le := fun _ _ _ => le_rfl

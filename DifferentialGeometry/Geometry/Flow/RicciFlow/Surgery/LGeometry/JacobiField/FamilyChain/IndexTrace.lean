@@ -49,7 +49,7 @@ private theorem inner_node {A B : ch.toLWindowChain.Field} {k : ℕ} (hk : k + 1
   rw [(ch.W k).metric (ch.bottom (Nat.lt_of_succ_lt hk)) _ (ch.node k hk).1,
     (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
     localPullMetric_inner]
-  exact LWindowChain.inner_congr_point _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hA hB
+  exact LWindowChain.inner_eq_of_eq_point_and_coe_eq _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hA hB
 
 theorem regular_of_mem_piece {k : ℕ} (hk : k < ch.n) :
     ∃ a b, a < ch.c k ∧ ch.c (k + 1) < b ∧ ∀ s ∈ Ioo a b, T - s ^ 2 ∈ (ch.W k).D.regular := by
@@ -324,7 +324,7 @@ private theorem energy_node {k : ℕ} (hk : k + 1 < ch.n) :
     rw [(ch.W k).metric (ch.bottom hk') _ (ch.node k hk).1,
       (ch.W (k + 1)).metric (ch.top hk) _ (ch.node k hk).2, localPullMetric_inner,
       localPullMetric_inner]
-    exact LWindowChain.inner_congr_point _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hvel hvel
+    exact LWindowChain.inner_eq_of_eq_point_and_coe_eq _ (ch.toLWindowChain.bottom_eq_top hk) _ _ _ _ hvel hvel
   simp only [energy, lRegularizedLagrangian]
   rw [hI, hR]
 

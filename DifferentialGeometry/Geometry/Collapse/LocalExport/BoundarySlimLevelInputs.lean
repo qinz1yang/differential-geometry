@@ -46,7 +46,7 @@ theorem isCompact_slab (c : SlimCentreOn X g hmetric ρ hρ β₁ Δ σs K j) {a
   have h1 := P.toSlimChart.isCompact_closedSlab ha
   convert h1 using 1
   ext x
-  exact and_congr_left' (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 10 ^ 6 * Δ)).symm
+  exact and_congr_left' (mem_ball_rescale_iff (m := mX) hr (k := 10 ^ 6 * Δ)).symm
 
 end SlimCentreOn
 

@@ -227,7 +227,7 @@ private theorem coordPair4_eq
                 (basis d))) := by
   classical
   rw [show ricciPair04 (I := I) Ric = tensorPair04 (I := I) Ric Ric from rfl]
-  exact coordInner_pair04_eq_sum (I := I) gInv Ric Ric Rm04 basis
+  exact coordInner0S_tensorPair04_eq_sum (I := I) gInv Ric Ric Rm04 basis
 
 private def ricciDataOfFrame
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}

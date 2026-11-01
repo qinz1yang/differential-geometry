@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCores_O17
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateCutFamilyOfCoresConstruction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OuterThinAmbient
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -132,7 +132,7 @@ theorem hAmbS_of_outerThin {K : ℕ} (slices : ℕ → RegularSlice F.observatio
     (slices j).metric (postMetric_regularSlice F.observation (slices j)) _ w _ hpost _
     (hNC j hj C i hnc p hD)
 
-theorem exists_late_cut_family_of_cores_v2_O17 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_late_cut_family_of_buffered_cores_with_thin_ambient {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (hK : lateDerivativeOrder ≤ K) (δ : ℝ → ℝ)
     (hadm : hasAnalyticAdmissibility F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

@@ -49,7 +49,7 @@ lemma chartPushed_eq_chartPushedRaw_pou_ae
 variable [T2Space M] [CompactSpace M] [I.Boundaryless]
 
 omit [I.Boundaryless] in
-lemma extChartAt_image_tsupport_pou_compact
+lemma isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target
     (α : M) :
     IsCompact ((extChartAt I α) ''
       (tsupport ((DifferentialGeometry.Integral.Measure.chartAtlasPOU I M α : C^∞⟮I, M; ℝ⟯)
@@ -83,7 +83,7 @@ private lemma toEuclidean_image_tsupport_pou_compact_subset_target
             : C^∞⟮I, M; ℝ⟯) : M → ℝ))) ⊆
         chartTargetEuclid (I := I) (M := M) α := by
   obtain ⟨hcomp, hsub⟩ :=
-    extChartAt_image_tsupport_pou_compact (I := I) (M := M) α
+    isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target (I := I) (M := M) α
   refine ⟨hcomp.image (toEuclidean (E := E)).continuous, ?_⟩
   rintro y ⟨z, hz, rfl⟩
   exact ⟨z, hsub hz, rfl⟩
@@ -1201,12 +1201,12 @@ private noncomputable def kPouCompact (α : M) : Set E :=
 omit [I.Boundaryless] in
 private lemma kPouCompact_isCompact (α : M) :
     IsCompact (kPouCompact (I := I) (M := M) α) :=
-  (extChartAt_image_tsupport_pou_compact (I := I) (M := M) α).1
+  (isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target (I := I) (M := M) α).1
 
 omit [I.Boundaryless] in
 private lemma kPouCompact_subset_target (α : M) :
     kPouCompact (I := I) (M := M) α ⊆ (extChartAt I α).target :=
-  (extChartAt_image_tsupport_pou_compact (I := I) (M := M) α).2
+  (isCompact_extChartAt_image_tsupport_chartAtlasPOU_and_subset_target (I := I) (M := M) α).2
 
 omit [I.Boundaryless] in
 private lemma kPouCompact_nonempty_of_pouNonempty

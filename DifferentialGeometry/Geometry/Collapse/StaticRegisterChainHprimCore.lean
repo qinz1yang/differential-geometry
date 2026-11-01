@@ -30,7 +30,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem edgeBlockProj_of_proj
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
@@ -100,7 +100,7 @@ theorem mem_cbase_iff_disk (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     obtain ⟨z, ⟨hzc, hzh⟩, rfl⟩ := hx
     have hedge : (z : W.Carrier) ∈ Rw.edge.edgePiece := ⟨z, ⟨hzc ▸ hc, hzh⟩, rfl⟩
     rw [Rw.edgePiece_eq] at hedge
-    exact (S.cover_at_OCL B hT hεr A zero
+    exact (S.cut_cover_facts B hT hεr A zero
       (S.goodCut_edgeSet_eq B hT hεr hNb hcw)).edgeSet_subset_M₂ hedge
   · rintro ⟨x, hx, hxM⟩
     have hx' := hx
@@ -109,12 +109,12 @@ theorem mem_cbase_iff_disk (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     have hx2 := hx
     obtain ⟨-, -, hyR⟩ := S.edgeSource_of_fibre B hT hεr A zero c hq hH
     have hyM : y ∈ (S.goodCut B hT hεr).M₂ := by
-      rw [S.M₂_at_OCL B hT hεr A zero] at hxM
+      rw [S.cut_M₂_eq_image B hT hεr A zero] at hxM
       obtain ⟨y', hy', hyy'⟩ := hxM
       rwa [← M.ψ.injective hyy']
     have hyE : y ∈ (S.goodCut B hT hεr).edgeSet := ⟨hyM, hyR⟩
     have hxE : M.ψ.toEquiv y ∈ (S.closedStagesAt B hT hεr A zero).cut.edgeSet := by
-      rw [S.edgeSet_at_OCL B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)]
+      rw [S.cut_edgeSet_eq_image B hT hεr A zero (S.goodCut_edgeSet_eq B hT hεr hNb hcw)]
       exact ⟨y, hyE, rfl⟩
     rw [← Rw.edgePiece_eq] at hxE
     obtain ⟨z, ⟨hzc, -⟩, hzx⟩ := hxE

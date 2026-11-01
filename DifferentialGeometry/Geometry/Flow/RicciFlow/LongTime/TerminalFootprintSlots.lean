@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FootprintProducer
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KappaFreshP6F4
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaFreshWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TerminalScalarKernel
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LocalTerminalScalarKernel
 import DifferentialGeometry.Geometry.Neck.PinchingDatum

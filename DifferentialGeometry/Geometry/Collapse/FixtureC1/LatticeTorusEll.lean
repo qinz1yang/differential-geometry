@@ -25,7 +25,7 @@ theorem exists_lift_of_dist_lt (Λ : TorusPeriods) (x : E3) (q : Tor Λ) {r : �
   obtain ⟨y₀, rfl⟩ := torPi_surjective Λ q
   have hle := le_dist_of_ofReal_le Λ _ _ r
     (le_edist_torPi Λ x y₀ r fun n =>
-      hcon (y₀ + latticeVec Λ n) (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm)
+      hcon (y₀ + latticeVec Λ n) (torPi_eq_iff.mpr ⟨n, rfl⟩).symm)
   exact absurd h (not_lt.mpr hle)
 
 def ellDom (Λ : TorusPeriods) (pt : E3) : Set E3 :=
@@ -38,7 +38,7 @@ theorem isOpen_ellDom (Λ : TorusPeriods) (pt : E3) : IsOpen (ellDom Λ pt) :=
 theorem planeL_eq_of_torPi_eq (Λ : TorusPeriods) {pt y y' : E3}
     (hy : y ∈ ellDom Λ pt) (hy' : y' ∈ ellDom Λ pt)
     (h : torPi Λ y = torPi Λ y') : planeL y = planeL y' := by
-  obtain ⟨n, hn⟩ := torPi_eq_iff_FXC1.mp h
+  obtain ⟨n, hn⟩ := torPi_eq_iff.mp h
   by_cases hz : n.toInts 0 = 0 ∧ n.toInts 1 = 0
   · rw [hn, map_add, planeL_latticeVec_eq_zero Λ n hz.1 hz.2, add_zero]
   · exfalso

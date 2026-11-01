@@ -91,7 +91,7 @@ theorem exists_circleChart_with_tests_residual_at_scale_complete :
     hres X j C cC (Metric.arbitrarily_short_curves_of_metric_segments hCseg) hCdim hCcomp Y a σ β
       (hσ.trans (min_le_right _ _)) (hβ.trans ((min_le_right _ _).trans (min_le_left _ _))) f F x
       ((mem_ball.mp hx).le.trans (by norm_num))
-  exact circlePacket_residual_enclosure F
+  exact circleChart_residual_enclosure F
     (hβ.trans ((min_le_right _ _).trans (min_le_right _ _))) hres'
     (fun x hx => (hadapt x hx).trans hγ1)
 

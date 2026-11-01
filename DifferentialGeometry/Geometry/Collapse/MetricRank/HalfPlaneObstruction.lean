@@ -52,7 +52,7 @@ theorem halfplane_numbers_sq :
   have := pow_le_pow_left₀ h0 h.le 2
   nlinarith
 
-theorem not_three_in_halfplane_551_SMR (z : Fin 3 → EuclideanSpace ℝ (Fin 2))
+theorem not_three_in_upper_halfplane_of_bounded_norm (z : Fin 3 → EuclideanSpace ℝ (Fin 2))
     (hz : ∀ i, 0 ≤ z i 1) (hR : ∀ i, ‖z i‖ ≤ 551 / 100)
     (hfar : ∀ i j, i ≠ j → 5 * Real.sqrt 3 - 19 / 25 < ‖z i - z j‖) : False := by
   have h3 : (1732 / 1000 : ℝ) < Real.sqrt 3 := by
@@ -83,7 +83,7 @@ theorem halfdisc_third_point_close (c : EuclideanSpace ℝ (Fin 2)) (hc : 0 ≤ 
     rw [norm_sq_fin_two]
     simp
     norm_num
-  refine not_three_in_halfplane_551_SMR ![c, !₂[-11 / 2, 0], !₂[11 / 2, 0]] ?_ ?_ ?_
+  refine not_three_in_upper_halfplane_of_bounded_norm ![c, !₂[-11 / 2, 0], !₂[11 / 2, 0]] ?_ ?_ ?_
   · intro i
     fin_cases i <;> simp [hc]
   · intro i

@@ -64,8 +64,8 @@ theorem metricCompInFrame_mvfderiv_eq_christoffel
           metricCompInFrame (I := I) S frame t x a p) := by
   classical
   subst hg
-  have ha := localFrame_mdiffAt (I := I) frame hframe hu hx a
-  have hb := localFrame_mdiffAt (I := I) frame hframe hu hx b
+  have ha := mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
+  have hb := mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
   have hmetric :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) hmc (frame d x) ha hb

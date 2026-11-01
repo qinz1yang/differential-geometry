@@ -77,7 +77,7 @@ def curveShorteningLoopFamilyExtension
 omit [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CompleteSpace E]
   [TopologicalSpace H] [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [SigmaCompactSpace M] t2M compactM nonemptyM hBoundary in
-theorem min_add_window_min {w x d : ℝ} (hw : 0 ≤ w) :
+theorem min_add_min_eq_min_add_of_nonneg {w x d : ℝ} (hw : 0 ≤ w) :
     min d (min d x + w) = min d (x + w) := by
   rcases le_total x d with h | h
   · rw [min_eq_right h]
@@ -140,7 +140,7 @@ theorem rfs_csf_family_dependence_of_familyExtension
             have hrw : a + ((n : ℝ) + 1) * window + window =
                 a + (n : ℝ) * window + window + window := by ring
             rw [hrw, hTeq]
-            exact min_add_window_min hwpos.le
+            exact min_add_min_eq_min_add_of_nonneg hwpos.le
           have hgoal : min d (a + ((n : ℝ) + 1) * window + window) =
               min d (a + ((n + 1 : ℕ) : ℝ) * window + window) := by
             congr 1

@@ -373,8 +373,8 @@ theorem lieFirstOrder_riemannianFiberNormSq_dLTC_toSection_eq (g₀ g₁ : Smoot
         ((deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ').toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x
         ((traceHessianCoeff (I := I) (M := M) g₀ g₁).toSection x) := by
-  rw [lieTrace_reindex (I := I) (M := M) g₀ g₁ σ'
-      (traceHessianSlotPerm⁻¹ * σ') (trace_perm_comp σ'),
+  rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁ σ'
+      (traceHessianSlotPerm⁻¹ * σ') (traceHessianSlotPerm_inv_mul_apply σ'),
     reindexCoefficientInputSlots_toSection]
   exact riemannianFiberNormSq_reindexCoefficientInputSlotsFiber (I := I) (M := M) g₀ 4 2 x
     (traceHessianSlotPerm⁻¹ * σ')
@@ -386,8 +386,8 @@ theorem lieFirstOrder_normSq_iteratedCovGrad_dLTC_eq (g₀ g₁ : SmoothRiemanni
     (σ' : Equiv.Perm (Fin 4)) (i : ℕ) :
     ‖iteratedCovGrad (I := I) g₀ 4 2 i (deTurckLieTraceCoeff (I := I) (M := M) g₀ g₁ σ')‖ ^ 2 =
       ‖iteratedCovGrad (I := I) g₀ 4 2 i (traceHessianCoeff (I := I) (M := M) g₀ g₁)‖ ^ 2 := by
-  rw [lieTrace_reindex (I := I) (M := M) g₀ g₁ σ'
-      (traceHessianSlotPerm⁻¹ * σ') (trace_perm_comp σ')]
+  rw [deTurckLieTraceCoeff_eq_reindex_traceHessianCoeff (I := I) (M := M) g₀ g₁ σ'
+      (traceHessianSlotPerm⁻¹ * σ') (traceHessianSlotPerm_inv_mul_apply σ')]
   exact norm_sq_iteratedCovGrad_reindexCoefficientInputSlots_eq (I := I) (M := M) g₀ 4 2
     (traceHessianCoeff (I := I) (M := M) g₀ g₁) (traceHessianSlotPerm⁻¹ * σ') i
 

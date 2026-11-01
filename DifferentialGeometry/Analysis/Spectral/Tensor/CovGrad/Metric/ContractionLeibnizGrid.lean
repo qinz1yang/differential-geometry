@@ -85,12 +85,12 @@ theorem riemannianFiberNormSq_iteratedCovGrad_castCcTensorRank (g : SmoothRieman
         ((iteratedCovGrad g r a j W).toSection x) := by
   subst h; rfl
 
-lemma sum_range_shift_le_db (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
+lemma sum_range_shift_le (n : ℕ) (f : ℕ → ℝ) (hf : ∀ i, 0 ≤ f i) :
     ∑ i ∈ Finset.range n, f (i + 1) ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ' f n]
   exact le_add_of_nonneg_right (hf 0)
 
-lemma sum_range_le_succ_of_nonneg_db (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n) :
+lemma sum_range_le_succ_of_nonneg (n : ℕ) (f : ℕ → ℝ) (hlast : 0 ≤ f n) :
     ∑ i ∈ Finset.range n, f i ≤ ∑ i ∈ Finset.range (n + 1), f i := by
   rw [Finset.sum_range_succ]
   exact le_add_of_nonneg_right hlast
@@ -239,7 +239,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : DiffBilinOp g) (j : ℕ
           (fun _ _ => rfl))
       have hsB_le : sB ≤ S := by
         rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le_db (p + j + 1)
+        refine le_trans (sum_range_shift_le (p + j + 1)
           (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x
             ((iteratedCovGrad g 0 r q W).toSection x))
           (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x _)) ?_
@@ -400,7 +400,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid_at
           (fun _ _ => rfl))
       have hsB_le : sB ≤ S := by
         rw [hsB_def, hS_def]
-        refine le_trans (sum_range_shift_le_db (p + j + 1)
+        refine le_trans (sum_range_shift_le (p + j + 1)
           (fun q => riemannianFiberNormSq (I := I) (M := M) g 0 (r + q) x₀
             ((iteratedCovGrad g 0 r q W).toSection x₀))
           (fun q => riemannianFiberNormSq_nonneg (I := I) (M := M) g 0 (r + q) x₀ _)) ?_

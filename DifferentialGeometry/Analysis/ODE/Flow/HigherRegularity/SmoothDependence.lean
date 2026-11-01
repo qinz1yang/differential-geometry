@@ -140,9 +140,9 @@ private theorem variationalSolution_compare_norm
       have hτ_in : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_R ⟨hτ.1, le_of_lt hτ.2⟩
       have hτ_Ico : τ ∈ Ico (t₀ - T) (t₀ + T) := ⟨hτ_in.1, hτ.2⟩
       have hd₁ : HasDerivWithinAt y₁ (A₁ τ (y₁ τ)) (Ici τ) τ :=
-        hasDerivWithinAt_Ici_of_Icc' (h₁.2 τ hτ_in) hτ_Ico
+        hasDerivWithinAt_Ici_of_Icc (h₁.2 τ hτ_in) hτ_Ico
       have hd₂ : HasDerivWithinAt y₂ (A₂ τ (y₂ τ)) (Ici τ) τ :=
-        hasDerivWithinAt_Ici_of_Icc' (h₂.2 τ hτ_in) hτ_Ico
+        hasDerivWithinAt_Ici_of_Icc (h₂.2 τ hτ_in) hτ_Ico
       exact hd₁.sub hd₂
     have hbound_R : ∀ τ ∈ Ico t₀ (t₀ + T),
         ‖A₁ τ (y₁ τ) - A₂ τ (y₂ τ)‖ ≤ M * ‖w τ‖ + ε * (‖δ‖ * exp (M * T)) :=
@@ -177,9 +177,9 @@ private theorem variationalSolution_compare_norm
       have hτ_in : τ ∈ Icc (t₀ - T) (t₀ + T) := hsub_L ⟨le_of_lt hτ.1, hτ.2⟩
       have hτ_Ioc : τ ∈ Ioc (t₀ - T) (t₀ + T) := ⟨hτ.1, by linarith [hτ.2]⟩
       have hd₁ : HasDerivWithinAt y₁ (A₁ τ (y₁ τ)) (Iic τ) τ :=
-        hasDerivWithinAt_Iic_of_Icc' (h₁.2 τ hτ_in) hτ_Ioc
+        hasDerivWithinAt_Iic_of_Icc (h₁.2 τ hτ_in) hτ_Ioc
       have hd₂ : HasDerivWithinAt y₂ (A₂ τ (y₂ τ)) (Iic τ) τ :=
-        hasDerivWithinAt_Iic_of_Icc' (h₂.2 τ hτ_in) hτ_Ioc
+        hasDerivWithinAt_Iic_of_Icc (h₂.2 τ hτ_in) hτ_Ioc
       exact hd₁.sub hd₂
     have hz_d : ∀ τ ∈ Ico t₀ (t₀ + T),
         HasDerivWithinAt z (-(A₁ (φ τ) (y₁ (φ τ)) - A₂ (φ τ) (y₂ (φ τ)))) (Ici τ) τ := by

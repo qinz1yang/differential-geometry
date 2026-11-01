@@ -248,7 +248,7 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
         ((Asl n).restrictIncoming le_rfl (Asl n).lt le_rfl).terminalRegularOpen) zz b)
     rw [heq]
     exact hv
-  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local_O3
+  obtain ⟨B, hB⟩ := exists_normalized_scalar_bound_of_chain_traces_local
     H t Asl (fun n => hG n) (fun n => (hend n) ▸ ht n) Ctime Cgrad q hq
     (fun n j y' t' ht' hq' => hslabs n j (Fin.castSucc_lt_last j) y' t' ht' hq')
     (fun n y' t' ht' hq' => hder n y' t' ht' hq')
@@ -339,7 +339,7 @@ private theorem false_of_terminal_counterexamples_local_O3 {ε : ℝ}
       mul_pos (by linarith only [hn1, hK1]) hRyn
     exact (not_lt_of_ge (hle.trans h1)) (hpositive.trans hbig)
 
-theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local_O3
+theorem exists_scalar_bound_at_distance_of_not_capWindowPoint_terminal_local
     {ε : ℝ} (hεle : ε ≤ coneAccuracy) (κ C1 C2 : ℝ) (hκ : 0 < κ) (Ctime Cgrad : ℝ≥0)
     {phi : ℝ → ℝ} (hphi : Perelman.AdmissiblePinchingFunction phi) (A : ℝ) (hA : 0 < A)
     (Cq θ : ℝ) (hθ : 0 < θ) :

@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreAssembly
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreDiffeomorphism
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.OpenCoreGeometry
 import DifferentialGeometry.Geometry.Hyperbolic.Truncation.OpenCoreMetric
 

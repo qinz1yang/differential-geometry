@@ -140,7 +140,7 @@ private theorem curvature_spaceVectorField (x : Hyperboloid E) (u v w : E) :
           -(riemannianMetric.inner y (spaceVectorField a y) (spaceVectorField b y)) • radialVectorField y :=
     funext fun y => cov_spaceVectorField y a b
   rw [Geometry.Curvature.connectionRiemannCurvatureField, hcov, hcov,
-    bracket_spaceVectorField, map_zero, sub_zero, cov_neg_metric_radial, cov_neg_metric_radial]
+    mlieBracket_spaceVectorField_eq_zero, map_zero, sub_zero, cov_neg_metric_radial, cov_neg_metric_radial]
   rw [cov_spaceVectorField, cov_spaceVectorField, cov_spaceVectorField, cov_spaceVectorField]
   simp only [map_smul, smul_apply, smul_eq_mul]
   rw [riemannianMetric.symm x (spaceVectorField v x) (spaceVectorField u x)]

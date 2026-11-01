@@ -102,8 +102,8 @@ private theorem inverse_metric_derivative_le
   have h := Analysis.uniform_iteratedFDeriv_ringInverse_bound K 2 D
     (fun _ : Unit => G) U hU
     (fun _ => hG.contDiffOn.of_le (by simp))
-    (fun _ x hx => (inverse_gram_norm_le (hlower x hx)).1)
-    (fun _ x hx => (inverse_gram_norm_le (hlower x hx)).2)
+    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).1)
+    (fun _ x hx => (inverse_gram_norm_le_of_coercive (hlower x hx)).2)
     (fun _ => hGderiv)
   refine ⟨h.1 (), ?_⟩
   intro k hk x hx

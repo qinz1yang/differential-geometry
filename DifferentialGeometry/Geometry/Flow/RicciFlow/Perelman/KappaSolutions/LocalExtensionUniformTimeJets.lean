@@ -52,7 +52,7 @@ private theorem ambient_time_jet_eq_in_restricted_chart
     exact hz
   have hh := ambient_time_jet_chart_eq_local V T hT hcarrier hregular ht g hmetric B hBzero hB
     p x hx q slots
-  have hval := openRestrictionVolume_inverse_chart V p hy
+  have hval := extChartAt_subtype_symm_eq V p hy
   have heq := congrArg (fun z : M => B q t z
     (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) z)) hval
   exact heq.symm.trans hh
@@ -167,7 +167,7 @@ private theorem ambient_time_jet_eq_in_restricted_chart_on_closedWindow
     exact hz
   have hh := ambient_time_jet_chart_eq_local_on_closedWindow V T hT hac hcb hslab hregular ht g hmetric B hBzero hB
     p x hx q slots
-  have hval := openRestrictionVolume_inverse_chart V p hy
+  have hval := extChartAt_subtype_symm_eq V p hy
   have heq := congrArg (fun z : M => B q t z
     (fun j => chartBasisVecFiber (I := I) (p : M) (slots j) z)) hval
   exact heq.symm.trans hh

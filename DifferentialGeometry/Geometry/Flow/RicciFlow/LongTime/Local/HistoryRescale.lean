@@ -29,7 +29,7 @@ def rescale (E : RetainedCoreEvent P Q a b) (r : ℝ) (hr : 0 < r) :
   oldTerminal := (E.incoming.rescale_terminalRegularOpen r hr).symm ▸ E.oldTerminal
   oldTerminal_eq := by
     intro x
-    exact (MetricCutCapEvent.cast_continuousMap_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
+    exact (MetricCutCapEvent.cast_continuousMap_apply_val _ E.oldTerminal x).trans (E.oldTerminal_eq x)
   oldOutput := E.oldOutput
   oldOutput_eq := E.oldOutput_eq
   old_metric_eq := by

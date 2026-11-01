@@ -374,8 +374,8 @@ theorem gradSq_close (g g₀ : SmoothRiemannianMetric I M) {δ : ℝ} (hδ0 : 0 
     have h0 := hnn g₀ v
     nlinarith only [this, h0, hδ0, hδ,
       mul_nonneg (mul_nonneg hδ0 (by linarith : (0 : ℝ) ≤ 1 / 2 - δ)) h0]
-  have h1 := Analysis.Laplacian.inner_gradFun_le_of_le (I := I) g g₀ (by linarith) u x hup
-  have h2 := Analysis.Laplacian.inner_gradFun_le_of_le (I := I) g₀ g (by linarith) u x hdown
+  have h1 := Analysis.Laplacian.gradFun_inner_le_mul_of_metric_le (I := I) g g₀ (by linarith) u x hup
+  have h2 := Analysis.Laplacian.gradFun_inner_le_mul_of_metric_le (I := I) g₀ g (by linarith) u x hdown
   simp only [normGradSqFun_def]
   have hG0 := hnn g₀ (gradFun (I := I) g₀ u x)
   have hG := hnn g (gradFun (I := I) g u x)

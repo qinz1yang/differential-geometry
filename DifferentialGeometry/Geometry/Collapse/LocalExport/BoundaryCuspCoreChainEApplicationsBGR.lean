@@ -60,9 +60,9 @@ theorem exists_chainE_cuspCore_strong_of_empty (Kj : ℕ) {cadj : ℝ} (hcadj : 
         ∃ DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg,
           ∃ C : BoundaryGaf02ChainE DP Kj Ξ c cw boundaryChainCutoffConst
             boundaryDerivBound cutoffKappa cadj,
-            (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+            (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
               (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-            BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+            BoundaryCollar.BoundaryCuspCoreSpec S.packet.toBoundaryCollar
               (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
               S.toBoundarySupplyCore.zeroBall := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, h⟩ := exists_boundaryGaf02ChainE_of_empty Kj hcadj

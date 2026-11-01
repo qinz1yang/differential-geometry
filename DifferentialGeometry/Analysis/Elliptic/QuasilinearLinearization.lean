@@ -94,7 +94,7 @@ private theorem graph_jet_segment_integrable
     simpa only [uIcc_of_le zero_le_one] using hc'
   exact hc''.intervalIntegrable
 
-theorem graph_real_covector_coordinates (ell : ℂ →L[ℝ] ℝ) :
+theorem real_covector_eq_smul_re_add_smul_im (ell : ℂ →L[ℝ] ℝ) :
     ell = ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM := by
   ext z
   have hz : z = z.re • (1 : ℂ) + z.im • Complex.I := by
@@ -129,7 +129,7 @@ private theorem graph_jet_difference_coefficients
     · change ell = ell 1 • Complex.reCLM + ell Complex.I • Complex.imCLM +
         (q₁.1 - q₂.1) • (0 : ℂ →L[ℝ] ℝ)
       rw [smul_zero, add_zero]
-      exact graph_real_covector_coordinates ell
+      exact real_covector_eq_smul_re_add_smul_im ell
   let T : ℝ → GraphJet →L[ℝ] ℝ := fun t =>
     fderiv ℝ (fun q => R (y, q)) ((1 - t) • q₂ + t • q₁)
   have hpoint (t : ℝ) : T t (q₁ - q₂) =

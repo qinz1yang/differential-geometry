@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.BoundarySequenceAssignment
 import DifferentialGeometry.Geometry.Collapse.BoundaryRestrictedPacketsRowBBS
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundarySequenceAssignment
 
 set_option autoImplicit false
@@ -43,7 +43,7 @@ theorem bcp04_bcp05_row_BBS {K : ℕ} {hK : 10 ≤ K} {A : ℝ → ℝ}
     (E : BoundaryEarlyChoices K hK A hA)
     (S : BoundaryStandingSequence K A (bdryThresholds K hK A hA).δStar) :
     ∃ V : ℝ, ∃ R : BoundaryRegisterOver E V, ∃ n₀ : ℕ, ∀ n, n₀ ≤ n →
-    ∃ P : BoundaryExportPacket (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
+    ∃ P : BoundaryCollarWithProductOrSeparation (S.W n) (S.g n) K A (boundaryCounterexampleRatio S.δ₀ (n + 1))
       (cuspTolerance (E.β 1) R.βd R.εN),
     P.cusp = S.B n ∧
     ∃ ρ : (S.W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,

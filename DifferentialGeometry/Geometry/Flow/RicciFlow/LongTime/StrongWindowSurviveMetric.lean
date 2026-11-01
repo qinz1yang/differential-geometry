@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowCommon
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StrongWindowSurviveC12X
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpliceSurvivorExistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistorySurvivorAction
 
 set_option autoImplicit false

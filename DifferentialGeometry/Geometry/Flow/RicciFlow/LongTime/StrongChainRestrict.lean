@@ -79,7 +79,7 @@ private theorem s16d_extendedMetric_heq {P Q : OrientedThreeStage.{u}} {a s : �
     rw [E.terminal.extendedMetric_terminal, F.terminal.extendedMetric_terminal]
     exact R.terminalMetric_heq
 
-theorem s16d_regularCrossing_iff {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem regularCrossing_iff_of_samePresentation {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E F : MetricCutCapEvent P Q a s} (R : E.SamePresentation F)
     {p : P.Carrier} {q : Q.Carrier} : E.RegularCrossing p q ↔ F.RegularCrossing p q := by
   cases E
@@ -233,7 +233,7 @@ theorem HistoryStrongNeckFull.of_samePresentation {H K : ObservedHistory.{u}}
   obtain ⟨first, hle, hb⟩ := s16d_full_iff_rawBody.mp h
   refine s16d_full_iff_rawBody.mpr ⟨first, hle, ?_⟩
   have hcross : ∀ i : Fin n, ∀ p q, (evH i).RegularCrossing p q ↔ (evK i).RegularCrossing p q :=
-    fun i _ _ => s16d_regularCrossing_iff (R.event_eq i)
+    fun i _ _ => regularCrossing_iff_of_samePresentation (R.event_eq i)
   let LH : ObservedHistory.{u} := ⟨T, hT, n, times, htimes, hzero, hlast, stages, initH, evH,
     hinitH, houtH, finH, hfinH⟩
   let KH : ObservedHistory.{u} := ⟨T', hT', n, times, htimes', hzero', hlast', stages, initK,

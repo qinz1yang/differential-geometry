@@ -46,7 +46,7 @@ theorem exists_window_lift {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) (x : SphereLoo
     ∃ x' : sphereCylinder, loopCoverS ℓ a x' = x ∧ x'.2 ∈ Ioc (-(ℓ / 2)) (ℓ / 2) := by
   obtain ⟨x0, hx0⟩ := (loopCoverS_isCoveringMap ℓ a hℓ).2 x
   refine ⟨((x0.1, toIocMod hℓ (-(ℓ / 2)) x0.2) : sphereCylinder), ?_, ?_⟩
-  · rw [← hx0, loopCoverS_eq_iff_FXC2 a hℓ]
+  · rw [← hx0, loopCoverS_eq_iff a hℓ]
     refine ⟨rfl, toIocDiv hℓ (-(ℓ / 2)) x0.2, ?_⟩
     have h := self_sub_toIocMod hℓ (-(ℓ / 2)) x0.2
     simp only [zsmul_eq_mul] at h ⊢
@@ -58,7 +58,7 @@ theorem exists_window_lift {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) (x : SphereLoo
 theorem window_lift_unique {ℓ : ℝ} (hℓ : 0 < ℓ) (a : ℝ) {x y : sphereCylinder}
     (hxy : loopCoverS ℓ a x = loopCoverS ℓ a y) (hx : x.2 ∈ Ioc (-(ℓ / 2)) (ℓ / 2))
     (hy : y.2 ∈ Ioc (-(ℓ / 2)) (ℓ / 2)) : x = y := by
-  obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff_FXC2 a hℓ).mp hxy
+  obtain ⟨h1, n, hn⟩ := (loopCoverS_eq_iff a hℓ).mp hxy
   have hnl : |(n : ℝ) * ℓ| < ℓ := by
     have : (n : ℝ) * ℓ = y.2 - x.2 := by linarith
     rw [this, abs_lt]
@@ -111,7 +111,7 @@ theorem distR_loop (ℓ : LoopLen) {R : ℝ} (hR : 0 < R) (x y : LoopC ℓ) :
   rw [loopMetric3_edist]
   rfl
 
-theorem inv_mul_cancel_left_FXC2 {R : ℝ} (hR : 0 < R) (r : ℝ) : R⁻¹ * (R * r) = r := by
+theorem inv_mul_cancel_left_of_pos {R : ℝ} (hR : 0 < R) (r : ℝ) : R⁻¹ * (R * r) = r := by
   field_simp
 
 theorem prod_dist_sq_real {Z : Type} [MetricSpace Z] (a b : WithLp 2 (ℝ × Z)) :
@@ -256,7 +256,7 @@ theorem loopKL_core (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (h�
         WithLp 2 (ℝ × Z)) = y := by
       rw [Diffeomorph.symm_apply_apply, hWx]
       change WithLp.toLp 2 (R⁻¹ * (R * y.fst), φ.symm (φ y.snd)) = y
-      rw [inv_mul_cancel_left_FXC2 hR, Equiv.symm_apply_apply]
+      rw [inv_mul_cancel_left_of_pos hR, Equiv.symm_apply_apply]
       rfl
     have hcyl : dist xt (p0.1, 0) = R * dq := by
       have h1 := cyl_sq_dist xt (p0.1, 0)
@@ -278,7 +278,7 @@ theorem loopKL_core (ℓ : LoopLen) {R δ : ℝ} (hR : 0 < R) (hδ : 0 < δ) (h�
       have h5 : R⁻¹ * loopDist ℓ.1 ℓ.2 (loopCoverS ℓ.1 a xt) p0 ≤ dq := by
         calc R⁻¹ * loopDist ℓ.1 ℓ.2 (loopCoverS ℓ.1 a xt) p0 ≤ R⁻¹ * (R * dq) :=
             mul_le_mul_of_nonneg_left h4 (inv_nonneg.mpr hR.le)
-          _ = dq := inv_mul_cancel_left_FXC2 hR dq
+          _ = dq := inv_mul_cancel_left_of_pos hR dq
       linarith only [h5, hq, hδ]
     refine le_trans (Metric.infDist_le_dist_of_mem
       (Set.mem_image_of_mem _ hball)) ?_

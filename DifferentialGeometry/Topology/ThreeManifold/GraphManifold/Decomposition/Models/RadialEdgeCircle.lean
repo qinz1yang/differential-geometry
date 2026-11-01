@@ -27,12 +27,12 @@ local instance edgeCircleClosedCharts :
 local instance edgeCircleClosedSmooth :
     IsManifold (𝓡∂ 3) ∞ closedSolidTorusCarrier.Carrier := closedSolidTorusCarrier.smooth
 
-local instance carrierCharts_EdgeCircleX135 :
+local instance radialEdgeCircleCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier := by
   change ChartedSpace (EuclideanHalfSpace 3) solidTorusSet.{0}
   exact inferInstance
 
-local instance carrierSmooth_EdgeCircleX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
+local instance radialEdgeCircle_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier := by
   change IsManifold (𝓡∂ 3) ∞ solidTorusSet.{0}
   exact inferInstance
 

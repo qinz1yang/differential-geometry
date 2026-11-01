@@ -223,7 +223,7 @@ theorem faceEquiv_exhausted {V : VertexLayer sphereW} {m : ℕ}
     (k : Fin V.vertexCount) :
     (⋃ (f : Fin m) (_ : (e f).1 = k), (V.vertex (e f).1).piece.map '' (e f).2.1) =
       (V.vertex k).boundaryImage :=
-  GC.GraphManifold.Assembly.faceEquiv_exhausted e k
+  DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.VertexLayer.faceEquiv_exhausted e k
 
 theorem disjoint_sphereFaceSet {f f' : Fin 4} (h : sphereFaceHeight f ≠ sphereFaceHeight f') :
     Disjoint (sphereFaceSet f) (sphereFaceSet f') := by

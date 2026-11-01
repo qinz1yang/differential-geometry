@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Comparison.BalancedCrossAngles
 import DifferentialGeometry.Geometry.Comparison.BalancedMidpoint
-import DifferentialGeometry.Geometry.Comparison.PairedPacketExtension
+import DifferentialGeometry.Geometry.Comparison.PairedAngleExtension
 
 set_option autoImplicit false
 

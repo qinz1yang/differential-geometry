@@ -17,7 +17,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [FiniteDimensional ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [I.Boundaryless] [MetricSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem exists_strictConvex_radius_of_C3
+theorem exists_strictConvex_radius_of_contMDiff_three
     [RiemannianBundle (fun x : M => TangentSpace I x)] [IsRiemannianManifold I M]
     [CompleteSpace M]
     (g : ContMDiffRiemannianMetric I (((2 : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
@@ -29,7 +29,7 @@ theorem exists_strictConvex_radius_of_C3
         ∀ t ∈ Icc 0 ℓ, dist x (g.geodesicFlow p t).proj ≤ ρ :=
   exists_strictConvex_radius g le_rfl hnorm hK
 
-theorem exists_shortInterpolation_midpoint_chart_of_C3
+theorem exists_shortInterpolation_midpoint_chart_of_contMDiff_three
     (g : ContMDiffRiemannianMetric I (((2 : ℕ∞) : ℕ∞ω) + 1) E (TangentSpace I : M → Type _))
     (x₀ : M) :
     ∃ W : Set (E × E), IsOpen W ∧ ((extChartAt I x₀ x₀, extChartAt I x₀ x₀) : E × E) ∈ W ∧

@@ -39,7 +39,7 @@ def IsCollisionNodalSm (F : ℂ → M) (z w : ℂ) : Prop :=
 
 theorem IsCollisionNodalSm.toCollisionNodal {F : ℂ → M} {z w : ℂ}
     (h : IsCollisionNodalSm (E := E) F z w) :
-    IsCollisionNodal_FIX2 (E := E) F z w := by
+    IsCollisionNodalHalfOpen (E := E) F z w := by
   obtain ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11, -⟩ := h
   exact ⟨ρ, k, Γ, v, h1, h2, h3, h4, h5, h6, h7, h8, h9, h10, h11⟩
 
@@ -178,7 +178,7 @@ theorem pairwise_nodal_of_analytic_morrey (hd3 : Module.finrank ℝ E = 3)
       V₁ ⊆ ball (0 : ℂ) 1 → V₂ ⊆ ball (0 : ℂ) 1 → InjOn F V₁ → InjOn F V₂ →
       ¬ F '' V₁ ⊆ F '' V₂) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → F z = F w →
-      IsCollisionNodal_FIX2 (E := E) F z w := fun z hz w hw hzw h =>
+      IsCollisionNodalHalfOpen (E := E) F z w := fun z hz w hw hzw h =>
   (pairwise_nodal_smooth_of_analytic_morrey hd3 hPo h𝒜 hsmI hconf hharm hrank hP hFa hnc
     z hz w hw hzw h).toCollisionNodal
 
@@ -209,7 +209,7 @@ theorem pairwise_nodal_of_morrey_disk [T2Space M] (hd3 : Module.finrank ℝ E = 
       Function.Injective (mfderiv 𝓘(ℝ, ℂ) 𝓘(ℝ, E) (diskExtension u) z))
     (hP : ∀ z ∈ ball (0 : ℂ) 1, diskExtension u z ∈ P) :
     ∀ z ∈ ball (0 : ℂ) 1, ∀ w ∈ ball (0 : ℂ) 1, z ≠ w → diskExtension u z = diskExtension u w →
-      IsCollisionNodal_FIX2 (E := E) (diskExtension u) z w := fun z hz w hw hzw h =>
+      IsCollisionNodalHalfOpen (E := E) (diskExtension u) z w := fun z hz w hw hzw h =>
   (pairwise_nodal_smooth_of_morrey_disk hd3 hPo h𝒜 hG hu hcgp hrank hP z hz w hw hzw h).toCollisionNodal
 
 end DifferentialGeometry.Geometry

@@ -41,7 +41,7 @@ private theorem pathTransportClass_unique {n : ℕ} {p : Path x y} {c : GenLoop 
     d = pathTransportClass p c :=
   (Classical.choose_spec (exists_unique_pathTransportClass p c)).2 d hd
 
-theorem pathTransportClass_transport (n : ℕ) (p : Path x y)
+theorem pathTransportClass_eq_mk_genLoopTransport (n : ℕ) (p : Path x y)
     (c : GenLoop (Fin (n + 1)) X x) :
     pathTransportClass p c = Quotient.mk _ (Topology.genLoopTransport n p c) :=
   (pathTransportClass_unique ⟨Topology.genLoopTransport n p c, rfl,
@@ -50,7 +50,7 @@ theorem pathTransportClass_transport (n : ℕ) (p : Path x y)
 private theorem pathTransportClass_eq_homotopyGroupTransport (n : ℕ) (p : Path x y)
     (c : GenLoop (Fin (n + 1)) X x) :
     pathTransportClass p c = Topology.homotopyGroupTransport n p (Quotient.mk _ c) := by
-  rw [pathTransportClass_transport, Topology.homotopyGroupTransport]
+  rw [pathTransportClass_eq_mk_genLoopTransport, Topology.homotopyGroupTransport]
   rfl
 
 theorem pathTransportClass_homotopic (p : Path x y) {c d : GenLoop (Fin k) X x}
@@ -65,7 +65,7 @@ def pathTransport (p : Path x y) : HomotopyGroup (Fin k) X x → HomotopyGroup (
 theorem pathTransport_pathTransportClass (p : Path x y) (c : GenLoop (Fin k) X x) :
     pathTransport p (Quotient.mk _ c) = pathTransportClass p c := rfl
 
-theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
+theorem pathTransport_eq_homotopyGroupTransport (n : ℕ) (p : Path x y)
     (a : HomotopyGroup (Fin (n + 1)) X x) :
     pathTransport (k := n + 1) p a = Topology.homotopyGroupTransport n p a := by
   induction a using Quotient.inductionOn with
@@ -75,13 +75,13 @@ theorem pathTransport_class_eq (n : ℕ) (p : Path x y)
 
 theorem pathTransport_one (p : Path x y) : pathTransport (k := k) p 1 = 1 := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n p]
+  rw [pathTransport_eq_homotopyGroupTransport n p]
   exact (Topology.homotopyGroupBasepointMulEquiv n p).map_one
 
 theorem pathTransport_mul (p : Path x y) (a b : HomotopyGroup (Fin k) X x) :
     pathTransport p (a*b) = pathTransport p a * pathTransport p b := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n p, pathTransport_class_eq n p, pathTransport_class_eq n p]
+  rw [pathTransport_eq_homotopyGroupTransport n p, pathTransport_eq_homotopyGroupTransport n p, pathTransport_eq_homotopyGroupTransport n p]
   exact Topology.homotopyGroupTransport_mul n p a b
 
 def pathTransportHom (p : Path x y) : HomotopyGroup (Fin k) X x →* HomotopyGroup (Fin k) X y :=
@@ -91,7 +91,7 @@ def pathTransportHom (p : Path x y) : HomotopyGroup (Fin k) X x →* HomotopyGro
 
 theorem pathTransport_bijective (p : Path x y) : Function.Bijective (pathTransport (k := k) p) := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [funext_iff.mpr (fun a => pathTransport_class_eq n p a)]
+  rw [funext_iff.mpr (fun a => pathTransport_eq_homotopyGroupTransport n p a)]
   exact (Topology.homotopyGroupBasepointEquiv n p).bijective
 
 def pathTransportEquiv (p : Path x y) : HomotopyGroup (Fin k) X x ≃* HomotopyGroup (Fin k) X y :=
@@ -100,13 +100,13 @@ def pathTransportEquiv (p : Path x y) : HomotopyGroup (Fin k) X x ≃* HomotopyG
 theorem pathTransport_refl (a : HomotopyGroup (Fin k) X x) :
     pathTransport (Path.refl x) a = a := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n (Path.refl x)]
+  rw [pathTransport_eq_homotopyGroupTransport n (Path.refl x)]
   exact Topology.homotopyGroupTransport_refl n a
 
 theorem pathTransport_trans (p : Path x y) (q : Path y z) (a : HomotopyGroup (Fin k) X x) :
     pathTransport (p.trans q) a = pathTransport q (pathTransport p a) := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
-  rw [pathTransport_class_eq n (p.trans q), pathTransport_class_eq n p, pathTransport_class_eq n q]
+  rw [pathTransport_eq_homotopyGroupTransport n (p.trans q), pathTransport_eq_homotopyGroupTransport n p, pathTransport_eq_homotopyGroupTransport n q]
   exact (Topology.homotopyGroupTransport_trans n p q a).symm
 
 theorem pathTransport_natural {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
@@ -117,8 +117,8 @@ theorem pathTransport_natural {Y : Type u} [TopologicalSpace Y] (f : C(X, Y))
   induction a using Quotient.inductionOn with
   | h c =>
     simp only [basedHomotopyMap_mk, pathTransport_pathTransportClass,
-      pathTransportClass_transport n (p.map f.continuous) (genLoopPostcompose f c),
-      pathTransportClass_transport n p c]
+      pathTransportClass_eq_mk_genLoopTransport n (p.map f.continuous) (genLoopPostcompose f c),
+      pathTransportClass_eq_mk_genLoopTransport n p c]
     exact congrArg (fun r : GenLoop (Fin (n + 1)) Y (f y) =>
       (⟦r⟧ : HomotopyGroup (Fin (n + 1)) Y (f y)))
       (Topology.genLoopTransport_natural n f p c)
@@ -127,7 +127,7 @@ theorem pathTransport_independent [SimplyConnectedSpace X] (p q : Path x y) :
     pathTransport (k := k) p = pathTransport q := by
   obtain ⟨n, rfl⟩ : ∃ n, k = n + 1 := ⟨k - 1, (Nat.sub_add_cancel (NeZero.pos k)).symm⟩
   funext a
-  rw [pathTransport_class_eq n p, pathTransport_class_eq n q]
+  rw [pathTransport_eq_homotopyGroupTransport n p, pathTransport_eq_homotopyGroupTransport n q]
   exact Topology.homotopyGroupTransport_path_independent n p q a
 
 section
@@ -238,7 +238,7 @@ theorem hurewiczThree_pathTransport (p : Path x y) (a : HomotopyGroup (Fin 3) X 
     hurewiczThree y (pathTransport p a) = hurewiczThree x a := by
   induction a using Quotient.inductionOn with
   | h c =>
-    rw [pathTransport_pathTransportClass, pathTransportClass_transport 2 p c]
+    rw [pathTransport_pathTransportClass, pathTransportClass_eq_mk_genLoopTransport 2 p c]
     exact hurewiczCubeClass_transport p c
 
 theorem hurewiczThree_pathTransport_natural {Y : Type u} [TopologicalSpace Y]

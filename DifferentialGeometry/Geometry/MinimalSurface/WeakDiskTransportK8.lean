@@ -9,7 +9,7 @@ open scoped Manifold ContDiff
 
 namespace DifferentialGeometry.Geometry
 
-theorem DiskWeakJordanTrace.map_K8 {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
+theorem DiskWeakJordanTrace.map {M₁ M₂ : Type*} [TopologicalSpace M₁] [TopologicalSpace M₂]
     {γ₁ : freeLoop M₁} {γ₂ : freeLoop M₂} {φ : M₁ → M₂} (hγ : ∀ θ, φ (γ₁ θ) = γ₂ θ)
     {v : C(closedDisk, M₁)} {w : C(closedDisk, M₂)} (hw : ∀ z, w z = φ (v z))
     (hv : DiskWeakJordanTrace γ₁ v) : DiskWeakJordanTrace γ₂ w := by
@@ -70,7 +70,7 @@ theorem exists_smoothCompetitor_map
   have hw : ∀ z, (⟨fun z => φ (v z), hcont⟩ : C(closedDisk, M₂)) z = φ (v z) := fun z => rfl
   exact ⟨⟨fun z => φ (v z), hcont⟩, hw,
     ⟨(hU.map_contMDiffOn hV hrange hφ hw).smoothUpToBoundary,
-      DiskWeakJordanTrace.map_K8 hγ hw hv, range_map_subset hw hS hW⟩,
+      DiskWeakJordanTrace.map hγ hw hv, range_map_subset hw hS hW⟩,
     riemannianDiskArea_map_le g₁ g₂ hU hV hrange hφ hS hc hmetric _ hw⟩
 
 end Local

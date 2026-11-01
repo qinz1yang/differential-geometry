@@ -1377,9 +1377,9 @@ theorem lieFirstOrder_coeff_pieces_pointwise (g₀ g₁ g_bg : SmoothRiemannianM
   conv_lhs =>
     rw [deTurckLieFirstOrderFib]
     simp only [add_apply, ContinuousLinearMap.comp_apply, Tensor0SSpace.toModel_add]
-    rw [deTurckLieFirstOrder_interiorProduct_eval, deTurckLieFirstOrderCoreFib_toModel_eval',
-      deTurckLieFirstOrder_swapCore_eval, deTurckLieFirstOrderCoreFib_toModel_eval,
-      deTurckLieFirstOrder_koszulZero_eval]
+    rw [deTurckLieFirstOrderCoreFib_interiorProduct_eval, deTurckLieFirstOrderCoreFib_toModel_apply_eq,
+      deTurckLieFirstOrderCoreFib_swap_eval, deTurckLieFirstOrderCoreFib_toModel_eval_pair,
+      deTurckLieKoszulTraceFib_koszulZero_eval]
   conv_rhs =>
     simp only [SmoothCcTensor.toSection_add, SmoothCcTensor.toSection_sub,
       ContMDiffSection.coe_add, ContMDiffSection.coe_sub, Pi.add_apply, Pi.sub_apply,

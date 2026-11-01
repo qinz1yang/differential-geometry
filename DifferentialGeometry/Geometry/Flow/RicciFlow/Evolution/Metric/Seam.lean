@@ -102,8 +102,8 @@ theorem metricCLMSection_jointContMDiffOn_ite_of_ricciFlow
     contDiffOn_pi.mpr fun i => contDiffOn_pi.mpr fun j =>
       chartGramOnE_joint_contDiffOn gR (Icc c b) hR p i j
   have hG := contDiffOn_ite_of_jet_pde ha hb (isOpen_extChartAt_target p) hΩ hGL hGR hΦ
-    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne (gL q.1) p hq.2)
-    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne (gR q.1) p hq.2)
+    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne_zero (gL q.1) p hq.2)
+    (fun q hq => CheegerGromovCompactness.chartGram_jet2_det_ne_zero (gR q.1) p hq.2)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gL p (hpdeL t ht) hy)
     (fun t ht y hy => chartGramPi_hasDerivAt_of_metricPDE gR p (hpdeR t ht) hy)
     (fun y _ => congrArg (fun g => chartGramPi (I := I) g p y) hmatch)

@@ -33,14 +33,14 @@ theorem coordImmersion :
   rw [h2]
   rfl
 
-def translate_CPA2 (b : ℝ) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
+def translationDiffeomorph (b : ℝ) : Diffeomorph 𝓘(ℝ, ℝ) 𝓘(ℝ, ℝ) ℝ ℝ ∞ where
   toEquiv := Equiv.addRight b
   contMDiff_toFun := (contDiff_id.add contDiff_const).contMDiff
   contMDiff_invFun := (contDiff_id.add contDiff_const).contMDiff
 
 theorem shiftImmersion (b : ℝ) :
     IsImmersion (𝓡∂ 1) 𝓘(ℝ, ℝ) ∞ (fun u : EuclideanHalfSpace 1 => u.val 0 + b) :=
-  coordImmersion.comp_diffeomorph (translate_CPA2 b)
+  coordImmersion.comp_diffeomorph (translationDiffeomorph b)
 
 theorem toYImmersion (b : ℝ) :
     IsImmersion halfCollarModel signedCollarModel ∞
@@ -116,18 +116,18 @@ theorem isSmoothEmbedding_deepCuspMap {b : ℝ} (hb : 0 < b) (i : Fin T.count) :
     have hy : (q.1, q.2.val 0 + b) ∈ interiorLift.source := by
       rw [interiorLift_source]
       exact ⟨trivial, show (0 : ℝ) < q.2.val 0 + b by linarith⟩
-    have hd : interiorLift (q.1, q.2.val 0 + b) ∈ (cuspChart_CPA2 T i).source := by
+    have hd : interiorLift (q.1, q.2.val 0 + b) ∈ (cuspChartOfTruncation T i).source := by
       rw [cuspChart_source]
       change 0 < max (q.2.val 0 + b) 0
       exact lt_max_of_lt_left (by linarith)
     have h1 := PartialDiffeomorph.isLocalDiffeomorphAt halfCollarModel (𝓡 3) ∞
-      (cuspChart_CPA2 T i) hd
+      (cuspChartOfTruncation T i) hd
     have h2 := PartialDiffeomorph.isLocalDiffeomorphAt signedCollarModel halfCollarModel ∞
       interiorLift hy
     have h3 := IsLocalDiffeomorphAt.comp (hf := h2) (hg := h1)
-    have heq : ((cuspChart_CPA2 T i : CuspHalfSpace → H.Carrier) ∘ (interiorLift : Topology.Torus × ℝ → CuspHalfSpace)) = θ := by
+    have heq : ((cuspChartOfTruncation T i : CuspHalfSpace → H.Carrier) ∘ (interiorLift : Topology.Torus × ℝ → CuspHalfSpace)) = θ := by
       funext z
-      change (cuspChart_CPA2 T i) (z.1, halfSpaceOneLift z.2) = T.cuspMap i (z.1, halfSpaceOneLift z.2)
+      change (cuspChartOfTruncation T i) (z.1, halfSpaceOneLift z.2) = T.cuspMap i (z.1, halfSpaceOneLift z.2)
       exact cuspChart_apply T i _
     rw [heq] at h3
     exact h3

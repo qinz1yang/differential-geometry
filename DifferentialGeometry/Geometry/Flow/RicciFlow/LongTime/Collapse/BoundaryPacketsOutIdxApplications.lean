@@ -31,7 +31,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem lc88_boundaryPacketsOut_bbr03_IDX4
+theorem exists_boundaryPacketsOut_counterexample_of_no_threshold
     {σs : ℝ} (hσs : 0 < σs) (hσs1 : σs ≤ 1 / 100) (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -77,7 +77,7 @@ theorem lc88_boundaryPacketsOut_bbr03_IDX4
         BoundaryPacketsOut (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
             (B n) εB Λ w β Δ σs σc
           μ b s b' s' ε γc βc Lmax τ γ δ εr e T V := by
-  rcases lc88_boundaryPacketsOut_VAL_IDX4 hσs hσs1 K hK A hA with ⟨δS, hδSRest⟩
+  rcases eventually_boundaryPacketsOut_succ hσs hσs1 K hK A hA with ⟨δS, hδSRest⟩
   rcases hδSRest.2 with ⟨a₂, hR⟩
   exact ⟨δS, hδSRest.1, a₂, hR.1, fun γ hγ hγ1 => by
     rcases hR.2 γ hγ hγ1 with ⟨β₀, hR⟩
@@ -107,7 +107,7 @@ theorem lc88_boundaryPacketsOut_bbr03_IDX4
                     hR.2.2.2.2 T hT hTΛ e he he1 Lmax hLmax δ₀ hδ₀ hδ₀S W g B
                       (fun n => (hseq n).1) (fun n => (hseq n).2.1)⟩⟩⟩⟩⟩⟩⟩⟩⟩
 
-theorem lc88_boundary_packets_BFR_out_bbr03_IDX4
+theorem exists_boundaryPacketsOutBFR_counterexample_of_no_threshold
     (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ w, 0 < w → w < euclideanThreeUnitBallVolume → 0 < A w) :
     ∃ δStar : ℝ, 0 < δStar ∧
@@ -153,7 +153,7 @@ theorem lc88_boundary_packets_BFR_out_bbr03_IDX4
         BoundaryPacketsOutBFR (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1)) (B n)
           ((n + 1 : ℕ) : ℝ) Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λ'
           βd εN := by
-  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := lc88_boundary_packets_BFR_out_BQ_IDX4 K hK A hA
+  obtain ⟨δS, hδS, a₂, ha₂, hR⟩ := eventually_boundaryPacketsOutBFR K hK A hA
   refine ⟨δS, hδS, a₂, ha₂, fun γ hγ hγ1 => ?_⟩
   obtain ⟨β₀, hβ₀, hβ₀a, hR⟩ := hR γ hγ hγ1
   refine ⟨β₀, hβ₀, hβ₀a, fun βc γc hβc hβγ hγc hγc1 => ?_⟩

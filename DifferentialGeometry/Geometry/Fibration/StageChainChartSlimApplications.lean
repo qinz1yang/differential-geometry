@@ -49,7 +49,7 @@ theorem slimPatch_existsUnique_of_graph
     {a : ℝ} (ha : a ∈ ball (0 : ℝ) (11 / 2 * (10 ^ 5 * Δ))) :
     ∃! w, w ∈ C.slimPatch j ∧
       ((ρ j.1)⁻¹ • axisCoordCLM.comp (gafSlimVector P.toLocalChartFamily P.zero j)) w = a := by
-  have hbij := (C.cgp07_slim_of_graph_BASP R j sgn cc zsgn zc hsgn hzsgn hcl).1
+  have hbij := (C.slim_chart_one_sheet_of_graph R j sgn cc zsgn zc hsgn hzsgn hcl).1
   obtain ⟨w, hw, hwa⟩ := hbij.surjOn ha
   exact ⟨w, ⟨hw, hwa⟩, fun w' hw' => hbij.injOn hw'.1 hw (hw'.2.trans hwa.symm)⟩
 

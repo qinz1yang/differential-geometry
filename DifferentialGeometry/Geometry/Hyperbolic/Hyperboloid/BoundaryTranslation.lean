@@ -91,7 +91,7 @@ private theorem lorentzExtension_boundaryTranslation (b : ℂ) :
   fin_cases i <;> simp [translationLinear, translationShift,
     sphereNorthPole_coe, EuclideanSpace.single]
 
-theorem northPole_denominator_ne_zero
+theorem one_sub_coord_zero_ne_zero_of_ne_sphereNorthPole
     (ξ : {ξ : Metric.sphere (0 : E3) 1 // ξ ≠ sphereNorthPole}) :
     1 - (ξ.val : E3) 0 ≠ 0 := by
   intro hz
@@ -118,7 +118,7 @@ theorem stereographicComplex_boundaryTranslation (b : ℂ)
     rw [lorentzExtension_boundaryTranslation] at hp
     change 0 < 1 + k at hp
     exact hp.ne'
-  have hd := northPole_denominator_ne_zero ξ
+  have hd := one_sub_coord_zero_ne_zero_of_ne_sphereNorthPole ξ
   have hden : 1 - (1 + k)⁻¹ * ((ξ.val : E3) 0 + k) =
       (1 - (ξ.val : E3) 0) / (1 + k) := by
     field_simp [ht]

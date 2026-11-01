@@ -160,7 +160,7 @@ private theorem tendsto_weak_prod_of_tendsto_inner
     simp only [Prod.mk_add_mk, add_zero, zero_add]
   simpa only [hsplit, Function.comp_apply] using ((F₁.continuous.tendsto u).comp hU).add h₂
 
-theorem exists_weakly_convergent_gradients_of_tendsto_L2
+theorem exists_weakly_convergent_gradients_of_tendsto_eLpNorm
     (hΩ : IsOpen Ω) {f : ℕ → E → ℝ} {v : E → ℝ}
     (hf : ∀ n, DeGiorgi.MemW01p 2 (f n) Ω)
     (hv : MemLp v 2 (volume.restrict Ω)) {C : ℝ}
@@ -211,7 +211,7 @@ theorem exists_weakly_convergent_gradients_of_tendsto_L2
       exact (mul_le_mul_iff_of_pos_right hpos).mp (by simpa only [pow_two] using hvv)
   exact ⟨hv0, σ, G, hσ, hGC, hG, hvG⟩
 
-theorem memW01p_sub_of_tendsto_L2
+theorem memW01p_sub_of_tendsto_eLpNorm
     {ι : Type*} [Fintype ι] (hΩ : IsOpen Ω)
     {u : ℕ → E → EuclideanSpace ℝ ι} {v b : E → EuclideanSpace ℝ ι}
     (hb : MemLp b 2 (volume.restrict Ω))
@@ -246,6 +246,6 @@ theorem memW01p_sub_of_tendsto_L2
       sub_sub_sub_cancel_right _ _ _
     rw [heq]
     exact PiLp.norm_apply_le (u n x - v x) i
-  exact (exists_weakly_convergent_gradients_of_tendsto_L2 hΩ (hu i) hvb hnorm ht).1
+  exact (exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ (hu i) hvb hnorm ht).1
 
 end DifferentialGeometry.Analysis.Sobolev.Euclidean

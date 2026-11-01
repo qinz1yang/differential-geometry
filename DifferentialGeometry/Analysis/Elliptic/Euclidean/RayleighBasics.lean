@@ -147,7 +147,7 @@ theorem exists_limit (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded Ω)
       (ENNReal.ofReal_le_ofReal ((mul_le_mul_of_nonneg_left (hC n) (Nat.cast_nonneg d)).trans
         (le_max_right _ _))))
   obtain ⟨hw, σ, G, hσ, hGC, hweak, hG⟩ :=
-    exists_weakly_convergent_gradients_of_tendsto_L2 hΩ
+    exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ
     (f := fun n => f (φ n)) (v := v ()) (fun n => hf (φ n)) (hv ()) (C := C)
     (fun n => hC (φ n)) (hlim ())
   refine ⟨φ ∘ σ, v (), hw, hφ.comp hσ, (hlim ()).comp hσ.tendsto_atTop, ?_⟩

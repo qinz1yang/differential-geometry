@@ -26,7 +26,7 @@ private theorem vec4_eq_vecFin {x : M} (a b c d : TangentSpace I x) :
   funext i; fin_cases i <;> rfl
 
 omit [SigmaCompactSpace M] in
-theorem metricRicciAt_le_half_scalar_of_unit
+theorem metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
     (g : SmoothRiemannianMetric I M) (x : M)
     (hR : metricAlgebraicCurvatureTensorAt (I := I) (M := M) g x ∈
       algebraicCurvatureOperatorNonnegativeCone (I := I) (M := M))
@@ -91,7 +91,7 @@ theorem metricRicciAt_le_half_scalar_of_unit
         ∑ a, metricRm04At (I := I) (M := M) g x
           (vec4 (basis a) (basis i) (basis j) (basis a)) := by
     intro i j
-    simpa using ricci_diag_eq_sum_rm04_diag_of_orthonormal
+    simpa using ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (M := M) g basis
       (metricRicci (I := I) (M := M) g)
       (metricRm13 (I := I) (M := M) g)
@@ -218,7 +218,7 @@ theorem metricRicciAt_le_half_scalar_mul_inner_of_curvatureOperator_nonnegative
         exact Real.sq_sqrt hpos.le
       rw [← hrSq]
       field_simp [ne_of_gt hr]
-    have hunit := (metricRicciAt_le_half_scalar_of_unit
+    have hunit := (metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
       (I := I) (M := M) g x hR u hu).2
     have hvEq : v = r • u := by
       dsimp [u]
@@ -274,7 +274,7 @@ theorem metricRicciAt_nonnegative_of_curvatureOperator_nonnegative
         exact Real.sq_sqrt hpos.le
       rw [← hrSq]
       field_simp [ne_of_gt hr]
-    have hunit := (metricRicciAt_le_half_scalar_of_unit
+    have hunit := (metricRicciAt_le_half_metricScalarAt_of_unit_of_curvatureOperatorNonnegative
       (I := I) (M := M) g x hR u hu).1
     have hvEq : v = r • u := by
       dsimp [u]

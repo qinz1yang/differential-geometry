@@ -177,7 +177,7 @@ theorem exists_unit_vector_height_saturation
     (hγc1 : γc ≤ 1 / 5) (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) {t hh : X → ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3_BAUGP P i z)‖ < E₀)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRawCoord P i z)‖ < E₀)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -253,7 +253,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
       |t y - t z| ≤ (1 + γc) / ρ i * dist y z)
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3_BAUGP P i z)‖ < E₀)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRawCoord P i z)‖ < E₀)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -325,7 +325,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-    have h := circleAdapted_gram_upper_KA2_BAUGP P hγ0 hi hxi v
+    have h := circleAdapted_gram_upper_local P hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
@@ -365,7 +365,7 @@ theorem norm_mvfderiv_sub_comp_le_of_long_test
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-theorem height_value_KA5_BAUGP
+theorem circle_chart_height_value_comparison
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) {θ : ℝ} (hθ : 0 < θ) {t : X → ℝ}
@@ -441,7 +441,7 @@ theorem height_comparison_of_collar
       |t y - t z| ≤ (1 + γc) / ρ i * dist y z)
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3_BAUGP P i z)‖ < θ ^ 2 / 200000)
+      ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRawCoord P i z)‖ < θ ^ 2 / 200000)
     (htest : ∀ y ∈ ball i (100 * ρ i), ∀ z ∈ ball i (100 * ρ i / γc), ρ i < dist y z →
         ∀ w₀ : TangentSpace 𝓘(ℝ, E3) y, g.inner y w₀ w₀ = 1 →
         (∀ (R : ℝ) (hR : 0 < R),
@@ -490,7 +490,7 @@ theorem height_comparison_of_collar
       ((hsmooth x hx).mdifferentiableAt (by simp)) hlip A hA hTR htest w
     set ε' := γ + γc + θ ^ 2 / 200000 + β 2 with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hbud := riesz_budget_KA4 (θ := θ / 10) (by positivity) (by linarith) (ε := ε') hε0
+    have hbud := riesz_sqrt_two_budget (θ := θ / 10) (by positivity) (by linarith) (ε := ε') hε0
       (by nlinarith)
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
       have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0]
@@ -501,7 +501,7 @@ theorem height_comparison_of_collar
     exact hd.trans (mul_le_mul_of_nonneg_right (hmono.trans hbud) (Real.sqrt_nonneg _))
   intro x hx
   refine ⟨(hrange x hx).1, (hrange x hx).2, hsmooth x hx,
-    height_value_KA5_BAUGP P hi hθ A (fun z hz => (hsmooth z hz).mdifferentiableAt (by simp)) hder
+    circle_chart_height_value_comparison P hi hθ A (fun z hz => (hsmooth z hz).mdifferentiableAt (by simp)) hder
         hx,
     fun w => ⟨hder x hx w, ?_⟩⟩
   have hx100 : x ∈ ball i (100 * ρ i) := by
@@ -520,7 +520,7 @@ theorem height_comparison_of_collar
         have h0 : 0 ≤ (ρ i)⁻¹ * Real.sqrt (g.inner x w w) := by positivity
         nlinarith
 
-theorem height_raw_alignment_KA6_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem exists_height_raw_alignment {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -537,7 +537,7 @@ theorem height_raw_alignment_KA6_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
           φ z).fst = EuclideanSpace.single 0 (hh z)) →
       ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
         ∀ z, dist z i < 1000 * ρ i →
-          ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRaw_KA3_BAUGP P i z)‖ < E₀ := by
+          ‖EuclideanSpace.single 0 (hh z - hh i) - A (circleRawCoord P i z)‖ < E₀ := by
   obtain ⟨σ₁, hσ₁, hσ₁1, h1⟩ := pair_complete hE hν hν1 (j := 1) le_rfl one_le_two
   obtain ⟨ηc, hηc, hk1⟩ := h1 0 le_rfl
   refine ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, ?_⟩
@@ -557,10 +557,10 @@ theorem height_raw_alignment_KA6_BAUGP {E₀ ν : ℝ} (hE : 0 < E₀) (hν : 0 
   have hmain := hal z hz
   rw [hφ z, hφ i, div_self hri.ne', one_smul, one_smul, sub_right_comm, single_zero_sub]
     at hmain
-  rw [circleRaw_KA3_eq_BAUGP P hi]
+  rw [circleRawCoord_eq_of_mem_centres P hi]
   exact hmain
 
-theorem tcp04_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
+theorem circle_chart_height_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ : ℝ, 0 < η₂ ∧ ∃ γ₀ : ℝ, 0 < γ₀ ∧ ∃ ηc : ℝ, 0 < ηc ∧
     ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
       [CompleteSpace X] [SigmaCompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
@@ -596,7 +596,7 @@ theorem tcp04_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < 
                 |mvfderiv 𝓘(ℝ, E3) (fun y => P.edgeB.smoothing y / ρ y) x w| ≤
                   2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) := by
   have hE₀ : (0 : ℝ) < θ ^ 2 / 200000 := by positivity
-  obtain ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, hk⟩ := height_raw_alignment_KA6_BAUGP hE₀ hν hν1
+  obtain ⟨σ₁, hσ₁, hσ₁1, ηc, hηc, hk⟩ := exists_height_raw_alignment hE₀ hν hν1
   refine ⟨σ₁, hσ₁, hσ₁1, θ ^ 2 / 200000, hE₀, θ ^ 2 / 100000, by positivity, ηc, hηc, ?_⟩
   intro X mX _ _ _ _ g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs U₁ U₂
       Ue₁ Ue₂ P hΛ hΔ
@@ -633,7 +633,7 @@ theorem tcp04_row_BAUGP {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (hν : 0 < 
     linarith
   have hcoordx : ∀ x ∈ ball i (10 * ρ i), |P.edgeB.coord j x| ≤ 10 * Δ := by
     intro x hx
-    have hl := EdgeFamilyOn.coord_lipschitz_KA2_BAUGP P.edgeB (by linarith) hj x q'
+    have hl := EdgeFamilyOn.coord_lipschitz_of_nonneg P.edgeB (by linarith) hj x q'
     have hxq : dist x q' < 20 * ρ i := by
       have := dist_triangle x i q'
       rw [dist_comm i q'] at this

@@ -119,7 +119,7 @@ theorem exists_zeroDomains {C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder 
     range_eq := fun j => (hrange (σ j)).trans (Z.domain_eq (σ j))
     model := fun j => (Q (σ j)).modelVia Subtype.val hι hιb hιi (Ψ (σ j)) }, σ,
     fun j => ⟨hrange (σ j), rfl, hbdry (σ j), ?_⟩⟩
-  exact SelectedSmoothCore74.modelVia_isRight_iff_OBD Subtype.val hι hιb hιi (Ψ (σ j))
+  exact SelectedSmoothCore74.modelVia_isRight_iff_isClosed Subtype.val hι hιb hιi (Ψ (σ j))
 
 end BoundaryZeroDomains
 

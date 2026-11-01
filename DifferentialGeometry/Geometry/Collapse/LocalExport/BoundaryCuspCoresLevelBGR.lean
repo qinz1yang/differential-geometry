@@ -58,14 +58,14 @@ theorem cuspPieceLevel_of_same_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)) ∧
-        ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+        ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
           (chainBoundaryU C.toChain.E i) (D p : W.Carrier) = a + (40 - a) * (p.2 : ℝ)) :
     ∃ (P : PieceEmbedding W)
       (prod : (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ P.Piece),
       range P.map = C.toChain.cuspCore i ∧
       (range fun t : Torus => P.map (prod (t, iccEnd false))) = S.packet.cusp.component i ∧
       (range fun t : Torus => P.map (prod (t, iccEnd true))) = C.toChain.cuspFront i ∧
-      (∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+      (∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) (P.map (prod p)) = a + (40 - a) * (p.2 : ℝ)) ∧
       ∃ F0 F1 : ModelBoundaryFace P,
         F1.1 = range (fun t : Torus => prod (t, iccEnd true)) ∧
@@ -109,7 +109,7 @@ theorem cuspCoresDataLevel_of_same_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
         (∀ p, (D p : W.Carrier) ∈ S.packet.cusp.component i ↔ (p.2 : ℝ) = 0) ∧
         (∀ p, (D p : W.Carrier) ∈ C.toChain.cuspFront i ↔ (p.2 : ℝ) = 1) ∧
         IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ (fun p => (D p : W.Carrier)) ∧
-        ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+        ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
           (chainBoundaryU C.toChain.E i) (D p : W.Carrier) = a + (40 - a) * (p.2 : ℝ)) :
     ∃ (piece : Fin S.packet.cusp.count → PieceEmbedding W)
       (product : ∀ i, (Torus × Icc (0 : ℝ) 1) ≃ₘ⟮torusModel.prod (𝓡∂ 1), 𝓡∂ 3⟯ (piece i).Piece),
@@ -118,7 +118,7 @@ theorem cuspCoresDataLevel_of_same_product {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd 
         S.packet.cusp.component i) ∧
       (∀ i, (range fun t : Torus => (piece i).map (product i (t, iccEnd true))) =
         C.toChain.cuspFront i) ∧
-      (∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+      (∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) ((piece i).map (product i p)) =
           a + (40 - a) * (p.2 : ℝ)) ∧
       (Pairwise fun i j => Disjoint (range (piece i).map) (range (piece j).map)) ∧
@@ -184,7 +184,7 @@ theorem cuspCoresDataLevel {rd : ℝ} (hrd : 0 < rd) (hrd4 : rd < 1 / 10000)
         S.packet.cusp.component i) ∧
       (∀ i, (range fun t : Torus => (piece i).map (product i (t, iccEnd true))) =
         C.toChain.cuspFront i) ∧
-      (∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollarPacket.coreLevel i
+      (∀ i, ∃ a : ℝ, a < 40 ∧ ∀ p, S.packet.toBoundaryCollar.coreLevel i
         (chainBoundaryU C.toChain.E i) ((piece i).map (product i p)) =
           a + (40 - a) * (p.2 : ℝ)) ∧
       (Pairwise fun i j => Disjoint (range (piece i).map) (range (piece j).map)) ∧

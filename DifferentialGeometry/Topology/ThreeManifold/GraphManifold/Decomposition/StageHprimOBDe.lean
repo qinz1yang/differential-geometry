@@ -66,7 +66,7 @@ theorem exists_cbase_sign (F : JunctionFaceFacts74 A D R) (cov : CutCoverFacts74
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn (F.horizontal e) y = 0 →
         y ∈ R.slimPieces.residualSet (F.horizontal e) :=
-    fun x hx => exists_faceModel_OBDe R cov F hKR (F.horizontal e) hx
+    fun x hx => exists_faceModel_of_neighbourSet R cov F hKR (F.horizontal e) hx
   choose! O hOo hxO hOn hOM hOz using hmodel
   let Ω : Set W.Carrier := N' ∩ ⋃ x ∈ R.edge.disk e.1, O x
   have hΩ : IsOpen Ω :=

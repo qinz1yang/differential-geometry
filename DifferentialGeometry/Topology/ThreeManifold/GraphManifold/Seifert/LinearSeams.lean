@@ -469,7 +469,7 @@ namespace ElementaryPresentation
 
 variable {W : CompactCarrier.{u}}
 
-theorem exists_hasLinearSeams (E : ElementaryPresentation W) (hL : TorusMappingClassLinear) :
+theorem exists_hasLinearSeams_of_torusMappingClassLinear (E : ElementaryPresentation W) (hL : TorusMappingClassLinear) :
     ∃ (E' : ElementaryPresentation W)
       (hc : E'.toTorus.pairing.count = E.toTorus.pairing.count)
       (hp : E'.toTorus.components.count = E.toTorus.components.count),

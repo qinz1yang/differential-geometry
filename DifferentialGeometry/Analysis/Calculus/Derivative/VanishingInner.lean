@@ -12,7 +12,7 @@ open Filter
 
 open scoped BigOperators Topology
 
-theorem inner_comm_core {F : Type*} [AddCommGroup F] [Module ℝ F]
+theorem inner_comm {F : Type*} [AddCommGroup F] [Module ℝ F]
     (g : InnerProductSpace.Core ℝ F) (x y : F) :
     g.inner x y = g.inner y x := by
   simpa using g.conj_inner_symm y x
@@ -46,8 +46,8 @@ private theorem inner_eq_sum_repr_right_core {F : Type*} [AddCommGroup F] [Modul
     (bas : Module.Basis ι ℝ F) (X Y : F) :
     g.inner X Y = ∑ m, bas.repr Y m * g.inner X (bas m) := by
   classical
-  rw [inner_comm_core g X Y, inner_eq_sum_repr_core g bas Y X]
-  exact Finset.sum_congr rfl fun m _ => by rw [inner_comm_core g (bas m) X]
+  rw [inner_comm g X Y, inner_eq_sum_repr_core g bas Y X]
+  exact Finset.sum_congr rfl fun m _ => by rw [inner_comm g (bas m) X]
 
 private theorem repr_eq_inner_of_orthonormal_core {F : Type*} [AddCommGroup F]
     [Module ℝ F] {ι : Type*} [Finite ι] [DecidableEq ι]

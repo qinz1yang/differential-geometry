@@ -114,7 +114,7 @@ theorem exists_geometric_observation_extension_preserving_control
     obtain ⟨hfixedK, hlowerK⟩ := A'.fixedHamiltonIveyRegion_and_scalar_lower_bound hfixed hlower
     have hb := K.toHistory.eventCount_le_card_initial_add_volume_bound_of_fixedHamiltonIveyRegion
       records ha hfixedK hlowerK hd hKB hdebit
-    rw [prefix_initial_budget hA'.1 d (3 / a) B] at hb
+    rw [initial_card_add_volume_eq_of_isPrefixOf hA'.1 d (3 / a) B] at hb
     exact_mod_cast hb.trans (Nat.le_ceil budget)
   have hproduce : ∀ K ∈ S, K.horizon < B →
       ∀ (s : ℝ) (G : (K.stage (Fin.last K.eventCount)).IncomingSlab

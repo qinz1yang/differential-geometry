@@ -19,7 +19,7 @@ open scoped _root_.Manifold ContDiff NNReal
 
 universe u
 
-theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
+theorem exists_terminal_scalar_escape_radius_of_gradient_bound_on_region
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -74,7 +74,7 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_P6L
       rw [heq, DifferentialGeometry.riemannianClosedBallOf_scaleMetric] at hclosed
       exact hclosed
     exact (div_le_iff₀ (hQ n)).mpr
-      ((L n).scalar_le_on_small_ball_of_gradient_bound_P6L C (hQ n) (hqQ n) (U n)
+      ((L n).scalar_le_on_small_ball_of_gradient_bound_local C (hQ n) (hqQ n) (U n)
         (hgradient n) (x n) (hU n) (hx n) y hball)
   obtain ⟨R, ind, hR, hind, hinner, y, hfinite, hdist, hscalar⟩ :=
     DifferentialGeometry.Analysis.exists_subsequence_radius_escape d f hr₀ hsmall hfail
@@ -153,7 +153,7 @@ private theorem exists_terminal_scalar_level_minimizers_P6L
   exact ⟨A, y, gamma, fun _ => rfl, hlevel, hfiniteY, hle,
     fun n => ⟨hzero n, hend n, hsmooth n, hbelow n, hbound n, hdist n⟩⟩
 
-theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_P6L
+theorem exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_limit
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)

@@ -251,7 +251,7 @@ theorem isCompact_rayBusemannSublevel
       (isClosed_rayBusemannSublevel p k) (rayBusemannSublevel_mono p (le_of_not_ge hk))
 
 omit [ConnectedSpace M] in
-theorem geodesicSegment_eqOn_intrinsic
+theorem exists_intrinsicGeodesic_eqOn_of_isGeodesicOn
     (g : SmoothRiemannianMetric I M) (hEnorm : IsMetricNorm (I := I) (M := M) g)
     {gamma : ℝ → M} {a b : ℝ} (hab : a < b)
     (hgeo : Geodesic.IsGeodesicOn (I := I) g gamma (Icc a b))
@@ -306,7 +306,7 @@ theorem isTotallyConvex_rayBusemannSublevel
   rcases hab.eq_or_lt with rfl | hab
   · have ht' : t = a := le_antisymm ht.2 ht.1
     simpa only [ht'] using ha
-  obtain ⟨q, v, r, heq⟩ := geodesicSegment_eqOn_intrinsic g hEnorm hab hgeo hcont
+  obtain ⟨q, v, r, heq⟩ := exists_intrinsicGeodesic_eqOn_of_isGeodesicOn g hEnorm hab hgeo hcont
   rw [heq ht]
   apply intrinsicGeodesic_mem_rayBusemannSublevel (I := I) g hEnorm hsec p q v
     (a := a - r) (b := b - r) ⟨sub_le_sub_right ht.1 r, sub_le_sub_right ht.2 r⟩

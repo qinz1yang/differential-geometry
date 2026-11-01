@@ -23,7 +23,7 @@ theorem height_le_of_thick_gen (T : HyperbolicTruncation H) (i : Fin T.count) {A
     (hth : ENNReal.ofReal w ≤ ballVolume H.metric (T.cuspMap i q) ρ) :
     q.2.val 0 ≤ ρ + Real.log (2 * ρ * A + 1) + Real.log (1 / w) := by
   set h := q.2.val 0 with hh
-  have hball := ball_subset_window_S26 T i q (r := ρ) hρ (by linarith)
+  have hball := riemannianBallOf_subset_cuspMap_height_window T i q (r := ρ) hρ (by linarith)
   have hsub : riemannianBallOf H.metric (T.cuspMap i q) ρ ⊆
       T.cuspMap i '' {q' : CuspHalfSpace | h - ρ < q'.2.val 0 ∧ q'.2.val 0 < h + ρ} := by
     refine hball.trans (image_mono fun q' hq' => ?_)

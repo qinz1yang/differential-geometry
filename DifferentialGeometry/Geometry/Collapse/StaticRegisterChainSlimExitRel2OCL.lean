@@ -13,9 +13,9 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsEZ
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimLoopExitsRel74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainSlimZeroEndFace74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterComplete
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Provenance
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4RowsStrategy
+import DifferentialGeometry.Geometry.Collapse.ClosedStaticRegisterConstruction
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterSharedModulus
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterPartialRowsStrategy
 import DifferentialGeometry.Geometry.Fibration.StageChainGoodCutOCL
 import DifferentialGeometry.Geometry.Fibration.StageChainSlimZeroFaces
 import DifferentialGeometry.Geometry.Metric.Basic
@@ -52,7 +52,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
   (P : ClosedStageGeometry (S.goodCut B hT hεr) zero)
 
 theorem exists_slimArcExit2 (hK : 5 ≤ K) (k : Fin (S.chain.slimD₃ hεr).m) :

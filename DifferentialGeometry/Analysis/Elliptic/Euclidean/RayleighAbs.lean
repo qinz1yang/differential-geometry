@@ -75,7 +75,7 @@ theorem posPart_h01 {Ω : Set V} (hΩ : IsOpen Ω) (hΩb : Bornology.IsBounded �
     filter_upwards with x
     simpa only [Pi.sub_apply, Real.norm_eq_abs, Real.dist_eq, NNReal.coe_one, one_mul] using
       (MeasureTheory.Lp.lipschitzWith_pos_part.dist_le_mul (φ n x) (u x))
-  refine ⟨(exists_weakly_convergent_gradients_of_tendsto_L2 hΩ hp0 hpLp hbound hlim).1,
+  refine ⟨(exists_weakly_convergent_gradients_of_tendsto_eLpNorm hΩ hp0 hpLp hbound hlim).1,
     hw.posPart hΩ ⟨φ, fun n => (hφs n).of_le (by norm_cast), hφc, hφf, hφg⟩, ?_⟩
   intro x
   rfl

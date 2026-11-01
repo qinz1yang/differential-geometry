@@ -64,9 +64,9 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       isOpen_univ (subset_univ _) hya hyc hne
   have hDcont : ContinuousOn (deriv W) (Icc (0 : ℝ) 1) :=
     (hW.of_le (by simp)).continuous_deriv_one.continuousOn
-  obtain ⟨KR, hKR, hKRbound⟩ := exists_norm_bound hR
-  obtain ⟨KW, hKW, hKWbound⟩ := exists_norm_bound hW.continuous.continuousOn
-  obtain ⟨KV, hKV, hKVbound⟩ := exists_norm_bound hDcont
+  obtain ⟨KR, hKR, hKRbound⟩ := exists_norm_bound_of_continuousOn_Icc hR
+  obtain ⟨KW, hKW, hKWbound⟩ := exists_norm_bound_of_continuousOn_Icc hW.continuous.continuousOn
+  obtain ⟨KV, hKV, hKVbound⟩ := exists_norm_bound_of_continuousOn_Icc hDcont
   let Cstart : ℝ := KV ^ 2 + KR * KW ^ 2
   let Cleft : ℝ := (2 * KV) ^ 2 + KR * (2 * KV) ^ 2
   let Ctotal : ℝ := 2 * Cstart + Cleft
@@ -149,7 +149,7 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       intro t ht
       rw [uIcc_of_le (by linarith only [ha0] : a ≤ 2 * a)] at ht
       exact hQderBound t ht
-    have hraw := index_abs_le hKR (mul_nonneg (mul_nonneg (by norm_num) hKV) ha0.le) (mul_nonneg (by norm_num) hKV) hR' hQ' hQD'
+    have hraw := abs_indexForm_le hKR (mul_nonneg (mul_nonneg (by norm_num) hKV) ha0.le) (mul_nonneg (by norm_num) hKV) hR' hQ' hQD'
     have hlen : |2 * a - a| = a := by rw [show 2 * a - a = a by ring, abs_of_pos ha0]
     have hsmall : 2 * KV * a ≤ 2 * KV := by
       nlinarith only [hKV, ha0, haSmall,
@@ -181,7 +181,7 @@ theorem IsJacobiFieldOn.exists_indexForm_neg_shifted
       intro t ht
       rw [uIcc_of_le (by linarith only [ha0] : (0 : ℝ) ≤ 2 * a)] at ht
       exact hVbound t ⟨ht.1, ht.2.trans h2a.le⟩
-    have hraw := index_abs_le hKR hKW hKV hR' hW' hV'
+    have hraw := abs_indexForm_le hKR hKW hKV hR' hW' hV'
     have hlen : |2 * a - 0| = 2 * a := by
       rw [sub_zero]
       exact abs_of_nonneg (by linarith only [ha0])

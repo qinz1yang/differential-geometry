@@ -4,7 +4,7 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFdcFacts74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainTransport74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtDRU74LND
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsAtGoodCut
 
 set_option autoImplicit false
 
@@ -32,33 +32,33 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem remainingRowExitsU74_of_parts
     (X : SlimExit74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
     (cf : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X) edge (S.fdc03RemainderAt B hT hεr A zero edge cf))
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X) edge (S.fdc03RemainderAt B hT hεr A zero edge cf)
       faces) :
     RemainingRowExits S B (S.goodCut B hT hεr) :=
-  S.remainingActualRowExitsU74_at_OCL B hT hεr A zero
+  S.remaining_row_exits_of_stage_exits B hT hεr A zero
     (S.zsp04ExitAt B hT hεr A zero X) edge
     (S.fdc03RemainderAt B hT hεr A zero edge cf) faces rims
 
-theorem closed_rows_values_at_OCL (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
+theorem exists_rows_link_with_values (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (X : SlimExit74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (edge : EDP04WholeDiskExitU74 (S.closedStagesAt B hT hεr A zero))
+    (edge : EdgeCutExitWithCharts (S.closedStagesAt B hT hεr A zero))
     (cf : CircleCutFacts74 (S.closedStagesAt B hT hεr A zero).A
       (S.closedStagesAt B hT hεr A zero).cut)
-    (faces : EDP05HorizontalExitU74 (S.closedStagesAt B hT hεr A zero)
+    (faces : JunctionFaceExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X) edge (S.fdc03RemainderAt B hT hεr A zero edge cf))
-    (rims : EDP06CircleAgreementU74 (S.closedStagesAt B hT hεr A zero)
+    (rims : JunctionRimExitWithCharts (S.closedStagesAt B hT hεr A zero)
       (S.zsp04ExitAt B hT hεr A zero X) edge (S.fdc03RemainderAt B hT hεr A zero edge cf)
       faces) :
     ∃ Rw : Rows W (BoundaryTori.empty W),

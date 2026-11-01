@@ -210,7 +210,7 @@ private theorem nonempty_standard_tangent_orientation :
     cast (congrArg (fun n => DifferentialGeometry.ManifoldOrientation (𝓡 3) E3 n) hdim) O
   exact ⟨{ orientation := O₃.orientation, locally_constant := O₃.locally_constant }⟩
 
-theorem standard_regular_window_of_model
+theorem regular_on_Ioo_of_Icc_subset_domain
     (S : PartialStandardSolution) {a b : ℝ}
     (h : Icc a b ⊆ S.domain) :
     Ioo a b ⊆ (lifetimeInterval S.lifetime S.lifetime_pos).regular := by
@@ -240,7 +240,7 @@ theorem exists_standard_high_scalar_time_derivative_bound :
     (mem_lifetimeInterval_regular S.lifetime S.lifetime_pos t).mpr
       ⟨hτ.trans_le hτt, ((mem_lifetimeInterval_carrier S.lifetime S.lifetime_pos t).mp ht).2⟩
   have hbound := (hderiv S.isSolutionOn W (by norm_num)
-    (standard_regular_window_of_model S W.window_mem)).2
+    (regular_on_Ioo_of_Icc_subset_domain S W.window_mem)).2
   have hdiff := (S.isSolutionOn.scalarTime
     (K := (lifetimeInterval S.lifetime S.lifetime_pos).carrier)
     ((lifetimeInterval S.lifetime S.lifetime_pos).regular_subset htime)

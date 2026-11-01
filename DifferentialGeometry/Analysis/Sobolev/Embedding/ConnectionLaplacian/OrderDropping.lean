@@ -1344,7 +1344,7 @@ theorem exists_rawConnLapComp_iteratedFDeriv_norm_sq_le_rawConnLapRhsHsContent
     exact hx_support
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [BoundarylessManifold I M] [I.Boundaryless] in
-lemma rawConnLapPouPull_eq_zero_off_kernel (α : M) (y : EuclN)
+lemma chartAtlasPOU_eq_zero_of_notMem_chartImagePOUTsupport (α : M) (y : EuclN)
     (hy : y ∈ chartTargetEuclid (I := I) (M := M) α)
     (hy_off : y ∉ chartImagePOUTsupport (I := I) (M := M) α) :
     (chartAtlasPOU I M α : M → ℝ)
@@ -1400,7 +1400,7 @@ private lemma rawConnLapPullIntegrand_aemeasurable
               (fun i => EuclideanSpace.basisFun
                 (Fin (Module.finrank ℝ E)) ℝ (bIdx i))| ^ 2)
       (chartTargetEuclid (I := I) (M := M) α) :=
-    (HebeyBlock.pouPull_contOn (I := I) (M := M) α).mul (h_eval.abs.pow 2)
+    (HebeyBlock.continuousOn_chartAtlasPOU_comp_extChartAt_symm_comp_toEuclidean_symm (I := I) (M := M) α).mul (h_eval.abs.pow 2)
   exact ENNReal.measurable_ofReal.comp_aemeasurable
     (h_real.aestronglyMeasurable h_open.measurableSet).aemeasurable
 
@@ -1737,7 +1737,7 @@ private lemma rawConnLap_pointwise_integrand_le
     calc ρ * LHSsum ≤ ρ * (Ccomb * R) := mul_le_mul_of_nonneg_left h_LHSsum_le hρ_nn
       _ = Ccomb * (ρ * R) := by ring
   · have hρ0 : ρ = 0 :=
-      rawConnLapPouPull_eq_zero_off_kernel (I := I) (M := M) α y hy hyK
+      chartAtlasPOU_eq_zero_of_notMem_chartImagePOUTsupport (I := I) (M := M) α y hy hyK
     rw [hρ0]; simp
 
 omit [CompactSpace M] in

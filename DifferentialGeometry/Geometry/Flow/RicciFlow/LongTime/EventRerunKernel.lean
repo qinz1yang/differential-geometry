@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformScalarLowerBound
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6JointFinalP6CK
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KCHelpKC
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KdataRescaleTP6KT2
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6KernelBodyProducerDecA6K
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.JointCanonicalLateCore
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledNeckRadiusBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CutoffDataRescalingTime
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaBodyProducerDecoupled
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

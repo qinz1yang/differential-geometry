@@ -96,7 +96,7 @@ theorem boundary_strongCertificate_of_bases
   obtain ⟨dec, geom⟩ := C.exists_boundaryGeometricExports74b hβ2 hγ hd hK hn hμ hτ hσc hbA hC
     hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b hbH hLΛ
     hμΔ h3βc hγ0 hG4 hG6 hG6c hG7 hdisk
-  exact ⟨dec, geom, C.boundary_strongCertificate_of_actual_decomposition74b_ZQ dec geom hrd hrd4
+  exact ⟨dec, geom, C.boundary_rows_with_rimProductCertificate dec geom hrd hrd4
     hrdc hprem hθ (hlift dec)⟩
 
 theorem torus_decomposition_of_bases
@@ -151,7 +151,7 @@ theorem torus_decomposition_of_bases
   obtain ⟨dec, geom⟩ := C.exists_boundaryGeometricExports74b hβ2 hγ hd hK hn hμ hτ hσc hbA hC
     hε0 hε hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ hΔ hΛ hT hσs hσs1 hb hs hσL hbη h3b hbH hLΛ
     hμΔ h3βc hγ0 hG4 hG6 hG6c hG7 hdisk
-  exact C.caaMember_of_actual_decomposition74b_ZQ dec geom hrd hrd4 hrdc hprem hθ (hlift dec)
+  exact C.exists_decompositionCertificate_with_rimProduct dec geom hrd hrd4 hrdc hprem hθ (hlift dec)
 
 end BoundaryGaf02ChainE
 

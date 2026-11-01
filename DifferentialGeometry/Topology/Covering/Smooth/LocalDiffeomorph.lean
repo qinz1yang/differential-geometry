@@ -24,7 +24,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 
 omit [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [SigmaCompactSpace M]
   [ConnectedSpace M] in
-theorem proj_deriv_id
+theorem proj_hasMFDerivAt_id
     (x' : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M) :
     HasMFDerivAt I I
       (proj : DifferentialGeometry.Geometry.Riemannian.Topology.UniversalCover M → M)
@@ -70,7 +70,7 @@ theorem proj_localDiffeo :
   refine DifferentialGeometry.Coordinates.contMDiffOn_isLocalDiffeomorphOn_infty isOpen_univ
     (proj_contMDiff (I := I) (M := M)).contMDiffOn ?_
   intro x _
-  have hderiv := (proj_deriv_id (I := I) (M := M) x).2
+  have hderiv := (proj_hasMFDerivAt_id (I := I) (M := M) x).2
   rw [ModelWithCorners.Boundaryless.range_eq_univ] at hderiv
   have hat :
       HasFDerivAt

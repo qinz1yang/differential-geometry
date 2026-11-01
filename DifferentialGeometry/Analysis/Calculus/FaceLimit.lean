@@ -1,7 +1,7 @@
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.Topology.Order.OrderClosed
-import DifferentialGeometry.Analysis.ODE.Comparison.WeightedEndpoint
+import DifferentialGeometry.Analysis.ODE.Comparison.WeightedComparison
 import DifferentialGeometry.Topology.Order.MonotoneEndpoint
 
 noncomputable section

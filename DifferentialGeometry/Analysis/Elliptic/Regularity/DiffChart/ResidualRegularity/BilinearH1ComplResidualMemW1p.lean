@@ -106,7 +106,7 @@ private lemma chartPushedRaw_smooth_eq_zero_off_image_tsupport
 
 omit [NeZero (Module.finrank ℝ E)] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma chartPushedRaw_smooth_hasCompactSupport
+lemma hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
     {α : M} {f : M → ℝ}
     (hf_support : tsupport f ⊆ (chartAt H α).source) :
     HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) := by
@@ -223,7 +223,7 @@ private lemma chartPushedRaw_smooth_memLp
     chartPushedRaw_smooth_continuous (I := I) (M := M)
       (f := f) (α := α) hf_smooth hf_support
   have hcompact : HasCompactSupport (chartPushedRaw (I := I) (M := M) α f) :=
-    chartPushedRaw_smooth_hasCompactSupport
+    hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
       (I := I) (M := M) (f := f) (α := α) hf_support
   have hmemLp_full : MemLp (chartPushedRaw (I := I) (M := M) α f) p
       (volume : Measure EuclN) :=
@@ -312,7 +312,7 @@ theorem memW1p_chartPushedRaw_of_contMDiff_tsupport
         exact chartPushedRaw_smooth_eq_zero_off_image_tsupport
           (I := I) (M := M) (f := f) (α := α) hz
     have hΛ_compact : HasCompactSupport Λ :=
-      chartPushedRaw_smooth_hasCompactSupport
+      hasCompactSupport_chartPushedRaw_of_tsupport_subset_source
         (I := I) (M := M) (f := f) (α := α) hf_support
     have hΛ_smooth_top : ContDiff ℝ (⊤ : ℕ∞) Λ := hΛ_smooth
     have hΛ_smooth_C1 : ContDiff ℝ 1 Λ := hΛ_smooth.of_le (by norm_cast)

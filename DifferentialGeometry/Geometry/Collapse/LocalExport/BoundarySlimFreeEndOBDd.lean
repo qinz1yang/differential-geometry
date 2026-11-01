@@ -66,7 +66,7 @@ theorem exists_freeEnd (dec : BoundaryDecompositionV2b C.toChain)
       dec.bases.source 2 ∩ C.toChain.stageMap 2 ⁻¹' (γ.toFun '' Icc 0 1) ∩ near =
         {x | x ∈ near ∧ a (C.toChain.stageMap 2 x) ≤ 0} := by
   obtain ⟨U, h, a, hUo, hfU, hUB, -, hsurj, hlev, hside, ha, hha⟩ :=
-    exists_arc_end_tube_endpoint_OBDd P γ ht
+    exists_end_defining_function_of_smoothEmbeddedBaseArc P γ ht
   have hPf : P.toFun = C.slimF := funext hP
   have hfs : ContMDiff W.model 𝓘(ℝ, ℝ) ∞ (fun x => a (C.toChain.stageMap 2 x)) :=
     ha.comp_contMDiff (C.contMDiff_stageMap 2)

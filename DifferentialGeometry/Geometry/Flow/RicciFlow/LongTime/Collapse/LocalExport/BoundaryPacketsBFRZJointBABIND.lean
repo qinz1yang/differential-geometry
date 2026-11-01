@@ -79,7 +79,7 @@ theorem boundary_packets
       ∃ V : ℝ, T ≤ V ∧ ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ Lmax : ℝ, 0 < Lmax → σC⁻¹ ≤ Lmax →
       σE⁻¹ ≤ Lmax → σS⁻¹ ≤ Lmax → ∀ βd εN : ℝ, 0 < βd → 0 < εN → εN ≤ θ ^ 2 / 40000000 →
       ∀ᶠ n in atTop,
-        ∃ P : BoundaryExportPacket (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
+        ∃ P : BoundaryCollarWithProductOrSeparation (W n) (g n) K A (boundaryCounterexampleRatio δ₀ (n + 1))
           (cuspTolerance (β 1) βd εN),
         P.cusp = B n ∧ boundaryCounterexampleRatio δ₀ (n + 1) ≤ βd ^ 2 / 1000 ∧
         ∃ ρ : (W n).Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
@@ -154,7 +154,7 @@ theorem boundary_packets
               20 * c₃ * ρ ((P.cusp.collar i).toFun q) < 1 / 1000000) ∧
             ∀ (C : ℝ) (p : (W n).Carrier) (b : Fin P.cusp.count), C ≤ 95 / 100 * L →
               Λ * C ≤ 1 / 2 →
-              (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block b),
+              (∃ x ∈ tsupport (P.toBoundaryCollar.block b),
                 riemannianEDistOf (g n) p x < ENNReal.ofReal (C * ρ p)) →
               ρ p < 2 * cuspPhysicalScale βd L H ϑ c₃ ∧
               ∀ y, riemannianEDistOf (g n) p y < ENNReal.ofReal (C * ρ p) →
@@ -266,10 +266,10 @@ theorem boundary_packets
                   ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
               Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
                   riemannianBallOf (g n) z.val (F.zero.zero z hz).radius)
-                (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))) ∧
+                (⋃ i, tsupport (P.toBoundaryCollar.block i)))) ∧
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR.circle.centres)
                 (bb : Fin P.cusp.count),
-                (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+                (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (10 * ρ j)) →
                 ∃ Ab : EuclideanSpace ℝ (Fin 2) →L[ℝ] EuclideanSpace ℝ (Fin 1),
                   Ab.comp (ContinuousLinearMap.adjoint Ab) = ContinuousLinearMap.id ℝ _ ∧
@@ -293,24 +293,24 @@ theorem boundary_packets
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
               (∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR.edgeB.centres)
                 (bb : Fin P.cusp.count),
-                (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+                (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (20 * Δ * ρ j)) →
                 ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
                   (∀ y : (W n).pieceInterior ⊤, dist y j < 20 * Δ * ρ j →
                     |(P.height bb y - P.height bb j) / ρ j -
-                      a * (F.forgetBFR.edgeB.coord_BCG1 j hj y -
-                        F.forgetBFR.edgeB.coord_BCG1 j hj j)| < θ) ∧
+                      a * (F.forgetBFR.edgeB.coordOfMem j hj y -
+                        F.forgetBFR.edgeB.coordOfMem j hj j)| < θ) ∧
                   ∀ x : (W n).pieceInterior ⊤, dist x j < 20 * Δ * ρ j → ∃ θ' < θ,
                     ∀ u : TangentSpace 𝓘(ℝ, E3) x,
                     |mvfderiv 𝓘(ℝ, E3)
                         (fun y : (W n).pieceInterior ⊤ =>
                           (P.height bb y - P.height bb j) / ρ j) x u -
-                      a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR.edgeB.coord_BCG1 j hj) x u| ≤
+                      a * mvfderiv 𝓘(ℝ, E3) (F.forgetBFR.edgeB.coordOfMem j hj) x u| ≤
                       θ' * Real.sqrt ((scaleMetric ((ρ j)⁻¹ ^ 2)
                         (pow_pos (inv_pos.mpr (hρpos j)) 2) ĝ).inner x u u)) ∧
               ∀ (j : (W n).pieceInterior ⊤) (hj : j ∈ F.forgetBFR.slim.centres)
                 (bb : Fin P.cusp.count),
-                (∃ x ∈ tsupport (P.toBoundaryCollarPacket.block bb),
+                (∃ x ∈ tsupport (P.toBoundaryCollar.block bb),
                   riemannianEDistOf (g n) j.val x < ENNReal.ofReal (950000 * Δ * ρ j)) →
                 ∃ a : ℝ, (a = 1 ∨ a = -1) ∧
                   (∀ y : (W n).pieceInterior ⊤, dist y j < 950000 * Δ * ρ j →
@@ -424,7 +424,7 @@ theorem boundary_packets
     v3.2.2.2.2.2.2.2.2.2.1, hconn, ĝ, O, v6.1, v6.2.1, v6.2.2.1, v6.2.2.2.1, hcN, fun oM =>
   Exists.elim (v7 oM) fun F v8 =>
   ⟨F, v8.1, v8.2.1, v8.2.2.1, v8.2.2.2.1, v8.2.2.2.2.1, v8.2.2.2.2.2.1, v8.2.2.2.2.2.2,
-    s2.2 (W n) (g n) P.toBoundaryCollarPacket ρ hρpos ĝ hK1 hΛ.le v3.2.1 v3.2.2.2.1 heq
+    s2.2 (W n) (g n) P.toBoundaryCollar ρ hρpos ĝ hK1 hΛ.le v3.2.1 v3.2.2.2.1 heq
       v3.2.2.2.2.2.2.2.2.2.1 hB5 hn.2.1 hn.2.2.1 hn.2.2.2.1 hn.2.2.2.2.2.2.1 hn.2.2.2.2.1 hεB
       hεBθ hn.2.2.2.2.2.1 hΛC hβ1 hβηC hβηE hβηS hβL h3βS hβH hβθ hβ₂3 hβ2θ hν2 hνβ hβ31 hσCL
       hσEL hσSL hγθ l6 hbH hbθ hs6 hμθ h1.le hσcθ m1 hσsθ hvs hcN _ _ _ _ hU₁

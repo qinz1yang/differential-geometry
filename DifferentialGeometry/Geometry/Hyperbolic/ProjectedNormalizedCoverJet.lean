@@ -123,7 +123,7 @@ theorem proj_normalizedUniversalCoverIsometryEquiv_inner
       UniversalCover.basePoint i).mdifferentiableAt (by simp)
   have hD : mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (C z)) y =
       mfderiv 𝓘(ℝ, E₃) I C y :=
-    ((Riemannian.Topology.UniversalCover.proj_deriv_id (I := I) (M := M) (C y)).comp y
+    ((Riemannian.Topology.UniversalCover.proj_hasMFDerivAt_id (I := I) (M := M) (C y)).comp y
       hC.hasMFDerivAt).mfderiv
   let K : (Hyperboloid E₃ → UniversalCover M) → ℝ := fun f =>
     gN.inner (UniversalCover.proj (f y))
@@ -181,7 +181,7 @@ theorem mfderiv_proj_normalizedUniversalCoverIsometryEquiv_origin
       Hyperboloid.origin :=
     (Riemannian.Exponential.contMDiff_hyperbolicComparison ĝ hĝ
       UniversalCover.basePoint i).mdifferentiableAt (by simp)
-  have hpd := Riemannian.Topology.UniversalCover.proj_deriv_id (I := I) (M := M) (e Hyperboloid.origin)
+  have hpd := Riemannian.Topology.UniversalCover.proj_hasMFDerivAt_id (I := I) (M := M) (e Hyperboloid.origin)
   have hd : mfderiv 𝓘(ℝ, E₃) I (fun z => UniversalCover.proj (e z)) Hyperboloid.origin v =
       mfderiv 𝓘(ℝ, E₃) I (e : Hyperboloid E₃ → UniversalCover M) Hyperboloid.origin v := by
     have hc := (hpd.comp Hyperboloid.origin hed.hasMFDerivAt).mfderiv

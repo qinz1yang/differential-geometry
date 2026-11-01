@@ -26,7 +26,7 @@ private local instance : BorelSpace E := ⟨rfl⟩
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem sqrt_pow (c : Real) (hc : 0 ≤ c) (n : Nat) :
+theorem sqrt_pow_eq_pow_sqrt (c : Real) (hc : 0 ≤ c) (n : Nat) :
     Real.sqrt (c ^ n) = Real.sqrt c ^ n := by
   induction n with
   | zero => simp
@@ -102,7 +102,7 @@ theorem volume_scaleMetric [T2Space M] [SigmaCompactSpace M]
       ENNReal.ofReal (Real.sqrt c) ^ Module.finrank Real E •
         riemannianVolumeMeasure (I := I) (M := M) g := by
   rw [riemannianVolumeMeasure_def, riemannianVolumeMeasure_def]
-  simpa only [sqrt_pow c hc.le,
+  simpa only [sqrt_pow_eq_pow_sqrt c hc.le,
     ENNReal.ofReal_pow (Real.sqrt_nonneg c)] using
     riemMeasure_scale (I := I) (M := M) c hc g (chartAtlasPOU I M)
 

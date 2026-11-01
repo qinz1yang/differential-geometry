@@ -153,7 +153,7 @@ private lemma toSection_eq_zero_of_tensorTrivProj_eq_zero
   set e := trivializationAt (TensorRSModel r s ℝ E)
     (fun y : M => TensorRSSpace r s I y) α with he_def
   have hx_base : x ∈ e.baseSet := by
-    rw [he_def, rs_baseSet_eq_chart_source' (I := I) (M := M) α r s]
+    rw [he_def, tensorRS_baseSet_eq_chart_source (I := I) (M := M) α r s]
     exact hx
   have hproj : e.continuousLinearMapAt ℝ x (S.toSection x) = 0 := by
     rw [← hzero]; rfl

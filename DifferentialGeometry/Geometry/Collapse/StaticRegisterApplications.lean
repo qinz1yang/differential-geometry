@@ -16,7 +16,7 @@ universe u v w
 theorem exists_closedRegister_three_splitting_exclusion (D : ClosedEarlyData)
     (T : ClosedThresholds D) :
     ∃ (η : ℝ) (hη : 0 < η), η < 1 / 10 ∧
-      ∃ R : ClosedRegister D { T with lc18 := η, lc18_pos := hη },
+      ∃ R : ClosedRegister D { T with lc18 := η, beta3UpperBound_pos := hη },
         R.later.excl.β₃ < η ∧
         ∀ (Z : Type u) [MetricSpace Z] (z : Z) (C : Type v) [MetricSpace C] [CompleteSpace C]
           (c : C),
@@ -29,7 +29,7 @@ theorem exists_closedRegister_three_splitting_exclusion (D : ClosedEarlyData)
           ∀ σ : ℝ, σ ≤ R.later.excl.β₃ → DifferentialGeometry.MetricGeometry.KleinerLottApprox z c σ →
             ¬ DifferentialGeometry.MetricGeometry.HasEuclideanSplitting.{u, w} z 3 R.later.excl.β₃ := by
   obtain ⟨η, hη, hηsmall, hex⟩ := DifferentialGeometry.MetricGeometry.exists_uniform_three_splitting_exclusion.{u, v, w}
-  obtain ⟨R⟩ := exists_closedRegister D { T with lc18 := η, lc18_pos := hη }
+  obtain ⟨R⟩ := exists_closedRegister D { T with lc18 := η, beta3UpperBound_pos := hη }
   have hβ₃ : R.later.excl.β₃ < η := R.later.β₃_lt
   refine ⟨η, hη, hηsmall, R, hβ₃, ?_⟩
   intro Z _ z C _ _ c hseg hdim hcomp σ hσ
@@ -96,7 +96,7 @@ def unitClosedThresholds : ClosedThresholds unitClosedEarlyData where
   circleUp := fun _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ => one_pos
   lc18 := 1
-  lc18_pos := one_pos
+  beta3UpperBound_pos := one_pos
   β₂Up := fun _ _ _ => 1
   β₂Up_pos := fun _ _ _ => one_pos
   ΔLow := fun _ _ _ _ => 0

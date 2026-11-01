@@ -21,7 +21,7 @@ open private mem_regularizedStage_Ioo eq_of_mem_Ioo_of_mem_Icc contDiffAt_family
 open private lt_stageEndTime_of_mem_stageDomain from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Basic
 open private exists_mem_stageDomain from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Truncation
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 
 universe u
 variable {H : ObservedHistory.{u}}
@@ -190,7 +190,7 @@ private theorem pieceAction_local_of_window {lo hi : Fin (H.eventCount + 1)} (hl
     (fun r hr => W.mem_carrier (Ioo_subset_Icc_self (hKW hr.1))) (fun Z hZ r hr => ?_) hr hsub
   have ht := (mem_Ioo_of_mem_regularizedStage_Ioo (H := H) hr.2).1
   have hjW : lo ≤ j.val ∧ j.val ≤ hi :=
-    LWindow.mem_range_of_mem_Icc W (hKW hr.1) ⟨ht.1.le, ht.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W (hKW hr.1) ⟨ht.1.le, ht.2.le⟩
   have hrW : r ∈ Ioo (H.regularizedStageStart T W.a j.val) (H.regularizedStageEnd T W.b j.val) :=
     mem_regularizedStage_Ioo W.nonneg (hKW hr.1) ht
   have hO : IsOpen (K ∩ Ioo (H.regularizedStageStart T W.a j.val)
@@ -286,7 +286,7 @@ private theorem actionGoodNear_zero (hv : 0 < v) {Z₀ : ThreeSpace} {V₃ : Set
   have hkc := hηk c₁ ⟨by linarith, by linarith⟩
   have hc₁a : W₀.a < c₁ := by rw [ha₀]; exact hc₁.1
   have hk₀ : lo₀ ≤ k₀ ∧ k₀ ≤ last :=
-    LWindow.mem_range_of_mem_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W₀ ⟨hc₁a, hc₁b⟩ ⟨hkc.1.le, hkc.2.le⟩
   have hdown : T - c₁ ^ 2 ∈ H.stageDomain k₀ := H.mem_stageDomain_of_mem_Ioo hkc
   have hfk₀ : first ≤ k₀ := first_le_of_mem_stageDomain hc₁.1.le hc₁v.le hlower hdown
   let e := (W₀.localDiffeomorph ⟨last, W₀.le, le_rfl⟩).mfderivToContinuousLinearEquiv
@@ -485,7 +485,7 @@ private theorem isLRegularizedGeodesicOn_stage_of_isHistoryLGeodesicOn
   obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heq⟩ :=
     hα.2.2.1 s ⟨hs₁.trans hs.1, hs.2.trans_le hs₂v⟩
   have ht := hin s hs
-  have hj : lo ≤ first ∧ first ≤ hi := LWindow.mem_range_of_mem_Icc W hsW ⟨ht.1.le, ht.2.le⟩
+  have hj : lo ≤ first ∧ first ≤ hi := LWindow.mem_range_of_mem_clock_Icc W hsW ⟨ht.1.le, ht.2.le⟩
   set O : Set ℝ := Ioo s₁ s₂ ∩
     Ioo (H.regularizedStageStart T W.a first) (H.regularizedStageEnd T W.b first)
   have hO : IsOpen O := isOpen_Ioo.inter isOpen_Ioo
@@ -528,9 +528,9 @@ private theorem hasHistoryLInitialVector_of_eq_of_le {c : ℝ}
   have hH : T - b' ^ 2 ≤ H.horizon :=
     hbT.trans ((H.le_stageEndTime_of_mem_stageDomain hT).trans (H.stageEndTime_le_horizon _))
   obtain ⟨lo', hlo'⟩ := exists_mem_stageDomain (H := H) h0 hH
-  have h1 : lo ≤ lo' := le_of_mem_stageDomain W.lower hlo' hlowb
-  have h2 : first ≤ lo' := le_of_mem_stageDomain hcdom hlo' hbv
-  have h3 : lo' ≤ last := le_of_mem_stageDomain hlo' hT hbT
+  have h1 : lo ≤ lo' := stageIndex_le_of_mem_stageDomain_of_le W.lower hlo' hlowb
+  have h2 : first ≤ lo' := stageIndex_le_of_mem_stageDomain_of_le hcdom hlo' hbv
+  have h3 : lo' ≤ last := stageIndex_le_of_mem_stageDomain_of_le hlo' hT hbT
   refine ⟨lo', h2, W.restrict h1 le_rfl h3 le_rfl hab hb'b W.upper hlo', x, Zx, ha, hx, hZ,
     ?_, fun j r hr => ?_⟩
   · obtain ⟨γ, J, hJo, hJc, h0J, hbJ, hcurve⟩ := hb
@@ -713,7 +713,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
   have hinitc := hinit₀.truncate hcpos le_rfl hcdom
   obtain ⟨lo, hi, hlo, hhi, Wc, hcW, -, γc, hγc, heqc⟩ := hα₀.2.2.1 c ⟨hcpos, hcv⟩
   have hjc : lo ≤ first ∧ first ≤ hi :=
-    LWindow.mem_range_of_mem_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc Wc hcW ⟨hcin.1.le, hcin.2.le⟩
   set a' : ℝ := max Wc.a c₀
   set b' : ℝ := min Wc.b ((c + v) / 2)
   have ha'c : a' < c := max_lt hcW.1 hc₀c
@@ -734,7 +734,7 @@ private theorem exists_package_of_closedStart (hv : 0 < v) (hstart : T - v ^ 2 =
     hgeo₁, hrep₁⟩ := exists_contMDiffOn_window_family_historyLCurve hcpos hZ₀c ⟨hc₀pos, hc₀c⟩
   have ht₀ := hin c₀ ⟨hs₁c₀, hc₀c.trans hcv⟩
   have hj₁ : lo₁ ≤ first ∧ first ≤ hi₁ :=
-    LWindow.mem_range_of_mem_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
+    LWindow.mem_range_of_mem_clock_Icc W₂ (hK₁W hc₀K₁) ⟨ht₀.1.le, ht₀.2.le⟩
   let F₁ : ThreeSpace × ℝ → (H.stage first).Carrier := fun q => W₂.f ⟨first, hj₁⟩ (β₁ q)
   set O₁ : Set ℝ := K₁ ∩ Ioo (H.regularizedStageStart T W₂.a first)
     (H.regularizedStageEnd T W₂.b first) ∩ Ioo (max s₁ (v - ε)) c

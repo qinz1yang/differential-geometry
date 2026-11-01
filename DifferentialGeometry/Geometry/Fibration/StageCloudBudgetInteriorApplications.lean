@@ -2,7 +2,7 @@ import DifferentialGeometry.Geometry.Fibration.StageCloudBudgetInterior
 import DifferentialGeometry.Geometry.Fibration.StageEdgeTest
 import DifferentialGeometry.Geometry.Fibration.StageFirstTest
 import DifferentialGeometry.Geometry.Fibration.StageSlimTestApplications
-import DifferentialGeometry.Geometry.Fibration.ActualStageCloudTests
+import DifferentialGeometry.Geometry.Fibration.CloudPlaneApproximation
 
 set_option autoImplicit false
 
@@ -132,7 +132,7 @@ theorem row_nb_cw_interior {Δ β₂ ν : ℝ} (hΔ : 1200 ≤ Δ) (hβ₂ : 0 <
                         (2 * (40 * bb st * (sg st * ρ (sel st a)))) y')) y‖) ≤
                   cw st / (sg st * ρ (sel st x))) := by
   obtain ⟨σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, hrow⟩ :=
-    fc27_row_GAF2 hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
+    exists_cloud_plane_approximation hΔ hβ₂ hβ₂1 hν hν1 Γ sg eg hΓ hsg heg
   refine ⟨fun st => nb_cw_stage_selection.choose st (bb st),
     fun st => (nb_cw_stage_selection.choose_spec st (bb st) (hbb st)).1,
     σ, η₂, γ₀, ηc, θ, η₁, θs, Lc, η₀, Lc', η₀', hpos, ?_⟩

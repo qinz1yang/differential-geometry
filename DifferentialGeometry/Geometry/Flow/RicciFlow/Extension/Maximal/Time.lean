@@ -33,7 +33,7 @@ def SolutionAgreesOn
       S.family.connection t = Shat.family.connection t ∧
         S.ricci t = Shat.ricci t
 
-def ExtendsPastEndpoint
+def extendsPastTerminalTime
     {alpha omega : Real} (hαω : alpha < omega)
     (S : SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
@@ -46,12 +46,12 @@ def ExtendsPastEndpoint
         IsSolutionOn (I := I) Shat ∧
           SolutionAgreesOn (I := I) S Shat (Set.Ico alpha omega)
 
-def IsMaximalAtEndpoint
+def isMaximalAtTerminalTime
     {alpha omega : Real} (hαω : alpha < omega)
     (S : SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
         Prop :=
-  ¬ ExtendsPastEndpoint (I := I) hαω S
+  ¬ extendsPastTerminalTime (I := I) hαω S
 
 def Rm04RealizesSolutionConnectionOn
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
@@ -141,7 +141,7 @@ theorem extends_of_rmBounded
     (_hS : IsSolutionOn (I := I) S)
     (_hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04)
     (_hbound : Rm04NormSqBoundedAt (I := I) S Rm04) :
-    ExtendsPastEndpoint (I := I) hαω S := by
+    extendsPastTerminalTime (I := I) hαω S := by
   let g_fam := S.base.metric
   have hleft := ricciFlowPDE_Ici_of_solution (I := I) _hS
   obtain ⟨K', hK'bound⟩ := _hbound
@@ -257,7 +257,7 @@ theorem rmUnbounded_of_maximal
     {Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M)}
     (hdim : Module.finrank ℝ E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S)
+    (hmax : isMaximalAtTerminalTime (I := I) hαω S)
     (hRm : Rm04RealizesSolutionConnectionOn (I := I) S Rm04) :
     Rm04NormSqUnboundedAt (I := I) S Rm04 := by
   by_contra hnot
@@ -279,7 +279,7 @@ theorem formsSing_of_maximal
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
     (hdim : Module.finrank ℝ E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S)
+    (hmax : isMaximalAtTerminalTime (I := I) hαω S)
     (hRmEx :
       ∃ Rm04 : Real -> DifferentialGeometry.Geometry.Curvature.Tensor04Section (I := I) (M := M),
         Rm04RealizesSolutionConnectionOn (I := I) S Rm04) :
@@ -293,17 +293,17 @@ theorem formsSing_of_maximal_metric
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)}
     (hdim : Module.finrank ℝ E = 3)
     (hS : IsSolutionOn (I := I) S)
-    (hmax : IsMaximalAtEndpoint (I := I) hαω S) :
+    (hmax : isMaximalAtTerminalTime (I := I) hαω S) :
     FormsSingularityAt (I := I) S := by
   exact formsSing_of_maximal (I := I) hdim hS hmax
     ⟨S.base.rm04, rm04Realizes_metric (I := I) S⟩
 
-def SingularIffMaximalAtEndpoint
+def singularIffMaximalAtTerminalTime
     {alpha omega : Real} {hαω : alpha < omega}
     (S : SolutionOn (I := I) (M := M)
       (DifferentialGeometry.Geometry.Curvature.RealTimeInterval.closedOpen alpha omega hαω)) :
         Prop :=
   FormsSingularityAt (I := I) S ↔
-    IsMaximalAtEndpoint (I := I) hαω S
+    isMaximalAtTerminalTime (I := I) hαω S
 
 end DifferentialGeometry.RicciFlow

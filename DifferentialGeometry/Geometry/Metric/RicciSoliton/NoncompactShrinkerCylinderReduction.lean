@@ -262,7 +262,7 @@ theorem complete_noncompact_three_shrinker_universal_cover_fibres_of_classificat
     apply SmoothRiemannianMetric.ext_inner
     intro x v w
     rw [localPullMetric_inner, scaleMetric_inner, scaleMetric_inner,
-      (UniversalCover.proj_deriv_id (I := I) x).mfderiv]
+      (UniversalCover.proj_hasMFDerivAt_id (I := I) x).mfderiv]
     exact congrArg (fun t => sigma * t)
       (UniversalCover.liftedMetric_inner_eq (I := I) g x v w)
   have hPsiM_pull : localPullMetric (scaleMetric sigma hsigma g) PsiM hPsiM =

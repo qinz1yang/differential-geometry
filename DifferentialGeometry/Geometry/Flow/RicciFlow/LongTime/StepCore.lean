@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallCompact
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Comparison
-import DifferentialGeometry.Geometry.Metric.HCX3ExtV4_S120
+import DifferentialGeometry.Geometry.Metric.CompactlySupportedIsotopy
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.HChart
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PatchCore
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StepIsotopy

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.A12StrongCoarsenC11G7B
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6LateTimeCoreDefP6TC
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateTimeCoreDefinition
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TwoLevelOuterGates
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
@@ -127,7 +127,7 @@ theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Me
   have hdelta : ∀ t : ℝ, 0 ≤ t → q.delta t = (chainDiagonal T.toChain).delta t :=
     fun t ht => (hdiag t ht).1
   have hlinkS : LinkedWindowsSupply records :=
-    (hlinkfine_of_chain T.toChain).hlinkS10 F q records hTower
+    (hlinkfine_of_chain T.toChain).linked_windows_supply F q records hTower
       ⟨hfixed, hradq, hordq, haccq, hrc⟩ (fun n i j hij => hrecHEq n i j hij)
   have hguard : ∀ (m : ℕ) (i : Fin (T.toChain.state (m + 1)).native.eventCount) (A : ℝ), 0 < A →
       q.delta ((T.toChain.state (m + 1)).native.time i.succ + (T.toChain.state (m + 1)).shift) <
@@ -155,9 +155,9 @@ theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Me
     obtain ⟨h1, h2, h3⟩ := hk₀ k hk (W k)
     exact ⟨h2, h1, h3⟩
   have hlate := lateLinkedRecordsSupply_of_outer T.toChain W F q records hfixed hrc hmi hRaw
-    hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+    hcof ((hlinkfine_of_chain T.toChain).eventually_linked_canonical_window W)
   have hnom := lateLinkedRecordsSupplyNom_of_outer T.toChain W F q records hfixed hrc hmi
-    hRaw hcof ((hlinkfine_of_chain T.toChain).hfine_S14 W)
+    hRaw hcof ((hlinkfine_of_chain T.toChain).eventually_linked_canonical_window W)
   have hSCRS : SameConstructionRetentionSupplyPlus T :=
     ⟨F, q, κ, records, ⟨hTower, hdiag, hfixed, hradq, hordq, haccq, hrc⟩, ⟨hκ, hκanti, hnc⟩,
       hwide, ⟨hδanti, hρanti, hδlim⟩, ⟨hwin, hrecent, hlinkS, hlate⟩, hcan, hTD, hwideF,
@@ -173,9 +173,9 @@ theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Me
     have := Γ.epsilon_small
     linarith
   have hC1 : C1ceil.{u} Γf ≤ C1P6.{u} X1 Γ :=
-    hfine.2.1.trans (C1ceil_le_C1P6_C11GT6.{u} X1 Γ)
+    hfine.2.1.trans (first_ceiling_le_first_closed_term_ceiling.{u} X1 Γ)
   have hC2 : C2ceil.{u} Γf ≤ C2P6.{u} X2 Γ :=
-    hfine.2.2.1.trans (C2ceil_le_C2P6_C11GT6.{u} X2 Γ)
+    hfine.2.2.1.trans (second_ceiling_le_second_closed_term_ceiling.{u} X2 Γ)
   have hcanP6 := historyCanonicalSupply_mono_all hcan hfine.epsilon_le hΓ11
     ((Surgery.oldC1_le.{u} Γf).trans hC1) ((Surgery.oldC2_le.{u} Γf).trans hC2)
   have hS8 : LargerBallScalarLargeSupply F q.delta (diagonalAccuracy q.delta) :=
@@ -183,7 +183,7 @@ theorem a12EnhancedFull_of_gaps_v7two_gen (P : OrientedThreeStage.{u}) (g : P.Me
       (max Γf.C2s (max Γf.Cbirth (Γf.Cgrad : ℝ))) P hP3 hprof hfixed hradq hordq haccq hacc₀
       records hlinkS hδanti hρanti hcan hwide hwideF
       (fun A hA hw => hspinep hfine T.toChain F q hTower hdiag haccsp hradB hordB A hA hw hP6T)
-  have hStrong := strongCanonicalSupplyV2_monoEps_C11G7B (strongCanonicalSupplyV2_of_towerFull_C12X
+  have hStrong := strongCanonicalSupply_monoEps_and_constants (strongCanonicalSupply_of_pointwise_full
     (hfullp T.toChain F q hTower hdiag haccfull hradB hordB)) hfine.epsilon_le hΓ11 hC1 hC2
   obtain ⟨hκ', hκ'anti, hnc'⟩ := noncollapsed_coarsen_a3 hfine hκ hκanti hnc
   have hacc17 : ∀ n, T.toChain.accuracy n ≤ 1 / 8646 :=

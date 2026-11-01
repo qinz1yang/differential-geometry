@@ -32,10 +32,10 @@ private theorem riemannianEDistOf_proj_le [LocallyPathConnectedSpace M₁]
     (g : SmoothRiemannianMetric I₁ M₁) (x' y' : UniversalCover M₁) :
     riemannianEDistOf (I := I₁) g (UniversalCover.proj x') (UniversalCover.proj y') ≤
       riemannianEDistOf (I := I₁) (UniversalCover.liftedMetric (I := I₁) g) x' y' := by
-  refine crossModelBall_edist_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
+  refine riemannianEDistOf_le_of_pullback_inner (UniversalCover.liftedMetric (I := I₁) g) g
     UniversalCover.proj UniversalCover.proj_contMDiff ?_ x' y'
   intro z v w
-  rw [(UniversalCover.proj_deriv_id (I := I₁) (M := M₁) z).mfderiv]
+  rw [(UniversalCover.proj_hasMFDerivAt_id (I := I₁) (M := M₁) z).mfderiv]
   rfl
 
 private theorem riemannianEDistOf_prodMk_le
@@ -46,7 +46,7 @@ private theorem riemannianEDistOf_prodMk_le
     (s : ℝ) (z y : M₁) :
     riemannianEDistOf (I := I₁.prod 𝓘(ℝ, ℝ)) gP (z, s) (y, s) ≤
       riemannianEDistOf (I := I₁) h z y := by
-  refine crossModelBall_edist_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
+  refine riemannianEDistOf_le_of_pullback_inner h gP (fun p : M₁ => (p, s))
     (contMDiff_id.prodMk contMDiff_const) ?_ z y
   intro p v w
   have hd : ∀ t : TangentSpace I₁ p,

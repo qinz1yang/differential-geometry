@@ -1460,7 +1460,7 @@ private theorem hamiltonK_fixedHeat_component
     hamiltonTensor0SOfComponents_apply, hrough, haction]
   rw [hswapSlots, hRfun]
   change _ = hamiltonRmReactionComponent R a b d c
-  have hreaction := hamiltonRmReact_add_ricci_slot_actions
+  have hreaction := hamiltonRmReact_add_ricci_contractions
     R RicComp hRm hTrace a b d c
   change _ = hamiltonRmReactionComponent R a b d c at hreaction
   linear_combination hreaction
@@ -1836,7 +1836,7 @@ private theorem hamilton_curvature_ricci_trace_components
   intro i j
   symm
   simpa only [SolutionOn.ricci, SolutionFamily.ricci] using
-    (ricci_diag_eq_sum_rm04_diag_of_orthonormal
+    (ricci_apply_eq_sum_riemannCurvature_diag_of_orthonormal
       (I := I) (S.base.metric (t : Real)) basis
       (S.ricci (t : Real)) (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real))
       (ricciTraceOfSolution (I := I) S (t : Real))
@@ -2116,7 +2116,7 @@ theorem inner0S_product_contMDiff
         fun y : M => inner0S (I := I) g y (p + q) (T y)
           (tensor0SFieldProduct ∞ A B y) := by
     funext y
-    rw [tensor0SFieldProduct_apply_local (I := I)]
+    rw [tensor0SFieldProduct_apply (I := I)]
   rw [heq]
   exact inner0S_contMDiff (I := I) g T (tensor0SFieldProduct ∞ A B)
 
@@ -4027,7 +4027,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
   calc
     (∑ a, ∑ b, ∑ c, ∑ d, F a b c d * U a b * V c d) =
         ∑ c, ∑ d, ∑ a, ∑ b, F a b c d * U a b * V c d :=
-      sum4Swap _
+      sum_four_swap _
     _ = ∑ c, ∑ d, ∑ a, ∑ b,
         F a b c d * U a b * hamiltonSkewProjection V c d := by
       simpa only [mul_assoc, mul_left_comm, mul_comm] using
@@ -4035,7 +4035,7 @@ private theorem hamilton_sum_four_mul_skew_projection_second
           (fun c d a b => F a b c d) V U (fun c d a b => hF a b c d)
     _ = ∑ a, ∑ b, ∑ c, ∑ d,
         F a b c d * U a b * hamiltonSkewProjection V c d :=
-      (sum4Swap _).symm
+      (sum_four_swap _).symm
 
 omit [CompleteSpace E] [SigmaCompactSpace M] [T2Space M] in
 private theorem hamiltonBlockQuadratic_skew_projection

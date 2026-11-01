@@ -19,14 +19,14 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem stageMetric_transport_O3 {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A.Metric}
+theorem stageMetric_transport {A B : OrientedThreeStage.{u}} (h : A = B) {mA : A.Metric}
     {mB : B.Metric} (hm : HEq mA mB) (Φ : (S : OrientedThreeStage.{u}) → S.Metric → Prop)
     (hA : Φ A mA) : Φ B mB := by
   subst h
   cases eq_of_heq hm
   exact hA
 
-theorem stageMetric_heq_of_index_eq_O3 (K : ObservedHistory.{u}) {i j : Fin (K.eventCount + 1)}
+theorem stageMetric_heq_of_index_eq (K : ObservedHistory.{u}) {i j : Fin (K.eventCount + 1)}
     (h : i = j) (τ : ℝ) : HEq (K.stageMetric i τ) (K.stageMetric j τ) := by
   subst h
   rfl
@@ -60,13 +60,13 @@ theorem postData_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ
     rw [(O.observe τ hτ).activeStage_at_horizon] at h
     exact h
   have hmet := R.metric_heq (Fin.last (O.observe τ hτ).eventCount) τ hmemK
-  have hmet2 := (hmet.trans (stageMetric_heq_of_index_eq_O3 _ hL τ)).trans
+  have hmet2 := (hmet.trans (stageMetric_heq_of_index_eq _ hL τ)).trans
     ((O.history n).restrict_sliceMetric a ta)
   refine ⟨?_, ?_⟩
   · exact hs0.trans (hst.trans (hst2.trans (congrArg (O.history n).stage hact)))
-  · exact hm0.trans (hmet2.trans (stageMetric_heq_of_index_eq_O3 _ hact τ))
+  · exact hm0.trans (hmet2.trans (stageMetric_heq_of_index_eq _ hact τ))
 
-theorem postData_sigma_eq_history_O3 (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
+theorem postStage_metric_eq_history (O : ObservationTower P g) (n : ℕ) (τ : ℝ) (hτ : 0 ≤ τ)
     (hτn : τ ≤ (n : ℝ)) :
     (⟨postStage O τ, postMetric O τ⟩ : Σ Q : OrientedThreeStage.{u}, Q.Metric) =
       ⟨(O.history n).stage
@@ -140,10 +140,10 @@ theorem sliceSlab_initial (s : RegularSlice F.observation) :
       (sliceHistory F s).initialMetric (Fin.last (sliceHistory F s).eventCount) :=
   (F.tower.history (sliceIndex F s)).toHistory.closedPrefixAt_initial _ _
 
-theorem sliceHistoryR_stage_O3 (s : RegularSlice F.observation) :
+theorem sliceHistory_stage_last (s : RegularSlice F.observation) :
     (sliceHistory F s).stage (Fin.last (sliceHistory F s).eventCount) = s.stage := rfl
 
-theorem sliceSlabR_metric_time_O3 (s : RegularSlice F.observation) :
+theorem sliceSlab_metric_time (s : RegularSlice F.observation) :
     (sliceSlab F s).flow.base.metric s.time = s.metric := by
   unfold RegularSlice.metric ObservedHistory.stageMetric
   simp only [Fin.lastCases_last]
@@ -172,7 +172,7 @@ theorem sliceSlab_canonical (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyt
       ∃ W : SpatialCanonicalWitness ((sliceSlab F s).flow.base.metric s.time)
           Hp.epsilon Hp.C1 Hp.C2 x, W.capTubeHasNeckChart Hp.epsilon := by
   obtain ⟨hst, hm⟩ := postData_slice F s s.time (slice_preceding F s).le le_rfl
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius s.time ^ 2)⁻¹ < metricScalarAt m x →
       ∃ W : SpatialCanonicalWitness m Hp.epsilon Hp.C1 Hp.C2 x,
         W.capTubeHasNeckChart Hp.epsilon)
@@ -191,7 +191,7 @@ theorem sliceHistory_eventSlabsDerivative (Hp : DifferentialGeometry.RicciFlow.L
       (F.tower.history (sliceIndex F s)).time_strictMono.monotone
         (Fin.castSucc_lt_iff_succ_le.mp hj)
     exact h1.trans (slice_preceding F s).le
-  refine eventSlab_derivative_of_P2_O2 Hp hP2 _ j q ?_ y τ hτ hqy
+  refine eventSlab_scalarDerivativeBound_of_uniformScalarTimeDerivative Hp hP2 _ j q ?_ y τ hτ hqy
   exact (neckThreshold_mono Hp
     ((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _) hjs).trans hq
 
@@ -264,7 +264,7 @@ theorem sliceSlab_gradient (Hp : DifferentialGeometry.RicciFlow.LongTime.Analyti
   have hτ0 : 0 ≤ τ :=
     ((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans hτ.1.le
   obtain ⟨hst, hm⟩ := postData_slice F s τ hτ.1.le hτ.2.le
-  have key := stageMetric_transport_O3 hst hm
+  have key := stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, (Hp.parameters.neckRadius τ ^ 2)⁻¹ < metricScalarAt m x →
       ∀ w : TangentSpace I3 x, |(show ℝ from mfderiv I3 𝓘(ℝ, ℝ) (metricScalarAt m) x w)| ≤
         Hp.C2 * metricScalarAt m x * Real.sqrt (metricScalarAt m x) *
@@ -281,7 +281,7 @@ theorem history_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSur
     ∀ x, InFixedHamiltonIveyRegion ((F.tower.history n).toHistory.stageMetric j τ)
       (Hp.pinchingShift + τ) x := by
   obtain ⟨hst, hm⟩ := postData_eq_history F.observation n τ hτ hτn j hj
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + τ) x)
     (Hp.pinching τ hτ)
 
@@ -292,7 +292,7 @@ theorem slice_region (Hp : DifferentialGeometry.RicciFlow.LongTime.AnalyticSurge
     ∀ x, InFixedHamiltonIveyRegion ((sliceSlab F s).flow.base.metric τ)
       (Hp.pinchingShift + τ) x := by
   obtain ⟨hst, hm⟩ := postData_slice F s τ h1 h2
-  exact stageMetric_transport_O3 hst hm
+  exact stageMetric_transport hst hm
     (fun Q m => ∀ x : Q.Carrier, InFixedHamiltonIveyRegion m (Hp.pinchingShift + τ) x)
     (Hp.pinching τ (((F.tower.history (sliceIndex F s)).toHistory.time_nonneg _).trans h1))
 

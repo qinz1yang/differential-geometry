@@ -261,7 +261,7 @@ theorem exists_complexity_one_of_selfSeam_of_linearSeam (hlin : E.IsLinearSeam j
   exact E.selfSeamPresentation_of_product j b h k hl hr B e
 
 include b h k hl hr in
-theorem exists_complexity_one_of_selfSeam_core (hT : TorusMappingClassLinear) :
+theorem exists_complexity_one_of_selfSeam_core_of_torusMappingClassLinear (hT : TorusMappingClassLinear) :
     ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by
   obtain ⟨B, ⟨e⟩⟩ := E.exists_fillingProduct_of_hostKind_eq_three_of_torusMappingClassLinear hT
     j b h (h.host_sides hl hr).1
@@ -281,7 +281,7 @@ theorem exists_complexity_one_of_selfSeam_redundant_of_linearSeam
     _ = 1 := by rw [hcount, hc]
 
 include b h k hl hr in
-theorem exists_complexity_one_of_selfSeam_redundant
+theorem exists_complexity_one_of_selfSeam_redundant_of_torusMappingClassLinear
     (hH : E.kind (E.hostPiece j b) = 3) (hc : E.toTorus.components.count = 2)
     (hn : E.complexity = 2) (hT : TorusMappingClassLinear) :
     ∃ E' : ElementaryPresentation (NoCuts.carrier Q), E'.complexity = 1 := by

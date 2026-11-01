@@ -177,7 +177,7 @@ def finiteDifferenceKoszulRHSInFrame
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [CompleteSpace E] [SigmaCompactSpace M] [T2Space M]
     [Fintype Idx] [DecidableEq Idx] in
-theorem localFrame_mdiffAt
+theorem mdiffAt_of_isLocalFrameOn
     (frame : Idx -> (x : M) -> TangentSpace I x)
     (hframe : IsLocalFrameOn I E 1 frame u)
     (hu : IsOpen u) {x : M} (hx : x ∈ u) (i : Idx) :
@@ -197,9 +197,9 @@ private theorem connectionDiffVectorInFrame_symm
     connectionDiffVectorInFrame (I := I) S frame base var x i j =
       connectionDiffVectorInFrame (I := I) S frame base var x j i := by
   have hfi : MDiffAt (T% (frame i)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx i
+    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx i
   have hfj : MDiffAt (T% (frame j)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx j
+    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx j
   have hvar_torsion :=
     DifferentialGeometry.Geometry.Connection.torsion_free_apply
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).2 (hX := hfi) (hY := hfj)
@@ -259,9 +259,9 @@ theorem metricCovDerivCompInFrameAtBase_eq_connectionDiff
         (S.family.metric var).inner x (frame a x)
           (connectionDiffVectorInFrame (I := I) S frame base var x d b) := by
   have hfa : MDiffAt (T% (frame a)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx a
+    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx a
   have hfb : MDiffAt (T% (frame b)) x :=
-    localFrame_mdiffAt (I := I) frame hframe hu hx b
+    mdiffAt_of_isLocalFrameOn (I := I) frame hframe hu hx b
   have hmc :=
     DifferentialGeometry.Geometry.Connection.IsMetricCompatible.mvfderiv_inner
       (I := I) (SolutionOn.leviCivita (I := I) S ⟨var, hvar⟩).1

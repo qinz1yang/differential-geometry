@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem exists_prepared_spatial_chains_from_initial_pBase_acc_C12X
+theorem exists_prepared_spatial_chains_from_initial_with_prescribed_accuracy
     (εR : ClosedBirthConstants → ∀ P : OrientedThreeStage.{u}, P.Metric → ℝ)
     (hεR : ∀ C P g, 0 < εR C P g) :
     ∃ (fixed : StaticCapScaffold) (C : ClosedBirthConstants),

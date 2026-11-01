@@ -236,7 +236,7 @@ theorem constantPositiveSectionalCurvatureMetric_of_einstein_of_pos_scalar
       ((-metricScalarAt g x) / 3) * delta3 i j
     rw [hij, horth i j]
     ring
-  have hRm := rm04_einstein3_at (I := I) htrace hEinCompNeg X Y
+  have hRm := riemannTensor_apply_eq_neg_scalar_div_six_of_einstein (I := I) htrace hEinCompNeg X Y
   rw [metricRm04StandardAt_apply]
   rw [hRm]
   rw [hR0_metric x]

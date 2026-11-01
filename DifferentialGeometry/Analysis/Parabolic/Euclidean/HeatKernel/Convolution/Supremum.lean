@@ -122,7 +122,7 @@ theorem heatD2Sup_norm {t : ℝ} (ht : 0 < t) (v w : V)
     ‖heatD2Sup t v w u x‖ ≤
       (‖v‖ * ‖w‖ * t⁻¹ * heatC2 V) * ‖u‖ := by
   refine (supKernel_norm (heatD2_int ht v w) u x).trans ?_
-  exact mul_le_mul_of_nonneg_right (integral_norm_D2 ht v w) (norm_nonneg _)
+  exact mul_le_mul_of_nonneg_right (integral_norm_heatD2_le ht v w) (norm_nonneg _)
 
 end HeatSup
 

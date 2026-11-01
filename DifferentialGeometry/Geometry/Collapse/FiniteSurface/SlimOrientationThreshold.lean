@@ -139,7 +139,7 @@ theorem slimChart_oriented_packet_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
           (α : KleinerLottApprox p (WithLp.toLp 2 ((0 : ℝ), y₀)) β),
         (∀ y z : Y, dist y z ≤ 10 ^ 3 * Δ) →
         ∀ c : SlimChart g hEnorm Δ σ α,
-          (∃ S : SlimPacket g hEnorm Δ σ α, S.toSlimChart = c) ∧
+          (∃ S : SlimZeroLevelChart g hEnorm Δ σ α, S.toSlimChart = c) ∧
           ∃ P : SlimProductModel c K,
           ∃ oN : ManifoldOrientation (𝓡 3) P.N 3,
           (∀ (x : P.N) (hx : x ∈ P.j.source),
@@ -187,7 +187,7 @@ theorem slimChart_oriented_packet_threshold {Δ σ : ℝ} (hΔ : 1 ≤ Δ) (hσ 
               Nonempty ({x // f x = z₀} ≃ₘ⟮𝓘(ℝ, P2), 𝓘(ℝ, ℝ).prod 𝓘(ℝ, ℝ)⟯
                 (AddCircle (1 : ℝ) × AddCircle (1 : ℝ)))) := by
   obtain ⟨βpacket, hβpacket, Hpacket⟩ :=
-    exists_slimPacket_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
+    exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A
   obtain ⟨βmodel, hβmodel, Hmodel⟩ :=
     slimChart_oriented_zeroFibre_threshold.{u, w} hΔ hσ hσ1 K hK hr hv A hε R
   exact ⟨min βpacket βmodel, lt_min hβpacket hβmodel,

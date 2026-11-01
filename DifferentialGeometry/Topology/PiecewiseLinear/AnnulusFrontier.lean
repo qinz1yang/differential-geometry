@@ -11,7 +11,7 @@ import DifferentialGeometry.Topology.PiecewiseLinear.LoopTheorem.SurfaceNeighbor
 import DifferentialGeometry.Topology.PiecewiseLinear.PLSphereLocallyPlanar
 import DifferentialGeometry.Topology.PiecewiseLinear.PieceInclusion
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34Endpoint
+import DifferentialGeometry.Topology.PiecewiseLinear.CellDiagramApproximation
 import DifferentialGeometry.Topology.PiecewiseLinear.TaperedInwardPush
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.Topology.Manifold.Frontier
 

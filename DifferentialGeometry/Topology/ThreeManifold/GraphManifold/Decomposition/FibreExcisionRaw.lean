@@ -226,7 +226,7 @@ theorem exists_fibredExcisionRaw
   obtain ⟨B, b, γ, hBk, hbrange, hb, hbij, hγsource, hγ, hBboundary⟩ :=
     F.exists_fibreBaseExcision rfl β hβ hβI
   obtain ⟨K, ι, E, hKk, hι, hιrange, hKboundary, hιbij, hιO, hE⟩ :=
-    CircleFibration.fibreExcision_of_tube_package φ hφ M.orientation
+    CircleFibration.exists_fibreExcisionCarrier_of_tube φ hφ M.orientation
   let R := F.fibreRestrictionCarrier B b hb.isEmbedding.injective hb.contMDiff hbij
   let r := F.fibreRestrictionInclusion B b hb.isEmbedding.injective hb.contMDiff hbij
   have hrange : range ι = range r := by

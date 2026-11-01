@@ -4,7 +4,7 @@ import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.L1WSideRimProduct
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCutCapped
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.CycleRim
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Closure.AssemblyBallHandleCycleApplications
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.BallHandleCycleOfBallAndHandle
 
 set_option autoImplicit false
 

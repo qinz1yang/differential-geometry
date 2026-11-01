@@ -165,7 +165,7 @@ theorem isOpen_collarImage (i : Fin F.count) {a b : ℝ} (ha : -1 ≤ a) (hb : b
   refine (F.collar i).toOpenPartialHomeomorph.isOpen_image_of_subset_source
     (isOpen_univ.prod isOpen_Ioo) ?_
   change _ ⊆ (F.collar i).source
-  rw [F.source_eq]; exact Seifert.TorusPresentation.prod_Ioo_subset ha hb
+  rw [F.source_eq]; exact Seifert.TorusPresentation.prod_univ_Ioo_subset_signedCollarSource ha hb
 
 theorem rho_gt_neg_one {s : ℝ} (hs : 0 ≤ s) : -1 < collarStretchSymm s := by
   have := strictMono_rho.monotone hs
@@ -187,7 +187,7 @@ theorem half_le_abs_of_mem_cut {x : ↥(cutSet F)} (i : Fin F.count) {q : Torus 
   push Not at h
   obtain ⟨h1, h2⟩ := abs_lt.mp h
   have : x.1 ∈ tubeOpen F i := by
-    rw [hx, collar_mem_tubeOpen_iff_C2a i hq]; exact ⟨by linarith, by linarith⟩
+    rw [hx, collar_mem_tubeOpen_iff i hq]; exact ⟨by linarith, by linarith⟩
   exact (mem_compl_iff _ _).mp x.2 (mem_iUnion.mpr ⟨i, this⟩)
 
 theorem contMDiff_cutIncl :

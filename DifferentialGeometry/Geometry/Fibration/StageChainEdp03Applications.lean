@@ -36,7 +36,7 @@ section Dihedral
 
 attribute [local instance] dihedralTinyMetricSpace
 
-theorem exists_edp03_itemB_row_dihedralTiny_EDP23 (Kj : ℕ) :
+theorem exists_dihedralTiny_edge_coordinate_and_fibre_properties (Kj : ℕ) :
     ∃ (Ξ Γ S eg c cw : Fin 3 → ℝ) (β₂ γc Lmax σs ζ : ℝ) (h : β₂ ≤ 1 / 4)
       (C : Gaf02ChainEJA
         (dihedralRowZ β₂ γc Lmax σs ζ h).toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections

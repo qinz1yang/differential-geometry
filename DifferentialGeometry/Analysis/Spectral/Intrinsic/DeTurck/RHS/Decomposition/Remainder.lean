@@ -113,7 +113,7 @@ theorem deTurck_rem_repr
         (rawTensorConnLapSmooth (I := I) g₀ 0 2
           (ccTensor02Symm (I := I) (M := M) g₀ S)) x v w := by
     rw [rawConnLap_ccTensor02Symm (I := I) (M := M) g₀ S,
-      ccTensorBilinSymm_ccTensor02Symm_app (I := I) (M := M) g₀
+      ccTensorBilinSymm_ccTensor02Symm (I := I) (M := M) g₀
         (rawTensorConnLapSmooth (I := I) g₀ 0 2 S) x v w]
   rw [ccBilinSymm_add (I := I) (M := M) g₀
       (deTurckSmoothRemainder (I := I) (M := M) g₀ g_bg

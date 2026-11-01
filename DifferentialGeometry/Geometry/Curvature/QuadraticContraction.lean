@@ -31,7 +31,7 @@ theorem Rm04Symm.pair_symm {Rm : ι → ι → ι → ι → Real}
   ⟨hRm.swap12, hRm.swap34, hRm.pair⟩
 
 omit [DecidableEq ι] in
-theorem sum4Swap (F : ι → ι → ι → ι → Real) :
+theorem sum_four_swap (F : ι → ι → ι → ι → Real) :
     (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)
       = ∑ c : ι, ∑ d : ι, ∑ a : ι, ∑ b : ι, F a b c d := by
   calc (∑ a : ι, ∑ b : ι, ∑ c : ι, ∑ d : ι, F a b c d)
@@ -86,7 +86,7 @@ private theorem quadSwapPR (gInv : ι → ι → Real) (X : ι → ι → ι →
   unfold quadSum
   calc (∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, gInv p q * gInv r s * X p q r s)
       = ∑ r : ι, ∑ s : ι, ∑ p : ι, ∑ q : ι, gInv p q * gInv r s * X p q r s :=
-        sum4Swap _
+        sum_four_swap _
     _ = ∑ p : ι, ∑ q : ι, ∑ r : ι, ∑ s : ι, gInv p q * gInv r s * X r s p q :=
         Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ =>
           Finset.sum_congr rfl fun _ _ => Finset.sum_congr rfl fun _ _ => by ring
@@ -398,7 +398,7 @@ private theorem quadTr (gInv : ι → ι → Real) {Ric : ι → ι → Real}
   unfold quadSum
   calc (∑ p : ι, ∑ q : ι, ∑ u : ι, ∑ v : ι, gInv p q * gInv u v * (Rm p a q v * F u))
       = ∑ u : ι, ∑ v : ι, ∑ p : ι, ∑ q : ι,
-          gInv p q * gInv u v * (Rm p a q v * F u) := sum4Swap _
+          gInv p q * gInv u v * (Rm p a q v * F u) := sum_four_swap _
     _ = ∑ u : ι, ∑ v : ι, gInv u v * (∑ p : ι, ∑ q : ι, gInv p q * Rm p a q v) * F u := by
         refine Finset.sum_congr rfl fun u _ => Finset.sum_congr rfl fun v _ => ?_
         simp only [Finset.sum_mul, Finset.mul_sum]

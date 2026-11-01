@@ -17,7 +17,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem transported_mem_smoothClass_DV
+theorem transported_diskSmoothUpToBoundary_and_weakJordanTrace
     {N Q : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
     [TopologicalSpace Q] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) Q]
     (ι : N → Q) (hι : ContMDiff (𝓡 3) (𝓡 3) ∞ ι) (Φ : N ≃ₘ⟮𝓡 3, 𝓡 3⟯ N)
@@ -48,7 +48,7 @@ theorem transported_mem_smoothClass_DV
     rw [hv z]
     exact hmaps (hrange ⟨z, rfl⟩)
 
-theorem exists_C1_barrier_morreyAreaS_of_transport_map_DV
+theorem exists_C1_barrier_morreyAreaS_of_transport_map
     (O : ObservationTower P g) (W : (t : ℝ) → Set (postStage O t).Carrier) (T : ℝ)
     (γ : (t : ℝ) → T ≤ t → freeLoop (postStage O t).Carrier) {t₀ : ℝ}
     {N : Type*} [TopologicalSpace N] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) N]
@@ -88,7 +88,7 @@ theorem exists_C1_barrier_morreyAreaS_of_transport_map_DV
   · rintro s hsS v ⟨hs, hv1, hv2, hv3⟩
     exact morreyAreaS_le O W T γ s hs hv1 hv2 hv3
   · filter_upwards [hI] with s hsI hsS v hv
-    exact ⟨hsS, transported_mem_smoothClass_DV (ι s) (hιsm s hsI) (Φ s) hu hu0
+    exact ⟨hsS, transported_diskSmoothUpToBoundary_and_weakJordanTrace (ι s) (hιsm s hsI) (Φ s) hu hu0
       (hγι s hsI hsS) hrange (hmaps s hsI hsS) v hv⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

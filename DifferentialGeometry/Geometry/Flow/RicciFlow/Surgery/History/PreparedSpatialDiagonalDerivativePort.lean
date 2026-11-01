@@ -30,10 +30,10 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private quality_common_prefix_open_stage from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
 open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 namespace PreparedSpatialChain
 variable {pBase : CutoffParameters} {C : ClosedBirthConstants}
@@ -140,10 +140,10 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold
   let K := (S.state (max (n + 1) (m + 1))).history.toHistory
   have hHK : H.IsPrefixOf K :=
     ((S.state (n + 1)).initial.restrict_isPrefixOf (S.observationTime n)).1.trans
-      (PreparedSpatialChain.quality_state_prefix S (n + 1) (max (n + 1) (m + 1))
+      (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (n + 1) (max (n + 1) (m + 1))
         (le_max_left _ _))
   have hJK : J.IsPrefixOf K :=
-    PreparedSpatialChain.quality_state_prefix S (m + 1) (max (n + 1) (m + 1))
+    Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (max (n + 1) (m + 1))
       (le_max_right _ _)
   have hvJ : (v : ℝ) < J.horizon := by
     change (v : ℝ) < (S.state (m + 1)).history.horizon
@@ -190,7 +190,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_diagonal_threshold
   let fJ : ℝ → ℝ := fun t => metricScalarAt (J.stageMetric k t) z
   have hGerm : f =ᶠ[𝓝 (v : ℝ)] fJ := by
     filter_upwards [hmetric] with t ht
-    exact overlap_scalar_eq hstage ht hpoint
+    exact metricScalarAt_eq_of_heq hstage ht hpoint
   have hscalarJ : (L.radius ^ 2)⁻¹ < fJ v := by
     rw [← hGerm.eq_of_nhds]
     exact hthreshold.trans_lt hscalar

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainPbr
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFc44
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4ChainComplete
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRealization
 
 set_option autoImplicit false
 
@@ -26,8 +26,8 @@ theorem closed_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       Nonempty (ClosedStaticRegister (earlyDataShared K) T) ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
         ((∀ j, 0 < (earlyDataShared K).Ξ j (R.stage.Γ j) ∧ 0 < R.stage.Sig j ∧
@@ -58,10 +58,10 @@ theorem closed_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
               R.stage.e 2 + 2 * R.stage.c 1) < R.stage.c 2) ∧
         100 * (gafDerivativeBound + 1) *
             (1 + gafCutoffConstant + 1 * stageCwAt R.stage 0 / R.stage.Sig 0) ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage ∧
+          closedStaticScaleConstant (earlyDataShared K) T R.stage ∧
         (∀ j, 2 * stageCwAt R.stage j / R.stage.Sig j ≤
-          closedScaleConstantV4 (earlyDataShared K) T R.stage / 100) ∧
-        closedScaleConstantV4 (earlyDataShared K) T R.stage * R.later.excl.Δ *
+          closedStaticScaleConstant (earlyDataShared K) T R.stage / 100) ∧
+        closedStaticScaleConstant (earlyDataShared K) T R.stage * R.later.excl.Δ *
           R.later.scale.Λ < 1 / 10 ^ 6 ∧
         ∃ εr δ Λz : ℝ, ∀ m, R.later.tail ≤ m →
           ∃ M : ClosedModel (Wseq m) (gseq m),
@@ -76,7 +76,7 @@ theorem closed_binding (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
                     R.stage.e R.stage.c (stageCwAt R.stage),
                   C.sel = sel := by
   obtain ⟨T, hv, hTU, -, hNb, hcw, hR⟩ := register_yields_chain K hK A hA Wseq gseq hf hg
-  refine ⟨T, hTU, hv, exists_closedRegisterV4 _ T, fun R => ⟨R.stage.chain_numbers,
+  refine ⟨T, hTU, hv, exists_closedStaticRegister _ T, fun R => ⟨R.stage.chain_numbers,
     R.stage.chain_scaleConstant_le hNb hcw, R.stage.smv_le_scaleConstant hNb hcw,
     R.later.regScale_Cρ, ?_⟩⟩
   obtain ⟨-, εr, -, Λz, δc, -, -, ht⟩ := hR R

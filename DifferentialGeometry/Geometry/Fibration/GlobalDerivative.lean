@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.GlobalBlockDerivative
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 import DifferentialGeometry.Geometry.Fibration.BlockBudgetsApplications
 
 set_option autoImplicit false

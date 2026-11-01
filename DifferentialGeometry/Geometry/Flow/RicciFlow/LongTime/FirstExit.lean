@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedSpatialFirstExitCXSP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RegularSpatialWindowCXSP
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedSpatialFirstExit
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeedSpatialWindow
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

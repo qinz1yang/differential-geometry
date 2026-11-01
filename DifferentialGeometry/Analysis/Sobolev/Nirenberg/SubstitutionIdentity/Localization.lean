@@ -16,7 +16,7 @@ variable {d : ℕ} [NeZero d]
 local notation "E" => EuclideanSpace ℝ (Fin d)
 
 omit [NeZero d] in
-theorem memLp_mul_cpt
+theorem memLp_mul_of_continuous_of_hasCompactSupport
     {f g : E → ℝ} (hf : Continuous f) (hf_cpt : HasCompactSupport f)
     (hg : MemLp g 2 (volume : Measure E)) :
     MemLp (fun x => f x * g x) 2 (volume : Measure E) := by
@@ -28,7 +28,7 @@ private theorem integrable_cpt_mul_two
     (hf : MemLp f 2 (volume : Measure E))
     (hg : MemLp g 2 (volume : Measure E)) :
     Integrable (fun x => a x * f x * g x) (volume : Measure E) :=
-  MemLp.integrable_mul (memLp_mul_cpt ha ha_cpt hf) hg
+  MemLp.integrable_mul (memLp_mul_of_continuous_of_hasCompactSupport ha ha_cpt hf) hg
 
 omit [NeZero d] in
 private theorem ibp_pair
@@ -84,7 +84,7 @@ private theorem inner_memLp
     simpa only [pow_two, Pi.mul_def] using heta_cpt.mul_right (f' := eta)
   have hterm1 : MemLp (fun x => eta x ^ 2 * diffQuot k h g x) 2
       (volume : Measure E) :=
-    memLp_mul_cpt heta_sq_cont heta_sq_cpt hdq_g
+    memLp_mul_of_continuous_of_hasCompactSupport heta_sq_cont heta_sq_cpt hdq_g
   let coeff : E → ℝ := fun x =>
     2 * eta x * (fderiv ℝ eta x) (EuclideanSpace.single i 1)
   have hcoeff_cont : Continuous coeff := by
@@ -98,7 +98,7 @@ private theorem inner_memLp
     simp [coeff, hetax]
   have hterm2 : MemLp (fun x => coeff x * diffQuot k h u x) 2
       (volume : Measure E) :=
-    memLp_mul_cpt hcoeff_cont hcoeff_cpt hdq_u
+    memLp_mul_of_continuous_of_hasCompactSupport hcoeff_cont hcoeff_cpt hdq_u
   simpa only [Pi.add_apply, coeff] using! hterm1.add hterm2
 
 private theorem coeff_mul_memLp

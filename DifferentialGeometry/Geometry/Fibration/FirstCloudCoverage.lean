@@ -342,7 +342,7 @@ theorem gram_low
       (ρ i)⁻¹ ^ 2 * g.inner q w w = 1 ∧
         ‖mvfderiv 𝓘(ℝ, E3) (cgpCircleCoord P.toLocalChartFamily i hi) q w - ξ‖ ≤ γ + β 2 := by
   intro ξ hξ
-  obtain ⟨w, hw, hlt⟩ := circleAdapted_gram_lower_KA2 P hβ hi hq ξ hξ
+  obtain ⟨w, hw, hlt⟩ := exists_unit_tangent_circle_coord_mvfderiv_close P hβ hi hq ξ hξ
   exact ⟨w, hw, hlt.le⟩
 
 theorem firstCloud_point

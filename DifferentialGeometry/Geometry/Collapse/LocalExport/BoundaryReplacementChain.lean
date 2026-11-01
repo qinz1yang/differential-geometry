@@ -190,7 +190,7 @@ theorem g₂_marker
     (hy : ℓ ((C.toChain.slot 1).map ((actualSlots S).stageProj 1 (C.toChain.g₁ p))) = c) :
     ℓ (C.toChain.g₂ p) = c :=
   by
-    rw [C.toChain.g₂_apply_V2_BAUGD p]
+    rw [C.toChain.g₂_apply_of_augmentedPlane p]
     exact adjust_marker_eq (Φ := actualSlots S) (st := 1) (a := (C.toChain.slot 1).map)
       (ℓ := ℓ) (hJQ := hJQ) (y := C.toChain.g₁ p) (c := c) (by rw [hJQ]; exact hy) hψ
 
@@ -223,7 +223,7 @@ theorem E_edge_marker {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
       ((actualSlots S).stageQ 2).starProjection u =
         (actualSlots S).stageProj 2 u := fun u =>
     DFunLike.congr_fun (stageQ_starProjection (Φ := actualSlots S) 2) u
-  rw [C.toChain.E_apply_V2_BAUGD p]
+  rw [C.toChain.e_apply_of_augmented_plane_model p]
   rw [edgeBlockV_eq_markerCLM hj', edgeBlockV_eq_markerCLM hj']
   unfold BoundaryInteriorSlots.adjust
   simp only [adjustmentMap_apply, map_add, map_smul, map_sub, hP, h0, sub_self, smul_zero,
@@ -255,7 +255,7 @@ theorem edge_full_marker
     rw [markerCLM_stageProj, ite_eq_left htag]
   have hcut := (T.cutoff_bindings).2.1.2.2.1 x ⟨j, hj, hx, hη, hh⟩
   have hψ : (actualSlots S).cutoff 1 (T.g₁ x.val) = 1 := by
-    rw [T.g₁_apply_V2_BAUGD x.val]
+    rw [T.g₁_apply_of_augmentedPlane x.val]
     exact hcut
   have hψ' : (actualSlots S).cutoff 1 (T.stage (Fin.castSucc 1) x.val) = 1 := by
     change (actualSlots S).cutoff 1 (T.g₁ x.val) = 1
@@ -400,7 +400,7 @@ theorem edge_err {j : W.pieceInterior ⊤} (hj : j ∈ S.stageCentres 1)
       S.edgeBlockU j (C.toChain.E x.val) := by
     rw [edgeBlockU_eq_vector hj, edgeBlockU_eq_vector hj, blockVectorCLM_apply,
       blockVectorCLM_apply, stageProj_block 1 htag]
-  have horig := ((S.edgeBlock_boundaryOriginalMap_BCF2K x j) hj').1
+  have horig := ((S.edgeBlockU_V_boundaryOriginalMap x j) hj').1
   have herr := C.stage_error_lt 2 x.val
   have hsub := abs_edgeBlockU_sub_le hj (C.toChain.E x.val) (S.boundaryOriginalMap x.val)
   rw [hproj, ← horig]

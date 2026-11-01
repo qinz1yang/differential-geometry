@@ -43,7 +43,7 @@ variable {S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc 
   {dec : BoundaryDecompositionV2b C} {zc : BoundaryZeroCuspExit74b C dec}
   (P : BoundaryStageGeometry74b zc)
 
-theorem BoundaryStageGeometry74b.mem_C₂_iff_OBD {P : BoundaryStageGeometry74b zc}
+theorem BoundaryStageGeometry74b.mem_C₂_iff_forall_nonneg_faceFun {P : BoundaryStageGeometry74b zc}
     {x : P.edge.Base} :
     x ∈ P.cut.C₂ ↔ ∀ ℓ, 0 ≤ dec.edge.faceFun ℓ (P.ιedge x) := by
   have h1 : P.ιedge '' P.cut.C₂ = {y ∈ dec.bases.base 1 | ∀ ℓ, 0 ≤ dec.edge.faceFun ℓ y} := by
@@ -115,7 +115,7 @@ theorem BoundaryStageGeometry74b.exists_zero_label
     ∃ ℓ, dec.edge.faceFun ℓ (P.ιedge c.1) = 0 := by
   have hcS : c ∈ (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) :=
     hS.isClosed.frontier_subset hc
-  have hmem := fun c' : P.edge.Base => BoundaryStageGeometry74b.mem_C₂_iff_OBD (P := P) (x := c')
+  have hmem := fun c' : P.edge.Base => Collapse.BoundaryStageGeometry74b.mem_C₂_iff_forall_nonneg_faceFun (P := P) (x := c')
   have hnn : ∀ ℓ, 0 ≤ dec.edge.faceFun ℓ (P.ιedge c.1) := (hmem c.1).1 hcS
   by_contra hne
   have hpos : ∀ ℓ, 0 < dec.edge.faceFun ℓ (P.ιedge c.1) := fun ℓ =>
@@ -198,7 +198,7 @@ theorem BoundaryStageGeometry74b.edge_cbase_domain
           mfderiv (𝓡 1) 𝓘(ℝ, ℝ) φ c ≠ 0 ∧
           (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) ∩ U = {c' | c' ∈ U ∧ 0 ≤ φ c'} := by
   intro c hc
-  have hmem := fun c' : P.edge.Base => BoundaryStageGeometry74b.mem_C₂_iff_OBD (P := P) (x := c')
+  have hmem := fun c' : P.edge.Base => Collapse.BoundaryStageGeometry74b.mem_C₂_iff_forall_nonneg_faceFun (P := P) (x := c')
   obtain ⟨ℓ, hℓ⟩ := P.exists_zero_label hS hc
   have hcS : c ∈ (Subtype.val ⁻¹' P.cut.C₂ : Set P.cut.edgeBaseOpen) :=
     hS.isClosed.frontier_subset hc

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCuspCoreSupply
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceDecompositionV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryInterfaceStratification
 import DifferentialGeometry.Topology.Surface.Recognition.EmbeddedFacePartitionBCF
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Junctions
 
@@ -81,7 +81,7 @@ structure BoundaryGeometricExports74 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw 
       ContDiffOn ℝ ∞ (dec.edge.faceFun ℓ) O
   zeroSlim : ∀ k : S.ZeroIdx, (C.actualZeroFace k ∩ dec.bases.source 2).Nonempty →
     ∃ y ∈ dec.bases.base 2, C.actualZeroFace k = dec.bases.fibre 2 y
-  cusp : BoundaryCollarPacket.BoundaryCuspCoreSpec S.packet.toBoundaryCollarPacket
+  cusp : BoundaryCollar.BoundaryCuspCoreSpec S.packet.toBoundaryCollar
     (chainBoundaryU C.E) (chainBoundaryV C.E) S.zeroBall
   cuspProduct : ∀ i : Fin S.packet.cusp.count, ∃ Φ : Torus × Icc (0 : ℝ) 1 → W.Carrier,
     IsSmoothEmbedding (torusModel.prod (𝓡∂ 1)) W.model ∞ Φ ∧ range Φ = C.cuspCore i ∧
@@ -92,14 +92,14 @@ structure BoundaryGeometricExports74 (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw 
   diskRim : ∀ y ∈ dec.bases.base 1, ∀ p ∈ dec.bases.fibre 1 y, C.heightRatio p = 4 * Δ →
     p ∈ dec.bases.source 0 ∧ dec.bases.fibre 1 y ∩ {q | C.heightRatio q = 4 * Δ} =
       dec.bases.fibre 0 (C.stageMap 0 p)
-  buffer : C.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p}
-  frontierM₁ : frontier C.M₁_BIFc = (⋃ k, C.actualZeroFace k) ∪ ⋃ i, C.cuspFront i
+  buffer : C.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p}
+  frontierM₁ : frontier C.zeroDomainCuspCoreInteriorComplement = (⋃ k, C.actualZeroFace k) ∪ ⋃ i, C.cuspFront i
   frontSlim : ∀ i : Fin S.packet.cusp.count, (C.cuspFront i ∩ dec.bases.source 2).Nonempty →
     ∃ y ∈ dec.bases.base 2, C.cuspFront i = dec.bases.fibre 2 y
-  faces : dec.slim.piece ∩ dec.slim.M₂ = frontier dec.slim.piece \ frontier C.M₁_BIFc ∧
-    frontier dec.slim.M₂ = (frontier C.M₁_BIFc \ dec.slim.piece) ∪
-      (frontier dec.slim.piece \ frontier C.M₁_BIFc) ∧
-    Disjoint (frontier C.M₁_BIFc \ dec.slim.piece) (frontier dec.slim.piece \ frontier C.M₁_BIFc)
+  faces : dec.slim.piece ∩ dec.slim.M₂ = frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement ∧
+    frontier dec.slim.M₂ = (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.slim.piece) ∪
+      (frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement) ∧
+    Disjoint (frontier C.zeroDomainCuspCoreInteriorComplement \ dec.slim.piece) (frontier dec.slim.piece \ frontier C.zeroDomainCuspCoreInteriorComplement)
   pieces : IsCompact dec.slim.edgePiece ∧ IsCompact dec.slim.remainder ∧
     dec.slim.M₂ = dec.slim.edgePiece ∪ dec.slim.remainder ∧ dec.slim.remainder ⊆ dec.bases.source 0
         ∧
@@ -152,7 +152,7 @@ structure BoundaryRowsLink (C : BoundaryGaf02Chain D Kj Ξ Sg eg c cw bcut bder 
     (∀ x : Rw.circle.domain, x.1 ∈ dec.bases.source 0 ∧ ι (Rw.circle.proj x) = C.stageMap 0 x.1) ∧
     (∀ c', Rw.circle.fibre c' = dec.bases.fibre 0 (ι c')) ∧
     Rw.circle.region = dec.slim.remainder
-  regions : Decomposition.regionM1 Rw.zero Rw.cusp = C.M₁_BIFc ∧ Decomposition.regionM2 Rw.slim = dec.slim.M₂ ∧
+  regions : Decomposition.regionM1 Rw.zero Rw.cusp = C.zeroDomainCuspCoreInteriorComplement ∧ Decomposition.regionM2 Rw.slim = dec.slim.M₂ ∧
     Decomposition.regionM3 Rw.slim Rw.edge = dec.slim.remainder
 
 end Rows

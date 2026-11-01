@@ -65,9 +65,9 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 include C in
 theorem frontier_slim_relInt (zc : BoundaryZeroCuspExit74b C.toChain dec) {x : W.Carrier}
-    (hxf : x ∈ frontier C.toChain.M₁_BIFc) (hxs : x ∈ dec.slim.piece) :
-    x ∈ relInt C.toChain.M₁_BIFc dec.slim.piece := by
-  have hM1c : IsClosed C.toChain.M₁_BIFc :=
+    (hxf : x ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) (hxs : x ∈ dec.slim.piece) :
+    x ∈ relInt C.toChain.zeroDomainCuspCoreInteriorComplement dec.slim.piece := by
+  have hM1c : IsClosed C.toChain.zeroDomainCuspCoreInteriorComplement :=
     (C.regionM1_eq zc) ▸ DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.isClosed_regionM1 zc.zero zc.cusp
   have hxX : x ∈ dec.bases.source 2 := hxs.1
   have hfx := dec.slim.faces_subset ⟨x, ⟨hxf, hxX⟩, rfl⟩
@@ -83,7 +83,7 @@ theorem hKR (geom : BoundaryGeometricExports74b C.toChain dec)
       neighbourSet F ∩ P.cut.slimSet ⊆
         relInt (regionM1 P.stageGeometry.zero P.stageGeometry.cusp) P.cut.slimSet := by
   intro F x ⟨hxF, hxs⟩
-  have hM1 : regionM1 P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.M₁_BIFc :=
+  have hM1 : regionM1 P.stageGeometry.zero P.stageGeometry.cusp = C.toChain.zeroDomainCuspCoreInteriorComplement :=
     C.regionM1_eq zc
   have hS : P.cut.slimSet = dec.slim.piece := C.cut_slimSet_eq P
   refine (congrArg₂ relInt hM1 hS).symm ▸

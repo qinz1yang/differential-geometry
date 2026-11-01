@@ -69,12 +69,12 @@ private theorem localGradientBound_window_P6WB
         (2 * (localPropagationRadius C / Real.sqrt (2 * (A * Q n)))) ⊆ U n :=
     hUn.mono fun τ hτ =>
       (DifferentialGeometry.riemannianBallOf_mono _ _ hradle).trans hτ
-  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L C
+  have hlocal := (L n).scalar_le_on_small_ball_of_gradient_bound_on_time_window_local C
     (mul_pos hApos (hQ n)) hqAQ (hc n) (U n) (hgradient n) (gamma n t) hUn' hbL y hclosed
   apply (div_le_iff₀ (hQ n)).mpr
   nlinarith only [hlocal]
 
-theorem terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_window_P6WB
+theorem terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup_on_time_window
     (P : ℕ → OrientedThreeStage.{u}) (a s : ℕ → ℝ)
     (G : ∀ n, (P n).IncomingSlab (a n) (s n))
     (L : ∀ n, (G n).TerminalLimitMetric)
@@ -251,7 +251,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_minimizing_segments_win
       hφ.tendsto_atTop (hellconv.eventually_const_lt t.property.2)] with k hk hk'
     change (t : ℝ) < ell (φ k) at hk'
     exact hk t ⟨t.property.1, hk'.le⟩
-  exact terminal_scalar_limit_tendsto_atTop_of_endpoint_blowup_window_P6WB
+  exact terminal_scalar_limit_tendsto_atTop_of_normalized_scalar_blowup_on_time_window
     (fun n => P (σ (φ n))) (fun n => a (σ (φ n))) (fun n => s (σ (φ n)))
     (fun n => G (σ (φ n))) (fun n => L (σ (φ n)))
     (fun n => Q (σ (φ n))) (fun n => hQ (σ (φ n)))
@@ -353,7 +353,7 @@ theorem exists_isometric_terminal_scalar_blowup_curve_of_scalar_escape_window
             (comap (Subtype.val : Ico 0 rho → ℝ) (𝓝 rho)) atTop := by
   obtain ⟨κ, hκ, A, ell, y, γ, hA, hAlim, helllim, hell, hy, hlength, hshort,
       hends, hγ, hbelow, hbound, hmin⟩ :=
-    exists_terminal_minimizing_segments_at_scalar_escape_radius_P6L
+    exists_terminal_minimizing_segments_at_scalar_escape_radius_of_distance_limit
       (fun n => P (σ n)) (fun n => a (σ n)) (fun n => s (σ n))
       (fun n => G (σ n)) (fun n => L (σ n)) (fun n => basepoint (σ n)) z
       (fun n => Q (σ n)) (fun n => hQ (σ n))

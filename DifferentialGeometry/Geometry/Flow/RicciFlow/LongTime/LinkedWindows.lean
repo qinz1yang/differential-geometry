@@ -15,7 +15,7 @@ namespace DifferentialGeometry.RicciFlow.LongTime
 
 universe u
 
-theorem hasLinkedCanonicalWindow_C12X_iff_C11E {P Q : OrientedThreeStage.{u}} {a s : ℝ}
+theorem hasLinkedCanonicalWindow_iff_linkedCanonicalWindow {P Q : OrientedThreeStage.{u}} {a s : ℝ}
     {E : MetricCutCapEvent P Q a s} {fixed : StaticCapScaffold} {D ε : ℝ} {m : ℕ}
     {b : E.RetainedBoundaryIndex} {S : E.PresentedStaticCap fixed D m ε b} :
     S.hasLinkedCanonicalWindow ↔ linkedCanonicalWindow S :=

@@ -36,60 +36,60 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [∀ a, MetricSpace (C a)] {o : ∀ a, C a} {δ εr e T V : ℝ}
   {Lmax τ γ vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-abbrev CGPMarkerIndex_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+abbrev MarkerIndex (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
     Type :=
   L.circle.finite_centres.toFinset ⊕ L.slim.finite_centres.toFinset ⊕
     L.edgeB.finite_centres.toFinset
 
-def cgpMarkerTag_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
+def markerTag (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax
     τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) :
-    CGPMarkerIndex_BAUGP L → BlockTag L Z
+    MarkerIndex L → BlockTag L Z
   | .inl j => .inl j
   | .inr (.inl j) => .inr (.inl j)
   | .inr (.inr j) => .inr (.inr (.inl j))
 
-def cgpMarkerCentre_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCentre (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → X
+    MarkerIndex L → X
   | .inl j => j.1
   | .inr (.inl j) => j.1
   | .inr (.inr j) => j.1
 
-def cgpMarkerDomain_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerDomain (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → ℝ
+    MarkerIndex L → ℝ
   | .inl _ => 200
   | .inr (.inl _) => 1000000 * Δ
   | .inr (.inr _) => 100 * Δ
 
-def cgpMarkerCutoff_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
+def markerCutoff (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc
     Lmax τ γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂) :
-    CGPMarkerIndex_BAUGP L → X → ℝ
+    MarkerIndex L → X → ℝ
   | .inl j => L.circle.cutoff j
   | .inr (.inl j) => L.slim.cutoff j
   | .inr (.inr j) => L.edgeB.cutoff j
 
-def cgpMarker_BAUGP (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
+def markerValue (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ
     γ δ εr e T V vs U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
     (y : BlockSpace (fun _ : BlockTag L Z => ℝ²)) : ℝ :=
-  (y (cgpMarkerTag_BAUGP L Z i)).snd
+  (y (markerTag L Z i)).snd
 
-theorem lipschitzWith_cgpMarker_BAUGP
+theorem lipschitzWith_markerValue
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
-    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : CGPMarkerIndex_BAUGP L)
+    (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (i : MarkerIndex L)
         :
-    LipschitzWith 1 (cgpMarker_BAUGP L Z i) :=
-  lipschitzWith_blockSnd (cgpMarkerTag_BAUGP L Z i)
+    LipschitzWith 1 (markerValue L Z i) :=
+  lipschitzWith_blockSnd (markerTag L Z i)
 
-theorem cgpMarkerCutoff_ne_zero_BAUGP
+theorem mem_marker_ball_of_markerCutoff_ne_zero
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex_BAUGP L) (p : X) (hp : cgpMarkerCutoff_BAUGP L i p ≠ 0) :
-    p ∈ ball (cgpMarkerCentre_BAUGP L i) (cgpMarkerDomain_BAUGP L i * ρ (cgpMarkerCentre_BAUGP L
+    (i : MarkerIndex L) (p : X) (hp : markerCutoff L i p ≠ 0) :
+    p ∈ ball (markerCentre L i) (markerDomain L i * ρ (markerCentre L
         i)) := by
   rcases i with j | j | j
   · have hj := (Set.Finite.mem_toFinset _).mp j.2
@@ -108,16 +108,16 @@ theorem cgpMarkerCutoff_ne_zero_BAUGP
     change dist p j.1 < 100 * Δ * ρ j.1
     linarith
 
-theorem cgpMarker_globalMap_BAUGP
+theorem markerValue_globalBlockMap
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂) (hΔ : 0 < Δ)
-    (i : CGPMarkerIndex_BAUGP L) (p : X) :
-    cgpMarker_BAUGP L Z i (globalBlockMap L Z p) = ρ (cgpMarkerCentre_BAUGP L i) *
-      (Subtype.val : ball (cgpMarkerCentre_BAUGP L i)
-        (cgpMarkerDomain_BAUGP L i * ρ (cgpMarkerCentre_BAUGP L i)) → X).extend
-        (fun z => cgpMarkerCutoff_BAUGP L i z.1) 0 p := by
-  rw [extend_val_restrict_eq (cgpMarkerCutoff_ne_zero_BAUGP L hΔ i) p]
+    (i : MarkerIndex L) (p : X) :
+    markerValue L Z i (globalBlockMap L Z p) = ρ (markerCentre L i) *
+      (Subtype.val : ball (markerCentre L i)
+        (markerDomain L i * ρ (markerCentre L i)) → X).extend
+        (fun z => markerCutoff L i z.1) 0 p := by
+  rw [extend_val_restrict_eq (mem_marker_ball_of_markerCutoff_ne_zero L hΔ i) p]
   rcases i with j | j | j <;> rfl
 
 end DifferentialGeometry.Geometry.Collapse

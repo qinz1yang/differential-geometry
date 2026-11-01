@@ -16,7 +16,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery
 universe u
 
 open private overlapCastPoint overlapCastPoint_heq overlap_spatialWitness_transport from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 
 theorem NativeEstimates.exists_spatialCanonicalWitness_of_strict_birth
     {K : RetainedCoreHistory.{u}}
@@ -115,8 +115,8 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation
   let xK := overlapCastPoint hstageJK xJ
   have hxOJ : HEq x xJ := (overlapCastPoint_heq hstageOJ x).symm
   have hxJK : HEq xJ xK := (overlapCastPoint_heq hstageJK xJ).symm
-  have hscalarOJ := overlap_scalar_eq hstageOJ hmetricOJ hxOJ
-  have hscalarJK := overlap_scalar_eq hstageJK hmetricJK hxJK
+  have hscalarOJ := metricScalarAt_eq_of_heq hstageOJ hmetricOJ hxOJ
+  have hscalarJK := metricScalarAt_eq_of_heq hstageJK hmetricJK hxJK
   have hxK : qs < metricScalarAt
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK) xK := by
     rw [← hscalarJK, ← hscalarOJ]
@@ -204,8 +204,8 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_bi
   let xK := overlapCastPoint hstageJK xJ
   have hxOJ : HEq x xJ := (overlapCastPoint_heq hstageOJ x).symm
   have hxJK : HEq xJ xK := (overlapCastPoint_heq hstageJK xJ).symm
-  have hscalarOJ := overlap_scalar_eq hstageOJ hmetricOJ hxOJ
-  have hscalarJK := overlap_scalar_eq hstageJK hmetricJK hxJK
+  have hscalarOJ := metricScalarAt_eq_of_heq hstageOJ hmetricOJ hxOJ
+  have hscalarJK := metricScalarAt_eq_of_heq hstageJK hmetricJK hxJK
   have hxK : Qbirth < metricScalarAt
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK) xK := by
     rw [← hscalarJK, ← hscalarOJ]
@@ -331,8 +331,8 @@ theorem exists_spatialCanonicalWitness_on_buffered_same_tail_observation_with_cl
   let xK := overlapCastPoint hstageJK xJ
   have hxOJ : HEq x xJ := (overlapCastPoint_heq hstageOJ x).symm
   have hxJK : HEq xJ xK := (overlapCastPoint_heq hstageJK xJ).symm
-  have hscalarOJ := overlap_scalar_eq hstageOJ hmetricOJ hxOJ
-  have hscalarJK := overlap_scalar_eq hstageJK hmetricJK hxJK
+  have hscalarOJ := metricScalarAt_eq_of_heq hstageOJ hmetricOJ hxOJ
+  have hscalarJK := metricScalarAt_eq_of_heq hstageJK hmetricJK hxJK
   have hxK : Qall < metricScalarAt
       (Kplus.toHistory.stageMetric (Kplus.toHistory.activeStage tK) tK) xK := by
     rw [← hscalarJK, ← hscalarOJ]

@@ -1,7 +1,7 @@
 import DifferentialGeometry.Topology.PiecewiseLinear.InwardPushComposition
 import DifferentialGeometry.Topology.PiecewiseLinear.PLCompactModelEmbedding
 import DifferentialGeometry.Topology.PiecewiseLinear.AnnulusDiskLocalization
-import DifferentialGeometry.Topology.PiecewiseLinear.Section34CapDeletion
+import DifferentialGeometry.Topology.PiecewiseLinear.PLCellCapDeletion
 import DifferentialGeometry.Topology.PiecewiseLinear.PiercingGenerators
 
 open Set Topology

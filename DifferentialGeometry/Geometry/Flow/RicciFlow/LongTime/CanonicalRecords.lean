@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.StaticCapCoreExclusion
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6PreparedRecordsV3C12R
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PreparedChainRadialRecords
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialChain
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
@@ -54,7 +54,7 @@ theorem exists_records_with_core_exclusion
           (z : standardCapWindow params.modelRadius),
           ‖z.val‖ ≤ StandardCap.transitionEnd → ((records n e).static b).window z ≠ pp := by
   obtain ⟨params, records, -, -, -, -, hcan, hlink, hrad, -, -, -⟩ :=
-    exists_records_of_prepared_chain_v3_C12R S F hTower q hdiag
+    exists_records_of_prepared_chain_with_radialCoordinates S F hTower q hdiag
   exact ⟨params, records, hcan, hlink, hrad, hCE_of_radial F params records hrad⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

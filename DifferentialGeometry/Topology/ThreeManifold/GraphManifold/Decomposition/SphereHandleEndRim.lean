@@ -65,7 +65,7 @@ theorem sphere_handleEndLayer_rimRegionLayer :
         sphereJointAdaptedEdgeRimData.labelled.handleEndOwner h b) ∧
         RimRegionLayer sphereW sphereVertexLayer sphereJointAdaptedEdgeRimData.edges
           sphereJointAdaptedEdgeRimData.circ HE sphereJointAdaptedEdgeRimData.rims :=
-  exists_handleEndLayer_rimRegionLayer_GHR (spherePreparedW sphereJunctions)
+  exists_handleEndLayer_rimRegionLayer_of_prepared (spherePreparedW sphereJunctions)
     (sphereSafe sphereJunctions) sphereJointAdaptedEdgeRimData sphereVertexLayer
     sphereVertexModelLinkW spherePortLayer sphereSeamLayer sphereFaceLayer sphereSeamFacesLinkW
 

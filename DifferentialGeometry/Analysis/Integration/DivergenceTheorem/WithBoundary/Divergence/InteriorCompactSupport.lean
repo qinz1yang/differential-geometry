@@ -207,7 +207,7 @@ private lemma exists_smooth_interior_cutoff
   have : TopologicalSpace.MetrizableSpace M := Manifold.metrizableSpace I M
   have : NormalSpace M := NormalSpace.of_regularSpace_lindelofSpace
   obtain ⟨L, hL_compact, hKL, hL_sub_int⟩ :=
-    exists_compact_between hK_compact (Geometry.Operator.WithBoundary.isOpen_interior_M' (I := I) (M := M)) hK_sub
+    exists_compact_between hK_compact (Geometry.Operator.WithBoundary.isOpen_interior (I := I) (M := M)) hK_sub
   obtain ⟨f, hf_one, hf_zero, hf_range⟩ :=
     exists_contMDiffMap_one_nhds_of_subset_interior (I := I) (M := M)
       (n := (⊤ : ℕ∞))
@@ -321,7 +321,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_compact_of_interior_support
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]
@@ -582,7 +582,7 @@ theorem integral_divergence_with_boundary_eq_zero_of_hasCompactSupport_of_interi
       have hcont_int :
           ContinuousOn (divergenceGWithBoundary (I := I) g X) (I.interior M) :=
         divergence_g_with_boundary_continuousOn_interior (I := I) g X
-      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior_M'.mem_nhds hx_int)
+      exact (hcont_int x hx_int).continuousAt (Geometry.Operator.WithBoundary.isOpen_interior.mem_nhds hx_int)
     · have h_open : IsOpen (tsupport (divergenceGWithBoundary (I := I) g X))ᶜ :=
         (isClosed_tsupport _).isOpen_compl
       have hev_zero : (divergenceGWithBoundary (I := I) g X) =ᶠ[𝓝 x]

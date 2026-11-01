@@ -957,7 +957,7 @@ section BalLadder
 
 variable (g₀ : SmoothRiemannianMetric I M)
 
-lemma two_mul_add_one_natCast_high_order (p : ℕ) :
+lemma natCast_two_mul_add_one_add_one (p : ℕ) :
     (((2 * p + 1 : ℕ) : ℝ) + 1) = ((2 * p + 2 : ℕ) : ℝ) := by
   push_cast
   ring
@@ -1168,7 +1168,7 @@ lemma DeTurckRemainderPrincipalTerm.connLapIterate_operatorFieldApplication_sobo
   have hc1 : ‖smoothCcToTensorHs (I := I) (M := M) g₀ (((2 * p + 1 : ℕ) : ℝ) + 1) T₀‖ =
       fT (2 * p + 2) :=
     (smoothCcToTensorHs_norm_order_congr (I := I) (M := M) g₀
-      (two_mul_add_one_natCast_high_order p) T₀).trans
+      (natCast_two_mul_add_one_add_one p) T₀).trans
         (congrFun hfT_def (2 * p + 2)).symm
   rw [hc1] at hgap
   have hf₁_eq := Eq.trans hf₁_def (congrFun hfT_def (2 * p + 1))
@@ -1852,7 +1852,7 @@ lemma DeTurckRemainderPrincipalTerm.high_order_pair_bound
           (CDS00 * R₀ * εa * Real.sqrt (1 + c₁ + c₂) +
             CDS00 * (1 + R₀) * (KE1 + KE2) +
             sqrtN * CDS01 * CC0 * (1 + R₀))) * f₂ := by
-  have hupair := DifferentialGeometry.Analysis.sqrt_two_step_endpoint u₂ u₃ f₁ f₂ f₃ c₁ c₂
+  have hupair := DifferentialGeometry.Analysis.sqrt_sq_add_sq_le_of_two_step_bounds u₂ u₃ f₁ f₂ f₃ c₁ c₂
     hf₁_nn hf₂_nn hf₃_nn hc₁_nn hc₂_nn hf₁f₂ hf₂f₃ hgap₂ hgap₃
   exact sqrt_pair_composite_bound x₀ x₁ B Bm εa u₂ u₃ f₂ f₃ R₀
     (Real.sqrt (1 + c₁ + c₂)) KE1 KE2 CDS00 CDS01 sqrtN CC0 D hx₀_nn hx₁_nn
@@ -4468,7 +4468,7 @@ theorem exists_deTurckPhiTotPathIntegral_sub_background_coeffJetEnvelope_le
       calc ‖iteratedCovGrad (I := I) g₀ 4 2 i (Φ s)‖ ^ 2
           ≤ 2 * (KdevF i * (1 + S)) +
             2 * (cB i * (1 + S)) := hsq
-        _ = (2 * KdevF i + 2 * cB i) * (1 + S) := ts_two_mul_add_mul_factor _ _ _
+        _ = (2 * KdevF i + 2 * cB i) * (1 + S) := two_mul_add_two_mul _ _ _
     have hprod2_nn : (0 : ℝ) ≤ (2 * KdevF i + 2 * cB i) * (1 + S) :=
       mul_nonneg (add_nonneg (mul_nonneg (by norm_num) (hKdevF_nn i))
         (mul_nonneg (by norm_num) (hcB_nn i))) h1S_nn
@@ -5636,7 +5636,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
   have hMain := hCE m q C W Λ ΛW hΛ_nn hΛW_nn hsup hWsup
   have hSW_case : SW ≤ ∑ i ∈ Finset.range (Module.finrank ℝ E / 2 + 1 + m + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 2 i T₀‖ ^ 2 := by
-    have h := iteratedCovGrad_compWindow_jetSum_le (I := I) g₀ (Module.finrank ℝ E / 2 + 1) m T₀
+    have h := jetSum_iteratedCovGrad_iteratedCovGrad_le (I := I) g₀ (Module.finrank ℝ E / 2 + 1) m T₀
     rw [hSW_def, hW_def]
     exact h
   have hSW_le_S : SW ≤ S := by
@@ -5703,7 +5703,7 @@ theorem exists_coeffAction_iteratedCovGrad_l2_coeffJetEnvelope_dataJetWindow_le_
     rw [← Finset.sum_mul]
   have hSigW : ∑ l ∈ Finset.range (q + 1),
       ‖iteratedCovGrad (I := I) g₀ 0 (2 + m) l W‖ ^ 2 ≤ S := by
-    have := iteratedCovGrad_compWindow_jetSum_le (I := I) g₀ q m T₀
+    have := jetSum_iteratedCovGrad_iteratedCovGrad_le (I := I) g₀ q m T₀
     rw [← hW_def] at this
     refine le_trans this ?_
     rw [hS_def]

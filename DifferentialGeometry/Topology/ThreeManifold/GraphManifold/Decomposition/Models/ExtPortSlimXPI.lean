@@ -78,7 +78,7 @@ def slimEndKind (e : SlimEnd fun _ : Fin 1 => slimModel) :
     Option (NeighbourFace extportZeroDomains extportCuspCores) :=
   cond e.1.2 none (some slimSharedFace)
 
-theorem slimEndKind_eq_none_iff_XPI {e : SlimEnd fun _ : Fin 1 => slimModel} :
+theorem slimEndKind_eq_none_iff {e : SlimEnd fun _ : Fin 1 => slimModel} :
     slimEndKind e = none ↔ e.1.2 = true := by
   unfold slimEndKind
   cases e.1.2 <;> simp
@@ -156,7 +156,7 @@ def extportSlim : SlimPieces carrierW extportZeroDomains extportCuspCores where
   endFn_smooth _ := (contMDiff_carrierRadialFn _ _).contMDiffOn
   endFn_regular _ x _ _ := carrierRadialFn_regular one_ne_zero x
   endFn_level e := by
-    have he : e.1.1.2 = true := (slimEndKind_eq_none_iff_XPI (e := e.1)).mp e.2
+    have he : e.1.1.2 = true := (slimEndKind_eq_none_iff (e := e.1)).mp e.2
     change slimPiece.map '' slimModelEnd slimModel e.1.1.2 = _
     rw [he, slimEnd_image]
     exact slimEnd_level

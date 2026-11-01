@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.SliceDichotomy
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceCapBranchP6M
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowBranch
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 
 set_option autoImplicit false

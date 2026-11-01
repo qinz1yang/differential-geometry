@@ -333,7 +333,7 @@ theorem EndChart.section_diameter_le {g : SmoothRiemannianMetric I3 W} {H : Fini
     exact h1
   exact (le_div_iff₀ (Real.sqrt_pos.mpr E.Q_pos)).mpr (by rw [H.intrinsic]; linarith)
 
-theorem sqrt_ratio_bound {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
+theorem div_sqrt_lt_half_of_sq_lt_mul {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
     (h : (2 * L / eta) ^ 2 < s * e) :
     L / Real.sqrt (s * e) < eta / 2 := by
   have hpos : 0 < 2 * L / eta := by positivity
@@ -345,7 +345,7 @@ theorem sqrt_ratio_bound {L eta s e : ℝ} (hL : 0 < L) (heta : 0 < eta)
     field_simp
   simpa only [heq] using hdiv
 
-theorem div_sqrt_lt_mul {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
+theorem div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt {L eta s d : ℝ} (hs : 0 < s) (hd : 0 < d)
     (h : L / Real.sqrt (s * d ^ 2) < eta) : L / Real.sqrt s < d * eta := by
   have hsqrt : Real.sqrt (s * d ^ 2) = Real.sqrt s * d := by
     rw [Real.sqrt_mul hs.le, Real.sqrt_sq hd.le]
@@ -396,13 +396,13 @@ theorem neckSectionBarrier_of_neckEndScale (g : SmoothRiemannianMetric I3 W) (H 
     have hdpos : 0 < d i := (hd i).1
     have hspread : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < eta / 2 := by
-      refine sqrt_ratio_bound (transverseShortcutConstant_pos W) heta ?_
+      refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) heta ?_
       have h2 : (2 * transverseShortcutConstant W / eta) ^ 2 + 1 ≤
           metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
       exact lt_of_lt_of_le (lt_add_one _) h2
     have hle : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (eta / 2) :=
-      div_sqrt_lt_mul E.Q_pos hdpos hspread
+      div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt E.Q_pos hdpos hspread
     have hcenter_ball : ∀ q : Sphere 2,
         dist (E.F (q, 0) : UniformSpace.Completion W) H.endpoint < (1 - (-(eta / 2))) * d i := by
       intro q
@@ -543,7 +543,7 @@ theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric I3 
       nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
     have hspread : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < eta / 2 := by
-      refine sqrt_ratio_bound (transverseShortcutConstant_pos W) heta ?_
+      refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) heta ?_
       have h2 : (2 * transverseShortcutConstant W / eta) ^ 2 + 1 ≤
           metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
       linarith
@@ -560,7 +560,7 @@ theorem neckSectionBarrier_of_neckEndScaleWindow (g : SmoothRiemannianMetric I3 
           exact ⟨q, rfl⟩)
       have hle : transverseShortcutConstant W /
           Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (eta / 2) :=
-        div_sqrt_lt_mul hs_pos hdpos hspread
+        div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hs_pos hdpos hspread
       have hlt : dist (ray.point (d i)) (E.F (q, 0)) < (eta / 2) * d i := by
         rw [mul_comm (eta / 2) (d i)]
         exact lt_of_le_of_lt hdiam hle
@@ -715,7 +715,7 @@ theorem hornRadialPosition_of_neckEndScaleWindow (g : SmoothRiemannianMetric I3 
       nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
     have hspread : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < e / 2 := by
-      refine sqrt_ratio_bound (transverseShortcutConstant_pos W) he ?_
+      refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) he ?_
       have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
           metricScalarAt g (ray.point (d i)) * d i ^ 2 := le_trans (le_max_right _ _) hbig
       linarith
@@ -732,7 +732,7 @@ theorem hornRadialPosition_of_neckEndScaleWindow (g : SmoothRiemannianMetric I3 
           exact ⟨q, rfl⟩)
       have hle : transverseShortcutConstant W /
           Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 2) :=
-        div_sqrt_lt_mul hs_pos hdpos hspread
+        div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hs_pos hdpos hspread
       have hlt : dist (ray.point (d i)) (E.F (q, 0)) < (e / 2) * d i := by
         rw [mul_comm (e / 2) (d i)]
         exact lt_of_le_of_lt hdiam hle
@@ -803,12 +803,12 @@ theorem endChart_height_lt_half_of_dist_lt {g : SmoothRiemannianMetric I3 W} (H 
     nlinarith [hsmul, sq_nonneg (d i), sq_pos_of_pos hdpos]
   have hspread : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g x₀ * d i ^ 2) < e / 2 := by
-    refine sqrt_ratio_bound (transverseShortcutConstant_pos W) he ?_
+    refine div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) he ?_
     have h2 : (2 * transverseShortcutConstant W / e) ^ 2 + 1 ≤
         metricScalarAt g x₀ * d i ^ 2 := le_trans (le_max_right _ _) hbig
     linarith
   have hdiam : transverseShortcutConstant W / Real.sqrt (metricScalarAt g x₀) <
-      d i * (e / 2) := div_sqrt_lt_mul hspos hdpos hspread
+      d i * (e / 2) := div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt hspos hdpos hspread
   have hsec := EndChart.section_diameter_le (g := g) (H := H) (x := x₀) (hx := hx) E
   have hfar : ∀ y ∈ E.cross.tube.sectionSet (1 / 2),
       (1 - e) * d i < dist (y : UniformSpace.Completion W) H.endpoint := by
@@ -1034,12 +1034,12 @@ theorem endRay_dist_lt_sum_of_scalar_radius_tendsto_atTop
       Real.sqrt (metricScalarAt g (ray.point (d i))) < d i / 4 := by
     have hspread : transverseShortcutConstant W /
         Real.sqrt (metricScalarAt g (ray.point (d i)) * d i ^ 2) < (1 / 2 : ℝ) / 2 := by
-      apply sqrt_ratio_bound (transverseShortcutConstant_pos W) (by norm_num)
+      apply div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) (by norm_num)
       have heq : (2 * transverseShortcutConstant W / (1 / 2 : ℝ)) ^ 2 =
           (4 * transverseShortcutConstant W) ^ 2 := by ring
       rw [heq]
       exact hbig
-    have h := div_sqrt_lt_mul E.Q_pos (hd i).1 hspread
+    have h := div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt E.Q_pos (hd i).1 hspread
     linarith
   have houter (c : EndRay H.endpoint) (hRc : min a.length b.length / 2 < c.length) :
       (1 / 2 : ℝ) < E.cross.tube.height (c.point c.length) := by
@@ -1115,8 +1115,8 @@ theorem endRay_point_dist_div_tendsto_zero_of_scalar_radius_tendsto_atTop
   let E := endChart g H (ray.point (d i)) hgood
   have hdiam : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (eps / 2) := by
-    apply div_sqrt_lt_mul E.Q_pos (hd i).1
-    exact sqrt_ratio_bound (transverseShortcutConstant_pos W) heps hbig
+    apply div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt E.Q_pos (hd i).1
+    exact div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) heps hbig
   have haout : (1 / 2 : ℝ) < E.cross.tube.height (a.point a.length) := by
     apply lt_of_not_ge
     intro ha
@@ -1284,8 +1284,8 @@ theorem hornRadialExitPositionAtEndChart_of_scalar_radius_tendsto_atTop
   have hdist := E.section_diameter_le (ray.point u) hmem
   have hdiam : transverseShortcutConstant W /
       Real.sqrt (metricScalarAt g (ray.point (d i))) < d i * (e / 2) :=
-    div_sqrt_lt_mul E.Q_pos (hd i).1
-      (sqrt_ratio_bound (transverseShortcutConstant_pos W) he hbig)
+    div_sqrt_lt_mul_of_div_sqrt_mul_sq_lt E.Q_pos (hd i).1
+      (div_sqrt_lt_half_of_sq_lt_mul (transverseShortcutConstant_pos W) he hbig)
   have htri := dist_triangle (ray.point u : UniformSpace.Completion W)
     (ray.point (d i) : UniformSpace.Completion W) H.endpoint
   rw [UniformSpace.Completion.dist_eq, ray.radial u ⟨hr.trans_le hu.1, hu.2.trans hTlen⟩,
@@ -1694,7 +1694,7 @@ theorem boundedAtDistance_of_recentered_scalar_bound {kappa sigma : ℝ} {Phi : 
     refine hi 0 ⟨by linarith [X.depth_pos i], le_rfl⟩ (X.term i).basepoint y ?_ hy
     rw [X.base_one i]
   obtain ⟨N, hN⟩ := Filter.eventually_atTop.mp hmain
-  obtain ⟨Cexc, hCexc⟩ := exists_scalar_le_prefix X N
+  obtain ⟨Cexc, hCexc⟩ := exists_scalar_le_on_finite_prefix X N
   refine ⟨max C Cexc, fun i y hy => ?_⟩
   by_cases hlt : i < N
   · exact le_trans (hCexc i hlt y) (le_max_right _ _)

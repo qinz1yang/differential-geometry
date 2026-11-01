@@ -289,7 +289,7 @@ theorem edge_comparison_list_bounds
   · have := hρ i
     exact mem_ball_self (by positivity)
   · obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+    have h14 := (edge_cutoff_tsupport_subset_balls L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith [hρ j]
@@ -320,7 +320,7 @@ theorem edge_comparison_list_bounds
       refine subset_tsupport _ ?_
       rw [mem_support, hcut]
       exact one_ne_zero
-    have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hi).1 hsupp
+    have h14 := (edge_cutoff_tsupport_subset_balls L hΛ hΔ0 hμ hτ hΔΛ hi).1 hsupp
     rw [mem_closedBall] at h14
     rw [mem_ball]
     nlinarith [mul_pos hΔ0 (hρ i)]

@@ -61,7 +61,7 @@ private theorem conn_norm_eq
         (connectionDifferenceSection (I := I) g₁ g₀)‖ =
       ‖iteratedCovGrad (I := I) g₀ 0 3 i
         (metricLoweredConnectionDifferenceCoefficient (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 1 (2 + i),
@@ -274,7 +274,7 @@ private theorem term_norm
           (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁))‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q
         (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 3 (4 + q),
@@ -294,7 +294,7 @@ private theorem fullTerm_norm
             (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)) ρ)‖ =
       ‖iteratedCovGrad (I := I) g₀ 3 4 q
         (connectionDifferenceContravariantInsertionField (I := I) g₀ g₁)‖ := by
-  refine eq_of_nonneg_sq_eq (norm_nonneg _) (norm_nonneg _) ?_
+  refine eq_of_nonneg_of_sq_eq_sq (norm_nonneg _) (norm_nonneg _) ?_
   rw [SmoothCcTensor.norm_def, SmoothCcTensor.norm_def,
     tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs
       (I := I) (M := M) g₀ 3 (4 + q),
@@ -324,7 +324,7 @@ private theorem kernel_h2
     rw [hsplit, iteratedCovGrad_neg, norm_neg,
       iteratedCovGrad_add, iteratedCovGrad_add,
       iteratedCovGrad_add, iteratedCovGrad_add]
-    exact c3_norm_five_le
+    exact norm_add_five_le_of_norm_eq
       (fullTerm_norm (I := I) (M := M) g₀ g₁ ko0312 ki102 i)
       (fullTerm_norm (I := I) (M := M) g₀ g₁ ko0213 ki120 i)
       (term_norm (I := I) (M := M) g₀ g₁ ko2301 i)

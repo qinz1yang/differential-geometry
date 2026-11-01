@@ -65,7 +65,7 @@ variable {M : Type u} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ 
 variable [IsManifold I 1 M] [T2Space M]
 variable {D : RealTimeInterval}
 
-theorem scalar_le_on_ball_of_gradient_bound_P6L
+theorem scalar_le_on_ball_of_gradient_bound_on_region
     (S : SolutionOn (I := I) (M := M) D)
     {CStar Q s : ℝ} {z y : M} (hCStar : 0 ≤ CStar) (hQ : 0 < Q) (U : Set M)
     (hU : riemannianBallOf (I := I) (S.base.metric s) z

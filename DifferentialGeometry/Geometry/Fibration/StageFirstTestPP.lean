@@ -43,7 +43,7 @@ local instance instMetricC_GAF5t
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tcp06_centre_pp_GAF5
+theorem exists_approximating_plane_at_circle_centre
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -118,7 +118,7 @@ theorem tcp06_centre_pp_GAF5
   rw [LinearMap.mem_ker]
   exact hprune a hsa _ u
 
-theorem tcp06_point_of_mem_pp_GAF5
+theorem exists_approximating_plane_of_mem_circle_slab_image
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -174,10 +174,10 @@ theorem tcp06_point_of_mem_pp_GAF5
   refine Exists.elim hp.1 (fun j hj' => ?_)
   have hj := (Set.Finite.mem_toFinset _).mp j.2
   refine Exists.elim (hTCP j.1 hj) (fun Φ hΦ => ?_)
-  exact tcp06_centre_pp_GAF5 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hΦ.1
+  exact exists_approximating_plane_at_circle_centre P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ j Φ hΦ.1
     (hΦ.2.1 j rfl) hΦ.2.2.1 hΦ.2.2.2.1 hΦ.2.2.2.2 hj'.1 hj'.2 hp.2
 
-theorem tcp06_planes_pp_GAF5
+theorem exists_approximating_plane_field_on_circle_slab_image
     (P : LocalChartPackets X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V)
     (hΛ : 0 ≤ Λ) (hΛ200 : Λ * 200 ≤ 1 / 4) (hβ : β 2 ≤ 1 / 10000000) (hγβ : γ + β 2 ≤ 1 / 10)
     {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
@@ -234,7 +234,7 @@ theorem tcp06_planes_pp_GAF5
             BlockSpace (fun _ : CGPTag P.toLocalChartFamily P.zero => ℝ²) →ₗ[ℝ] ℝ) := by
   have hpt := fun x (hx : x ∈ cgpGlobalMap P.toLocalChartFamily P.zero ''
       fc04Set P.toLocalChartFamily P.zero 7) =>
-    tcp06_point_of_mem_pp_GAF5 P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx
+    exists_approximating_plane_of_mem_circle_slab_image P hΛ hΛ200 hβ hγβ hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP hx
   choose! plane hplane using hpt
   exact ⟨plane, fun x hx => (hplane x hx).1, fun x hx => (hplane x hx).2.1,
     fun x hx => (hplane x hx).2.2.1, fun x hx => (hplane x hx).2.2.2⟩
@@ -268,7 +268,7 @@ local instance instMetricCC14_GAF5t {X : Type} [MetricSpace X] [ChartedSpace E3 
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem fc27_first_test_pp_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
+theorem exists_approximating_rank_two_plane_field_on_cloud {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 1) (hsg : 0 < sg)
     (hsgΓ : sg < Γ / 200) (hsgC : sg < Γ ^ 3 / (100 * tcpGraphConst)) (heg : 0 < eg)
     (heg1 : eg < 1 / 100) (hegΓ : eg < Γ * sg / 100) (hν : 0 < ν) (hν1 : ν < 1) :
     ∃ σ : ℝ, 0 < σ ∧ σ ≤ 1 / 1000 ∧ ∃ η₂ γ₀ ηc θ : ℝ, 0 < η₂ ∧ 0 < γ₀ ∧ 0 < ηc ∧ 0 < θ ∧
@@ -341,7 +341,7 @@ theorem fc27_first_test_pp_GAF5 {ν Γ sg eg : ℝ} (hΓ : 0 < Γ) (hΓ1 : Γ < 
     have h' : Λ * (1000000 * Δ) = 1000000 * Δ * Λ := by ring
     linarith
   have hTCP' := pruned P.toLocalChartPackets hΔ1 h1 hsmall hnum.1 hTCP
-  have hT := tcp06_planes_pp_GAF5 P.toLocalChartPackets h1 hnum.1 (h16.trans (min_le_right _ _))
+  have hT := exists_approximating_plane_field_on_circle_slab_image P.toLocalChartPackets h1 hnum.1 (h16.trans (min_le_right _ _))
     hnum.2 hΓ hΓ1 hsg hsgΓ hsgC heg heg1 hegΓ hTCP'
   refine hT.elim fun plane hp => ?_
   have hconv := first_of_tcp06 P.toLocalChartFamily P.zero plane hsg.le hp.1 hp.2.1

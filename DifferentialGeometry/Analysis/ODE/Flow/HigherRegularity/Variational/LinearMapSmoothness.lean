@@ -52,7 +52,7 @@ theorem exists_isVariationalFlowProjection_of_C
       intro E _ _ _ _ f t₀ x₀ r tmin tmax Φ hΦ ht₀_Ioo hr_pos hf_C
       have hf_C1 : ContDiffOn ℝ 1 (Function.uncurry f) (Set.univ : Set (ℝ × E)) := by
         simpa using hf_C
-      have h_witness := exists_isVariationalFlowProjection_zero_of_C1
+      have h_witness := exists_isVariationalFlowProjection_zero_of_contDiffOn_one
         hΦ ht₀_Ioo hr_pos hf_C1
       obtain ⟨T, ρ, hT, hρ, Y, hY⟩ := h_witness
       refine ⟨T, ρ, hT, hρ, Y, ?_⟩

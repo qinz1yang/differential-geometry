@@ -73,7 +73,7 @@ theorem exists_terminal_scalar_escape_radius_of_derivative_bounds_window
       rw [heq, DifferentialGeometry.riemannianClosedBallOf_scaleMetric] at hclosed
       exact hclosed
     exact (div_le_iff₀ (hQ n)).mpr
-      ((L n).scalar_le_on_small_ball_of_gradient_bound_on_time_window_P6L C (hQ n) (hqQ n)
+      ((L n).scalar_le_on_small_ball_of_gradient_bound_on_time_window_local C (hQ n) (hqQ n)
         (hc n) (U n) (hgradient n) (x n) (hU n) (hx n) y hball)
   obtain ⟨R, ind, hR, hind, hinner, y, hfinite, hdist, hscalar⟩ :=
     DifferentialGeometry.Analysis.exists_subsequence_radius_escape d f hr₀ hsmall hfail

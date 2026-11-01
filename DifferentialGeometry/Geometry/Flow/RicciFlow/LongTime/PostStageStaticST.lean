@@ -16,7 +16,7 @@ universe u
 
 variable {P : OrientedThreeStage.{u}} {g : P.Metric}
 
-theorem postStage_eq_observe_ST (O : ObservationTower P g) {t : ℝ} (ht : 0 ≤ t) :
+theorem postStage_eq_observe_stage_last (O : ObservationTower P g) {t : ℝ} (ht : 0 ≤ t) :
     postStage O t = (O.observe t ht).stage (Fin.last (O.observe t ht).eventCount) := by
   have hobs : O.observe (max t 0) (le_max_right t 0) = O.observe t ht := by
     have hsub : (⟨max t 0, le_max_right t 0⟩ : {t : ℝ // 0 ≤ t}) = ⟨t, ht⟩ :=
@@ -32,7 +32,7 @@ theorem postStage_eq_history (O : ObservationTower P g) (n : ℕ) {t : ℝ} (ht 
     (htn : t ≤ n) :
     postStage O t =
       (O.history n).stage ((O.history n).activeStage (timeIn O n ht htn)) := by
-  rw [postStage_eq_observe_ST O ht]
+  rw [postStage_eq_observe_stage_last O ht]
   have R := O.observe_eq_atIndex n t ht htn
   have hj : Fin.cast (congrArg (· + 1) R.count_eq) (Fin.last (O.observe t ht).eventCount) =
       Fin.last (O.atIndex n t ht htn).eventCount := Fin.ext R.count_eq
@@ -98,7 +98,7 @@ theorem time_le_of_no_event (O : ObservationTower P g) (n : ℕ) {a b : ℝ} (ha
       Set.mem_iUnion.2 ⟨n, i, rfl⟩
     exact hno _ hmem ⟨ht.1.trans hlt, hj.trans_lt ht'.2⟩
 
-theorem activeStage_eq_of_no_event_ST (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
+theorem activeStage_eq_of_no_event_timeIn (O : ObservationTower P g) (n : ℕ) {a b : ℝ}
     (ha : 0 ≤ a) (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t t' : ℝ}
     (ht : t ∈ Ioo a b) (ht' : t' ∈ Ioo a b) (htt : t ≤ t') (ht0 : 0 ≤ t) (ht'0 : 0 ≤ t')
     (htn : t ≤ n) (ht'n : t' ≤ n) :
@@ -135,7 +135,7 @@ theorem postStage_eq_of_no_event (O : ObservationTower P g) {a b : ℝ} (ha : 0 
     have htn : t ≤ (⌈b⌉₊ : ℕ) := ht.2.le.trans (Nat.le_ceil b)
     have ht'n : t' ≤ (⌈b⌉₊ : ℕ) := ht'.2.le.trans (Nat.le_ceil b)
     rw [postStage_eq_history O ⌈b⌉₊ ht0 htn, postStage_eq_history O ⌈b⌉₊ ht'0 ht'n,
-      activeStage_eq_of_no_event_ST O ⌈b⌉₊ ha hno ht ht' htt ht0 ht'0 htn ht'n]
+      activeStage_eq_of_no_event_timeIn O ⌈b⌉₊ ha hno ht ht' htt ht0 ht'0 htn ht'n]
   rcases le_total t t' with h | h
   · exact key ht ht' h
   · exact (key ht' ht h).symm
@@ -194,8 +194,8 @@ theorem activeStage_eq_staticIdx (O : ObservationTower P g) {a b : ℝ} (ha : 0 
         (timeIn O ⌈b⌉₊ (ha.trans ht.1.le) (ht.2.le.trans (Nat.le_ceil b))) =
       staticIdx O b (ha.trans ht₀.1.le) ht₀.2.le := by
   rcases le_total t t₀ with h | h
-  · exact activeStage_eq_of_no_event_ST O ⌈b⌉₊ ha hno ht ht₀ h _ _ _ _
-  · exact (activeStage_eq_of_no_event_ST O ⌈b⌉₊ ha hno ht₀ ht h _ _ _ _).symm
+  · exact activeStage_eq_of_no_event_timeIn O ⌈b⌉₊ ha hno ht ht₀ h _ _ _ _
+  · exact (activeStage_eq_of_no_event_timeIn O ⌈b⌉₊ ha hno ht₀ ht h _ _ _ _).symm
 
 theorem postStage_eq_static (O : ObservationTower P g) {a b : ℝ} (ha : 0 ≤ a)
     (hno : ∀ s ∈ O.eventTimes, s ∉ Ioo a b) {t₀ t : ℝ} (ht₀ : t₀ ∈ Ioo a b)

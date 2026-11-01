@@ -55,7 +55,7 @@ theorem iteratedCovGrad_covGrad_comm_heq_dbRS (g : SmoothRiemannianMetric I M) (
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [CompleteSpace E] in
-theorem riemannianFiberNormSq_toSection_heq_congr_dbRS (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_toSection_heq_congr (g : SmoothRiemannianMetric I M)
     (c : ℕ) {a b : ℕ} (h : a = b) {Y : SmoothCcTensor g c a} {Z : SmoothCcTensor g c b}
     (hYZ : HEq Y Z) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g c a x (Y.toSection x) =
@@ -65,13 +65,13 @@ theorem riemannianFiberNormSq_toSection_heq_congr_dbRS (g : SmoothRiemannianMetr
 omit [CompactSpace M] in
 omit [BoundarylessManifold I M] [CompleteSpace E] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS (g : SmoothRiemannianMetric I M)
+theorem riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank (g : SmoothRiemannianMetric I M)
     (c s m : ℕ) (W : SmoothCcTensor g c s) (x : M) :
     riemannianFiberNormSq (I := I) (M := M) g c ((s + 1) + m) x
         ((iteratedCovGrad g c (s + 1) m (covGrad g c s W)).toSection x) =
       riemannianFiberNormSq (I := I) (M := M) g c (s + (m + 1)) x
         ((iteratedCovGrad g c s (m + 1) W).toSection x) :=
-  riemannianFiberNormSq_toSection_heq_congr_dbRS g c (by omega : (s + 1) + m = s + (m + 1))
+  riemannianFiberNormSq_toSection_heq_congr g c (by omega : (s + 1) + m = s + (m + 1))
     (iteratedCovGrad_covGrad_comm_heq_dbRS g c s m W) x
 
 end RankCastRS
@@ -132,7 +132,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
       let K : ℝ := gridWindowSum Φ.kappa p r (j + 1)
       let S : ℝ := ∑ q ∈ Finset.range (p + (j + 1) + 1), f q
       have hK_nn : 0 ≤ K := gridWindowSum_nonneg Φ.kappa_nonneg p r (j + 1)
-      refine (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS
+      refine (riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank
         g c (r + p) j (Φ.op p r W) x).symm.le.trans ?_
       rw [Φ.covGrad_op p r W, iteratedCovGrad_add]
       refine (riemannianFiberNormSq_add_le (I := I) (M := M) g c (((r + p) + 1) + j) x
@@ -155,7 +155,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
                 ((iteratedCovGrad g c (r + 1) q (covGrad g c r W)).toSection x) =
           kB * sB :=
         congrArg (fun t : ℝ => kB * t) (Finset.sum_congr rfl fun q _ =>
-          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_dbRS g c r q W x)
+          riemannianFiberNormSq_iteratedCovGrad_covGrad_comm_of_contravariant_rank g c r q W x)
       have hB : riemannianFiberNormSq (I := I) (M := M) g c (((r + 1) + p) + j) x
             ((iteratedCovGrad g c ((r + 1) + p) j
               (Φ.op p (r + 1) (covGrad g c r W))).toSection x) ≤
@@ -170,7 +170,7 @@ theorem riemannianFiberNormSq_iteratedCovGrad_grid (Φ : RankRaisingDiffBilinOp 
         (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
           (by omega : (p + 1) + j + 1 = p + (j + 1) + 1))
       have hsB_le : sB ≤ S :=
-        (sum_range_shift_le_db (p + j + 1) f hf).trans_eq
+        (sum_range_shift_le (p + j + 1) f hf).trans_eq
           (congrArg (fun n : ℕ => ∑ q ∈ Finset.range n, f q)
             (by omega : (p + j + 1) + 1 = p + (j + 1) + 1))
       have hsA_nn : 0 ≤ sA := Finset.sum_nonneg fun q _ => hf q

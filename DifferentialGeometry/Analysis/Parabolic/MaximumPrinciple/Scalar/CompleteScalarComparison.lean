@@ -13,7 +13,7 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
   [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
 
-theorem cutoff_square_dissipation
+theorem parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support
     (G : MetricConnectionFamily (I := I) (M := M) ℝ) (T ε t : ℝ)
     (χ q : ℝ → M → ℝ) (x : M) (F : ParabolicCutoffLowerSupportAt G T ε χ t x)
     (B a w : ℝ) (hε : 0 ≤ ε) (hχ : χ t x ∈ Icc 0 1)
@@ -124,7 +124,7 @@ theorem nonpositive_of_dissipation_and_cutoffs
         dsimp only [Q]
         rw [← pow_two]
         exact mul_le_mul_of_nonneg_right (pow_le_pow_left₀ hF.1 hF.2 2) hq.le
-      · simpa only [pow_two] using cutoff_square_dissipation G T (cut.err n) s (cut.chi n) q x F
+      · simpa only [pow_two] using parabolicOperatorWithDrift_cutoff_sq_mul_le_of_lower_support G T (cut.err n) s (cut.chi n) q x F
           B a (w s x) (cut.err_nonneg n) (cut.range n s x hs) hB (hw s hs x) hqpos.le
           (hbound s hs x) (htime s hs hp x) hsp hg (hgrad s hs hp x hqpos) (hheat s hs hp x hqpos)
   have hlim : Tendsto (fun n => Real.exp (a * t) * (0 + (18 * cut.err n * B) * t)) atTop (𝓝 0) := by

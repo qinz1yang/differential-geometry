@@ -64,7 +64,7 @@ theorem stage_shift
       |gafStageThreeCutoff P.toLocalChartFamily P.zero (f₂ p) -
         gafStageThreeCutoff P.toLocalChartFamily P.zero
           (cgpGlobalMap P.toLocalChartFamily P.zero p)| ≤ gafCutoffConstant * (4 * gafKappa / 5) := by
-  obtain ⟨-, h2, h3⟩ := fc30_row_FCF P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
+  obtain ⟨-, h2, h3⟩ := markerCutoff_locality_and_perturbation_stability P hΛ hΔ hμ hτ hLΛ hLmax he hT hσs hσs1
   obtain ⟨hU, k1, -, -, -, -, k5⟩ := h2 f₁ hpert₁ hZM₁
   obtain ⟨l1, -, -, -, l5⟩ := h3 f₂ hpert₂ hZM₂
   have hC : 0 ≤ gafCutoffConstant := by unfold gafCutoffConstant; positivity

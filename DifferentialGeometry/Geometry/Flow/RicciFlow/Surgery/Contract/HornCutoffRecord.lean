@@ -560,7 +560,7 @@ private def IncomingBackwardNeck.orientedRotatedNeck
     (e : ThreeSpace ≃ₗᵢ[ℝ] ThreeSpace)
     (he : DifferentialGeometry.Geometry.sphereDiffeo (n := 2) e spherePoint = N.sphereMark)
     (side : Bool) (hl : l ≤ k) :
-    IncomingBackwardNeck H i (orientedRotatedNeck N hδ hδ1 e he side hl) r :=
+    IncomingBackwardNeck H i (Topology.orientedRotatedNeck N hδ hδ1 e he side hl) r :=
   (IncomingBackwardNeck.oriented _ ((B.monoDelta hδ hδ1).rotatedDatum e he side)).lowerOrder hl
 
 end

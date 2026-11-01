@@ -337,7 +337,7 @@ private lemma tensorChartComponentRaw_comp_euclid_smul_eq
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [T2Space M]
     [SigmaCompactSpace M] in
-lemma tensorChartComponentRawEuclidPull_contDiffOn
+lemma contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (T : SmoothCcTensor g r s) (α : M)
     (Idx : Fin r → Fin (Module.finrank ℝ E))
@@ -420,7 +420,7 @@ theorem iteratedFDeriv_basisEval_smul_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm
       (I := I) (M := M) g r s T α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -771,7 +771,7 @@ theorem tensorPouSobolevHsNorm_chartComponent_integral_lt_top
               ∘ (extChartAt I α).symm
               ∘ (toEuclidean (E := E)).symm)
             (chartTargetEuclid (I := I) (M := M) α) :=
-        tensorChartComponentRawEuclidPull_contDiffOn
+        contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm
           (I := I) (M := M) g r s T α Idx Jdx
       intro y hy
       have h_cd : ContDiffAt ℝ ∞
@@ -1042,7 +1042,7 @@ theorem iteratedFDeriv_basisEval_add_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T₁ α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm
       (I := I) (M := M) g r s T₁ α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α
@@ -1051,7 +1051,7 @@ theorem iteratedFDeriv_basisEval_add_eq
       (tensorChartComponentRaw (I := I) (M := M) g r s T₂ α Idx Jdx
         ∘ (extChartAt I α).symm
         ∘ (toEuclidean (E := E)).symm) y := by
-    have h_cdOn := tensorChartComponentRawEuclidPull_contDiffOn
+    have h_cdOn := contDiffOn_tensorChartComponentRaw_comp_extChartAt_symm_toEuclidean_symm
       (I := I) (M := M) g r s T₂ α Idx Jdx
     have h_open : IsOpen (chartTargetEuclid (I := I) (M := M) α) :=
       chartTargetEuclid_isOpen (I := I) (M := M) α

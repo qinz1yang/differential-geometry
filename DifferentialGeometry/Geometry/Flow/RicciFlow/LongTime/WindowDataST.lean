@@ -51,8 +51,8 @@ theorem activeStage_eq_any (O : ObservationTower P g) (n : ℕ) {a b : ℝ} (ha 
     (O.history n).activeStage (timeIn O n ht0 htn) =
       (O.history n).activeStage (timeIn O n ht'0 ht'n) := by
   rcases le_total t t' with h | h
-  · exact activeStage_eq_of_no_event_ST O n ha hno ht ht' h ht0 ht'0 htn ht'n
-  · exact (activeStage_eq_of_no_event_ST O n ha hno ht' ht h ht'0 ht0 ht'n htn).symm
+  · exact activeStage_eq_of_no_event_timeIn O n ha hno ht ht' h ht0 ht'0 htn ht'n
+  · exact (activeStage_eq_of_no_event_timeIn O n ha hno ht' ht h ht'0 ht0 ht'n htn).symm
 
 section Main
 
@@ -92,7 +92,7 @@ theorem window_data_of_no_event (cores : PersistentHyperbolicCores F K)
   have hSc : ∀ i, IsCompact (range (E.truncation i).inclusion) := fun i =>
     isCompact_range (E.truncation i).inclusion.continuous
   have hdom : ∀ i, range (E.truncation i).inclusion ⊆ cores.domain i t₀ := fun i =>
-    range_inclusion_subset_domain_ST E i ht₀.le
+    range_inclusion_subset_domain_of_start_le E i ht₀.le
   obtain ⟨N, Fs, Ls, hFL, J, U, z, hJh, hst, hτJ, hJo, -, hJstart, hUo, hSU, hUd, hz, hemb, hag,
       -⟩ :=
     exists_static_identification cores hcs (fun i => range (E.truncation i).inclusion) hSc hdom

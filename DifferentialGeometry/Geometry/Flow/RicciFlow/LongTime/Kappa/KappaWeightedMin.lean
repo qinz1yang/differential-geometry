@@ -192,7 +192,7 @@ theorem boundedReducedLength_of_weightedMinBound {P : OrientedThreeStage.{u}}
     unfold sliceCost
     rw [dite_eq_left (H.activeStage_mono hslice.2), hsq]
     exact hL
-  have hregq : IsRegularMinimizerEndpoint_C11Q R Bf t (clockSlice R t v₁) x q :=
+  have hregq : IsRegularMinimizerEnd R Bf t (clockSlice R t v₁) x q :=
     hK3'.1 q (by rw [hcostL]; exact WithTop.coe_le_coe.mpr (by nlinarith))
   have hs₁eq : clockSlice R t v₁ = s₁ := Subtype.ext (by rw [hval, hs₁, hv₁sq])
   subst hs₁eq

@@ -38,7 +38,7 @@ theorem coneEpsilonSupply_of_le_coneAccuracy {ε : ℝ} (h : ε ≤ coneAccuracy
     ConeEpsilonSupply ε :=
   h
 
-theorem enhancedFields_profileOfSupplies_iff_C11E {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem enhancedFields_profileOfSupplies_iff {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {q : CutoffParameters}
     {records : CutoffRecords F q} {eps C1 C2 : ℝ} (κ : ℝ → ℝ) (α : ℝ → ℝ → ℝ)
     (hrad : RadiusAntitoneSupply q) (hwin : CanonicalWindowsSupply records)
@@ -103,7 +103,7 @@ theorem enhancedSurgerySupplies_of_conclusion {P : OrientedThreeStage.{u}} {g : 
       ⟨hαpos, hαt, hαr, hdiag⟩, fun A hA => hlb A (one_pos.trans hA), hrcs⟩,
     h1, h2, h3, h4, h5, h6, h7, h8, h9, h10⟩
 
-theorem enhancedSurgerySupplies_iff_C11E {P : OrientedThreeStage.{u}} {g : P.Metric} :
+theorem enhancedSurgerySupplies_iff {P : OrientedThreeStage.{u}} {g : P.Metric} :
     EnhancedSurgerySupplies P g ↔ A12EnhancedConclusion P g :=
   ⟨exists_surgery_with_decaying_accuracy_enhanced_of_supplies P g,
     enhancedSurgerySupplies_of_conclusion⟩

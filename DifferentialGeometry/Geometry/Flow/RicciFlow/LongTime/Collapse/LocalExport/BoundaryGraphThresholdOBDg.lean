@@ -1,12 +1,12 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterChainEReadyRNUM
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryH2InstanceHB
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateOBDgA01B
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryMemberLabelledCertificateInterior
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SequenceBindings
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryGraphThresholdOBDg
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholds
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyWithChoice
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterChainEReadyRNUM
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.BoundaryMemberLabelledCertificateOBDgA01B
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.LocalExport.MemberLabelledCertificateSeparatedCollar
 
 set_option autoImplicit false
 
@@ -83,7 +83,7 @@ theorem exists_boundary_graph_threshold_of_rim (K : ℕ) (hK : 10 ≤ K) (A : �
   refine ⟨n₀, fun n hn => ?_⟩
   obtain ⟨hm, mr, hsupp⟩ := hR n hn
   obtain ⟨oM⟩ := exists_member_orientation (Sq.W n)
-  obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_OBDg_A01B EW Sq R hm
+  obtain ⟨Et, ⟨Dc, hDc⟩, hEt⟩ := member_output_to_labelled_certificate_of_geometric_decomposition EW Sq R hm
     (hm.supply oM).some hea mr rr
     (fun hsep => by
       obtain ⟨DP, C, -⟩ := hsupp oM _ hsep

@@ -72,12 +72,12 @@ private theorem isMIntegralCurveOn_Icc_local_unique
   have hXd : ∀ t ∈ Ico (0 : ℝ) δ,
       HasDerivWithinAt X (chartField I p V (X t)) (Ici t) t := by
     intro t ht
-    exact (hasDerivWithinAt_chartField I p hγ (hsub ⟨ht.1, ht.2.le⟩)
+    exact (hasDerivWithinAt_extChartAt_comp_of_isMIntegralCurveOn I p hγ (hsub ⟨ht.1, ht.2.le⟩)
       (hsmall t ⟨ht.1, ht.2.le⟩).1).mono_of_mem_nhdsWithin (htime t ht)
   have hYd : ∀ t ∈ Ico (0 : ℝ) δ,
       HasDerivWithinAt Y (chartField I p V (Y t)) (Ici t) t := by
     intro t ht
-    exact (hasDerivWithinAt_chartField I p hη (hsub ⟨ht.1, ht.2.le⟩)
+    exact (hasDerivWithinAt_extChartAt_comp_of_isMIntegralCurveOn I p hη (hsub ⟨ht.1, ht.2.le⟩)
       (hsmall t ⟨ht.1, ht.2.le⟩).2.1).mono_of_mem_nhdsWithin (htime t ht)
   have hXY : EqOn X Y (Icc (0 : ℝ) δ) :=
     ODE_solution_unique_of_mem_Icc_right (fun _ _ => hLip)

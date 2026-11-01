@@ -35,7 +35,7 @@ private theorem chart_gram_basis (g : SmoothRiemannianMetric I M) (p x : M)
   (chartGramBilin_eq_innerJinv g p x _ _).trans
     (chartGramMatrix_eq_innerJinv g p x i j).symm
 
-theorem chart_gram_differentiable (g : SmoothRiemannianMetric I M) (p : M)
+theorem chartGramBilin_extChartAt_symm_differentiableAt_of_mem_interior_target (g : SmoothRiemannianMetric I M) (p : M)
     {y : E} (hy : y ∈ interior (extChartAt I p).target) :
     DifferentiableAt ℝ (fun u => chartGramBilin g p ((extChartAt I p).symm u)) y := by
   classical
@@ -55,7 +55,7 @@ private theorem chart_gram_derivative_basis (g : SmoothRiemannianMetric I M) (p 
   have hscalar : (fun u => chartGramBilin g p ((extChartAt I p).symm u)
       (chartModelBasis E j) (chartModelBasis E k)) = chartGramOnE g p j k :=
     funext (fun u => chart_gram_basis g p ((extChartAt I p).symm u) j k)
-  have heval := (((chart_gram_differentiable g p hy).hasFDerivAt.clm_apply
+  have heval := (((chartGramBilin_extChartAt_symm_differentiableAt_of_mem_interior_target g p hy).hasFDerivAt.clm_apply
     (hasFDerivAt_const (𝕜 := ℝ) (chartModelBasis E j) y)).clm_apply
       (hasFDerivAt_const (𝕜 := ℝ) (chartModelBasis E k) y)).fderiv
   rw [hscalar] at heval

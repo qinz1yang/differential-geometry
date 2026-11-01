@@ -136,7 +136,7 @@ theorem measurable_of_continuousOn_chart_source
     (fun _ _ _ => rfl) (fun n =>
       ((hf_φ n).isOpen_inter_preimage (hopen_source n) hU).measurableSet)
 
-lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
+lemma tensor_trivialization_baseSet_eq_chart_source (α : M) (r s : ℕ) :
     (trivializationAt (TensorRSModel r s ℝ E)
         (fun x : M => TensorRSSpace r s I x) α).baseSet =
       (chartAt H α).source := by
@@ -150,7 +150,7 @@ lemma rs_baseSet_eq_chart_source' (α : M) (r s : ℕ) :
   rw [Set.inter_self]
   rfl
 
-lemma contMDiffOn_trivProj
+lemma contMDiffOn_tensor_trivialization_section
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
     ContMDiffOn I (𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
@@ -165,7 +165,7 @@ lemma contMDiffOn_trivProj
   let : ContMDiffVectorBundle ∞ (TensorRSModel r s ℝ E)
       (fun x : M => TensorRSSpace r s I x) I :=
     tensorRSBundle_smooth (n := ∞) r s
-  have hbase := rs_baseSet_eq_chart_source' (I := I) (M := M) α r s
+  have hbase := tensor_trivialization_baseSet_eq_chart_source (I := I) (M := M) α r s
   have hsmooth_total :
       ContMDiff I (I.prod 𝓘(ℝ, TensorRSModel r s ℝ E)) ∞
         (fun x : M => TotalSpace.mk' (TensorRSModel r s ℝ E) x (S.toSection x)) :=
@@ -176,7 +176,7 @@ lemma contMDiffOn_trivProj
   rw [hbase] at hrewrite
   exact hrewrite
 
-lemma continuousOn_trivProj
+lemma continuousOn_tensor_trivialization_section
     {g : SmoothRiemannianMetric I M} {r s : ℕ}
     (S : SmoothCcTensor g r s) (α : M) :
     ContinuousOn
@@ -184,7 +184,7 @@ lemma continuousOn_trivProj
         (fun x : M => TensorRSSpace r s I x) α
           ⟨x, S.toSection x⟩).2)
       ((chartAt H α).source) :=
-  (contMDiffOn_trivProj (I := I) (M := M) S α).continuousOn
+  (contMDiffOn_tensor_trivialization_section (I := I) (M := M) S α).continuousOn
 
 omit [Module.Finite ℝ E] in
 private lemma tangent_continuousLinearMapAt_levelSet (α x : M)
@@ -329,7 +329,7 @@ theorem SmoothCcTensor.measurable_toFun
         (fun y : M => TensorRSSpace r s I y) (xn n) ⟨x, S.toSection x⟩).2
   have hg_n_cont : ∀ n, ContinuousOn (g_n n) (chartAt H (xn n)).source := by
     intro n
-    exact continuousOn_trivProj (I := I) (M := M) S (xn n)
+    exact continuousOn_tensor_trivialization_section (I := I) (M := M) S (xn n)
   have hg_n_eq : ∀ n, ∀ x ∈ s' n, g_n n x = S.toFun x := by
     intro n x hx
     have hxφ : chartAt H x = φ n := hx

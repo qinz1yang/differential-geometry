@@ -214,7 +214,7 @@ theorem surfaceFlow_pullback_normalized_hasDerivAt [NeZero (Module.finrank ℝ E
       rfl
     rw [hX]
     exact hcomp.congr_mfderiv (by ext; rfl)
-  have hpush := Riemannian.Variation.flow_metric_pairing_hasDerivWithinAt_of_neg_velocity_aux (g' u) X' T' Φ' hode' hjoint' u hu x v w
+  have hpush := Riemannian.Variation.hasDerivWithinAt_metric_pairing_eq_neg_lieDerivMetric_of_flow_neg_velocity (g' u) X' T' Φ' hode' hjoint' u hu x v w
   have hlie : lieDerivMetric (I := I) (g' u) (X' u) ((Φ' u : M → M) x)
       (mfderiv I I (Φ' u : M → M) x v) (mfderiv I I (Φ' u : M → M) x w) =
       -(2 * hessFun (I := I) (g' u) (f (u + t₀)) ((Φ' u : M → M) x)

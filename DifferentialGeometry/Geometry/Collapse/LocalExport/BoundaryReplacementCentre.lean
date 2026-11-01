@@ -110,7 +110,7 @@ theorem EdgeFamilyOn.coord_lipschitz
     rw [Real.coe_toNNReal']
     field_simp
   rw [F.coord_BAUGA_of_mem hj]
-  unfold EdgeFamilyOn.coord_BCG1
+  unfold Collapse.EdgeFamilyOn.coordOfMem
   let C := F.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
   let mR : MetricSpace X := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

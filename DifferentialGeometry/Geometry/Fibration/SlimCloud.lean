@@ -239,7 +239,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
 variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
-theorem sgp06_own_coordinate_SGP5 (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
+theorem exists_coordinate_retraction (i : L.slim.finite_centres.toFinset) (sgn c zsgn zc : X → ℝ) :
     ∃ Pc : BlockSpace (fun _ : CGPTag L Z => ℝ²) →L[ℝ] ℝ, (∀ z, ‖Pc z‖ ≤ ‖z‖) ∧
       (∀ u, Pc (sgpFullGraph L Z i sgn c zsgn zc u) = u) ∧
       ∀ q, L.slim.cutoff i.1 q = 1 →
@@ -306,7 +306,7 @@ theorem scaled_coverage (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
   have hri := hρ i.1
   have hΔ0 : 0 < Δ := by linarith only [hΔ]
   have hG := four_le_sgpGraphBound
-  obtain ⟨Pc, hP, hgraph, hPq⟩ := sgp06_own_coordinate_SGP5 L Z i sgn c zsgn zc
+  obtain ⟨Pc, hP, hgraph, hPq⟩ := exists_coordinate_retraction L Z i sgn c zsgn zc
   have h78 : 7 * (10 ^ 5 * Δ) ≤ 8 * 10 ^ 5 * Δ := by nlinarith only [hΔ0]
   have hη8 : |(L.slim.centre i.1 hi).coord p| ≤ 8 * 10 ^ 5 * Δ := hη.trans h78
   have hcutp : L.slim.cutoff i.1 p = 1 := by
@@ -327,7 +327,7 @@ theorem scaled_coverage (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ)
       rw [mem_closedBall, dist_smul₀, Real.norm_eq_abs, abs_of_pos (inv_pos.mpr hri),
         inv_mul_le_iff₀ hri] at hy
       simpa only [mul_comm] using hy
-    obtain ⟨hqb, hcutq, -, hηq⟩ := sgp06_localization L Z hΔ i hp hη hR0.le hR1 hdist
+    obtain ⟨hqb, hcutq, -, hηq⟩ := slim_marker_localization L Z hΔ i hp hη hR0.le hR1 hdist
     exact ⟨q, ⟨hqb, hηq.le⟩, rfl, hPq q hcutq⟩
   have happrox : ∀ q ∈ {q | q ∈ ball i.1 (10 ^ 6 * Δ * ρ i.1) ∧
       |(L.slim.centre i.1 hi).coord q| ≤ 8 * 10 ^ 5 * Δ},
@@ -561,7 +561,7 @@ private theorem sgp06_plane_exists
     have hrkp := hrk p hp hηp'
     exact ⟨_, hpoint.1, hpoint.2, i, hrkp⟩
 
-theorem sgp06_row {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
+theorem exists_rank_one_plane_field {Δ β₂ Γ sg eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) (hΓ : 0 < Γ)
     (hΓ1 : Γ < 1) (hsg : 0 < sg) (hsgΓ : sg < Γ / 200)
     (hsgC : sg < Γ ^ 3 / (100 * sgpGraphBound)) (heg : 0 < eg) (heg1 : eg < 1 / 100)
     (hegΓ : eg < Γ * sg / 100) :

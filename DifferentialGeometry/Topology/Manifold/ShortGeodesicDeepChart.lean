@@ -8,7 +8,7 @@ open scoped Manifold ContDiff Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem isInteriorPoint_halfCollar_iff_CPA2 (q : CuspHalfSpace) :
+theorem isInteriorPoint_halfCollar_iff (q : CuspHalfSpace) :
     halfCollarModel.IsInteriorPoint q ↔ 0 < q.2.val 0 := by
   change q ∈ halfCollarModel.interior CuspHalfSpace ↔ _
   rw [halfCollarModel, ModelWithCorners.interior_prod]
@@ -53,7 +53,7 @@ theorem exists_interior_partialDiffeomorph {N : Type*} [TopologicalSpace N]
   · exact DifferentialGeometry.Topology.HalfCollarHCOL.range_halfCollarModel
   · intro hb
     exfalso
-    have hint := (isInteriorPoint_halfCollar_iff_CPA2 y).mpr hy
+    have hint := (isInteriorPoint_halfCollar_iff y).mpr hy
     exact Set.disjoint_left.mp (halfCollarModel.disjoint_interior_boundary (M := CuspHalfSpace))
       hint hb
 

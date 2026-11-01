@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6A12V11Fin0FS
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.EnhancedAdmissibilityFromRecentSpine
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

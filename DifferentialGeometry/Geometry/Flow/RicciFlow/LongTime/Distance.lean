@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6AnchorSecondP6AN2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TopAnchorInputs
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
 
 set_option autoImplicit false

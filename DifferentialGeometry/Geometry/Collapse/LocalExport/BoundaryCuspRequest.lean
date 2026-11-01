@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 
 set_option autoImplicit false
 
@@ -56,12 +56,12 @@ section Carrier
 variable {W : CompactCarrier.{u}} [ConnectedSpace W.Carrier]
   {g : SmoothRiemannianMetric W.model W.Carrier} {K : ℕ} {A : ℝ → ℝ} {w₀ : ℝ}
 
-theorem exists_boundaryExportPacket_req_BCUSP1 (B : NearlyCuspidalBoundary W g K w₀)
+theorem exists_boundaryCollarWithProductOrSeparation_cusp_eq_of_cuspTolerance (B : NearlyCuspidalBoundary W g K w₀)
     (hv : boundaryVolumeCollapsed W g w₀) (hd : curvatureDerivativesControlled g K A w₀)
     (hK : 2 ≤ K) (hw : w₀ ≤ 1 / 6408) {β₁ βd εN : ℝ} (h1 : 0 < β₁) (hβd : 0 < βd)
     (hN : 0 < εN) :
-    ∃ P : BoundaryExportPacket W g K A w₀ (cuspTolerance β₁ βd εN), P.cusp = B :=
-  exists_boundaryExportPacket_cusp_eq_BDRY3 B hv hd hK hw (cuspTolerance_pos h1 hβd hN)
+    ∃ P : BoundaryCollarWithProductOrSeparation W g K A w₀ (cuspTolerance β₁ βd εN), P.cusp = B :=
+  exists_adaptedBoundaryCollar_of_nearlyCuspidalBoundary B hv hd hK hw (cuspTolerance_pos h1 hβd hN)
     (cuspTolerance_le_thousandth β₁ βd εN)
 
 end Carrier

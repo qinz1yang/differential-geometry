@@ -57,7 +57,7 @@ def recentered (d : normalizedDatum g x₀ δ k) (hk : 2 ≤ k)
     d.scalar_pos_of_controlled hk herr _ (d.offset_mem_controlled hσ)
   have hratio : |metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀ - 1| ≤
       4323 * δ := d.abs_scalar_ratio_sub_one_le hk hδhalf _ (d.offset_mem_controlled hσ)
-  have hbound := pointwise_scaled_error_bound d.precision_pos hsmall hratio
+  have hbound := scaled_error_lt_of_abs_sub_one_le d.precision_pos hsmall hratio
   have he := metricDerivENormSupOn_scaleMetric_left_lt (controlledCylinder (20000 * δ)) k
     (metricScalarAt g (d.offsetPoint hσ) / metricScalarAt g x₀)
     (div_pos hq d.scalar_pos) (recenteringMetric hσ hfit d.normalizedMetric)

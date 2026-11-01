@@ -147,9 +147,9 @@ section WholeFlow
 
 attribute [local instance] interiorCharted interiorManifold
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
-variable {P : BoundaryCollarPacket W g K A w₀ ε} {b : Fin P.cusp.count}
+variable {P : BoundaryCollar W g K A w₀ ε} {b : Fin P.cusp.count}
 
 variable (P b) in
 theorem mem_interior_of_mem_collarBand {x : W.Carrier} (hx : x ∈ P.collarBand b) :
@@ -248,7 +248,7 @@ theorem cuspCore_relative_flow (hε : ε ≤ 1 / 1000)
   · rw [P.cuspFront_eq hεd hBI hBFM]
     exact hset (· = 40)
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end WholeFlow
 

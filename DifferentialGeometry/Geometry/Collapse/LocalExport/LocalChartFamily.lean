@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeChart
-import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimPacket
+import DifferentialGeometry.Geometry.Collapse.SlimFibreChart
 import DifferentialGeometry.Geometry.Collapse.LocalExport.SlimProductModel
 import DifferentialGeometry.Geometry.Metric.Approximation.EdgePoint
 
@@ -53,7 +53,7 @@ structure SlimCentre (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     let gR : SmoothRiemannianMetric 𝓘(ℝ, E3) X :=
       scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρ j)) 2) g
     have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X) gR := isMetricNorm_of_riemannianBundle gR
-    SlimPacket gR hnR Δ σs split
+    SlimZeroLevelChart gR hnR Δ σs split
   model :
     let hMc : CompleteSpace X := complete_of_compact
     letI := mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))

@@ -1,10 +1,10 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6CwsUniformP6SN
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HpinRescaledP6HI
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.UniformCapWindowScalarLowerBound
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RescaledPinching
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.RegularCrossingScalar
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SliceBCBDShiftSeqG9S
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SupplyRescaleP6HN
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SequentialRadiusSeparatedIncomingSlabScalarComparison
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.PrefixDerivativeRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.BallVolume
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SepRhoPlusFixV2P6SF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SeparationRadius
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 import DifferentialGeometry.Analysis.Calculus.Monotone
@@ -205,7 +205,7 @@ theorem hanchor0_hPN_frame {P : OrientedThreeStage.{u}} {g : P.Metric}
     have hrs : r n / Real.sqrt (c n) = 1 := by
       rw [hc2 n, Real.sqrt_sq (hr n).le]
       exact div_self (hr n).ne'
-    have h := ((Ho n).le_ballVolume_castRescale_iff_CXSP (hc n) (v := Tno n) (p := pTo n)
+    have h := ((Ho n).le_ballVolume_castRescale_iff (hc n) (v := Tno n) (p := pTo n)
       (κ := A⁻¹) (r := r n)).mpr (hvolo n)
     rw [hrs] at h
     refine le_trans (ENNReal.ofReal_le_ofReal ?_) h

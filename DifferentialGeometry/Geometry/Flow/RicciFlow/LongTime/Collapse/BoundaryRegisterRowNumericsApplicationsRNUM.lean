@@ -52,13 +52,13 @@ theorem row_register (hmem : BoundaryMemberOutputXBA Sq m R) :
     type_of% (C.rowAll (rd := R.rd) R.rd_pos hmem.1.1.2) :=
   C.rowAll R.rd_pos hmem.1.1.2
 
-theorem bcg05_row_register_RNUM (hmem : BoundaryMemberOutputXBA Sq m R) :
+theorem boundary_marker_row_register (hmem : BoundaryMemberOutputXBA Sq m R) :
     type_of% (C.boundary_marker_row (rd := R.rd) R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth hmem.1.1.2 EW.θ_lt) :=
   C.boundary_marker_row R.rd_pos R.toBoundaryRegisterOver.rd_lt_ten_thousandth
     hmem.1.1.2 EW.θ_lt
 
-theorem bcg06_row_register_RNUM
+theorem cusp_core_row_register
     (hrd : R.rd ≤ (bdryRdRequest (c 2)).rd V R.δlocal R.Lmax R.βd R.εN R.Hd)
     (hmem : BoundaryMemberOutputXBA Sq m R) :
     type_of% (C.cusp_core_row (rd := R.rd) R.rd_pos
@@ -77,7 +77,7 @@ theorem rim_mem_source_zero_register
   obtain ⟨hβ2, hγ0, hγ34⟩ := EW.early.toBoundaryEarlyOver.f1_numerics
   have hC := hC_of_early_request EW.early.toBoundaryEarlyOver hEP hM
   exact C.rim_mem_source_zero (by rw [EW.early.β_two]; exact h3βc) hβ2 hγ0 hγ34
-    hval.c_two_lt_E4 hC Bs hp hT
+    hval.c_two_lt_one_hundred_thousandth hC Bs hp hT
 
 theorem exists_edgeParent_register
     (hval : BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj) {P : C14Pre}
@@ -90,7 +90,7 @@ theorem exists_edgeParent_register
     Nonempty (BoundaryEdgeParent C.toChain Bc.source Bc.base) := by
   obtain ⟨hε0, hε, hγc, hγc1, hβc1⟩ := EW.early.toBoundaryEarlyOver.edgeParent_numerics
   have hC := hC_of_early_request EW.early.toBoundaryEarlyOver hEP hM
-  exact C.exists_edgeParent_of_core hval.c_two_lt_E4 hC hε0 hε hγc hγc1 hβc1 Bc U hU hcut
+  exact C.exists_edgeParent_of_core hval.c_two_lt_one_hundred_thousandth hC hε0 hε hγc hγc1 hβc1 Bc U hU hcut
     hsub hrk
 
 theorem actualZeroDomain_cover_register {P : C14Pre}
@@ -102,7 +102,7 @@ theorem actualZeroDomain_cover_register {P : C14Pre}
   C.actualZeroDomain_cover (e_lt_milli_of_prefix EW.early.toBoundaryEarlyOver hEP).le
     k q hq
 
-theorem bcg07_row_register_RNUM
+theorem boundary_chain_row_register
     (hval : BoundaryChainChoiceValidity Ξ Γ Sg eg c cw cadj)
     (h3βc : 3 * EW.early.βc ≤ EW.early.β 2) {P : C14Pre}
     (hEP : EW.early.toBoundaryEarlyParams = P.toBdryParams)
@@ -110,17 +110,17 @@ theorem bcg07_row_register_RNUM
     (hrd : R.rd ≤ (bdryRdRequest (c 2)).rd V R.δlocal R.Lmax R.βd R.εN R.Hd)
     (hmem : BoundaryMemberOutputXBA Sq m R) {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) :
-    type_of% (C.bcg07_row_BGR (rd := R.rd) h3βc
+    type_of% (C.boundaryBuffer_zeroDomains_cuspFront (rd := R.rd) h3βc
       EW.early.toBoundaryEarlyOver.f1_numerics.1
       EW.early.toBoundaryEarlyOver.f1_numerics.2.1
-      EW.early.toBoundaryEarlyOver.f1_numerics.2.2 hval.c_two_lt_E4
+      EW.early.toBoundaryEarlyOver.f1_numerics.2.2 hval.c_two_lt_one_hundred_thousandth
       (hC_of_early_request EW.early.toBoundaryEarlyOver hEP hM)
       EW.early.toBoundaryEarlyOver.εr_lt_half
       (e_lt_milli_of_prefix EW.early.toBoundaryEarlyOver hEP).le R.rd_pos
       R.toBoundaryRegisterOver.rd_lt_ten_thousandth
       (R.toBoundaryRegisterOver.rd_mul_lt_of_request hrd) hmem.1.1.2 EW.θ_lt WF) :=
   have hf1 := EW.early.toBoundaryEarlyOver.f1_numerics
-  C.bcg07_row_BGR (rd := R.rd) h3βc hf1.1 hf1.2.1 hf1.2.2 hval.c_two_lt_E4
+  C.boundaryBuffer_zeroDomains_cuspFront (rd := R.rd) h3βc hf1.1 hf1.2.1 hf1.2.2 hval.c_two_lt_one_hundred_thousandth
     (hC_of_early_request EW.early.toBoundaryEarlyOver hEP hM)
     EW.early.toBoundaryEarlyOver.εr_lt_half
     (e_lt_milli_of_prefix EW.early.toBoundaryEarlyOver hEP).le R.rd_pos

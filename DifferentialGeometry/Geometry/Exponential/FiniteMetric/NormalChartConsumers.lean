@@ -29,7 +29,7 @@ theorem exists_uniform_normal_charts_of_smooth
       ∀ v ∈ e.source, dist x (e v) = Real.sqrt (g.inner x v v) :=
   exists_uniform_normal_charts (r := ⊤) g (by exact_mod_cast le_top) hnorm hK
 
-theorem exists_uniform_normal_charts_of_C3
+theorem exists_uniform_normal_charts_of_contMDiff_three
     (g : ContMDiffRiemannianMetric I 3 E (TangentSpace I : M → Type _))
     (hnorm : ∀ (x : M) (w : TangentSpace I x), ‖w‖ₑ = ENNReal.ofReal (Real.sqrt (g.inner x w w)))
     {K : Set M} (hK : IsCompact K) :

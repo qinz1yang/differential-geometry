@@ -34,7 +34,7 @@ theorem splitFrameBasis_apply_inr (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) 
     splitFrameBasis bF bV σ L (σ (Sum.inr i)) = L (0, bV i) := by
   simp [splitFrameBasis, Basis.prod_apply]
 
-theorem prod_toMatrix_eq_fromBlocks [DecidableEq ιF] (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) :
+theorem basis_prod_toMatrix_eq_fromBlocks [DecidableEq ιF] (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) :
     (bF.prod bV).toMatrix (bF.prod bV') = Matrix.fromBlocks 1 0 0 (bV.toMatrix bV') := by
   ext i j
   rcases i with i | i <;> rcases j with j | j <;>
@@ -58,7 +58,7 @@ theorem splitFrameBasis_det (bF : Basis ιF ℝ F) (bV bV' : Basis ιV ℝ V) (�
   have h2 : (⇑((bF.prod bV').reindex σ) ∘ ⇑σ) = ⇑(bF.prod bV') := by
     funext i
     simp
-  rw [h2, Basis.det_apply, Basis.det_apply, prod_toMatrix_eq_fromBlocks,
+  rw [h2, Basis.det_apply, Basis.det_apply, basis_prod_toMatrix_eq_fromBlocks,
     Matrix.det_fromBlocks_zero₂₁, Matrix.det_one, one_mul]
 
 open Classical in
@@ -67,7 +67,7 @@ def splitInducedOrientation (bF : Basis ιF ℝ F) (bV : Basis ιV ℝ V) (σ : 
   if (splitFrameBasis bF bV σ L).orientation = oE then bV.orientation else -bV.orientation
 
 omit [Fintype ιE] [DecidableEq ιE] [Fintype ιV] [DecidableEq ιV] in
-theorem orientation_cases_of_neg {X : Type*} [AddCommGroup X] [Module ℝ X]
+theorem orientation_eq_iff_not_eq_neg_of_eq_or_eq_neg {X : Type*} [AddCommGroup X] [Module ℝ X]
     {o p q : Orientation ℝ X ιE} (hq : q = -p) (hop : o = p ∨ o = -p) : (p = o ↔ ¬ q = o) := by
   rw [hq]
   rcases hop with h | h
@@ -95,7 +95,7 @@ theorem splitInducedOrientation_basis_independent (bF : Basis ιF ℝ F) (bV bV'
       intro h
       rw [eq_comm, Basis.orientation_eq_iff_det_pos, hdet] at h
       exact lt_asymm hneg h
-    have hiff := orientation_cases_of_neg hE
+    have hiff := orientation_eq_iff_not_eq_neg_of_eq_or_eq_neg hE
       ((splitFrameBasis bF bV σ L).orientation_eq_or_eq_neg oE)
     by_cases h : (splitFrameBasis bF bV σ L).orientation = oE
     · rw [ite_eq_left h, ite_eq_right (hiff.mp h), hV]

@@ -34,7 +34,7 @@ variable {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
 private local instance : MeasurableSpace M := borel M
 private local instance : BorelSpace M := ⟨rfl⟩
 
-theorem cutoff_grad_le
+theorem cutoff_gradient_energy_le
     {r C : ℝ} {V H : ℝ≥0∞} (hr : 0 < r)
     (hHr : 0 < H.toReal)
     (hVH : V.toReal < C * H.toReal) :
@@ -63,7 +63,7 @@ theorem cutoff_grad_le
   exact mul_le_mul_of_nonneg_left
     ((div_le_iff₀ hHr).2 hVH.le) (by norm_num)
 
-theorem scale_curv_eq (n : ℕ) {r : ℝ} (hr : 0 < r) :
+theorem sq_mul_sq_mul_sqrt_inv_pow_four (n : ℕ) {r : ℝ} (hr : 0 < r) :
     r ^ 2 * ((n : ℝ) ^ 2 * Real.sqrt (1 / r ^ 4)) = (n : ℝ) ^ 2 := by
   have hr2 : 0 < r ^ 2 := sq_pos_of_pos hr
   rw [show r ^ 4 = (r ^ 2) ^ 2 by ring]
@@ -71,7 +71,7 @@ theorem scale_curv_eq (n : ℕ) {r : ℝ} (hr : 0 < r) :
   rw [Real.sqrt_sq_eq_abs, abs_of_pos (one_div_pos.mpr hr2)]
   field_simp
 
-theorem log_scale_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
+theorem log_mul_perelmanDensityPrefactor_eq (n : ℕ) {r v : ℝ} (hr : 0 < r) (hv : 0 < v) :
     Real.log v +
         (Real.log (perelmanDensityPrefactor n (r ^ 2)) - (n : ℝ)) =
       Real.log (v / r ^ n) +
@@ -312,11 +312,11 @@ theorem exists_sel_w_bound
           ((ENNReal.ofReal (5 / B'.radius) * B'.volume ^ (1 / 2 : ℝ)).toReal /
             ((H ^ (1 / 2 : ℝ) / 2).toReal)) ^ 2 ≤
         400 * (2 : ℝ) ^ (n + 1) := by
-    exact cutoff_grad_le B'.radius_pos hHr (by
+    exact cutoff_gradient_energy_le B'.radius_pos hHr (by
       simpa only [n, H,
         DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
         SolutionOn.family_metric] using hdouble)
-  have hcurv := scale_curv_eq n B'.radius_pos
+  have hcurv := sq_mul_sq_mul_sqrt_inv_pow_four n B'.radius_pos
   have hB'vol : 0 < B'.volume.toReal := by
     simpa only [FlowMetricBall.volume, FlowMetricBall.set, FlowMetricBall.setAt,
       DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
@@ -332,7 +332,7 @@ theorem exists_sel_w_bound
   have hlog : Real.log (B'.volume.toReal / B'.radius ^ n) ≤
       Real.log (B.volume.toReal / B.radius ^ n) := by
     exact Real.log_le_log hnorm' (by simpa only [n] using hnorm)
-  have hscale := log_scale_eq n B'.radius_pos hB'vol
+  have hscale := log_mul_perelmanDensityPrefactor_eq n B'.radius_pos hB'vol
   refine ⟨B', w, hnest, hrle, hB', hnorm, hw, hwpos, hwmass, ?_⟩
   calc
     wFunctional

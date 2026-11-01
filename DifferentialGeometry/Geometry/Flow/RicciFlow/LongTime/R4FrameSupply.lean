@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6R4FrameSupplyTJ
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6R4HnotCTH
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.FrameSlotSupply
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ScalarMismatchExclusion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

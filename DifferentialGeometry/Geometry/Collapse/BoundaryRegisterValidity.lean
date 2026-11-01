@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapsePacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollapseEstimates
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterValidity
 
 set_option autoImplicit false
@@ -34,9 +34,9 @@ def BoundaryRegister.famεB {D : BoundaryEarlyData} {T : BoundaryThresholds D}
     (R : BoundaryRegister D T) : ℝ :=
   min (1 / 1000) (R.later.split.β₁ ^ 2 / 1000)
 
-def BoundaryPacketRest (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
+def BoundaryCollarLocalModel (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn εB : ℝ)
-    (P : BoundaryExportPacket W g K A δn εB) (Λ w : ℝ) (β : ℕ → ℝ)
+    (P : BoundaryCollarWithProductOrSeparation W g K A δn εB) (Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) : Prop :=
   ∃ ρ : W.Carrier → ℝ, ∃ hρpos : ∀ p, 0 < ρ p,
     ContMDiff W.model 𝓘(ℝ, ℝ) ∞ ρ ∧
@@ -88,14 +88,14 @@ def BoundaryPacketRest (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
             ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})) ∧
         Disjoint (⋃ z, ⋃ hz : z ∈ F.zero.centres,
             riemannianBallOf g z.val (F.zero.zero z hz).radius)
-          (⋃ i, tsupport (P.toBoundaryCollarPacket.block i)))))
+          (⋃ i, tsupport (P.toBoundaryCollar.block i)))))
 
 def BoundaryPacketsOut (W : CompactCarrier.{0}) [ConnectedSpace W.Carrier]
     (g : SmoothRiemannianMetric W.model W.Carrier) (K : ℕ) (A : ℝ → ℝ) (δn : ℝ)
     (B : NearlyCuspidalBoundary W g K δn) (εB Λ w : ℝ) (β : ℕ → ℝ)
     (Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V : ℝ) : Prop :=
-  ∃ P : BoundaryExportPacket W g K A δn εB, P.cusp = B ∧
-    BoundaryPacketRest W g K A δn εB P Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
+  ∃ P : BoundaryCollarWithProductOrSeparation W g K A δn εB, P.cusp = B ∧
+    BoundaryCollarLocalModel W g K A δn εB P Λ w β Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V
 
 structure BoundaryModel (W : CompactCarrier.{u}) (g : SmoothRiemannianMetric W.model W.Carrier)
     {K : ℕ} {δ : ℝ} (B : NearlyCuspidalBoundary W g K δ) where
@@ -128,7 +128,7 @@ structure BoundaryThresholdValidity (K : ℕ) (A : ℝ → ℝ) (D : BoundaryEar
   P_ge : cgpProfileBound ≤ D.P
   L₀_ge : gafDerivativeBound ≤ D.L₀
   Ξ_cfs15 : ∀ j, Cfs15ModulusOut (gafStageDim j) K (5 / 3) (D.Ξ j)
-  lc18_le : ∀ ϑ sh bc, (T.interior ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
+  threshold_le_threeSplittingExclusionThreshold : ∀ ϑ sh bc, (T.interior ϑ sh bc).lc18 ≤ threeSplittingExclusionThreshold.{0, 0}
   I₁_eq : ∀ ϑ sh bc, (T.interior ϑ sh bc).I₁ = ∫ t in (0 : ℝ)..1, Real.sinh t ^ 2
   family : ∀ (R : BoundaryRegister D T) (m : ℕ), max 2 R.tail ≤ m →
     ∀ (W : CompactCarrier.{u}) [ConnectedSpace W.Carrier]
@@ -146,7 +146,7 @@ theorem famβ_three_le (hv : BoundaryThresholdValidity.{u} K A D T)
     (R : BoundaryRegister D T) :
     R.toClosedRegister.famβ 3 ≤ threeSplittingExclusionThreshold.{0, 0} := by
   rw [ClosedRegister.famβ_three]
-  exact (R.later.β₃_lt.trans_le (hv.lc18_le R.ϑ R.shortErr R.bcgErr)).le
+  exact (R.later.β₃_lt.trans_le (hv.threshold_le_threeSplittingExclusionThreshold R.ϑ R.shortErr R.bcgErr)).le
 
 end BoundaryThresholdValidity
 

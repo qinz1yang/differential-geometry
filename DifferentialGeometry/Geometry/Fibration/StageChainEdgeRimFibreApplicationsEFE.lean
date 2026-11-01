@@ -29,8 +29,8 @@ theorem rim_eq_whole_fibre {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
       T V vs ζ Λz oM) {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ} {cadj : ℝ}
     (C : Gaf02ChainEJA PZ.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) :
-    type_of% (C.edp06_rim_eq_whole_fibre_EFE hβ hd) :=
-  C.edp06_rim_eq_whole_fibre_EFE hβ hd
+    type_of% (C.rim_at_height_eq_whole_circle_fibre hβ hd) :=
+  C.rim_at_height_eq_whole_circle_fibre hβ hd
 
 end Gaf02ChainEJA
 

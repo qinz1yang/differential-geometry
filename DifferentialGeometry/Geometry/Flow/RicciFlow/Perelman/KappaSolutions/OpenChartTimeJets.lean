@@ -45,7 +45,7 @@ theorem chartGramOnE_restrictOpen_on_target (g : SmoothRiemannianMetric I M)
       OpenPartialHomeomorph.subtypeRestr_source] at hz
     exact hz
   have hh := chartGram_open (I := I) g U p ((extChartAt I p).symm y) hzM i j
-  rw [openRestrictionVolume_inverse_chart U p hy] at hh
+  rw [extChartAt_subtype_symm_eq U p hy] at hh
   exact hh
 
 end Charts
@@ -96,7 +96,7 @@ theorem ambient_time_jet_chart_eq_local
       _ = (T.base.metric s).inner x (vU 0) (vU 1) := by
         rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
         dsimp only [vM, vU]
-        rw [chartBasisVec_open U p x hx, chartBasisVec_open U p x hx]
+        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
       _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
   have heq := scalar_time_towers_eq (uniqueDiffOn_Iic b) f h hf hh hzero q t ht
   change B q t (x : M) vM = C q t x vU at heq
@@ -141,7 +141,7 @@ theorem ambient_time_jet_chart_eq_local_on_closedWindow
       _ = (T.base.metric s).inner x (vU 0) (vU 1) := by
         rw [hmetric, SmoothRiemannianMetric.restrictOpen_inner]
         dsimp only [vM, vU]
-        rw [chartBasisVec_open U p x hx, chartBasisVec_open U p x hx]
+        rw [chartBasisVecFiber_open U p x hx, chartBasisVecFiber_open U p x hx]
       _ = C 0 s x vU := by rw [hCzero, metricTensorField_apply]
   have heq := scalar_time_towers_eq (uniqueDiffOn_Icc hcb) f h hf hh hzero q t ht
   change B q t (x : M) vM = C q t x vU at heq

@@ -1,5 +1,5 @@
 import DifferentialGeometry.Analysis.Integration.Gaussian.DistanceCoercivity
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.EndpointRicci
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Estimates.Distance.TerminalRicci
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientDistanceContinuity
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientPrefix
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.KappaSolutions.AncientSqrtLipschitz

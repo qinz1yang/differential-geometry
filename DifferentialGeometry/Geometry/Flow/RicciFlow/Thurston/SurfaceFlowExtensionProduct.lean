@@ -97,7 +97,7 @@ theorem circleProductFlow_curvatureNormSq [CompactSpace M] [BoundarylessManifold
         ((S.family.metric t).prod AddCircle.flatMetric) (circleProductChange I M hdim).symm) p) =
     S.scalar t p.1 ^ 2
   rw [metricRm04_apply, CheegerGromovCompactness.riemannNormSq_cross]
-  have h := normSq0S_iterCov_rm04_prod_of_flat (S.family.metric t) AddCircle.flatMetric
+  have h := normSq0S_iterCov_curvatureTensor_prod_of_flat (S.family.metric t) AddCircle.flatMetric
     metricRm04At_flatCircle 0 p
   exact h.trans (normSq0S_metricRm04At_eq_sq_of_finrank_two hdim (S.family.metric t) p.1)
 

@@ -35,7 +35,7 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
   {DP : BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg} {Kj : ℕ}
   {Ξ c cw : Fin 3 → ℝ} {bcut bder κ cadj : ℝ}
 
-theorem BoundaryGaf02ChainE.stage_submersions_native_BBP
+theorem BoundaryGaf02ChainE.nativeStageMap_kappa_surjective_mfderiv
     (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
     (hβ2 : β 2 ≤ 1 / 10000000) (hγ : γ ≤ 1 / 2) (hσ : σc ≤ 1 / 4)
     (hb : b ≤ 1 / (1000 * Δ)) :

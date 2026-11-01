@@ -58,7 +58,7 @@ theorem torPiDeriv_add (z : E3) (n : TorusGroup Λ) :
   rw [torPiDeriv_coe, torPiDeriv_coe]
   have hcomp : torPi Λ ∘ (fun w : E3 => w + latticeVec Λ n) = torPi Λ := by
     funext w
-    exact (torPi_eq_iff_FXC1.mpr ⟨n, rfl⟩).symm
+    exact (torPi_eq_iff.mpr ⟨n, rfl⟩).symm
   have hd : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (torPi Λ) (z + latticeVec Λ n) :=
     ((torPi_isLocalDiffeomorph Λ).contMDiff.mdifferentiable (by simp)) _
   have ht : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, E3) (fun w : E3 => w + latticeVec Λ n) z :=
@@ -120,7 +120,7 @@ theorem torOrientationVal_chart (p : Tor Λ) (z : E3)
         (torOrientationVal Λ (torPi Λ z)) =
       Orientation.map (Fin (Module.finrank ℝ E3)) (torChartDeriv Λ p z).toLinearEquiv
         e3Orientation := by
-  obtain ⟨m, hm⟩ := torPi_eq_iff_FXC1.mp (torPi_torLift Λ (torPi Λ z)).symm
+  obtain ⟨m, hm⟩ := torPi_eq_iff.mp (torPi_torLift Λ (torPi Λ z)).symm
   have hderiv : torPiDeriv Λ (torLift Λ (torPi Λ z)) =
       torPiDeriv Λ z :=
     (congrArg (torPiDeriv Λ) hm).trans (torPiDeriv_add Λ z m)

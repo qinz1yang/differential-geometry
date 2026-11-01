@@ -402,7 +402,7 @@ theorem EnhancedSurgeryProfile.fields (E : EnhancedSurgeryProfile F δ) :
     E.larger_ball_canonical, E.strong_canonical, E.compatible_cap_records, E.model_constraints,
     E.frontier_collar⟩
 
-theorem hasEnhancedAdmissibility_iff_C11E :
+theorem hasEnhancedAdmissibility_iff_exists_enhancedFields :
     hasEnhancedAdmissibility F δ ↔
       ∃ (Hp : AnalyticSurgeryProfile F δ) (Ctime : ℝ≥0), EnhancedFields Hp Ctime :=
   ⟨fun ⟨E⟩ => ⟨E.toAnalyticSurgeryProfile, E.Ctime, E.fields⟩,

@@ -375,7 +375,7 @@ private lemma coe_nnnorm_eq_ofReal_norm {X : Type*} [SeminormedAddCommGroup X]
 
 omit [CompactSpace M] in
 omit [NeZero (Module.finrank ℝ E)] in
-lemma ofReal_tensorL2Norm_le_norm_ennreal
+lemma ofReal_tensorL2Norm_le_nnnorm
     (g : SmoothRiemannianMetric I M) (r s : ℕ)
     (S : SmoothCcTensorH1 g r s) :
     ENNReal.ofReal
@@ -413,7 +413,7 @@ theorem exists_integral_indicator_tsupp_raw_sq_le_const_mul_h1NormSq
   intro S Idx Jdx
   exact (h_smoothCc S.toCcTensor Idx Jdx).trans
     (mul_le_mul_of_nonneg_left
-      (ofReal_tensorL2Norm_le_norm_ennreal (I := I) (M := M) g r s S)
+      (ofReal_tensorL2Norm_le_nnnorm (I := I) (M := M) g r s S)
       (by exact zero_le))
 
 end RawAtoms

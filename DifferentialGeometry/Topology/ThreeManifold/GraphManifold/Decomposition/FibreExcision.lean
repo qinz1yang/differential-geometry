@@ -642,7 +642,7 @@ private theorem fibreExcisionBoundary_exhausted (O : ManifoldOrientation (𝓡 3
 
 end Excision
 
-theorem fibreExcision_of_tube_package
+theorem exists_fibreExcisionCarrier_of_tube
     {M : Type u} [TopologicalSpace M] [ChartedSpace (EuclideanSpace ℝ (Fin 3)) M]
     [IsManifold (𝓡 3) ∞ M] [T2Space M] [CompactSpace M] [SecondCountableTopology M]
     (φ : PartialDiffeomorph (𝓘(ℝ, ℂ).prod (𝓡 1)) (𝓡 3)
@@ -708,7 +708,7 @@ theorem exists_regularFibreExcision
     intro p hp
     rw [hsource]
     exact ⟨hβ hp, mem_univ p.2⟩
-  obtain ⟨K, ι, E, hK⟩ := fibreExcision_of_tube_package φ hφ C.orientation
+  obtain ⟨K, ι, E, hK⟩ := exists_fibreExcisionCarrier_of_tube φ hφ C.orientation
   refine ⟨β, φ, hβ, hsource, ?_, K, ι, E, hK⟩
   intro z t hz
   obtain ⟨hu, he⟩ := hprojection z t hz

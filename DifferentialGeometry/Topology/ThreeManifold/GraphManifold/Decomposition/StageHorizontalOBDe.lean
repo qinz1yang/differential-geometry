@@ -54,7 +54,7 @@ theorem exists_disk_point_mem_closure (R : StageCutRows74 A D)
 
 theorem finite_residualFace (S : SlimPieces W A.zero A.cusp) : Finite S.ResidualFace := by
   have : ∀ i, Finite (ModelBoundaryFace (A.zero.piece i)) := fun i =>
-    finite_modelBoundaryFace_GTR _
+    finite_modelBoundaryFace_of_piece _
   have : Finite A.cusp.InternalModelFace := by
     unfold CuspCores.InternalModelFace
     infer_instance

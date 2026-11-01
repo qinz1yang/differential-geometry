@@ -77,7 +77,7 @@ theorem edge_pair
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by linarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
   obtain ⟨hjc, y₀, hy1, hy2⟩ := hj
-  have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ1 hτ hΔΛ hjc).1 hy1
+  have h14 := (edge_cutoff_tsupport_subset_balls L hΛ hΔ0 hμ1 hτ hΔΛ hjc).1 hy1
   have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
     refine ⟨y₀, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
     linarith only [mul_pos hΔ0 hrj]
@@ -105,7 +105,7 @@ theorem edge_pair
     have h1 : ρ j / ρ i * (μ * Δ) ≤ 101 / 100 * (μ * Δ) :=
       mul_le_mul_of_nonneg_right hs2.le hμΔ0.le
     linarith only [hval, h1, hE, hθ2, hμ, hθ]
-  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
+  · obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw L.edge hi
     have hb0 : 0 < b := @KleinerLottApprox.error_pos X (WithLp 2 (ℝ × Bi))
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i _ b ψ
     have hbinv : 1000 * (1000000 * Δ) ≤ b⁻¹ := by

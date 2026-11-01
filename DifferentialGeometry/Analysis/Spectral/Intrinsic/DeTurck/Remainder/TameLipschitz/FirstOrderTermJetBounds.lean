@@ -608,7 +608,7 @@ theorem pAO_kappa_jetSum_tame (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
       Finset.sum_nonneg fun _ _ => sq_nonneg _
     exact le_add_of_nonneg_right this
   have hW_nn : (0 : ℝ) ≤ W := le_trans zero_le_one hW1
-  obtain ⟨hWB0, _⟩ := lieFirstOrder_WB_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδP hPball
+  obtain ⟨hWB0, _⟩ := lieFirstOrder_cometricRaiseSlot0Field_bounds (I := I) (M := M) g₀ a P hδ_le hδ0 hδP hPball
   obtain ⟨hcd0, _⟩ := hcd g₁ P htie hδ_le hδ0 hδP hPball
   have hκeq := lieCorrectionZero_kappa_decomp (I := I) (M := M) g₀ g₁ g_bg P htie
   have hΨcC : ∀ x : M, (connectionDifferenceSection (I := I) g₁ g₀).toSection x =

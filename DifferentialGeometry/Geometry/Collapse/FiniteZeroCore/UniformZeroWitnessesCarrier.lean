@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.DistanceSmoothing.BufferedRadialFunctionAtScale
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.JointZeroPacketWithCarrier
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.FiniteModelBallsWithCarrier
 import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.NormalizedSequence
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.UniformJointScaleConeRadial
 import DifferentialGeometry.Geometry.Curvature.Bochner.Tensor.Basic

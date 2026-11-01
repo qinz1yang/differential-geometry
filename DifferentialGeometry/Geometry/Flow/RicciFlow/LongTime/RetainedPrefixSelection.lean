@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HclosNormalizeP6X3
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.NormalizedPersistence
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SmallCurvatureNormalization
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6RoomDistSigmaP6R2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateCoreSelection
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false

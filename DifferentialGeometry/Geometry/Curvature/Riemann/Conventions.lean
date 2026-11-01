@@ -52,7 +52,7 @@ theorem ricciFromRm13At_rm04_first_trace_convention
       ∑ k : Idx, ∑ l : Idx,
         gInv k l * DifferentialGeometry.Geometry.Curvature.rm04CompAt (I := I) basis Rm04 k i j
           l := by
-  have h := DifferentialGeometry.Geometry.Curvature.ricciFromRm13_comp_eq_rm04_trace
+  have h := DifferentialGeometry.Geometry.Curvature.ricciCompAt_ricciFromCurvatureTensor_eq_riemannCurvature_trace
     (I := I) g basis gInv hinv Rm13 Rm04 hLower i j
   simpa using h
 

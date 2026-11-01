@@ -41,7 +41,7 @@ variable (C : BoundaryGaf02ChainE DP Kj Ξ c cw bcut bder κ cadj)
 
 theorem mem_slimEnd_of_frontier_piece {Bs : Bases C.toChain}
     (WF : BoundaryWholeFiberSpecV2b C.toChain Bs) (Kc : CompactSlimChoice Bs)
-    {p : W.Carrier} (hpS : p ∈ frontier Kc.piece) (hpM₁ : p ∉ frontier C.toChain.M₁_BIFc)
+    {p : W.Carrier} (hpS : p ∈ frontier Kc.piece) (hpM₁ : p ∉ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hpM₂ : p ∈ Kc.M₂) :
     ∃ (j : Fin Kc.arcCount) (e : Bool), p ∈ Kc.edgeFaceSet (Sum.inr (Sum.inr (j, e))) := by
   have hSc : IsClosed Kc.piece := by
@@ -86,15 +86,15 @@ theorem mem_slimEnd_of_frontier_piece {Bs : Bases C.toChain}
     exact this.2
   obtain ⟨N, hN, hyN, hNB⟩ := exists_open_nbhd_arc_subset hs hO hsr
     (Kc.arc_smooth j).continuousOn (Kc.arc_injOn j) (Kc.arc_subset_base j) htI hyO
-  have hpM1 : p ∈ interior C.toChain.M₁_BIFc := by
+  have hpM1 : p ∈ interior C.toChain.zeroDomainCuspCoreInteriorComplement := by
     rw [← self_sdiff_frontier]
     exact ⟨hpM₂.1, hpM₁⟩
   have hf₃ : Continuous (C.toChain.stageMap 2) := (C.stageMap_contMDiff 2).continuous
-  have hG : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.M₁_BIFc) :=
+  have hG : IsOpen (Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement) :=
     ((Bs.isOpen_source 2 (by decide)).inter (hN.preimage hf₃)).inter isOpen_interior
-  have hpG : p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.M₁_BIFc :=
+  have hpG : p ∈ Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement :=
     ⟨⟨hpX, by rw [mem_preimage, ← htp]; exact hyN⟩, hpM1⟩
-  have hGS : Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.M₁_BIFc ⊆ Kc.piece := by
+  have hGS : Bs.source 2 ∩ C.toChain.stageMap 2 ⁻¹' N ∩ interior C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ Kc.piece := by
     rintro q ⟨⟨hqX, hqN⟩, hqM⟩
     have hqB : C.toChain.stageMap 2 q ∈ Bs.base 2 := Bs.image_eq 2 ▸ mem_image_of_mem _ hqX
     obtain ⟨t', ht', hq'⟩ := hNB ⟨hqN, hqB⟩
@@ -108,8 +108,8 @@ theorem exists_label_of_mem_frontier_M₂ {Bs : Bases C.toChain}
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p : W.Carrier}
     (hp : p ∈ frontier Kc.M₂) (hpM : p ∈ Kc.M₂) : ∃ ℓ, p ∈ Kc.edgeFaceSet ℓ := by
   obtain ⟨-, hG2', -⟩ := slimCut_faces Z Kc.slimCut
-  have hG2 : frontier Kc.M₂ = (frontier C.toChain.M₁_BIFc \ Kc.piece) ∪
-      (frontier Kc.piece \ frontier C.toChain.M₁_BIFc) := hG2'
+  have hG2 : frontier Kc.M₂ = (frontier C.toChain.zeroDomainCuspCoreInteriorComplement \ Kc.piece) ∪
+      (frontier Kc.piece \ frontier C.toChain.zeroDomainCuspCoreInteriorComplement) := hG2'
   have hF4c := C.frontier_M₁ Z hrd hrd4 hrdc hprem hθ
   rw [hG2] at hp
   rcases hp with ⟨hp1, -⟩ | ⟨hp1, hp2⟩
@@ -164,7 +164,7 @@ theorem interiorConfig_localData {Bs : Bases C.toChain}
     mem_univ y, fun f hf => absurd hf (hnone f), ?_, fun f hf => absurd hf (hnone f), ?_⟩
   · rintro p ⟨-, hpint, hpP⟩
     refine ⟨fun _ f hf => absurd hf (hnone f), fun _ => ?_⟩
-    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_subset_BIF _ _ hrel)⟩
+    exact ⟨interior_subset hpint, fun hrel => hpP (relInterior_subset_right _ _ hrel)⟩
   · intro p _ wv
     exact ⟨0, funext fun f => absurd f.2 (hnone f.1)⟩
 

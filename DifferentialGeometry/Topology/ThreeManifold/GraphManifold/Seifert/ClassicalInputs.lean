@@ -135,7 +135,7 @@ def TorusMappingClassLinear : Prop :=
 theorem torusUnit_surjective (h : TorusMatrixLinear) : Function.Surjective torusUnit :=
   fun A => ⟨linearTorusDiffeomorph A, Units.ext (h A)⟩
 
-theorem isotopic_iff_torusMatrix_eq (h : TorusMappingClassLinear)
+theorem isotopic_iff_torusMatrix_eq_of_torusMappingClassLinear (h : TorusMappingClassLinear)
     {φ ψ : Torus ≃ₘ⟮torusModel, torusModel⟯ Torus} :
     IsotopicDiffeomorph φ ψ ↔ torusMatrix φ = torusMatrix ψ := by
   refine ⟨torusMatrix_eq_of_isotopic, fun hm => ?_⟩

@@ -61,7 +61,7 @@ private lemma intrinsicPiece_differentiableAt
   have hu_cd : ContDiffOn ℝ ∞
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       ((extChartAt I α) '' chartLeviCivitaGoodSet (I := I) α) :=
-    u_contDiffOn_goodSet (I := I) α B
+    contDiffOn_chartESectionRepr_comp_extChartAt_symm_on_chartLeviCivitaGoodSet (I := I) α B
   have hu_diff : DifferentiableAt ℝ
       (chartESectionRepr (I := I) α B.toFun ∘ (extChartAt I α).symm)
       (extChartAt I α b) := by

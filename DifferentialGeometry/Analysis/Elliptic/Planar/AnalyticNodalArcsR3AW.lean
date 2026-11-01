@@ -11,7 +11,7 @@ open scoped Topology ContDiff
 
 namespace DifferentialGeometry.Analysis
 
-def IsNodalHalfArcsAt_R3AW (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
+def IsNodalHalfArcsAtWithC1Arcs (O : Set ℂ) (a : Fin 2 → Fin 2 → ℂ → ℝ) (w : ℂ → ℝ) (p : ℂ) : Prop :=
   ∃ k : ℕ, 1 ≤ k ∧ (∀ j < k, iteratedFDeriv ℝ j w p = 0) ∧ iteratedFDeriv ℝ k w p ≠ 0 ∧
     ∃ (V : Set ℂ) (T : ℂ ≃L[ℝ] ℂ) (lam θ₀ ρ : ℝ) (Γ : Fin (2 * k) → ℝ → ℂ),
       IsOpen V ∧ p ∈ V ∧ V ⊆ O ∧ 0 < lam ∧ 0 < ρ ∧
@@ -38,7 +38,7 @@ theorem nodal_half_arcs {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     {θ₀ A₀ : ℝ} (hA₀ : 0 < A₀)
     (hsin : ∀ t : ℝ, iteratedFDeriv ℝ k w p
       (fun _ => T (Complex.exp (((θ₀ + t : ℝ) : ℂ) * Complex.I))) = A₀ * Real.sin (k * t)) :
-    IsNodalHalfArcsAt_R3AW O a w p := by
+    IsNodalHalfArcsAtWithC1Arcs O a w p := by
   classical
   let u : ℂ → ℝ := fun y => w (p + T y)
   let Ω : Set ℂ := {y | p + T y ∈ O}
@@ -238,7 +238,7 @@ theorem nodal_half_arcs {O : Set ℂ} (hO : IsOpen O) {w : ℂ → ℝ}
     exact mul_ne_zero (pow_ne_zero _ hr.1.ne') hndeg huniq.symm
 
 theorem exists_regular_zero_near_of_nodal {O : Set ℂ} {a : Fin 2 → Fin 2 → ℂ → ℝ}
-    {w : ℂ → ℝ} {p : ℂ} (h : IsNodalHalfArcsAt_R3AW O a w p) {ε : ℝ} (hε : 0 < ε) :
+    {w : ℂ → ℝ} {p : ℂ} (h : IsNodalHalfArcsAtWithC1Arcs O a w p) {ε : ℝ} (hε : 0 < ε) :
     ∃ z ∈ O, z ≠ p ∧ dist z p < ε ∧ w z = 0 ∧ fderiv ℝ w z ≠ 0 := by
   obtain ⟨k, hk, -, -, V, T, lam, θ₀, ρ, Γ, hV, hpV, hVO, -, hρ, -, harc, -, hiff, hreg⟩ := h
   have m0 : Fin (2 * k) := ⟨0, by omega⟩

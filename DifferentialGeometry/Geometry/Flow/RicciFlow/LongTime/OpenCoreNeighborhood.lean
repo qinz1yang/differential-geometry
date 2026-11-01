@@ -84,7 +84,7 @@ theorem exists_small_bicollar {e : Torus → H.Carrier}
       ((d.restrictRadius r hr hrd).neighborhood : Set H.Carrier) ⊆ V :=
   SmoothTwoSidedCollar.exists_radius_restrictRadius_neighborhood_subset d hV heV
 
-theorem mem_openCoreImage_iff_CX1 (p : H.Carrier) :
+theorem mem_openCoreImage_iff (p : H.Carrier) :
     p ∈ T.inclusion '' (T.core.interior : Set T.core.Carrier) ↔
       ∀ i, p ∉ range (T.cuspMap i) := by
   constructor
@@ -135,7 +135,7 @@ theorem exists_core_cusp_bicollar (i : Fin T.count) :
     hd (p.1, ⟨p.2.val, (Ioo_subset_Ioo (neg_le_neg hrd) hrd) p.2.property⟩) hp
   refine ⟨c, hpos, ?_, fun _ hx => (hsmall hx).1⟩
   intro p hp
-  rw [mem_openCoreImage_iff_CX1]
+  rw [mem_openCoreImage_iff]
   intro j hj
   by_cases hji : j = i
   · subst j

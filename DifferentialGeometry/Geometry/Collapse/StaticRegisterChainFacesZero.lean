@@ -33,7 +33,7 @@ theorem frontier_zeroUnion_eq (hεr : εr < 1 / 2) :
   exact (frontier_disjoint_iUnion (fun k : S.ZeroIdx74 => S.zeroDom74 k) hcl
     (fun k k' hkk => S.chain.toGaf02ChainE.disjoint hεr hkk)).2
 
-theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
+theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
     {x : M.X}
     (hx : x ∈ frontier S.chain.zeroUnion) :
     ∃ (i : Fin zero.rows.count) (Fm : ModelBoundaryFace (zero.rows.piece i)),
@@ -51,7 +51,7 @@ theorem exists_zeroFace_of_frontier (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit
   obtain ⟨p, hp, hpx⟩ := hxb
   exact ⟨σ.symm k, Component.of hp, p, mem_connectedComponentIn hp, hpx⟩
 
-theorem frontier_of_zeroFace (hεr : εr < 1 / 2) (zero : ZSP02SmoothExit74 S)
+theorem frontier_of_zeroFace (hεr : εr < 1 / 2) (zero : ZeroDomainExit S)
     (i : Fin zero.rows.count) (Fm : ModelBoundaryFace (zero.rows.piece i)) {x : M.X}
     (hx : M.ψ x ∈ (zero.rows.piece i).map '' Fm.1) :
     x ∈ frontier S.chain.zeroUnion := by

@@ -351,7 +351,7 @@ private local instance : NeZero (Module.finrank ℝ ThreeSpace) := ⟨by simp⟩
 private local instance (V : TopologicalSpace.Opens ThreeSpace) : SigmaCompactSpace V :=
   isSigmaCompact_iff_sigmaCompactSpace.mp
     (DifferentialGeometry.Geometry.isSigmaCompact_of_isOpen ThreeModel V.isOpen)
-theorem window_scalar_eq_of_scaled_inner
+theorem metricScalarAt_eq_div_of_scaled_inner
     {N : Type*} [TopologicalSpace N] [ChartedSpace ThreeSpace N]
     [IsManifold ThreeModel ∞ N] [T2Space N]
     {D : ℝ} (gW : SmoothRiemannianMetric ThreeModel (standardCapWindow D))
@@ -431,7 +431,7 @@ theorem exists_uniform_window_image_scalar_lower_bound_of_scaled_pullback :
   intro E H M N _ _ _ _ _ I _ _ _ _ _ _ _ _ _ g x₀ δ k d A hA D m ε w hε hm
     h J hJ q hq hinner x hx
   have hb := hbound w hε hm x hx
-  rw [window_scalar_eq_of_scaled_inner w.windowMetric h J hJ hq hinner x] at hb
+  rw [metricScalarAt_eq_div_of_scaled_inner w.windowMetric h J hJ hq hinner x] at hb
   have hh := (le_div_iff₀ hq).mp hb
   linarith
 
@@ -494,7 +494,7 @@ theorem exists_uniform_window_image_scalar_bound_of_scaled_pullback :
   intro E H M N _ _ _ _ _ I _ _ _ _ _ _ _ _ _ g x₀ δ k d A hA D m ε w hε hm
     h J hJ q hq hinner x hx
   have hb := hbound w hε hm x hx
-  rw [window_scalar_eq_of_scaled_inner w.windowMetric h J hJ hq hinner x,
+  rw [metricScalarAt_eq_div_of_scaled_inner w.windowMetric h J hJ hq hinner x,
     abs_div, abs_of_pos hq] at hb
   exact (div_le_iff₀ hq).mp hb
 

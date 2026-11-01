@@ -51,7 +51,7 @@ open DifferentialGeometry.RicciFlow
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem contMDiffWithinAt_curriedSection_prod_ofOrder {N : WithTop ℕ∞} {n : ℕ}
+theorem contMDiffWithinAt_tensor0SCurry_prod {N : WithTop ℕ∞} {n : ℕ}
     {s : Set (M × ℝ)} {p₀ : M × ℝ}
     (T : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace (n + 1) I p.1)
     (hT : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
@@ -171,7 +171,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder {N : WithTop ℕ∞
       rw [huniq]
       rfl
   | n + 1, s, p₀, T, hT, v, hv => by
-    have hCurry := contMDiffWithinAt_curriedSection_prod_ofOrder (I := I) (M := M) T hT
+    have hCurry := contMDiffWithinAt_tensor0SCurry_prod (I := I) (M := M) T hT
     have hApplied : ContMDiffWithinAt (I.prod 𝓘(ℝ, ℝ))
         (I.prod 𝓘(ℝ, Tensor0SBundle.Tensor0SModel n ℝ E)) N
         (fun p : M × ℝ =>
@@ -211,7 +211,7 @@ private theorem contMDiffWithinAt_section_apply_prod_ofOrder {N : WithTop ℕ∞
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder
+theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_of_order_le
     {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ} :
     ∀ (n : ℕ)
@@ -327,7 +327,7 @@ theorem chartTensorInnerPointwise_0s_jointContMDiffOn_args_ofOrder
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] [BoundarylessManifold I M]
     [T2Space M] [SigmaCompactSpace M] in
-theorem loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder
+theorem loweredCompose_zero_basis_eval_jointContMDiffOn_of_order_le
     {N : WithTop ℕ∞} (hN : N ≤ (∞ : WithTop ℕ∞))
     (g : SmoothRiemannianMetric I M) (α : M) {T : ℝ}
     (Tval : ∀ p : M × ℝ, Tensor0SBundle.Tensor0SSpace 2 I p.1)
@@ -468,7 +468,7 @@ theorem tensorInnerPointwise_pair_section_jointContMDiffOn
           (loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 ((A p.2).toFun p.1))
             (fun k : Fin (0 + 2) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) :=
-    fun φ => loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder (I := I) (M := M) hN g₀ α
+    fun φ => loweredCompose_zero_basis_eval_jointContMDiffOn_of_order_le (I := I) (M := M) hN g₀ α
       (fun p => (A p.2).toSection p.1 (ContinuousMultilinearMap.constOfIsEmpty ℝ
         (fun _ : Fin 0 => TangentSpace I p.1) (1 : ℝ)))
       (fun p => (A p.2).toFun p.1) (harmOf A) (hTvalOf A hA) φ
@@ -478,7 +478,7 @@ theorem tensorInnerPointwise_pair_section_jointContMDiffOn
           (loweredCompose (I := I) (M := M) g₀ 0 2 α p.1 ((B p.2).toFun p.1))
             (fun k : Fin (0 + 2) => (DifferentialGeometry.Tensor.Coordinates.chartModelBasis E) (φ k)))
         ((chartAt H α).source ×ˢ Set.Icc (0 : ℝ) T) :=
-    fun φ => loweredCompose_zero_basis_eval_jointContMDiffOn_ofOrder (I := I) (M := M) hN g₀ α
+    fun φ => loweredCompose_zero_basis_eval_jointContMDiffOn_of_order_le (I := I) (M := M) hN g₀ α
       (fun p => (B p.2).toSection p.1 (ContinuousMultilinearMap.constOfIsEmpty ℝ
         (fun _ : Fin 0 => TangentSpace I p.1) (1 : ℝ)))
       (fun p => (B p.2).toFun p.1) (harmOf B) (hTvalOf B hB) φ

@@ -166,7 +166,7 @@ lemma rm04Comp_ortho_eq_rm
     funext p
     fin_cases p <;> rfl
   rw [hvec]
-  have hkn := solution_rm04_kn_field (I := I) S t x hdim (f (I0 0)) (f (I0 1))
+  have hkn := solution_metricRm04_eq_kulkarni_of_finrank_three (I := I) S t x hdim (f (I0 0)) (f (I0 1))
     (f (I0 2)) (f (I0 3))
   have hsc : S.scalar t x =
       sc (fun i j : Fin 3 => S.ricciAt t x (vec2 (I := I) (f i) (f j))) := by
@@ -470,7 +470,7 @@ private lemma sum_comp_perm
   exact Fintype.sum_equiv e (fun J => F (fun p : Fin 4 => J (σ p))) (fun J => F J)
     (by intro J; rfl)
 
-lemma sum6_relabel
+lemma sixfold_sum_reindex
     (F : Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → Fin 3 → ℝ) :
     (∑ j0 : Fin 3, ∑ j1 : Fin 3, ∑ j2 : Fin 3, ∑ j3 : Fin 3,
         ∑ E : Fin 3, ∑ F0 : Fin 3, F j0 j1 j2 j3 E F0) =
@@ -795,7 +795,7 @@ private lemma uhlenbeckPair_ginv
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d := by
-            rw [sum6_relabel (fun j0 j1 j2 j3 E F0 =>
+            rw [sixfold_sum_reindex (fun j0 j1 j2 j3 E F0 =>
               S.base.rm04 t x (vec4 (I := I) (f j0) (f j1) (f j2) (f j3)) *
                 P j0 a * P j2 b *
                 S.base.rm04 t x (vec4 (I := I) (f E) (f j1) (f F0) (f j3)) * P E c * P F0 d)]

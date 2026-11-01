@@ -12,7 +12,7 @@ namespace DifferentialGeometry
 namespace Analysis
 namespace HeatEquation
 
-lemma one_add_pow_mul_resolvent_pow_cancel
+lemma pow_mul_pow_mul_eq_of_mul_eq_one
     (r lam x : ℝ) (k : ℕ) (h : r * (1 + lam) = 1) :
     (1 + lam) ^ k * x * r ^ k = x := by
   have hpow : (1 + lam) ^ k * r ^ k = 1 := by
@@ -146,7 +146,7 @@ theorem exists_iteratedResolventL2_preimage_of_weighted_coeff_summable
   calc
     (b.repr v) i * i.1.val ^ k = c i * i.1.val ^ k :=
       congrArg (fun z => z * i.1.val ^ k) (hv_coeff i)
-    _ = (b.repr u) i := one_add_pow_mul_resolvent_pow_cancel i.1.val
+    _ = (b.repr u) i := pow_mul_pow_mul_eq_of_mul_eq_one i.1.val
       (EigenIdx.lambda (I := I) (M := M) i) ((b.repr u) i) k
       (resolventEigenvalue_mul_one_add_laplacianEigenvalue (I := I) (M := M) g i)
 

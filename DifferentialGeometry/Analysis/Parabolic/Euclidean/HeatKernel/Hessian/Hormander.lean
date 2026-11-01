@@ -405,7 +405,7 @@ theorem heatD2_space_diff {t : ℝ} (ht : 0 < t) (h v w : V) :
       simp only [μ, setIntegral_const]
       rw [Real.volume_real_Ioc_of_le (by norm_num), sub_zero, one_smul]
     _ ≤ ‖h‖ * ‖v‖ * ‖w‖ * t⁻¹ * (heatScale t)⁻¹ * heatC3 V :=
-      integral_norm_D3 ht h v w
+      integral_norm_heatD3_le ht h v w
 
 end FarSpace
 
@@ -527,7 +527,7 @@ theorem heatD2_time_diff {t a : ℝ} (hta : |a| < t) (v w : V) :
       _ ≤ |a| *
           (‖v‖ * ‖w‖ * ((t - s * a) ^ 2)⁻¹ * heatC2Dt V) := by
         exact mul_le_mul_of_nonneg_left
-          (integral_norm_D2Dt (hslice_pos s hs) v w) (abs_nonneg a)
+          (integral_norm_heatD2Dt_le (hslice_pos s hs) v w) (abs_nonneg a)
       _ ≤ |a| * (‖v‖ * ‖w‖ * (d ^ 2)⁻¹ * heatC2Dt V) := by
         gcongr
         exact heatC2Dt_nonneg

@@ -82,7 +82,7 @@ def modelVia (Q : SelectedSmoothCore74.{u, v} A) (ι : X → W.Carrier)
   | .closed S Qm metric nonneg ident be =>
       .inr ⟨⟨S.toPieceVia ι hι hιb hιi Ψ, be, Qm, metric, nonneg, ident⟩, rfl⟩
 
-theorem modelVia_isRight_iff_OBD {Q : SelectedSmoothCore74.{u, v} A} (ι : X → W.Carrier)
+theorem modelVia_isRight_iff_isClosed {Q : SelectedSmoothCore74.{u, v} A} (ι : X → W.Carrier)
     (hι : ContMDiff (𝓡 3) W.model ∞ ι) (hιb : ∀ x, Bijective (mfderiv (𝓡 3) W.model ι x))
     (hιi : Injective ι) (Ψ : W.Carrier ≃ₘ⟮W.model, W.model⟯ W.Carrier) :
     (Q.modelVia ι hι hιb hιi Ψ).isRight = true ↔ Q.IsClosed := by

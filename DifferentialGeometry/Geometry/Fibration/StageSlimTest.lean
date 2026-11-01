@@ -34,7 +34,7 @@ variable (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s
   (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V)
 
 open Classical in
-theorem sgpFullGraph_blockRestrict_GAF3 (i : L.slim.finite_centres.toFinset)
+theorem sgpFullGraph_blockRestrict_eq (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (u : ℝ) :
     blockRestrict (cgpQ3Tags L Z) (sgpFullGraph L Z i sgn c zsgn zc u) =
       sgpFullGraph L Z i sgn c zsgn zc u := by
@@ -54,7 +54,7 @@ theorem range_fderiv_sgpFullGraph_le (i : L.slim.finite_centres.toFinset)
     (sgn c zsgn zc : X → ℝ) (a : ℝ) :
     (fderiv ℝ (sgpFullGraph L Z i sgn c zsgn zc) a).range ≤ gafStageQ L Z 2 := by
   classical
-  exact range_fderiv_le_range_blockRestrict _ _ (sgpFullGraph_blockRestrict_GAF3 L Z i sgn c
+  exact range_fderiv_le_range_blockRestrict _ _ (sgpFullGraph_blockRestrict_eq L Z i sgn c
     zsgn zc) a
 
 end Model

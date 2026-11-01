@@ -386,10 +386,10 @@ theorem cutoff_deriv (st : Fin 3) (p : W.Carrier) :
   fin_cases st
   · exact C.cutoff_deriv_zero p
   · change DifferentiableAt ℝ _ (C.g₁ p) ∧ ‖fderiv ℝ _ (C.g₁ p)‖ ≤ _
-    rw [C.g₁_apply_V2_BAUGD]
+    rw [C.g₁_apply_of_augmentedPlane]
     exact C.cutoff_deriv_one p
   · change DifferentiableAt ℝ _ (C.g₂ p) ∧ ‖fderiv ℝ _ (C.g₂ p)‖ ≤ _
-    rw [C.g₂_apply_V2_BAUGD, C.g₁_apply_V2_BAUGD]
+    rw [C.g₂_apply_of_augmentedPlane, C.g₁_apply_of_augmentedPlane]
     exact C.cutoff_deriv_two p
 
 end BoundaryGaf02Chain

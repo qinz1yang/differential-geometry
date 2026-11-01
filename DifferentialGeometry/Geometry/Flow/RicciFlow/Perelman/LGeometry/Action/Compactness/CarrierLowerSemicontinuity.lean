@@ -174,7 +174,7 @@ theorem lRegularizedAction_lim_compact_of_carrier
     filter_upwards [hA, hB] with n hn hpn
     rw [hsplit n] at hn
     linarith
-  have hsum := liminf_add_tendsto hkin hkin_lo hkin_hi hpot
+  have hsum := add_le_liminf_add_of_tendsto hkin hkin_lo hkin_hi hpot
   have hseq : (fun n ↦ kin n + pot n) =
       (fun n ↦ lRegularizedAction S T (alpha n) a b) := by
     funext n

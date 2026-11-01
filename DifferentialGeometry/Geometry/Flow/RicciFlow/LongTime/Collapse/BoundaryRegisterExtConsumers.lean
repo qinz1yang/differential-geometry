@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExt
 import DifferentialGeometry.Geometry.Fibration.StageChainERow
 import DifferentialGeometry.Geometry.Collapse.BoundaryRegisterExtConsumers
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBSTD1
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryEarlyThresholdsBFRZ
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.BoundaryRegisterExt
 
 set_option autoImplicit false

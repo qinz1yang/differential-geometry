@@ -102,10 +102,10 @@ private theorem pieceData_of_window {first last fst : Fin (H.eventCount + 1)} (h
     exact heq ⟨j.val, hlo'.trans j.property.1, j.property.2.trans hhi'⟩ ht'
   · intro j hj
     have hy0 : 0 ≤ y := (W.nonneg.trans ha').trans (ha'x.trans hxy.le)
-    exact ObservedHistory.le_of_mem_stageDomain hdown hj (by nlinarith)
+    exact ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hdown hj (by nlinarith)
   · intro j hj
     have hx0' : 0 ≤ a' := W.nonneg.trans ha'
-    exact ObservedHistory.le_of_mem_stageDomain hj hup (by nlinarith)
+    exact ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hj hup (by nlinarith)
 
 private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : ℝ}
     (hT : T ∈ H.stageDomain last) (hvf : H.time fst < T - v ^ 2) (hb : 0 ≤ b)
@@ -124,7 +124,7 @@ private theorem exists_stage_of_le {fst last : Fin (H.eventCount + 1)} {T v b : 
   have hmem : T - b ^ 2 ∈ Icc (0 : ℝ) H.horizon :=
     ⟨(H.time_nonneg fst).trans htime.le, by nlinarith [sq_nonneg b]⟩
   refine ⟨_, H.activeStage_mem ⟨_, hmem⟩, ?_⟩
-  exact ObservedHistory.le_of_mem_stageDomain (H.time_mem_stageDomain fst)
+  exact ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le (H.time_mem_stageDomain fst)
     (H.activeStage_mem ⟨_, hmem⟩) htime.le
 
 private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first ≤ last)
@@ -174,8 +174,8 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
       exact heq₀
     refine pieceData_of_window hfst hlo₀ le_rfl W₀ _ (fun t ht => hgeo₀ t (hsubJ ht)) heq hxy
       ha₀.le hx (fun h => h) hb'y hb'b.le (by linarith) hb'b
-      (ObservedHistory.le_of_mem_stageDomain W₀.lower hlo'm (by nlinarith))
-      le_rfl (ObservedHistory.le_of_mem_stageDomain hlo'm hT (by nlinarith)) hfst'
+      (ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le W₀.lower hlo'm (by nlinarith))
+      le_rfl (ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hT (by nlinarith)) hfst'
       (by simpa using hT) hlo'm
   · obtain ⟨lo, hi, hlo, hhi, W, hsW, -, γ, hγ, heqW⟩ := hgeo.2.2.1 s ⟨hs0, hs.2.trans_lt hv₂⟩
     refine ⟨Ioo W.a W.b, isOpen_Ioo, hsW, fun x y hxy hU hI => ?_⟩
@@ -195,9 +195,9 @@ private theorem exists_cover {first last : Fin (H.eventCount + 1)} (hle : first 
     have hhi'm := H.activeStage_mem ⟨_, hmem⟩
     refine pieceData_of_window hfst hlo hhi W γ hγ heqW hxy (by linarith) (by linarith)
       (fun _ => by linarith) hb'y hb'b.le (by linarith) hb'b
-      (ObservedHistory.le_of_mem_stageDomain W.lower hlo'm (by nlinarith [W.nonneg]))
-      (ObservedHistory.le_of_mem_stageDomain hhi'm W.upper (by nlinarith [W.nonneg]))
-      (ObservedHistory.le_of_mem_stageDomain hlo'm hhi'm (by nlinarith [W.nonneg]))
+      (ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le W.lower hlo'm (by nlinarith [W.nonneg]))
+      (ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hhi'm W.upper (by nlinarith [W.nonneg]))
+      (ObservedHistory.stageIndex_le_of_mem_stageDomain_of_le hlo'm hhi'm (by nlinarith [W.nonneg]))
       hfst' hhi'm hlo'm
 
 private theorem mem_Ioo_of_mem_stageDomain {j : Fin (H.eventCount + 1)} {t : ℝ}

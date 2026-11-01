@@ -33,30 +33,30 @@ variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
   (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (hK : 5 ≤ K)
 
-theorem hrankAt3_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem corner_rank_and_descent (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (rims : JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       (S.rows3At B hT hεr A hK hNb hcw Htail)) :
     ∀ e, ∃ Kr : CornerRank74 (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims e,
       Nonempty (CornerDescended74 Kr) := fun e => by
-  obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := S.hprim_at_JN74 B hT hεr A hK hNb hcw Htail e
+  obtain ⟨b, U, heU, hb, hbreg, hCU, hN⟩ := S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail e
   exact StageCutRows74.cornerRankDescended_of_prim
-    (S.zeroFace_slim_relInt_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr)) e
+    (S.zero_piece_boundary_slim_relInt B hT hεr A (S.zsp02SmoothExit74 hεr)) e
     (S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl
       (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims e) b U heU hb hbreg hCU hN
 
 open Classical in
-def cornersAt3_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+def cornerCutFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
     (rims : JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       (S.rows3At B hT hεr A hK hNb hcw Htail)) :
     CornerCutFacts74 (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims where
   descent := fun e => S.cornerDescent_at3 B hT hεr A hK _ _ _ rfl
     (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts rims e
-  rank := fun e => (S.hrankAt3_JN74 B hT hεr A hK hNb hcw Htail rims e).choose
-  descended := fun e => (S.hrankAt3_JN74 B hT hεr A hK hNb hcw Htail rims e).choose_spec.some
+  rank := fun e => (S.corner_rank_and_descent B hT hεr A hK hNb hcw Htail rims e).choose
+  descended := fun e => (S.corner_rank_and_descent B hT hεr A hK hNb hcw Htail rims e).choose_spec.some
 
-def rimsAt3_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+def junctionRimFacts (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     JunctionRimFacts74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut
       (S.rows3At B hT hεr A hK hNb hcw Htail) :=
@@ -66,20 +66,20 @@ def rimsAt3_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
       (S.cut_M₃_eq_circleRegion B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw))
     hNb hcw (S.rows3At B hT hεr A hK hNb hcw Htail) rfl
     (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts
-    (S.hprim_at_JN74 B hT hεr A hK hNb hcw Htail))
+    (S.edge_end_has_local_model B hT hεr A hK hNb hcw Htail))
 
-def geometryAt3_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+def stageCutGeometry (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     StageCutGeometry74 (S.stagesAtZ B hT hεr A).A (S.stagesAtZ B hT hεr A).cut where
   rows := S.rows3At B hT hεr A hK hNb hcw Htail
-  cover := S.cover_at_OCL B hT hεr A (S.zsp02SmoothExit74 hεr)
+  cover := S.cut_cover_facts B hT hεr A (S.zsp02SmoothExit74 hεr)
     (S.goodCut_edgeSet_eq B hT hεr hNb hcw)
   faces := (S.facesAt3 B hT hεr A hK hNb hcw Htail).facts
-  rims := S.rimsAt3_JN74 B hT hεr A hK hNb hcw Htail
-  corners := S.cornersAt3_JN74 B hT hεr A hK hNb hcw Htail
-    (S.rimsAt3_JN74 B hT hεr A hK hNb hcw Htail)
+  rims := S.junctionRimFacts B hT hεr A hK hNb hcw Htail
+  corners := S.cornerCutFacts B hT hεr A hK hNb hcw Htail
+    (S.junctionRimFacts B hT hεr A hK hNb hcw Htail)
 
-theorem fdc04_finite_lists_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem circle_base_and_M₃_finite_decompositions (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     (∃ (m : ℕ) (Bc : Fin m → Set (S.rows3At B hT hεr A hK hNb hcw Htail).circle.Base),
       (∀ i, IsCompact (Bc i)) ∧ (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
@@ -87,20 +87,20 @@ theorem fdc04_finite_lists_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (∃ (m : ℕ) (Bm : Fin m → Set W.Carrier), (∀ i, IsCompact (Bm i)) ∧
       (∀ i, IsConnected (Bm i)) ∧ Pairwise (Disjoint on Bm) ∧
       (S.stagesAtZ B hT hεr A).cut.M₃ = ⋃ i, Bm i) :=
-  (S.geometryAt3_JN74 B hT hεr A hK hNb hcw Htail).finite_lists
+  (S.stageCutGeometry B hT hεr A hK hNb hcw Htail).finite_lists
 
 include A hK in
-theorem fdc04_finite_M₃_chain_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem finite_M₃_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     ∃ (m : ℕ) (Bm : Fin m → Set M.X), (∀ i, IsCompact (Bm i)) ∧ (∀ i, IsConnected (Bm i)) ∧
       Pairwise (Disjoint on Bm) ∧ (S.goodCut B hT hεr).M₃ = ⋃ i, Bm i := by
   obtain ⟨m, Bm, hc, hco, hd, hu⟩ :=
-    (S.fdc04_finite_lists_at_OCL_JN74 B hT hεr A hK hNb hcw Htail).2
+    (S.circle_base_and_M₃_finite_decompositions B hT hεr A hK hNb hcw Htail).2
   have hψ : Continuous (M.ψ.symm : W.Carrier → M.X) := M.ψ.symm.continuous
   refine ⟨m, fun i => (M.ψ.symm : W.Carrier → M.X) '' Bm i, fun i => (hc i).image hψ,
     fun i => (hco i).image _ hψ.continuousOn, fun i i' hii' => ?_, ?_⟩
   · exact (Set.disjoint_image_iff M.ψ.symm.injective).2 (hd hii')
-  · rw [← image_iUnion, ← hu, S.cut_M₃_at_JN74 B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw]
+  · rw [← image_iUnion, ← hu, S.cut_M₃_eq_image B hT hεr A (S.zsp02SmoothExit74 hεr) hNb hcw]
     ext x
     constructor
     · intro hx
@@ -109,13 +109,13 @@ theorem fdc04_finite_M₃_chain_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = m
       simpa using hy
 
 include A hK in
-theorem fdc04_finite_C₁_chain_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
+theorem finite_C₁_decomposition (hNb : T.Nb = maxNb) (hcw : T.cw = maxCw)
     (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr)) :
     ∃ (m : ℕ) (Bc : Fin m → Set S.blockSpace), (∀ i, IsCompact (Bc i)) ∧
       (∀ i, IsConnected (Bc i)) ∧ Pairwise (Disjoint on Bc) ∧
       (S.goodCut B hT hεr).C₁ = ⋃ i, Bc i := by
   obtain ⟨m, Bc, hc, hco, hd, hu⟩ :=
-    (S.fdc04_finite_lists_at_OCL_JN74 B hT hεr A hK hNb hcw Htail).1
+    (S.circle_base_and_M₃_finite_decompositions B hT hεr A hK hNb hcw Htail).1
   let j : (S.rows3At B hT hεr A hK hNb hcw Htail).circle.Base → S.blockSpace :=
     fun c => (S.stagesAtZ B hT hεr A).ιcircle c.1
   have hjc : Continuous j := (S.stagesAtZ B hT hεr A).circle_ident.emb.continuous.comp
@@ -138,10 +138,10 @@ theorem fdc04_finite_C₁_chain_at_OCL_JN74 (hNb : T.Nb = maxNb) (hcw : T.cw = m
 
 end At
 
-theorem fdc04_fc39_finite_final_at_OCL_JN74 (S : ClosedChainEZRowsSource K R M δ εr Λz)
+theorem stage_row_closed_rows_and_finite_decomposition (S : ClosedChainEZRowsSource K R M δ εr Λz)
     (B : ClosedBases74 S) (N : ClosedRowsNumericsAt74 S) (hK : 5 ≤ K) (A : SmoothStageBases74 S)
     (Htail : ClosedFdcFacts74 (S.goodCut B N.strategy_below N.eps_lt)) :
-    type_of% (S.fdc04_row_complete_at_OCL_FD4 B N hK A Htail) ∧
+    type_of% (S.stage_row_and_cut_cover B N hK A Htail) ∧
       (∃ Rw : Rows W (BoundaryTori.empty W),
         ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
         Nonempty (StrongCertificate W (BoundaryTori.empty W))) ∧
@@ -151,14 +151,14 @@ theorem fdc04_fc39_finite_final_at_OCL_JN74 (S : ClosedChainEZRowsSource K R M �
       (∃ (m : ℕ) (Bm : Fin m → Set M.X), (∀ i, IsCompact (Bm i)) ∧
         (∀ i, IsConnected (Bm i)) ∧ Pairwise (Disjoint on Bm) ∧
         (S.goodCut B N.strategy_below N.eps_lt).M₃ = ⋃ i, Bm i) :=
-  ⟨S.fdc04_row_complete_at_OCL_FD4 B N hK A Htail,
-    S.closed_rows_gate_final_OCL B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail,
-    S.fdc04_finite_C₁_chain_at_OCL_JN74 B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail,
-    S.fdc04_finite_M₃_chain_at_OCL_JN74 B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
+  ⟨S.stage_row_and_cut_cover B N hK A Htail,
+    S.closed_rows_and_certificate B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail,
+    S.finite_C₁_decomposition B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail,
+    S.finite_M₃_decomposition B N.strategy_below N.eps_lt A hK N.nb_eq N.cw_eq Htail⟩
 
 end ClosedChainEZRowsSource
 
-theorem register_yields_fdc04_fc39_finite_final_JN74 (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem exists_register_with_finite_decomposition (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -169,7 +169,7 @@ theorem register_yields_fdc04_fc39_finite_final_JN74 (K : ℕ) (hK : 10 ≤ K) (
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∃ Hm : ∀ B : ClosedBases74 S,
               ClosedFdcMemberFacts74 S B, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S),
-              type_of% (S.fdc04_row_complete_at_OCL_FD4 B N (le_trans (by norm_num) hK) Ab
+              type_of% (S.stage_row_and_cut_cover B N (le_trans (by norm_num) hK) Ab
                 ((Hm B).facts _)) ∧
               (∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),
                 ClosedRowsLinkAt S B (S.goodCut B N.strategy_below N.eps_lt) Rw ∧
@@ -185,7 +185,7 @@ theorem register_yields_fdc04_fc39_finite_final_JN74 (K : ℕ) (hK : 10 ≤ K) (
       ⟨h3.1, h3.2.1, h3.2.2.imp fun n hn m hm => (hn m hm).imp fun M h4 =>
         ⟨h4.1, fun x₀ => (h4.2 x₀).imp fun S h5 =>
           ⟨h5.1, h5.2.1.elim fun N => ⟨N, h5.2.2, fun B Ab =>
-            S.fdc04_fc39_finite_final_at_OCL_JN74 B N (le_trans (by norm_num) hK) Ab
+            S.stage_row_closed_rows_and_finite_decomposition B N (le_trans (by norm_num) hK) Ab
               ((h5.2.2 B).facts _)⟩⟩⟩⟩
 
 end DifferentialGeometry.Geometry.Collapse

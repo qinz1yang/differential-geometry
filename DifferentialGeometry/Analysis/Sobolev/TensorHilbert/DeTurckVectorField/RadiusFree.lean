@@ -1145,7 +1145,7 @@ theorem deTurckVectorFieldCovector_lowOrder_iteratedCovGrad_norm_sq_le
         rw [Finset.sum_mul]
 
 omit [SigmaCompactSpace M] in
-lemma exists_riemannianFiberNormSq_connectionDifference_topsep_rf
+lemma exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGrad_add_antidiagonalTupleGridWindow
     (g₀ : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Ktop : ℝ, 0 ≤ Ktop ∧ ∃ Kc : ℕ → ℝ, (∀ l, 0 ≤ Kc l) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1240,7 +1240,7 @@ theorem connectionDifference_L2_topsep_rf
               ‖iteratedCovGrad (I := I) g₀ 0 2 j P‖ ^ 2) := by
   classical
   obtain ⟨Ktop_pt, hKtop_pt_nn, Kc_pt, hKc_pt_nn, hpt⟩ :=
-    exists_riemannianFiberNormSq_connectionDifference_topsep_rf (I := I) (M := M) g₀ hδ₀
+    exists_riemannianFiberNormSq_connectionDifferenceSection_le_iteratedCovGrad_add_antidiagonalTupleGridWindow (I := I) (M := M) g₀ hδ₀
   obtain ⟨K_rf, hK_rf_nn, hK_rf⟩ :=
     antidiagonalTupleGrid_integral_radiusFree (I := I) (M := M) g₀ hΛ₀0
   refine ⟨Ktop_pt, hKtop_pt_nn,
@@ -1756,7 +1756,7 @@ theorem deTurckVectorFieldCovector_iteratedCovGrad_norm_sq_topOrderSeparated
             Kwin n *
               ∑ k ∈ Finset.range (n + 2), K_rf k) * (1 + S') := by ring
 
-lemma riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf
+lemma exists_riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovector_le_antidiagonalTupleGridWindow
     (g₀ g_bg : SmoothRiemannianMetric I M) {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
     ∃ Kwo : ℕ → ℝ, (∀ n, 0 ≤ Kwo n) ∧
       ∀ (g₁ : SmoothRiemannianMetric I M) (P : SmoothCcTensor g₀ 0 2)
@@ -1802,7 +1802,7 @@ private lemma wCA_wOmega_twoTerm_radiusFree
               ((iteratedCovGrad (I := I) g₀ 0 2 j P).toSection x)) (i + 3) := by
   classical
   obtain ⟨Ccd, hCcd_nn, hcd⟩ := riemannianFiberNormSq_iteratedCovGrad_connectionDifferenceSection_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ hδ₀
-  obtain ⟨Kwo, hKwo_nn, hwo⟩ := riemannianFiberNormSq_iteratedCovGrad_wOmega_antidiagonalTupleGridWindow_rf (I := I) (M := M) g₀ g_bg hδ₀
+  obtain ⟨Kwo, hKwo_nn, hwo⟩ := exists_riemannianFiberNormSq_iteratedCovGrad_deTurckVectorFieldCovector_le_antidiagonalTupleGridWindow (I := I) (M := M) g₀ g_bg hδ₀
   refine ⟨fun i => ∑ n ∈ Finset.range (i + 1), ∑ l ∈ Finset.range (i + 1),
       Ccd n * Kwo l * Combinatorics.antidiagonalTupleGridWindowMulConst (n + 1) (l + 1),
     fun i => Finset.sum_nonneg (fun n _ => Finset.sum_nonneg (fun l _ =>

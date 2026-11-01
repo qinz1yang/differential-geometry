@@ -20,7 +20,7 @@ namespace StageCutRows74
 
 variable {A : SmoothStageGeometry74 W E} {D : StageCutChoice74 A} (R : StageCutRows74 A D)
 
-theorem localFaces_corner_OBDe (F : JunctionFaceFacts74 A D R)
+theorem localFaces_corner_of_neighbourSet (F : JunctionFaceFacts74 A D R)
     (cov : CutCoverFacts74 A D)
     (hKR : ∀ F : NeighbourFace A.zero A.cusp, neighbourSet F ∩ D.slimSet ⊆
       relInt (regionM1 A.zero A.cusp) D.slimSet)
@@ -90,7 +90,7 @@ theorem localFaces_corner_OBDe (F : JunctionFaceFacts74 A D R)
       (∀ y ∈ O, y ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) y) ∧
       ∀ y ∈ O, R.slimPieces.residualFn (F.horizontal e) y = 0 →
         y ∈ R.slimPieces.residualSet (F.horizontal e) :=
-    fun x hx => exists_faceModel_OBDe R cov F hKR (F.horizontal e) hx
+    fun x hx => exists_faceModel_of_neighbourSet R cov F hKR (F.horizontal e) hx
   let P : Set W.Carrier := {z | z ∈ (R.slimPieces.residualNear (F.horizontal e) : Set W.Carrier) ∧
     (z ∈ D.M₂ ↔ 0 ≤ R.slimPieces.residualFn (F.horizontal e) z) ∧
     (R.slimPieces.residualFn (F.horizontal e) z = 0 →

@@ -125,7 +125,7 @@ theorem circle_test_at_scale
           isMetricNorm_of_riemannianBundle gR
         intrinsicGeodesic gR hnR x (R • w₀) (dist x z) = z) :
     ‖ρ j • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w₀ -
-      (ρ j / dist x z) • (circleRaw_KA3_BAUGP P j z - circleRaw_KA3_BAUGP P j x)‖ < γ := by
+      (ρ j / dist x z) • (circleRawCoord P j z - circleRawCoord P j x)‖ < γ := by
   have hrj := hρ j
   have htest := (P.circleAdapted j hj).test
   have hgj := hgeo (ρ j) hrj
@@ -141,7 +141,7 @@ theorem circle_test_at_scale
     rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
-  rw [circleRaw_KA3_eq_BAUGP P hj, circleRaw_KA3_eq_BAUGP P hj]
+  rw [circleRawCoord_eq_of_mem_centres P hj, circleRawCoord_eq_of_mem_centres P hj]
   have hlin : mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x (ρ j • w₀) =
       ρ j • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w₀ := map_smul _ _ _
   have hinv : ((ρ j)⁻¹ * dist x z)⁻¹ = ρ j / dist x z := by
@@ -172,7 +172,7 @@ theorem edge_test_at_scale
           isMetricNorm_of_riemannianBundle gR
         intrinsicGeodesic gR hnR x (R • w₀) (dist x x') = x') :
     |ρ j * mvfderiv 𝓘(ℝ, E3) (L.edgeB.coord j) x w₀ -
-      ρ j / dist x x' * (edgeRaw_KA3_BAUGP L j x' - edgeRaw_KA3_BAUGP L j x)| < σc := by
+      ρ j / dist x x' * (edgeRawCoord L j x' - edgeRawCoord L j x)| < σc := by
   have hrj := hρ j
   have hgj := hgeo (ρ j) hrj
   have hxR : (ρ j)⁻¹ * dist x j < 100 * Δ := by
@@ -189,7 +189,7 @@ theorem edge_test_at_scale
     rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hcen := L.edgeB.chart_center j hj
-  unfold EdgeFamilyOn.coord edgeRaw_KA3_BAUGP
+  unfold EdgeFamilyOn.coord edgeRawCoord
   rw [dite_eq_left hj, dite_eq_left hj]
   let C := L.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -230,13 +230,13 @@ theorem edge_value_error_le
     (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {x : X} (hx : x ∈ ball j (100 * Δ * ρ j)) :
-    |L.edgeB.coord j x - edgeRaw_KA3_BAUGP L j x| < μ * Δ := by
+    |L.edgeB.coord j x - edgeRawCoord L j x| < μ * Δ := by
   have hrj := hρ j
   have hxR : (ρ j)⁻¹ * dist x j < 100 * Δ := by
     have := inv_mul_dist_lt_of_mem_ball hrj hx
     linarith
   have hcen := L.edgeB.chart_center j hj
-  unfold EdgeFamilyOn.coord edgeRaw_KA3_BAUGP
+  unfold EdgeFamilyOn.coord edgeRawCoord
   rw [dite_eq_left hj, dite_eq_left hj]
   let C := L.edgeB.chart j hj
   let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -260,10 +260,10 @@ theorem exists_edge_raw_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
     {j : X} (hj : j ∈ L.edgeB.centres) {x : X} {Rx t : ℝ} (hx : dist x j < Rx * ρ j)
     (ht : 0 ≤ t) (hroom : Rx + t + 2 * b ≤ b⁻¹) :
     ∃ y, |(ρ j)⁻¹ * dist x y - t| ≤ 3 * b ∧
-      |edgeRaw_KA3_BAUGP L j y - edgeRaw_KA3_BAUGP L j x - t| < 2 * b ∧
+      |edgeRawCoord L j y - edgeRawCoord L j x - t| < 2 * b ∧
         (ρ j)⁻¹ * dist y j < Rx + t + 4 * b := by
   have hrj := hρ j
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3_BAUGP L hj
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord L hj
   obtain ⟨f', hf'⟩ := exists_finOne_split f
   have hxR : @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist x j < Rx := by
     rw [MetricSpace.rescale_dist, inv_mul_lt_iff₀ hrj]
@@ -274,9 +274,9 @@ theorem exists_edge_raw_lift (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σ
   rw [MetricSpace.rescale_dist] at h1 h3
   refine ⟨y, h1, ?_, h3⟩
   rw [hf' y, hf' x, hf y, hf x] at h2
-  have he : EuclideanSpace.single (0 : Fin 1) (edgeRaw_KA3_BAUGP L j y) -
-      EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
-      EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP L j y - edgeRaw_KA3_BAUGP L j x - t) := by
+  have he : EuclideanSpace.single (0 : Fin 1) (edgeRawCoord L j y) -
+      EuclideanSpace.single 0 (edgeRawCoord L j x) - t • EuclideanSpace.single 0 (1 : ℝ) =
+      EuclideanSpace.single 0 (edgeRawCoord L j y - edgeRawCoord L j x - t) := by
     ext k
     fin_cases k
     simp
@@ -288,9 +288,9 @@ theorem edge_raw_distortion_le
         U₁ U₂ Ue₁ Ue₂) {j : X}
     (hj : j ∈ L.edgeB.centres) {y z : X} (hy : (ρ j)⁻¹ * dist y j < b⁻¹)
     (hz : (ρ j)⁻¹ * dist z j < b⁻¹) :
-    |edgeRaw_KA3_BAUGP L j y - edgeRaw_KA3_BAUGP L j z| ≤ (ρ j)⁻¹ * dist y z + b := by
+    |edgeRawCoord L j y - edgeRawCoord L j z| ≤ (ρ j)⁻¹ * dist y z + b := by
   have hrj := hρ j
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3_BAUGP L hj
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord L hj
   have hyB : y ∈ @ball X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toPseudoMetricSpace j b⁻¹ := by
     change @dist X (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)).toDist y j < b⁻¹
     rw [MetricSpace.rescale_dist]; exact hy
@@ -312,7 +312,7 @@ theorem edge_own_test_saturation
     (hj : j ∈ L.edgeB.centres) {x y : X} (hx100 : x ∈ ball j (100 * Δ * ρ j))
     (hy1000 : y ∈ ball j (1000 * Δ * ρ j)) (hΔ : 3 ≤ Δ) (hbpos : 0 < b) (hb1 : b ≤ 1 / 1000)
     (hD1 : (200 * Δ - 3 * b) * ρ j ≤ dist x y) (hD2 : dist x y ≤ (200 * Δ + 3 * b) * ρ j)
-    (hlift : |edgeRaw_KA3_BAUGP L j y - edgeRaw_KA3_BAUGP L j x - 200 * Δ| < 2 * b)
+    (hlift : |edgeRawCoord L j y - edgeRawCoord L j x - 200 * Δ| < 2 * b)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
     (hgy : ∀ (R : ℝ) (hR : 0 < R),
         let hMc : CompleteSpace X := ‹CompleteSpace X›
@@ -346,7 +346,7 @@ theorem edge_reference_saturation
     (hxjd : dist x j < (14 * Δ + 4 * 10) * ρ j) (hΔ : 3 ≤ Δ) (hbinv : 1000 * Δ ≤ b⁻¹)
     (hb0 : 0 ≤ b) (hb1 : b ≤ 1 / 1000) (hdxy : |(ρ j)⁻¹ * dist x y - 200 * Δ| ≤ 3 * b)
     (hyj : (ρ j)⁻¹ * dist y j < 14 * Δ + 4 * 10 + 200 * Δ + 4 * b)
-    (hlift : |edgeRaw_KA3_BAUGP P j y - edgeRaw_KA3_BAUGP P j x -
+    (hlift : |edgeRawCoord P j y - edgeRawCoord P j x -
       200 * Δ| < 2 * b)
     (hxz : dist x z = 400 * ρ i) (hzy : dist z y = dist x y - 400 * ρ i)
     (w₀ : TangentSpace 𝓘(ℝ, E3) x) (hw₀ : g.inner x w₀ w₀ = 1)
@@ -367,9 +367,9 @@ theorem edge_reference_saturation
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j z) -
-        A (circleRaw_KA3_BAUGP P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ < E₀) :
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j z) -
+        A (circleRawCoord P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ < E₀) :
     1 - (γ + E₀ + b) ≤
       A (ρ i • mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w₀) 0 := by
   have hri := hρ i
@@ -401,12 +401,12 @@ theorem edge_reference_saturation
     rw [mul_sub, h4]
     linarith [(abs_le.mp hdxy).2]
   have hgz' : 400 * (ρ i / ρ j) - 6 * b ≤
-      edgeRaw_KA3_BAUGP P j z - edgeRaw_KA3_BAUGP P j x := by
+      edgeRawCoord P j z - edgeRawCoord P j x := by
     linarith [(abs_lt.mp hlift).1, (abs_le.mp hco).2]
   have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
   have h5 : (ρ j / ρ i) * (400 * (ρ i / ρ j)) = 400 := by field_simp
   have hgain : 400 - 6 * (ρ j / ρ i) * b ≤ (ρ j / ρ i) *
-      (edgeRaw_KA3_BAUGP P j z - edgeRaw_KA3_BAUGP P j x) := by
+      (edgeRawCoord P j z - edgeRawCoord P j x) := by
     have := mul_le_mul_of_nonneg_left hgz' hs0
     rw [mul_sub, h5] at this
     linarith
@@ -422,7 +422,7 @@ theorem edge_reference_saturation
     linarith
   linarith
 
-theorem edge_component_saturation_KA4_BAUGP
+theorem edgeRaw_component_saturation
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres)
@@ -431,9 +431,9 @@ theorem edge_component_saturation_KA4_BAUGP
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j z) -
-        A (circleRaw_KA3_BAUGP P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ < E₀) :
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j z) -
+        A (circleRawCoord P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ < E₀) :
     0 ≤ σc ∧ ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + σc + E₀ + b) ≤ ρ j * mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x w₀ ∧
       1 - (γ + σc + E₀ + b) ≤
@@ -446,7 +446,7 @@ theorem edge_component_saturation_KA4_BAUGP
     have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) (hρ i))
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
-    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3_BAUGP P hj
+    obtain ⟨Y, mY, q, f, -⟩ := exists_edgeRawCoord P hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
   have hΔ0 : 0 < Δ := by linarith
   have hbinv : 1000 * Δ ≤ b⁻¹ := by
@@ -487,7 +487,7 @@ theorem edge_component_saturation_KA4_BAUGP
     w₀ hw₀ hgz A hA hTR
   exact ⟨hσc, w₀, hw₀, by linarith, by linarith⟩
 
-theorem edge_derivative_comparison_KA4_BAUGP
+theorem edgeRaw_derivative_comparison
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres)
@@ -496,9 +496,9 @@ theorem edge_derivative_comparison_KA4_BAUGP
     {E₀ : ℝ} (A : ℝ² →L[ℝ] ℝ¹)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j z) -
-        A (circleRaw_KA3_BAUGP P i z) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ < E₀)
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j z) -
+        A (circleRawCoord P i z) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ < E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x w) -
         A (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
@@ -514,9 +514,9 @@ theorem edge_derivative_comparison_KA4_BAUGP
     have := hTR i (by rw [dist_self]; exact mul_pos (by norm_num) (hρ i))
     exact (norm_nonneg _).trans this.le
   have hbpos : 0 < b := by
-    obtain ⟨Y, mY, q, f, -⟩ := exists_edge_split_KA3_BAUGP P hj
+    obtain ⟨Y, mY, q, f, -⟩ := exists_edgeRawCoord P hj
     exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr hrj)) _ _ _ _ f
-  obtain ⟨hσc, -⟩ := edge_component_saturation_KA4_BAUGP P hi hj hs hx hxj hΔ hb A hA hTR
+  obtain ⟨hσc, -⟩ := edgeRaw_component_saturation P hi hj hs hx hxj hΔ hb A hA hTR
   set ε' := γ + σc + E₀ + b with hε'
   have hε0 : 0 ≤ ε' := by positivity
   have hxi : x ∈ ball i (200 * ρ i) := by
@@ -538,7 +538,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
   have hlipd : ∀ v, |mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x v| ≤
       (1 + σc) / ρ j * Real.sqrt (g.inner x v v) := fun v =>
     abs_mvfderiv_le_of_lipschitzOn_riem g hmetric isOpen_univ (mem_univ x) hdiff
-      (fun y _ z _ => EdgeFamilyOn.coord_lipschitz_KA2_BAUGP P.edgeB
+      (fun y _ z _ => EdgeFamilyOn.coord_lipschitz_of_nonneg P.edgeB
         (by linarith only [hσc]) hj y z) v
   have hrows : ∀ a : Fin 1, ‖(EuclideanSpace.proj a : StrongDual ℝ ℝ¹).comp f‖ ≤ 1 + ε' := by
     intro a
@@ -564,7 +564,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
           exact mul_le_mul_of_nonneg_right this hv0
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by linarith only [hε0]) fun v => ?_
-    have h := circleAdapted_gram_upper_KA2_BAUGP P hγ0 hi hxi v
+    have h := circleAdapted_gram_upper_local P hγ0 hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
@@ -574,7 +574,7 @@ theorem edge_derivative_comparison_KA4_BAUGP
   have htests : ∀ a : Fin 1, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
-    obtain ⟨-, w₀, hw₀, h1, h2⟩ := edge_component_saturation_KA4_BAUGP P hi hj hs hx hxj hΔ hb A hA
+    obtain ⟨-, w₀, hw₀, h1, h2⟩ := edgeRaw_component_saturation P hi hj hs hx hxj hΔ hb A hA
         hTR
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
     · rw [hnorm, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
@@ -610,59 +610,59 @@ theorem edge_derivative_comparison_KA4_BAUGP
   rw [← hfw]
   exact hw.trans (mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _))
 
-theorem edge_value_comparison_KA4_BAUGP
+theorem edgeRaw_value_comparison
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.edgeB.centres) {x : X}
     (hx : x ∈ ball i (10 * ρ i)) (hx100 : x ∈ ball j (100 * Δ * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ¹) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j x) -
-        A (circleRaw_KA3_BAUGP P i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ < E₀) :
+    (hTR : ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j x) -
+        A (circleRawCoord P i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ < E₀) :
     ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edgeB.coord j x) -
         A (circleCoord P i hi x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ <
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ <
       ρ j / ρ i * (μ * Δ) + E₀ + γ := by
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; linarith only [mem_ball.mp hx, hρ i]
   have hvj := edge_value_error_le P hj hx100
-  have hvi : ‖circleCoord P i hi x - circleRaw_KA3_BAUGP P i x‖ < γ := by
+  have hvi : ‖circleCoord P i hi x - circleRawCoord P i x‖ < γ := by
     have h := (coord_sub_split_lt_and_lipschitz P hγ hi).1 x hxi
-    rw [circleRaw_KA3_eq_BAUGP P hi]
+    rw [circleRawCoord_eq_of_mem_centres P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
-  set uj := edgeRaw_KA3_BAUGP P j
+  set uj := edgeRawCoord P j
   set ηj := P.edgeB.coord j
   have hdec : (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x) -
       A (circleCoord P i hi x) -
         (ρ j / ρ i) • EuclideanSpace.single 0 (uj i) =
       (ρ j / ρ i) • EuclideanSpace.single 0 (ηj x - uj x) +
-        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3_BAUGP P i x) -
+        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)) -
-        A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x) := by
+        A (circleCoord P i hi x - circleRawCoord P i x) := by
     have hsub : (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) =
         EuclideanSpace.single 0 (ηj x) - EuclideanSpace.single 0 (uj x) :=
       PiLp.single_sub 2 (0 : Fin 1)
     rw [map_sub, hsub, smul_sub]
     abel
   rw [hdec]
-  have h3 : ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ < γ := by
+  have h3 : ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)
+    have := A.le_opNorm (circleCoord P i hi x - circleRawCoord P i x)
     nlinarith only [this, hAn,
-      norm_nonneg (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)]
+      norm_nonneg (circleCoord P i hi x - circleRawCoord P i x)]
   have h1 : ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ ≤ ρ j / ρ i * (μ * Δ) := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0, PiLp.norm_single, Real.norm_eq_abs]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le
   calc _ ≤ ‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹) +
-        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3_BAUGP P i x) -
+        ((ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i))‖ +
-        ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ := norm_sub_le _ _
+        ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ := norm_sub_le _ _
     _ ≤ (‖(ρ j / ρ i) • (EuclideanSpace.single 0 (ηj x - uj x) : ℝ¹)‖ +
-        ‖(ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRaw_KA3_BAUGP P i x) -
+        ‖(ρ j / ρ i) • EuclideanSpace.single 0 (uj x) - A (circleRawCoord P i x) -
           (ρ j / ρ i) • EuclideanSpace.single 0 (uj i)‖) +
-        ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ := by
+        ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * (μ * Δ) + E₀ + γ := by linarith only [h1, hTR, h3]
 
@@ -683,14 +683,14 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
         (tsupport (P.edgeB.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ¹, A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j x) -
-              A (circleRaw_KA3_BAUGP P i x) -
-              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ <
+            ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j x) -
+              A (circleRawCoord P i x) -
+              (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ <
               θ ^ 2 / 2000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • EuclideanSpace.single 0 (P.edgeB.coord j x) -
                 A (circleCoord P i hi x) -
-                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ ≤
+                (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ ≤
               θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ j / ρ i) • EuclideanSpace.single 0 (mvfderiv 𝓘(ℝ, E3) (P.edgeB.coord j) x
@@ -717,21 +717,21 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   obtain ⟨-, -, -, hedge, -, -⟩ := active_support_packet P hΛ (by linarith) hμ hτ hLΛ hLmax he hT
       i
   obtain ⟨hratio, hdist, hsub1, -, -⟩ := hedge j hj hmeet
-  obtain ⟨-, -, -, hE1, -⟩ := tcp01_row_BAUGP P hΛ (by linarith) hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨-, -, -, hE1, -⟩ := active_support_comparison_row P hΛ (by linarith) hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hE1 j hj hmeet
   let Ai := P.circleAdapted i hi
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KA3_BAUGP P hj
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_edgeRawCoord P hj
   obtain ⟨f', hf'⟩ := exists_finOne_split f
   obtain ⟨A, hA, hal⟩ := @hk1 X mX _ _ _ _ g hmetric i j (ρ i) (ρ j) (hρ i) (hρ j) hratio.1
     hratio.2 (by rw [dist_comm]; linarith) hsec₁ hno Y Ai.Y mY Ai.instY q Ai.a b (β 2) hbη hβ2σ f'
     Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j x) -
-        A (circleRaw_KA3_BAUGP P i x) -
-        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRaw_KA3_BAUGP P j i)‖ <
+      ‖(ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j x) -
+        A (circleRawCoord P i x) -
+        (ρ j / ρ i) • EuclideanSpace.single 0 (edgeRawCoord P j i)‖ <
         θ ^ 2 / 2000 := by
     intro x hx
-    rw [circleRaw_KA3_eq_BAUGP P hi, ← hf x, ← hf i]
+    rw [circleRawCoord_eq_of_mem_centres P hi, ← hf x, ← hf i]
     have h := hal x hx
     rw [hf' x, hf' i] at h
     exact h
@@ -739,7 +739,7 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
     have hx100 : x ∈ ball j (100 * Δ * ρ j) := by
       rw [mem_ball]; nlinarith only [mem_ball.mp hxj, hρ j, hΔ]
-    have hv := edge_value_comparison_KA4_BAUGP P hγ0 hi hj hx hx100 A hA
+    have hv := edgeRaw_value_comparison P hγ0 hi hj hx hx100 A hA
       (hTR x (by linarith only [mem_ball.mp hx, hρ i]))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos (hρ j) (hρ i)).le
@@ -750,13 +750,13 @@ theorem edge_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) (h
       exact mul_le_mul hs2.le hμΔ hμ0 (by norm_num)
     linarith only [hv, this, hγ, hθ2, hθ]
   · have hxj : x ∈ ball j ((14 * Δ + 4 * 10) * ρ j) := hsub1 hx
-    have hd := edge_derivative_comparison_KA4_BAUGP P hi hj hs hx hxj hΔ hbΔ A hA hTR w
+    have hd := edgeRaw_derivative_comparison P hi hj hs hx hxj hΔ hbΔ A hA hTR w
     have hbpos : 0 < b := by
       exact @KleinerLottApprox.error_pos X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ _ _ _ f
-    obtain ⟨hσc0, -⟩ := edge_component_saturation_KA4_BAUGP P hi hj hs hx hxj hΔ hbΔ A hA hTR
+    obtain ⟨hσc0, -⟩ := edgeRaw_component_saturation P hi hj hs hx hxj hΔ hbΔ A hA hTR
     set ε' := γ + σc + θ ^ 2 / 2000 + b with hε'
     have hε0 : 0 ≤ ε' := by positivity
-    have hb := riesz_budget_KA4 hθ hθ1 (ε := ε') hε0 (by linarith)
+    have hb := riesz_sqrt_two_budget hθ hθ1 (ε := ε') hε0 (by linarith)
     have hmono : 2 * Real.sqrt (4 * ε' + ε' ^ 2) ≤ 2 * Real.sqrt (2 * (4 * ε' + ε' ^ 2)) := by
       have : 4 * ε' + ε' ^ 2 ≤ 2 * (4 * ε' + ε' ^ 2) := by nlinarith only [hε0, sq_nonneg ε']
       have := Real.sqrt_le_sqrt this

@@ -211,7 +211,7 @@ theorem edgeSublevel_preimage_isCompact
       (C.E x)) := (gafStageQ L.toLocalChartFamily L.zero 1).starProjection.continuous.comp
     hE.continuous
   have hT : Continuous (fun x => EuclideanSpace.proj (0 : Fin 2) (gafHeightVector
-      L.toLocalChartFamily L.zero (C.E x)) / C.scale x) := (C.final_smooth_EDPE).2.2.2.1.continuous
+      L.toLocalChartFamily L.zero (C.E x)) / C.scale x) := (C.contMDiff_height_scale_and_normalized_coordinates).2.2.2.1.continuous
   exact ((hK.isClosed.preimage hπ).inter (isClosed_le hT continuous_const)).isCompact
 
 end Gaf02Chain

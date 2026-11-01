@@ -125,7 +125,7 @@ private lemma continuousOn_into_tensor0SModel_of_eval_basis
   intro b _
   exact ((evalAtBasisCLE (E := E) n).symm_apply_apply (Φ b)).symm
 
-lemma loweredCompose_at_basis_tuple
+lemma loweredCompose_chartModelBasis_eq_lowerAllUpperIndices
     (g : SmoothRiemannianMetric I M) (r s : ℕ) (α b : M)
     (T : TensorRSModel r s ℝ E)
     (φ : Fin (r + s) → Fin (Module.finrank ℝ E)) :
@@ -210,7 +210,7 @@ private lemma contMDiffOn_separableFormBundleSection
         (fun k : Fin r => chartBasisModelAt (I := I) α b (φ_first k))))
   rw [hbaseSet_eq] at h_iff
   refine h_iff.mpr ?_
-  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
   intro ψ
   have h_prod_smooth : ContMDiffOn I 𝓘(ℝ, ℝ) ∞
       (fun b : M => ∏ k : Fin r,
@@ -326,10 +326,10 @@ theorem contMDiffOn_loweredCompose
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
+    (loweredCompose_chartModelBasis_eq_lowerAllUpperIndices (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel (S b)) φ).symm)
   exact contMDiffOn_lower_at_chartBasis r s g α S φ
 
@@ -344,10 +344,10 @@ theorem contMDiffOn_loweredCompose_of_section_contMDiffOn
       (fun b : M => loweredCompose (I := I) (M := M) g r s α b
         (TensorRSSpace.toModel (S b)))
       (trivializationAt E (TangentSpace I) α).baseSet := by
-  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basis_local _ ?_
+  refine Analysis.Parabolic.TensorSpectral.contMDiffOn_into_tensor0SModel_of_eval_basisTuple _ ?_
   intro φ
   refine ContMDiffOn.congr ?_ (fun b _ =>
-    (loweredCompose_at_basis_tuple (I := I) (M := M) g r s α b
+    (loweredCompose_chartModelBasis_eq_lowerAllUpperIndices (I := I) (M := M) g r s α b
       (TensorRSSpace.toModel (S b)) φ).symm)
   exact contMDiffOn_lower_at_chartBasis_aux (I := I) (M := M) r s g α S hS φ
 

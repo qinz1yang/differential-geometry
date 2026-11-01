@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Hstep
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.R3AssemblyV3_O80
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.ThickPartModelFamilyOfThickening
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 
 set_option autoImplicit false
@@ -13,7 +13,7 @@ open scoped Manifold ContDiff ENNReal
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem hfam_O80 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_modelFamilyCover_of_decaying_accuracy {P : OrientedThreeStage.{u}} {g : P.Metric}
     (F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g) (K : ℕ) (Kth : ℝ) (hKth : 1 ≤ Kth)
     {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hdec : ∀ ε : ℝ, 0 < ε → ∃ B : ℝ, ∀ t : ℝ, B < t → δ t < ε)

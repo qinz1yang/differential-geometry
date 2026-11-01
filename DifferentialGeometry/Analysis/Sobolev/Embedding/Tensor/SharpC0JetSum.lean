@@ -199,7 +199,7 @@ private theorem sharpRawPullCenter_le_jetSum
     have h : Module.finrank ℝ E < 2 * m := by rw [hm_def]; omega
     exact_mod_cast h
   obtain ⟨Cloc, hCloc_nn, hCloc⟩ :=
-    Analysis.Sobolev.Euclidean.scalar_smooth_localBall_L2_pointwise_embedding_supercritical
+    Analysis.Sobolev.Euclidean.exists_pointwise_norm_le_mul_sum_eLpNorm_iteratedFDeriv_of_supercritical
       (d := Module.finrank ℝ E) m hdm (x₀ := y₀) (R := R) hR
   have h_mem_pou : ∀ y ∈ Metric.ball y₀ R,
       y ∈ chartImagePOUTsupport (I := I) (M := M) α := by

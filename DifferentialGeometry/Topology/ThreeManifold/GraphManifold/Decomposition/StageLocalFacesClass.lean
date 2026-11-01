@@ -75,7 +75,7 @@ theorem frontier_classification (F : JunctionFaceFacts74 A D R)
       refine mem_interior.2 ⟨interior D.M₂ ∩ (D.edgeSet)ᶜ, ?_,
         isOpen_interior.inter hEc.isOpen_compl, ⟨hxM2, hxE⟩⟩
       rintro y ⟨hyM, hyE⟩
-      exact ⟨interior_subset hyM, fun hr => hyE (relInt_subset_JN74 hr)⟩
+      exact ⟨interior_subset hyM, fun hr => hyE (relInt_subset_right hr)⟩
     have hxv : x ∈ R.edge.vertical := by rw [← hreg]; exact ⟨hxE, hxM3⟩
     obtain ⟨c', hc', hcc'⟩ := R.exists_rimBase_of_mem_vertical rimBase hrim hxc hxv
     by_cases hnf : c' ∈ frontier R.edge.cbase

@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Connection.AlongCurveAlternating
 import DifferentialGeometry.Geometry.Connection.LeviCivita.AlongCurve
-import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.Endpoint
+import DifferentialGeometry.Geometry.Connection.ParallelTransport.Construction.LinearEquiv
 import DifferentialGeometry.Geometry.Connection.ParallelTransport.SubbundleInvariance
 
 noncomputable section

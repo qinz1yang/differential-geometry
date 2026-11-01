@@ -1081,7 +1081,7 @@ theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04
     ⟨Set.mem_univ q.1, mem_smoothOrthoOpen (I := I) (M := M) α⟩, ?_⟩
   simpa only [Set.prod_inter_prod, Set.inter_univ, Set.univ_inter] using hlocal
 
-theorem continuousOn_leastCurvatureOperatorEigenvalueAt_rm04_time
+theorem continuousOn_leastCurvatureOperatorEigenvalueAt_time
     {T : ℝ} (hT : 0 < T)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closed 0 T hT.le))
     (hS : IsSolutionOn (I := I) S)

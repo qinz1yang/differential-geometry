@@ -358,7 +358,7 @@ theorem heatScaled_time {t : ℝ} (ht : 0 < t)
     fun_prop
   have hbound_int : Integrable bound := by
     dsimp only [bound]
-    exact (baseHeatFirst_int (V := V)).const_mul _
+    exact (integrable_norm_mul_baseHeat (V := V)).const_mul _
   have hcoef : ∀ s ∈ Set.Ioi s₀,
       ‖(-(2 * heatScale s)⁻¹ : ℝ)‖ ≤ (2 * r₀)⁻¹ := by
     intro s hs_mem

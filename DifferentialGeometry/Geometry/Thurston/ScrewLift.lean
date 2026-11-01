@@ -184,13 +184,13 @@ private theorem screwLiftShear_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) 
   fin_cases i <;> simp [shearMap]
   ring
 
-theorem screwLiftHyperInv_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem hyperboloidInv_add_fibreShift (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidInv l (x + fibreShift t) = hyperboloidInv l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidInv, hyperboloidHeight]
   ring
 
-theorem screwLiftHyperMap_fibre (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
+theorem hyperboloidMap_add_fibreShift (l : ℝ) (x : ModelCoordinates) (t : ℝ) :
     hyperboloidMap l (x + fibreShift t) = hyperboloidMap l x + fibreShift t := by
   ext i
   fin_cases i <;> simp [hyperboloidMap]
@@ -201,9 +201,9 @@ private theorem screwLiftChart_fibre (m : ConnectionModel) (x : ModelCoordinates
   cases m
   · exact screwLiftShear_fibre (-0) x t
   · rfl
-  · exact screwLiftHyperInv_fibre 0 x t
+  · exact hyperboloidInv_add_fibreShift 0 x t
   · exact screwLiftShear_fibre (-1) x t
-  · exact screwLiftHyperInv_fibre 1 x t
+  · exact hyperboloidInv_add_fibreShift 1 x t
   · rfl
 
 private theorem screwLiftChart_symm_fibre (m : ConnectionModel)
@@ -213,9 +213,9 @@ private theorem screwLiftChart_symm_fibre (m : ConnectionModel)
   cases m
   · exact screwLiftShear_fibre 0 x t
   · rfl
-  · exact screwLiftHyperMap_fibre 0 x t
+  · exact hyperboloidMap_add_fibreShift 0 x t
   · exact screwLiftShear_fibre 1 x t
-  · exact screwLiftHyperMap_fibre 1 x t
+  · exact hyperboloidMap_add_fibreShift 1 x t
   · rfl
 
 private theorem screwLiftNormalShift_fibre (m : ConnectionModel)
@@ -484,7 +484,7 @@ theorem scaledScrewTubeDiffeomorph_mk (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 
     field_simp
   rw [hphase, hcircle]
 
-theorem screwLiftDisc_phase (c : Circle) (w : ℂ) :
+theorem discMap_circle_mul (c : Circle) (w : ℂ) :
     discMap ((c : ℂ) * w) = (c : ℂ) * discMap w := by
   simp only [discMap, norm_mul, Circle.norm_coe, one_mul]
   rw [mul_smul_comm]
@@ -505,7 +505,7 @@ theorem scaledScrewTube_fibre (p : ℕ+) (a : ℤ) (ℓ : ℝ) [Fact (0 < ℓ)]
   have hp : 2 * Real.pi * p * (x 2 + t) / ℓ =
       2 * Real.pi * p * t / ℓ + 2 * Real.pi * p * x 2 / ℓ := by ring
   rw [ha, hp, Circle.exp_add, Circle.exp_add, Circle.coe_mul, mul_assoc]
-  exact ⟨screwLiftDisc_phase _ _, rfl⟩
+  exact ⟨discMap_circle_mul _ _, rfl⟩
 
 theorem screwMark_basis (p : ℕ+) (q a b : ℤ) (ℓ : ℝ)
     (hpb : (p : ℤ) * b - a * q = 1) :

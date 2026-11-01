@@ -601,7 +601,7 @@ theorem exists_piece_parallel_section [I.Boundaryless]
     obtain ⟨hsα, hsβ⟩ := hs
     rw [chartRepAt_apply, hV_def]
     simp only
-    rw [trivCoord_comp_symmL_eq_transition (I := I) α (γ t) hsα hsβ (Y s)]
+    rw [trivializationAt_continuousLinearMapAt_symmL_eq_chartTransitionAt (I := I) α (γ t) hsα hsβ (Y s)]
     rw [AlongCurve.chartCurve_def]
   refine ⟨V, ?_, ?_, ?_⟩
   · rw [hV_def]

@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.LPA05LocalComparison
+import DifferentialGeometry.Geometry.Collapse.FiniteZeroCore.ZeroModelFamilyLocalComparison
 import DifferentialGeometry.Geometry.Collapse.LocalExport.CircleResidualEnclosure
-import DifferentialGeometry.Geometry.Collapse.LocalExport.EdgeDiskPacketFamily
+import DifferentialGeometry.Geometry.Collapse.EdgeDiskCollarFamily
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidual
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualProducer
 
@@ -70,7 +70,7 @@ theorem exists_slimCentre_with_formula_threshold {Δ σs : ℝ} (hΔ1 : 1 ≤ Δ
   have hΔpos : 0 < Δ := by linarith
   obtain ⟨βs₀, hβs₀, hslimc⟩ :=
     exists_slimChart_at_centre.{0, 0, 0, 0} (E := E3) (H := E3) (I := 𝓘(ℝ, E3)) hΔ1 hσs hσs1
-  obtain ⟨βf, hβf, hfib⟩ := exists_slimPacket_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
+  obtain ⟨βf, hβf, hfib⟩ := exists_slimChart_connected_zeroLevel_sphere_or_torus_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos hv 𝒜
   obtain ⟨βm, hβm, hmod⟩ := slimChart_model_embedding_threshold.{0, 0} hΔ1 hσs hσs1 K hK one_pos
     hv 𝒜
   refine ⟨min βs₀ (min βf βm), lt_min hβs₀ (lt_min hβf hβm),
@@ -213,7 +213,7 @@ theorem eventually_nonempty_localChartFamilyEADR
               scaleMetric ((ρ j)⁻¹ ^ 2) (pow_pos (inv_pos.mpr (hρpos j)) 2) (g i)
             have hnR : IsMetricNorm (I := 𝓘(ℝ, E3)) (M := X i) gR :=
               isMetricNorm_of_riemannianBundle gR
-            ∃ P : EdgeDiskPacket gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
+            ∃ P : EdgeDiskCollarModel gR hnR Δ σc μ b γc βc A (fun x => ρ x / ρ j)
               (fun x => Fs x / ρ j), P.toEdgeChart = c := by
   classical
   have hdim : Module.finrank ℝ E3 = 3 := finrank_euclideanSpace_fin

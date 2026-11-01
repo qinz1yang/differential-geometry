@@ -495,7 +495,7 @@ private lemma linearizedKoszulCovec_eq_endpoint_flat
   field_simp
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
-lemma linearizedKoszulCovec_basis_contMDiffOn
+lemma contMDiffOn_linearizedKoszulCovec_chartBasisVecFiber
     {δ : ℝ} (hδ_lt : δ < 1)
     (hδ : metricCauchySchwarzBound (I := I) (M := M) g₀ (ccTensorBilinSymm (I := I) g₀ T) δ)
     {δ' : ℝ} (hδ'_lt : δ' < 1)
@@ -578,7 +578,7 @@ private lemma sharpPsiField_contMDiff
       linearizedKoszulCovec (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s₀)
         (realizedVelocityCc (I := I) g₀ T T' hδ hδ' s₀) b (Z b) (Y b))
   intro α j
-  exact linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+  exact contMDiffOn_linearizedKoszulCovec_chartBasisVecFiber (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
     hs₀ Y Z α j
 
 omit [NeZero (Module.finrank ℝ E)] [SigmaCompactSpace M] in
@@ -609,7 +609,7 @@ private lemma sharpPsiField_jointContMDiffOn
             (DifferentialGeometry.Tensor.Coordinates.chartBasisVecFiber (I := I) α j p.1))
         ((chartAt H α).source ×ˢ metricPerturbationPathDomain (δ := δ) (δ' := δ')) := by
     intro α j
-    exact (linearizedKoszulCovec_basis_contMDiffOn (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
+    exact (contMDiffOn_linearizedKoszulCovec_chartBasisVecFiber (I := I) g₀ T T' hδ_lt hδ hδ'_lt hδ'
       hs₀ Y Z α j).comp contMDiffOn_fst (fun p hp => hp.1)
   exact metricSharp_jointContMDiffOn (I := I)
     (gfam := fun s : ℝ => metricPerturbationPath (I := I) g₀ T T' hδ hδ' s)

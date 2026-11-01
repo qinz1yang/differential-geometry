@@ -26,7 +26,7 @@ private theorem real_eq_add_int_of_coe_eq {x y : ℝ} (h : (x : loopCircle) = (y
   simp only [zsmul_eq_mul, mul_one] at hk
   linarith
 
-theorem lift_eq_add_int {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g)
+theorem exists_int_forall_eq_add_of_coe_eq {f g : ℝ → ℝ} (hf : Continuous f) (hg : Continuous g)
     (hfg : ∀ t, (f t : loopCircle) = (g t : loopCircle)) :
     ∃ k : ℤ, ∀ t, f t = g t + k := by
   obtain ⟨k, hk⟩ := real_eq_add_int_of_coe_eq (hfg 0)
@@ -95,7 +95,7 @@ theorem degree_eq_of_homotopy (G : unitInterval × ℝ → Circle) (hG : Continu
         rw [zero_add, hL0F, hL0F, h])
     intro s t
     exact congrFun this (s, t)
-  obtain ⟨k, hk⟩ := lift_eq_add_int (f := F₁) (g := fun t => L (1, t)) hF₁c
+  obtain ⟨k, hk⟩ := exists_int_forall_eq_add_of_coe_eq (f := F₁) (g := fun t => L (1, t)) hF₁c
     (L.continuous.comp (continuous_const.prodMk continuous_id)) (by
       intro t
       rw [← hĜ1, hLp])

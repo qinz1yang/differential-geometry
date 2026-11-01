@@ -338,7 +338,7 @@ theorem map_eq_of_foldRel {x x₁ : ModelCoordinates} (hr : ℛ (hopfParam x) (h
   rwa [sphMap_hopfParam (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L),
     sphMap_hopfParam (DifferentialGeometry.Topology.ThreeManifold.Seifert.ClosedTriangle.Sph.sphFoldMap_period C hc h3 hχ D L)] at this
 
-theorem foldRel_TT {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
+theorem foldRel_triangle_triangle {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
     (hT' : planeOf x' ∈ (𝒦).σ.triangle) (h0'' : planeOf x' ≠ 0)
     (h1' : planeOf x' ≠ (𝒦).σ.vertexOne) (h2' : planeOf x' ≠ (𝒦).σ.vertexTwo)
@@ -537,7 +537,7 @@ private theorem foldRel_TC_wallTwo {x : ModelCoordinates}
     have := abs_lt.2 ⟨hre1, hre2⟩
     linarith only [this, hn3]
 
-theorem foldRel_TC {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
+theorem foldRel_triangle_conj_triangle {x x' : ModelCoordinates} (hT : planeOf x ∈ (𝒦).σ.triangle)
     (h0' : planeOf x ≠ 0) (h1 : planeOf x ≠ (𝒦).σ.vertexOne) (h2 : planeOf x ≠ (𝒦).σ.vertexTwo)
     (hT' : conj (planeOf x') ∈ (𝒦).σ.triangle) (h0'' : conj (planeOf x') ≠ 0)
     (h1' : conj (planeOf x') ≠ (𝒦).σ.vertexOne) (h2' : conj (planeOf x') ≠ (𝒦).σ.vertexTwo)
@@ -651,9 +651,9 @@ theorem foldRel_of_reduced {x x' : ModelCoordinates} (hx : x ∈ sphReducedSet (
     exact absurd h (C.closedChart_ne_tubeMap_zero hc h3 hY _ w)
   · rcases hr with ⟨a, b, c, e⟩ | ⟨a, b, c, e⟩ <;>
       rcases hr' with ⟨a', b', c', e'⟩ | ⟨a', b', c', e'⟩
-    · exact foldRel_TT C hc h3 hχ D L a b c e a' b' c' e' h
-    · exact foldRel_TC C hc h3 hχ D L a b c e a' b' c' e' h
-    · exact (foldRel_TC C hc h3 hχ D L a' b' c' e' a b c e h.symm).symm
+    · exact foldRel_triangle_triangle C hc h3 hχ D L a b c e a' b' c' e' h
+    · exact foldRel_triangle_conj_triangle C hc h3 hχ D L a b c e a' b' c' e' h
+    · exact (foldRel_triangle_conj_triangle C hc h3 hχ D L a' b' c' e' a b c e h.symm).symm
     · exact foldRel C hc h3 hχ D L a b c e a' b' c' e' h
 
 theorem foldRel_of_sphFoldMap_eq {y y' : ModelCoordinates} (hy : planeOf y ∈ sphBase L)

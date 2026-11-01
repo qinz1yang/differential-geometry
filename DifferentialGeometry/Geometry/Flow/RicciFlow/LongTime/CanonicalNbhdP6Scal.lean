@@ -53,7 +53,7 @@ theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
   have hy' : y ∈ riemannianBallOf s.metric p (L * Real.sqrt s.time) := by
     rw [← ball_norm_eq]; exact hy
   have hLs : 0 < L * Real.sqrt s.time := mul_pos hL (Real.sqrt_pos.mpr ht)
-  obtain ⟨z, hz, hzR, hzc⟩ := exists_level_point_S23 s.metric p y hLs hy'
+  obtain ⟨z, hz, hzR, hzc⟩ := exists_metricScalarAt_eq_of_mem_ball_of_lt_of_le s.metric p y hLs hy'
     (lt_trans hpneg hCt) hyR.le
   obtain ⟨W, hchart⟩ := hK2 s hT p hseed z hz hzR.ge
   have hzpos : 0 < metricScalarAt s.metric z := W.Q_pos
@@ -77,7 +77,7 @@ theorem exists_seed_point {P : OrientedThreeStage.{u}} {g : P.Metric}
     rw [hzR, mul_div_cancel₀ _ ht.ne']
     exact hbC
 
-theorem hscal_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_metricScalarAt_upper_bound_of_normalizedSeed {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {δ : ℝ → ℝ} (Hp : AnalyticSurgeryProfile F δ)
     (hP6 : hasLateCanonicalNeighbourhoods Hp)
     (hW2 : ∀ w : ℝ, 0 < w → ∃ T Λ b τ C : ℝ, 0 < T ∧ 1 ≤ Λ ∧ 0 < b ∧ 0 < τ ∧ 0 < C ∧
@@ -104,7 +104,7 @@ theorem hscal_of_P6_S23 {P : OrientedThreeStage.{u}} {g : P.Metric}
         ∀ᶠ j in atTop, ∀ y ∈ riemannianBallOf (S.slices j).normalizedMetric (S.point j) L,
           metricScalarAt (S.slices j).normalizedMetric y ≤ K := by
   intro a v L ha hv hL
-  obtain ⟨Cq, T, hCq, hT, hK2⟩ := hK2_of_P6_S23 Hp hP6 hW2 a v L ha hv hL
+  obtain ⟨Cq, T, hCq, hT, hK2⟩ := exists_spatialCanonicalWitness_of_normalizedSeed_and_scalarLowerBound Hp hP6 hW2 a v L ha hv hL
   obtain ⟨κ, hκpos, hκ0⟩ := exists_ball_volume_of_spatialCanonicalWitness.{u}
     Hp.epsilon Hp.C1 Hp.C2
   have hC2 : 1 ≤ Hp.C2 := by

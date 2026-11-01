@@ -31,7 +31,7 @@ theorem exists_blockLift (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
     (hsm : ContMDiffOn halfCollarModel (𝓡 3) ∞ φ cuspDomain)
     (hφe : _root_.Topology.IsEmbedding (fun p : cuspDomain => φ p))
     (hφi : ∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel (𝓡 3) φ p))
-    (hown : ∃ t, (sideTorus F i hR_C2a t :
+    (hown : ∃ t, (sideTorus F i one_eq_one_or_eq_neg_one t :
         (cutPresentation M F).toTorusDecomposition.carrier.Carrier) ∈
       ((cutPresentation M F).toTorusDecomposition.components.piece j :
         Set (cutPresentation M F).toTorusDecomposition.carrier.Carrier)) :
@@ -39,7 +39,7 @@ theorem exists_blockLift (i : Fin F.count) (φ : CuspHalfSpace → M.Carrier)
       ContMDiffOn halfCollarModel
         ((cutPresentation M F).toTorusDecomposition.component j).model ∞ L' cuspDomain ∧
       (∀ p ∈ cuspDomain, cutPieceMap (cutPresentation M F).toTorusDecomposition j (L' p) = φ p) ∧
-      (∀ t, (L' (t, halfZero)).val = sideTorus F i hR_C2a t) ∧
+      (∀ t, (L' (t, halfZero)).val = sideTorus F i one_eq_one_or_eq_neg_one t) ∧
       _root_.Topology.IsEmbedding (fun p : cuspDomain => L' p) ∧
       (∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel
         ((cutPresentation M F).toTorusDecomposition.component j).model L' p)) := by
@@ -104,7 +104,7 @@ variable {M : ConnectedClosedOrientedManifold.{u} 3} (F : CollaredTorusFamily M.
   (j : Fin (cutPresentation M F).toTorusDecomposition.components.count)
 
 abbrev ownedIdx : Type :=
-  {i : Fin F.count // ∃ t, (sideTorus F i hR_C2a t :
+  {i : Fin F.count // ∃ t, (sideTorus F i one_eq_one_or_eq_neg_one t :
         (cutPresentation M F).toTorusDecomposition.carrier.Carrier) ∈
       ((cutPresentation M F).toTorusDecomposition.components.piece j :
         Set (cutPresentation M F).toTorusDecomposition.carrier.Carrier)}
@@ -134,7 +134,7 @@ theorem nearlyCuspidal_of_collars
         ((cutPresentation M F).toTorusDecomposition.component j).model ∞ L' cuspDomain ∧
       (∀ p ∈ cuspDomain, cutPieceMap (cutPresentation M F).toTorusDecomposition j (L' p) =
         φ i.1 p) ∧
-      (∀ t, (L' (t, halfZero)).val = sideTorus F i.1 hR_C2a t) ∧
+      (∀ t, (L' (t, halfZero)).val = sideTorus F i.1 one_eq_one_or_eq_neg_one t) ∧
       _root_.Topology.IsEmbedding (fun p : cuspDomain => L' p) ∧
       (∀ p ∈ cuspDomain, Function.Injective (mfderiv halfCollarModel
         ((cutPresentation M F).toTorusDecomposition.component j).model L' p)) :=
@@ -151,9 +151,9 @@ theorem nearlyCuspidal_of_collars
       ∃ (i : ownedIdx F j) (t : Torus), x = L' i (t, halfZero) := by
     intro x hx
     obtain ⟨i, t, hxt⟩ := (hbdy x).mp hx
-    have hxv : x.val = sideTorus F i hR_C2a t :=
+    have hxv : x.val = sideTorus F i one_eq_one_or_eq_neg_one t :=
       Subtype.ext (hxt.trans (DifferentialGeometry.RicciFlow.LongTime.sideTorus_val_right F i t).symm)
-    have hmem : ∃ t', (sideTorus F i hR_C2a t' :
+    have hmem : ∃ t', (sideTorus F i one_eq_one_or_eq_neg_one t' :
         (cutPresentation M F).toTorusDecomposition.carrier.Carrier) ∈
       ((cutPresentation M F).toTorusDecomposition.components.piece j :
         Set (cutPresentation M F).toTorusDecomposition.carrier.Carrier) :=

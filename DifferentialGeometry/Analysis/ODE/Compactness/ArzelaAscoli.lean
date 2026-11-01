@@ -11,7 +11,7 @@ open scoped NNReal
 
 namespace DifferentialGeometry.Analysis.ODE
 
-theorem tendstoUniformlyOn_prodMk_aux {α β β' ι : Type*} [PseudoMetricSpace β]
+theorem tendstoUniformlyOn_prodMk {α β β' ι : Type*} [PseudoMetricSpace β]
     [PseudoMetricSpace β'] {p : Filter ι} {F : ι → α → β} {f : α → β} {G : ι → α → β'}
     {g : α → β'} {s : Set α} (hF : TendstoUniformlyOn F f p s) (hG : TendstoUniformlyOn G g p s) :
     TendstoUniformlyOn (fun i x => (F i x, G i x)) (fun x => (f x, g x)) p s := by
@@ -143,7 +143,7 @@ theorem exists_subseq_tendstoUniformlyOn_of_acceleration
             dist (fInf (γ (φ i) t)) (f (φ i) (γ (φ i) t)) := dist_triangle _ _ _
       _ < ε / 2 + ε / 2 := add_lt_add (hi t ht) (hi' _ (hmaps (φ i) t ht))
       _ = ε := add_halves ε
-  have hpair := tendstoUniformlyOn_prodMk_aux (Metric.tendstoUniformlyOn_iff.mpr hcoefM) hconvγ'
+  have hpair := tendstoUniformlyOn_prodMk (Metric.tendstoUniformlyOn_iff.mpr hcoefM) hconvγ'
   let Ψ : (F →L[ℝ] F →L[ℝ] F) × F → F := fun q => q.1 q.2 q.2
   have hΨ : Continuous Ψ :=
     (continuous_fst.clm_apply continuous_snd).clm_apply continuous_snd

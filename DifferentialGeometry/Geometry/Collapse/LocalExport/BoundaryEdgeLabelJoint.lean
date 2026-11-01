@@ -60,7 +60,7 @@ theorem mem_source_two_of_arc {Bs : Bases C.toChain}
 
 theorem mem_source_two_of_mem_relInterior {Bs : Bases C.toChain}
     (Kc : CompactSlimChoice Bs) {p : W.Carrier}
-    (hrel : p ∈ relInterior C.toChain.M₁_BIFc Kc.piece) : p ∈ Bs.source 2 := by
+    (hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece) : p ∈ Bs.source 2 := by
   obtain ⟨hpM, U, -, hpU, hUS⟩ := mem_relInterior_iff.mp hrel
   exact (hUS ⟨hpU, hpM⟩).1
 
@@ -122,8 +122,8 @@ theorem exists_labelRemoved_of_not_mem_M₂ {Bs : Bases C.toChain}
     (hprem : 1000 * δn ^ 2 < w / (2 * (1 + 2 * Λ⁻¹) ^ 3) * min (1 / 2) (rd / 4) ^ 2)
     (hθ : θ < 1 / 100) (Kc : CompactSlimChoice Bs) {p : W.Carrier} (hp : p ∉ Kc.M₂) :
     ∃ ℓ : Kc.EdgeFaceLabel, p ∈ C.labelRemoved Kc ℓ := by
-  by_cases hM : p ∈ C.toChain.M₁_BIFc
-  · have hrel : p ∈ relInterior C.toChain.M₁_BIFc Kc.piece := by
+  by_cases hM : p ∈ C.toChain.zeroDomainCuspCoreInteriorComplement
+  · have hrel : p ∈ relInterior C.toChain.zeroDomainCuspCoreInteriorComplement Kc.piece := by
       by_contra h
       exact hp ⟨hM, h⟩
     obtain ⟨j, t, ht, hpt⟩ := C.exists_arc_interior_of_mem_relInterior WF Kc

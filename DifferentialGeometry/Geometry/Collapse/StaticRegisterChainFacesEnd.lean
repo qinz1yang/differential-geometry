@@ -29,7 +29,7 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 theorem edgeEnd_frontier
     (F : EdgeCutFacts74 (S.closedStagesAt B hT hεr A zero).A
@@ -53,11 +53,11 @@ theorem edgeEnd_frontier
     ext cc
     constructor
     · rintro ⟨c, hc, rfl⟩
-      refine (mem_edgeC2_iff_JN74 (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := j c)).2 ?_
+      refine (mem_edgeC2_iff (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := j c)).2 ?_
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂]
       exact ⟨c.1, hc, rfl⟩
     · intro hcc
-      have h := (mem_edgeC2_iff_JN74 (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := cc)).1 hcc
+      have h := (mem_edgeC2_iff (S := S) (B := B) (hT := hT) (hεr := hεr) (cc := cc)).1 hcc
       rw [← (S.closedStagesAt B hT hεr A zero).cut_C₂] at h
       obtain ⟨b, hb, hbq⟩ := h
       exact ⟨⟨b, (S.closedStagesAt B hT hεr A zero).cut.C₂_sub hb⟩, hb,
@@ -119,7 +119,7 @@ theorem edgeEnd_cases (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
   have hdD := S.goodCut_D₃_bdry B hT hεr
   have hc₀ := S.edgeEnd_frontier B hT hεr A zero F c hc
   have hdisk := S.chain.edge_disk_in_face A hεr R.two_le_Δ hE.2.2.1 hE.2.2.2.1
-    hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_VAL6.le R.later.τ_lt_VAL6.le
+    hE.2.2.2.2.1 hE.2.2.2.2.2.1 R.later.μ_lt_hundred_millionth.le R.later.τ_lt_hundred_millionth.le
     R.qe_le_thousandth (R.b_mul_le hT) hE.2.2.2.2.2.2.1 hE.2.2.2.2.2.2.2.1
     hE.2.2.2.2.2.2.2.2 (S.goodCut B hT hεr).K₃ (S.goodCut B hT hεr).D₃ hD hKs hKF hDreg
     hdD hcpt hc₀

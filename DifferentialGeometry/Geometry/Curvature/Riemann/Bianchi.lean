@@ -191,7 +191,7 @@ theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
   have hpairX :
       cov.toFun (covApply cov Y Z) x (X x) - cov.toFun (covApply cov Z Y) x (X x) =
         cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hYnhd hZnhd hcYZ hcZY hbrYZ
     have happ : (cov.toFun (covApply cov Y Z) x - cov.toFun (covApply cov Z Y) x) (X x) =
         cov.toFun (VectorField.mlieBracket I Y Z) x (X x) := by rw [this]
     simp only [sub_apply] at happ
@@ -199,7 +199,7 @@ theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
   have hpairY :
       cov.toFun (covApply cov Z X) x (Y x) - cov.toFun (covApply cov X Z) x (Y x) =
         cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hZnhd hXnhd hcZX hcXZ hbrZX
     have happ : (cov.toFun (covApply cov Z X) x - cov.toFun (covApply cov X Z) x) (Y x) =
         cov.toFun (VectorField.mlieBracket I Z X) x (Y x) := by rw [this]
     simp only [sub_apply] at happ
@@ -207,7 +207,7 @@ theorem riemannSec_cyclic_sum_eq_zero_of_torsion_free
   have hpairZ :
       cov.toFun (covApply cov X Y) x (Z x) - cov.toFun (covApply cov Y X) x (Z x) =
         cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by
-    have := cov_covApply_sub_eq_cov_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
+    have := covariantDerivative_covApply_sub_eq_covariantDerivative_mlieBracket (cov := cov) htor hXnhd hYnhd hcXY hcYX hbrXY
     have happ : (cov.toFun (covApply cov X Y) x - cov.toFun (covApply cov Y X) x) (Z x) =
         cov.toFun (VectorField.mlieBracket I X Y) x (Z x) := by rw [this]
     simp only [sub_apply] at happ

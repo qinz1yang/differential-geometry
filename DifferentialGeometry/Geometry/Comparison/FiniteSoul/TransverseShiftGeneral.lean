@@ -21,13 +21,13 @@ section Euclidean
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-local instance continuousDualEquiv_CMS3SHIFTg : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseGeneral : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
-local instance bilinNormedGroup_CMS3SHIFTg : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedGroupTransverseGeneral : NormedAddCommGroup (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedAddCommGroup
 
-local instance bilinNormedSpace_CMS3SHIFTg : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
+local instance bilinearNormedSpaceTransverseGeneral : NormedSpace ℝ (E →L[ℝ] E →L[ℝ] ℝ) :=
   ContinuousLinearMap.toNormedSpace
 
 theorem continuousAt_coefficientRm04_comp {b : E → E →L[ℝ] E →L[ℝ] ℝ} {U : Set E} (hU : IsOpen U)
@@ -70,7 +70,7 @@ attribute [-instance] DifferentialGeometry.Tensor0SBundle.tangentSpaceNormedAddC
 
 variable {r : ℕ∞}
 
-local instance continuousDualEquiv_CMS3SHIFTgm : DifferentialGeometry.ContinuousDualEquiv E :=
+local instance continuousDualEquivTransverseGeneralMetric : DifferentialGeometry.ContinuousDualEquiv E :=
   IsCoercive.continuousDualEquivOfFiniteDimensional
 
 theorem transverseSpeedSq_le_one_of_parallel

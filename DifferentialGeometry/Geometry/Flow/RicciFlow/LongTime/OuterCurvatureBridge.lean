@@ -16,7 +16,7 @@ open scoped Manifold ContDiff ENNReal Topology
 universe u
 namespace DifferentialGeometry.RicciFlow.LongTime
 
-theorem bufferedMap_partialDiffeo_S41 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem bufferedMap_exists_partialDiffeomorph {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} (B : BufferedPersistentCores F K)
     (i : Fin B.count) (t : ℝ) (ht : B.start ≤ t) (z : (B.model i).Carrier)
     (hz : z ∈ B.domain i t) :
@@ -63,7 +63,7 @@ theorem exists_metric_pullbackGerm_and_sectionalBoundedBelow_iff {P : OrientedTh
       (∀ᶠ w in 𝓝 z, q.inner w = localPullInner gb (B.map i t ht) w) ∧
       ∀ κ : ℝ, SectionalBoundedBelowAt q z κ ↔
         SectionalBoundedBelowAt gb (B.map i t ht z) κ := by
-  obtain ⟨Φ, hsrc, hΦ⟩ := bufferedMap_partialDiffeo_S41 B i t ht z hz
+  obtain ⟨Φ, hsrc, hΦ⟩ := bufferedMap_exists_partialDiffeomorph B i t ht z hz
   have hzΦ : z ∈ Φ.source := by rw [hsrc]; exact hz
   have hK : ({Φ z} : Set (postStage F.observation t).Carrier) ⊆ Φ.symm.source := by
     intro y hy

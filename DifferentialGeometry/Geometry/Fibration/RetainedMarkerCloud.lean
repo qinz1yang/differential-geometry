@@ -169,7 +169,7 @@ theorem exhaustion_cgpRetainedCloud
     rw [mem_ball]
     nlinarith [mul_pos hΔ (hρ j)]
 
-theorem fc26_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem retained_cloud_marker_radius_bounds (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) :
     (∀ i p, 0 < cgpMarker L Z i (cgpGlobalMap L Z p) →
@@ -200,7 +200,7 @@ theorem fc26_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ 
     (fun i => ρ (cgpMarkerCentre L i)) (fun i => hρ _) (lipschitzWith_cgpMarker L Z)
     (fun z => hf z.1 z.2) (fun i z hz => hs i z.1 hz) hsg hsg1 ⟨p, hp⟩ ⟨q, hq⟩
 
-theorem cfs07_row (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
+theorem retained_cloud_radius_comparison (L : LocalChartFamily X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc)
     (Z : ZeroModelFamily 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V) (hΔ : 1 ≤ Δ) (hσs : 0 ≤ σs)
     (hσs1 : σs ≤ 1 / 100) (hΛ : 0 ≤ Λ) (hsmall : Λ * (1000000 * Δ) ≤ 1 / 4) {L' sg : ℝ}
     (hL' : 0 ≤ L') (hsg : 0 ≤ sg) (hLsg : L' * sg ≤ 1 / 5) :

@@ -17,11 +17,11 @@ theorem faces_horizontal_ball (e : rows.edge.EdgeEnd) :
   rfl
 
 theorem faces_end_disk_sphere (e : rows.edge.EdgeEnd) :
-    rows.edge.disk e.1 ⊆ {p | uW_STR p = 4 / 5} := fun y hy =>
+    rows.edge.disk e.1 ⊆ {p | sphereSecondRe p = 4 / 5} := fun y hy =>
   (Set.ext_iff.1 residualSet_ball y).1 (faces.horizontal_disk e hy)
 
 theorem faces_horizontalDisks : rows.edge.horizontalDisks =
-    {p | uW_STR p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} :=
+    {p | sphereSecondRe p = 4 / 5 ∧ RadialBand.height p ≤ -(7 / 8 : ℝ)} :=
   horizontalDisks
 
 theorem faces_edgeEnd_nonempty : Nonempty rows.edge.EdgeEnd :=

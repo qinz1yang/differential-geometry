@@ -84,7 +84,7 @@ theorem exists_isGeodesicOn_of_isCompact_closedEBall
       IsGeodesicOn (I := I) g γ (Set.Ioo (-δ) b) →
       ContinuousOn γ (Set.Ioo (-δ) b) →
       (∀ t < δ, t < b → γ t = η t) →
-      HasEndpointContinuation (I := I) g γ b := by
+      hasGeodesicExtension (I := I) g γ b := by
     intro γ b hb hbB hγ hγ_cont hagree
     have hγ_smooth : ContMDiffOn 𝓘(ℝ, ℝ) I 1 γ (Set.Ioo (-δ) b) :=
       isGeodesicOn_contMDiffOn_one (I := I) g isOpen_Ioo hγ hγ_cont

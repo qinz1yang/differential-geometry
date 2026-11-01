@@ -390,7 +390,7 @@ theorem exists_scalar_controlled_w_bound
           ((ENNReal.ofReal (5 / B'.radius) * B'.volume ^ (1 / 2 : ℝ)).toReal /
             ((H ^ (1 / 2 : ℝ) / 2).toReal)) ^ 2 ≤
         400 * (2 : ℝ) ^ (n + 1) := by
-    exact cutoff_grad_le B'.radius_pos hHr (by
+    exact cutoff_gradient_energy_le B'.radius_pos hHr (by
       simpa only [n, H,
         DifferentialGeometry.Integral.Measure.volumeMeasureOn_eq_metric,
         SolutionOn.family_metric] using hdouble)
@@ -410,7 +410,7 @@ theorem exists_scalar_controlled_w_bound
   have hlog : Real.log (B'.volume.toReal / B'.radius ^ n) ≤
       Real.log (B.volume.toReal / B.radius ^ n) := by
     exact Real.log_le_log hnorm' (by simpa only [n] using hnorm)
-  have hscale := log_scale_eq n B'.radius_pos hB'vol
+  have hscale := log_mul_perelmanDensityPrefactor_eq n B'.radius_pos hB'vol
   refine ⟨B', w, hnest, hrle, hB', hnorm, hw, hwpos, hwmass, ?_⟩
   calc
     wFunctional

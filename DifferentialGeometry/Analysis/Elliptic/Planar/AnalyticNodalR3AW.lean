@@ -20,7 +20,7 @@ theorem two_sheet_nodal_structure_analytic {O : Set ℂ} (hO : IsOpen O) {w : �
         iteratedFDeriv ℝ 2 w y ![planeBasisR3AW i, planeBasisR3AW j] +
       ∑ i, β i y * fderiv ℝ w y (planeBasisR3AW i) + c y * w y = 0)
     {p : ℂ} (hp : p ∈ O) (hz : w p = 0) (hnz : ¬ (w =ᶠ[𝓝 p] 0)) :
-    IsNodalHalfArcsAt_R3AW O a w p := by
+    IsNodalHalfArcsAtWithC1Arcs O a w p := by
   obtain ⟨k, hk, hjet, hjk⟩ := analytic_finite_order (hwa p hp) hz hnz
   have hA : ∀ i j, ContDiffAt ℝ ∞ (a i j) p := fun i j => (ha i j).contDiffAt (hO.mem_nhds hp)
   have hβ' : ∀ i, ContDiffAt ℝ ∞ (β i) p := fun i => (hβ i).contDiffAt (hO.mem_nhds hp)

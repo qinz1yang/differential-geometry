@@ -217,7 +217,7 @@ theorem secChartComp_add (r s : ℕ) (S T : RSTensorSection I M r s)
       secChartComp (I := I) (M := M) r s S α Idx Jdx +
         secChartComp (I := I) (M := M) r s T α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_add (I := I) (M := M), chartPushedRaw_add_fn (I := I) (M := M)]
+  rw [secCompPou_add (I := I) (M := M), chartPushedRaw_add (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_smul (r s : ℕ) (c : ℝ)
@@ -227,7 +227,7 @@ theorem secChartComp_smul (r s : ℕ) (c : ℝ)
     secChartComp (I := I) (M := M) r s (c • S) α Idx Jdx =
       c • secChartComp (I := I) (M := M) r s S α Idx Jdx := by
   unfold secChartComp
-  rw [secCompPou_smul (I := I) (M := M), chartPushedRaw_smul_fn (I := I) (M := M)]
+  rw [secCompPou_smul (I := I) (M := M), chartPushedRaw_smul (I := I) (M := M)]
 
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] [I.Boundaryless] in
 theorem secChartComp_neg (r s : ℕ) (S : RSTensorSection I M r s)

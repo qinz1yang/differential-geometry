@@ -56,7 +56,7 @@ theorem slimPieceExit_noEnd {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori
   · exact h.elim
   · exact h.elim
 
-theorem slimPieceExit_endData_OCL {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
+theorem slimPieceExit_slice_endKind {W : CompactCarrier.{0}} {n : ℕ} {E : BoundaryTori W n}
     {Z : ZeroDomains W} {C : CuspCores W E} (x : SlimPieceExit74 Z C)
     (Sl : Bool → Set W.Carrier) (Pb : Bool → Prop)
     (hx : (∃ a : SphereArcExit74 Z C, x = .sphereArc a ∧

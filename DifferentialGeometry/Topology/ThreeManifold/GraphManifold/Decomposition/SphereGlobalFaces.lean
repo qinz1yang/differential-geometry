@@ -1,4 +1,4 @@
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0AdaptedV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.AdaptedEdgeRim
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereCornersAdapted
 
 set_option autoImplicit false
@@ -17,30 +17,30 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 variable (J : Junctions sphereW (BoundaryTori.empty sphereW) sphereZeroDomains sphereCuspCores
   sphereSlimPieces sphereEdgeBundle sphereCircleBundle)
 
-def sphereGlobalFacesV2_GGFF : GlobalFaceFunctionsV2 (sphereRowsW J) :=
-  (sphereGlobalFacesW J).toV2
+def sphereGlobalFaceFunctions : GlobalFaceFunctionsWithLocalCorners (sphereRowsW J) :=
+  (sphereGlobalFacesW J).toWithCorners
 
-def spherePreparedV2_GGFF : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
-  (spherePreparedW J).toV2
+def spherePreparedGraphManifoldRows : PreparedGraphManifoldRows sphereW (BoundaryTori.empty sphereW) :=
+  (spherePreparedW J).toGraphManifoldRows
 
-theorem spherePrepared_GGFF_rows : (spherePreparedV2_GGFF J).rows = sphereRowsW J :=
+theorem spherePrepared_GGFF_rows : (spherePreparedGraphManifoldRows J).rows = sphereRowsW J :=
   rfl
 
 theorem spherePrepared_GGFF_globalFaces :
-    (spherePreparedV2_GGFF J).globalFaces = sphereGlobalFacesV2_GGFF J :=
+    (spherePreparedGraphManifoldRows J).globalFaces = sphereGlobalFaceFunctions J :=
   rfl
 
-def sphereLabelledCompatibilityV2_GGFF :
-    LabelledCornerCompatibilityV2 (spherePreparedV2_GGFF J) sphereEdgeLayer sphereCircleRegion
+def sphereLabelledCornerCompatibility :
+    CornerCompatibility (spherePreparedGraphManifoldRows J) sphereEdgeLayer sphereCircleRegion
       sphereRimLayer :=
-  (sphereLabelledCompatibilityW J).toV2
+  (sphereLabelledCompatibilityW J).toCornerCompatibility
 
-def sphereAdaptedEdgeRimDataV2_GGFF :
-    AdaptedEdgeRimDataV2 (spherePreparedV2_GGFF J) (sphereSafe J) :=
-  (sphereAdaptedEdgeRimData J).toV2
+def spherePreparedAdaptedEdgeRimData :
+    AdaptedEdgeRimWithLocalCorners (spherePreparedGraphManifoldRows J) (sphereSafe J) :=
+  (sphereAdaptedEdgeRimData J).toAdaptedEdgeRim
 
 theorem sphereAdaptedEdgeRimData_GGFF_labelled :
-    (sphereAdaptedEdgeRimDataV2_GGFF J).labelled = sphereLabelledCompatibilityV2_GGFF J :=
+    (spherePreparedAdaptedEdgeRimData J).labelled = sphereLabelledCornerCompatibility J :=
   rfl
 
 theorem sphereGlobalFaces_GGFF_canonical (e : sphereEdgeBundle.EdgeEnd) :
@@ -53,26 +53,26 @@ theorem sphereGlobalFaces_GGFF_canonical (e : sphereEdgeBundle.EdgeEnd) :
   obtain ⟨V, hV, hmem, hcan⟩ := (sphereGlobalFacesW J).to_canonical_witness e
   exact ⟨V, hV.trans (univ_inter _), hmem, hcan⟩
 
-def sphereJointAdaptedEdgeRimDataV2_GGFF :
-    AdaptedEdgeRimDataV2 (spherePreparedV2_GGFF sphereJunctions) (sphereSafe sphereJunctions) :=
-  sphereAdaptedEdgeRimDataV2_GGFF sphereJunctions
+def sphereJointPreparedAdaptedEdgeRimData :
+    AdaptedEdgeRimWithLocalCorners (spherePreparedGraphManifoldRows sphereJunctions) (sphereSafe sphereJunctions) :=
+  spherePreparedAdaptedEdgeRimData sphereJunctions
 
 theorem nonempty_globalFaceFunctions_sphere :
-    Nonempty (GlobalFaceFunctionsV2 (sphereRowsW sphereJunctions)) :=
-  ⟨sphereGlobalFacesV2_GGFF sphereJunctions⟩
+    Nonempty (GlobalFaceFunctionsWithLocalCorners (sphereRowsW sphereJunctions)) :=
+  ⟨sphereGlobalFaceFunctions sphereJunctions⟩
 
 theorem nonempty_labelledCornerCompatibility_sphere :
-    Nonempty (LabelledCornerCompatibilityV2 (spherePreparedV2_GGFF sphereJunctions)
+    Nonempty (CornerCompatibility (spherePreparedGraphManifoldRows sphereJunctions)
       sphereEdgeLayer sphereCircleRegion sphereRimLayer) :=
-  ⟨sphereLabelledCompatibilityV2_GGFF sphereJunctions⟩
+  ⟨sphereLabelledCornerCompatibility sphereJunctions⟩
 
 theorem nonempty_adaptedEdgeRimData_sphere :
-    Nonempty (AdaptedEdgeRimDataV2 (spherePreparedV2_GGFF sphereJunctions)
+    Nonempty (AdaptedEdgeRimWithLocalCorners (spherePreparedGraphManifoldRows sphereJunctions)
       (sphereSafe sphereJunctions)) :=
-  ⟨sphereJointAdaptedEdgeRimDataV2_GGFF⟩
+  ⟨sphereJointPreparedAdaptedEdgeRimData⟩
 
 theorem sphereJointAdaptedEdgeRimData_GGFF_handleCount :
-    sphereJointAdaptedEdgeRimDataV2_GGFF.edges.handleCount = 2 :=
+    sphereJointPreparedAdaptedEdgeRimData.edges.handleCount = 2 :=
   rfl
 
 end DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition

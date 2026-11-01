@@ -75,7 +75,7 @@ theorem collar_block_and_stage_exports {Bs : Bases C.toChain}
           Bs.fibre 1 y ∩ {p | C.toChain.heightRatio p = 4 * Δ})) ∧
     (((∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier), 20 * rd < S.rho p →
       augmentedBoundaryCoord i (C.toChain.stage k p) = (0, 0) ∧
-        S.packet.toBoundaryCollarPacket.block i p = (0, 0)) ∧
+        S.packet.toBoundaryCollar.block i p = (0, 0)) ∧
     (∀ (k : Fin 4) (i : Fin S.packet.cusp.count) (p : W.Carrier),
       ‖S.boundaryBlockCLM i (C.toChain.stage k p) -
           S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ < 20 * c 2 * rd) ∧
@@ -83,16 +83,16 @@ theorem collar_block_and_stage_exports {Bs : Bases C.toChain}
       ∀ z ∈ segment ℝ (S.boundaryOriginalMap p) (C.toChain.E p),
       ‖S.boundaryBlockCLM i z - S.boundaryBlockCLM i (S.boundaryOriginalMap p)‖ <
         20 * c 2 * rd) ∧
-    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollarPacket.collarBand i,
-      38 ≤ S.packet.toBoundaryCollarPacket.height i x →
-      S.packet.toBoundaryCollarPacket.height i x ≤ 42 →
+    (∀ (i : Fin S.packet.cusp.count), ∀ x ∈ S.packet.toBoundaryCollar.collarBand i,
+      38 ≤ S.packet.toBoundaryCollar.height i x →
+      S.packet.toBoundaryCollar.height i x ≤ 42 →
       ∀ v : TangentSpace W.model x,
         |mvfderiv W.model (fun y => chainBoundaryU C.toChain.E i y -
-            S.packet.toBoundaryCollarPacket.height i y) x v| ≤
+            S.packet.toBoundaryCollar.height i y) x v| ≤
           c 2 * Real.sqrt (g.inner x v v))) ∧
-    (∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+    (∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i) ∧
-      BoundaryCollarPacket.BoundaryGeometricOutput S.packet.toBoundaryCollarPacket
+      BoundaryCollar.BoundaryGeometricOutput S.packet.toBoundaryCollar
         (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E)
         S.toBoundarySupplyCore.zeroBall :=
   ⟨fun i => collar_block S.packet i,
@@ -127,7 +127,7 @@ theorem row_of_mk (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj) :
               θ < 1 / 100 →
                 (∀ y ∈ Bs.base 2, Nonempty (Bs.fibre 2 y ≃ₜ Metric.sphere (0 : E3) 1) ∨
                   Nonempty (Bs.fibre 2 y ≃ₜ Circle × Circle)) ∧
-                ∀ i, S.packet.toBoundaryCollarPacket.BoundaryCuspCoreComponent
+                ∀ i, S.packet.toBoundaryCollar.BoundaryCuspCoreComponent
                   (chainBoundaryU C.toChain.E) (chainBoundaryV C.toChain.E) i := by
   obtain ⟨Ξ, Γ, Sg, eg, c, cw, hval, -, -, -, h⟩ := exists_boundaryGaf02ChainE_mk Kj hcadj
   refine ⟨Ξ, Γ, Sg, eg, c, cw, hval, ?_⟩

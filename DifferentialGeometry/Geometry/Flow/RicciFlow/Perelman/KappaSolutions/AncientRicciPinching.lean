@@ -234,7 +234,7 @@ theorem ancient_constant_sectional_of_backward_pinching [ConnectedSpace M]
     change -((S.scalar b x / 3) * g.inner x (basis i) (basis j)) = _
     rw [horth i j]
     ring
-  have hRm := rm04_einstein3_at htrace hneg X Y
+  have hRm := riemannTensor_apply_eq_neg_scalar_div_six_of_einstein htrace hneg X Y
   calc
     _ = -((-S.scalar b x) / 6) *
         (g.inner x X X * g.inner x Y Y - g.inner x X Y * g.inner x X Y) := hRm

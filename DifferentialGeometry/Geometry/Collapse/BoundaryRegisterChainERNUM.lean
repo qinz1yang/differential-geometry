@@ -86,7 +86,7 @@ theorem exists_boundaryChainE_register (Kj : ℕ) {cadj : ℝ} (hcadj : 0 < cadj
       η₀₂_pos := fun β₂ Δ => dite_mem_of_both (fun x => 0 < x) (hη₀ β₂ Δ) one_pos }
   refine ⟨Ξ, Γ, Sg, eg, c, cw, χ, hval, fun j => rfl, le_rfl, ?_⟩
   intro Θ E V R K A θ W _ g δn n B oM hθ0 hθ S hsep
-  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith only [E.Δ_gt_BSTD2]⟩
+  have hC : Cβ E.β₂ E.Δ := ⟨E.β₂_pos, E.β₂_lt6, by linarith only [E.one_hundred_million_lt_delta]⟩
   have e1 : χ.η₁ E.β₂ E.Δ = η₁ E.β₂ E.Δ hC := dite_eq_left hC
   have e2 : χ.Lc₁ E.β₂ E.Δ = Lc E.β₂ E.Δ hC := dite_eq_left hC
   have e3 : χ.η₀₁ E.β₂ E.Δ = η₀ E.β₂ E.Δ hC := dite_eq_left hC

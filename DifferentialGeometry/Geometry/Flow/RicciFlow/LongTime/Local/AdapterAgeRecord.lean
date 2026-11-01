@@ -56,7 +56,7 @@ private local instance opensLocallyCompact_P6M (U : TopologicalSpace.Opens P.Car
     LocallyCompactSpace U :=
   ChartedSpace.locallyCompactSpace ThreeSpace U
 
-theorem rescale_singularEndpoint_P6M (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
+theorem rescale_preserves_unbounded_curvature (G : P.IncomingSlab a s) (μ : ℝ) (hμ : 0 < μ)
     (hG : G.SingularEndpoint) : (G.rescale μ hμ).SingularEndpoint := by
   intro L hL d hd
   have hd1 : a ≤ d * μ := (div_le_iff₀ hμ).mp hd.1
@@ -170,7 +170,7 @@ private theorem le_scaleMetric_P6M {X : Type*} [TopologicalSpace X] [ChartedSpac
 
 def rescale (R : GeometricCutoffRecord H i p) (μ : ℝ) (hμ : 0 < μ) :
     GeometricCutoffRecord (H.rescale μ hμ) i (p.rescale μ hμ) where
-  singular := (H.event i).incoming.rescale_singularEndpoint_P6M μ hμ R.singular
+  singular := (H.event i).incoming.rescale_preserves_unbounded_curvature μ hμ R.singular
   nominalRadius h := R.nominalRadius h / Real.sqrt μ
   nominal_pos h := div_pos (R.nominal_pos h) (Real.sqrt_pos.mpr hμ)
   nominal_small h := nominal_small_P6M hμ (R.nominal_small h)

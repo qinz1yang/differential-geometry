@@ -146,7 +146,7 @@ theorem hlift (H H' : FiniteVolumeHyperbolicModel.{u}) {N : Type u}
       intro t ht η hη
       have hγt : ContMDiffOn 𝓘(ℝ, ℝ) (𝓡 3) 1 (f ∘ γ0) (Icc 0 t) :=
         hγsm.mono (Icc_subset_Icc le_rfl ht.2)
-      have hη1 := isPathLiftOn_contMDiffOn_C1_S86 hFld hγt hη
+      have hη1 := isPathLiftOn_contMDiffOn_one hFld hγt hη
       have hηd : ∀ᵐ s ∂MeasureTheory.volume.restrict (Ioo 0 t),
           MDifferentiableAt 𝓘(ℝ, ℝ) (𝓡 3) η s :=
         (MeasureTheory.ae_restrict_mem measurableSet_Ioo).mono fun s hs =>

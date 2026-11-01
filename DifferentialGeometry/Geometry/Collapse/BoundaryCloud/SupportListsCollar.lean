@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.BoundaryCollar.CollarOverlap
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollarPacket
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryCollar
 
 set_option autoImplicit false
 
@@ -48,12 +48,12 @@ theorem CuspEmbedding.exists_abs_height_sub_lt_of_edist_lt (e : CuspEmbedding W 
 
 end FirstExit
 
-namespace BoundaryCollarPacket
+namespace BoundaryCollar
 
 variable {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier}
   {K : ℕ} {A : ℝ → ℝ} {w₀ ε : ℝ}
 
-theorem exists_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem exists_of_mem_tsupport_block (P : BoundaryCollar W g K A w₀ ε)
     {b : Fin P.cusp.count} {x : W.Carrier} (hx : x ∈ tsupport (P.block b)) :
     ∃ p ∈ cuspDomain, (P.cusp.collar b).toFun p = x ∧ 20 - ε ≤ p.2.val 0 ∧
       p.2.val 0 ≤ 90 + ε := by
@@ -61,7 +61,7 @@ theorem exists_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
   have hp98 : p.2.val 0 ≤ 98 := by linarith [hp.2, P.tolerance_le_one]
   exact ⟨p, cusp_mem_cuspDomain_of_le (b := 98) (by norm_num [cuspDepth]) hp98, rfl, hp.1, hp.2⟩
 
-theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 2) {i j : Fin P.cusp.count}
     (hdisj : Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
       ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -72,7 +72,7 @@ theorem one_le_edist_of_mem_tsupport_block (P : BoundaryCollarPacket W g K A w�
   exact P.cusp.bcp03b_heights (by linarith [P.threshold]) hdisj
     ⟨p, show p.2.val 0 ≤ 181 / 2 by linarith, rfl⟩ ⟨q, show q.2.val 0 < 92 by linarith, rfl⟩
 
-theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 2)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
@@ -86,7 +86,7 @@ theorem subsingleton_supports_of_edist_lt_one (P : BoundaryCollarPacket W g K A 
   exact absurd (hD x hxD y hyD)
     (not_lt.mpr (P.one_le_edist_of_mem_tsupport_block hε (hdisj i j hij) hxS hyS))
 
-theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 4) {b : Fin P.cusp.count} {x y : W.Carrier} (hx : x ∈ tsupport (P.block b))
     (hxy : riemannianEDistOf g x y < ENNReal.ofReal (1 / 250)) :
     ∃ q ∈ cuspDomain, (P.cusp.collar b).toFun q = y ∧ 19 < q.2.val 0 ∧ q.2.val 0 < 91 ∧
@@ -105,7 +105,7 @@ theorem band_of_mem_tsupport_of_edist_lt (P : BoundaryCollarPacket W g K A w₀ 
   have hη := abs_lt.mp (P.height_contract b q hq (by linarith) (by linarith)).1
   refine ⟨q, hq, rfl, by linarith, by linarith, by linarith, by linarith⟩
 
-theorem reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 4)
+theorem reference_domain (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 4)
     {ρ : W.Carrier → ℝ} (hρ : ∀ x, 0 < ρ x) {Λ r C L : ℝ} (hΛ : 0 ≤ Λ)
     (hlip : ∀ x y, ENNReal.ofReal |ρ x - ρ y| ≤ ENNReal.ofReal Λ * riemannianEDistOf g x y)
     (hsmall : ∀ (i : Fin P.cusp.count) (q : CuspHalfSpace), q.2.val 0 ≤ 96 →
@@ -151,7 +151,7 @@ theorem reference_domain (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε �
   have h5 : L * ρ p ≤ L * (2 * r) := mul_le_mul_of_nonneg_left hρ2.le hL.le
   nlinarith
 
-theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollarPacket W g K A w₀ ε)
+theorem subsingleton_supports_meeting_reference_domain (P : BoundaryCollar W g K A w₀ ε)
     (hε : ε ≤ 1 / 4)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
@@ -204,7 +204,7 @@ theorem mvfderiv_eq_zero_of_not_mem_tsupport {F : W.Carrier → ℝ × ℝ} {x :
   rw [mvfderiv_congr_of_eventuallyEq hev u, mvfderiv_const]
   rfl
 
-theorem norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
+theorem norm_mvfderiv_block_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     {P₀ : ℝ} (hP₀ : ∀ t, ‖fderiv ℝ boundaryBlock t‖ ≤ P₀) (b : Fin P.cusp.count)
     (x : W.Carrier) (u : TangentSpace W.model x) :
     ‖mvfderiv W.model (P.block b) x u‖ ≤ (1 + 1 / 200) * P₀ * Real.sqrt (g.inner x u u) := by
@@ -249,7 +249,7 @@ theorem norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε :
   · rw [mvfderiv_eq_zero_of_not_mem_tsupport hx, norm_zero]
     positivity
 
-theorem sum_norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
+theorem sum_norm_mvfderiv_block_le (P : BoundaryCollar W g K A w₀ ε) (hε : ε ≤ 1 / 1000)
     (hdisj : ∀ i j : Fin P.cusp.count, i ≠ j →
       Disjoint ((P.cusp.collar i).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92})
         ((P.cusp.collar j).toFun '' {q : CuspHalfSpace | q.2.val 0 < 92}))
@@ -275,6 +275,6 @@ theorem sum_norm_mvfderiv_block_le (P : BoundaryCollarPacket W g K A w₀ ε) (h
     rw [Finset.sum_eq_zero fun b _ => by rw [mvfderiv_eq_zero_of_not_mem_tsupport (h b), norm_zero]]
     positivity
 
-end BoundaryCollarPacket
+end BoundaryCollar
 
 end DifferentialGeometry.Geometry.Collapse

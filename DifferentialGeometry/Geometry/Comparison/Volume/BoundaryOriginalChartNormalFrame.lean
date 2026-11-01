@@ -171,7 +171,7 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) (Φ.symm : E → U) (δ s) (W i s)) =
           (hpointInv s hs).symm ▸ W i s := by
-    have hcast := x124_chartTangent_cast (I := 𝓘(ℝ, E))
+    have hcast := tangentSpace_cast_eq (I := 𝓘(ℝ, E))
       (hpointInv s hs) (W i s)
     exact (hforward i s hs).trans hcast.symm
   have hcurve (s : ℝ) (hs : s ∈ J) :
@@ -200,7 +200,7 @@ theorem originalCorner_extension_normal_frame
       mfderiv 𝓘(ℝ, E) 𝓘(ℝ, E) Φ (Φ.symm (δ s))
         (curveVelocity (I := 𝓘(ℝ, E)) (fun r => Φ.symm (δ r)) s) =
           (hpointInv s hs).symm ▸ mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1 := by
-    have hcast := x124_chartTangent_cast (I := 𝓘(ℝ, E))
+    have hcast := tangentSpace_cast_eq (I := 𝓘(ℝ, E))
       (hpointInv s hs) (mfderiv 𝓘(ℝ, ℝ) (𝓘(ℝ, E)) δ s 1)
     exact (hvel s hs).symm.trans hcast.symm
   have hinnerCast (s : ℝ) (hs : s ∈ J)

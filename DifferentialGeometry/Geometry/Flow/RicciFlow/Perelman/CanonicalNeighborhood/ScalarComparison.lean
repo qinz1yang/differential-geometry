@@ -126,7 +126,7 @@ theorem metricScalarAt_eq_sum_ricciTensor_diagonal
   classical
   rw [metricScalarAt_eq_sum_ricciTensor (I := I) g basis (diagonalInvMetric μ) hinv]
   exact Finset.sum_congr rfl fun i _ =>
-    KappaSolutions.compactScalar_diagonal_sum μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
+    KappaSolutions.sum_diagonalInvMetric_mul μ i (fun j => ricciTensor (I := I) g z (basis i) (basis j))
 
 theorem metricScalarAt_eq_sum_ricciTensor_orthonormal
     {Idx : Type*} [Fintype Idx] [DecidableEq Idx]
@@ -214,7 +214,7 @@ theorem ricciTensor_sub_le_of_jetBounds
             riemannOp (cov := LeviCivita (I := I) g₂) z (B i) v w)) ≤
         riemannDiffC Λ Λ' Λ'' * Real.sqrt (g₂.inner z (B i) (B i)) *
           Real.sqrt (g₂.inner z v v) * Real.sqrt (g₂.inner z w w) :=
-      sqrt_le_of_sq_bound hCnn
+      sqrt_le_mul_sqrt_of_le_sq_mul hCnn
         (metric_inner_self_nonneg (I := I) (M := M') g₂ z (B i))
         (metric_inner_self_nonneg (I := I) (M := M') g₂ z v)
         (metric_inner_self_nonneg (I := I) (M := M') g₂ z w) hsq
@@ -335,13 +335,13 @@ theorem abs_metricScalarAt_sub_le_of_jetBounds
       g₂.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hginvGen i j).1
-    rw [KappaSolutions.compactScalar_diagonal_sum] at hh
+    rw [KappaSolutions.sum_diagonalInvMetric_mul] at hh
     simpa using hh
   have hONd : ∀ i j : Fin (Module.finrank ℝ (TangentSpace I z)),
       μ i * g₁.inner z (basis i) (basis j) = if i = j then (1 : ℝ) else 0 := by
     intro i j
     have hh := (hhinvGen i j).1
-    rw [KappaSolutions.compactScalar_diagonal_sum] at hh
+    rw [KappaSolutions.sum_diagonalInvMetric_mul] at hh
     exact hh
   have hBii : ∀ i, g₂.inner z (basis i) (basis i) = 1 := by
     intro i
@@ -513,7 +513,7 @@ theorem modelComparison_scalar_sub_le_of_riemannBound
   refine abs_ricciTensor_le_of_riemannOp_le (I := I) (witnessModelMetric (I := I) F h s)
     ?_ v w
   intro a b c
-  refine sqrt_le_of_sq_bound (Real.sqrt_nonneg Kb)
+  refine sqrt_le_mul_sqrt_of_le_sq_mul (Real.sqrt_nonneg Kb)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y a)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y b)
     (metric_inner_self_nonneg (I := I) (witnessModelMetric (I := I) F h s) y c) ?_

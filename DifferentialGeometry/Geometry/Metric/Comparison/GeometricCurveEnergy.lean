@@ -1,4 +1,4 @@
-import DifferentialGeometry.Analysis.Real.GeometricEndpointAverage
+import DifferentialGeometry.Analysis.Real.DiscreteEnergyAverage
 import DifferentialGeometry.Geometry.Metric.CurveEnergy
 
 noncomputable section

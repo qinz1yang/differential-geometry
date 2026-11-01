@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimTableFinal
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimInteriorTable
 
 set_option autoImplicit false
 
@@ -75,20 +75,20 @@ theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
       (∀ x, (actualSlots S).stageProj 2 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
       (∀ x, ref x ∈ S.stageCentres 2 ∧ (dist (pre x) (ref x) < 1000000 * Δ * S.rho (ref x) ∧
           |S.slimEta (ref x) (pre x)| ≤ 7 * (100000 * Δ)) ∧
-        dist (pre x) (ref x) < stageDomain_BIF Δ 2 * S.rho (ref x) ∧
+        dist (pre x) (ref x) < boundaryStageDomain Δ 2 * S.rho (ref x) ∧
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 2),
         ∀ y ∈ (actualSlots S).stageCloudEnlarged 2,
           ‖augIntProjCLM (y - x)‖ ≤ (5 / 4 * sg) * S.rho (ref ⟨x, hx⟩) / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
               |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
             (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = y) ∧
       (∀ x (hx : x ∈ (actualSlots S).stageCloud 2), ∀ u : ℝ,
         ‖u - S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * (5 / 4 * sg) / Γ →
         ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
             |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = u ∧
           (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) ∈
             (actualSlots S).stageCloudEnlarged 2) ∧
@@ -96,7 +96,7 @@ theorem port_slim_interior_table_transfer {Γ sg eg : ℝ} (hΓ : 0 < Γ) (hsg :
         (actualSlots S).stageProj 2 (S.boundaryOriginalMap q.val) = x →
         (dist q (ref ⟨x, hx⟩) < 1000000 * Δ * S.rho (ref ⟨x, hx⟩) ∧
             |S.slimEta (ref ⟨x, hx⟩) q| ≤ 8 * (100000 * Δ)) ∧
-          dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
+          dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 2 * S.rho (ref ⟨x, hx⟩) ∧
           S.slimEta (ref ⟨x, hx⟩) q = S.slimEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
       (∀ sel : BoundaryAmbient S.IntTag (Fin S.packet.cusp.count) → W.pieceInterior ⊤,
         (∀ x ∈ (actualSlots S).stageCloudEnlarged 2,

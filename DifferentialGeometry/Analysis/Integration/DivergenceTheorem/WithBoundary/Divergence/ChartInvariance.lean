@@ -235,7 +235,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
   set U : Set M := (chartAt H α).source ∩ (chartAt H β).source ∩ I.interior M
     with hU_def
   have hUopen : IsOpen U := by
-    refine IsOpen.inter ?_ Geometry.Operator.WithBoundary.isOpen_interior_M'
+    refine IsOpen.inter ?_ Geometry.Operator.WithBoundary.isOpen_interior
     exact IsOpen.inter (chartAt H α).open_source (chartAt H β).open_source
   have hxU : x ∈ U := ⟨⟨hx_α, hx_β⟩, hx_int⟩
   set Δ : M → ℝ := fun y => localDivergenceWithin (I := I) g α X y -
@@ -248,7 +248,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     intro x' hx'; exact hx'.1.2
   have hΔ_contOn : ContinuousOn Δ U := hα_contOn.sub hβ_contOn
   obtain ⟨V, hVopen, hxV, hVU, hΔ_pos⟩ :=
-    exists_open_neighborhood_positive (M := M) hUopen hΔ_contOn hxU hΔpos
+    exists_open_neighborhood_gt_half (M := M) hUopen hΔ_contOn hxU hΔpos
   obtain ⟨φ, hφ_smooth, hφ_compactSupport, hφ_support, hφ_nonneg, hφx_pos⟩ :=
     exists_smooth_bump_in_open (I := I) hVopen hxV
   have hsupp_overlap : tsupport φ ⊆
@@ -446,7 +446,7 @@ private theorem localDivergenceWithin_chart_invariance_pos [T2Space M]
     have hφx_half_pos : 0 < φ x / 2 := by linarith
     obtain ⟨V₀, hV₀_open, hxV₀, hV₀_sub_V, hφ_pos_V₀⟩ :
         ∃ V₀ : Set M, IsOpen V₀ ∧ x ∈ V₀ ∧ V₀ ⊆ V ∧ ∀ y ∈ V₀, φ x / 2 < φ y :=
-      exists_open_neighborhood_positive (M := M) hVopen hφ_smooth.continuous.continuousOn
+      exists_open_neighborhood_gt_half (M := M) hVopen hφ_smooth.continuous.continuousOn
         hxV hφx_pos
     have hV₀_sub_α : V₀ ⊆ (chartAt H α).source := hV₀_sub_V.trans hV_sub_α
     have hV₀_int : x ∈ V₀ := hxV₀

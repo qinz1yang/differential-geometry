@@ -87,7 +87,7 @@ variable {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
 variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   [I.Boundaryless] [BoundarylessManifold I M] [T2Space M]
 
-theorem covGrad_scalar0_apply (g : SmoothRiemannianMetric I M)
+theorem covGrad_scalar0_apply_eq_mvfderiv (g : SmoothRiemannianMetric I M)
     (S : SmoothCcTensor g 0 0) (x : M) (X : TangentSpace I x) :
     Tensor0SSpace.eval
         ((show Tensor0SSpace 0 I x →L[ℝ] Tensor0SSpace 1 I x from
@@ -322,7 +322,7 @@ private theorem covGrad_scalarCompOn_eval
       (fun _ : Fin 1 => X) =
       ∑ i, fderiv ℝ F (fun i => TensorRSField.scalar0 (u i).toSection x)
         ((mvfderiv I (TensorRSField.scalar0 (u i).toSection) x X) • Pi.single i 1) := by
-  rw [covGrad_scalar0_apply, DifferentialGeometry.Integral.L2.SmoothCcTensor.scalar0_scalarCompOn]
+  rw [covGrad_scalar0_apply_eq_mvfderiv, DifferentialGeometry.Integral.L2.SmoothCcTensor.scalar0_scalarCompOn]
   exact mvfderiv_scalar_compOn (u := u) (F := F) hF hU hu x X
 
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
@@ -423,7 +423,7 @@ private theorem covGrad_scalarCompOn_eq_sum
   rw [map_smul, smul_eq_mul]
   change _ = (scalarCompPartial u F hF hU hu i x) *
     ((covGrad g 0 0 (u i)).toSection x (unitZeroSec (I := I) x)).eval (fun _ => X)
-  rw [covGrad_scalar0_apply]
+  rw [covGrad_scalar0_apply_eq_mvfderiv]
   exact mul_comm _ _
 end DifferentialGeometry.Analysis.Parabolic.TensorSpectral
 end

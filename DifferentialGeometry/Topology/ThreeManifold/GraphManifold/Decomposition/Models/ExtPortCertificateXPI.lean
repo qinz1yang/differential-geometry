@@ -12,7 +12,7 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ExtPortXPI
 
-def extportGF : GlobalFaceFunctionsV2 extportRowsW :=
+def extportGF : GlobalFaceFunctionsWithLocalCorners extportRowsW :=
   exists_globalFaces.some
 
 def extportPrepared : PreparedGraphManifoldRows carrierW portsE :=
@@ -21,7 +21,7 @@ def extportPrepared : PreparedGraphManifoldRows carrierW portsE :=
 def extportSafe : ProducerSafeNeighbourhoods extportRowsW :=
   exists_safe.some
 
-def extportAdaptedG : AdaptedEdgeRimDataV2 extportPrepared extportSafe :=
+def extportAdaptedG : AdaptedEdgeRimWithLocalCorners extportPrepared extportSafe :=
   extportAdapted extportGF extportSafe
 
 def extportCertificate : StrongCertificate carrierW portsE :=
@@ -30,7 +30,7 @@ def extportCertificate : StrongCertificate carrierW portsE :=
 theorem extport_exists_strongCertificate : Nonempty (StrongCertificate carrierW portsE) :=
   ⟨extportCertificate⟩
 
-theorem exists_strongCertificate_of_globalFaces (GF : GlobalFaceFunctionsV2 extportRowsW)
+theorem exists_strongCertificate_of_globalFaces (GF : GlobalFaceFunctionsWithLocalCorners extportRowsW)
     (safe : ProducerSafeNeighbourhoods extportRowsW) :
     Nonempty (StrongCertificate carrierW portsE) :=
   exists_rimProductCertificate_of_adapted_at (preparedOf GF) safe (extportAdapted GF safe)

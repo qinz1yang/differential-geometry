@@ -90,10 +90,10 @@ theorem chart_pou_lip
   have hρ_le_one (x : M) : ρ x ≤ 1 := by
     exact (DifferentialGeometry.Integral.Measure.chartAtlasPOU I M).le_one α x
   have hv_compact : HasCompactSupport v := by
-    exact Chart.hasCompactSupport_chartPushedRaw_pou_mul
+    exact Chart.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
       (I := I) (M := M) α u
   have hv_support : tsupport v ⊆ Ω := by
-    exact Chart.tsupport_chartPushedRaw_pou_mul_subset_target
+    exact Chart.tsupport_chartPushedRaw_mul_chartAtlasPOU_subset_chartTargetEuclid
       (I := I) (M := M) α u
   have hρE_smooth : ContDiff ℝ ∞ ρE := by
     have hone : ContMDiff I 𝓘(ℝ, ℝ) ∞ (fun _ : M => (1 : ℝ)) :=
@@ -687,7 +687,7 @@ theorem mem_chart_one_of_lip
     chartPushedRaw (I := I) (M := M) α (fun x => ρ x * u x)
   have hv_compact : HasCompactSupport v := by
     simpa only [v, ρ] using
-      Chart.hasCompactSupport_chartPushedRaw_pou_mul
+      Chart.hasCompactSupport_chartPushedRaw_mul_chartAtlasPOU
         (I := I) (M := M) α u
   obtain ⟨C, hCv⟩ := chart_pou_lip (I := I) g α hu hB
   have hCv' : LipschitzWith C v := by

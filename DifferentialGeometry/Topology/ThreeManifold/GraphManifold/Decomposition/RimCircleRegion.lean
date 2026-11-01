@@ -104,7 +104,7 @@ theorem PreparedGraphManifoldRows.exists_circleRegion_of_cornerCharts (Pr : Prep
       f ≠ Pr.globalFaces.actualFace.symm (.horizontal (Pr.rows.junctions.horizontal e)) →
       v ∈ rimBox 3 → Pr.globalFaces.fn f (κ e v) < 0) :
     ∃ (circ : CircleRegion W) (L : CircleRestrictionLink Pr.rows.circle circ)
-      (G : GlobalFaceLinkV2 Pr.globalFaces circ L)
+      (G : GlobalFaceLinkWithCorners Pr.globalFaces circ L)
       (endOfCorner : Fin circ.cornerCount ≃ Pr.rows.edge.EdgeEnd),
       (∀ k, circ.cornerScale k = lam (endOfCorner k)) ∧
       (∀ k v, v ∈ rimBox 2 → L.ι (circ.cornerChart k v) = κ (endOfCorner k) v) ∧
@@ -284,7 +284,7 @@ theorem PreparedGraphManifoldRows.exists_circleRegion_of_cornerCharts (Pr : Prep
       ι_mfderiv := Pr.rows.circle.mfderiv_val_bijective _
       domain_eq := Pr.rows.circle.restrictDomain_eq _
       proj_eq := Pr.rows.circle.restrictProj_eq _ }
-  let G : GlobalFaceLinkV2 Pr.globalFaces circ L :=
+  let G : GlobalFaceLinkWithCorners Pr.globalFaces circ L :=
     { range_subset := by
         rintro _ ⟨c, rfl⟩
         exact c.2

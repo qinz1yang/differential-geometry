@@ -205,7 +205,7 @@ theorem egpRaw_of_mem (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' 
   unfold egpRaw
   rw [dite_eq_left hj]
 
-theorem exists_edge_split_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
+theorem exists_kleinerLottApprox_fst_eq_egpRaw (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc)
     {j : X} (hj : j ∈ F.centres) :
     ∃ (Y : Type) (mY : MetricSpace Y), letI := mY
       ∃ q : Y, ∃ f : @KleinerLottApprox X (WithLp 2 (ℝ × Y))
@@ -234,7 +234,7 @@ theorem exists_edge_split_KC2 (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b 
 theorem egpRaw_center (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s' ε γc βc) (j : X) :
     egpRaw F j j = 0 := by
   by_cases hj : j ∈ F.centres
-  · obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2 F hj
+  · obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_fst_eq_egpRaw F hj
     rw [← hf j, @KleinerLottApprox.basepoint X _ (mX.rescale (ρ j)⁻¹ (inv_pos.mpr (hρ j))) _ j
       _ b f]
     rfl
@@ -258,7 +258,7 @@ theorem reference_tests (F : EdgeFamily X g hmetric ρ hρ β Δ σc μ b s b' s
             |dist (u x) (u x') - (ρ i)⁻¹ * dist x x'| ≤ δ) ∧
           ∀ y, dist y (u i) < 20 * (1000000 * Δ) →
             ∃ x ∈ ball i (21 * (1000000 * Δ) * ρ i), dist y (u x) < δ := by
-  obtain ⟨Y, mY, q, f, hf⟩ := exists_edge_split_KC2 F hi
+  obtain ⟨Y, mY, q, f, hf⟩ := exists_kleinerLottApprox_fst_eq_egpRaw F hi
   have hri := hρ i
   obtain ⟨h1, h2, h3⟩ := @kl_reference_tests X Y
     (mX.rescale (ρ i)⁻¹ (inv_pos.mpr hri)) _ i q b δ (1000000 * Δ) (by linarith) f hb
@@ -330,16 +330,16 @@ theorem exists_sign_raw_alignment_of_edge_chart {Δ β₂ E : ℝ} (hΔ : 1 ≤ 
   have hΔΛ0 : 0 ≤ Δ * Λ := mul_nonneg hΔ0.le hΛ
   have hΔΛ : 100 * Δ * Λ ≤ 1 / 100 := by nlinarith only [hLΛ]
   have hLΛ' : 1000000 * Δ * ((Real.toNNReal Λ : NNReal) : ℝ) < 1 / 100000 := by rwa [hc]
-  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_edge_split_KC2 L.edge hi
+  obtain ⟨Bi, mBi, qi, ψ, hψx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw L.edge hi
   refine ⟨fun j hj => ?_, fun j hj => ?_⟩
   · obtain ⟨hjc, y, hy1, hy2⟩ := hj
-    have h14 := (fc18_edge_rowE L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
+    have h14 := (edge_cutoff_tsupport_subset_balls L hΛ hΔ0 hμ hτ hΔΛ hjc).1 hy1
     have hm : (closedBall j (15 * Δ * ρ j) ∩ ball i (20 * Δ * ρ i)).Nonempty := by
       refine ⟨y, _root_.Metric.closedBall_subset_closedBall ?_ h14, hy2⟩
       nlinarith only [mul_pos hΔ0 (hρ j)]
     obtain ⟨h1, h2, h3, -⟩ := edge_comparison_list_edge_bounds hρL hri (hρ j) hΔ hLΛ' hm
     have hd : dist i j ≤ 1000000 * Δ * ρ i := by nlinarith only [h3, mul_pos hΔ0 hri]
-    obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_edge_split_KC2 L.edge hjc
+    obtain ⟨Aj, mAj, qj, φ, hφx⟩ := exists_kleinerLottApprox_fst_eq_egpRaw L.edge hjc
     obtain ⟨a, ha1, hlin⟩ := hal X g hmetric ρ hρ i j hsec hno (by linarith only [h1]) (by linarith only [h2]) hd
       Aj Bi qj qi hbη hbσ hbH φ ψ
     refine ⟨a, ha1, fun x hx => ?_⟩

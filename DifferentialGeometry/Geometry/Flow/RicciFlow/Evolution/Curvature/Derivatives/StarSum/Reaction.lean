@@ -483,7 +483,7 @@ theorem nablaK_antisym_eq_covDeriv_curvatureAction
 omit [Module.Finite ℝ E] in
 omit [SigmaCompactSpace M] in
 omit [I.Boundaryless] in
-theorem nablaK_antisym_eq_rm04_raise_leibniz
+theorem nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04
     [FiniteDimensional Real E]
     {D : DifferentialGeometry.Geometry.Curvature.RealTimeInterval}
     (S : SolutionOn (I := I) (M := M) D)
@@ -527,7 +527,7 @@ theorem nablaK_antisym_eq_rm04_raise_leibniz
                 (cotangentSharp (I := I) (S.base.metric (t : Real)) y
                   (nablaKRmFrozenSlotField (I := I) S (t : Real) k q Vm y))) := by
     funext y
-    rw [curvatureAction0SAt_eq_rm04_raise (I := I) (S.base.metric (t : Real))
+    rw [curvatureAction0SAt_eq_neg_sum_riemannCurvature04_raise (I := I) (S.base.metric (t : Real))
       (S.base.rm13 (t : Real)) (S.base.rm04 (t : Real) y)
       (solution_rm04LowersRm13At (I := I) S (t : Real) y)
       (nablaKRm04Field (I := I) S (t : Real) k y) (Vb y) (Vc y)
@@ -636,7 +636,7 @@ theorem abs_nablaK_antisym_covConst_le
   have hNknn : 0 ≤ Nk := Real.sqrt_nonneg _
   have hNk1nn : 0 ≤ Nk1 := Real.sqrt_nonneg _
   have hcardnn : (0 : Real) ≤ (Fintype.card (Fin n) : Real) := by positivity
-  rw [nablaK_antisym_eq_rm04_raise_leibniz (I := I) S t k x₀ X Vb Vc Vm
+  rw [nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04 (I := I) S t k x₀ X Vb Vc Vm
     hVbcov hVccov hVmcov]
   rw [abs_neg]
   refine le_trans (Finset.abs_sum_le_sum_abs _ _) ?_

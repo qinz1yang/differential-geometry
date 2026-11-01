@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryActualSlotV2
+import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundarySupplySlots
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortGlobalBlockMapBridge
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimGraphApprox
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortSlimRowsSupply
@@ -27,7 +27,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem blockRestrict_congr_BPS {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
+theorem blockRestrict_congr {κ : Type*} (i₁ i₂ : DecidableEq κ) {s₁ s₂ : Finset κ}
     (hs : s₁ = s₂) (x : BlockSpace (fun _ : κ => ℝ²)) :
     (letI := i₁; blockRestrict s₁ x) = (letI := i₂; blockRestrict s₂ x) := by
   subst hs
@@ -50,10 +50,10 @@ theorem stageTags_two_eq_cgpQ3Tags :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    cgpQ3Tags_BPS S.family.toLocalPacketsOnB S.family.zero = S.stageTags 2 := by
+    slimOrZeroTags S.family.toLocalPacketsOnB S.family.zero = S.stageTags 2 := by
   ext t
   rw [BoundarySupplyCore.mem_stageTags_two]
-  simp only [cgpQ3Tags_BPS, Finset.mem_filter, Finset.mem_univ, true_and]
+  simp only [slimOrZeroTags, Finset.mem_filter, Finset.mem_univ, true_and]
   rcases t with j | j | j | k | bb <;> rfl
 
 theorem cgpProjMap_Q3_eq (x : W.pieceInterior ⊤) :
@@ -62,13 +62,13 @@ theorem cgpProjMap_Q3_eq (x : W.pieceInterior ⊤) :
     letI := S.family.instMetricN
     letI := S.family.instChartedN
     letI := S.family.instMetricC
-    cgpProjMap_BPS S.family.toLocalPacketsOnB S.family.zero
-      (cgpQ3Tags_BPS S.family.toLocalPacketsOnB S.family.zero) x =
+    blockProjection S.family.toLocalPacketsOnB S.family.zero
+      (slimOrZeroTags S.family.toLocalPacketsOnB S.family.zero) x =
       (blockRestrict (S.stageTags 2) (S.interiorMapOn x) :
         BlockSpace (fun _ : S.IntTag => ℝ²)) := by
-  unfold cgpProjMap_BPS
+  unfold blockProjection
   rw [← S.interiorMapOn_eq_cgpGlobalMap]
-  exact blockRestrict_congr_BPS _ _ (S.stageTags_two_eq_cgpQ3Tags) _
+  exact blockRestrict_congr _ _ (S.stageTags_two_eq_cgpQ3Tags) _
 
 def slimModelOf (a : S.SlimIdx) (sgn c zsgn zc : W.pieceInterior ⊤ → ℝ) :
     ℝ → BlockSpace (fun _ : S.IntTag => ℝ²) :=
@@ -145,7 +145,7 @@ theorem slimModelOf_bounds (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) (hLΛ : 1000000 * �
   letI := S.family.instMetricC
   have hs01 := zero_meeting_comparison S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hΛ hΔ hLΛ he hT hσs
     hσs1 ((Set.Finite.mem_toFinset _).mp a.2)
-  have h := sgp04_full_model_bounds_BAUGP S.family.toLocalPacketsOnB S.family.zero hΔ hΛ hLΛ a sgn
+  have h := fullGraph_derivative_bounds S.family.toLocalPacketsOnB S.family.zero hΔ hΛ hLΛ a sgn
     c zsgn zc hsgn hzsgn
     (fun k hk hmt => (one_le_div_twenty hΔ hT).trans (hs01.2.2.2.2.1 k hk hmt).1)
     (fun k₁ hk₁ k₂ hk₂ h₁ h₂ => hs01.2.2.2.1 k₁ hk₁ k₂ hk₂ h₁ h₂) u
@@ -224,8 +224,8 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     rw [← congrFun (S.slimEta_BIF_of_mem hi) x]
     linarith only [hη]
   have h5 := hrest x hx' hη'
-  have hfun : cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-      (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero) =
+  have hfun : blockProjection P.toLocalPacketsOnB P.zero
+      (slimOrZeroTags P.toLocalPacketsOnB P.zero) =
       (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) := by
     funext y
     exact S.cgpProjMap_Q3_eq y
@@ -235,8 +235,8 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
       S.slimModelOf i sgn c zsgn zc :=
     (S.slimModelOf_eq_BPS i sgn c zsgn zc).symm
   refine ⟨?_, ?_⟩
-  · have hvalA : (S.rho i.1)⁻¹ • cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-        (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero) x =
+  · have hvalA : (S.rho i.1)⁻¹ • blockProjection P.toLocalPacketsOnB P.zero
+        (slimOrZeroTags P.toLocalPacketsOnB P.zero) x =
         (S.rho i.1)⁻¹ • blockRestrict (S.stageTags 2) (S.interiorMapOn x) := by
       rw [hfun]
     have hvalB : fullGraph P.toLocalPacketsOnB P.zero i sgn c zsgn zc
@@ -246,8 +246,8 @@ theorem slim_row_supply {Δ β₂ eg : ℝ} (hΔ : 1 ≤ Δ) (hβ₂ : 0 < β₂
     exact (congrArg (fun t : ℝ => t < eg) (by rw [hvalA, hvalB])).mp h5.1
   · intro w
     have hA : (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
-        (cgpProjMap_BPS P.toLocalPacketsOnB P.zero
-          (cgpQ3Tags_BPS P.toLocalPacketsOnB P.zero)) x w =
+        (blockProjection P.toLocalPacketsOnB P.zero
+          (slimOrZeroTags P.toLocalPacketsOnB P.zero)) x w =
         (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3)
           (fun y => blockRestrict (S.stageTags 2) (S.interiorMapOn y)) x w :=
       congrArg (fun F => (S.rho i.1)⁻¹ • mvfderiv 𝓘(ℝ, E3) F x w) hfun

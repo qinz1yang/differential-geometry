@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphEdgeGroup
 import DifferentialGeometry.Geometry.Collapse.LocalExport.BoundaryPortFirstGraphTagsScalar
-import DifferentialGeometry.Geometry.Fibration.ActualFirstGraphAssembly
+import DifferentialGeometry.Geometry.Fibration.FirstGraphPoint
 
 set_option autoImplicit false
 
@@ -85,7 +85,7 @@ local instance instMetricC_TCP05A_KA7_BAUGP
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem tg_slim_tag_KA7_BAUGP
+theorem globalBlockMap_slimBlock_close_sgpModelBlock
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hΔ : 1 ≤ Δ) {i : X} (j : P.slim.finite_centres.toFinset) {x : X}
@@ -113,9 +113,9 @@ theorem tg_slim_tag_KA7_BAUGP
   have hf : (fun y => globalBlockMap P P.zero y (.inr (.inl j))) =ᶠ[𝓝 x]
       fun y => ρ i • blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
         (ρ j.1 / ρ i * (P.slim.centre j.1 hj).coord y)) := by
-    filter_upwards [slim_cutoff_eventuallyEq_KA2_BAUGP P hj hxj]
+    filter_upwards [slimFamilyOn_cutoff_eventuallyEq P hj hxj]
       with y hy
-    exact cgpGlobalMap_slim_eq_KA6_BAUGP P j hri hΔ0 hy
+    exact globalBlockMap_slimBlock_eq P j hri hΔ0 hy
   have hℓ : 1 ≤ 10 ^ 5 * Δ := by nlinarith only [hΔ]
   have hW (y : ℝ) := sgpModelBlock_derivative_bounds hℓ hs y
   have hsP : 50 * (sgpProfileBound + 1) ≤ tcpBlockBound := by
@@ -124,7 +124,7 @@ theorem tg_slim_tag_KA7_BAUGP
     (fun y => (hW y).1.trans hsP) (fun y => (hW y).2.trans hsP) hri.ne' hf hcd A₁ hA₁ c ν hval
     hder hηi
 
-theorem tg_zero_tag_KA7_BAUGP
+theorem globalBlockMap_zeroBlock_close_zeroModelBlock
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (k : P.zero.finite_centres.toFinset) {x : X}
@@ -155,7 +155,7 @@ theorem tg_zero_tag_KA7_BAUGP
         ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
         ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i *
           (P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radial y)) :=
-    Filter.Eventually.of_forall fun y => cgpGlobalMap_zero_eq_KA6_BAUGP P k hri y
+    Filter.Eventually.of_forall fun y => globalBlockMap_zeroBlock_eq P k hri y
   have hW (y : ℝ) := zeroModelBlock_derivative_bounds hs y
   have hzP : 50 * (zeroProfileBound + 1) ≤ tcpBlockBound := by
     linarith only [tcpBlockBound_ge.1, tcpProfileBound_spec.2.2.1]
@@ -193,7 +193,7 @@ local instance instMetricC_TCP05B_KA7_BAUGP
   P.instMetricC a
 
 open Classical in
-theorem tcp05_circle_case_KA7_BAUGP
+theorem circleBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -228,7 +228,7 @@ theorem tcp05_circle_case_KA7_BAUGP
       fun a => scaledCutoffBlock (ρ j.1 / ρ i) (circleCutoffBump : ℝ² → ℝ)
         (Ac (.inl j) a + cc (.inl j)) := by
     simp only [modelComponent, hji, hjS, ite_false, ite_true]
-  have h := tg_circle_tag_KA6_BAUGP P hi j hxj hxi hs (Ac (.inl j)) hA (cc (.inl j)) hval hder
+  have h := globalBlockMap_circleBlock_close_scaledCutoffBlock P hi j hxj hxi hs (Ac (.inl j)) hA (cc (.inl j)) hval hder
   have hP := tcpProfileBound_spec.1
   have hPB : 50 * (tcpProfileBound + 1) ≤ tcpBlockBound := tcpBlockBound_ge.1
   have hb1 : 50 * (tcpProfileBound + 1) * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
@@ -248,7 +248,7 @@ theorem tcp05_circle_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_own_case_KA7_BAUGP
+theorem ownCircleBlock_modelComponent_eq
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -274,7 +274,7 @@ theorem tcp05_own_case_KA7_BAUGP
       fun a => (WithLp.toLp 2 (a, (1 : ℝ)) : WithLp 2 (ℝ² × ℝ)) := by
     simp only [modelComponent, hji, ite_true]
   have hb := tcpTagBudget_nonneg hθ hΔ hΛ
-  obtain ⟨h1, h2⟩ := tg_own_tag_KA7_BAUGP P hi j hji hxi h8
+  obtain ⟨h1, h2⟩ := globalBlockMap_ownCircle_eq P hi j hji hxi h8
   rw [hcomp]
   refine ⟨?_, fun w => ?_⟩
   · rw [h1, sub_self, norm_zero]
@@ -283,7 +283,7 @@ theorem tcp05_own_case_KA7_BAUGP
     exact mul_nonneg hb (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_slim_case_KA7_BAUGP
+theorem slimBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -321,7 +321,7 @@ theorem tcp05_slim_case_KA7_BAUGP
       (.inr (.inl j)) = fun a => blockLift (sgpModelBlock (10 ^ 5 * Δ) (ρ j.1 / ρ i)
         (A1 (.inr (.inl j)) a + c1 (.inr (.inl j)))) := by
     simp only [modelComponent, hjS, ite_true]
-  have h := tg_slim_tag_KA7_BAUGP P hΔ j hxj hs hcd (circleCoord P i hi)
+  have h := globalBlockMap_slimBlock_close_sgpModelBlock P hΔ j hxj hs hcd (circleCoord P i hi)
     (A1 (.inr (.inl j))) hA (c1 (.inr (.inl j))) _ hval hder
     (fun w => norm_mvfderiv_coord_le P hi hxi w)
   have hb1 : tcpBlockBound * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
@@ -335,7 +335,7 @@ theorem tcp05_slim_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_zero_case_KA7_BAUGP
+theorem zeroBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -378,7 +378,7 @@ theorem tcp05_zero_case_KA7_BAUGP
         ((P.zero.zero k.1 ((Set.Finite.mem_toFinset _).mp k.2)).radius / ρ i)
         (A1 (.inr (.inr (.inr (.inl k)))) a + c1 (.inr (.inr (.inr (.inl k)))))) := by
     simp only [modelComponent, hkS, ite_true]
-  have h := tg_zero_tag_KA7_BAUGP P k hs hrd (circleCoord P i hi)
+  have h := globalBlockMap_zeroBlock_close_zeroModelBlock P k hs hrd (circleCoord P i hi)
     (A1 (.inr (.inr (.inr (.inl k))))) hA (c1 (.inr (.inr (.inr (.inl k))))) _ hval hder
     (fun w => norm_mvfderiv_coord_le P hi hxi w)
   have hb1 : tcpBlockBound * (θ / 2) ≤ tcpTagBudget θ Δ Λ := by
@@ -392,7 +392,7 @@ theorem tcp05_zero_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb2 (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_edge_case_KA7_BAUGP
+theorem edgeBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -411,7 +411,7 @@ theorem tcp05_edge_case_KA7_BAUGP
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (edgeInput P Se τf) x)
     (hval : ‖edgeInput P Se τf x -
-      tcpEdgeInput_BAUGP P P.zero Se A1 c1 Bτ cτ
+      edgeModelInput P P.zero Se A1 c1 Bτ cτ
         (circleCoord P i hi x)‖ ≤ Real.sqrt ((Se.card : ℝ) + 1) * θ)
     (hder : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖mvfderiv 𝓘(ℝ, E3) (edgeInput P Se τf) x w -
@@ -436,10 +436,10 @@ theorem tcp05_edge_case_KA7_BAUGP
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hcomp : modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
       (.inr (.inr (.inl j))) = fun a => blockLift (tcpNetwork Δ
-        (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput_BAUGP P P.zero Se A1 c1 Bτ cτ a)
+        (fun k : Se => ρ k.1.1 / ρ i) (edgeModelInput P P.zero Se A1 c1 Bτ cτ a)
         (some ⟨j, hj⟩)) := by
     simp only [modelComponent, hj, ↓reduceDIte]
-  have h := tg_edge_tag_KA7_BAUGP P P.zero Se τf A1 c1 Bτ cτ hΔ hx hcut hs hcard j hj
+  have h := globalBlockMap_edgeBlock_close_networkBlock P P.zero Se τf A1 c1 Bτ cτ hΔ hx hcut hs hcard j hj
     hV (circleCoord P i hi) _ hval hder hbd
   have hb := tcpTagBudget_edge hθ hΔ hΛ (Nat.cast_nonneg Se.card) hcard
   rw [hcomp]
@@ -447,7 +447,7 @@ theorem tcp05_edge_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_marker_case_KA7_BAUGP
+theorem edgeMarkerBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -469,7 +469,7 @@ theorem tcp05_marker_case_KA7_BAUGP
     (hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (edgeInput P Se τf) x)
     (hval : ‖edgeInput P Se τf x -
-      tcpEdgeInput_BAUGP P P.zero Se A1 c1 Bτ cτ
+      edgeModelInput P P.zero Se A1 c1 Bτ cτ
         (circleCoord P i hi x)‖ ≤ Real.sqrt ((Se.card : ℝ) + 1) * θ)
     (hder : ∀ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖mvfderiv 𝓘(ℝ, E3) (edgeInput P Se τf) x w -
@@ -480,23 +480,23 @@ theorem tcp05_marker_case_KA7_BAUGP
       ‖edgeLinear P P.zero Se A1 Bτ
           (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
         4 * Real.sqrt ((Se.card : ℝ) + 1) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w)) :
-    ‖(ρ i)⁻¹ • globalBlockMap P P.zero x (cgpEdgeTag_BAUGP P P.zero) -
+    ‖(ρ i)⁻¹ • globalBlockMap P P.zero x (edgeMarkerBlockTag P P.zero) -
         modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-          (cgpEdgeTag_BAUGP P P.zero) (circleCoord P i hi x)‖ ≤
+          (edgeMarkerBlockTag P P.zero) (circleCoord P i hi x)‖ ≤
         tcpTagBudget θ Δ Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap P P.zero y
-            (cgpEdgeTag_BAUGP P P.zero)) x w -
+            (edgeMarkerBlockTag P P.zero)) x w -
           fderiv ℝ (modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-              (cgpEdgeTag_BAUGP P P.zero))
+              (edgeMarkerBlockTag P P.zero))
             (circleCoord P i hi x)
             (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hcomp : modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-      (cgpEdgeTag_BAUGP P P.zero) = fun a => blockLift (tcpNetwork Δ
-        (fun k : Se => ρ k.1.1 / ρ i) (tcpEdgeInput_BAUGP P P.zero Se A1 c1 Bτ cτ a)
+      (edgeMarkerBlockTag P P.zero) = fun a => blockLift (tcpNetwork Δ
+        (fun k : Se => ρ k.1.1 / ρ i) (edgeModelInput P P.zero Se A1 c1 Bτ cτ a)
         none) := rfl
-  have h := tg_edgeMarker_tag_KA7_BAUGP P P.zero Se τf A1 c1 Bτ cτ hΔ hΛ hx hcut hoff
+  have h := globalBlockMap_edgeMarker_close_networkBlock P P.zero Se τf A1 c1 Bτ cτ hΔ hΛ hx hcut hoff
     hτm hs hcard hV (circleCoord P i hi) hval hder hbd
   have hb := tcpTagBudget_marker hθ hθ1 hΔ hΛ (Nat.cast_nonneg Se.card) hcard
   rw [hcomp]
@@ -504,7 +504,7 @@ theorem tcp05_marker_case_KA7_BAUGP
   exact mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _)
 
 open Classical in
-theorem tcp05_scale_case_KA7_BAUGP
+theorem scaleBlock_modelComponent_close
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -515,20 +515,20 @@ theorem tcp05_scale_case_KA7_BAUGP
     (c1 : BlockTag P P.zero → ℝ) (Bτ : ℝ² →L[ℝ] ℝ) (cτ : ℝ)
     {θ : ℝ} (hθ : 0 ≤ θ) (hΔ : 1 ≤ Δ) (hΛ : 0 ≤ Λ) {x : X} (hx : x ∈ ball i (10 * ρ i)) :
     ‖(ρ i)⁻¹ • globalBlockMap P P.zero x
-          (cgpScaleTag_BAUGP P P.zero) -
+          (scaleBlockTag P P.zero) -
         modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-          (cgpScaleTag_BAUGP P P.zero) (circleCoord P i hi x)‖ ≤
+          (scaleBlockTag P P.zero) (circleCoord P i hi x)‖ ≤
         tcpTagBudget θ Δ Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (fun y => globalBlockMap P P.zero y
-            (cgpScaleTag_BAUGP P P.zero)) x w -
+            (scaleBlockTag P P.zero)) x w -
           fderiv ℝ (modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-              (cgpScaleTag_BAUGP P P.zero))
+              (scaleBlockTag P P.zero))
             (circleCoord P i hi x)
             (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
           tcpTagBudget θ Δ Λ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := by
   have hcomp : modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ
-      (cgpScaleTag_BAUGP P P.zero) =
+      (scaleBlockTag P P.zero) =
         fun _ => (WithLp.toLp 2 (0, 1) : WithLp 2 (ℝ² × ℝ)) := rfl
   have h := norm_scale_block_sub_le (hmetric := hmetric) P P.zero hΛ hx
   have hb := tcpTagBudget_scale hθ hΔ hΛ
@@ -538,7 +538,7 @@ theorem tcp05_scale_case_KA7_BAUGP
   exact (h.2 w).trans (mul_le_mul_of_nonneg_right hb.2 (Real.sqrt_nonneg _))
 
 open Classical in
-theorem tcp05_off_case_KA7_BAUGP
+theorem inactiveBlock_modelComponent_eq_zero
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -560,7 +560,7 @@ theorem tcp05_off_case_KA7_BAUGP
           fderiv ℝ (modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ t)
             (circleCoord P i hi x)
             (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w) = 0 := by
-  have hz := tcpModelComponent_eq_zero_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ hown t
+  have hz := modelComponent_eq_zero_of_not_mem_modelActiveTags P P.zero i S Se Ac cc A1 c1 Bτ cτ hown t
     ht
   obtain ⟨h1, h2⟩ := block_eq_zero_of_notMem_tsupport P P.zero hx
   have h0 : (0 : ℝ² → WithLp 2 (ℝ² × ℝ)) = fun _ => 0 := rfl
@@ -599,7 +599,7 @@ local instance instMetricC_TCP05C_KA7_BAUGP
   P.instMetricC a
 
 open Classical in
-theorem tcp05_point_KA7_BAUGP
+theorem globalBlockMap_close_blockModelGraph
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i : X} (hi : i ∈ P.circle.centres) (S : Finset (BlockTag P P.zero))
@@ -687,13 +687,13 @@ theorem tcp05_point_KA7_BAUGP
       (.inr (.inr (.inr (.inl k))) : BlockTag P P.zero) ∉ S →
       x ∉ tsupport (blockCutoff P P.zero (.inr (.inr (.inr (.inl k)))))) :
     ‖(ρ i)⁻¹ • globalBlockMap P P.zero x -
-        tcpModelGraph_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ
+        blockModelGraph P P.zero i S Se Ac cc A1 c1 Bτ cτ
           (circleCoord P i hi x)‖ ≤
         Real.sqrt ((modelActiveTags P P.zero S Se).card : ℝ) *
           tcpTagBudget θ Δ Λ ∧
       ∀ w : TangentSpace 𝓘(ℝ, E3) x,
         ‖(ρ i)⁻¹ • mvfderiv 𝓘(ℝ, E3) (globalBlockMap P P.zero) x w -
-          fderiv ℝ (tcpModelGraph_BAUGP P P.zero i S Se Ac cc A1 c1 Bτ cτ)
+          fderiv ℝ (blockModelGraph P P.zero i S Se Ac cc A1 c1 Bτ cτ)
             (circleCoord P i hi x)
             (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
           Real.sqrt ((modelActiveTags P P.zero S Se).card : ℝ) *
@@ -701,16 +701,16 @@ theorem tcp05_point_KA7_BAUGP
   have hb := tcpTagBudget_nonneg hθ hΔ hΛ
   have hφ : ∀ t, Differentiable ℝ
       (modelComponent P P.zero i S Se Ac cc A1 c1 Bτ cτ t) := fun t =>
-    (contDiff_tcpModelComponent_BAUGP P P.zero
+    (contDiff_modelComponent P P.zero
       i S Se Ac cc A1 c1 Bτ cτ t).differentiable (by simp)
   have hηb : ∀ w, ‖mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w‖ ≤
       2 * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) :=
     fun w => norm_mvfderiv_coord_le P hi hxi w
-  have hVs := contMDiffAt_tcpEdgeActual_KA7_BAUGP P Se τf hτ.1
+  have hVs := contMDiffAt_edgeInput P Se τf hτ.1
     (fun k hk => (hE ⟨k, hk⟩).2.2.1)
   have hV : MDifferentiableAt 𝓘(ℝ, E3) 𝓘(ℝ, EuclideanSpace ℝ (Option Se))
       (edgeInput P Se τf) x := hVs.mdifferentiableAt (by simp)
-  have hedge := tcp_edgeActual_compare_KA7_BAUGP P P.zero Se τf A1 c1 Bτ
+  have hedge := edgeInput_close_edgeLinear_add_edgeOffset P P.zero Se τf A1 c1 Bτ
     cτ (circleCoord P i hi) _ (fun w => Real.sqrt_nonneg _) hθ hV
     (fun k => ⟨(hE k).2.2.2.1, (hE k).2.2.2.2⟩)
     ⟨hτ.2.2.1, hτ.2.2.2⟩ (fun k => (hE k).2.1) hτ.2.1 hηb
@@ -730,7 +730,7 @@ theorem tcp05_point_KA7_BAUGP
     intro t ht
     rcases t with j | j | j | k | q
     · by_cases hji : j.1 = i
-      · exact tcp05_own_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
+      · exact ownCircleBlock_modelComponent_eq P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hxi h8
       · have hjS : (.inl j : BlockTag P P.zero) ∈ S := by
           have h := ht
           simp only [modelActiveTags, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
@@ -740,7 +740,7 @@ theorem tcp05_point_KA7_BAUGP
           · cases hae
           · rcases h with h | h <;> cases h
         obtain ⟨h1, h2, h3, h4, h5⟩ := hC j hji hjS
-        exact tcp05_circle_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
+        exact circleBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hji hjS hxi h1 h2 h3
           h4 h5
     · have hjS : (.inr (.inl j) : BlockTag P P.zero) ∈ S := by
         have h := ht
@@ -751,7 +751,7 @@ theorem tcp05_point_KA7_BAUGP
         · cases hae
         · rcases h with h | h <;> cases h
       obtain ⟨h1, h2, h3, h4, h5, h6⟩ := hS j hjS
-      exact tcp05_slim_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5 h6
+      exact slimBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ j hjS hxi h1 h2 h3 h4 h5 h6
     · have hj : j ∈ Se := by
         have h := ht
         simp only [modelActiveTags, Finset.mem_union, Finset.mem_image, Finset.mem_insert,
@@ -761,7 +761,7 @@ theorem tcp05_point_KA7_BAUGP
         · cases hae
           exact ha
         · rcases h with h | h <;> cases h
-      exact tcp05_edge_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard hV
+      exact edgeBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hΔ hΛ j hj hx hcut hs hcard hV
         hcv hcd hcb
     · have hkS : (.inr (.inr (.inr (.inl k))) : BlockTag P P.zero) ∈ S := by
         have h := ht
@@ -772,10 +772,10 @@ theorem tcp05_point_KA7_BAUGP
         · cases hae
         · rcases h with h | h <;> cases h
       obtain ⟨h1, h2, h3, h4, h5⟩ := hZ k hkS
-      exact tcp05_zero_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
+      exact zeroBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ k hkS hxi h1 h2 h3 h4 h5
     · cases q
-      · exact tcp05_scale_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
-      · exact tcp05_marker_case_KA7_BAUGP P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff hτm
+      · exact scaleBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ hθ hΔ hΛ hx
+      · exact edgeMarkerBlock_modelComponent_close P hi S Se Ac cc A1 c1 Bτ cτ τf hθ hθ1 hΔ hΛ hx hcut hoff hτm
           hs hcard hV hcv hcd hcb
   have hout : ∀ t, t ∉ modelActiveTags P P.zero S Se →
       (ρ i)⁻¹ • globalBlockMap P P.zero x t -
@@ -790,7 +790,7 @@ theorem tcp05_point_KA7_BAUGP
     intro t ht
     have hnotS : t ∉ S := fun h =>
       ht (Finset.mem_union_left _ (Finset.mem_union_left _ h))
-    refine tcp05_off_case_KA7_BAUGP (x := x) P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
+    refine inactiveBlock_modelComponent_eq_zero (x := x) P hi S Se Ac cc A1 c1 Bτ cτ hown t ht ?_
     rcases t with j | j | j | k | q
     · have hji : j.1 ≠ i := fun h => hnotS (hown j h)
       exact hunlC j hji hnotS
@@ -807,7 +807,7 @@ theorem tcp05_point_KA7_BAUGP
       · exact Finset.mem_union_right _ (Finset.mem_insert.mpr (Or.inl rfl))
       · exact Finset.mem_union_right _
           (Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr rfl)))
-  dsimp only [tcpModelGraph_BAUGP]
+  dsimp only [blockModelGraph]
   refine ⟨?_, fun w => ?_⟩
   · have h := norm_le_of_active_blocks
       (V := fun _ : BlockTag P P.zero => WithLp 2 (ℝ² × ℝ))

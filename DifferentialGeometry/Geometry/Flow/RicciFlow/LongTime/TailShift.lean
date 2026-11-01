@@ -1,5 +1,5 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6DrvResJ10JP
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6HnotPrefixHNF
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowAvoidanceResidual
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CapWindowPrefixTransfer
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.Filter.AtTop
 import DifferentialGeometry.Geometry.Collapse.SublevelCore.OpenBallModelTypeAtScale
@@ -205,7 +205,7 @@ theorem residual_shift_of_pointwise {K : ℕ → RetainedCoreHistory.{u}}
       ((K (n + N)).prefixLateRecords (j n).castSucc (recordsK (n + N))) (yG n)
       (shiftLe n N) (shiftTheta n N) (h3 (n + N) (j n) (hjt n) (htj n) (yG n) (hyG n))
 
-theorem j10Blk_of_J10ResE_JT {K : ℕ → RetainedCoreHistory.{u}}
+theorem trace_depth_block_of_residual_estimate {K : ℕ → RetainedCoreHistory.{u}}
     {σ : ∀ n, Icc (0 : ℝ) (K n).toHistory.horizon}
     {y : ∀ n, ((K n).toHistory.stageAt (σ n)).Carrier} {R : ℕ → ℝ}
     {qK : ℕ → CutoffParameters} {T₀K : ℕ → ℝ}
@@ -223,7 +223,7 @@ theorem j10Blk_of_J10ResE_JT {K : ℕ → RetainedCoreHistory.{u}}
     (hRpos : ∀ n, 0 < R n) (hRr : ∀ n : ℕ, (n : ℝ) + 1 ≤ R n)
     (hev : ∀ n, ∃ j : Fin (K n).eventCount, (K n).time j.castSucc < (σ n : ℝ) ∧
       (σ n : ℝ) < (K n).time j.succ)
-    (hJ : J10ResE_RX_HSX K σ y R qK T₀K) :
+    (hJ : rescaledHighScalarCapWindowResidual K σ y R qK T₀K) :
     J10Blk K σ y R := by
   choose j hjt htj using hev
   have hact : ∀ n, (K n).toHistory.activeStage (σ n) = (j n).castSucc := fun n =>
@@ -417,7 +417,7 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     linarith
   have hJ2 := residual_shift_of_pointwise (a₀K := a₀K) (N₀ + N₁) hNd hrad ha₀
     (fun n => hN₁ (n + (N₀ + N₁)) (by omega)) h3
-  have hJ := j10ResE_of_2_JP (K := fun n => K (n + (N₀ + N₁)))
+  have hJ := rescaled_high_scalar_cap_window_residual_of_cap_window_avoidance (K := fun n => K (n + (N₀ + N₁)))
     (σ := fun n => σ (n + (N₀ + N₁))) (yK := fun n => yK (n + (N₀ + N₁)))
     (R := fun n => R (n + (N₀ + N₁))) (Ctime := Ctime) (ε := ε) (C1 := C1) (C2 := C2) (Cg := Cg)
     hC2 (qK := fun n => qK (n + (N₀ + N₁))) (T₀K := fun n => T₀K (n + (N₀ + N₁)))
@@ -444,7 +444,7 @@ theorem j10Blk_of_tail {K : ℕ → RetainedCoreHistory.{u}}
     (fun n => hRpos (n + (N₀ + N₁)))
     (fun n => (shiftLe n (N₀ + N₁)).trans (hRr (n + (N₀ + N₁))))
     (fun n => hfinK (n + (N₀ + N₁))) hJ2
-  exact j10Blk_of_shift (N₀ + N₁) (j10Blk_of_J10ResE_JT (fun n => recordsK (n + (N₀ + N₁)))
+  exact j10Blk_of_shift (N₀ + N₁) (trace_depth_block_of_residual_estimate (fun n => recordsK (n + (N₀ + N₁)))
     (fun T hT C hC => eventually_add (N₀ + N₁) (hsep T hT C hC))
     (fun n => hcanK (n + (N₀ + N₁)))
     (fun n => (hacc (n + (N₀ + N₁))).trans (shiftInv n (N₀ + N₁)))

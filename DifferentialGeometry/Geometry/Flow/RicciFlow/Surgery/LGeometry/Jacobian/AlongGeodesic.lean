@@ -15,8 +15,8 @@ open DifferentialGeometry.Geometry.Curvature
 open DifferentialGeometry.RicciFlow.Perelman
 open DifferentialGeometry.Tensor.Coordinates (chartModelBasis)
 
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (bounds_of_action_eq_cost)
-open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (le_of_mem_stageDomain)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stage_time_membership_of_action_eq_cost)
+open DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory (stageIndex_le_of_mem_stageDomain_of_le)
 open private exists_mem_Ioo_not_mem_range eq_of_mem_Ioo_of_mem_Icc mem_regularizedStage_Ioo
   not_mem_range_of_mem_Ioo from
 DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.LGeometry.Exponential.Regularity
@@ -40,7 +40,7 @@ theorem historyLCurve_minimizer (hw : 0 < w) (Z₀ : H.historyLExpDomain hle T w
   have hmin : H.regularizedExtendedAction first last T B₀ 0 w α =
       H.regularizedCost first last hle T B₀ 0 w (α ⟨last, hle, le_rfl⟩ 0)
         (α ⟨first, le_rfl, hle⟩ w) := by rw [hp]; exact hmin₀
-  obtain ⟨hupper, hlower⟩ := bounds_of_action_eq_cost hmin hfin
+  obtain ⟨hupper, hlower⟩ := stage_time_membership_of_action_eq_cost hmin hfin
   have heq := eqOn_historyLCurve hw Z₀ hgeo hinit
   have hb := fun j : H.StageInterval first last =>
     H.regularizedStage_bounds le_rfl hw.le hupper hlower j
@@ -77,7 +77,7 @@ theorem historyStage_eq {v : ℝ} {k : Fin (H.eventCount + 1)} (hk : T - v ^ 2 �
     ⟨(H.time_nonneg k).trans (H.time_le_of_mem_stageDomain hk),
       (H.le_stageEndTime_of_mem_stageDomain hk).trans (H.stageEndTime_le_horizon k)⟩
   have h := mem_stageDomain_historyStage hI
-  exact le_antisymm (le_of_mem_stageDomain h hk le_rfl) (le_of_mem_stageDomain hk h le_rfl)
+  exact le_antisymm (stageIndex_le_of_mem_stageDomain_of_le h hk le_rfl) (stageIndex_le_of_mem_stageDomain_of_le hk h le_rfl)
 
 theorem mem_Icc_of_historyLExpDomain (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)
     (hvw : v ≤ w) : T - v ^ 2 ∈ Icc 0 H.horizon := by
@@ -96,7 +96,7 @@ theorem stageDomain_last_of_historyLExpDomain (Z₀ : H.historyLExpDomain hle T 
 
 theorem historyStage_le_last (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)
     (hvw : v ≤ w) : H.historyStage T v ≤ last :=
-  le_of_mem_stageDomain (mem_stageDomain_historyStage (mem_Icc_of_historyLExpDomain Z₀ hv hvw))
+  stageIndex_le_of_mem_stageDomain_of_le (mem_stageDomain_historyStage (mem_Icc_of_historyLExpDomain Z₀ hv hvw))
     (stageDomain_last_of_historyLExpDomain Z₀) (by nlinarith)
 
 theorem le_historyStage (Z₀ : H.historyLExpDomain hle T w p) {v : ℝ} (hv : 0 < v)

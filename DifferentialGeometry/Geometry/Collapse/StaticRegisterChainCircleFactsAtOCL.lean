@@ -32,9 +32,9 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
-theorem circle_proper_at_OCL
+theorem circle_proper
     (Kc : Set (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen) (hK : IsCompact Kc) :
     IsCompact (Subtype.val '' ((S.closedStagesAt B hT hεr A zero).A.circle.restrictProj
       (S.closedStagesAt B hT hεr A zero).cut.circleBaseOpen ⁻¹' Kc)) := by
@@ -100,7 +100,7 @@ def circleCutFactsAt (Htail : ClosedFdcFacts74 (S.goodCut B hT hεr))
   mem_neighborhood := hmem
   trivialization := tr
   projection_trivialization := hpt
-  proper := S.circle_proper_at_OCL B hT hεr A zero
+  proper := S.circle_proper B hT hεr A zero
   cbase_compact := S.circle_cbase_compact B hT hεr A zero Htail
   saturation := hsat
 

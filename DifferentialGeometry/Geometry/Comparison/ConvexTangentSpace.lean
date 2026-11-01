@@ -100,7 +100,7 @@ theorem isInnerDirection_of_mem_sliceTangent
     (continuous_const.prodMk continuous_id).continuousAt
   have hmap2 : Tendsto (fun y : M => (y, x)) (𝓝 x) (𝓝 (x, x)) :=
     (continuous_id.prodMk continuous_const).continuousAt
-  have hmin := hmap1.eventually (branch_minimizing_pair (I := I) B)
+  have hmin := hmap1.eventually (eventually_branch_symm_eq_minimizingVec (I := I) B)
   have hjoin := hmap2.eventually (maxSliceLocus_minJoin (C := C) hEnorm hC B)
   have hgood : ∀ᶠ y in 𝓝 x,
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed x).hom.symm y ∈ (B.fixed x).hom.source) ∧
@@ -336,7 +336,7 @@ theorem hasOpenTangentCone_of_hasTangentConeSpan
     (continuous_const.prodMk continuous_id).continuousAt
   have hmap2 : Tendsto (fun y : M => (y, p)) (𝓝 p) (𝓝 (p, p)) :=
     (continuous_id.prodMk continuous_const).continuousAt
-  have hmin := hmap1.eventually (branch_minimizing_pair (I := I) B)
+  have hmin := hmap1.eventually (eventually_branch_symm_eq_minimizingVec (I := I) B)
   have hpair := hmap2.eventually (maxSliceLocus_pair (C := C) hEnorm hC B)
   have hgood : ∀ᶠ y in 𝓝 p,
       (∀ t ∈ Icc (0 : ℝ) 1, t • (B.fixed p).hom.symm y ∈ (B.fixed p).hom.source) ∧
@@ -457,7 +457,7 @@ theorem hasTangentConeSpan_of_isPreconnected
       (qy.2 ∈ maxSliceLocus I C → qy.1 ∈ maxSliceLocus I C →
         ∀ t ∈ Icc (0 : ℝ) 1,
           minJoin (I := I) g hEnorm qy.1 qy.2 t ∈ maxSliceLocus I C) := by
-    filter_upwards [branch_minimizing_pair (I := I) B, hjoin] with qy h1 h2
+    filter_upwards [eventually_branch_symm_eq_minimizingVec (I := I) B, hjoin] with qy h1 h2
     exact ⟨⟨h1.1, h1.2.2.1, h1.2.2.2⟩, h2⟩
   obtain ⟨P, Q, hPopen, hpP, hQopen, hpQ, hPQ⟩ := mem_nhds_prod_iff'.1 hcomb
   have hpclos : p ∈ closure (maxSliceLocus I C) :=

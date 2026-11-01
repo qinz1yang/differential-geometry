@@ -181,7 +181,7 @@ private theorem lieTerm_covariantJet_coeffFields_perOrder_data
       refine ⟨?_, ?_, ?_⟩
       · refine le_trans (symmAbsorbedCoeff_riemannianFiberNormSq_le (I := I) (M := M) g₀ 0 _ σ'₀ x)
           ?_
-        have hadd := ts_section_norm_add_le (I := I) (M := M) g₀ 2 2
+        have hadd := riemannianFiberNormSq_toSection_add_le (I := I) (M := M) g₀ 2 2
           (DifferentialGeometry.Analysis.Parabolic.TensorSpectral.deTurckLieCoeffField (I := I)
             (M := M) g₀
             (metricPerturbationPath (I := I) g₀ T T' hδ hδ' s) g_bg)
@@ -406,7 +406,7 @@ private theorem lieTerm_covariantJet_coeffFields_C0_engine_data
     exact hkey 4 Φ₂ s (fun i hi =>
       (hL2 i (Nat.lt_succ_iff.mp (Finset.mem_range.mp hi)) s hs).2.2)
 
-theorem lieTerm_covariantJet_coeffFields_C0_engine
+theorem exists_lieTerm_covariantJet_coeffFields
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -475,7 +475,7 @@ theorem lieTerm_covariantJet_coeffFields_C0_engine
   · exact jointContMDiff_toModel_continuous_slice (I := I) g₀ 4 2 Φ₂
       (metricPerturbationPathDomain (δ := δ) (δ' := δ')) hj2
 
-theorem exists_lieTermCoeff_ballUniform_C0_sup
+theorem exists_deTurckLieTerm_coeffFields_fiberNormSq_bound
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -518,7 +518,7 @@ theorem exists_lieTermCoeff_ballUniform_C0_sup
             2) := by
   classical
   obtain ⟨ΛL, B, hΛL_nn, hB_nn, hbrick⟩ :=
-    lieTerm_covariantJet_coeffFields_C0_engine (I := I) g₀ g_bg a ha_super hR hδ₀
+    exists_lieTerm_covariantJet_coeffFields (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨ΛL, hΛL_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, _, _, _⟩ :=
@@ -655,7 +655,7 @@ private theorem deTurckRHSCovariantTermDifference_covariantJet_unitModel_ballUni
   obtain ⟨ΛR, hΛR_nn, hRicci⟩ :=
     deTurckRicciCovariantTerm_operatorFieldApplication_graded_ballUniform (I := I) g₀ a ha_super hR hδ₀
   obtain ⟨ΛL, hΛL_nn, hLie⟩ :=
-    exists_lieTermCoeff_ballUniform_C0_sup (I := I) g₀ g_bg a ha_super hR hδ₀
+    exists_deTurckLieTerm_coeffFields_fiberNormSq_bound (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨Real.sqrt (2 * ΛR ^ 2 + 2 * ΛL ^ 2), Real.sqrt_nonneg _, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTsymm hT'symm hTball hT'ball
   have hδ_lt : δ < 1 := lt_of_le_of_lt hδ_le hδ₀
@@ -948,7 +948,7 @@ private theorem deTurckRicciCovariantTerm_operatorFieldApplication_graded_jetL2_
           (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i R₂‖ ^ 2) ≤ ΓR ^ 2 := by
   classical
   obtain ⟨ΛR, B, hΛR_nn, hB_nn, hbrick⟩ :=
-    uniform_riemannianFiberNormSq_bound_lichnerowicz_coeffFields (I := I) g₀ a ha_super hR hδ₀
+    exists_linearizedRicci_coeffFields_fiberNormSq_bound (I := I) g₀ a ha_super hR hδ₀
   refine ⟨2 * ΛR, 2 * B, by positivity, by positivity, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTsymm hT'symm hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, hjet0, hjet1, hjet2⟩ :=
@@ -1159,7 +1159,7 @@ private theorem deTurckLieTerm_operatorFieldApplication_graded_jetL2_ballUniform
           (∑ i ∈ Finset.range (a + 1), ‖iteratedCovGrad (I := I) g₀ 4 2 i L₂‖ ^ 2) ≤ ΓL ^ 2 := by
   classical
   obtain ⟨ΛL, B, hΛL_nn, hB_nn, hbrick⟩ :=
-    lieTerm_covariantJet_coeffFields_C0_engine (I := I) g₀ g_bg a ha_super hR hδ₀
+    exists_lieTerm_covariantJet_coeffFields (I := I) g₀ g_bg a ha_super hR hδ₀
   refine ⟨ΛL, B, hΛL_nn, hB_nn, ?_⟩
   intro T T' δ hδ_le hδ δ' hδ'_le hδ' hTball hT'ball
   obtain ⟨Φ₀, Φ₁, Φ₂, hj0, hj1, hj2, hc0, hc1, hc2, hid, hb0, hb1, hb2, hjet0, hjet1, hjet2⟩ :=
@@ -1944,7 +1944,7 @@ private theorem deTurckRHSCovariantTermDifference_iteratedCovGrad_l2_tame_ballUn
         refine mul_le_mul_of_nonneg_right ?_ hsqrtS_nn
         nlinarith [hCgn_nn, hΛ₀_nn]
 
-theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform
+theorem deTurckSmoothRemainderDiff_iteratedCovGrad_l2_ballUniform_le
     (g₀ g_bg : SmoothRiemannianMetric I M) (a : ℕ)
     (ha_super : 2 * Module.finrank ℝ E + 10 ≤ a) {R : ℝ} (hR : 0 ≤ R)
     {δ₀ : ℝ} (hδ₀ : δ₀ < 1) :
@@ -2313,7 +2313,7 @@ theorem deTurckRemainderDiff_iteratedCovGradSum_ballLipschitz
             ‖iteratedCovGrad (I := I) g₀ 0 2 i (T - T')‖ ^ 2 := by
   classical
   obtain ⟨C, hC_nn, hC⟩ :=
-    deTurckSmoothRemainderDiff_iteratedCovGrad_l2_tame_ballUniform (I := I) (M := M) g₀
+    deTurckSmoothRemainderDiff_iteratedCovGrad_l2_ballUniform_le (I := I) (M := M) g₀
       g_bg a
       ha_super hR hδ₀
   refine ⟨(a + 1 : ℕ) * C ^ 2, by positivity, ?_⟩

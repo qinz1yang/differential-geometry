@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.ArcLayer
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39GFinalAssembly
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificateConstruction
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFacesExist
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SeamFaces
 
@@ -20,7 +20,7 @@ variable {W : CompactCarrier.{u}} {n : ℕ} {E : BoundaryTori W n}
 
 theorem strongCertificate_of_adapted (Rw : Rows W E)
     (hA : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
-      Nonempty (AdaptedEdgeRimDataV2 Pr safe)) :
+      Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe)) :
     Nonempty (StrongCertificate W E) :=
   strongCertificate_of_remaining_layers Rw
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
@@ -28,22 +28,22 @@ theorem strongCertificate_of_adapted (Rw : Rows W E)
 
 theorem strongCertificate_of_prepared_adapted (Pr : PreparedGraphManifoldRows W E)
     (hA : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
-      Nonempty (AdaptedEdgeRimDataV2 Pr safe)) :
+      Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe)) :
     Nonempty (StrongCertificate W E) :=
   strongCertificate_of_prepared_remaining_layers Pr
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
     hA exists_arcLayer
 
-theorem strongCertificate_of_adapted_V1_GFIN (Pr : Prepared W E)
+theorem strongCertificate_of_adapted_prepared (Pr : Prepared W E)
     (hA : ∀ (Pr : PreparedGraphManifoldRows W E) (safe : ProducerSafeNeighbourhoods Pr.rows),
-      Nonempty (AdaptedEdgeRimDataV2 Pr safe)) :
+      Nonempty (AdaptedEdgeRimWithLocalCorners Pr safe)) :
     Nonempty (StrongCertificate W E) :=
-  strongCertificate_of_remaining_layers_V1_GFIN Pr
+  strongCertificate_of_prepared_with_remaining_layers Pr
     (fun Rw V vlink circ _ O olink N hN => exists_seams_faces Rw V vlink circ O olink N hN)
     hA exists_arcLayer
 
 def strongCertificateOfAdapted (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     StrongCertificate W E :=
   let hVO := exists_vertexLayer_portLayer Pr.rows
   let V := hVO.choose
@@ -58,29 +58,29 @@ def strongCertificateOfAdapted (Pr : PreparedGraphManifoldRows W E)
     (exists_arcLayer Pr safe A V vlink O S F sf (A.handleEndLayer vlink sf)).some
 
 theorem strongCertificateOfAdapted_GFIN_circ (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     (strongCertificateOfAdapted Pr safe A).1.circ = A.circ :=
   rfl
 
 theorem strongCertificateOfAdapted_GFIN_handleCount (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     (strongCertificateOfAdapted Pr safe A).1.handleCount = A.edges.handleCount :=
   rfl
 
 theorem strongCertificateOfAdapted_GFIN_handle (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) :
     (strongCertificateOfAdapted Pr safe A).1.handle h = A.edges.handle h :=
   rfl
 
 theorem strongCertificateOfAdapted_GFIN_rimChart (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) (b : Bool) :
     (strongCertificateOfAdapted Pr safe A).1.rimChart h b = A.rims.rimChart h b :=
   rfl
 
 theorem strongCertificateOfAdapted_GFIN_handle_whole (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe)
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe)
     (h : Fin A.edges.handleCount) :
     range ((strongCertificateOfAdapted Pr safe A).1.handle h).map =
       Pr.rows.edge.wholeComponent
@@ -89,7 +89,7 @@ theorem strongCertificateOfAdapted_GFIN_handle_whole (Pr : PreparedGraphManifold
   exact A.components.handle_whole h
 
 theorem exists_rimProductCertificate_of_adapted_at (Pr : PreparedGraphManifoldRows W E)
-    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimDataV2 Pr safe) :
+    (safe : ProducerSafeNeighbourhoods Pr.rows) (A : AdaptedEdgeRimWithLocalCorners Pr safe) :
     Nonempty (StrongCertificate W E) :=
   ⟨strongCertificateOfAdapted Pr safe A⟩
 

@@ -21,7 +21,7 @@ attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
 theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataShared K)) :
-    ∃ U' : ClosedStaticThresholds (earlyDataShared K), ClosedStrategyRefinesV4 U' U ∧
+    ∃ U' : ClosedStaticThresholds (earlyDataShared K), ClosedStaticStrategyRefines U' U ∧
       ∀ T : ClosedStaticThresholds (earlyDataShared K), ClosedStrategyBelow T U' →
       ∀ R : ClosedStaticRegister (earlyDataShared K) T,
       ∀ {X : Type} [MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(ℝ, E3) ∞ X]
@@ -53,7 +53,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
   choose! η₁P hη₁P hrowP' using hrowP
   have hfirstT := fun (st : ClosedStage (earlyDataShared K)) (ν : ℝ) (hν : 0 < ν)
       (hν1 : ν < 1) =>
-    tcp05_row_out_VAL3 (st.chain_ranges 0).2.2.2.2.2.1
+    exists_circle_graph_approximation (st.chain_ranges 0).2.2.2.2.2.1
       (st.chain_ranges 0).2.2.2.2.2.2.1 hν hν1
   choose! σT hσT hσT1 hfirstT' using hfirstT
   choose! η₂T γ₀T ηcT θT hη₂T hγ₀T hηcT hθT hθT1 hrowT using hfirstT'
@@ -70,7 +70,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
   choose! LcE η₀E hLcE hη₀E hrowE using hedgeP
   have hedgeG := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1 / 1000000) =>
-    egp06_row_out_VAL3 (eg := st.e 1) hΔ hβ₂ hβ₂1 (st.chain_ranges 1).2.2.2.2.2.1
+    exists_edge_graph_approximation (eg := st.e 1) hΔ hβ₂ hβ₂1 (st.chain_ranges 1).2.2.2.2.2.1
       (st.chain_ranges 1).2.2.2.2.2.2.1
   choose! LcG η₀G hLcG hη₀G hrowG using hedgeG
   have hslimP := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
@@ -83,7 +83,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
   choose! θS hθS hθS1 LcS η₀S hLcS hη₀S hrowS using hslimP
   have hslimR := fun (st : ClosedStage (earlyDataShared K)) (Δ β₂ : ℝ) (hΔ : 1 ≤ Δ)
       (hβ₂ : 0 < β₂) (hβ₂1 : β₂ < 1) =>
-    sgp04_row_out_VAL3 (eg := st.e 2) hΔ hβ₂ hβ₂1 (st.chain_ranges 2).2.2.2.2.2.1
+    exists_slim_graph_approximation (eg := st.e 2) hΔ hβ₂ hβ₂1 (st.chain_ranges 2).2.2.2.2.2.1
       (st.chain_ranges 2).2.2.2.2.2.2.1
   choose! θR hθR hθR1 LcR η₀R hLcR hη₀R hrowR using hslimR
   refine ⟨U.withChainCaps (fun st ν => min (σP st ν) (σT st ν))
@@ -97,7 +97,7 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
   intro T hT R X _ _ _ _ g hmetric ρ hρ Kf δ εr Λz P hεr0 hεr hΛz x₀
   have hβ₃ := R.later.β₃_pos
   have hβ₃1 : R.later.excl.β₃ < 1 :=
-    R.later.β₃_lt.trans_le (hT.lc18_le.trans (min_le_right _ _))
+    R.later.β₃_lt.trans_le (hT.threshold_le_threeSplittingExclusionThreshold.trans (min_le_right _ _))
   have hν : 0 < R.later.excl.β₃ / 3 := by positivity
   have hν1 : R.later.excl.β₃ / 3 < 1 := by linarith only [hβ₃1]
   have hΔ0 := R.later.Δ_pos
@@ -169,8 +169,8 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
     inv_anti₀ (lt_min (hσP R.stage (R.later.excl.β₃ / 3) hν hν1) (hσT R.stage (R.later.excl.β₃ /
       3) hν hν1)) (min_le_right _ _)
   have hΛ : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith only [R.later.μ_lt_VAL6]
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith only [R.later.τ_lt_VAL6]
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := by linarith only [R.later.μ_lt_hundred_millionth]
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := by linarith only [R.later.τ_lt_hundred_millionth]
   have h4 : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
     unfold closedLongLength at h
@@ -182,12 +182,12 @@ theorem exists_chainEStrategy (K : ℕ) (U : ClosedStaticThresholds (earlyDataSh
     norm_num at h ⊢
     linarith only [h]
   have hTV := R.later.T₀_le_V
-  have hVL := R.later.Lmax_gt_VAL6
+  have hVL := R.later.four_hundred_mul_V_lt_Lmax
   have hT₀p := R.later.T₀_pos
   have hT₀L : R.later.split.T₀ ≤ R.later.Lmax := by linarith only [hTV, hVL, hT₀p]
   have h5 : 4 * (10 + 2 * (2000000 * R.later.excl.Δ) + R.later.excl.Δ / 3) ≤ R.later.Lmax := by
     linarith only [hT₀, hT₀L, hΔbig]
-  have he₀ := R.later.e₀_lt_VAL6
+  have he₀ := R.later.e₀_lt_fortieth
   have hΛzT : 20 * Λz ≤ R.later.split.T₀ := hΛz.trans ((le_max_right _ _).trans R.later.T₀_ge)
   have h31 : 1000 * tcpGraphConst * R.later.excl.Δ * R.later.scale.Λ < R.stage.e 0 := by
     have h := R.later.regScale_e

@@ -41,7 +41,7 @@ local instance instMetricC_EDPEa
     (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem edp03_final_clauses_C14_EDPE
+theorem height_edge_coord_smooth_and_close
     (L : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz)
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres) :
@@ -68,7 +68,7 @@ theorem edp03_final_clauses_C14_EDPE
   intro jF η t A Tq gq Y
   obtain ⟨-, hΔ, -⟩ := C.std
   have hΔ0 : 0 < Δ := by linarith
-  obtain ⟨hA, -, hs, hT, hg⟩ := C.final_smooth_EDPE
+  obtain ⟨hA, -, hs, hT, hg⟩ := C.contMDiff_height_scale_and_normalized_coordinates
   obtain ⟨Hd, hHd, -, -, hband, hedge⟩ := C.derivative
   refine ⟨hA.contMDiffOn, hT.contMDiffOn, (hg jF).contMDiffOn, hs, fun p hp => ?_,
     fun p hp ht => ?_, Hd, hHd, fun p hp W => ?_, fun p hp ht W => ?_⟩
@@ -109,7 +109,7 @@ theorem clauses
   change |gq p| < 4 * Δ
   linarith
 
-theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
+theorem normalized_edge_coord_close {oM : ManifoldOrientation 𝓘(ℝ, E3) X 3}
     (L : ChartPacketsWithZeroSublevelTypes X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e
       T V vs ζ Λz oM)
     (C : Gaf02Chain L.toLocalChartPackets Kj Ξ Γ S eg c cw) {j : X} (hj : j ∈ L.edge.centres)
@@ -118,7 +118,7 @@ theorem edp03_final_clauses_C14Z_EDPE {oM : ManifoldOrientation 𝓘(ℝ, E3) X 
     |EuclideanSpace.proj (0 : Fin 2) (gafEdgeVector L.toLocalChartFamily L.zero
         ⟨j, (Set.Finite.mem_toFinset _).mpr hj⟩ (C.E p)) / ρ j - L.edge.coord j p| <
       5 / 4 * c 2 := by
-  have h := edp03_final_clauses_C14_EDPE L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections C hj
+  have h := height_edge_coord_smooth_and_close L.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections C hj
   exact h.2.2.2.2.1 p ⟨hp, hη, ht⟩
 
 theorem Gaf02Chain.eq_original_of_empty

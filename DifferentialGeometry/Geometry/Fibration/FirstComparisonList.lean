@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsResidualApplications
-import DifferentialGeometry.Geometry.Fibration.ActualActiveSupportPacket
+import DifferentialGeometry.Geometry.Fibration.ActiveSupportBound
 import DifferentialGeometry.Geometry.Fibration.BlockBudgets
 
 set_option autoImplicit false
@@ -193,7 +193,7 @@ local instance instMetricCR
   P.instMetricC a
 
 omit [CompactSpace X] in
-theorem zero_tsupport_subset_ball_KA2 {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
+theorem zeroModelBall_tsupport_annularCutoff_subset_ball {N' C' : X → Type} [∀ a, MetricSpace (N' a)]
     [∀ a, ChartedSpace E3 (N' a)] [∀ a, MetricSpace (C' a)] {o' : ∀ a, C' a} {δ' εr' e' : ℝ}
     (Zb : ZeroModelBall 𝓘(ℝ, E3) X g N' C' o' δ' εr' e') (hεr : 0 ≤ 1 + εr') (he : e' < 1 / 10) :
     tsupport (fun y => Calculus.annularCutoff Calculus.cutoffProfile (Zb.radial y)) ⊆
@@ -232,7 +232,7 @@ theorem rowR
   refine ⟨fun q hq h8 => ?_, fun k hk hmeet => ?_, hrow.1, hrow.2.2.2.2.1⟩
   · exact mem_ball.mpr (LocalChartPacketsR.dist_lt_of_norm_coord_le P hi (mem_ball.mp hq) h8)
   · obtain ⟨y, hy1, hy2⟩ := hmeet
-    have hyb := zero_tsupport_subset_ball_KA2 (P.zero.zero k hk) (by linarith) (by linarith) hy1
+    have hyb := zeroModelBall_tsupport_annularCutoff_subset_ball (P.zero.zero k hk) (by linarith) (by linarith) hy1
     rw [P.zero.zero_center k hk] at hyb
     exact LocalChartPacketsR.zero_ratio_of_meets P (by nlinarith) (by nlinarith) hk ⟨y, hyb, hy2⟩
 

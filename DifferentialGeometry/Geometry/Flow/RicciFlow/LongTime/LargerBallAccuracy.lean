@@ -143,7 +143,7 @@ theorem chain_eligibility (L : ℕ → CutoffParameters)
   rw [hqeq _ hnn, hqeq _ hs']
   exact chain_quarter_lag L hpast hanti a hafter hdrop s' hs'
 
-theorem stepChain_S7_C11RA :
+theorem largerBallAccuracySupply_diagonal_stepChain :
     LargerBallAccuracySupply
       (CutoffParameters.diagonal fun n => stepChain (n + 1)).delta
       (diagonalAccuracy (CutoffParameters.diagonal fun n => stepChain (n + 1)).delta) :=

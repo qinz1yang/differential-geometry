@@ -87,12 +87,12 @@ theorem row_with_g3 (Kj : ℕ) {cadj ν : ℝ} (hcadj : 0 < cadj)
           p ∈ C.toChain.cuspFront i → C.toChain.stageMap st q = C.toChain.stageMap st p →
             q ∈ C.toChain.cuspFront i) ∧
         Nonempty (BoundaryZeroDomains C.toChain Bs) ∧
-        IsCompact C.toChain.M₁_BIFc ∧
-        C.toChain.M₁_BIFc ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
-        frontier C.toChain.M₁_BIFc =
+        IsCompact C.toChain.zeroDomainCuspCoreInteriorComplement ∧
+        C.toChain.zeroDomainCuspCoreInteriorComplement ⊆ {p | ENNReal.ofReal 35 ≤ distanceToBoundary W g p} ∧
+        frontier C.toChain.zeroDomainCuspCoreInteriorComplement =
           (⋃ k, C.toChain.actualZeroFace k) ∪ ⋃ i, C.toChain.cuspFront i ∧
-        (∀ st : Fin 3, st ≠ 1 → C.toChain.M₁_BIFc ∩ Bs.source st =
-          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.M₁_BIFc ∩
+        (∀ st : Fin 3, st ≠ 1 → C.toChain.zeroDomainCuspCoreInteriorComplement ∩ Bs.source st =
+          Bs.source st ∩ C.toChain.stageMap st ⁻¹' (C.toChain.stageMap st '' (C.toChain.zeroDomainCuspCoreInteriorComplement ∩
             Bs.source st))) ∧
         (∀ i : Fin S.packet.cusp.count, (C.toChain.cuspFront i ∩ Bs.source 2).Nonempty →
           ∃ y ∈ Bs.base 2, C.toChain.cuspFront i = Bs.fibre 2 y)) ∧

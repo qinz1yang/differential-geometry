@@ -106,7 +106,7 @@ private theorem tangent_infDist_step_of_inner_nonpos
       Metric.infDist (intrinsicGeodesic (I := I) g hEnorm x e h) B
         ≤ Metric.infDist x B - h * g.inner x u e := by
   obtain ⟨ρ₀, hρ₀, hshiftx⟩ := hshift x hx
-  obtain ⟨ρ₁, hρ₁, hradx⟩ := exists_radial_dist_radius (I := I) g hEnorm x
+  obtain ⟨ρ₁, hρ₁, hradx⟩ := exists_radial_geodesic_minimizing_radius (I := I) g hEnorm x
   have huT : u ∈ sliceTangent I (maxSliceLocus I C) x :=
     tangent_mem_sliceTangent_of_minimizing (I := I) g hEnorm hconv hBC hCB hx hu hmem
   set c : ℝ := g.inner x u e with hcdef
@@ -192,7 +192,7 @@ private theorem tangent_infDist_step_of_inner_nonpos
         (lt_of_le_of_lt hhnle hhρ₀)
     have hminw : dist x (intrinsicGeodesic (I := I) g hEnorm x w (h * n)) = h * n :=
       hradx hw hhn0.le (lt_of_le_of_lt hhnle hhρ₁)
-    have hhinge := hinge_dist_sq (I := I) g hEnorm hsec x w e hhn0 hh0 hw he hminw
+    have hhinge := hinge_dist_sq_le (I := I) g hEnorm hsec x w e hhn0 hh0 hw he hminw
     rw [hwe] at hhinge
     have hnn : (0 : ℝ) ≤ h * (-c) := mul_nonneg hh0.le (by linarith)
     have heqq : (h * n) ^ 2 + h ^ 2 - 2 * (h * n) * h * n = (h * (-c)) ^ 2 := by
@@ -237,7 +237,7 @@ private theorem tangent_infDist_step_of_inner_pos
     have h := gInner_unit_sq_le_one (I := I) g hu he
     nlinarith
   obtain ⟨ρ₀, hρ₀, hshiftx⟩ := hshift x hx
-  obtain ⟨ρ₁, hρ₁, hradx⟩ := exists_radial_dist_radius (I := I) g hEnorm x
+  obtain ⟨ρ₁, hρ₁, hradx⟩ := exists_radial_geodesic_minimizing_radius (I := I) g hEnorm x
   set l : ℝ := Metric.infDist x B with hldef
   set c : ℝ := g.inner x u e with hcdef
   set τ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm x u with hτdef
@@ -296,11 +296,11 @@ private theorem tangent_infDist_step_of_inner_pos
       have hshc : s ≤ h * c := by rw [hs]; exact min_le_right _ _
       have hminu : dist x (τ s) = s := (hτfacts s hspos.le hsl).1
       have hhinge : dist (τ s) z ^ 2 ≤ s ^ 2 + h ^ 2 - 2 * s * h * c :=
-        hinge_dist_sq (I := I) g hEnorm hsec x u e hspos hh0 hu he hminu
+        hinge_dist_sq_le (I := I) g hEnorm hsec x u e hspos hh0 hu he hminu
       rw [dist_comm (τ s) z] at hhinge
       have hmins : r ≤ dist z (τ s) := by rw [hrdef]; exact ht₀min ⟨hspos.le, hsl⟩
       have hge : h ≤ dist z (τ s) := hr_eq ▸ hmins
-      exact hinge_foot_start_aux hspos hh0 hcpos hge hshc hhinge
+      exact hinge_foot_start_false hspos hh0 hcpos hge hshc hhinge
     · exact hposi
   have ht₀lt : t₀ < l := by linarith
   rcases eq_or_lt_of_le hrnn with hr0 | hrpos
@@ -312,7 +312,7 @@ private theorem tangent_infDist_step_of_inner_pos
       rw [hzeq, hxt₀] at hxz'
       exact hxz'
     rw [hzeq, hψt₀, ht₀h]
-    exact sub_le_sub_mul_aux hh0.le hc1
+    exact sub_le_sub_mul_of_nonneg_of_le_one hh0.le hc1
   · have hrz : 0 < dist (τ t₀) z := by rw [dist_comm, ← hrdef]; exact hrpos
     have hdrz : dist (τ t₀) z = r := by rw [dist_comm, ← hrdef]
     obtain ⟨W, hW, hWz⟩ := soul_unit_minimizing_initial (I := I) g hEnorm (τ t₀) z hrz
@@ -333,13 +333,13 @@ private theorem tangent_infDist_step_of_inner_pos
           (intrinsicGeodesic (I := I) g hEnorm (τ t₀) (curveVelocity (I := I) τ t₀) s) ^ 2
             ≤ r ^ 2 + s ^ 2
               - 2 * r * s * g.inner (τ t₀) W (curveVelocity (I := I) τ t₀) :=
-        hinge_dist_sq (I := I) g hEnorm hsec (τ t₀) W (curveVelocity (I := I) τ t₀)
+        hinge_dist_sq_le (I := I) g hEnorm hsec (τ t₀) W (curveVelocity (I := I) τ t₀)
           hrpos hs0 hW (hτvel t₀) hminW
       rw [hWz, hτshift t₀ s] at hhinge
       have hge : r ≤ dist z (τ (s + t₀)) := by
         rw [hrdef]
         exact ht₀min ⟨by linarith, by linarith⟩
-      exact hinge_perp_aux hrpos hs0 hcon hge hsr hhinge
+      exact hinge_perp_false hrpos hs0 hcon hge hsr hhinge
     have hnegcv : g.inner (τ t₀) ((-1 : ℝ) • curveVelocity (I := I) τ t₀)
         ((-1 : ℝ) • curveVelocity (I := I) τ t₀) = 1 := by
       rw [SmoothRiemannianMetric.metric_inner_smul_self (I := I) g (τ t₀), hτvel t₀]
@@ -353,7 +353,7 @@ private theorem tangent_infDist_step_of_inner_pos
       rw [hbackeq, dist_comm]; exact hxt₀
     have hhinge2 : dist x z ^ 2 ≤ t₀ ^ 2 + r ^ 2
         - 2 * t₀ * r * g.inner (τ t₀) ((-1 : ℝ) • curveVelocity (I := I) τ t₀) W := by
-      have hraw := hinge_dist_sq (I := I) g hEnorm hsec (τ t₀)
+      have hraw := hinge_dist_sq_le (I := I) g hEnorm hsec (τ t₀)
         ((-1 : ℝ) • curveVelocity (I := I) τ t₀) W ht₀pos hrpos hnegcv hW hminback
       rwa [hbackeq, hWz] at hraw
     have hinner2 : g.inner (τ t₀) ((-1 : ℝ) • curveVelocity (I := I) τ t₀) W
@@ -362,11 +362,11 @@ private theorem tangent_infDist_step_of_inner_pos
       ring
     rw [hinner2, hxz] at hhinge2
     have hpyth : h ^ 2 ≤ t₀ ^ 2 + r ^ 2 :=
-      hinge_pyth_aux ht₀pos.le hrpos.le hWcv hhinge2
+      sq_le_add_sq_of_hinge_inequality ht₀pos.le hrpos.le hWcv hhinge2
     have hhinge1 : dist (τ t₀) z ^ 2 ≤ t₀ ^ 2 + h ^ 2 - 2 * t₀ * h * c :=
-      hinge_dist_sq (I := I) g hEnorm hsec x u e ht₀pos hh0 hu he hxt₀
+      hinge_dist_sq_le (I := I) g hEnorm hsec x u e ht₀pos hh0 hu he hxt₀
     rw [hdrz] at hhinge1
-    have ht₀ge : h * c ≤ t₀ := hinge_foot_lower_aux ht₀pos hhinge1 hpyth
+    have ht₀ge : h * c ≤ t₀ := hinge_foot_mul_le ht₀pos hhinge1 hpyth
     have hτt₀mem : τ t₀ ∈ C \ B := by
       refine ⟨hτC t₀ ⟨ht₀0, ht₀l⟩, fun hb => ?_⟩
       have hzero : Metric.infDist (τ t₀) B = 0 := Metric.infDist_zero_of_mem hb
@@ -452,7 +452,7 @@ private theorem tangent_exists_local_upper_support
     ∃ c : ℝ, ∀ᶠ y in 𝓝 s,
       Metric.infDist (γ y) B ≤ Metric.infDist (γ s) B + c * (y - s) := by
   obtain ⟨q, v, r, heq⟩ :=
-    geodesicSegment_eqOn_intrinsic (I := I) g hEnorm hab hgeo hcont
+    exists_intrinsicGeodesic_eqOn_of_isGeodesicOn (I := I) g hEnorm hab hgeo hcont
   set σ : ℝ → M := intrinsicGeodesic (I := I) g hEnorm q v with hσdef
   have hγeq : ∀ y ∈ Icc a b, γ y = σ (y - r) := fun y hy => heq hy
   have hγs : γ s = σ (s - r) := hγeq s (Ioo_subset_Icc_self hs)
@@ -670,7 +670,7 @@ theorem isTotallyConvex_superlevel_infDist_tangent
   have hkey := hconc.2 (left_mem_Icc.2 hab) (right_mem_Icc.2 hab) hα hβ hsum
   rw [hyeq] at hkey
   simp only [smul_eq_mul] at hkey
-  exact superlevel_aux hα hβ hsum ha.2 hbb.2 hkey
+  exact le_of_convex_combination_le hα hβ hsum ha.2 hbb.2 hkey
 
 end DifferentialGeometry.Geometry.Topology
 

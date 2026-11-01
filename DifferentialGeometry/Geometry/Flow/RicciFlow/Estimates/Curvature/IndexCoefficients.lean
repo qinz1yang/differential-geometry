@@ -72,7 +72,7 @@ theorem sqrt_scalarHess_le_of_curvDerivNorm
     exact hjet
   exact hbase.trans (mul_le_mul_of_nonneg_left hjet' (by positivity))
 
-theorem sqrt_rm04_le_of_curvDerivNorm
+theorem sqrt_riemannTensorNormSq_le_of_curvDerivNorm
     (S : SolutionOn (I := I) (M := M) D) (t : ℝ) (x : M) (B : ℝ)
     (hjet : curvDerivNorm (I := I) (M := M) 0 (S.base.metric t) x ≤ B) :
     Real.sqrt (normSq0S (I := I) (S.base.metric t) x 4 (S.base.rm04 t x)) ≤ B := by

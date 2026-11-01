@@ -219,7 +219,7 @@ theorem hasDerivAt_metricPerturbationPath_partial_chartDeTurckVFComp (g₀ : Smo
   have hG := metricPerturbationPath_chartGramFamilyJointSmoothOn (I := I) g₀ T T' hδ hδ' x
   have hjoint := chartDeTurckVFComp_joint_contDiffAt (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ')
     x hG g_bg k hs₀ hy
-  have hcomm := hasDerivAt_partialDeriv_comm_at
+  have hcomm := hasDerivAt_partialDeriv_comm
     (fun r : ℝ × E =>
       chartDeTurckVFComp (I := I) (metricPerturbationPath (I := I) g₀ T T' hδ hδ' r.1) g_bg x k r.2)
     m s₀ y hjoint

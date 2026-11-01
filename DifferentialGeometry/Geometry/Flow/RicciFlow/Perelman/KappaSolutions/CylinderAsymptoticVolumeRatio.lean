@@ -62,7 +62,7 @@ private theorem cylinderAvr_product_ball_volume_le
     _ = riemannianVolumeMeasure (I := 𝓡 2) (M := SphereTwo) h univ *
         (volume : Measure ℝ) (Ioo (p.2 - r) (p.2 + r)) := by
       rw [riemannianVolumeMeasure_product_real_of_inner_eq h gP hproduct,
-        surfaceProductVolume_cast_apply
+        measure_cast_apply
           (@BorelSpace.measurable_eq (SphereTwo × ℝ) _
             (@Prod.instMeasurableSpace SphereTwo ℝ _ _) inferInstance),
         Measure.prod_prod]

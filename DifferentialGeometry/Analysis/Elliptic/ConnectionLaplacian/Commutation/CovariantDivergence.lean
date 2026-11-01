@@ -241,7 +241,7 @@ theorem covDivergence_eq_cometricDoubleTrace_apply_covGrad
         (smoothOrthoFrame (I := I) g₀ x i z)) x :=
     (smoothOrthoFrame_smooth (I := I) g₀ x i).contMDiffAt.mdifferentiableAt (by simp)
   rw [codiffPsi_apply (I := I) (M := M) g₀ s V x hSmooth_at hSmooth_at]
-  rw [contract_toModel_apply (I := I) (M := M) s x
+  rw [contractCovariant_toModel_apply (I := I) (M := M) s x
     (smoothOrthoFrame (I := I) g₀ x i x)
     ((TensorRSNabla.tensorRSCovariantDerivative I M 0 (s + 1)
         (LeviCivita (I := I) g₀)).toFun (fun z : M => V.toSection z) x

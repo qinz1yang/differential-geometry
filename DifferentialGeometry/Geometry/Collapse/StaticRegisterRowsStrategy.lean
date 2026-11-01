@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Collapse.LocalExport.LocalChartPacketsC14DensityProducer
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRealization
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV2RealizationC14D
+import DifferentialGeometry.Geometry.Collapse.ClosedDensityFamilyRealization
 
 set_option autoImplicit false
 
@@ -39,17 +39,17 @@ theorem inv_le_of_dite_le {c : Prop} [Decidable c] {f : c → ℝ} {x : ℝ} (hc
   rwa [dite_eq_left hc] at h
 
 def tcp02σ (E ν : ℝ) : ℝ :=
-  if h : 0 < E ∧ 0 < ν ∧ ν < 1 then Classical.choose (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2) else 1
+  if h : 0 < E ∧ 0 < ν ∧ ν < 1 then Classical.choose (circle_row_out h.1 h.2.1 h.2.2) else 1
 
 def tcp02η₂ (E ν : ℝ) : ℝ :=
   if h : 0 < E ∧ 0 < ν ∧ ν < 1 then
-    Classical.choose (Classical.choose_spec (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2)).2.2
+    Classical.choose (Classical.choose_spec (circle_row_out h.1 h.2.1 h.2.2)).2.2
   else 1
 
 def tcp02η₁ (E ν Δ : ℝ) : ℝ :=
   if h : 0 < E ∧ 0 < ν ∧ ν < 1 ∧ 1 ≤ Δ then
     Classical.choose ((Classical.choose_spec (Classical.choose_spec
-      (tcp02_row_out_VAL3 h.1 h.2.1 h.2.2.1)).2.2).2 Δ h.2.2.2)
+      (circle_row_out h.1 h.2.1 h.2.2.1)).2.2).2 Δ h.2.2.2)
   else 1
 
 def egp03Lc (Δ β₂ E : ℝ) : ℝ :=
@@ -62,7 +62,7 @@ def egp03η (Δ β₂ E : ℝ) : ℝ :=
     Classical.choose (Classical.choose_spec (row_out h.1 h.2.1 h.2.2.1 h.2.2.2))
   else 1
 
-def egp04Lc_VAL4 (Δ β₂ θ : ℝ) : ℝ :=
+def edgeComparisonConstant (Δ β₂ θ : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < θ ∧ θ < 1 then
     Classical.choose (row_RVZ_out h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
@@ -75,15 +75,15 @@ def egp04η (Δ β₂ θ : ℝ) : ℝ :=
 
 def sgp02Lc (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < E then
-    Classical.choose (sgp02_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2)
+    Classical.choose (slim_raw_alignment_row_out h.1 h.2.1 h.2.2.1 h.2.2.2)
   else 1
 
 def sgp02η (Δ β₂ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < E then
-    Classical.choose (Classical.choose_spec (sgp02_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2))
+    Classical.choose (Classical.choose_spec (slim_raw_alignment_row_out h.1 h.2.1 h.2.2.1 h.2.2.2))
   else 1
 
-def sgp03Lc_VAL4 (Δ β₂ θ E : ℝ) : ℝ :=
+def zeroDerivativeComparisonConstant (Δ β₂ θ E : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < θ ∧ θ < 1 ∧ 0 < E ∧ E < θ ^ 2 / 10 ^ 6 then
     Classical.choose (zero_row_out h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
       h.2.2.2.2.2.1 h.2.2.2.2.2.2)
@@ -97,30 +97,30 @@ def sgp03η (Δ β₂ θ E : ℝ) : ℝ :=
 
 def sgp04θ (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
-    Classical.choose (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
+    Classical.choose (exists_slim_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
 
 def sgp04Lc (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec
-      (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2
+      (exists_slim_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2
   else 1
 
 def sgp04η (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec (Classical.choose_spec
-      (sgp04_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2)
+      (exists_slim_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)).2.2)
   else 1
 
 def egp06Lc (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < eg ∧ eg < 1 / 100 then
-    Classical.choose (egp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
+    Classical.choose (exists_edge_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2)
   else 1
 
 def egp06η (Δ β₂ eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 / 1000000 ∧ 0 < eg ∧ eg < 1 / 100 then
     Classical.choose (Classical.choose_spec
-      (egp06_row_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2))
+      (exists_edge_graph_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2))
   else 1
 
 def egp07Lc (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
@@ -142,7 +142,7 @@ def egp07η (Δ β₂ Γ Sg eg : ℝ) : ℝ :=
 def sgp06θ (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
-    Classical.choose (sgp06_row_C14_out_VAL3 h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
+    Classical.choose (exists_slim_plane_approximation h.1 h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1
       h.2.2.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.1
       h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)
   else 1
@@ -150,7 +150,7 @@ def sgp06θ (Δ β₂ Γ sg eg : ℝ) : ℝ :=
 def sgp06Lc (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
-    Classical.choose (Classical.choose_spec (sgp06_row_C14_out_VAL3 h.1 h.2.1 h.2.2.1
+    Classical.choose (Classical.choose_spec (exists_slim_plane_approximation h.1 h.2.1 h.2.2.1
       h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1
       h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)).2.2
   else 1
@@ -158,12 +158,12 @@ def sgp06Lc (Δ β₂ Γ sg eg : ℝ) : ℝ :=
 def sgp06η (Δ β₂ Γ sg eg : ℝ) : ℝ :=
   if h : 1 ≤ Δ ∧ 0 < β₂ ∧ β₂ < 1 ∧ 0 < Γ ∧ Γ < 1 ∧ 0 < sg ∧ sg < Γ / 200 ∧
       sg < Γ ^ 3 / (100 * sgpGraphBound) ∧ 0 < eg ∧ eg < 1 / 100 ∧ eg < Γ * sg / 100 then
-    Classical.choose (Classical.choose_spec (Classical.choose_spec (sgp06_row_C14_out_VAL3 h.1
+    Classical.choose (Classical.choose_spec (Classical.choose_spec (exists_slim_plane_approximation h.1
       h.2.1 h.2.2.1 h.2.2.2.1 h.2.2.2.2.1 h.2.2.2.2.2.1 h.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.1
       h.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.1 h.2.2.2.2.2.2.2.2.2.2)).2.2)
   else 1
 
-def partialRowsStrategy (D : ClosedEarlyData) : ClosedThresholdsV2 D where
+def partialRowsStrategy (D : ClosedEarlyData) : ClosedCollapseThresholds D where
   Nb := fun _ => 0
   Nb_nonneg := fun _ => le_rfl
   cw := fun _ => 0
@@ -171,7 +171,7 @@ def partialRowsStrategy (D : ClosedEarlyData) : ClosedThresholdsV2 D where
   circleUp := fun _ _ _ _ => 1
   circleUp_pos := fun _ _ _ _ => one_pos
   lc18 := 1 / 2
-  lc18_pos := by norm_num
+  threeSplittingExclusionBound_pos := by norm_num
   β₂Up := fun _ ci β₃ => min (1 / 10000000) (min (posOr (tcp02σ ci.E (β₃ / 3)) / 3)
     (posOr (tcp02η₂ ci.E (β₃ / 3))))
   β₂Up_pos := fun _ _ _ =>
@@ -232,19 +232,19 @@ def partialRowsStrategy (D : ClosedEarlyData) : ClosedThresholdsV2 D where
   LmaxLow := fun st ci ex _ _ _ => max (4 * (10 + 2 * (2000000 * ex.Δ) + ex.Δ / 3))
     (max (tcp02σ ci.E (ex.β₃ / 3))⁻¹
     (max (egp03Lc ex.Δ ex.β₂ ci.E)
-    (max (egp04Lc_VAL4 ex.Δ ex.β₂ ci.θe)
+    (max (edgeComparisonConstant ex.Δ ex.β₂ ci.θe)
     (max (egp06Lc ex.Δ ex.β₂ (st.e 1))
     (max (egp07Lc ex.Δ ex.β₂ (st.Γ 1) (st.Sig 1) (st.e 1))
     (max (sgp02Lc ex.Δ ex.β₂ ci.E)
-    (max (sgp03Lc_VAL4 ex.Δ ex.β₂ ci.θs (ci.θs ^ 2 / (2 * 10 ^ 6)))
+    (max (zeroDerivativeComparisonConstant ex.Δ ex.β₂ ci.θs (ci.θs ^ 2 / (2 * 10 ^ 6)))
     (max (sgp04Lc ex.Δ ex.β₂ (st.e 2))
       (sgp06Lc ex.Δ ex.β₂ (st.Γ 2) (st.Sig 2) (st.e 2))))))))))
   tailLow := fun _ _ _ _ _ _ _ => 0
   H := fun m => (m : ℝ)
   H_tendsto := tendsto_natCast_atTop_atTop
 
-def PartialClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    (R : ClosedRegisterV2 D T) {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+def PartialClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (R : ClosedCollapseRegister D T) {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ}
@@ -266,18 +266,18 @@ def PartialClosedRowOuts {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2
   Sgp04Out P.toLocalChartPacketsRVZ (R.stage.e 2) ∧
   Sgp06Out P (R.stage.Γ 2) (R.stage.Sig 2) (R.stage.e 2)
 
-theorem ClosedRowOuts.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
+theorem ClosedRowOuts.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    {F : ClosedFamilyInstanceV2 K R M δ εr Λz} (h : ClosedRowOuts F) :
+    {F : WitnessedClosedFamilyInstance K R M δ εr Λz} (h : ClosedRowOuts F) :
     PartialClosedRowOuts R F.family := by
   obtain ⟨h1, h2, -, -, -, -, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩ := h
   unfold PartialClosedRowOuts
   exact ⟨h1, h2, h7, h8, h9, h10, h11, h12, h13, h14, h15⟩
 
 theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphConst j ≤ D.C j)
-    {T : ClosedThresholdsV2 D} (hTU : ClosedStrategyRefines T (partialRowsStrategy D))
-    (R : ClosedRegisterV2 D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
+    {T : ClosedCollapseThresholds D} (hTU : ClosedStrategyRefines T (partialRowsStrategy D))
+    (R : ClosedCollapseRegister D T) {K : ℕ} {X : Type} [MetricSpace X] [ChartedSpace E3 X]
     [IsManifold 𝓘(ℝ, E3) ∞ X] [CompactSpace X] {g : SmoothRiemannianMetric 𝓘(ℝ, E3) X}
     {hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)}
     {ρ : X → ℝ} {hρ : ∀ p, 0 < ρ p} {δ εr Λz : ℝ} (hεr : εr < R.later.err.co.ε₀)
@@ -292,10 +292,10 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
   have hΔ1 : 1 ≤ R.later.excl.Δ :=
     ((by norm_num : (1 : ℝ) < 100).trans R.later.hundred_lt_Δ).le
   have hβ₂0 := R.later.β₂_pos
-  have hβ₂6 : R.later.excl.β₂ < 1 / 1000000 := R.later.β₂_lt_audit.trans_eq (by norm_num)
+  have hβ₂6 : R.later.excl.β₂ < 1 / 1000000 := R.later.β₂_lt_one_millionth.trans_eq (by norm_num)
   have hβ₂1 : R.later.excl.β₂ < 1 := hβ₂6.trans (by norm_num)
   have hβ₃0 := R.later.β₃_pos
-  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.lc18_le
+  have hβ₃ : R.later.excl.β₃ < 1 / 2 := R.later.β₃_lt.trans_le hTU.threeSplittingExclusionBound_le
   have hΛ0 : 0 ≤ R.later.scale.Λ := R.later.Λ_pos.le
   have hLΛ : 1000000 * R.later.excl.Δ * R.later.scale.Λ < 1 / 100000 := by
     have h := R.later.regScale_L
@@ -305,10 +305,10 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
     have h := (le_max_left _ _).trans R.later.T₀_ge
     unfold closedLongLength at h
     linarith
-  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_VAL2
-  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_VAL2.trans (by norm_num)).le
-  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_VAL2.trans (by norm_num)).le
-  have hs6 : R.later.err.s < 1 / 1000000 := R.later.s_lt_audit.trans_eq (by norm_num)
+  have he40 : R.later.err.co.e₀ < 1 / 40 := R.later.e₀_lt_fortieth
+  have hμ : R.later.err.bd.μ ≤ 1 / 100 := (R.later.μ_lt_hundred_millionth.trans (by norm_num)).le
+  have hτ : R.later.err.bd.τ ≤ 1 / 100 := (R.later.τ_lt_hundred_millionth.trans (by norm_num)).le
+  have hs6 : R.later.err.s < 1 / 1000000 := R.later.s_lt_one_millionth.trans_eq (by norm_num)
   have hσs0 := R.later.qs_pos
   have hζ0 := R.later.ζ_pos
   have hE0 := R.later.E_pos
@@ -362,11 +362,11 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
   unfold PartialClosedRowOuts
   refine ⟨gram_out P.toLocalChartPackets R.later.γ_pos.le
     (R.β_two.trans_le hβ₂7.le), ?_, ?_, ?_, ?_, ?_,
-    sgp01_row_out_VAL3 P.toLocalChartPacketsR hΛ0 hΔ1 hLΛ he40 hT1600 hσs0.le
+    slim_comparison_row_out P.toLocalChartPacketsR hΛ0 hΔ1 hLΛ he40 hT1600 hσs0.le
       R.later.qs_le_hundredth, ?_, ?_, ?_, ?_⟩
   · have hc : 0 < R.later.circle.E ∧ 0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 :=
       ⟨hE0, by positivity, by linarith only [hβ₃]⟩
-    obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (tcp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2)
+    obtain ⟨sσ, -, s2⟩ := Classical.choose_spec (circle_row_out hc.1 hc.2.1 hc.2.2)
     have s2' := Classical.choose_spec s2
     have s3 := Classical.choose_spec (s2'.2 _ hΔ1)
     have hc1 : 0 < R.later.circle.E ∧ 0 < R.later.excl.β₃ / 3 ∧ R.later.excl.β₃ / 3 < 1 ∧
@@ -380,14 +380,14 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
     have h3σ : 3 * R.later.excl.β₂ < posOr (tcp02σ R.later.circle.E
         (R.later.excl.β₃ / 3)) := (lt_div_iff₀' three_pos).mp hβ₂σ
     have hσ : 3 * R.later.excl.β₂ <
-        Classical.choose (tcp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2) :=
+        Classical.choose (circle_row_out hc.1 hc.2.1 hc.2.2) :=
       lt_of_lt_posOr_dite hc sσ h3σ
     have hη : R.later.excl.β₂ < Classical.choose s2 := lt_of_lt_posOr_dite hc s2'.1 hβ₂η
     have hη1 : R.later.split.β₁ < Classical.choose (s2'.2 _ hΔ1) :=
       lt_of_lt_posOr_dite hc1 s3.1 h1T2
     have hb1 : R.later.split.b < Classical.choose (s2'.2 _ hΔ1) :=
       lt_of_lt_posOr_dite hc1 s3.1 hbT2
-    have hσL : (Classical.choose (tcp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2))⁻¹ ≤ R.later.Lmax :=
+    have hσL : (Classical.choose (circle_row_out hc.1 hc.2.1 hc.2.2))⁻¹ ≤ R.later.Lmax :=
       inv_le_of_dite_le hc hLσ.le
     exact s3.2 P.toLocalChartPackets hΛ0 hμ hτ hLΛ hL4.le he40 hT1600 hν3 hβ3
       (R.β_two ▸ hσ.le) (R.β_two ▸ hη.le) (R.β_one.trans_le hη1.le) hb1.le hσL
@@ -413,7 +413,7 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
   · have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 / 1000000 ∧
         0 < R.stage.e 1 ∧ R.stage.e 1 < 1 / 100 :=
       ⟨hΔ1, hβ₂0, hβ₂6, hrange1.2.2.2.2.2.1, hrange1.2.2.2.2.2.2.1⟩
-    have s := choose₂_spec (egp06_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2)
+    have s := choose₂_spec (exists_edge_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2)
     have hK1 : 0 < (R.stage.e 1 / (20 * egpGraphConst)) ^ 2 / 10 ^ 8 := by positivity
     exact s.2.2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
       P.toLocalChartPacketsRVZ (lt_of_lt_posOr_dite hc s.2.1 hbE6).le hs6
@@ -440,7 +440,7 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
       (hp (by positivity) hζA2).le (hεr.trans (hp (by positivity) hε₀K3))
   · have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.later.circle.E := ⟨hΔ1, hβ₂0, hβ₂1, hE0⟩
-    have s := choose₂_spec (sgp02_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
+    have s := choose₂_spec (slim_raw_alignment_row_out hc.1 hc.2.1 hc.2.2.1 hc.2.2.2)
     exact s.2.2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
       P.toLocalChartFamilyQ R.β_two
       (R.β_one.trans_le (lt_of_lt_posOr_dite hc s.2.1 h1S2).le)
@@ -463,14 +463,14 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
   · have hc : 1 ≤ R.later.excl.Δ ∧ 0 < R.later.excl.β₂ ∧ R.later.excl.β₂ < 1 ∧
         0 < R.stage.e 2 ∧ R.stage.e 2 < 1 / 100 :=
       ⟨hΔ1, hβ₂0, hβ₂1, hrange2.2.2.2.2.2.1, hrange2.2.2.2.2.2.2.1⟩
-    have s := Classical.choose_spec (sgp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+    have s := Classical.choose_spec (exists_slim_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
       hc.2.2.2.2)
     have s' := choose₂_spec s.2.2
     have e : sgp04θ R.later.excl.Δ R.later.excl.β₂ (R.stage.e 2) =
-        Classical.choose (sgp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2) :=
+        Classical.choose (exists_slim_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1 hc.2.2.2.2) :=
       dite_eq_left hc
     rw [e] at hqsC1 hveC2 hζC1 hε₀C3
-    have hC1 : 0 < Classical.choose (sgp04_row_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+    have hC1 : 0 < Classical.choose (exists_slim_graph_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
         hc.2.2.2.2) ^ 2 / 10 ^ 6 := by have := s.1; positivity
     exact s'.2.2 _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
       P.toLocalChartPacketsRVZ R.β_two
@@ -483,13 +483,13 @@ theorem partialRowOuts_of_refines {D : ClosedEarlyData} (hC : ∀ j, gafGraphCon
         R.stage.Sig 2 < R.stage.Γ 2 / 200 ∧
         R.stage.Sig 2 < R.stage.Γ 2 ^ 3 / (100 * sgpGraphBound) ∧ 0 < R.stage.e 2 ∧
         R.stage.e 2 < 1 / 100 ∧ R.stage.e 2 < R.stage.Γ 2 * R.stage.Sig 2 / 100 :=
-      ⟨hΔ1, hβ₂0, hβ₂1, R.stage.sgp06_range_VAL3 hC⟩
-    have s := Classical.choose_spec (sgp06_row_C14_out_VAL3 hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
+      ⟨hΔ1, hβ₂0, hβ₂1, R.stage.stage_two_range hC⟩
+    have s := Classical.choose_spec (exists_slim_plane_approximation hc.1 hc.2.1 hc.2.2.1 hc.2.2.2.1
       hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.1
       hc.2.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2.2)
     have s' := choose₂_spec s.2.2
     have e : sgp06θ R.later.excl.Δ R.later.excl.β₂ (R.stage.Γ 2) (R.stage.Sig 2)
-        (R.stage.e 2) = Classical.choose (sgp06_row_C14_out_VAL3 hc.1 hc.2.1 hc.2.2.1
+        (R.stage.e 2) = Classical.choose (exists_slim_plane_approximation hc.1 hc.2.1 hc.2.2.1
           hc.2.2.2.1 hc.2.2.2.2.1 hc.2.2.2.2.2.1 hc.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.1
           hc.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2.1 hc.2.2.2.2.2.2.2.2.2.2) :=
       dite_eq_left hc

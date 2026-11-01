@@ -24,9 +24,9 @@ def torC1_circleFamily :
       torBetaC1 :=
   torCircleFamily torPeriodsC1 (R := 1) (β := torBetaC1) one_pos
     (by simp [torBetaC1]) (by simp [torBetaC1])
-    (by rw [torC1_L2_FXC1]; simp [torBetaC1])
+    (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; simp [torBetaC1])
     (by rw [torC1_planePeriod]; simp [torBetaC1]; norm_num)
-    80000000 torC1 torC1_L1_FXC1 torC1_hβ3
+    80000000 torC1 torus_circle_periods_second_axis_eq_eighty_million torC1_hβ3
 
 theorem torC1_origin_centre :
     torPi torPeriodsC1 (torNode 1 0 0) ∈ torC1_circleFamily.centres :=
@@ -43,7 +43,7 @@ theorem torC1_stratum_two (p : Tor torPeriodsC1) :
       (fun _ => one_pos) torBetaC1 2 := by
   rw [torStratum_two_eq_univ torPeriodsC1 one_pos (β := torBetaC1)
     (by simp [torBetaC1]) (by simp [torBetaC1]; norm_num) torC1_hβ3
-    (by rw [torC1_L2_FXC1]; simp [torBetaC1])
+    (by rw [torus_circle_periods_third_axis_eq_ten_millionth]; simp [torBetaC1])
     (by rw [torC1_planePeriod]; simp [torBetaC1]; norm_num)]
   exact mem_univ p
 

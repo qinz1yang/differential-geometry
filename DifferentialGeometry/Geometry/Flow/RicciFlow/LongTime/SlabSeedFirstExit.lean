@@ -1,6 +1,6 @@
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6FirstExitFinalP6M6
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6GuardWireFinalEdistP6GWF
-import DifferentialGeometry.Analysis.Order.P6J10FirstExitCoreCXJD
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LastStageFirstExitDistance
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.DistanceEstimateOfRicciLowerBound
+import DifferentialGeometry.Analysis.Order.FirstExitWindow
 import DifferentialGeometry.Topology.Metric.FirstExit
 
 set_option autoImplicit false
@@ -102,7 +102,7 @@ theorem RetainedCoreHistory.ricci_seed_or_scal_restrict (K : RetainedCoreHistory
         ENNReal.ofReal ℓ := by
     rw [K.stageMetric_last_restrict h]
     exact hz
-  have hres := K.toHistory.ricci_seed_or_scal_final_P6M6 haT hsmall hclock seedTrace ha₀ hpin
+  have hres := K.toHistory.ricciTensor_le_of_seed_trace_or_scalar_bound haT hsmall hclock seedTrace ha₀ hpin
     h1 h2 x hQ hℓ hKℓ hℓr hKr hC hKC hs1 has hsT hQs hscal' z ξ hz'
   rw [K.stageMetric_last_restrict h] at hres
   exact hres

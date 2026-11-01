@@ -50,7 +50,7 @@ theorem faceValue_isEnd (dec : BoundaryDecompositionV2b C.toChain)
     (hU : ⋃ i, (γ' i).toFun '' Icc 0 1 = dec.slim.K₃ ∩ dec.bases.slimBaseDomain)
     (hsub : ∀ i : Fin N, ∃ (k : Fin dec.slim.arcCount) (s e : ℝ), 0 ≤ s ∧ s < e ∧ e ≤ 1 ∧
       ∀ u, (γ' i).toFun u = dec.slim.arc k (s + (e - s) * u))
-    {p : W.Carrier} (hpf : p ∈ frontier C.toChain.M₁_BIFc)
+    {p : W.Carrier} (hpf : p ∈ frontier C.toChain.zeroDomainCuspCoreInteriorComplement)
     (hpD : C.toChain.stageMap 2 p ∈ dec.slim.K₃ ∩ dec.bases.slimBaseDomain) :
     ∃ (i : Fin N) (b : Bool), (γ' i).toFun (iccEnd b) = C.toChain.stageMap 2 p := by
   obtain ⟨i, t, ht, hti⟩ := mem_iUnion.1 (hU ▸ hpD)
@@ -71,7 +71,7 @@ theorem faceValue_isEnd (dec : BoundaryDecompositionV2b C.toChain)
   have hR : IsOpen {q : W.Carrier | C.toChain.stageMap 2 q ∈ dec.slim.arc k '' Ioo s e} :=
     C.isOpen_slimArc_preimage dec.fibres dec.slim k hs he
   have hnot : ¬ {q : W.Carrier | C.toChain.stageMap 2 q ∈ dec.slim.arc k '' Ioo s e} ⊆
-      C.toChain.M₁_BIFc := fun hsub' => hpf.2 (interior_maximal hsub' hR hfp)
+      C.toChain.zeroDomainCuspCoreInteriorComplement := fun hsub' => hpf.2 (interior_maximal hsub' hR hfp)
   obtain ⟨q, ⟨t'', ht'', hq3⟩, hqM⟩ := not_subset.1 hnot
   have hmemI : t'' ∈ Icc (0 : ℝ) 1 := ⟨hs.trans ht''.1.le, ht''.2.le.trans he⟩
   have hqb : C.toChain.stageMap 2 q ∈ dec.bases.base 2 :=

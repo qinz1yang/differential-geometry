@@ -130,7 +130,7 @@ theorem discrete_log_convex_power_interpolation (a : ℕ → ℝ) (ha : ∀ i, 0
       simp only [hΔdef, hLdef]
       push_cast at hlog
       nlinarith [hlog]
-    have hchord := chord_bound Δ (Real.log M) hlogM j k hstep hj hjk
+    have hchord := mul_sum_range_le_mul_sum_range_add Δ (Real.log M) hlogM j k hstep hj hjk
     have htel : ∀ n, (∑ i ∈ Finset.range n, Δ i) = L n - L 0 := by
       intro n; simp only [hΔdef]; exact Finset.sum_range_sub L n
     rw [htel j, htel k] at hchord

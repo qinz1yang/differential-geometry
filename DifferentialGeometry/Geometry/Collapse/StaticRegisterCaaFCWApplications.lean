@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.Collapse
 
 universe u
 
-theorem pbr03_closed_geometric_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem closed_collapse_graph_or_geometric_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
@@ -27,11 +27,11 @@ theorem pbr03_closed_geometric_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
           Nonempty (RawGraphPresentation W) ∨
             ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
               G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean := by
-  obtain ⟨w₀, hw₀, hwu, hDI⟩ := pbr03_threshold_FCW K hK A hA hrows
+  obtain ⟨w₀, hw₀, hwu, hDI⟩ := closed_collapse_graph_or_nonnegative_of_rows K hK A hA hrows
   exact exists_closed_graph_threshold_disj_of_finite_scales_disj
     ⟨w₀, hw₀, hwu, fun W _ g hfin hcol => finite_scales_disj_of_raw_or_aux_nonneg hDI W g hfin hcol⟩
 
-theorem caa02_static_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
+theorem static_collapse_graph_or_geometric_of_rows (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x, 0 < x → 0 < A x)
     (hrows : ∀ (T : ClosedStaticThresholds (earlyDataShared K))
       (R : ClosedStaticRegister (earlyDataShared K) T) (V : CompactCarrier.{u})
       (gV : SmoothRiemannianMetric V.model V.Carrier) (M : ClosedModel V gV) (δ εr Λz : ℝ),
@@ -54,6 +54,6 @@ theorem caa02_static_FCW (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ) (hA : ∀ x
             (W.model.boundary W.Carrier = ∅ ∧
               ∃ G : DifferentialGeometry.Geometry.GeometricStructure W.model W.Carrier,
                 G.model = .spherical ∨ G.model = .sphericalProduct ∨ G.model = .euclidean) :=
-  (caa02_row_FCW K hK A hA hrows hbseq).2.2
+  (closed_static_thresholds_of_rows K hK A hA hrows hbseq).2.2
 
 end DifferentialGeometry.Geometry.Collapse

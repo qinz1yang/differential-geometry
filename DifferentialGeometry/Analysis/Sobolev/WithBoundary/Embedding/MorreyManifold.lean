@@ -68,7 +68,7 @@ private lemma chartSmoothExt_apply_of_mem_target
   rw [ite_eq_left hy]
 
 omit [IsManifold I_hs ∞ M] in
-lemma chartSmoothExt_apply_of_notMem_target
+lemma chartSmoothExt_eq_zero_of_notMem_target
     (α : M) (f : M → ℝ) {y : EuN}
     (hy : y ∉ (extChartAt I_hs α).target) :
     chartSmoothExt (n := n) (M := M) α f y = 0 := by
@@ -126,7 +126,7 @@ private lemma chartSmoothExt_eq_zero_off_image_tsupport
     have hy_eq : (extChartAt I_hs α) ((extChartAt I_hs α).symm y) = y :=
       (extChartAt I_hs α).right_inv hy_target
     refine ⟨(extChartAt I_hs α).symm y, hsymm_in_support, hy_eq⟩
-  · exact chartSmoothExt_apply_of_notMem_target (n := n) (M := M) α f hy_target
+  · exact chartSmoothExt_eq_zero_of_notMem_target (n := n) (M := M) α f hy_target
 
 omit [IsManifold (𝓡∂ n) ∞ M] in
 private lemma hasCompactSupport_chartSmoothExt
@@ -166,7 +166,7 @@ private lemma tsupport_chartSmoothExt_subset
   rw [tsupport]
   exact hK_closed.closure_subset_iff.mpr h_support_sub
 
-lemma contDiffOn_chartSmoothExt_formula
+lemma contDiffOn_comp_extChartAt_symm
     (α : M) {f : M → ℝ} (hf : ContMDiff I_hs 𝓘(ℝ, ℝ) ∞ f) :
     ContDiffOn ℝ ∞
         (fun y : EuN => f ((extChartAt I_hs α).symm y))
@@ -207,7 +207,7 @@ private lemma contDiffAt_chartSmoothExt_of_mem_interior_target
     DifferentialGeometry.Analysis.Sobolev.Euclidean.interiorHalfSpace_isOpen
       (chartTargetEuclid_isHalfSpaceRelOpen (n := n) (M := M) α)
   have hy_target : y ∈ (extChartAt I_hs α).target := hy.1
-  have hContDiffOn := contDiffOn_chartSmoothExt_formula (n := n) (M := M) α hf
+  have hContDiffOn := contDiffOn_comp_extChartAt_symm (n := n) (M := M) α hf
   have h_within : ContDiffWithinAt ℝ ∞
       (fun y : EuN => f ((extChartAt I_hs α).symm y))
       (extChartAt I_hs α).target y := hContDiffOn y hy_target

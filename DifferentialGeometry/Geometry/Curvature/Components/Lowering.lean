@@ -113,7 +113,7 @@ def Rm04OutputSkewAt
   forall X Y Z W : TangentSpace I x,
     Rm04 (vec4 X Y Z W) = -Rm04 (vec4 X Y W Z)
 
-theorem rm13MetricSkewAt_of_rm04_outputSkew
+theorem curvatureTensor_metricSkewAt_of_riemannCurvature_outputSkew
     (g : SmoothRiemannianMetric I M)
     (Rm13 : Tensor13At (I := I) (M := M) x)
     (Rm04 : Tensor04At (I := I) (M := M) x)
@@ -140,7 +140,7 @@ theorem rm13MetricSkewAt_of_realizes_outputSkew
     {x : M}
     (hSkew : Rm04OutputSkewAt (I := I) (Rm04 x)) :
     Rm13MetricSkewAt (I := I) g x (Rm13 x) :=
-  rm13MetricSkewAt_of_rm04_outputSkew (I := I) g (Rm13 x) (Rm04 x)
+  curvatureTensor_metricSkewAt_of_riemannCurvature_outputSkew (I := I) g (Rm13 x) (Rm04 x)
     (rm04LowersRm13At_of_realizes (I := I) g cov Rm13 Rm04 hRm13 hRm04 x)
     hSkew
 end DifferentialGeometry.Geometry.Curvature

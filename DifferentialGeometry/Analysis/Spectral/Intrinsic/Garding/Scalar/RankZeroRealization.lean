@@ -300,7 +300,7 @@ theorem rawLap_repr_scalar
     (hv : (Function.support v.coeff).Finite) (x : M) :
     rawTensorConnLap (I := I) g 0 0
         (tensorHsSmoothRepr (I := I) (M := M) v hv).toSection x =
-      Tensor0SSpace.toRS0
+      Tensor0SSpace.toTensorRSSpace
         ((Tensor0SNabla.tensor0Iso I M x).symm
           (laplacian (I := I) (LeviCivita (I := I) g) g
             (reprScalar0 (I := I) (M := M) v hv) x)) := by

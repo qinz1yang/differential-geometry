@@ -50,7 +50,7 @@ private theorem convolution_fderiv_apply
     (hc.fderiv ℝ) (hρ.continuous_fderiv (by simp)) z v]
   rfl
 
-theorem reflected_test_fderiv
+theorem fderiv_comp_const_sub
     {ρ : ℂ → ℝ} (hρ : ContDiff ℝ ∞ ρ) (z y v : ℂ) :
     fderiv ℝ (fun t => ρ (z - t)) y v = -(fderiv ℝ ρ (z - y) v) := by
   have hd := ((hρ.differentiable (by simp)) (z - y)).hasFDerivAt.comp y
@@ -92,7 +92,7 @@ private theorem differentiableAt_convolution_of_weak_dbar_zero
       (fun y => (- (1 / 2 : ℂ)) • (D 1 y + Complex.I • D Complex.I y)) := by
     funext y
     dsimp only [ψ, D]
-    rw [reflected_test_fderiv hρ, reflected_test_fderiv hρ]
+    rw [fderiv_comp_const_sub hρ, fderiv_comp_const_sub hρ]
     have hreal (r : ℝ) : (r : ℂ) • F y = r • F y :=
       IsScalarTower.algebraMap_smul ℂ r (F y)
     simp only [Complex.ofReal_neg]

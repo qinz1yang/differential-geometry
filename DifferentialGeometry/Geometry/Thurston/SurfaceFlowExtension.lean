@@ -26,7 +26,7 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [FiniteDim
 theorem circleProductFlow_extendsPastEndpoint (hdim : Module.finrank ℝ E = 2) {Tm : ℝ}
     (hTm : 0 < Tm) (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm))
     (hS : IsSolutionOn S) (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
-    ExtendsPastEndpoint (I := circleProductModel I hdim) hTm (circleProductFlow hdim S) := by
+    extendsPastTerminalTime (I := circleProductModel I hdim) hTm (circleProductFlow hdim S) := by
   obtain ⟨K, hK⟩ := hbound
   have : NeZero (Module.finrank ℝ (EuclideanSpace ℝ (Fin 3))) := ⟨by simp⟩
   refine extends_of_rmBounded (by simp) (isSolutionOn_circleProductFlow hdim S hS)
@@ -59,7 +59,7 @@ theorem surfaceFlow_extendsPastEndpoint_of_scalar_bounded (hdim : Module.finrank
     {Tm : ℝ} (hTm : 0 < Tm)
     (S : SolutionOn (I := I) (M := M) (RealTimeInterval.closedOpen 0 Tm hTm)) (hS : IsSolutionOn S)
     (hbound : ∃ K : ℝ, ∀ t ∈ Ico 0 Tm, ∀ x, |S.scalar t x| ≤ K) :
-    ExtendsPastEndpoint (I := I) hTm S := by
+    extendsPastTerminalTime (I := I) hTm S := by
   obtain ⟨ε, hε, k, hk, hksmooth⟩ := surfaceFlow_exists_smooth_endpoint_family hdim hTm S hS hbound
   exact extendsPastEndpoint_of_smooth_endpoint_family hTm S hS hε k hk hksmooth
 

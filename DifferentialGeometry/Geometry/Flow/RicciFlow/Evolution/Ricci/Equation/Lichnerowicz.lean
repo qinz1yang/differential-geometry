@@ -151,9 +151,9 @@ theorem ricciEvolutionEquationInFrame_of_riemann_trace
         (t : Real) := by
     refine htraceDeriv.congr ?_ ?_
     · intro s _hs
-      exact ricciCompInFrame_eq_rm04_trace
+      exact ricciCompInFrame_eq_metricRm04_trace
         (I := I) S Rm04 gInv frame h_trace s x i j
-    · exact ricciCompInFrame_eq_rm04_trace
+    · exact ricciCompInFrame_eq_metricRm04_trace
         (I := I) S Rm04 gInv frame h_trace (t : Real) x i j
   exact hricci.congr_deriv (h_simplify t x i j)
 

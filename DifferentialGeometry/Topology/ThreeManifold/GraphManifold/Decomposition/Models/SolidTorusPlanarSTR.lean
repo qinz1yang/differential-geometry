@@ -24,7 +24,7 @@ theorem four_t {q : ℂ} (hk : kap < ‖q‖) (hre : q.re < ‖q‖) :
   have hv2 : q.im ^ 2 = (‖q‖ - q.re) * (‖q‖ + q.re) := by
     have h : (‖q‖ - q.re) * (‖q‖ + q.re) = ‖q‖ ^ 2 - q.re ^ 2 := by ring
     rw [h, hsq]; ring
-  have h1 : 4 * tOf q * (1 - tOf q) = 1 - (zOf q / cR_STR ‖q‖) ^ 2 := by
+  have h1 : 4 * tOf q * (1 - tOf q) = 1 - (zOf q / edgeRadialScale ‖q‖) ^ 2 := by
     unfold tOf
     ring
   rw [h1, div_pow, hc2, zOf, div_pow, hv2, lam1]

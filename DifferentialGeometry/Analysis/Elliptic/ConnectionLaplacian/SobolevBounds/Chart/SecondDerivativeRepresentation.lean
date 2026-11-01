@@ -1767,7 +1767,7 @@ private lemma tensorChartComponentRaw_sq_chartTransition_bound
   have hCS : (∑ Q, f Q) ^ 2 ≤
       ((Finset.univ : Finset (TensorCompIdx (E := E) r s)).card : ℝ) *
         ∑ Q, (f Q) ^ 2 :=
-    sum_finset_sq_le_card_mul_sum_sq
+    sq_sum_le_card_mul_sum_sq
       (Finset.univ : Finset (TensorCompIdx (E := E) r s)) f
   refine hCS.trans ?_
   have h_sum_bound :

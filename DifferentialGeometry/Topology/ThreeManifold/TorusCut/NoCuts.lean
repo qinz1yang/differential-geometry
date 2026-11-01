@@ -12,7 +12,7 @@ def torusDecomposition (M : ConnectedClosedOrientedManifold.{u} 3) : TorusDecomp
   carrier := carrier M
   components := components M
   boundary := boundary M
-  reconstructionAtlas := assembly M
+  reconstructionAtlas := smoothGluing M
   reconstruction := reconstruction M
   leftPiece := fun i => i.elim0
   rightPiece := fun i => i.elim0

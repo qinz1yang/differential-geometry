@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-def ProducerPremises_BAUGC (χ : BoundaryChainThresholds) (eg : Fin 3 → ℝ) (β₂ : ℝ)
+def boundaryProducerPremises (χ : BoundaryChainThresholds) (eg : Fin 3 → ℝ) (β₂ : ℝ)
     (β : ℕ → ℝ) (Λ μ τ Δ Lmax e T ε σc γ γc βc b s σs vs ζ εr Λz V θ : ℝ) : Prop :=
   (0 ≤ Λ ∧ μ ≤ 1 / 100 ∧ τ ≤ 1 / 100 ∧ 1000000 * Δ * Λ < 1 / 100000 ∧
     4 * (10 + 2 * (2000000 * Δ) + Δ / 3) ≤ Lmax ∧ e < 1 / 40 ∧ 1600 * (1000000 * Δ) ≤ T ∧ 0 ≤ ε ∧
@@ -46,7 +46,7 @@ def ProducerPremises_BAUGC (χ : BoundaryChainThresholds) (eg : Fin 3 → ℝ) (
   (0 < Δ ∧ 100 * Δ * Λ ≤ 1 / 100 ∧ 0 ≤ V ∧ 0 < β 1 ∧ 0 < b ∧ e ≤ 1 / 10) ∧
   (0 ≤ θ ∧ θ ≤ χ.ϑ₀)
 
-def ValidDPThresholds_BAUGC (Γ Sg eg : Fin 3 → ℝ) (χ : BoundaryChainThresholds) : Prop :=
+def validBoundaryChainThresholds (Γ Sg eg : Fin 3 → ℝ) (χ : BoundaryChainThresholds) : Prop :=
   (∀ j, χ.eg j = eg j / 2) ∧
   ∀ β₂ : ℝ, 0 < β₂ → β₂ < 1 / 1000000 → ∀ Δ : ℝ, 1200 ≤ Δ →
     ∀ {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
@@ -57,7 +57,7 @@ def ValidDPThresholds_BAUGC (Γ Sg eg : Fin 3 → ℝ) (χ : BoundaryChainThresh
       {oM : ManifoldOrientation 𝓘(ℝ, E3) (W.pieceInterior ⊤) 3}
       (S : BoundarySupply K A β βd εN Λ w Δ σs σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs ζ Λz
         θ W g δn n B oM),
-      ProducerPremises_BAUGC χ eg β₂ β Λ μ τ Δ Lmax e T ε σc γ γc βc b s σs vs ζ εr Λz V θ →
+      boundaryProducerPremises χ eg β₂ β Λ μ τ Δ Lmax e T ε σc γ γc βc b s σs vs ζ εr Λz V θ →
       S.SeparatedCollarZero →
       Nonempty (BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg)
 
@@ -66,18 +66,18 @@ namespace BoundaryRegisterOverX
 variable {Θ : BoundaryProducerThresholds} {χ : BoundaryChainThresholds}
   {E : BoundaryEarlyOverX Θ χ} {V : ℝ} (R : BoundaryRegisterOverX E V)
 
-theorem producerPremises_BAUGC {eg : Fin 3 → ℝ} (hχeg : ∀ j, χ.eg j = eg j / 2) {θ : ℝ}
+theorem producerPremises {eg : Fin 3 → ℝ} (hχeg : ∀ j, χ.eg j = eg j / 2) {θ : ℝ}
     (hθ0 : 0 ≤ θ) (hθ : θ ≤ χ.ϑ₀) :
-    ProducerPremises_BAUGC χ eg E.β₂ E.β E.Λ E.μ E.τ E.Δ R.Lmax E.e E.T E.ε E.σc E.γ E.γc E.βc
+    boundaryProducerPremises χ eg E.β₂ E.β E.Λ E.μ E.τ E.Δ R.Lmax E.e E.T E.ε E.σc E.γ E.γc E.βc
       E.b E.s E.σs E.vs E.ζ E.εr E.Λz V θ := by
   obtain ⟨-, hΔ0, -, -, hΔΛ, hV, hβ1, hb, he, -, -⟩ := R.register_block
   have htail : (0 < E.Δ ∧ 100 * E.Δ * E.Λ ≤ 1 / 100 ∧ 0 ≤ V ∧
       0 < E.β 1 ∧ 0 < E.b ∧ E.e ≤ 1 / 10) ∧ (0 ≤ θ ∧ θ ≤ χ.ϑ₀) :=
     ⟨⟨hΔ0, hΔΛ, hV, hβ1, hb, he⟩, hθ0, hθ⟩
-  simpa only [ProducerPremises_BAUGC, and_assoc, hχeg] using
+  simpa only [boundaryProducerPremises, and_assoc, hχeg] using
     And.intro R.chi_block htail
 
-theorem nonempty_dp_BAUGC {Γ Sg eg : Fin 3 → ℝ} (hv : ValidDPThresholds_BAUGC Γ Sg eg χ)
+theorem nonempty_boundaryAugmentedPlaneModel {Γ Sg eg : Fin 3 → ℝ} (hv : validBoundaryChainThresholds Γ Sg eg χ)
     {K : ℕ} {A : ℝ → ℝ} {θ : ℝ} {W : CompactCarrier.{0}} [ConnectedSpace W.Carrier]
     {g : SmoothRiemannianMetric W.model W.Carrier} {δn : ℝ} {n : ℕ}
     {B : NearlyCuspidalBoundary W g K δn}
@@ -87,8 +87,8 @@ theorem nonempty_dp_BAUGC {Γ Sg eg : Fin 3 → ℝ} (hv : ValidDPThresholds_BAU
     (hsep : S.SeparatedCollarZero) :
     Nonempty (BoundaryAugmentedPlaneModel S (actualSlots S) Γ Sg eg) :=
   hv.2 E.β₂ E.β₂_pos E.β₂_lt6 E.Δ
-    ((by norm_num : (1200 : ℝ) ≤ 100000000).trans E.Δ_gt_BSTD2.le) S
-    (R.producerPremises_BAUGC hv.1 hθ0 hθ) hsep
+    ((by norm_num : (1200 : ℝ) ≤ 100000000).trans E.one_hundred_million_lt_delta.le) S
+    (R.producerPremises hv.1 hθ0 hθ) hsep
 
 end BoundaryRegisterOverX
 

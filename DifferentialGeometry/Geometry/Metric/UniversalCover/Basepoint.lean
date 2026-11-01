@@ -22,9 +22,9 @@ theorem pullbackMetric_changeBasepointDiffeomorph
   have hd (x : @UniversalCover M _ ⟨a⟩) :
       mfderiv I I Phi x = ContinuousLinearMap.id ℝ E := by
     let _ : Inhabited M := ⟨a⟩
-    have ha := (proj_deriv_id (I := I) x).mfderiv
+    have ha := (proj_hasMFDerivAt_id (I := I) x).mfderiv
     let _ : Inhabited M := ⟨b⟩
-    have hb := proj_deriv_id (I := I) (Phi x)
+    have hb := proj_hasMFDerivAt_id (I := I) (Phi x)
     have hc := mfderiv_comp x hb.mdifferentiableAt
       (Phi.mdifferentiable (by simp : (∞ : WithTop ℕ∞) ≠ 0) x)
     rw [hb.mfderiv] at hc

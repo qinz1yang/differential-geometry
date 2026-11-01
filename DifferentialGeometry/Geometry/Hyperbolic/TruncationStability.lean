@@ -1,7 +1,7 @@
 import DifferentialGeometry.Geometry.Curvature.Metric.SectionalIdentity
 import DifferentialGeometry.Geometry.Hyperbolic.Stability
 import DifferentialGeometry.Geometry.Hyperbolic.TruncationEnds
-import DifferentialGeometry.Geometry.Hyperbolic.HG06AdapterBasicHGA
+import DifferentialGeometry.Geometry.Hyperbolic.CkMetricError
 
 set_option autoImplicit false
 noncomputable section

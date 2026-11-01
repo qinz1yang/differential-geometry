@@ -466,7 +466,7 @@ theorem IsWeakEvolutionSolution.exists_lp_weak_gradient_equation_with_source_for
       have hpa : p ∈ D.regular ×ˢ Ω := ⟨hreg hp.1, hsub hp.2⟩
       have hdiff : DifferentiableAt ℝ (A i j) p :=
         ((hAall i j).contDiffAt ((D.regular_isOpen.prod hΩ).mem_nhds hpa)).differentiableAt (by simp)
-      rw [← fderiv_prod_right_apply hdiff]
+      rw [← fderiv_prodMk_right_apply hdiff]
     have hDAmem (i j) : MemLp (fun p => fderiv ℝ (A i j) p (0, EuclideanSpace.single k 1)) ∞ ν :=
       hlift _ (((hAall i j).fderiv_of_isOpen (m := (⊤ : ℕ∞)) (D.regular_isOpen.prod hΩ)
         (by simp)).clm_apply contDiffOn_const).continuousOn

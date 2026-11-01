@@ -93,7 +93,7 @@ theorem chartPhaseVF_contDiffOn
   have hΓ : ContDiffOn ℝ ∞
       (fun z : E × E => chartChristoffelContraction (I := I) g α z.2 z.2 z.1)
       ((interior (extChartAt I α).target) ×ˢ (Set.univ : Set E)) :=
-    uniqChartChristoffelContraction_contDiffOn (I := I) g α
+    contDiffOn_chartChristoffelContraction (I := I) g α
   exact hfst.prodMk hΓ.neg
 
 def chartPhaseVFCutoff (g : SmoothRiemannianMetric I M) (α : M)
@@ -655,7 +655,7 @@ theorem exists_chartPhase_contDiffOn_isLocalFlow_combined_two
     ⟨by linarith, by linarith⟩
   have hrN_pos : 0 < (rN : ℝ) := hrN
   obtain ⟨U, hU_open, hU_mem, hU_C2⟩ :=
-    DifferentialGeometry.Analysis.ODE.Flow.exists_contDiffOn_flow_C2
+    DifferentialGeometry.Analysis.ODE.Flow.exists_contDiffOn_flow_of_contDiffOn_two
       (E := E × E) hΦ hC2 ht₀_mem hrN_pos
   have hU_nhds : U ∈ 𝓝 (((x₀, v₀) : E × E), (0 : ℝ)) :=
     hU_open.mem_nhds hU_mem

@@ -65,14 +65,14 @@ variable {K : ℕ} {A : ℝ → ℝ} {β : ℕ → ℝ}
 theorem BoundaryZeroDomains.relFrontier_slimBaseDomain_subset
     {Bs : Bases C} (Z : BoundaryZeroDomains C Bs) :
     Bs.slimBaseDomain \ relInterior (Bs.base 2) Bs.slimBaseDomain ⊆
-      C.stageMap 2 '' (frontier C.M₁_BIFc ∩ Bs.source 2) :=
+      C.stageMap 2 '' (frontier C.zeroDomainCuspCoreInteriorComplement ∩ Bs.source 2) :=
   relFrontier_image_subset (Bs.continuousOn_stageMap 2) (Bs.image_eq 2) (Bs.proper 2)
     C.isClosed_M₁ fun p hp q hq hpq hpM => Z.face_saturated 2 (by decide) p hp q hq hpq hpM
 
 theorem Decomposition.relFrontier_slimBaseDomain_dec
     (dec : Decomposition C) :
     dec.bases.slimBaseDomain \ relInterior (dec.bases.base 2) dec.bases.slimBaseDomain ⊆
-      C.stageMap 2 '' (frontier C.M₁_BIFc ∩ dec.bases.source 2) :=
+      C.stageMap 2 '' (frontier C.zeroDomainCuspCoreInteriorComplement ∩ dec.bases.source 2) :=
   dec.zero.relFrontier_slimBaseDomain_subset
 
 end DifferentialGeometry.Geometry.Collapse

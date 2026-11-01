@@ -79,7 +79,7 @@ theorem exists_plugDoubleBoundary
       ((hport 0 p hp).trans (hsquare1 _))
   have hr2 := firstQuotientSecondFold_reversal C W D N hC hW hD hN T1 hcut1
     ΓD EW EN hδ1 hδ11 f1 hp hr1
-  have hbN := T1.external_exhausted.trans (onePort_cast_image T1.external hn).symm
+  have hbN := T1.external_exhausted.trans (boundaryTori_one_image_cast T1.external hn).symm
   have hbDs : D.model.boundary D.Carrier = (ΓD.shrink hδ1 hδ11).image :=
     hbD.trans (ΓD.shrink_image hδ1 hδ11).symm
   obtain ⟨δ2, hδ2, hδ21, Q, T2, hcut2, hcomp2, hpair2, hzero, hraw, e2, hsquare2⟩ :=

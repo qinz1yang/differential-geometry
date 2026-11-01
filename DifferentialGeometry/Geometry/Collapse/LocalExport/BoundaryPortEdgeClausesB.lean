@@ -270,7 +270,7 @@ theorem not_zeroMeets_edge (hΛ : 0 ≤ Λ) (hΛΔ : 1000000 * Δ * Λ < 1 / 100
   let _ := S.family.instChartedN
   let _ := S.family.instMetricC
   rintro ⟨hk, z, hz, hza⟩
-  have h1 := zero_cutoff_ratio_BPS S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he hk hz
+  have h1 := rho_le_zero_radius_ratio_of_cutoff_tsupport S.family.toLocalPacketsOnBFR.toLocalPacketsOnBF hT he hk hz
   have hk4 : Λ * (20 * Δ) ≤ 1 / 4 := (edgeClause_lambda_bounds hΛΔ).2
   have h2 := (scale_mem_of_dist_lt (ρ := fun x : W.pieceInterior ⊤ => S.rho x)
     S.family.lipschitz_scale hΛ (S.rho_pos a.1) (mem_ball.mp hza) hk4).1

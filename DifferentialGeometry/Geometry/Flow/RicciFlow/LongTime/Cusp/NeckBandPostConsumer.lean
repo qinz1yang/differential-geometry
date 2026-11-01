@@ -10,7 +10,7 @@ open scoped Manifold ContDiff
 namespace DifferentialGeometry.RicciFlow.LongTime
 universe u
 
-theorem exists_window_separation_gamma_NK2 {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem exists_window_separation_gamma {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {K : ℕ} {cores : PersistentHyperbolicCores F K}
     (N : ℕ) (i : Fin (F.observation.history N).eventCount) {p : CutoffParameters}
     (R : GeometricCutoffRecord (F.observation.history N) i p)

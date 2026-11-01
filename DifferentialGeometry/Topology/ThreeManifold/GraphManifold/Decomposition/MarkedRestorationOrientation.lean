@@ -64,7 +64,7 @@ theorem markedRestorationFill_mfderiv_bijective
   exact (regularFibreRestorationFill_bijective_mfderiv M φ h3 _).comp
     ((markedRestorationSolidMap S g ε).symm.mfderivToContinuousLinearEquiv (by simp) y).bijective
 
-theorem markedOrientation_point (M : ConnectedClosedOrientedManifold.{u} 3)
+theorem orientation_apply_eq_of_eq (M : ConnectedClosedOrientedManifold.{u} 3)
     (x y : M.Carrier) (hxy : x = y) :
     M.orientation.orientation x = M.orientation.orientation y := by
   subst y
@@ -242,7 +242,7 @@ theorem markedRestorationFill_positive
     have ho := hOF (c p)
     have hpO : M.orientation.orientation (F (c p)) =
         M.orientation.orientation (ι (Γ.collar 0 p)) :=
-      markedOrientation_point M (F (c p)) (ι (Γ.collar 0 p)) hpoint
+      orientation_apply_eq_of_eq M (F (c p)) (ι (Γ.collar 0 p)) hpoint
     exact ho.trans hpO
   have hleft := markedOrientation_comp_inverse L H.toLinearEquiv
     (K.orientation.orientation (Γ.collar 0 p)) (M.orientation.orientation (ι (Γ.collar 0 p))) hHO
@@ -255,7 +255,7 @@ theorem markedRestorationFill_positive
     markedNative_reversing K S hK hS (Γ.collar 0) c (Γ.source_eq 0) hc hrev torusBase
   have hsamePoint : OF.orientation (c p) = S.orientation.orientation (c p) := by
     apply (Orientation.map (Fin 3) R.symm).injective
-    have hh := restorationSigned_inverse_negative B A (M.orientation.orientation (ι (Γ.collar 0 p)))
+    have hh := orientation_map_trans_symm_surgerySignedNormalReflection_eq_neg B A (M.orientation.orientation (ι (Γ.collar 0 p)))
     have heO := hright.symm.trans (hh.trans (congrArg Neg.neg hleft))
     exact heO.trans (by simpa only [neg_neg] using congrArg Neg.neg hn)
   let : ConnectedSpace S.Carrier := g.surjective.connectedSpace g.continuous

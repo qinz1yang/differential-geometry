@@ -22,10 +22,10 @@ universe u
 namespace DifferentialGeometry.RicciFlow.Surgery
 
 open private quality_common_prefix_open_stage from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialQualityTransport DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.History.PreparedSpatialQualityTransport
-open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (quality_state_prefix)
+open DifferentialGeometry.RicciFlow.Surgery.PreparedSpatialChain (history_isPrefixOf_of_le)
 open DifferentialGeometry.RicciFlow.Surgery (quality_prefix_stage)
 open private overlapCastPoint overlapCastPoint_heq from DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Noncollapsing.SpatialWitnessTransport
-open DifferentialGeometry.RicciFlow.Surgery (overlap_scalar_eq)
+open DifferentialGeometry.RicciFlow.Surgery (metricScalarAt_eq_of_heq)
 open private derivative_bound_of_translated_germ from
   DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.History.PreparedSpatialStepDerivative
 open private own_threshold_native_tail_stageMetric from
@@ -66,7 +66,7 @@ theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
       (W.oldNative.toHistory.stageEndTime k) := by
     rw [hTime, hEnd] at hs
     constructor <;> linarith [hs.1, hs.2]
-  have hScalar := overlap_scalar_eq hStage (hMetric s hs) hPoint
+  have hScalar := metricScalarAt_eq_of_heq hStage (hMetric s hs) hPoint
   have hScalarK : L.prepared.qcan <
       metricScalarAt (W.oldNative.toHistory.stageMetric k (s - L.shift)) z := by
     rw [← hScalar]
@@ -76,7 +76,7 @@ theorem PreparedSpatialStepRetention.time_derivative_on_old_native_tail_at_qcan
   have hGerm : (fun v => metricScalarAt (R.history.toHistory.stageMetric j v) y) =ᶠ[𝓝 s]
       (fun v => metricScalarAt (W.oldNative.toHistory.stageMetric k (v - L.shift)) z) := by
     filter_upwards [Ioo_mem_nhds hstrict hs.2] with v hv
-    exact overlap_scalar_eq hStage (hMetric v ⟨hv.1.le, hv.2⟩) hPoint
+    exact metricScalarAt_eq_of_heq hStage (hMetric v ⟨hv.1.le, hv.2⟩) hPoint
   apply derivative_bound_of_translated_germ
     (g := fun w => metricScalarAt (W.oldNative.toHistory.stageMetric k w) z)
     (c := L.shift) hGerm
@@ -132,10 +132,10 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
   let K := (S.state (max (n + 1) (m + 1))).history.toHistory
   have hHK : H.IsPrefixOf K :=
     ((S.state (n + 1)).initial.restrict_isPrefixOf (S.observationTime n)).1.trans
-      (PreparedSpatialChain.quality_state_prefix S (n + 1) (max (n + 1) (m + 1))
+      (Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (n + 1) (max (n + 1) (m + 1))
         (le_max_left _ _))
   have hJK : J.IsPrefixOf K :=
-    PreparedSpatialChain.quality_state_prefix S (m + 1) (max (n + 1) (m + 1))
+    Surgery.PreparedSpatialChain.history_isPrefixOf_of_le S (m + 1) (max (n + 1) (m + 1))
       (le_max_right _ _)
   have hvJ : (v : ℝ) < J.horizon := by
     change (v : ℝ) < (S.state (m + 1)).history.horizon
@@ -168,7 +168,7 @@ theorem PreparedSpatialChain.scalar_time_derivative_at_native_threshold
   let fJ : ℝ → ℝ := fun t => metricScalarAt (J.stageMetric k t) z
   have hGerm : f =ᶠ[𝓝 (v : ℝ)] fJ := by
     filter_upwards [hmetric] with t ht
-    exact overlap_scalar_eq hstage ht hpoint
+    exact metricScalarAt_eq_of_heq hstage ht hpoint
   have hscalarJ : L.prepared.qcan < fJ v := by
     rw [← hGerm.eq_of_nhds]
     exact hQm.trans_lt hscalar
@@ -203,7 +203,7 @@ def TimeDerivativeSupplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
       |derivWithin (fun v => ((F.tower.history n).finalSlab h).flow.scalar v y) (Iic t) t| ≤
         Ctime * ((F.tower.history n).finalSlab h).flow.scalar t y ^ 2)
 
-theorem timeDerivativeSupply_of_at_C12X {P : OrientedThreeStage.{u}} {g : P.Metric}
+theorem timeDerivativeSupply_of_supplyAt {P : OrientedThreeStage.{u}} {g : P.Metric}
     {F : DifferentialGeometry.RicciFlow.Surgery.RawSurgery P g} {Q ρ : ℝ → ℝ} {Ctime : ℝ≥0}
     (h : TimeDerivativeSupplyAt F Q Ctime) (hle : ∀ t, Q t ≤ (ρ t ^ 2)⁻¹) :
     TimeDerivativeSupply F ρ Ctime :=

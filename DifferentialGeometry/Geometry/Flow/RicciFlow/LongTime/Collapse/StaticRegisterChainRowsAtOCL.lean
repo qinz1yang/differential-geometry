@@ -4,9 +4,9 @@ import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainFdcFacts74
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainGoodCutOCL
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsOfExports
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainTransport74
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4ChainRowsAtDRU74LND
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsAtGoodCut
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterChainRowsAtOCL
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.StaticRegisterV4ChainRowsAtDRU74LND
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Collapse.ClosedChainRowsFromRemainingExits
 
 set_option autoImplicit false
 
@@ -34,13 +34,13 @@ section At
 
 variable (S : ClosedChainEZRowsSource K R M δ εr Λz) (B : ClosedBases74 S)
   (hT : ClosedStrategyBelow T (closedStrategyCompleteC (earlyDataShared K)))
-  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZSP02SmoothExit74 S)
+  (hεr : εr < 1 / 2) (A : SmoothStageBases74 S) (zero : ZeroDomainExit S)
 
 end At
 
 end ClosedChainEZRowsSource
 
-theorem register_yields_closed_rows_at_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem register_yields_closed_rows_and_strongCertificate_of_exits (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{0})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
@@ -50,18 +50,18 @@ theorem register_yields_closed_rows_at_OCL (K : ℕ) (hK : 10 ≤ K) (A : ℝ �
         ∃ n : ℕ, ∀ m, n ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧
           ∀ x₀ : M.X, ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
             ∃ N : ClosedRowsNumericsAt74 S, ∀ (B : ClosedBases74 S) (Ab : SmoothStageBases74 S)
-              (zero : ZSP02SmoothExit74 S)
+              (zero : ZeroDomainExit S)
               (X : SlimExit74 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
-              (edge : EDP04WholeDiskExitU74
+              (edge : EdgeCutExitWithCharts
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero))
               (cf : CircleCutFacts74 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).A
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero).cut)
-              (faces : EDP05HorizontalExitU74
+              (faces : JunctionFaceExitWithCharts
                 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero)
                 (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab zero X) edge
                 (S.fdc03RemainderAt B N.strategy_below N.eps_lt Ab zero edge cf)),
-              EDP06CircleAgreementU74 (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero)
+              JunctionRimExitWithCharts (S.closedStagesAt B N.strategy_below N.eps_lt Ab zero)
                 (S.zsp04ExitAt B N.strategy_below N.eps_lt Ab zero X) edge
                 (S.fdc03RemainderAt B N.strategy_below N.eps_lt Ab zero edge cf) faces →
               ∃ Rw : Rows (Wseq m) (BoundaryTori.empty (Wseq m)),

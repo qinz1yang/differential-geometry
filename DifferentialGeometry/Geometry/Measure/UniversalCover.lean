@@ -52,7 +52,7 @@ theorem riemannianVolumeMeasure_ball_eq_of_le_deck_displacement
   have hpull : localPullMetric g proj hp = ĝ := by
     apply SmoothRiemannianMetric.ext_inner
     intro y v w
-    rw [localPullMetric_inner, (proj_deriv_id (I := I) y).mfderiv]
+    rw [localPullMetric_inner, (proj_hasMFDerivAt_id (I := I) y).mfderiv]
     rfl
   exact DifferentialGeometry.Geometry.Measure.riemannianVolumeMeasure_ball_eq_of_injOn_coveringMap
     ĝ g hp proj_isCoveringMap hpull x r hinj

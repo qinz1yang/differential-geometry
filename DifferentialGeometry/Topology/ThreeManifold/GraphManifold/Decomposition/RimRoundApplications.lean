@@ -1,6 +1,6 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimRound
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Adapted
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0CornersV2
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.GlobalFaceFunctionsWithCorners
 
 set_option autoImplicit false
 
@@ -83,9 +83,9 @@ theorem _root_.DifferentialGeometry.Topology.ThreeManifold.GraphManifold.CircleR
   · exact h2 (hiff.1 ⟨h1, hn⟩).1
   · exact h2 (hiff.2 ⟨h1, hn⟩).1
 
-theorem LabelledCornerCompatibilityV2.rounding_in_safe {Pr : PreparedGraphManifoldRows W E}
+theorem CornerCompatibility.rounding_in_safe {Pr : PreparedGraphManifoldRows W E}
     {H : EdgeLayer W} {circ : CircleRegion W} {K : RimChartLayer W H circ}
-    (L : LabelledCornerCompatibilityV2 Pr H circ K) {safe : ProducerSafeNeighbourhoods Pr.rows}
+    (L : CornerCompatibility Pr H circ K) {safe : ProducerSafeNeighbourhoods Pr.rows}
     (hsafe : ∀ h b, closure (K.rimChart h b).target ⊆ safe.corner (L.edgeLink.endOfHandle h b)) :
     Subtype.val '' (circ.proj ⁻¹' symmDiff {c | circ.rounding c ≤ 0} circ.cornerBase) ⊆
       ⋃ e, safe.corner e := by

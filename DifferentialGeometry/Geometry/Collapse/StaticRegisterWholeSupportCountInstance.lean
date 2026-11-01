@@ -23,7 +23,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 
 theorem ClosedStrategyBelow.below_partialRows {D : ClosedEarlyData}
     {T : ClosedStaticThresholds D} (hTU : ClosedStrategyBelow T (rowsStrategy D)) :
-    ClosedStrategyBelow T (partialRowsStrategyV4 D) :=
+    ClosedStrategyBelow T (staticPartialRowsStrategy D) :=
   hTU.transitive ((ClosedStaticThresholds.inf_below_left _ _).transitive
     (ClosedStaticThresholds.inf_below_right _ _))
 
@@ -85,7 +85,7 @@ theorem wholeSupportCounts_of_below_rows {D : ClosedEarlyData} (hN : gafMultipli
 
 theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
     (hN : gafMultiplicity ≤ D.N) {T : ClosedStaticThresholds D}
-    (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D)) {R : ClosedStaticRegister D T}
+    (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     tcp01SupportBound + 1 ≤ D.N ∧
@@ -109,7 +109,7 @@ theorem ClosedFamilyInstanceAtRegister.wholeSupportCounts {K : ℕ} {D : ClosedE
 
 theorem ClosedFamilyInstanceDensity.wholeSupportCounts {K : ℕ} {D : ClosedEarlyData}
     (hN : gafMultiplicity ≤ D.N) {T : ClosedStaticThresholds D}
-    (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D)) {R : ClosedStaticRegister D T}
+    (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceDensity K R M δ εr Λz) :
     tcp01SupportBound + 1 ≤ D.N ∧
@@ -131,11 +131,11 @@ theorem ClosedFamilyInstanceDensity.wholeSupportCounts {K : ℕ} {D : ClosedEarl
           tcp01SupportBound) :=
   F.toUnorientedInstance.wholeSupportCounts hN hTU
 
-theorem PartialClosedThresholdValidityV4.wholeSupportCounts {K : ℕ} {A : ℝ → ℝ}
+theorem PartialClosedStaticThresholdValidity.wholeSupportCounts {K : ℕ} {A : ℝ → ℝ}
     {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedStaticThresholds D} (hv : PartialClosedThresholdValidityV4 K A Wseq gseq D T)
-    (hTU : ClosedStrategyBelow T (partialRowsStrategyV4 D)) {R : ClosedStaticRegister D T}
+    {T : ClosedStaticThresholds D} (hv : PartialClosedStaticThresholdValidity K A Wseq gseq D T)
+    (hTU : ClosedStrategyBelow T (staticPartialRowsStrategy D)) {R : ClosedStaticRegister D T}
     {W : CompactCarrier.{u}} {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g}
     {δ εr Λz : ℝ} (F : ClosedFamilyInstanceAtRegister K R M δ εr Λz) :
     tcp01SupportBound + 1 ≤ D.N ∧

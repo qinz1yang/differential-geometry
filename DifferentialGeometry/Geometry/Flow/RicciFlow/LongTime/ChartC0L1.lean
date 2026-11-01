@@ -35,7 +35,7 @@ theorem chart_C0_of_dist (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
   DifferentialGeometry.Geometry.exists_dist_lt_of_chart_sub_lt H.metric c hK hKs hθ₀
 
 
-theorem dist_of_chart_C0_O58 (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
+theorem exists_riemannianEDist_lt_of_norm_sub_lt (H : FiniteVolumeHyperbolicModel.{u}) (c : H.Carrier)
     {Kc : Set E3} (hKc : IsCompact Kc) (hKct : Kc ⊆ (extChartAt (𝓡 3) c).target)
     {ρ : ℝ} (hρ : 0 < ρ) :
     ∃ τ : ℝ, 0 < τ ∧ ∀ y ∈ Kc, ∀ z : E3, ‖z - y‖ < τ →

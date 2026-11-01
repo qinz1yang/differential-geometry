@@ -36,7 +36,7 @@ variable {M : Type*} [TopologicalSpace M] [ChartedSpace H M]
 omit [NeZero (Module.finrank ℝ E)] [CompactSpace M] in
 omit [BoundarylessManifold I M] in
 omit [NeZero (Module.finrank ℝ E)] in
-theorem jetNN
+theorem covariantJetNormSq_nonneg
     (g : SmoothRiemannianMetric I M) {r s m : ℕ}
     (S : SmoothCcTensor g r s) :
     0 ≤ covariantJetNormSq (I := I) (M := M) g m S :=
@@ -66,8 +66,8 @@ private theorem firstOrderAction_jet_bound
   let Q : ℝ := (C * B) ^ 2
   have hJ : 0 ≤ J := by
     exact add_nonneg
-      (jetNN (I := I) (M := M) g A.zeroOrderCoefficient)
-      (jetNN (I := I) (M := M) g A.firstOrderCoefficient)
+      (covariantJetNormSq_nonneg (I := I) (M := M) g A.zeroOrderCoefficient)
+      (covariantJetNormSq_nonneg (I := I) (M := M) g A.firstOrderCoefficient)
   have hB : 0 ≤ B := Real.sqrt_nonneg _
   have hBsq : B ^ 2 = J := by
     simpa only [B] using Real.sq_sqrt hJ
@@ -85,7 +85,7 @@ private theorem firstOrderAction_jet_bound
     let D : ℝ :=
       Real.sqrt (covariantJetNormSq (I := I) (M := M) g 3 W)
     have hW : 0 ≤ covariantJetNormSq (I := I) (M := M) g 3 W :=
-      jetNN (I := I) (M := M) g W
+      covariantJetNormSq_nonneg (I := I) (M := M) g W
     have hD : 0 ≤ D := Real.sqrt_nonneg _
     have hDsq :
         D ^ 2 = covariantJetNormSq (I := I) (M := M) g 3 W := by
@@ -112,7 +112,7 @@ private theorem firstOrderAction_jet_bound
     let D : ℝ :=
       Real.sqrt (covariantJetNormSq (I := I) (M := M) g 2 W)
     have hW : 0 ≤ covariantJetNormSq (I := I) (M := M) g 2 W :=
-      jetNN (I := I) (M := M) g W
+      covariantJetNormSq_nonneg (I := I) (M := M) g W
     have hD : 0 ≤ D := Real.sqrt_nonneg _
     have hDsq :
         D ^ 2 = covariantJetNormSq (I := I) (M := M) g 2 W := by

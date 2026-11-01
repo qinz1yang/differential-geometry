@@ -110,7 +110,7 @@ theorem eventually_nonempty_localPacketsOnBFRZ_closed (K : ℕ) (hK : 10 ≤ K) 
   exact ⟨ρ, hρpos, hρb, ⟨{
     toLocalPacketsOnBFR :=
       { toLocalPacketsOnBF :=
-          LocalPacketsOnBF.ofClosedC14 P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
+          LocalPacketsOnBF.ofClosed P.toLocalChartFamilyWithWeakEdgeDensity.toLocalChartFamilyWithZeroCurvatureAndEdgeSections
         rank_le_two := fun x _ => (hi₀ i hii ρ hρpos (fun p => (hρb p).1.le)
           (fun p => (hρb p).2.le) β hβ3).1 x }
     zero_sublevel_types := P.zero_sublevel_types

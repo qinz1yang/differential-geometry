@@ -12,7 +12,7 @@ namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decompositio
 
 open DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SolidTorusSTI DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition
 
-theorem rims_rim_fibre_endpoint_STR (e : rows.edge.EdgeEnd) :
+theorem rim_eq_fibre_rimBase (e : rows.edge.EdgeEnd) :
     rows.edge.rim e.1 = rows.circle.fibre (rims.rimBase e.1) :=
   rims.rim_fibre e.1 (rows.edge.frontier_cbase_subset e.2)
 
@@ -23,7 +23,7 @@ theorem rims_rimBase_norm (c : rows.edge.Base) :
 
 theorem rims_edge_region : (cutChoice ballZeroDomainsL).edgeSet ∩
     (cutChoice ballZeroDomainsL).M₃ =
-      {p | uW_STR p ≤ 4 / 5 ∧ RadialBand.height p = -(7 / 8 : ℝ)} := by
+      {p | sphereSecondRe p ≤ 4 / 5 ∧ RadialBand.height p = -(7 / 8 : ℝ)} := by
   rw [rims.edge_region]
   ext p
   exact mem_vertical

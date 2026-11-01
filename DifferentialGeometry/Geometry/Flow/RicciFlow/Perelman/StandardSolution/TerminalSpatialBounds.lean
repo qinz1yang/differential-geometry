@@ -1,6 +1,6 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompleteCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointCurvatureBounds
-import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.EndpointTimeExpressions
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CompactCurvatureBounds
+import DifferentialGeometry.Geometry.Flow.RicciFlow.Perelman.StandardSolution.CurvatureExpressionRegularity
 import DifferentialGeometry.Analysis.Calculus.TimeJet.EndpointTower
 
 set_option autoImplicit false
@@ -19,22 +19,22 @@ private theorem complete_tower_mono_time (c K t T : ℝ) (A : ℕ → ℝ)
   induction N with
   | zero => exact le_rfl
   | succ n ih =>
-      have hl := DifferentialGeometry.Analysis.completeEndpointTowerBound_nonneg c K t A hc hK ht n
-      have hr := DifferentialGeometry.Analysis.completeEndpointTowerBound_nonneg c K T A hc hK hT n
+      have hl := DifferentialGeometry.Analysis.endpointTowerBoundWithGradient_nonneg c K t A hc hK ht n
+      have hr := DifferentialGeometry.Analysis.endpointTowerBoundWithGradient_nonneg c K T A hc hK hT n
       simp only [DifferentialGeometry.Analysis.endpointTowerBoundWithGradient]
       gcongr
 
-theorem compactCurvatureEndpointBound_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)
+theorem compactCurvatureBoundOnSlab_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)
     (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) :
-    compactCurvatureEndpointBound n N t K A ≤ compactCurvatureEndpointBound n N T K A := by
+    compactCurvatureBoundOnSlab n N t K A ≤ compactCurvatureBoundOnSlab n N T K A := by
   apply Real.sqrt_le_sqrt
   exact Analysis.endpointTowerBound_mono_time _ K t T A
     (Finset.sum_nonneg fun k _ => rmTowerCost_nonneg n k) hK ht htT N
 
-theorem completeCurvatureEndpointBound_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)
+theorem completeCurvatureBoundOnSlab_mono_time (n N : ℕ) (t T K : ℝ) (A : ℕ → ℝ)
     (hK : 0 ≤ K) (ht : 0 ≤ t) (htT : t ≤ T) :
-    completeCurvatureEndpointBound n N t K A ≤ completeCurvatureEndpointBound n N T K A := by
-  unfold completeCurvatureEndpointBound
+    completeCurvatureBoundOnSlab n N t K A ≤ completeCurvatureBoundOnSlab n N T K A := by
+  unfold completeCurvatureBoundOnSlab
   exact add_le_add (Real.sqrt_le_sqrt (complete_tower_mono_time _ K t T A
     (Finset.sum_nonneg fun k _ => rmTowerCost_nonneg n k) hK ht htT N)) le_rfl
 
@@ -58,7 +58,7 @@ private theorem spatial_norm_continuous {D : RealTimeInterval}
 section Complete
 variable [SigmaCompactSpace M]
 
-theorem curvature_endpoint_bound_complete_terminal (T : ℝ) (hT : 0 ≤ T)
+theorem curvature_bound_on_slab_of_complete_of_Ioo_regular (T : ℝ) (hT : 0 ≤ T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
     (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hcomplete : RiemannianMetricComplete (I := I) (S.base.metric 0)) (hslab : Icc 0 T ⊆ D.carrier)
@@ -72,11 +72,11 @@ theorem curvature_endpoint_bound_complete_terminal (T : ℝ) (hT : 0 ≤ T)
     (hinit : ∀ k ≤ N, ∀ x : M, Real.sqrt (nablaKRm04NormSqIntrinsic S k 0 x) ≤ A k) :
     ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤
-        completeCurvatureEndpointBound (Module.finrank ℝ E) N T K A := by
+        completeCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A := by
   by_cases hp : 0 < T
   · intro k hk t ht x
     have hb : ∀ r ∈ Ico 0 T, Real.sqrt (nablaKRm04NormSqIntrinsic S k r x) ≤
-        completeCurvatureEndpointBound (Module.finrank ℝ E) N T K A := by
+        completeCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A := by
       intro r hr
       let τ := (r + T) / 2
       have hτ : 0 < τ := by dsimp only [τ]; linarith [hr.1]
@@ -85,10 +85,10 @@ theorem curvature_endpoint_bound_complete_terminal (T : ℝ) (hT : 0 ≤ T)
       have hsub : Icc 0 τ ⊆ Icc 0 T := fun z hz => ⟨hz.1, hz.2.trans hτT.le⟩
       have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :=
         (hgram x₀ i j).mono (prod_mono hsub subset_rfl)
-      have hh := curvature_endpoint_bound_complete τ hτ.le N K hK A D S hS hcomplete
+      have hh := curvature_bound_on_slab_of_complete τ hτ.le N K hK A D S hS hcomplete
         (hsub.trans hslab) (fun z hz hzpos => hregular ⟨hzpos, hz.2.trans_lt hτT⟩)
         hg (fun z hz => hcurv z (hsub hz)) hinit k hk r ⟨hr.1, hrτ⟩ x
-      exact hh.trans (completeCurvatureEndpointBound_mono_time _ N τ T K A hK hτ.le hτT.le)
+      exact hh.trans (completeCurvatureBoundOnSlab_mono_time _ N τ T K A hK hτ.le hτT.le)
     have hcl : closure (Ico 0 T) = Icc 0 T := closure_Ico hp.ne
     have hc := spatial_norm_continuous S T hp hgram k x
     rw [← hcl] at hc
@@ -107,7 +107,7 @@ end Complete
 section Compact
 variable [CompactSpace M]
 
-theorem curvature_endpoint_bound_compact_terminal (T : ℝ) (hT : 0 ≤ T)
+theorem curvature_bound_on_slab_of_compact_of_Ioo_regular (T : ℝ) (hT : 0 ≤ T)
     (N : ℕ) (K : ℝ) (hK : 0 ≤ K) (A : ℕ → ℝ)
     (D : RealTimeInterval) (S : SolutionOn (I := I) (M := M) D) (hS : IsSolutionOn S)
     (hslab : Icc 0 T ⊆ D.carrier) (hregular : Ioo 0 T ⊆ D.regular)
@@ -120,12 +120,12 @@ theorem curvature_endpoint_bound_compact_terminal (T : ℝ) (hT : 0 ≤ T)
     (hinit : ∀ k ≤ N, ∀ x : M, Real.sqrt (nablaKRm04NormSqIntrinsic S k 0 x) ≤ A k) :
     ∀ k ≤ N, ∀ t ∈ Icc 0 T, ∀ x : M,
       Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤
-        compactCurvatureEndpointBound (Module.finrank ℝ E) N T K A +
+        compactCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A +
           ∑ j ∈ Finset.range (N + 1), |A j| := by
   by_cases hp : 0 < T
   · intro k hk t ht x
     have hb : ∀ r ∈ Ico 0 T, Real.sqrt (nablaKRm04NormSqIntrinsic S k r x) ≤
-        compactCurvatureEndpointBound (Module.finrank ℝ E) N T K A := by
+        compactCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A := by
       intro r hr
       let τ := (r + T) / 2
       have hτ : 0 < τ := by dsimp only [τ]; linarith [hr.1]
@@ -134,13 +134,13 @@ theorem curvature_endpoint_bound_compact_terminal (T : ℝ) (hT : 0 ≤ T)
       have hsub : Icc 0 τ ⊆ Icc 0 T := fun z hz => ⟨hz.1, hz.2.trans hτT.le⟩
       have hg (x₀ : M) (i j : Fin (Module.finrank ℝ E)) :=
         (hgram x₀ i j).mono (prod_mono hsub subset_rfl)
-      have hh := curvature_endpoint_bound_compact τ hτ N K hK A D S hS (hsub.trans hslab)
+      have hh := curvature_bound_on_slab_of_compact τ hτ N K hK A D S hS (hsub.trans hslab)
         (fun z hz hzpos => hregular ⟨hzpos, hz.2.trans_lt hτT⟩)
         hg (fun z hz => hcurv z (hsub hz)) hinit k hk r ⟨hr.1, hrτ⟩ x
-      exact hh.trans (compactCurvatureEndpointBound_mono_time _ N τ T K A hK hτ.le hτT.le)
+      exact hh.trans (compactCurvatureBoundOnSlab_mono_time _ N τ T K A hK hτ.le hτT.le)
     have hcl : closure (Ico 0 T) = Icc 0 T := closure_Ico hp.ne
     have he : Real.sqrt (nablaKRm04NormSqIntrinsic S k t x) ≤
-        compactCurvatureEndpointBound (Module.finrank ℝ E) N T K A := by
+        compactCurvatureBoundOnSlab (Module.finrank ℝ E) N T K A := by
       have hc := spatial_norm_continuous S T hp hgram k x
       rw [← hcl] at hc
       exact le_on_closure hb hc continuousOn_const (by rw [hcl]; exact ht)
@@ -153,6 +153,6 @@ theorem curvature_endpoint_bound_compact_terminal (T : ℝ) (hT : 0 ≤ T)
     have hsum : |A k| ≤ ∑ j ∈ Finset.range (N + 1), |A j| :=
       Finset.single_le_sum (fun j _ => abs_nonneg (A j)) (Finset.mem_range.mpr (by omega))
     exact ((hinit k hk x).trans (le_abs_self _)).trans
-      (hsum.trans (le_add_of_nonneg_left (compactCurvatureEndpointBound_nonneg _ _ _ _ _)))
+      (hsum.trans (le_add_of_nonneg_left (compactCurvatureBoundOnSlab_nonneg _ _ _ _ _)))
 end Compact
 end DifferentialGeometry.RicciFlow

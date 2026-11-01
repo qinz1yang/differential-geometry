@@ -86,7 +86,7 @@ private theorem old_eq_retainedCore_transport
   cases hs
   exact hOld
 
-theorem retainedCoreEvent_heq_transport
+theorem retainedCoreEvent_transport_heq
     {P Q P' Q' : OrientedThreeStage.{u}} {a s a' s' : ℝ}
     (hP : P = P') (hQ : Q = Q') (ha : a = a') (hs : s = s')
     (E : RetainedCoreEvent P Q a s) :
@@ -282,7 +282,7 @@ theorem exists_extension_after_metricCutCapEvent_preserving_cap_scalar_lower_bou
   · change HEq ((H.appendEvent E.incoming.lt F hinitF).coreEvent (Fin.last H.eventCount)) F
     rw [H.appendEvent_coreEvent_last]
     unfold extendCoreEventLast
-    exact retainedCoreEvent_heq_transport _ _ _ _ F
+    exact retainedCoreEvent_transport_heq _ _ _ _ F
 
 omit E hOld hinit in
 theorem exists_backwardPointTrace_on_time_window

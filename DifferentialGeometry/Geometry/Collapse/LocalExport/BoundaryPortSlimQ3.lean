@@ -32,35 +32,35 @@ variable (L : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s'
     V vs U₁ U₂ Ue₁ Ue₂)
   (Z : ZeroModelFamilyOn 𝓘(ℝ, E3) X g ρ hρ β N C o δ εr e T V U₁ U₂)
 
-def cgpInQ3_BPS : BlockTag L Z → Bool
+def inSlimOrZeroBlock : BlockTag L Z → Bool
   | .inl _ => false
   | .inr (.inl _) => true
   | .inr (.inr (.inl _)) => false
   | .inr (.inr (.inr (.inl _))) => true
   | .inr (.inr (.inr (.inr _))) => false
 
-def cgpQ3Tags_BPS : Finset (BlockTag L Z) :=
-  Finset.univ.filter fun t => cgpInQ3_BPS L Z t = true
+def slimOrZeroTags : Finset (BlockTag L Z) :=
+  Finset.univ.filter fun t => inSlimOrZeroBlock L Z t = true
 
 open Classical in
-def cgpProjMap_BPS (t : Finset (BlockTag L Z)) (p : X) :
+def blockProjection (t : Finset (BlockTag L Z)) (p : X) :
     BlockSpace (fun _ : BlockTag L Z => ℝ²) :=
   blockRestrict t (globalBlockMap L Z p)
 
-theorem cgpProjMap_apply_of_mem_BPS {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
-    (ha : a ∈ t) (p : X) : cgpProjMap_BPS L Z t p a = globalBlockMap L Z p a := by
-  simp only [cgpProjMap_BPS, blockRestrict_apply, ha, ite_true]
+theorem blockProjection_apply_of_mem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
+    (ha : a ∈ t) (p : X) : blockProjection L Z t p a = globalBlockMap L Z p a := by
+  simp only [blockProjection, blockRestrict_apply, ha, ite_true]
 
 theorem cgpProjMap_apply_of_notMem {t : Finset (BlockTag L Z)} {a : BlockTag L Z}
-    (ha : a ∉ t) (p : X) : cgpProjMap_BPS L Z t p a = 0 := by
-  simp only [cgpProjMap_BPS, blockRestrict_apply, ha, ite_false]
+    (ha : a ∉ t) (p : X) : blockProjection L Z t p a = 0 := by
+  simp only [blockProjection, blockRestrict_apply, ha, ite_false]
 
 theorem cgpQ3Tags_slim_mem (j : L.slim.finite_centres.toFinset) :
-    (.inr (.inl j) : BlockTag L Z) ∈ cgpQ3Tags_BPS L Z := by
+    (.inr (.inl j) : BlockTag L Z) ∈ slimOrZeroTags L Z := by
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 theorem cgpQ3Tags_zero_mem (k : Z.finite_centres.toFinset) :
-    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ cgpQ3Tags_BPS L Z := by
+    (.inr (.inr (.inr (.inl k))) : BlockTag L Z) ∈ slimOrZeroTags L Z := by
   exact Finset.mem_filter.mpr ⟨Finset.mem_univ _, rfl⟩
 
 end DifferentialGeometry.Geometry.Collapse

@@ -12,7 +12,7 @@ import DifferentialGeometry.Geometry.Metric.UniversalCover.DeckProductAction
 import DifferentialGeometry.Geometry.Thurston.NonnegativeClassification
 import DifferentialGeometry.Topology.Manifold.EuclideanHalfSpace.Instances
 import DifferentialGeometry.Topology.Morse.Strip.Foundations.CriticalFinite
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeProved
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.ClosedTerminalPrimeManifold
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.FillingEquivalenceSign
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeCutCapPresentationDefs
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Seifert.RelativeTerminalBlocksKept
@@ -116,7 +116,7 @@ theorem dyadic_window {P : OrientedThreeStage.{u}} {g : P.Metric}
   exact ⟨fs, fun _ p hp => hfs0 p hp, fun s hs =>
     ⟨(hfs s hs).1, (hfs s hs).2.1, (hfs s hs).2.2.1⟩⟩
 
-theorem dyadic_endpoint_algebra_O20 {M M' N : Type*} [Nonempty M'] (f : M → N) (φ : M' → N)
+theorem flow_transition_bijective_and_intertwines {M M' N : Type*} [Nonempty M'] (f : M → N) (φ : M' → N)
     (U' : Set M') (e : M ≃ M') (Ψ : ℝ → ℝ → M → M) (D C : Set M)
     (hf : ∀ x ∈ D, f x ∈ φ '' U')
     (hΨid : ∀ s y, Ψ s s y = y) (hΨgrp : ∀ s t u y, Ψ t u (Ψ s t y) = Ψ s u y)

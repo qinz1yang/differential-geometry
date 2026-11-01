@@ -22,7 +22,7 @@ open DifferentialGeometry.RicciFlow.Perelman.CanonicalNeighborhood.FiniteHorn (S
 
 namespace ObservedHistory
 
-theorem exists_strictMono_or_P6HR (P : ℕ → Prop) :
+theorem exists_strictMono_forall_or_forall_not (P : ℕ → Prop) :
     ∃ φ : ℕ → ℕ, StrictMono φ ∧ ((∀ k, P (φ k)) ∨ ∀ k, ¬ P (φ k)) := by
   classical
   obtain ⟨i, φ, hφ, hlabel, -⟩ :=
@@ -289,7 +289,7 @@ theorem hrest_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨m, hm⟩ := h k
     exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
-      exists_strictMono_or_P6HR fun k =>
+      exists_strictMono_forall_or_forall_not fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
     · exact key (fun k => ψ (φ k)) (hψ.comp hφ)
         (Or.inr (Or.inr (Or.inr fun k => ⟨h' k, h (φ k)⟩)))
@@ -554,7 +554,7 @@ theorem hrestS_of_branches {P : OrientedThreeStage.{u}} {g : P.Metric}
     obtain ⟨m, hm⟩ := h k
     exact (Kh (ψ k)).exists_succ_of_eq_time (hσpos (ψ k)) hm
   · obtain ⟨φ, hφ, h' | h'⟩ :=
-      exists_strictMono_or_P6HR fun k =>
+      exists_strictMono_forall_or_forall_not fun k =>
         (Kh (ψ k)).time (Fin.last (Kh (ψ k)).eventCount) < (Kh (ψ k)).horizon
     · exact key (fun k => ψ (φ k)) (hψ.comp hφ)
         (Or.inr (Or.inr (Or.inr fun k => ⟨h' k, h (φ k)⟩)))

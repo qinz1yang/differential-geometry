@@ -96,7 +96,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 3 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   have hLo : ∀ W : SmoothCcTensor g 0 2,
@@ -105,7 +105,7 @@ private theorem zeroData_pair
         (0 : ℝ) * covariantJetNormSq (I := I) (M := M) g 2 W := by
     intro W
     rw [zeroData_a1 (I := I) (M := M),
-      lowJet_zero (I := I) (M := M)]
+      covariantJetNormSq_zero (I := I) (M := M)]
     simp only [zero_mul]
     exact le_rfl
   obtain ⟨hHiNorm, hLoNorm, _⟩ := hpair
@@ -434,7 +434,7 @@ private theorem firstOrderCoefficient_core_pairing
             (lowerScaleActionCoefficients (I := I) (M := M) g gB V
               (lt_of_le_of_lt hδ_le (by norm_num)) hVδ hZδ).firstOrderCoefficient := by
       rw [hAT, hAU]
-    rw [hzero, lowJet_zero (I := I) (M := M), zero_add, hfirst]
+    rw [hzero, covariantJetNormSq_zero (I := I) (M := M), zero_add, hfirst]
     exact hcoeffBound
   have hop := hact AT AU (K0 * D) (mul_nonneg hK0 hD) hcoeffAct
   change
@@ -520,7 +520,7 @@ private theorem firstOrderCoefficient_core_affine
         covariantJetNormSq (I := I) (M := M) g 2
           (A.firstOrderCoefficient - (zeroData (I := I) (M := M) g).firstOrderCoefficient) ≤ R ^ 2 := by
     simpa only [A, c1Part, zeroData, lowCoreActionCoefficientsBackground, S, sub_zero,
-      lowJet_zero (I := I) (M := M), zero_add] using hcoeffRaw
+      covariantJetNormSq_zero (I := I) (M := M), zero_add] using hcoeffRaw
   have hop := hact A (zeroData (I := I) (M := M) g) R hR hcoeffAct
   have hz := zeroData_pair (I := I) (M := M) g
   have hzHi :

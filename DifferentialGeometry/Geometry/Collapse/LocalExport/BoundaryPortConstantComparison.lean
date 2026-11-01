@@ -27,7 +27,7 @@ variable {X : Type} [mX : MetricSpace X] [ChartedSpace E3 X] [IsManifold 𝓘(�
   [CompleteSpace X] [SigmaCompactSpace X]
   {Lmax τ γ δ εr e T V vs ζ Λz : ℝ} {U₁ U₂ Ue₁ Ue₂ : Set X}
 
-theorem exists_scaled_minimizing_dir_KA4_BAUGP (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
+theorem exists_unitTangent_rescaled_geodesic (g : SmoothRiemannianMetric 𝓘(ℝ, E3) X)
     (hmetric : ∀ a b : X, riemannianEDistOf g a b = ENNReal.ofReal (dist a b)) {x y : X}
     (hxy : x ≠ y) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧ ∀ (R : ℝ) (hR : 0 < R),
@@ -99,8 +99,8 @@ theorem exists_common_minimizing_direction_for_circle_tests
       ∀ j (hj : j ∈ P.circle.centres), x ∈ ball j (200 * ρ j) →
         z ∈ ball j (201 * 10000 * ρ j) → 201 * ρ j < dist x z →
         ‖ρ j • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w₀ -
-          (ρ j / dist x z) • (circleRaw_KA3_BAUGP P j z - circleRaw_KA3_BAUGP P j x)‖ < γ := by
-  obtain ⟨w₀, hw₀, hgeo⟩ := exists_scaled_minimizing_dir_KA4_BAUGP g hmetric hxz
+          (ρ j / dist x z) • (circleRawCoord P j z - circleRawCoord P j x)‖ < γ := by
+  obtain ⟨w₀, hw₀, hgeo⟩ := exists_unitTangent_rescaled_geodesic g hmetric hxz
   refine ⟨w₀, hw₀, fun j hj hx hz hd => ?_⟩
   have hrj := hρ j
   have hc := P.circle.chart_center j hj
@@ -119,7 +119,7 @@ theorem exists_common_minimizing_direction_for_circle_tests
     rw [scaleMetric_inner, SmoothRiemannianMetric.metric_inner_smul_self, hw₀]
     field_simp
   have hT := htest x hxR z hzR hdR (ρ j • w₀) hunit hgj
-  rw [circleRaw_KA3_eq_BAUGP P hj, circleRaw_KA3_eq_BAUGP P hj]
+  rw [circleRawCoord_eq_of_mem_centres P hj, circleRawCoord_eq_of_mem_centres P hj]
   have hlin : mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x (ρ j • w₀) =
       ρ j • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w₀ := map_smul _ _ _
   have hinv : ((ρ j)⁻¹ * dist x z)⁻¹ = ρ j / dist x z := by
@@ -135,7 +135,7 @@ theorem exists_circle_reference_lift
     {i : X} (hi : i ∈ P.circle.centres) {x : X} (hx : x ∈ ball i (10 * ρ i))
     (hβ : β 2 ≤ 1 / 1000) (ξ : ℝ²) (hξ : ‖ξ‖ = 1) :
     ∃ y, 397 * ρ i ≤ dist x y ∧ dist x y ≤ (400 + 3 * β 2) * ρ i ∧ dist y i < 415 * ρ i ∧
-      ‖circleRaw_KA3_BAUGP P i y - circleRaw_KA3_BAUGP P i x - (400 : ℝ) • ξ‖ < 2 * β 2 := by
+      ‖circleRawCoord P i y - circleRawCoord P i x - (400 : ℝ) • ξ‖ < 2 * β 2 := by
   have hri := hρ i
   let Ai := P.circleAdapted i hi
   let _ := Ai.instY
@@ -161,10 +161,10 @@ theorem exists_circle_reference_lift
   · have h' : (ρ i)⁻¹ * dist y i < 415 := by linarith
     have := (inv_mul_lt_iff₀ hri).mp h'
     linarith
-  · rw [circleRaw_KA3_eq_BAUGP P hi, circleRaw_KA3_eq_BAUGP P hi]
+  · rw [circleRawCoord_eq_of_mem_centres P hi, circleRawCoord_eq_of_mem_centres P hi]
     exact hlift
 
-theorem circle_component_saturation_KA4_BAUGP
+theorem circleCoord_component_saturation
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
@@ -173,8 +173,8 @@ theorem circle_component_saturation_KA4_BAUGP
     (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) (A : ℝ² →L[ℝ] ℝ²)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j z - A (circleRaw_KA3_BAUGP P i z) -
-        (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ < E₀)
+      ‖(ρ j / ρ i) • circleRawCoord P j z - A (circleRawCoord P i z) -
+        (ρ j / ρ i) • circleRawCoord P j i‖ < E₀)
     (a : Fin 2) :
     ∃ w₀ : TangentSpace 𝓘(ℝ, E3) x, g.inner x w₀ w₀ = 1 ∧
       1 - (γ + E₀ + β 2) ≤
@@ -221,7 +221,7 @@ theorem circle_component_saturation_KA4_BAUGP
     rw [hcomp]
     exact saturation_scalar hq hβpos.le hβ hE0 hE (by linarith) hc
 
-theorem circle_derivative_comparison_KA4_BAUGP
+theorem circleCoord_derivative_comparison
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
@@ -230,8 +230,8 @@ theorem circle_derivative_comparison_KA4_BAUGP
     (hβ : β 2 ≤ 1 / 1000) {E₀ : ℝ} (hE : E₀ ≤ 1) (A : ℝ² →L[ℝ] ℝ²)
     (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
     (hTR : ∀ z, dist z i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j z - A (circleRaw_KA3_BAUGP P i z) -
-        (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ < E₀)
+      ‖(ρ j / ρ i) • circleRawCoord P j z - A (circleRawCoord P i z) -
+        (ρ j / ρ i) • circleRawCoord P j i‖ < E₀)
     (w : TangentSpace 𝓘(ℝ, E3) x) :
     ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w -
         A (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
@@ -263,7 +263,7 @@ theorem circle_derivative_comparison_KA4_BAUGP
     field_simp
   have hfb : ‖f‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-    have h := circleAdapted_gram_upper_KA2_BAUGP P hγ hj hxj v
+    have h := circleAdapted_gram_upper_local P hγ hj hxj v
     change ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x v‖ ≤ _
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos (div_pos hrj hri), hnorm v, ← hsq v]
     have hs0 : 0 ≤ ρ j / ρ i := (div_pos hrj hri).le
@@ -276,7 +276,7 @@ theorem circle_derivative_comparison_KA4_BAUGP
           nlinarith [mul_nonneg hs0 hv0]
   have hgb : ‖gg‖ ≤ 1 + ε' := by
     refine ContinuousLinearMap.opNorm_le_bound _ (by positivity) fun v => ?_
-    have h := circleAdapted_gram_upper_KA2_BAUGP P hγ hi hxi v
+    have h := circleAdapted_gram_upper_local P hγ hi hxi v
     rw [hnorm v]
     have hv0 := Real.sqrt_nonneg ((ρ i)⁻¹ ^ 2 * g.inner x v v)
     calc ‖gg v‖ ≤ (1 + γ) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x v v) := h
@@ -296,7 +296,7 @@ theorem circle_derivative_comparison_KA4_BAUGP
   have htests : ∀ a : Fin 2, ∃ w : TangentSpace 𝓘(ℝ, E3) x,
       ‖w‖ = 1 ∧ 1 - ε' ≤ f w a ∧ 1 - ε' ≤ A (gg w) a := by
     intro a
-    obtain ⟨w₀, hw₀, h1, h2⟩ := circle_component_saturation_KA4_BAUGP P hi hj hs hdij hx hxj hβ hE
+    obtain ⟨w₀, hw₀, h1, h2⟩ := circleCoord_component_saturation P hi hj hs hdij hx hxj hβ hE
         A hA
       hTR a
     refine ⟨ρ i • w₀, ?_, ?_, ?_⟩
@@ -326,54 +326,54 @@ theorem circle_derivative_comparison_KA4_BAUGP
     _ ≤ ‖f - A.comp gg‖ * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := hw
     _ ≤ _ := mul_le_mul_of_nonneg_right hR (Real.sqrt_nonneg _)
 
-theorem circle_value_comparison_KA4_BAUGP
+theorem circleCoord_value_comparison
     (P : LocalPacketsOnB X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ εr e T V vs
         U₁ U₂ Ue₁ Ue₂)
     (hγ : 0 ≤ γ) {i j : X} (hi : i ∈ P.circle.centres) (hj : j ∈ P.circle.centres)
     {x : X} (hx : x ∈ ball i (10 * ρ i)) (hxj : x ∈ ball j (200 * ρ j)) {E₀ : ℝ}
     (A : ℝ² →L[ℝ] ℝ²) (hA : A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _)
-    (hTR : ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-        (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ < E₀) :
+    (hTR : ‖(ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+        (ρ j / ρ i) • circleRawCoord P j i‖ < E₀) :
     ‖(ρ j / ρ i) • circleCoord P j hj x -
-        A (circleCoord P i hi x) - (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ <
+        A (circleCoord P i hi x) - (ρ j / ρ i) • circleRawCoord P j i‖ <
       ρ j / ρ i * γ + E₀ + γ := by
   have hxi : x ∈ ball i (200 * ρ i) := by
     rw [mem_ball]; have := mem_ball.mp hx; have := hρ i; linarith
-  have hvj : ‖circleCoord P j hj x - circleRaw_KA3_BAUGP P j x‖ < γ := by
+  have hvj : ‖circleCoord P j hj x - circleRawCoord P j x‖ < γ := by
     have h := (coord_sub_split_lt_and_lipschitz P hγ hj).1 x hxj
-    rw [circleRaw_KA3_eq_BAUGP P hj]
+    rw [circleRawCoord_eq_of_mem_centres P hj]
     exact h
-  have hvi : ‖circleCoord P i hi x - circleRaw_KA3_BAUGP P i x‖ < γ := by
+  have hvi : ‖circleCoord P i hi x - circleRawCoord P i x‖ < γ := by
     have h := (coord_sub_split_lt_and_lipschitz P hγ hi).1 x hxi
-    rw [circleRaw_KA3_eq_BAUGP P hi]
+    rw [circleRawCoord_eq_of_mem_centres P hi]
     exact h
   have hs0 : 0 < ρ j / ρ i := div_pos (hρ j) (hρ i)
   have hAn := DifferentialGeometry.Geometry.Fibration.norm_coisometry_le_one A hA
   have hdec : (ρ j / ρ i) • circleCoord P j hj x -
-      A (circleCoord P i hi x) - (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i =
-      (ρ j / ρ i) • (circleCoord P j hj x - circleRaw_KA3_BAUGP P j x) +
-        ((ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-          (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i) -
-        A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x) := by
+      A (circleCoord P i hi x) - (ρ j / ρ i) • circleRawCoord P j i =
+      (ρ j / ρ i) • (circleCoord P j hj x - circleRawCoord P j x) +
+        ((ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+          (ρ j / ρ i) • circleRawCoord P j i) -
+        A (circleCoord P i hi x - circleRawCoord P i x) := by
     rw [map_sub, smul_sub]
     abel
   rw [hdec]
-  have h3 : ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ < γ := by
+  have h3 : ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ < γ := by
     refine lt_of_le_of_lt ?_ hvi
-    have := A.le_opNorm (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)
-    nlinarith [norm_nonneg (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)]
-  have h1 : ‖(ρ j / ρ i) • (circleCoord P j hj x - circleRaw_KA3_BAUGP P j x)‖ ≤
+    have := A.le_opNorm (circleCoord P i hi x - circleRawCoord P i x)
+    nlinarith [norm_nonneg (circleCoord P i hi x - circleRawCoord P i x)]
+  have h1 : ‖(ρ j / ρ i) • (circleCoord P j hj x - circleRawCoord P j x)‖ ≤
       ρ j / ρ i * γ := by
     rw [norm_smul, Real.norm_eq_abs, abs_of_pos hs0]
     exact mul_le_mul_of_nonneg_left hvj.le hs0.le
-  calc _ ≤ ‖(ρ j / ρ i) • (circleCoord P j hj x - circleRaw_KA3_BAUGP P j x) +
-        ((ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-          (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i)‖ +
-        ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ := norm_sub_le _ _
-    _ ≤ (‖(ρ j / ρ i) • (circleCoord P j hj x - circleRaw_KA3_BAUGP P j x)‖ +
-        ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-          (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖) +
-        ‖A (circleCoord P i hi x - circleRaw_KA3_BAUGP P i x)‖ := by
+  calc _ ≤ ‖(ρ j / ρ i) • (circleCoord P j hj x - circleRawCoord P j x) +
+        ((ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+          (ρ j / ρ i) • circleRawCoord P j i)‖ +
+        ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ := norm_sub_le _ _
+    _ ≤ (‖(ρ j / ρ i) • (circleCoord P j hj x - circleRawCoord P j x)‖ +
+        ‖(ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+          (ρ j / ρ i) • circleRawCoord P j i‖) +
+        ‖A (circleCoord P i hi x - circleRawCoord P i x)‖ := by
         gcongr; exact norm_add_le _ _
     _ < ρ j / ρ i * γ + E₀ + γ := by linarith
 
@@ -403,12 +403,12 @@ theorem circle_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
         (tsupport (P.circle.cutoff j) ∩ ball i (10 * ρ i)).Nonempty →
         ∃ A : ℝ² →L[ℝ] ℝ², A.comp (ContinuousLinearMap.adjoint A) = ContinuousLinearMap.id ℝ _ ∧
           (∀ x, dist x i < 1000 * ρ i →
-            ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-              (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ < θ ^ 2 / 1000) ∧
+            ‖(ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+              (ρ j / ρ i) • circleRawCoord P j i‖ < θ ^ 2 / 1000) ∧
           ∀ x ∈ ball i (10 * ρ i),
             ‖(ρ j / ρ i) • circleCoord P j hj x -
                 A (circleCoord P i hi x) -
-                (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ ≤ θ / 2 ∧
+                (ρ j / ρ i) • circleRawCoord P j i‖ ≤ θ / 2 ∧
             ∀ w : TangentSpace 𝓘(ℝ, E3) x,
               ‖(ρ j / ρ i) • mvfderiv 𝓘(ℝ, E3) (circleCoord P j hj) x w -
                   A (mvfderiv 𝓘(ℝ, E3) (circleCoord P i hi) x w)‖ ≤
@@ -429,7 +429,7 @@ theorem circle_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
   obtain ⟨-, hcirc, -, -, -, -⟩ := active_support_packet P hΛ hΔ hμ hτ hLΛ hLmax he hT i
   obtain ⟨hratio, hdist, hsub1, hsub2, -⟩ := hcirc j hj hmeet
   have hdist' : dist j i ≤ 214 * ρ i := by linarith
-  obtain ⟨-, hC1, -⟩ := tcp01_row_BAUGP P hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi
+  obtain ⟨-, hC1, -⟩ := active_support_comparison_row P hΛ hΔ hμ hτ hLΛ hLmax he hT hγ0 hi
   obtain ⟨hs, -⟩ := hC1 j hj hmeet
   let Ai := P.circleAdapted i hi
   let Aj := P.circleAdapted j hj
@@ -437,14 +437,14 @@ theorem circle_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
     hratio.2 (by rw [dist_comm]; linarith) hsec₂ hno Aj.Y Ai.Y Aj.instY Ai.instY Aj.a Ai.a (β 2)
     (β 2) (hβ2.trans (min_le_left _ _)) hβ2σ Aj.split Ai.split
   have hTR : ∀ x, dist x i < 1000 * ρ i →
-      ‖(ρ j / ρ i) • circleRaw_KA3_BAUGP P j x - A (circleRaw_KA3_BAUGP P i x) -
-        (ρ j / ρ i) • circleRaw_KA3_BAUGP P j i‖ < θ ^ 2 / 1000 := by
+      ‖(ρ j / ρ i) • circleRawCoord P j x - A (circleRawCoord P i x) -
+        (ρ j / ρ i) • circleRawCoord P j i‖ < θ ^ 2 / 1000 := by
     intro x hx
-    rw [circleRaw_KA3_eq_BAUGP P hj, circleRaw_KA3_eq_BAUGP P hi, circleRaw_KA3_eq_BAUGP P hj]
+    rw [circleRawCoord_eq_of_mem_centres P hj, circleRawCoord_eq_of_mem_centres P hi, circleRawCoord_eq_of_mem_centres P hj]
     exact hal x hx
   refine ⟨A, hA, hTR, fun x hx => ⟨?_, fun w => ?_⟩⟩
   · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
-    have hv := circle_value_comparison_KA4_BAUGP P hγ0 hi hj hx hxj A hA
+    have hv := circleCoord_value_comparison P hγ0 hi hj hx hxj A hA
       (hTR x (by have := mem_ball.mp hx; have := hρ i; linarith))
     have hs2 : ρ j / ρ i < 101 / 100 := hs.2
     have : ρ j / ρ i * γ ≤ 101 / 100 * (θ ^ 2 / 1000) := by
@@ -452,12 +452,12 @@ theorem circle_constant_comparison {θ ν : ℝ} (hθ : 0 < θ) (hθ1 : θ < 1) 
       nlinarith
     linarith
   · have hxj : x ∈ ball j (200 * ρ j) := hsub2 (hsub1 hx)
-    have hd := circle_derivative_comparison_KA4_BAUGP P hγ0 hi hj hs hdist' hx hxj hβ1000
+    have hd := circleCoord_derivative_comparison P hγ0 hi hj hs hdist' hx hxj hβ1000
       (E₀ := θ ^ 2 / 1000) (by nlinarith) A hA hTR w
     let _ := Ai.instY
     have hβpos : 0 < β 2 := @KleinerLottApprox.error_pos X _
       (mX.rescale (ρ i)⁻¹ (inv_pos.mpr (hρ i))) _ _ _ _ Ai.split
-    have hb := riesz_budget_KA4 hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2) (by linarith) (by linarith)
+    have hb := riesz_sqrt_two_budget hθ hθ1 (ε := γ + θ ^ 2 / 1000 + β 2) (by linarith) (by linarith)
     exact hd.trans (mul_le_mul_of_nonneg_right hb (Real.sqrt_nonneg _))
 
 end DifferentialGeometry.Geometry.Collapse

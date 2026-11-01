@@ -44,7 +44,7 @@ local instance instMetricCC14_RFC {X : Type} [MetricSpace X] [ChartedSpace E3 X]
       V vs ζ Λz) (a : X) : MetricSpace (P.C a) :=
   P.instMetricC a
 
-theorem rough_lt_omega_RFC {Ω eg Γ S Ξ : ℝ} (hΩ : 1 ≤ Ω) (hΓ1 : Γ < 1) (hS : 0 < S)
+theorem graph_error_lt_inv_two_hundred_mul_of_bounds {Ω eg Γ S Ξ : ℝ} (hΩ : 1 ≤ Ω) (hΓ1 : Γ < 1) (hS : 0 < S)
     (heΓ : eg < Γ * S / 100) (hSΞ : S < Ξ / 10000) (hΞΩ : Ξ < 1 / (1000 * (Ω + 1))) :
     eg < 1 / (200 * Ω) := by
   have hΩ0 : 0 < Ω := by linarith only [hΩ]
@@ -57,7 +57,7 @@ theorem rough_lt_omega_RFC {Ω eg Γ S Ξ : ℝ} (hΩ : 1 ≤ Ω) (hΓ1 : Γ < 1
   have hΞ0 : 0 < Ξ := by linarith only [hS, hSΞ]
   nlinarith only [h1, hΞ', hΩ0, hΞ0]
 
-theorem gaf01_full_row_RFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
+theorem exists_chain_parameters (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν < 1) (hcadj : 0 < cadj) :
     ∃ (θ : Fin 3 → ℝ) (Ξ : Fin 3 → ℝ → ℝ) (c Γ S eg cw : Fin 3 → ℝ),
       (∀ j, 0 < θ j ∧ 0 < Γ j ∧ Γ j < θ j ∧ Γ j < 1 ∧ 0 < Ξ j (Γ j) ∧
         Cfs15ModulusAt (gafStageDim j) Kj (5 / 3) (Ξ j) (Γ j) ∧
@@ -148,7 +148,7 @@ theorem gaf01_full_row_RFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν 
   obtain ⟨σP, hσP, hσP1, η₂P, γ₀P, ηcP, θP, hη₂P, hγ₀P, hηcP, hθP, hθP1, hrowP⟩ :=
     exists_firstStagePlanes hΓ₀ hΓ1₀ hS₀ hSΓ₀ hSC₀ he₀ he1₀ heΓ₀ hν hν1
   obtain ⟨σT, hσT, -, η₂T, γ₀T, ηcT, θT, hη₂T, hγ₀T, hηcT, hθT, -, hrowT⟩ :=
-    tcp05_row_out_VAL3 he₀ he1₀ hν hν1
+    exists_circle_graph_approximation he₀ he1₀ hν hν1
   refine ⟨θ, Ξ, c, Γ, S, eg, ![cw₀, cw₁, cw₂], fun j => ?_, hSC₀, hSC₁, hSC₂, hc01, hc12,
     lt_min hca (lt_min hc1000 (hc1000.trans (by norm_num))), fun j => hfull j, hnum,
     min σP σT, min η₂P η₂T, min (min γ₀P γ₀T) 1, min ηcP ηcT, min θP θT, lt_min hσP hσT,
@@ -158,19 +158,19 @@ theorem gaf01_full_row_RFC (Kj : ℕ) {ν cadj : ℝ} (hν : 0 < ν) (hν1 : ν 
   · obtain ⟨hθ, hΓ, hθΓ, hΓ1, hΞ, hat, hint, hS, hSΞ, hSΓ, he, he1, heΓ, heS, hcj⟩ := hj j
     have hΞΩ : Ξ j (Γ j) < 1 / (1000 * (gafGraphOmega + 1)) := (hfull j).1
     exact ⟨hθ, hΓ, hθΓ, hΓ1, hΞ, hat, hint, hS, by linarith only [hSΓ, hΓ1], hSΞ, hSΓ, he, he1,
-      heΓ, heS, rough_lt_omega_RFC one_le_gafGraphOmega hΓ1 hS heΓ hSΞ hΞΩ, hcj, hcw j⟩
+      heΓ, heS, graph_error_lt_inv_two_hundred_mul_of_bounds one_le_gafGraphOmega hΓ1 hS heΓ hSΞ hΞΩ, hcj, hcw j⟩
   obtain ⟨η₁P, hη₁P, hrowP'⟩ := hrowP Δ hΔ
   obtain ⟨η₁T, hη₁T, hrowT'⟩ := hrowT Δ hΔ
   have hΔ1 : 1 ≤ Δ := by linarith only [hΔ]
   obtain ⟨LcE, η₀E, hLcE, hη₀E, hrowE⟩ := exists_edgeStagePlanes (Γ := Γ 1) (Sg := S 1)
     (eg := eg 1) hΔ1 hβ₂ hβ₂1 ⟨hΓ₁, hΓ1₁⟩ hS₁ (lt_min hSΓ₁ hSC₁) he₁
     (lt_min he1₁ (lt_min heΓ₁ heS₁))
-  obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := egp06_row_out_VAL3 (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
+  obtain ⟨LcG, η₀G, -, hη₀G, hrowG⟩ := exists_edge_graph_approximation (eg := eg 1) hΔ1 hβ₂ hβ₂1 he₁ he1₁
   obtain ⟨θS, hθS, hθS1, LcS, η₀S, hLcS, hη₀S, hrowS⟩ :=
     exists_slimStagePlanes hΔ1 hβ₂ (by linarith only [hβ₂1]) hΓ₂ hΓ1₂ hS₂ hSΓ₂ hSC₂ he₂ he1₂
       heΓ₂
   obtain ⟨θR, hθR, -, LcR, η₀R, -, hη₀R, hrowR⟩ :=
-    sgp04_row_out_VAL3 (eg := eg 2) hΔ1 hβ₂ (by linarith only [hβ₂1]) he₂ he1₂
+    exists_slim_graph_approximation (eg := eg 2) hΔ1 hβ₂ (by linarith only [hβ₂1]) he₂ he1₂
   refine ⟨min η₁P η₁T, max LcE LcG, min η₀E η₀G, min θS θR, max LcS LcR, min η₀S η₀R,
     lt_min hη₁P hη₁T, lt_max_of_lt_left hLcE, lt_min hη₀E hη₀G, lt_min hθS hθR,
     (min_le_left _ _).trans_lt hθS1, lt_max_of_lt_left hLcS, lt_min hη₀S hη₀R, ?_⟩

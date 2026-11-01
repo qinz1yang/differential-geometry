@@ -202,7 +202,7 @@ theorem minJoin_pathLen
         (minimizingVec (I := I) g hEnorm a b)).mono
         (Set.subset_univ _)
   rw [Geodesic.pathELength_eq_arcLength_riemannianBundle (I := I) g zero_le_one
-      (Geodesic.speedSqrt_integrableOn_Icc_of_C1
+      (Geodesic.integrableOn_sqrt_gInner_velocity_on_Icc_of_contMDiffOn
         (I := I) g zero_le_one hγC1)
       (fun t _ => hEnorm (γ t)
         (mfderiv 𝓘(ℝ, ℝ) I γ t (1 : ℝ)))]

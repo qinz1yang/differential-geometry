@@ -78,7 +78,7 @@ theorem exists_scalar_bounds_at_distance_of_slab_window_of_le_coneAccuracy
       ENNReal.ofReal (A / Real.sqrt (S.flow.scalar t y)) := by
     rw [riemannianEDistOf_comm]
     exact hz
-  obtain ⟨w, hw, hwy⟩ := exists_riemannianEDistOf_lt_of_mem_Icc_scalar (S.flow.base.metric t)
+  obtain ⟨w, hw, hwy⟩ := exists_riemannianEDistOf_lt_of_mem_Icc (S.flow.base.metric t)
     hcont hzy ⟨hlow.le, hcle⟩
   have hρ0 : 0 < ρ := by
     by_contra hρn

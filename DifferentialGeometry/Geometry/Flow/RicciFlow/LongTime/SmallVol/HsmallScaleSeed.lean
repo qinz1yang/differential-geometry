@@ -88,11 +88,11 @@ theorem hsmallSeed_of_wideScaledSupply (ε C1 C2 : ℝ) (P : OrientedThreeStage.
   exact hK n t p r hTt hr hsm hvol aSeed haT hclock seedTrace v hav hvt hv
     (by simpa only [hmax] using hnrv) x hx ρ' hρ' (by simpa only [hmax] using hρnr) hρr hball
 
-def epsilon0_C11V5 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
+def epsilon0ScaleSeed (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) : ℝ :=
   (hsmallSeed_of_wideScaledSupply.{u} ε C1 C2 P).choose
 
-theorem epsilon0_pos_C11V5 (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
-    0 < epsilon0_C11V5 ε C1 C2 P :=
+theorem epsilon0ScaleSeed_pos (ε C1 C2 : ℝ) (P : OrientedThreeStage.{u}) :
+    0 < epsilon0ScaleSeed ε C1 C2 P :=
   (hsmallSeed_of_wideScaledSupply.{u} ε C1 C2 P).choose_spec.1
 
 end DifferentialGeometry.RicciFlow.LongTime

@@ -40,7 +40,7 @@ def SeedRegularBlock {P : OrientedThreeStage.{u}} {g : P.Metric}
       (∃ q₁ ∈ riemannianBallOf (H.stageMetric (H.activeStage s₁) s₁)
           (seedTrace.point (H.activeStage s₁) (H.activeStage_mono hbs₁)
             (H.activeStage_mono hs₁t)) (r / 10),
-        IsLowActionEndpoint_C11Q R Bf t s₁ x (C₄ A) q₁) →
+        IsLowActionRegularMinimizerEnd R Bf t s₁ x (C₄ A) q₁) →
       ∃ U : Set (R.stage (H.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))).Carrier,
         IsOpen U ∧
         ENNReal.ofReal (κ A * (Real.sqrt (3 / 4) * r) ^ 3) ≤
@@ -49,7 +49,7 @@ def SeedRegularBlock {P : OrientedThreeStage.{u}} {g : P.Metric}
             (H.stageMetric (H.activeStage (clockSlice R t (Real.sqrt (3 / 4) * r)))
               ((t : ℝ) - (Real.sqrt (3 / 4) * r) ^ 2)) U ∧
         ∀ y ∈ U,
-          IsLowActionEndpoint_C11Q R Bf t (clockSlice R t (Real.sqrt (3 / 4) * r)) x (D A) y
+          IsLowActionRegularMinimizerEnd R Bf t (clockSlice R t (Real.sqrt (3 / 4) * r)) x (D A) y
 
 def seedBlockVolumeConst (D κ : ℝ → ℝ) (A : ℝ) : ℝ :=
   κ A * Real.exp (-D A) * (4 * Real.pi) ^ (-(3 / 2 : ℝ))

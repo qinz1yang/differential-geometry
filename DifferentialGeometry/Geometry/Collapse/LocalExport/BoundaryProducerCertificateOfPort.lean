@@ -28,7 +28,7 @@ attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
 open Classical in
-theorem exists_validDPThresholds_of_circlePort_BAUGC
+theorem exists_validBoundaryChainThresholds_of_circlePort
     (hport : ∀ {ν Γ sg eg : ℝ}, 0 < Γ → Γ < 1 → 0 < sg → sg < Γ / 200 →
       sg < Γ ^ 3 / (100 * tcpGraphConst) → 0 < eg → eg < 1 / 100 → eg < Γ * sg / 100 →
       0 < ν → ν < 1 →
@@ -81,27 +81,27 @@ theorem exists_validDPThresholds_of_circlePort_BAUGC
         (∀ x, (actualSlots S).stageProj 0 (S.boundaryOriginalMap (rpre x).val) = x.1) ∧
         (∀ x, ref x ∈ S.stageCentres 0 ∧ (dist (pre x) (ref x) < 200 * S.rho (ref x) ∧
           ‖S.circleEta (ref x) (pre x)‖ ≤ 7) ∧
-          dist (pre x) (ref x) < stageDomain_BIF Δ 0 * S.rho (ref x) ∧
+          dist (pre x) (ref x) < boundaryStageDomain Δ 0 * S.rho (ref x) ∧
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap (pre x).val) = x.1) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0),
           ∀ y ∈ (actualSlots S).stageCloudEnlarged 0,
             ‖augIntProjCLM (y - x)‖ ≤ sg * S.rho (ref ⟨x, hx⟩) / Γ →
             ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
               ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-              dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+              dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
               (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = y) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ u : ℝ²,
           ‖u - S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)‖ ≤ 2 * sg / Γ →
           ∃ q : W.pieceInterior ⊤, (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧
             ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤ 8) ∧
-            dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = u ∧
             (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) ∈
               (actualSlots S).stageCloudEnlarged 0) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
           (dist q (ref ⟨x, hx⟩) < 200 * S.rho (ref ⟨x, hx⟩) ∧ ‖S.circleEta (ref ⟨x, hx⟩) q‖ ≤
-            8) ∧ dist q (ref ⟨x, hx⟩) < stageDomain_BIF Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
+            8) ∧ dist q (ref ⟨x, hx⟩) < boundaryStageDomain Δ 0 * S.rho (ref ⟨x, hx⟩) ∧
             S.circleEta (ref ⟨x, hx⟩) q = S.circleEta (ref ⟨x, hx⟩) (pre ⟨x, hx⟩)) ∧
         (∀ x (hx : x ∈ (actualSlots S).stageCloud 0), ∀ q : W.pieceInterior ⊤,
           (actualSlots S).stageProj 0 (S.boundaryOriginalMap q.val) = x →
@@ -149,7 +149,7 @@ theorem exists_validDPThresholds_of_circlePort_BAUGC
     (hsgC2 : Sg 2 < Γ 2 ^ 3 / (125 * (sgpGraphBound + 2 * bmConst)))
     (heg : ∀ j, 0 < eg j) (heg1 : ∀ j, eg j < 1 / 100) (hegΓ : ∀ j, eg j < Γ j * Sg j / 100)
     (hν : 0 < ν) (hν3 : 3 * ν ≤ threeSplittingExclusionThreshold.{0, 0}) :
-    ∃ χ : BoundaryChainThresholds, χ.ν = ν ∧ ValidDPThresholds_BAUGC Γ Sg eg χ := by
+    ∃ χ : BoundaryChainThresholds, χ.ν = ν ∧ validBoundaryChainThresholds Γ Sg eg χ := by
   have hthr1 := threeSplittingExclusionThreshold_lt.{0, 0}
   have hν1 : ν < 1 := by linarith
   have hP0 : 0 < 16 * bmConst := by linarith [one_le_bmConst]

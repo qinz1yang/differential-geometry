@@ -318,7 +318,7 @@ private theorem real_triple (a : ℝ) (ha : 0 < a) (p : ℝ × Topology.Torus)
     metricRm04StandardAt (doubleCuspRealMetric a ha) p (0, v) (0, w) (0, t) (1, 0) = 0 := by
   have hR := mem_algebraicCurvatureTensorSubmodule.mp
     (metricRm04At_mem_algebraicCurvatureTensorSubmodule standardCuspTorusMetric p.2)
-  have hz := sectional_zero_four hR v w t
+  have hz := IsAlgCurvForm.apply_eq_zero_of_last_eq_zero hR v w t
   change metricRm04StandardAt standardCuspTorusMetric p.2 v w t 0 = 0 at hz
   have hh := metricRm04StandardAt_warpedProduct_vertical
     (DifferentialGeometry.euclideanMetric (E := ℝ)) standardCuspTorusMetric

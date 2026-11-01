@@ -1,7 +1,7 @@
 import Mathlib.Analysis.Matrix.Order
 import Mathlib.Analysis.Matrix.PosDef
 import DifferentialGeometry.Analysis.Integration.Measure.Riemannian.Invariance
-import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityComparisonC11X
+import DifferentialGeometry.Analysis.Integration.Measure.Parametric.DensityMonotonicity
 
 set_option autoImplicit false
 

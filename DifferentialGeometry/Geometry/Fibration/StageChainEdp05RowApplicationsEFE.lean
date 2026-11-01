@@ -75,9 +75,9 @@ theorem eventually_edge_bundle_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
                 C.slimFacePoints)) →
           ∃ hcpt : IsCompact (C.edgeM2 K₃ ∩
               Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}),
-            type_of% (C.edp05_row_EFE A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
+            type_of% (C.edge_compact_domain_and_corner_properties A hεr (le_trans (by norm_num) hΔ) hc hϑ hε0 hε hμ hτ
               (hσc.trans (by norm_num)) hb' hγc hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt) := by
-  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_fdc02_M1_C14Z_EFC hΔ hβ₂ hβ₂1 hΛ₀
+  obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := eventually_edge_compact_domain_of_zero_excluded hΔ hβ₂ hβ₂1 hΛ₀
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y _ _ _ _ gY hmY α hα hstand
   filter_upwards [htail w hw hww hwc Y gY hmY α hα hstand] with n hn
@@ -101,7 +101,7 @@ theorem eventually_edge_bundle_row {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
       Subtype.val '' {x : C.edgeSource | C.edgeHeight x ≤ 4 * Δ}) := by
     rw [C.toGaf02ChainE.edgePiece_eq hΔ2, hM.1]
     exact hM.2.1
-  exact ⟨hcpt, C.edp05_row_EFE A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb' hγc
+  exact ⟨hcpt, C.edge_compact_domain_and_corner_properties A hεr hΔ2 hc hϑ hε0 hε hμ hτ (hσc.trans (by norm_num)) hb' hγc
     hγc1 hβc1 K₃ D₃ hD hKs hKF hDreg hdD hcpt⟩
 
 end DifferentialGeometry.Geometry.Collapse

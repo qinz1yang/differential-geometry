@@ -340,7 +340,7 @@ private theorem restorationOrientation_inverse {E F : Type*}
   exact (Orientation.map (Fin 3) L).symm_apply_apply o
 
 omit h3 in
-theorem restorationSigned_inverse_negative
+theorem orientation_map_trans_symm_surgerySignedNormalReflection_eq_neg
     {E F : Type*} [AddCommGroup E] [Module ℝ E] [AddCommGroup F] [Module ℝ F]
     (B : E ≃ₗ[ℝ] ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ))
     (D : ((EuclideanSpace ℝ (Fin 1) × EuclideanSpace ℝ (Fin 1)) × ℝ) ≃ₗ[ℝ] F)
@@ -437,7 +437,7 @@ private theorem restorationNative_reversing
       (K.orientation.orientation (Γ.collar 0 p)) = pull (B.trans A) :=
     (restorationOrientation_comp_inverse r H.toLinearEquiv _ _ hHO).trans
       (congrArg pull hr')
-  exact hleft.trans ((restorationSigned_inverse_negative B A o).trans
+  exact hleft.trans ((orientation_map_trans_symm_surgerySignedNormalReflection_eq_neg B A o).trans
     (congrArg (fun orientation => -orientation) hright.symm))
 
 set_option backward.isDefEq.respectTransparency false in

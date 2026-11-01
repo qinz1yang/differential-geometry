@@ -6,7 +6,7 @@ open scoped BigOperators
 
 namespace DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm
 
-lemma p2_h1 {n : ℕ} (ig f : Fin n → Fin n → ℝ)
+lemma connectionSquareBlock_quadratic_term_eq {n : ℕ} (ig f : Fin n → Fin n → ℝ)
     (ga1 : Fin n → Fin n → Fin n → ℝ) (hfs : ∀ a b, f a b = f b a)
     (i j : Fin n) :
     (∑ b0, ∑ b1, ∑ b2, ∑ b3,
@@ -65,8 +65,8 @@ theorem connection_square_block_normal_form {n : ℕ} (ig f : Fin n → Fin n �
     simp only [connectionSquareBlock]
     simp (config := { maxSteps := 10000000 }) only [Finset.mul_sum, Finset.sum_mul,
       mul_sub, sub_mul, Finset.sum_sub_distrib]
-  rw [h1, p2_h1 ig f ga1 hfs i j, p2_h2 ig f ga0 ga1 i j,
-    p2_h3 ig f ga0 ga1 hfs i j, p2_h1 ig f ga0 hfs i j]
+  rw [h1, connectionSquareBlock_quadratic_term_eq ig f ga1 hfs i j, p2_h2 ig f ga0 ga1 i j,
+    p2_h3 ig f ga0 ga1 hfs i j, connectionSquareBlock_quadratic_term_eq ig f ga0 hfs i j]
   ring
 
 end DifferentialGeometry.Analysis.Spectral.DeTurckCoefficients.LieCorrectionZeroNormalForm

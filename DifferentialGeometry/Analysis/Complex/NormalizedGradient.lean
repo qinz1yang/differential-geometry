@@ -23,7 +23,7 @@ namespace DifferentialGeometry.Analysis
 def complexPowerNormalizedGradient (m : ℕ) (H : ℂ → ℝ) (w : ℂ) : ℂ →L[ℝ] ℝ :=
   (fderiv ℝ H w).comp (ContinuousLinearMap.mul ℝ ℂ ((w ^ m)⁻¹))
 
-theorem inverse_power_fderiv
+theorem hasFDerivAt_inv_pow
     (m : ℕ) {w : ℂ} (hw : w ≠ 0) :
     HasFDerivAt (fun z : ℂ => (z ^ m)⁻¹)
       ((ContinuousLinearMap.toSpanSingleton ℂ
@@ -40,7 +40,7 @@ private theorem normalized_gradient_pointwise_derivative_bound
     DifferentiableAt ℝ (complexPowerNormalizedGradient m H) w ∧
       ‖fderiv ℝ (complexPowerNormalizedGradient m H) w‖ ≤ C * ((m : ℝ) + 1) := by
   let M : ℂ → ℂ →L[ℝ] ℂ := fun z => ContinuousLinearMap.mul ℝ ℂ ((z ^ m)⁻¹)
-  have hi := inverse_power_fderiv m hw
+  have hi := hasFDerivAt_inv_pow m hw
   have hdH : DifferentiableAt ℝ (fderiv ℝ H) w :=
     (hH.fderiv_right (m := 1) (by norm_num)).differentiableAt_one
   have hdM : DifferentiableAt ℝ M w :=

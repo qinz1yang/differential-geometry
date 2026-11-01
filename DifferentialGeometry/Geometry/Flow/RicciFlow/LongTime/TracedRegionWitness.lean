@@ -238,7 +238,7 @@ theorem exists_subseq_forall_depthExtendable_of_hdistC
     ∃ σ : ℕ → ℕ, StrictMono σ ∧ ∀ T : ℝ, 0 < T → DepthExtendable Hs ts ys R σ T := by
   obtain ⟨hwC, hdC⟩ := hwitC_hderivC_of_hdistC Hs Tn aSeed ts haT hsT has p seedTrace ys R L
     hR hL hgood hwin hdistC
-  exact exists_subseq_forall_depthExtendable_P6L2 Hs ts ys R hR hRlim hsurvive hanchor0 hextend
+  exact exists_subseq_forall_depthExtendable_of_traced_region Hs ts ys R hR hRlim hsurvive hanchor0 hextend
     hr₀ hw hseed hκ ρnc hradii hkappa hPhi hpinch hε hεX hεN (Cs := 4) (qs := fun n => 4 * R n)
     (fun _ => le_rfl) hwC (Cq := 4) (qcan := fun n => 4 * R n) (fun _ => le_rfl) hdC hbcad
 

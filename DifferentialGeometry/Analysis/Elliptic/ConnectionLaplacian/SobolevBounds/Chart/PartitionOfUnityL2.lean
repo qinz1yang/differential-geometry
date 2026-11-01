@@ -154,7 +154,7 @@ lemma chartSobolevRawNormPouBridgeConstant_nonneg
     exact add_nonneg
       (chartDensitySupPou_nonneg (I := I) (M := M) g α) zero_le_one
 
-lemma sum_finset_sq_le_card_mul_sum_sq
+lemma sq_sum_le_card_mul_sum_sq
     {ι : Type*} (s : Finset ι) (f : ι → ℝ) :
     (∑ i ∈ s, f i) ^ 2 ≤ (s.card : ℝ) * ∑ i ∈ s, (f i) ^ 2 := by
   classical
@@ -228,7 +228,7 @@ private lemma normSq_le_card_mul_sum_pou_sq_mul_normSq
       rw [← Finset.sum_mul, h_sum, one_mul]
     rw [heq]
   have hCS :=
-    sum_finset_sq_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
+    sq_sum_le_card_mul_sum_sq sset (fun α => (chartAtlasPOU I M α : M → ℝ) x * v)
   have h_factor_eq : ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x * v) ^ 2 =
       ∑ α ∈ sset, ((chartAtlasPOU I M α : M → ℝ) x) ^ 2 * v ^ 2 :=
     Finset.sum_congr rfl (fun α _ => mul_pow _ _ 2)
@@ -314,7 +314,7 @@ private lemma normSq_apply_eq_pushedNormSq
   rfl
 
 omit [NeZero (Module.finrank ℝ E)] [I.Boundaryless] [BoundarylessManifold I M] in
-lemma density_pou_sq_le
+lemma chartDensity_mul_chartAtlasPOU_sq_le
     (g : SmoothRiemannianMetric I M) (α : M)
     (h_support_ne :
       (tsupport
@@ -377,7 +377,7 @@ private lemma manifold_lintegral_pou_sq_normSq_eq_zero_of_empty
     exact image_eq_zero_of_notMem_tsupport hx_notsupp
   rw [hρ_zero]; simp
 
-lemma ofReal_weighted_mul_le
+lemma ofReal_mul_le_of_mul_le_mul_right
     {a b c d : ℝ} (ha : 0 ≤ a) (hb : 0 ≤ b) (hc : 0 ≤ c)
     (h : a * b ≤ c * b) :
     ENNReal.ofReal a * ENNReal.ofReal (b * d) ≤
@@ -482,9 +482,9 @@ theorem rawTensorConnLap_L2NormSq_le_chartSobolevRawNormPou
       intro y hy
       dsimp only [Q]
       rw [← normSq_apply_eq_pushedNormSq (I := I) (M := M) g T₀ α hy]
-      exact ofReal_weighted_mul_le (Real.sqrt_nonneg _) (sq_nonneg _)
+      exact ofReal_mul_le_of_mul_le_mul_right (Real.sqrt_nonneg _) (sq_nonneg _)
         (add_nonneg (hD_nn α) zero_le_one)
-        (density_pou_sq_le (I := I) (M := M) g α h_support_ne hy)
+        (chartDensity_mul_chartAtlasPOU_sq_le (I := I) (M := M) g α h_support_ne hy)
     have hchart :
         ∫⁻ y in chartTargetEuclid (I := I) (M := M) α,
           ENNReal.ofReal (chartDensity g α (inv α y)) *

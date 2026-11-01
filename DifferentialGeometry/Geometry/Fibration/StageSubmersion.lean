@@ -28,7 +28,7 @@ namespace Gaf02Chain
 variable {P : LocalChartFamilyWithZeroCurvatureAndEdgeSections X g hmetric ρ hρ Λ β Δ σs K σc μ b s b' s' ε γc βc Lmax τ γ δ
     εr e T V vs ζ Λz} {Kj : ℕ} {Ξ Γ S eg c cw : Fin 3 → ℝ}
 
-theorem stage_submersion_circle_range_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stage_submersion_circle_range (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.toLocalChartFamily.circle.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (200 * ρ j.1))
     (hη : ‖cgpCoord P.toLocalChartFamily P.zero (.inl j) p‖ < 6) :
@@ -37,7 +37,7 @@ theorem stage_submersion_circle_range_BAS (C : Gaf02Chain P.toLocalChartPackets 
         ⊤ :=
   LinearMap.range_eq_top.mpr (C.stage_submersion_circle R j hp hη)
 
-theorem stage_submersion_edge_range_BAS (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
+theorem stage_submersion_edge_range (C : Gaf02Chain P.toLocalChartPackets Kj Ξ Γ S eg c cw)
     (R : Gaf02RoughData C) (j : P.edge.finite_centres.toFinset) {p : X}
     (hp : p ∈ ball j.1 (100 * Δ * ρ j.1)) (hη : |P.edge.coord j.1 p| < 6 * Δ)
     (ht : cgpHeight P.toLocalChartFamily p < 6 * Δ) :

@@ -29,7 +29,7 @@ open DifferentialGeometry.Analysis.Sobolev (metricComparisonDifferenceEndomorphi
   riemannianFiberNormSq_iteratedCovGrad_rsDomDomCongr_both_eq riemannianFiberNormSq_iteratedCovGrad_slotInsertEndoCc_le_endo
   tensorL2Norm_sq_toFun_eq_integral_riemannianFiberNormSq_rs)
 open DifferentialGeometry.Analysis.Sobolev.TensorHilbert
-open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp ccOperatorFieldComp_sub_right metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend ccTensor02Symm_eq_self)
+open DifferentialGeometry.Analysis.Spectral (ccOperatorFieldComp ccOperatorFieldComp_sub_right metricComparisonEndomorphismField inverseMetricDifferenceSlotCoefficient norm_iteratedCovGrad_domDomCongrSection_eq pureTrace pureTrace_split riemannianFiberNormSq_iteratedCovGrad_slotExtend_le riemannianFiberNormSq_ccTensor02Symm_zero_le_fibreSmall slotExtend ccTensor02Symm_eq_self)
 
 open DifferentialGeometry.Geometry.Connection (endoSlotZeroCcTensor slotInsertEndoCc)
 open DifferentialGeometry.RicciFlow.DeTurck.RicciLinearization
@@ -122,7 +122,7 @@ theorem covariantJetNormSq_slotInsert_symmRaiseEndo_le
         unfold covariantJetNormSq
         apply Finset.sum_congr rfl
         intro q _
-        rw [Analysis.Spectral.tensorL2Norm_iteratedCovGrad_domDomCongrSection_eq
+        rw [Analysis.Spectral.norm_iteratedCovGrad_domDomCongrSection_eq
           (I := I) (M := M) g (Equiv.swap (0 : Fin 2) 1)
           (ccTensor02Symm (I := I) (M := M) g D) q]
       _ = covariantJetNormSq (I := I) (M := M) g m D := by rw [hD]

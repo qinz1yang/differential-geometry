@@ -1,8 +1,8 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HistoryRescale
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.CanonicalLateReduction
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.KappaOnly
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6SelectionP6X
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Ch11.P6SelectedLateHIP6X2
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.SpatialCanonicalSelection
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.LateEventInteriorHamiltonIveyBlowupExclusion
 import DifferentialGeometry.Geometry.Neck.PinchingDatum
 import DifferentialGeometry.Topology.ThreeManifold.EventData
 

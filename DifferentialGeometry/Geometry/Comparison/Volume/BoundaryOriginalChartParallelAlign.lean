@@ -28,7 +28,7 @@ variable {E₁ : Type*} [NormedAddCommGroup E₁] [NormedSpace ℝ E₁]
   {M₂ : Type*} [TopologicalSpace M₂] [ChartedSpace H₂ M₂]
   [IsManifold I₂ ∞ M₂] [IsManifold I₂ 1 M₂] [T2Space M₂]
 
-theorem x124_chartTangent_cast
+theorem tangentSpace_cast_eq
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] {x y : M}
@@ -81,7 +81,7 @@ theorem partialIsometry_pullback_parallel_on_target
     if heq : Φ (γ s) = δ s then heq.symm ▸ W s else 0
   have hWvec : ∀ᶠ s in 𝓝 t, (W' s : E₂) = (W s : E₂) := by
     filter_upwards [hcurve] with s hs
-    have hval := x124_chartTangent_cast (I := I₂) (M := M₂) hs (W s)
+    have hval := tangentSpace_cast_eq (I := I₂) (M := M₂) hs (W s)
     simpa only [W', dite_eq_left hs] using
       congrArg (fun z : TangentSpace I₂ (Φ (γ s)) => (z : E₂)) hval
   have hfield : ∀ᶠ s in 𝓝 t,
@@ -101,7 +101,7 @@ theorem partialIsometry_pullback_parallel_on_target
       rw [← hinv]
       exact (isInvertible_mfderiv_partialDiffeomorph Φ
         (by simp : (∞ : WithTop ℕ∞) ≠ 0) hsource').self_apply_inverse (W s)
-    have hcast := x124_chartTangent_cast (I := I₂) (M := M₂) hpoint (W s)
+    have hcast := tangentSpace_cast_eq (I := I₂) (M := M₂) hpoint (W s)
     have hcastVec : ((hpoint.symm ▸ W s : TangentSpace I₂ (Φ (γ s))) : E₂) =
         (W s : E₂) := congrArg (fun z : TangentSpace I₂ (Φ (γ s)) => (z : E₂)) hcast
     have hfield0 : mfderiv I₁ I₂ Φ (γ s) (V s) = W' s := by

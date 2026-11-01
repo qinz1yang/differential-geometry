@@ -423,7 +423,7 @@ private theorem punctureCollar_source {M : Type u} [TopologicalSpace M]
       (collarAmbient c).source
     rw [collarAmbient_source]
     change ‖(planarCollar.{u} 2 (Or.inl rfl) (1 : Fin 2) (p.1⁻¹, p.2)).val.down‖ < 3 / 4
-    rw [CompactSurface.puncturePlanarCollar_val _ hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
+    rw [CompactSurface.puncturePlanarCollar_apply_val _ hp, norm_smul, Real.norm_eq_abs, Circle.norm_coe]
     have hn := p.2.property
     change p.2.val 0 < 1 at hp
     rw [abs_of_nonneg (by linarith : 0 ≤ (1 / 2 + p.2.val 0 / 4 : ℝ))]
@@ -450,7 +450,7 @@ private theorem punctureCollar_val {M : Type u} [TopologicalSpace M]
   rw [collarAmbient_apply]
   congr 2
   apply ULift.ext
-  rw [doubledPlane_down, CompactSurface.puncturePlanarCollar_val _ hp, smul_smul]
+  rw [doubledPlane_down, CompactSurface.puncturePlanarCollar_apply_val _ hp, smul_smul]
   congr 1
   ring
 

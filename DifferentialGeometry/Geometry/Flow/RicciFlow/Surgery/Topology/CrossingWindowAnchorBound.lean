@@ -61,7 +61,7 @@ theorem lt_ofReal_div_of_ofReal_mul_lt {a b : ℝ} (ha : 0 < a) {d : ENNReal}
   rw [lt_div_iff₀ ha]
   linarith
 
-theorem depth_schedule_facts {T : ℝ} (hT : 0 < T) :
+theorem depth_schedule_pos_monotone_cofinal {T : ℝ} (hT : 0 < T) :
     (∀ k : ℕ, 0 < T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) ∧
     (∀ k : ℕ, T * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) < T) ∧
     (∀ k : ℕ, 0 < ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
@@ -585,7 +585,7 @@ theorem exists_subseq_windowAnchorBound_of_depthExtendable
   have hts : ∀ n, t n < s n := fun n => (hbad n).2.2.1.trans (hsliver n).2.1
   have hRpos : ∀ n, 0 < (G n).flow.scalar (t n) (y n) := fun n =>
     (lt_of_lt_of_le (by positivity) (hq n).1).trans (hbad n).2.2.2.1
-  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_facts hT
+  obtain ⟨hτs0, hτsT, hc0, hcτ, hcmono, hcex⟩ := depth_schedule_pos_monotone_cofinal hT
   have hcT' : ∀ k : ℕ, ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *
       (Tstar * ((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ)) < Tstar := fun k => (hcτ k).trans (hτsT k)
   have hcT : ∀ s ∈ Ioc (-Tstar) 0, ∃ k : ℕ, -(((k + 1 : ℕ) : ℝ) / ((k + 2 : ℕ) : ℝ) *

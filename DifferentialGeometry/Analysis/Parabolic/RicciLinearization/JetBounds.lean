@@ -44,7 +44,7 @@ variable
 private local instance : CompleteSpace E := FiniteDimensional.complete ℝ E
 
 omit [NeZero (Module.finrank ℝ E)] [BoundarylessManifold I M] in
-theorem jet_two
+theorem sum_iteratedCovGrad_norm_sq_two_smul
     (g : SmoothRiemannianMetric I M) (r s n : ℕ)
     (W : SmoothCcTensor g r s) :
     (∑ j ∈ Finset.range n,
@@ -318,7 +318,7 @@ private theorem jet_add2
       simp only [mul_add, Finset.sum_add_distrib, Finset.mul_sum]
     _ ≤ 2 * (4 * a ^ 2 + b ^ 2) := by gcongr
 
-theorem app_h1h2_j1
+theorem ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -345,7 +345,7 @@ theorem app_h1h2_j1
     iteratedCovGrad_zero, iteratedCovGrad_succ]
   simpa only [Nat.add_zero] using hsquare
 
-theorem app_h2h1_j1
+theorem ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (hDim : Module.finrank ℝ E = 3)
     (g : SmoothRiemannianMetric I M) (p r c : ℕ) :
     ∃ C : ℝ, 0 ≤ C ∧
@@ -1899,9 +1899,9 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
     (I := I) (M := M) hDim g₀ 0 3 1
   obtain ⟨Ci, hCi, hiprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 3 1
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
+  obtain ⟨Cn, hCn, hnprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (I := I) (M := M) hDim g₀ 2 1 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
+  obtain ⟨Co, hCo, hoprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Vb : ℝ → ℝ → ℝ := fun R A => Cv * Bt1 R * (4 * A)
@@ -2029,7 +2029,7 @@ theorem lieCorrectionZeroVectorBundleField_h1_bound
         (2 : ℝ) • Out := by
     rw [hOut_field]
     dsimp only [T2, Ks, lieCorrectionZeroVectorBundleField]
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 Out
+  have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 Out
   rw [hfield, htwo]
   change 4 * (∑ i ∈ Finset.range 2,
       ‖iteratedCovGrad (I := I) g₀ 2 2 i Out‖ ^ 2) ≤ (B R A) ^ 2
@@ -2069,11 +2069,11 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
   obtain ⟨BK, hBK, hkbg⟩ := kappaBackground_h1 (I := I) (M := M) hDim g₀ gB
   obtain ⟨Cq, hCq, hqprod⟩ := operator_field_composition_h2_h2_to_h2_bound
     (I := I) (M := M) hDim g₀ 2 5 3
-  obtain ⟨Cn, hCn, hnprod⟩ := app_h1h2_j1
+  obtain ⟨Cn, hCn, hnprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h1_h2
     (I := I) (M := M) hDim g₀ 2 3 6
-  obtain ⟨Cm, hCm, hmprod⟩ := app_h2h1_j1
+  obtain ⟨Cm, hCm, hmprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 6 4
-  obtain ⟨Co, hCo, hoprod⟩ := app_h2h1_j1
+  obtain ⟨Co, hCo, hoprod⟩ := ccOperatorFieldComp_covariantJet_bound_of_h2_h1
     (I := I) (M := M) hDim g₀ 2 4 2
   let sf : ℕ → ℝ := fun w => Real.sqrt ((Module.finrank ℝ E : ℝ) ^ w)
   let Qb : ℝ → ℝ → ℝ := fun R A => Cq * Bt3 R * (sf 2 * (4 * A))
@@ -2207,7 +2207,7 @@ theorem lieCorrectionZeroMixedConnectionField_h1_bound
     rw [hOa_field, hOb'_field]
   have hsum := jet_sum2 (I := I) (M := M) g₀ 2 2 2 Oa Ob'
     (Ob R A) (Ob R A) hOa hOb'
-  have htwo := jet_two (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
+  have htwo := sum_iteratedCovGrad_norm_sq_two_smul (I := I) (M := M) g₀ 2 2 2 (Oa + Ob')
   calc
     _ = 4 * (∑ i ∈ Finset.range 2,
         ‖iteratedCovGrad (I := I) g₀ 2 2 i (Oa + Ob')‖ ^ 2) :=

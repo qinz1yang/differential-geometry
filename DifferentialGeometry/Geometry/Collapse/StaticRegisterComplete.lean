@@ -1,4 +1,4 @@
-import DifferentialGeometry.Geometry.Collapse.StaticRegisterV4Endpoint
+import DifferentialGeometry.Geometry.Collapse.StaticRegisterEdgeModel
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterGram
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterRawDelta
 import DifferentialGeometry.Geometry.Collapse.StaticRegisterStaged

@@ -78,7 +78,7 @@ theorem nonempty_homeomorph_circleLevel_circle (P : LocalChartPackets X g hmetri
       x ∈ @ball X mR.toPseudoMetricSpace c.center 200 := by
     intro x
     rw [hc]
-    exact (mem_ball_rescale_iff_FPRE (m := mX) hr (k := 200)).symm
+    exact (mem_ball_rescale_iff (m := mX) hr (k := 200)).symm
   let _ := regularFiberChartedSpace (diskPreimageMap (ball c.center 200) isOpen_ball c.coord
       c.contMDiffOn_coord.continuousOn 100) ⟨a, hz⟩
     (contMDiff_diskPreimageMap isOpen_ball c.contMDiffOn_coord 100)

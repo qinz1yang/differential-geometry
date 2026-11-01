@@ -246,7 +246,7 @@ local instance compactScalarConvergenceTopSucc :
   change IsManifold I ∞ M
   infer_instance
 
-theorem compactScalar_diagonal_sum {Idx : Type*} [Fintype Idx]
+theorem sum_diagonalInvMetric_mul {Idx : Type*} [Fintype Idx]
     [DecidableEq Idx] (mu : Idx → ℝ) (i : Idx) (f : Idx → ℝ) :
     (∑ j, diagonalInvMetric mu i j * f j) = mu i * f i := by
   simp [diagonalInvMetric]
@@ -261,10 +261,10 @@ private theorem compactScalar_trace_diagonal {Idx : Type*} [Fintype Idx]
       (metricRicciAt (I := I) g x)]
   refine Finset.sum_congr rfl fun i _ => ?_
   simp_rw [metricRicciAt_apply_eq_ricciTensor]
-  exact compactScalar_diagonal_sum mu i (fun j => ricciTensor (I := I) g x (b i) (b j))
+  exact sum_diagonalInvMetric_mul mu i (fun j => ricciTensor (I := I) g x (b i) (b j))
 
 omit [BoundarylessManifold I M] in
-theorem compactScalar_equivalent_two
+theorem metricUniformEquivalentOn_singleton_two_of_metricDerivNorm_le
     (g h : SmoothRiemannianMetric I M) (x : M) {delta : ℝ}
     (hsmall : (Module.finrank ℝ E : ℝ) * delta ≤ 1 / 2)
     (hzero : metricDerivNorm (I := I) 0 h g g x ≤ delta) :
@@ -286,7 +286,7 @@ theorem compactScalar_equivalent_two
   exact ht
 
 omit [BoundarylessManifold I M] in
-theorem compactScalar_derivNorm_succ
+theorem metricDerivNorm_succ_eq_metricCovDerivNorm
     (g h : SmoothRiemannianMetric I M) (x : M) (a : ℕ) :
     metricDerivNorm (I := I) (a + 1) h g g x =
       metricCovDerivNorm (I := I) (a + 1) h g x := by
@@ -308,10 +308,10 @@ private theorem compactScalar_ricci_unit_difference
   obtain ⟨b, hb⟩ := exists_orthonormal_basis (I := I) g x
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
   have h1 : metricCovDerivNorm (I := I) 1 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 0]
+    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 0]
     exact hjet 1 (by norm_num)
   have h2 : metricCovDerivNorm (I := I) 2 h g x ≤ delta := by
-    rw [← compactScalar_derivNorm_succ g h x 1]
+    rw [← metricDerivNorm_succ_eq_metricCovDerivNorm g h x 1]
     exact hjet 2 (by norm_num)
   have hsplit : ricciTensor (I := I) h x v v - ricciTensor (I := I) g x v v =
       ∑ i : Fin (Module.finrank ℝ (TangentSpace I x)),
@@ -360,7 +360,7 @@ theorem metricScalar_difference_le_relative_two_jets
   let n : ℝ := Module.finrank ℝ E
   have hn : 0 ≤ n := Nat.cast_nonneg _
   have hdim : Module.finrank ℝ (TangentSpace I x) = Module.finrank ℝ E := rfl
-  have heq := compactScalar_equivalent_two g h x hsmall (hjet 0 (by norm_num))
+  have heq := metricUniformEquivalentOn_singleton_two_of_metricDerivNorm_le g h x hsmall (hjet 0 (by norm_num))
   obtain ⟨mu, b, hginv, hhinv, hmu0, hmu2⟩ :=
     exists_diagInv_of_metricUniformEquivalentOn (I := I) heq (Set.mem_singleton x)
   have hgi : MetricInverseInBasis (I := I) g x b
@@ -369,7 +369,7 @@ theorem metricScalar_difference_le_relative_two_jets
   have hb (i j : Fin (Module.finrank ℝ (TangentSpace I x))) :
       g.inner x (b i) (b j) = if i = j then (1 : ℝ) else 0 := by
     have ht := (hgi i j).1
-    rw [compactScalar_diagonal_sum] at ht
+    rw [sum_diagonalInvMetric_mul] at ht
     simpa using ht
   have hbii (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       g.inner x (b i) (b i) = 1 := by
@@ -377,7 +377,7 @@ theorem metricScalar_difference_le_relative_two_jets
   have hmu (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       mu i * h.inner x (b i) (b i) = 1 := by
     have ht := (hhi i i).1
-    rw [compactScalar_diagonal_sum] at ht
+    rw [sum_diagonalInvMetric_mul] at ht
     simpa using ht
   have hmuerr (i : Fin (Module.finrank ℝ (TangentSpace I x))) :
       |mu i - 1| ≤ 2 * n * delta := by

@@ -30,8 +30,8 @@ theorem posOr_eq {x : ℝ} (h : 0 < x) : posOr x = x := by
 def closedβV3 (β₁ : ℝ) (ex : ClosedExclusions) (n : ℕ) : ℝ :=
   if n = 1 then β₁ else if n = 2 then ex.β₂ else if n = 3 then ex.β₃ else 0
 
-theorem ClosedRegisterV2.β_eq_closedβV3 {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    (R : ClosedRegisterV2 D T) : R.β = closedβV3 R.later.split.β₁ R.later.excl :=
+theorem ClosedCollapseRegister.β_eq_closedβV3 {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (R : ClosedCollapseRegister D T) : R.β = closedβV3 R.later.split.β₁ R.later.excl :=
   rfl
 
 theorem boundaryDerivativeConstant_pos {A : ℝ → ℝ} {K : ℕ} (hA : ∀ x, 0 < x → 0 < A x)
@@ -42,8 +42,8 @@ theorem boundaryDerivativeConstant_pos {A : ℝ → ℝ} {K : ℕ} (hA : ∀ x, 
     ((max 1 C) ^ (k + 2))⁻¹) h0)
   exact mul_pos (hA _ (by positivity)) (by positivity)
 
-structure PartialClosedFamilyInstanceV2 (K : ℕ) {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    (R : ClosedRegisterV2 D T) {W : CompactCarrier.{u}}
+structure PartialClosedZeroCurvatureFamily (K : ℕ) {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    (R : ClosedCollapseRegister D T) {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} (M : ClosedModel W g) (δ εr Λz : ℝ) where
   ρ : M.X → ℝ
   ρ_pos : ∀ p, 0 < ρ p
@@ -55,29 +55,29 @@ structure PartialClosedFamilyInstanceV2 (K : ℕ) {D : ClosedEarlyData} {T : Clo
     R.later.Lmax R.later.err.bd.τ R.later.circle.γ δ εr R.later.err.co.e₀ R.later.split.T₀
     R.later.split.V R.later.err.co.ve R.later.err.co.ζ Λz
 
-def ClosedFamilyInstanceV2.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedThresholdsV2 D}
-    {R : ClosedRegisterV2 D T} {W : CompactCarrier.{u}}
+def WitnessedClosedFamilyInstance.toPartial {K : ℕ} {D : ClosedEarlyData} {T : ClosedCollapseThresholds D}
+    {R : ClosedCollapseRegister D T} {W : CompactCarrier.{u}}
     {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
-    (F : ClosedFamilyInstanceV2 K R M δ εr Λz) : PartialClosedFamilyInstanceV2 K R M δ εr Λz :=
+    (F : WitnessedClosedFamilyInstance K R M δ εr Λz) : PartialClosedZeroCurvatureFamily K R M δ εr Λz :=
   ⟨F.ρ, F.ρ_pos, F.ρ_bounds, F.family⟩
 
-def PartialClosedFamilyOnTailV2 (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
+def partialClosedZeroCurvatureFamilyOnTail (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
-    {T : ClosedThresholdsV2 D} (R : ClosedRegisterV2 D T) (εr δ' Λz : ℝ) : Prop :=
+    {T : ClosedCollapseThresholds D} (R : ClosedCollapseRegister D T) (εr δ' Λz : ℝ) : Prop :=
   0 < εr ∧ εr < 1 / 4 ∧ εr < R.later.err.co.ε₀ ∧ 0 < δ' ∧ 0 < Λz ∧
     20 * Λz ≤ T.T₀Low R.stage R.later.circle R.later.excl R.later.err R.later.scale
       R.later.split.b R.later.split.β₁ ∧
     ∃ δ : ℝ, 0 < δ ∧ δ < δ' ∧ ∀ m, R.later.tail ≤ m → ∃ M : ClosedModel (Wseq m) (gseq m),
-      Nonempty (PartialClosedFamilyInstanceV2 K R M δ εr Λz) ∧
+      Nonempty (PartialClosedZeroCurvatureFamily K R M δ εr Λz) ∧
         Lc09Out R.later.err.σcol R.later.scale.Λ R.later.scale.w M ∧ Lc18ExclusionOut R M
 
 def closedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier) {D : ClosedEarlyData}
-    (T : ClosedThresholdsV2 D) : Prop :=
-  ∃ εrF δ'F ΛzF : ClosedStage D → ClosedCircleRequestsV2 → ClosedExclusions → ClosedErrorsV2 →
+    (T : ClosedCollapseThresholds D) : Prop :=
+  ∃ εrF δ'F ΛzF : ClosedStage D → ClosedCircleParameters → ClosedExclusions → ClosedErrorParameters →
       ClosedScales → ℝ → ℝ → ℝ,
-    ∀ R : ClosedRegisterV2 D T,
-      PartialClosedFamilyOnTailV2 K Wseq gseq R
+    ∀ R : ClosedCollapseRegister D T,
+      partialClosedZeroCurvatureFamilyOnTail K Wseq gseq R
         (εrF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
         (δ'F R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
@@ -85,24 +85,24 @@ def closedFamilyAt (K : ℕ) (Wseq : ℕ → CompactCarrier.{u})
         (ΛzF R.stage R.later.circle R.later.excl R.later.err R.later.scale R.later.split.b
           R.later.split.β₁)
 
-theorem ClosedFamilyAtV2.toPartial {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
+theorem witnessedClosedFamilyAt.toPartial {K : ℕ} {Wseq : ℕ → CompactCarrier.{u}}
     {gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier} {D : ClosedEarlyData}
-    {T : ClosedThresholdsV2 D} (h : ClosedFamilyAtV2 K Wseq gseq T) :
+    {T : ClosedCollapseThresholds D} (h : witnessedClosedFamilyAt K Wseq gseq T) :
     closedFamilyAt K Wseq gseq T := by
   obtain ⟨εrF, δ'F, ΛzF, h⟩ := h
   refine ⟨εrF, δ'F, ΛzF, fun R => ?_⟩
   obtain ⟨h1, h2, h3, h4, h5, h6, δ, hδ, hδδ', ht⟩ := h R
   exact ⟨h1, h2, h3, h4, h5, h6, δ, hδ, hδδ', fun m hm =>
-    (ht m hm).imp fun _ hM => ⟨hM.1.map ClosedFamilyInstanceV2.toPartial, hM.2⟩⟩
+    (ht m hm).imp fun _ hM => ⟨hM.1.map WitnessedClosedFamilyInstance.toPartial, hM.2⟩⟩
 
-structure ClosedStrategyRefines {D : ClosedEarlyData} (T U : ClosedThresholdsV2 D) : Prop where
+structure ClosedStrategyRefines {D : ClosedEarlyData} (T U : ClosedCollapseThresholds D) : Prop where
   Nb_eq : T.Nb = U.Nb
   cw_eq : T.cw = U.cw
   I₁_eq : T.I₁ = U.I₁
   LmaxLow_eq : T.LmaxLow = U.LmaxLow
   endpointUp_eq : T.endpointUp = U.endpointUp
   circleUp_le : ∀ st θs θe θ₂, T.circleUp st θs θe θ₂ ≤ U.circleUp st θs θe θ₂
-  lc18_le : T.lc18 ≤ U.lc18
+  threeSplittingExclusionBound_le : T.lc18 ≤ U.lc18
   β₂Up_le : ∀ st ci β₃, T.β₂Up st ci β₃ ≤ U.β₂Up st ci β₃
   ΔLow_ge : ∀ st ci β₃ β₂, U.ΔLow st ci β₃ β₂ ≤ T.ΔLow st ci β₃ β₂
   errorsUp_le : ∀ st ci ex, T.errorsUp st ci ex ≤ U.errorsUp st ci ex

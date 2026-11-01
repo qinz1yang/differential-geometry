@@ -161,7 +161,7 @@ private theorem intrinsicJacobiJets_le_of_curvature_bounds
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        launch_speed_le (I := I) P p u a ha hr hD hu
+        sqrt_inner_add_smul_le (I := I) P p u a ha hr hD hu
       have hpair :=
         intrinsic_jacobi_jet_pair_le_of_local (I := I) P hcomplete hconn p
           (C0 := C 0) (U := U) (eps := 0) (delta := D) (A := A)
@@ -275,7 +275,7 @@ private theorem intrinsicJacobiJets_le_of_curvature_bounds
       have hspeed :
           Real.sqrt
               (P.metric.inner p (u + r • a) (u + r • a)) <= U :=
-        launch_speed_le (I := I) P p u a ha hr hD hu
+        sqrt_inner_add_smul_le (I := I) P p u a ha hr hD hu
       have hprev := ih (by omega) a b ha hb r hr
       have hself := ih (by omega) a a ha ha r hr
       have hcap : 0 <= jacobiJetBound C U D n :=

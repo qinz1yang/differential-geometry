@@ -13,7 +13,7 @@ namespace DifferentialGeometry.Geometry.FlatSurface
 
 local notation "E3" => EuclideanSpace ℝ (Fin 3)
 
-theorem affineTranslationModule_linear_map_eq
+theorem affineTranslationModule_map_linearIsometryEquiv_eq
     (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3)) (b : Basis (Fin 3) ℝ E3)
     (hb : Submodule.span ℤ (Set.range b) = affineTranslationModule G) (γ : G) :
     Submodule.map (γ.val.linearIsometryEquiv.toLinearMap.restrictScalars ℤ)
@@ -51,6 +51,6 @@ theorem affineFree_trace_cases (G : Subgroup (E3 ≃ᵃⁱ[ℝ] E3))
   have _ := instH
   have _ := hfree
   exact DifferentialGeometry.Geometry.EuclideanAffine.trace_cases_of_lattice
-    γ.val.linearIsometryEquiv b (affineTranslationModule_linear_map_eq G b hb γ) hpos
+    γ.val.linearIsometryEquiv b (affineTranslationModule_map_linearIsometryEquiv_eq G b hb γ) hpos
 
 end DifferentialGeometry.Geometry.FlatSurface

@@ -296,7 +296,7 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E_U)
       (V := U) (n := (⊤ : ℕ∞)) x w
-    have hV_diff := HomConnectionGen.vec_section_mdiff I M V_field x
+    have hV_diff := HomConnectionGen.mdifferentiableAt_tangentSection I M V_field x
     have hY_diff := u_section_mdiff I M E_U U Y x
     rw [show (v : TangentSpace I x) = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : U x) = (Y : Π x : M, U x) x from hYx.symm]
@@ -329,7 +329,7 @@ private theorem homBundleCovariantDerivativeFun_isCovOn
       (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
     obtain ⟨Y, hYx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E_U)
       (V := U) (n := (⊤ : ℕ∞)) x w
-    have hV_diff := HomConnectionGen.vec_section_mdiff I M V_field x
+    have hV_diff := HomConnectionGen.mdifferentiableAt_tangentSection I M V_field x
     have hY_diff := u_section_mdiff I M E_U U Y x
     rw [show (v : TangentSpace I x) = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
     rw [show (w : U x) = (Y : Π x : M, U x) x from hYx.symm]
@@ -407,14 +407,14 @@ private theorem homBundleCovariantDerivative_section_smooth
   intro Z
   have hτZ_section : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun y => TotalSpace.mk' F (E := V) y (τ y (Z y))) :=
-    HomConnectionGen.contMDiff_hom_apply_section I M E_U U F V τ Z
+    HomConnectionGen.contMDiff_homBundleSection_apply I M E_U U F V τ Z
   let τZ : Cₛ^∞⟮I; F, V⟯ := ⟨fun y => τ y (Z y), hτZ_section⟩
   have h_first : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x (cov_V τZ x (Y x))) :=
-    HomConnectionGen.contMDiff_cov_U_apply_section I M F V cov_V Y τZ
+    HomConnectionGen.contMDiff_covariantDerivative_apply_section I M F V cov_V Y τZ
   have h_covUZY : ContMDiff I (I.prod 𝓘(ℝ, E_U)) ∞
       (fun x => TotalSpace.mk' E_U (E := U) x (cov_U Z x (Y x))) :=
-    HomConnectionGen.contMDiff_cov_U_apply_section I M E_U U cov_U Y Z
+    HomConnectionGen.contMDiff_covariantDerivative_apply_section I M E_U U cov_U Y Z
   have h_second : ContMDiff I (I.prod 𝓘(ℝ, F)) ∞
       (fun x => TotalSpace.mk' F (E := V) x (τ x (cov_U Z x (Y x)))) :=
     ContMDiff.clm_bundle_apply (b := id) τ.contMDiff h_covUZY
@@ -423,7 +423,7 @@ private theorem homBundleCovariantDerivative_section_smooth
       cov_V τZ x (Y x) - τ x (cov_U Z x (Y x)) := by
     intro x
     have hτ_diff := hom_section_mdiff I M E_U U F V τ x
-    have hY_diff := HomConnectionGen.vec_section_mdiff I M Y x
+    have hY_diff := HomConnectionGen.mdifferentiableAt_tangentSection I M Y x
     have hZ_diff := u_section_mdiff I M E_U U Z x
     exact homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ
       hτ_diff hY_diff hZ_diff
@@ -475,7 +475,7 @@ theorem homBundleCovariantDerivative_apply
   obtain ⟨V_field, hVx⟩ := ContMDiffSection.exists_eq_at (I := I) (F := E)
     (V := (TangentSpace I : M → Type _)) (n := (⊤ : ℕ∞)) x v
   have hτ_diff := hom_section_mdiff I M E_U U F V τ x
-  have hV_diff := HomConnectionGen.vec_section_mdiff I M V_field x
+  have hV_diff := HomConnectionGen.mdifferentiableAt_tangentSection I M V_field x
   have hY_diff := u_section_mdiff I M E_U U Y x
   rw [show v = (V_field : Π x : M, TangentSpace I x) x from hVx.symm]
   rw [homBundleCovariantDerivativeFun_apply I M E_U U F V cov_U cov_V τ

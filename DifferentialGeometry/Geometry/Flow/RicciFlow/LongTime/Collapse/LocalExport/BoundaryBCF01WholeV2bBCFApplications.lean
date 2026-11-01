@@ -78,7 +78,7 @@ theorem exists_boundaryGeometricExports74
   have hn' : 1140 * Δ ≤ 35 * (n : ℝ) := by linarith
   have hβ2' : β 2 < 1 / 1000000 := by linarith
   have hγ34 : γ ≤ 3 / 4 := by linarith
-  obtain ⟨Bs, WF, Z, Kc, -⟩ := C.exists_bcf01_of_A4_BCF hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε
+  obtain ⟨Bs, WF, Z, Kc, -⟩ := C.exists_boundary_compact_slim_choice_with_cusp_front hβ2 hγ hd hK hn hμ hτ hσc hbA hC hε0 hε
     hγc hγc1 hβc1 hεr he hrd hrd4 hrdc hprem hθ
   obtain ⟨er, her⟩ := hG4 Bs WF Z Kc
   let dec : BoundaryDecompositionV2b C.toChain :=

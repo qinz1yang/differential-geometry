@@ -76,7 +76,7 @@ variable {K : ℕ} {T : ClosedStaticThresholds (earlyDataShared K)}
   {g : SmoothRiemannianMetric W.model W.Carrier} {M : ClosedModel W g} {δ εr Λz : ℝ}
 
 theorem zero_end_face74 (S : ClosedChainEZRowsSource K R M δ εr Λz)
-    (zero : ZSP02SmoothExit74 S) {n : ℕ} {E : BoundaryTori W n} {Cu : CuspCores W E}
+    (zero : ZeroDomainExit S) {n : ℕ} {E : BoundaryTori W n} {Cu : CuspCores W E}
     (hεr : εr < 1 / 2) {y : ClosedBlock74 S} (hy : y ∈ S.chain.slimFacePoints)
     (hs : IsPreconnected (M.ψ '' (S.chain.slimMap ⁻¹' {y})))
     (hne : (M.ψ '' (S.chain.slimMap ⁻¹' {y})).Nonempty) :

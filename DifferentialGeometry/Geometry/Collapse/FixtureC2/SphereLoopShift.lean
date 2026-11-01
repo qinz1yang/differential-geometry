@@ -141,13 +141,13 @@ theorem loopCoverS_isCoveringMap (ℓ a : ℝ) (hℓ : 0 < ℓ) :
     cylinderMetricComplete (loopCoverS_isLocalDiffeomorph ℓ a hℓ)
     (loopCoverS_inner ℓ a hℓ)
 
-theorem loopCoverS_eq_iff_FXC2 {ℓ : ℝ} (a : ℝ) (hℓ : 0 < ℓ) {x y : sphereCylinder} :
+theorem loopCoverS_eq_iff {ℓ : ℝ} (a : ℝ) (hℓ : 0 < ℓ) {x y : sphereCylinder} :
     loopCoverS ℓ a x = loopCoverS ℓ a y ↔ x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := by
   change (x.1, circleCoverS ℓ a x.2) = (y.1, circleCoverS ℓ a y.2) ↔ _
   rw [Prod.mk.injEq]
   refine and_congr_right fun _ => ?_
   change (((x.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) = (((y.2 + a) / ℓ : ℝ) : AddCircle (1 : ℝ)) ↔ _
-  rw [coe_eq_coe_iff_FXC2]
+  rw [addCircle_coe_eq_coe_iff]
   refine exists_congr fun n => ?_
   constructor
   · intro h
@@ -175,7 +175,7 @@ theorem loopDist_le_cylS (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
   exact ENNReal.toReal_le_of_le_ofReal dist_nonneg h
 
 
-theorem loopDist_eq_iInf_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+theorem loopDist_eq_iInf (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
       ⨅ y' : {y' : sphereCylinder // loopCoverS ℓ a y' = loopCoverS ℓ a y},
         dist x y'.val := by
@@ -202,7 +202,7 @@ theorem loopDist_eq_iInf_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylind
       (loopCoverS ℓ a x) (loopCoverS ℓ a y)
     exact (ENNReal.ofReal_le_iff_le_toReal hfin).mp h
 
-theorem loopDist_eq_iInf_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+theorem loopDist_eq_iInf_round (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
       ⨅ n : ℤ, Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2) := by
   have hdistX : ∀ x y : sphereCylinder, dist x y =
@@ -212,22 +212,22 @@ theorem loopDist_eq_iInf_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphere
     congr 1
     ring
   have hcover : ∀ x y : sphereCylinder, loopCoverS ℓ a x = loopCoverS ℓ a y ↔
-      x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := fun x y => loopCoverS_eq_iff_FXC2 a hℓ
+      x.1 = y.1 ∧ ∃ n : ℤ, y.2 = x.2 + n * ℓ := fun x y => loopCoverS_eq_iff a hℓ
   have hdist : ∀ x y : sphereCylinder,
       loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
         ⨅ y' : {y' : sphereCylinder //
           loopCoverS ℓ a y' = loopCoverS ℓ a y}, dist x y'.val :=
-    loopDist_eq_iInf_FXC2 ℓ a hℓ
+    loopDist_eq_iInf ℓ a hℓ
   have h := dist_eq_iInf_of_covering_cylinder (l := ℓ) hℓ
     (dZ := sphereDist) (dY := loopDist ℓ hℓ)
     (fst := Prod.fst) (snd := Prod.snd) (mk := Prod.mk) (cover := loopCoverS ℓ a)
     (fun _ _ => rfl) (fun _ _ => rfl) (fun _ => rfl) hdistX hcover hdist x y
   simpa only [Prod.fst, Prod.snd] using h
 
-theorem loopDist_eq_cylS_of_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
+theorem loopDist_eq_cylS_of_round (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder) :
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) =
       dist x (y.1, y.2 + round ((x.2 - y.2) / ℓ) * ℓ) := by
-  rw [loopDist_eq_iInf_round_FXC2 ℓ a hℓ x y]
+  rw [loopDist_eq_iInf_round ℓ a hℓ x y]
   have hbdd : BddBelow (Set.range fun n : ℤ =>
       Real.sqrt (sphereDist x.1 y.1 ^ 2 + (x.2 - y.2 - n * ℓ) ^ 2)) :=
     ⟨0, by rintro _ ⟨n, rfl⟩; exact Real.sqrt_nonneg _⟩
@@ -248,7 +248,7 @@ theorem loopDist_eq_cylS_of_round_FXC2 (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sph
 theorem loopDist_eq_cylS_of_close (ℓ a : ℝ) (hℓ : 0 < ℓ) (x y : sphereCylinder)
     (hxy : |x.2 - y.2| ≤ ℓ / 2) :
     loopDist ℓ hℓ (loopCoverS ℓ a x) (loopCoverS ℓ a y) = dist x y := by
-  rw [loopDist_eq_iInf_round_FXC2 ℓ a hℓ x y]
+  rw [loopDist_eq_iInf_round ℓ a hℓ x y]
   have hmin : ∀ n : ℤ, (x.2 - y.2) ^ 2 ≤ (x.2 - y.2 - n * ℓ) ^ 2 :=
     fun n => sq_le_sq_sub_int ℓ (x.2 - y.2) hℓ hxy n
   have hbdd : BddBelow (Set.range fun n : ℤ =>

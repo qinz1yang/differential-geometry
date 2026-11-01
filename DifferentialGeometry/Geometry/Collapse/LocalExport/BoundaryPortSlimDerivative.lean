@@ -225,7 +225,7 @@ theorem SlimCentreOn.test_phys {β₁ : ℝ} {j : X} (S : SlimCentreOn X g hmetr
   have hg : intrinsicGeodesic gR hnR x ((ρ j / d) • v) (dist x y) = y := hgeo _ _ hct
   exact P.test x hxR y hyR hxyR _ hw hg
 
-theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ}
+theorem exists_slimRawCoord_displacement (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100)) {i : X}
     (hi : i ∈ S.centres) {x : X} (hx : x ∈ ball i (95 / 100 * (1000000 * Δ) * ρ i)) {a : ℝ}
     (ha : a = 1 ∨ a = -1) :
@@ -257,7 +257,7 @@ theorem sgp03_reference_lift_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β 
   have hxs : dist (F x) ystar = 10 * (1000000 * Δ) := by
     have he : F x = WithLp.toLp 2 ((F x).fst, (F x).snd) := rfl
     calc dist (F x) ystar = dist (WithLp.toLp 2 ((F x).fst, (F x).snd)) ystar := by rw [← he]
-      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_same_snd_KA2 _ _ _
+      _ = dist (F x).fst ((F x).fst + 10 * (1000000 * Δ) * a) := DifferentialGeometry.Geometry.Collapse.dist_toLp_eq_dist_of_same_snd _ _ _
       _ = 10 * (1000000 * Δ) := by
         rw [Real.dist_eq, sub_add_cancel_left, abs_neg, abs_mul, haabs, mul_one,
           abs_of_pos (by positivity)]
@@ -323,7 +323,7 @@ theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U
   have hji : ρ j < 101 / 100 * ρ i := by
     rw [div_lt_iff₀ hri] at hs2
     linarith only [hs2]
-  obtain ⟨y, hy21, hdxy, hay⟩ := sgp03_reference_lift_SGP2_BAUGP S hΔ hδ1 hβ hi hxi ha
+  obtain ⟨y, hy21, hdxy, hay⟩ := exists_slimRawCoord_displacement S hΔ hδ1 hβ hi hxi ha
   obtain ⟨v, hvv, hgeo⟩ := exists_rescaled_minimizing_geodesic g hmetric x y
   set d := dist x y with hd
   set r := (ρ i)⁻¹ * d with hr
@@ -450,7 +450,7 @@ theorem coordinate_derivative (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U
       (2 * ε + 12 * Real.sqrt ε) * Real.sqrt ((ρ i)⁻¹ ^ 2 * g.inner x w w) := key
   exact key'.trans (mul_le_mul_of_nonneg_right hεθ (Real.sqrt_nonneg _))
 
-theorem sgp03_model_support_SGP2_BAUGP (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ E vs : ℝ}
+theorem mem_slim_ball_of_slimCutoffProfile_ne_zero (S : SlimFamilyOn X g hmetric ρ hρ β Δ σs K U₁ U₂) {δ E vs : ℝ}
     (hΔ : 1 ≤ Δ) (hδ1 : δ < 1) (hβ : β 1 ≤ min (1 / (1000 * (1000000 * Δ))) (δ / 100))
     {i j : X} (hi : i ∈ S.centres) (hj : j ∈ S.centres) (hs1 : 99 / 100 < ρ j / ρ i)
     (hdij : dist i j < 2 * (1000000 * Δ) * ρ i) {a : ℝ} (ha : a = 1 ∨ a = -1)
@@ -604,7 +604,7 @@ theorem exists_slim_chart_derivative_comparison {Δ β₂ θ E : ℝ} (hΔ : 1 �
   refine ⟨a, ha, hRA, fun x hxi hxj w => ?_, fun x hxi hf => ?_, fun x hxi hxj => ?_⟩
   · exact coordinate_derivative P.slim hΔ hθ hθ1 hE.le hEθ hδr0 hδrθ hσs hσθ hβref hi hj.1 hs1
       hs2 hdij ha hRA hxi hxj w
-  · exact sgp03_model_support_SGP2_BAUGP P.slim hΔ hδr1 hβref hi hj.1 hs1 hdij ha (by linarith only [hEθ', hθ1])
+  · exact mem_slim_ball_of_slimCutoffProfile_ne_zero P.slim hΔ hδr1 hβref hi hj.1 hs1 hdij ha (by linarith only [hEθ', hθ1])
       (by linarith only [hvθ, hθ1]) hRA (fun x hx => P.slim_value_sgpRaw hi hx) hxi hf
   · have hxL : x ∈ ball i (10 ^ 6 * Δ * ρ i) := by
       refine _root_.Metric.ball_subset_ball ?_ hxi

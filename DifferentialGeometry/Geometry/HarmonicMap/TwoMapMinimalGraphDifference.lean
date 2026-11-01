@@ -94,7 +94,7 @@ private theorem graph_jet_residual_smooth
   have hHpos (t : ℂ × GraphJet) (ht : t ∈ D) : (H t).PosDef := by
     have hx : (extChartAt 𝓘(ℝ, E) p).symm (Y t) ∈ (chartAt E p).source := by
       simpa only [extChartAt_source] using (extChartAt 𝓘(ℝ, E) p).map_target ht.2
-    exact graph_jet_gram_pos g hx L proj N hL hN t.2.2
+    exact graph_jet_gram_posDef g hx L proj N hL hN t.2.2
   have hdet (t : ℂ × GraphJet) (ht : t ∈ D) :
       0 < H t 0 0 * H t 1 1 - H t 0 1 ^ 2 := by
     have hsym : H t 1 0 = H t 0 1 := by
@@ -211,7 +211,7 @@ theorem graph_height_difference_on_subset
   have hHp (y : ℂ) (hy : y ∈ O) : (H y (J₁ y)).PosDef := by
     have hx : (extChartAt 𝓘(ℝ, E) p).symm (Y y (J₁ y)) ∈ (chartAt E p).source := by
       simpa only [extChartAt_source] using (extChartAt 𝓘(ℝ, E) p).map_target (hchart₁ y hy)
-    exact graph_jet_gram_pos g hx L proj N hL hN (J₁ y).2
+    exact graph_jet_gram_posDef g hx L proj N hL hN (J₁ y).2
   have hdet (y : ℂ) (hy : y ∈ O) :
       0 < H y (J₁ y) 0 0 * H y (J₁ y) 1 1 - H y (J₁ y) 0 1 ^ 2 := by
     have hsym : H y (J₁ y) 1 0 = H y (J₁ y) 0 1 := by

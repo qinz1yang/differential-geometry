@@ -162,7 +162,7 @@ private theorem slotdiffBasisEq
   choose Vm hVm hVmcov using fun i : Fin (4 + k) =>
     TensorLieDeriv.exists_cov_zero_at_apply (I := I)
       (S.family.connection (t : Real)) x (basis (m i))
-  have hraw := nablaK_antisym_eq_rm04_raise_leibniz (I := I) S t k x Xa Vb Vc Vm
+  have hraw := nablaKRm04Field_antisym_eq_sum_nablaRm04_metricRm04 (I := I) S t k x Xa Vb Vc Vm
     (hVbcov Xa) (hVccov Xa) (fun i => hVmcov i Xa)
   have hq : ∀ q : Fin (4 + k),
       nablaRm04Field (I := I) S (t : Real) x

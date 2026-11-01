@@ -12,7 +12,7 @@ namespace DifferentialGeometry.RicciFlow.Surgery.Topology.ObservedHistory
 
 universe u
 
-theorem ricciTensor_abs_le_dim_mul_sqrt_rmNormSq
+theorem abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
     {H : Type*} [TopologicalSpace H] {I : ModelWithCorners ℝ E H}
     {M : Type*} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
@@ -137,7 +137,7 @@ private theorem exists_past_seed_core_traces_of_metric_distortion
     have hnorm := sqrt_le_inv_sq_of_scale_bound hr
       (normSq0S_nonneg (S.base.metric s) x 4 (metricRm04At (S.base.metric s) x))
       (hRm s hs x)
-    have hraw := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq (S.base.metric s) x z
+    have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner (S.base.metric s) x z
     have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
     rw [hdim, Nat.cast_ofNat] at hraw
     calc
@@ -249,7 +249,7 @@ private theorem ricci_le_on_past_seed_core_of_metric_distortion
     rw [← hclock]
     exact hb
   have hnorm := sqrt_le_inv_sq_of_scale_bound hr (normSq0S_nonneg g y 4 _) hRmY
-  have hraw := ricciTensor_abs_le_dim_mul_sqrt_rmNormSq g y w
+  have hraw := abs_ricciTensor_le_finrank_mul_sqrt_normSq0S_mul_inner g y w
   have hdim : Module.finrank ℝ ThreeSpace = 3 := by simp [ThreeSpace]
   rw [hdim, Nat.cast_ofNat] at hraw
   apply (le_abs_self _).trans (hraw.trans ?_)

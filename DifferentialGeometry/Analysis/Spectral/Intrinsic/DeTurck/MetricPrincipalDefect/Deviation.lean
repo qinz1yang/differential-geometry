@@ -86,11 +86,11 @@ theorem deTurckMetricPrincipalDefectTotal_deviation_riemannianFiberNormSq_le
       ((reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA
         + reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT).toSection x)
       ((DRs + DRs).toSection x)
-    have h2 := ts_section_norm_add_le
+    have h2 := riemannianFiberNormSq_toSection_add_le
       (I := I) (M := M) g₀ 4 2
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρA)
       (reindexCoefficientInputSlots (I := I) (M := M) g₀ 4 2 DTHs ρAT) x
-    have h3 := ts_section_norm_add_le
+    have h3 := riemannianFiberNormSq_toSection_add_le
       (I := I) (M := M) g₀ 4 2 DRs DRs x
     linarith
   have hAr : riemannianFiberNormSq (I := I) (M := M) g₀ 4 2 x

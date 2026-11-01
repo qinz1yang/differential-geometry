@@ -166,6 +166,6 @@ theorem seedReducedVolumeFwd_of_retention {P : OrientedThreeStage.{u}} {g : P.Me
       (eventNodeDataFwd_of_blocks N rad Df εf cap mf hrad hnr1 hev hdomE)) hK3
     (fun _ _ => le_rfl)
   exact ⟨_, seedReducedVolumeFwd_of_block (fun A _ => ureBlockKappa_pos A) hK4
-    (seedRegularBlock_of_URE_C11Q4 N.params N.records N.Ctime hure)⟩
+    (seedRegularBlock_of_uniform_regular_block N.params N.records N.Ctime hure)⟩
 
 end DifferentialGeometry.RicciFlow.LongTime

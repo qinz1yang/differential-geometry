@@ -11,11 +11,11 @@ open scoped Manifold ContDiff Topology
 
 namespace DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RadialBand
 
-local instance carrierCharts_InteriorX135 :
+local instance radialTorusInteriorCarrierChartedSpace :
     ChartedSpace (EuclideanHalfSpace 3) carrier.Carrier :=
   carrier.charts
 
-local instance carrierSmooth_InteriorX135 : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
+local instance radialTorusInterior_carrier_isManifold : IsManifold (𝓡∂ 3) ∞ carrier.Carrier :=
   carrier.smooth
 
 def radialSphereInterior : TopologicalSpace.Opens SphereCarrier.{0} :=

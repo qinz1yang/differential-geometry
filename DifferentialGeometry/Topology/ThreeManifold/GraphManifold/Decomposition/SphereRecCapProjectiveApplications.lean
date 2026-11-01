@@ -51,9 +51,9 @@ theorem componentCarrier_projective_of_sphereSide (c : Fin D.sphereSeamCount)
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))).model, 𝓡 3⟯
       projectiveThreeSpaceLift.{u}.Carrier) := by
   obtain ⟨P, c', f, hf, hrange, hv⟩ := h
-  exact D.componentCarrier_projective_of_puncturedRP3 c X b hv DQ
+  exact D.componentCarrier_projective_of_puncturedProjectiveThreeSpace c X b hv DQ
 
-theorem exists_rawGraphPresentation_component_of_puncturedRP3 (c : Fin D.sphereSeamCount)
+theorem exists_rawGraphPresentation_component_of_puncturedProjectiveThreeSpace (c : Fin D.sphereSeamCount)
     (X : SphereCutCapped W (D.sphereSeam c) E) (b : Bool) {P : PieceEmbedding W}
     {c' : OrientedBallChart projectiveThreeSpaceLift.{u}.toClosedOrientedManifold}
     {f : P.Piece → projectiveThreeSpaceLift.{u}.Carrier} {hf : IsSmoothEmbedding (𝓡∂ 3) (𝓡 3) ∞ f}
@@ -63,7 +63,7 @@ theorem exists_rawGraphPresentation_component_of_puncturedRP3 (c : Fin D.sphereS
     ∃ G : RawGraphPresentation (DifferentialGeometry.Topology.componentCarrier X.Q DQ
         (X.spherePiece DQ (Fin.cast X.h2.symm (sideCopy b)))),
       G.components.count = 2 ∧ G.pairing.count = 1 ∧ G.externalCount = 0 := by
-  obtain ⟨φ⟩ := D.componentCarrier_projective_of_puncturedRP3 c X b hv DQ
+  obtain ⟨φ⟩ := D.componentCarrier_projective_of_puncturedProjectiveThreeSpace c X b hv DQ
   exact exists_rawGraphPresentation_of_projectiveThreeSpaceLift_diffeomorph φ
 
 end DecompositionCertificate

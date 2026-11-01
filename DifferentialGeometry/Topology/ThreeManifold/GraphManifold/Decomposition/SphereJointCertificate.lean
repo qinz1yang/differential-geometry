@@ -1,5 +1,5 @@
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereJointArcs
-import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.FC39P0Strong
+import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.RimProductCertificate
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.Models.SphereG
 import DifferentialGeometry.Topology.ThreeManifold.GraphManifold.Decomposition.SphereHandleEndRim
 

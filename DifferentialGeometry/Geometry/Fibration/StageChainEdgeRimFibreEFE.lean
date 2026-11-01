@@ -95,7 +95,7 @@ theorem circleFibre_circle (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
   obtain ⟨f, hf, hrf⟩ := C.circleProj_circle hβ hd ⟨⟨w, hW⟩, hmem⟩
   exact ⟨f, hf, hrf.trans (C.circleProj_fibre _)⟩
 
-theorem edp06_rim_eq_whole_fibre_EFE (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
+theorem rim_at_height_eq_whole_circle_fibre (C : Gaf02ChainEJA P Kj Ξ Γ S eg c cw cadj)
     (hβ : β 2 ≤ 1 / 10000000) (hd : γ + β 2 < 1 / 10) (hΔ2 : 2 ≤ Δ) (hc : c 2 < 1 / 100000)
     (hϑ : 100 * (gafDerivativeBound + 1) * (1 + gafCutoffConstant + 1 * cw 0 / S 0) * Λ * Δ <
       1 / 1000000) (hε0 : 0 ≤ ε) (hε : ε < 1) (hμ : μ ≤ 1 / 10 ^ 8) (hτ : τ ≤ 1 / 10 ^ 8)

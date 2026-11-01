@@ -84,7 +84,7 @@ theorem eventually_fdc01 {Δ β₂ Λ₀ : ℝ} (hΔ : 100 ≤ Δ)
                 P.toLocalChartPackets.zero => ℝ²) (.inr (.inr (.inl k)))
                 ((gafStageQ P.toLocalChartPackets.toLocalChartFamily P.toLocalChartPackets.zero
                   1).starProjection (Ĉ.toChain.E q)) := by
-  have hbase := eventually_fdc01_efree_C14Z_FDC hΔ hβ₂ hβ₂1 hΛ₀
+  have hbase := eventually_edge_centre_mem_stratum_and_not_slim hΔ hβ₂ hβ₂1 hΛ₀
   obtain ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, htail⟩ := hbase
   refine ⟨Lc, η₀, hLc, hη₀, w₀, hw₀, ?_⟩
   intro w hw hww hwc Y mY _ _ _ gY hmY α hα hstand

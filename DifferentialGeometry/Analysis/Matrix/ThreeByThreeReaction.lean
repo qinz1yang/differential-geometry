@@ -26,7 +26,7 @@ private lemma reaction_diagonal (l1 l2 l3 : Real) :
   rw [Matrix.adjugate_diagonal]
   ext i j
   fin_cases i <;> fin_cases j <;>
-    simp [Matrix.diagonal, Matrix.mul_apply, DifferentialGeometry.Geometry.Curvature.DimensionThree.diagProduct_erase] <;> ring
+    simp [Matrix.diagonal, Matrix.mul_apply, DifferentialGeometry.Geometry.Curvature.DimensionThree.prod_erase_eq_ite] <;> ring
 
 private lemma reaction_orthogonal_conj
     (O A : Matrix (Fin 3) (Fin 3) Real) (hO : O * O.transpose = 1) :

@@ -22,25 +22,25 @@ local notation "E3" => EuclideanSpace ℝ (Fin 3)
 attribute [-instance] Tensor0SBundle.tangentSpaceNormedAddCommGroup
   Tensor0SBundle.tangentSpaceNormedSpace
 
-theorem eventually_gaf06_rowsSourceZ_GAFD (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
+theorem eventually_exists_chain_with_marker_chart_bounds (K : ℕ) (hK : 10 ≤ K) (A : ℝ → ℝ)
     (hA : ∀ x, 0 < x → 0 < A x) (Wseq : ℕ → CompactCarrier.{u})
     (gseq : ∀ m, SmoothRiemannianMetric (Wseq m).model (Wseq m).Carrier)
     (hf : ∀ m, ClosedMemberFacts (Wseq m))
     (hg : ∀ m, closedCollapseHypotheses (Wseq m) (gseq m) K A (closedCounterexampleRatio (m + 2))) :
     ∃ T : ClosedStaticThresholds (earlyDataShared K),
-      ClosedStrategyRefinesV4 T (closedStrategyCompleteC (earlyDataShared K)) ∧
-      PartialClosedThresholdValidityV4Rows K A Wseq gseq (earlyDataShared K) T ∧
+      ClosedStaticStrategyRefines T (closedStrategyCompleteC (earlyDataShared K)) ∧
+      PartialClosedStaticThresholdValidityRows K A Wseq gseq (earlyDataShared K) T ∧
       ∀ R : ClosedStaticRegister (earlyDataShared K) T, ∃ εr δ Λz : ℝ, ∀ᶠ m in atTop,
         ∃ M : ClosedModel (Wseq m) (gseq m), Nonempty M.X ∧ ∀ x₀ : M.X,
           ∃ S : ClosedChainEZRowsSource K R M δ εr Λz, S.chain.x₀ = x₀ ∧
-            type_of% (Gaf02ChainEJA.gaf06_row_GAFD S.chain) := by
+            type_of% (Gaf02ChainEJA.marker_cutoff_and_coordinate_bounds S.chain) := by
   have key := exists_closedChainEZRowsSource K hK A hA Wseq gseq hf hg
   obtain ⟨T, hTU, hv, h1, h2, hR⟩ := key
   refine ⟨T, hTU, hv, fun R => ?_⟩
   exact (hR R).imp fun εr h => h.imp fun δ h => h.imp fun Λz ht =>
     eventually_atTop.mpr ⟨R.later.tail, fun m hm => (ht m hm).imp fun M hM =>
       ⟨hM.1, fun x₀ => (hM.2 x₀).imp fun S hS =>
-        ⟨hS, by exact S.chain.gaf06_row_GAFD⟩⟩⟩
+        ⟨hS, by exact S.chain.marker_cutoff_and_coordinate_bounds⟩⟩⟩
 
 section Dihedral
 

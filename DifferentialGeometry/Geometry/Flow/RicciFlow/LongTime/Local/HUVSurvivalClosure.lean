@@ -1,5 +1,5 @@
 import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.Local.HUVSlabGood
-import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.P6TracedBallSurvivalP6E
+import DifferentialGeometry.Geometry.Flow.RicciFlow.LongTime.TracedBallSurvival
 import DifferentialGeometry.Geometry.Flow.RicciFlow.Surgery.Topology.HistoryNoncollapsePrefix.Basic
 
 set_option autoImplicit false
@@ -66,7 +66,7 @@ theorem seed_trace_edist_le_of_traced_ball_survival (H : ObservedHistory.{u})
       ENNReal.ofReal ℓ := by
     rw [ObservedHistory.stageMetric_castSucc_apply]
     exact hx
-  obtain ⟨x', hx', -, A, hA, -⟩ := H.survives_of_traced_ball_P6E σ y htr hK hℓ hrad x₁ hx₁
+  obtain ⟨x', hx', -, A, hA, -⟩ := H.exists_traced_ball_survival σ y htr hK hℓ hrad x₁ hx₁
     j.castSucc hjσ tr v hvθ hvσ hdom x hz
   have h0 : (0 : ℝ) ≤ τ := (H.time_nonneg _).trans hτ1.le
   let τI : Icc (0 : ℝ) H.horizon := ⟨τ, h0, hτσ.trans σ.2.2⟩
@@ -74,7 +74,7 @@ theorem seed_trace_edist_le_of_traced_ball_survival (H : ObservedHistory.{u})
   have hav : aSeed ≤ τI := haτ
   have hvs : τI ≤ σ := hτσ
   obtain ⟨A', hA'⟩ := exists_trace_of_eq_first H hact.symm hjσ (H.activeStage_mono hvs) A
-  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.trace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
+  have hs := DifferentialGeometry.RicciFlow.Surgery.Topology.backwardPointTrace_point_heq_of_index_eq seedTrace hact (H.activeStage_mono hav)
     (H.activeStage_mono (hvs.trans hsT)) h1 h2
   have hpt : HEq (A'.point (H.activeStage τI) le_rfl (H.activeStage_mono hvs)) x :=
     hA'.trans (heq_of_eq hA)

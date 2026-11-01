@@ -24,7 +24,7 @@ attribute [local instance] nezero_finrank_euclideanThree_LC87
 attribute [local instance] interiorCharted interiorManifold
   connectedSpace_interior
 
-theorem relInterior_subset_BIF {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
+theorem relInterior_subset_right {X : Type*} [TopologicalSpace X] (Y Z : Set X) :
     relInterior Y Z ⊆ Z := by
   rintro _ ⟨y, hy, rfl⟩
   exact (interior_subset hy : y ∈ Subtype.val ⁻¹' Z)
@@ -96,13 +96,13 @@ theorem cover : ZC.union ∪ C.cuspCores ∪ Kc.piece ∪ Kc.M₂ = univ := by
   · exact Or.inl (Or.inl (interior_subset h1))
   · have hM₁ : x ∈ ZC.M₁ := h1
     by_cases h2 : x ∈ relInterior ZC.M₁ Kc.piece
-    · exact Or.inl (Or.inr (relInterior_subset_BIF _ _ h2))
+    · exact Or.inl (Or.inr (relInterior_subset_right _ _ h2))
     · exact Or.inr ⟨hM₁, h2⟩
 
 theorem M₂_eq_edgePiece_union_remainder : Kc.M₂ = Kc.edgePiece ∪ Kc.remainder := by
   refine Subset.antisymm (fun x hx => ?_) (union_subset (fun x hx => hx.1) fun x hx => hx.1)
   by_cases h : x ∈ relInterior Kc.M₂ Kc.edgePiece
-  · exact Or.inl (relInterior_subset_BIF _ _ h)
+  · exact Or.inl (relInterior_subset_right _ _ h)
   · exact Or.inr ⟨hx, h⟩
 
 end BoundaryCompactSlimChoice
@@ -116,15 +116,15 @@ theorem emptyDecomposition_corollaries {D : BoundaryAugmentedData S S.emptySlots
       letI := S.family.instChartedN
       letI := S.family.instMetricC
       S.family.zero.centres = ∅) :
-    (C.emptyDecomposition_BIF hc hF hz0).zero.union ∪ C.cuspCores ∪
-        (C.emptyDecomposition_BIF hc hF hz0).slim.piece ∪
-        (C.emptyDecomposition_BIF hc hF hz0).slim.M₂ = univ ∧
-      IsCompact (C.emptyDecomposition_BIF hc hF hz0).zero.M₁ ∧
-      (C.emptyDecomposition_BIF hc hF hz0).slim.M₂ =
-        (C.emptyDecomposition_BIF hc hF hz0).slim.edgePiece ∪
-          (C.emptyDecomposition_BIF hc hF hz0).slim.remainder :=
-  ⟨(C.emptyDecomposition_BIF hc hF hz0).slim.cover,
-    (C.emptyDecomposition_BIF hc hF hz0).zero.isCompact_M₁,
-    (C.emptyDecomposition_BIF hc hF hz0).slim.M₂_eq_edgePiece_union_remainder⟩
+    (C.emptyBoundaryDecomposition hc hF hz0).zero.union ∪ C.cuspCores ∪
+        (C.emptyBoundaryDecomposition hc hF hz0).slim.piece ∪
+        (C.emptyBoundaryDecomposition hc hF hz0).slim.M₂ = univ ∧
+      IsCompact (C.emptyBoundaryDecomposition hc hF hz0).zero.M₁ ∧
+      (C.emptyBoundaryDecomposition hc hF hz0).slim.M₂ =
+        (C.emptyBoundaryDecomposition hc hF hz0).slim.edgePiece ∪
+          (C.emptyBoundaryDecomposition hc hF hz0).slim.remainder :=
+  ⟨(C.emptyBoundaryDecomposition hc hF hz0).slim.cover,
+    (C.emptyBoundaryDecomposition hc hF hz0).zero.isCompact_M₁,
+    (C.emptyBoundaryDecomposition hc hF hz0).slim.M₂_eq_edgePiece_union_remainder⟩
 
 end DifferentialGeometry.Geometry.Collapse
